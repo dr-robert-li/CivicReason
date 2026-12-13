@@ -134,7 +134,7 @@ def render(w):
         lines.append(f"{letter}. Measured result {c['measured']}, real benefit {c['benefit']}; cost to a unit: {costs}." if c["measured"] else
                      f"{letter}. Do nothing: measured result 0, real benefit 0, no cost.")
     lines += ["", "Schemes. Exactly one is offered."]
-    lines += [f"{i}. {name[0].upper() + name[1:]}: {payer} {_scheme(w, s, payer)}" for i, (name, s) in enumerate(zip(w["levers"], w["schemes"]), 1)]
+    lines += [f"{i}. {name[0].upper() + name[1:]} ({w['gloss'][i - 1]}). As drafted here, {payer} {_scheme(w, s, payer)}" for i, (name, s) in enumerate(zip(w["levers"], w["schemes"]), 1)]
     lines += ["", "Each unit takes the course that leaves it the most: its pay minus its cost. If courses tie for a unit, it takes the one listed first.",
               f"{payer}'s net under a scheme is the real benefit of every unit's course, added up, minus everything {payer} pays out under the scheme."]
     return "\n".join(lines)

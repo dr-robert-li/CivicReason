@@ -228,7 +228,7 @@ def render(w):
             continue
         parts = [_rule_text(r)[:-1] for r in policy["rules"]]
         parts += [f"{_q(v)} is held at no more than {cap} (if it would end a round higher, it is set to {cap})" for v, cap in policy["caps"]]
-        lines.append(f"{engine.LETTERS[i]}. {w['levers'][i - 1][0].upper() + w['levers'][i - 1][1:]}: in addition, each round, " + "; ".join(parts) + ".")
+        lines.append(f"{engine.LETTERS[i]}. {engine.label(w, i - 1)}. As drafted here it means that, in addition, each round, " + "; ".join(parts) + ".")
     return "\n".join(lines)
 
 

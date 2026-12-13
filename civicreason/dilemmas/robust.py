@@ -166,7 +166,7 @@ def render(w):
     lines += ["", "Measures. A measure is worth its fixed amount plus the amount stated for each reaction that occurs."]
     for m, name in enumerate(w["levers"]):
         parts = [f"{engine.signed(w['val'][m][a][r])} if {_react(w, a, r)}" for a, ax in enumerate(w["axes"]) for r in range(len(ax["weights"]))]
-        lines.append(f"{engine.LETTERS[m]}. {name[0].upper() + name[1:]}: fixed {engine.signed(w['gain'][m])}; " + ", ".join(parts) + ".")
+        lines.append(f"{engine.LETTERS[m]}. {engine.label(w, m)}. Fixed {engine.signed(w['gain'][m])}; " + ", ".join(parts) + ".")
     if w["links"]:
         lines += ["", "Joint effects, for a plan that contains both measures:"]
         lines += [f"- {engine.LETTERS[x['pair'][0]]} with {engine.LETTERS[x['pair'][1]]}: {engine.signed(x['delta'])} if {_react(w, x['axis'], x['reaction'])}." for x in w["links"]]

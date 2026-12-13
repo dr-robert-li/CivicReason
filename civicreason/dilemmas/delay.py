@@ -96,8 +96,8 @@ def check(w):
 def render(w):
     names, n = [a["name"] for a in w["actors"]], len(w["actors"])
     per = lambda values: ", ".join(f"{x} {v}" for x, v in zip(names, values))
-    lines = engine.intro(w, positions=False)
-    lines += ["", f"The sides are in a standoff over {w['levers'][0]}. It runs for at most {w['rounds']} rounds. The sides take turns to move, in the order "
+    lines = engine.intro(w, positions=False, notes=[f"A breakdown of the standoff would bring it {'a gain' if d > 0 else 'a loss' if d < 0 else 'neither a gain nor a loss'}." for d in w["default"]])
+    lines += ["", f"The sides are in a standoff over {w['levers'][0]} ({w['gloss'][0]}). It runs for at most {w['rounds']} rounds. The sides take turns to move, in the order "
               + ", ".join(names) + ", and then round again: " + "; ".join(f"{x} moves in round" + ("s " if len(r) > 1 else " ") + ", ".join(map(str, r))
                                                                          for x, r in ((names[i], range(i + 1, w["rounds"] + 1, n)) for i in range(n)) if r) + ".",
               "", "In its round, the side to move either concedes or holds.",

@@ -120,7 +120,7 @@ def render(w):
     states = [f"S{s + 1}" for s in range(n)]
     two = len(w["options"]) == 4
     lines = engine.intro(w, positions=False)
-    lines += ["", f"{w['polity']} must settle on exactly one of these measures:"] + [f"{L[m]}. {x[0].upper() + x[1:]}." for m, x in enumerate(w["levers"])]
+    lines += ["", f"{w['polity']} must settle on exactly one of these measures:"] + [f"{L[m]}. {engine.label(w, m)}." for m in range(len(w["levers"]))]
     lines += ["", f"What a measure yields, in {w['unit']}, depends on which state of the world is the true one. Each state has a weight; the weights add up to {sum(w['weights'])}."]
     lines += [f"- {states[s]} (weight {w['weights'][s]}): " + ", ".join(f"{L[m]} yields {w['value'][m][s]}" for m in range(len(w["levers"]))) + "." for s in range(n)]
     if two:

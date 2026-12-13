@@ -561,10 +561,85 @@ def test_mirrored_pairs(module):
         assert len(qs) == 4
         for pair in (0, 1):
             qa, qb = qs[pair, "a"], qs[pair, "b"]
-            assert qa["text"] != qb["text"] and f"{y} ({a['roles'][1]}); {x} ({a['roles'][0]})" in qb["text"]
-            body = lambda t: [l for l in t.split("\n") if not l.startswith("The parties")]
+            first, second = (qb["text"].index(f"- {n} ({a['roles'][r]}): ") for n, r in ((y, 1), (x, 0)))
+            assert qa["text"] != qb["text"] and first < second, "the second copy lists the two sides in the other order, each with its own role"
+            # a party's own line carries its role and what that role wants, which stay with the name; everything else is the same structure
+            body = lambda t: [l for l in t.split("\n") if not l.startswith((f"- {x} (", f"- {y} ("))]
             assert body(swap(qa["text"])) == body(qb["text"]) and swap(qa["q"]) == qb["q"]
             assert json.loads(swap(qa["final"])) == json.loads(qb["final"])
             assert mod.canon(qa, qa["final"]) == mod.canon(qb, qb["final"]) is not None
     ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == module and i["pair"]]
     assert all(i[-1] in "ab" for i in ids) and len(ids) % 4 == 0
+
+
+# ---- Dilemmas tier: the words (opening paragraph, stakes, what a lever does) and the numbers ----
+
+def test_story_phrases():
+    """Every archetype has its phrases: two variants of each sentence of the opening paragraph, a stake for every
+    role and a description for every lever."""
+    for a in engine.ARCHETYPES:
+        s = a["story"]
+        assert all(len(s[k]) >= 2 and all(v[0].isupper() and v.endswith(".") for v in s[k]) for k in ("stake", "origin", "hard")), a["name"]
+        assert set(s["roles"]) == set(a["roles"]) and all(len(v) == 2 and all(v) for v in s["roles"].values()), a["name"]
+        assert all(s["levers"][x] and not s["levers"][x].endswith(".") for x in a["levers"] + engine._SPARE), a["name"]
+
+
+def _opening(text):
+    return text.split("\n\n")[0]
+
+
+def test_opening_paragraph():
+    """A situation paragraph of about 80 to 200 words opens every scenario, longer at the higher levels, and two
+    scenarios of one archetype are not worded alike."""
+    mean = {}
+    for level in range(1, 6):
+        counts = [len(_opening(_scenario(m, level, seed)["text"]).split()) for m in DILEMMAS for seed in range(10)]
+        assert 70 <= min(counts) and max(counts) <= 240, (level, min(counts), max(counts))
+        mean[level] = sum(counts) / len(counts)
+    assert 80 <= mean[1] < mean[2] < mean[3] < mean[4] < mean[5] <= 210, mean
+    for a in engine.ARCHETYPES[::13]:
+        mod = MODS[a["suits"][0]]
+        told = {_opening(mod.make(seed, 3, archetype=a["name"])["text"]).split(". ", 2)[2] for seed in range(8)}
+        assert len(told) >= 4, a["name"]
+
+
+def test_words_match_numbers():
+    """Every sentence that names a direction is true of the stated figures: whom a lever helps and hurts, which
+    lever suits a party best and least, a bloc's first and last choice, what a breakdown brings a side, what one
+    party's contribution does to another. The stake of every party and the description of every lever are printed."""
+    L = engine.LETTERS
+    for module, level in CELLS:
+        for seed in range(10) if TIER[module] == "dilemmas" else ():
+            w = _scenario(module, level, seed)["data"]
+            text = MODS[module].render(w)
+            lines, names = text.split("\n"), [a["name"] for a in w["actors"]]
+            mine = [next(x for x in lines if x.startswith(f"- {a['name']} ({a['role']}): {a['stake']}.")) for a in w["actors"]]
+            assert all(g in text for g in w["gloss"]) and w["story"] in _opening(text) and w["tension"] in w["story"]
+            who = lambda m: {names.index(x) for x in m.group(1).split(", ")} if m else set()
+            if module in ("tradeoff", "knot", "impossible", "principles", "stability", "credibility"):
+                for l, rows in enumerate(w["effects"]):
+                    line = next(x for x in lines if x.startswith(f"{L[l]}. "))
+                    assert "As drafted here it " in line
+                    up = who(re.search(rf"it {engine.UP[w['verbs']]} ([^;.]+)", line))
+                    down = who(re.search(rf"it {engine.DOWN[w['verbs']]} ([^;.]+)", line))
+                    assert up and down
+                    for row in rows:  # at every setting above 0
+                        assert up == {a for a, d in enumerate(row) if d > 0} and down == {a for a, d in enumerate(row) if d < 0}, (module, level, seed, line)
+                for a, line in enumerate(mine):
+                    top = [rows[-1][a] for rows in w["effects"]]
+                    up, down = re.search(r"(\w) does most for it", line), re.search(r"(\w)(?: does)? most against it", line)
+                    assert (top[L.index(up.group(1))] == max(top) > 0) if up else max(top) <= 0, (module, level, seed, line)
+                    assert (top[L.index(down.group(1))] == min(top) < 0) if down else min(top) >= 0, (module, level, seed, line)
+            if module == "agenda":
+                for a, line in enumerate(mine):
+                    assert line.endswith(f"Its first choice is {L[w['ranks'][a][0]]}, its last {L[w['ranks'][a][-1]]}.")
+                for o in range(len(w["levers"])):
+                    line = next(x for x in lines if x.startswith(f"{L[o]}. "))
+                    assert who(re.search(r"First choice of ([^.]+)", line)) == {a for a, r in enumerate(w["ranks"]) if r[0] == o}
+                    assert who(re.search(r"Last choice of ([^.]+)", line)) == {a for a, r in enumerate(w["ranks"]) if r[-1] == o}
+            if module == "delay":
+                for line, d in zip(mine, w["default"]):
+                    assert line.endswith("would bring it " + ("a gain." if d > 0 else "a loss." if d < 0 else "neither a gain nor a loss."))
+            if module == "play":
+                for j, a, d in w["spill"]:
+                    assert f"- For every unit {names[j]} puts in, {names[a]} {'gets a further' if d > 0 else 'loses'} {abs(d)}." in lines

@@ -136,7 +136,7 @@ def render(w):
     names = [a["name"] for a in w["actors"]]
     per = lambda values: ", ".join(f"{n} {v}" for n, v in zip(names, values))
     lines = engine.intro(w, positions=False)
-    lines += ["", f"Each party decides on its own how many units of {w['levers'][0]} to put in: a whole number from 0 to {w['top']}. Every unit a party "
+    lines += ["", f"{engine.label(w, 0)}. Each party decides on its own how many units of {w['levers'][0]} to put in: a whole number from 0 to {w['top']}. Every unit a party "
               f"puts in costs that party its unit cost. Unit costs: {per(w['unit_cost'])}.", "", "What the parties get back:"]
     lines += [f"- {_PARTS[p].format(need=w['need'])}: {per(r)}." for p, r in w["parts"].items()]
     for j, a, d in w["spill"]:

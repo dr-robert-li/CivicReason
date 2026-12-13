@@ -4,7 +4,12 @@ One model under every question type: parties with present positions, hard limits
 settings have stated effects and costs; joint effects between levers. A question type adds what it needs on top
 (who owns a lever, the order of moves, what a coalition can secure alone, rules over time, uncertain reactions,
 rankings, hidden kinds) and prints it after the common opening. The narratives (theme, roles of the parties, lever
-names, the tension) are rows of the table in archetypes.md; nothing in the code is specific to one archetype.
+names, the tension, and the phrases of the opening paragraph, of each party's stake and of what each lever does)
+are data in archetypes.md; nothing in the code is specific to one archetype.
+
+The words never carry an answer. A phrase from the table says what a party wants or what a lever does, never who
+gains or loses; every sentence that names a direction (who is helped, who is hurt, which lever suits a party) is
+written from the drawn numbers.
 
 The plain functions here (position, cost, holds) are what the scorers use to recompute everything from the
 settings a model states, and what the brute-force checkers use. Solvers do their own arithmetic.
@@ -27,15 +32,38 @@ _SCALE = {"M": ("municipal", ["town", "free city", "borough", "harbour town"]),
           "S": ("state", ["realm", "commonwealth", "republic", "dominion"]),
           "W": ("world", ["league of states", "concert of blocs", "compact of realms"])}
 _SPARE = ["independent review", "transition fund", "sunset review"]
+# Words for a direction. They are only ever written from the sign of a stated number.
+UP = ["helps", "favours", "works for", "is good for"]
+DOWN = ["hurts", "harms", "works against", "is bad for"]
+_WANT = ["wants to {}; fears {}", "aims to {}; dreads {}", "hopes to {}; worries about {}"]
+_CROWD = ["The matter has been argued over for a long time, and every party knows the others' case by heart.",
+          "None of the parties is acting in bad faith, and each of them has been told more than once to give way.",
+          "Positions have hardened with each round of argument, and nobody expects the question to settle itself."]
+_CLOSE = ["What follows states the case in figures, and the figures alone decide the answers.",
+          "The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.",
+          "Whatever the words above may suggest, only the figures and rules stated below count."]
 
 
 def _table():
-    rows = []
+    """The archetype rows, each with its story phrases: {"stake", "origin", "hard": variants, "roles": {role: (wants, fears)},
+    "levers": {lever: what it does}}."""
+    rows, blocks, block = [], {}, None
     for line in (Path(__file__).parent / "archetypes.md").read_text().splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if line.startswith("|") and len(cells) == 8 and cells[0] in THEMES:
             rows.append({"theme": cells[0], "name": cells[1], "scales": cells[2].split(), "roles": [r.strip() for r in cells[3].split(";")],
                          "levers": [x.strip() for x in cells[4].split(";")], "tension": cells[5], "suits": cells[6].split(), "mirror": cells[7] == "yes"})
+        elif line.startswith("### "):
+            block = blocks.setdefault(line[4:].strip(), {})
+        elif line.startswith("- ") and block is not None and ": " in line:
+            key, text = line[2:].split(": ", 1)
+            block[key] = text.strip()
+    spare = blocks.get("Spare levers", {})
+    for a in rows:
+        b = blocks.get(a["name"], {})
+        a["story"] = {**{k: b.get(k, "").split(" / ") for k in ("stake", "origin", "hard")},
+                      "roles": {r: tuple(x.split(" ", 2)[2] if i == 0 else x.split(" ", 1)[1] for i, x in enumerate(b[r].split("; "))) for r in a["roles"] if r in b},
+                      "levers": {x: (b | spare).get(x, "") for x in a["levers"] + _SPARE}}
     return rows
 
 
@@ -58,13 +86,25 @@ def pick(qtype, level, seed, name=None):
 # ---- the common model ----
 
 def frame(rng, arch, n, k=0):
-    """An invented polity for one archetype: n named parties with the archetype's roles, k levers."""
+    """An invented polity for one archetype: n named parties with the archetype's roles, k levers, and the words
+    that go with them (opening paragraph, each party's stake, what each lever does)."""
     kind, places = _SCALE[rng.choice(arch["scales"])]
     names = words(rng, n)
-    return {"archetype": arch["name"], "theme": arch["theme"], "scale": kind, "mirror": arch["mirror"], "tension": arch["tension"],
-            "polity": words(rng, 1, 3)[0], "place": rng.choice(places), "unit": common.word(rng).lower(),
-            "actors": [{"name": names[i], "role": arch["roles"][i % len(arch["roles"])]} for i in range(n)],
-            "levers": (arch["levers"] + _SPARE)[:k]}
+    w = {"archetype": arch["name"], "theme": arch["theme"], "scale": kind, "mirror": arch["mirror"], "tension": arch["tension"],
+         "polity": words(rng, 1, 3)[0], "place": rng.choice(places), "unit": common.word(rng).lower(),
+         "actors": [{"name": names[i], "role": arch["roles"][i % len(arch["roles"])]} for i in range(n)],
+         "levers": (arch["levers"] + _SPARE)[:k]}
+    # The wording is chosen from a stream of its own, fixed per scenario, so it never moves the numbers drawn from rng.
+    story, level = arch["story"], arch.get("level", 3)
+    r = random.Random(f"civicreason/story/{arch['name']}/{arch.get('lot')}/{level}")
+    take = lambda key, m: r.sample(story[key], min(m, len(story[key])))
+    # longer at the higher levels: a second account of how it came about from level 4, a second reason why it is hard at level 5
+    parts = take("stake", 1) + take("origin", 1 + (level >= 4)) + [arch["tension"]] + (take("hard", 1 + (level >= 5)) if level >= 2 else [])
+    parts += [r.choice(_CROWD)] * (level != 2) + [r.choice(_CLOSE)]
+    for a in w["actors"]:
+        a["stake"] = r.choice(_WANT).format(*story["roles"][a["role"]])
+    w.update(story=" ".join(parts), gloss=[story["levers"][x] for x in w["levers"]], verbs=r.randrange(len(UP)))
+    return w
 
 
 def pw(rng, w, settings=2, touch=2, links=0, own=None):
@@ -191,21 +231,60 @@ def signed(x):
     return f"+{x}" if x > 0 else f"−{-x}" if x < 0 else "0"
 
 
-def intro(w, positions=True):
+def leans(w):
+    """For each party: the lever that, alone and at its top setting, does most for it, and the one that does most
+    against it (None where no lever alone does)."""
+    out = []
+    for a in range(len(w["actors"])):
+        top = [rows[-1][a] for rows in w["effects"]]
+        out.append((top.index(max(top)) if max(top) > 0 else None, top.index(min(top)) if min(top) < 0 else None))
+    return out
+
+
+def _lean_text(up, down):
+    if up is None and down is None:
+        return "No lever alone moves it."
+    if down is None:
+        return f"Alone and at its top setting, {LETTERS[up]} does most for it; no lever alone sets it back."
+    if up is None:
+        return f"Alone and at its top setting, {LETTERS[down]} does most against it; no lever alone helps it."
+    return f"Alone and at their top settings, {LETTERS[up]} does most for it and {LETTERS[down]} most against it."
+
+
+def intro(w, positions=True, notes=None):
+    """The opening paragraph and the parties, one line each: role, what it wants and fears, and a note written from
+    its numbers (notes[i]; where the parties have positions, which lever suits it best and which least)."""
     name = w["archetype"]
-    out = [f"{w['polity']} is a {w['place']}. Before it: {name[0].lower() + name[1:]}. {w['tension']}", "",
-           "The parties (each is called by its name from here on): " + "; ".join(f"{a['name']} ({a['role']})" for a in w["actors"]) + "."]
     if positions:
-        out += [f"A party's position is a number of {w['unit']}; higher is better for that party. Present positions: "
+        notes = [_lean_text(*x) for x in leans(w)]
+    out = [f"{w['polity']} is a {w['place']}. Before it: {name[0].lower() + name[1:]}. {w['story']}", "",
+           "The parties (each is called by its name from here on):"]
+    out += [f"- {a['name']} ({a['role']}): {a['stake']}." + (f" {notes[i]}" if notes else "") for i, a in enumerate(w["actors"])]
+    if positions:
+        out += ["", f"A party's position is a number of {w['unit']}; higher is better for that party. Present positions: "
                 + ", ".join(f"{a['name']} {b}" for a, b in zip(w["actors"], w["base"])) + "."]
     return out
+
+
+def label(w, l):
+    """A lever's name and what it does, without a full stop."""
+    return f"{w['levers'][l][0].upper() + w['levers'][l][1:]}: {w['gloss'][l]}"
+
+
+def tilt(w, ups, downs, lead="It"):
+    """The sentence that says whom something helps and whom it hurts. ups and downs are party indices read off the numbers."""
+    names = lambda xs: ", ".join(w["actors"][a]["name"] for a in xs)
+    parts = [f"{UP[w['verbs']]} {names(ups)}"] * bool(ups) + [f"{DOWN[w['verbs']]} {names(downs)}"] * bool(downs)
+    return f"{lead} " + "; it ".join(parts) + "." if parts else ""
 
 
 def lever_text(w, costs=True, owners=None):
     """The levers, their settings and stated effects, joint effects and the budget."""
     out = ["", "Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are" + (" and costs nothing." if costs else ".")]
-    for l, name in enumerate(w["levers"]):
-        out.append(f"{LETTERS[l]}. {name[0].upper() + name[1:]}" + (f" (set by {w['actors'][owners[l]]['name']})" if owners else "") + ".")
+    for l in range(len(w["levers"])):
+        top = w["effects"][l][-1]  # a lever moves a party the same way at every setting above 0
+        out.append(f"{LETTERS[l]}. {label(w, l)}." + (f" Set by {w['actors'][owners[l]]['name']}." if owners else "")
+                   + " " + tilt(w, [a for a, d in enumerate(top) if d > 0], [a for a, d in enumerate(top) if d < 0], "As drafted here it"))
         for s, row in enumerate(w["effects"][l], 1):
             eff = ", ".join(f"{w['actors'][a]['name']} {signed(d)}" for a, d in enumerate(row) if d)
             out.append(f"   Setting {s}" + (f" (cost {w['cost'][l][s - 1]})" if costs else "") + f": {eff}.")
@@ -255,7 +334,7 @@ def make(mod, seed, level, archetype=None):
     """Draw until solver and checker agree, then print the scenario and its questions. A contested archetype is
     printed twice (copies a and b); the scorer gives each question the lower of its two copies' scores."""
     # lot: one number per scenario that stays the same over the attempts, for choices that must not drift towards whatever is easy to draw
-    arch = dict(pick(mod.NAME, level, seed, archetype), lot=random.Random(f"civicreason/lot/{mod.NAME}/{level}/{seed}").random())
+    arch = dict(pick(mod.NAME, level, seed, archetype), lot=random.Random(f"civicreason/lot/{mod.NAME}/{level}/{seed}").random(), level=level)
     data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check, tries=20000)
     views = [("a", data), ("b", mirror(data))] if data["mirror"] else [("", data)]
     questions, texts = [], []

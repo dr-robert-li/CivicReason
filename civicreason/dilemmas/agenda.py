@@ -146,10 +146,12 @@ def check(w):
 
 def render(w):
     L, names = engine.LETTERS, [a["name"] for a in w["actors"]]
-    lines = engine.intro(w, positions=False)
+    lines = engine.intro(w, positions=False, notes=[f"Its first choice is {L[r[0]]}, its last {L[r[-1]]}." for r in w["ranks"]])
     lines += ["", "The parties sit in an assembly as blocs; each bloc votes as one, with all its seats. Seats: " + ", ".join(f"{x} {s}" for x, s in zip(names, w["seats"])) + ".",
               "", "The options before the assembly, of which exactly one will be adopted:"]
-    lines += [f"{L[o]}. {name[0].upper() + name[1:]}." for o, name in enumerate(w["levers"])]
+    for o in range(len(w["levers"])):
+        first, last = (", ".join(x for x, r in zip(names, w["ranks"]) if r[i] == o) for i in (0, -1))
+        lines.append(f"{L[o]}. {engine.label(w, o)}." + (f" First choice of {first}." if first else "") + (f" Last choice of {last}." if last else ""))
     lines += ["", "How each bloc ranks the options, best first:"] + [f"- {x}: " + ", ".join(L[o] for o in r) for x, r in zip(names, w["ranks"])]
     order = [L[o] for o in w["order"]]
     lines += ["", "A pairwise vote is a vote between two options: the one with more seats behind it wins.",
