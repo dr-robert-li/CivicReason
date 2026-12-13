@@ -19,11 +19,11 @@ NAME = "credibility"
 # One row per level. size: n parties. depth: k levers set in turn, each with `settings` settings above 0, joint
 # effects, and the number of devices to work through.
 LEVELS = {
-    1: dict(n=2, k=2, settings=1, links=0, devices=2),
+    1: dict(n=2, k=2, settings=2, links=0, devices=2),
     2: dict(n=3, k=2, settings=2, links=0, devices=2),
-    3: dict(n=4, k=3, settings=1, links=1, devices=3),
-    4: dict(n=5, k=3, settings=2, links=2, devices=3),
-    5: dict(n=6, k=4, settings=2, links=3, devices=4),
+    3: dict(n=4, k=3, settings=2, links=1, devices=3),
+    4: dict(n=6, k=4, settings=2, links=3, devices=4),
+    5: dict(n=8, k=5, settings=2, links=5, devices=5),
 }
 
 
@@ -49,8 +49,8 @@ def draw(rng, level, arch):
     else:
         packages = [list(p) for p in itertools.product(range(row["settings"] + 1), repeat=k)]
         better = [p for p in packages if all(x > y for a, (x, y) in enumerate(zip(engine.position(w, p), at)) if a in movers)]
-        if not better or (not any(free) and rng.random() < 0.93):
-            return None
+        if not better or (not any(free) and rng.random() < 0.98):
+            return None  # "nobody moves a lever" may be what results, but hardly ever: it is what answering with nothing says
         w["deal"] = rng.choice(better)
     offers = [{"kind": "bond", "actors": [a], "size": rng.randint(1, 6)} for a in movers] + [{"kind": "bond", "actors": movers, "size": rng.randint(1, 6)}]
     offers += [{"kind": "delegate", "lever": l} for l in range(k)]
