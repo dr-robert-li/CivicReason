@@ -493,9 +493,10 @@ def main(argv=None):
                             max_cost=args.max_cost, poll=args.batch_poll)
     else:
         n = run(its, args.url, args.model, args.out, extra=extra, api_key=key, timeout=args.timeout, max_cost=args.max_cost)
-    rows = score.load(args.out)
+    rows = score.load(args.out) if Path(args.out).exists() else {}
     print(f"{n} rows written in this run; {len(rows)} of {len(its)} requests on record in {args.out}")
-    print(score.render(*score.rank({Path(args.out).stem: rows})))
+    if rows:
+        print(score.render(*score.rank({Path(args.out).stem: rows})))
 
 
 if __name__ == "__main__":

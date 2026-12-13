@@ -17,7 +17,7 @@ def test_batch_submit_poll_results(stub, tmp_path, capsys):
     sub = json.loads(stub.submitted[0])
     assert (sub["endpoint"], sub["model"], sub["completion_window"]) == ("/v1/chat/completions", "author/m", "24h")
     assert sub["provider"] == {"only": ["stubco"], "allow_fallbacks": False} and "data_collection" in capsys.readouterr().err
-    assert [r["custom_id"] for r in sub["requests"]] == ["stub/1/0/q0", "stub/1/1/q0"]
+    assert [r["custom_id"] for r in sub["requests"]] == ["stub-1-0-q0", "stub-1-1-q0"]
     body = sub["requests"][0]["body"]
     assert set(body) == {"model", "messages", "temperature", "seed", "max_tokens", "reasoning"} and body["reasoning"] == {"effort": "high"}
     assert all(set(h) <= {"accept-encoding", "content-type", "content-length", "host", "user-agent", "connection", "authorization"} for h in stub.headers)
@@ -37,7 +37,7 @@ def test_batch_submit_poll_results(stub, tmp_path, capsys):
     assert run.spent(out, {"batch-0": 0.5, "batch-1": 0.5, "batch-2": 0.5}) == 1.5 and run.spent(out) == 0.75
     # the next run sends only the request that failed
     stub.flaky = False
-    assert go() == 1 and len(stub.batches) == 4 and json.loads(stub.submitted[-1])["requests"][0]["custom_id"] == "stub/1/3/q0"
+    assert go() == 1 and len(stub.batches) == 4 and json.loads(stub.submitted[-1])["requests"][0]["custom_id"] == "stub-1-3-q0"
     assert score.load(out)["stub/1/3/q0"]["outcome"] == "answered" and go() == 0 and len(stub.batches) == 4
 
 

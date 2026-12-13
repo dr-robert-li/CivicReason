@@ -32,7 +32,7 @@ def submit(base, model, bodies, provider=None, api_key=None):
     payload = {"endpoint": "/v1/chat/completions", "model": model, "completion_window": "24h"}
     if provider:
         payload["provider"] = provider
-    payload["requests"] = [{"custom_id": item_id, "body": body} for item_id, body in bodies]
+    payload["requests"] = [{"custom_id": item_id.replace("/", "-"), "body": body} for item_id, body in bodies]  # some providers allow only [A-Za-z0-9_-]
     return _json(f"{base}/batches", api_key, payload)["id"]  # guess: the id is in the field `id`
 
 
@@ -104,7 +104,7 @@ def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, 
                 break
             sleep(poll)
         try:
-            got = {r.get("custom_id"): r for r in results(base, batch_id, api_key)}
+            got = {(r.get("custom_id") or "").replace("-", "/"): r for r in results(base, batch_id, api_key)}
         except run.ApiError:
             if info["status"] == "completed":
                 raise
