@@ -391,6 +391,22 @@ def test_political_economy_search_on_reduced_copies():
                 assert listed == pe._s_assign(small, [floor])[0][0] == pe._c_assign(small, floor)[0], (level, seed, floor)
 
 
+def test_social_choice_search_on_reduced_copies():
+    """Levels 8 to 10 have too many ways to draw the boundaries to list. On copies cut down to the first 12 wards and 4
+    constituencies, the solver's pass and the checker's squaring both give what listing every grouping gives."""
+    import itertools
+    from civicreason.modules import social_choice as sc
+    for level in (8, 9, 10):
+        for seed in range(5):
+            data = _scenario("social_choice", level, seed)["data"]
+            small = dict(data, districts=data["districts"][:12], seats=4, blocs=[b for b in data["blocs"] if b["district"] < 12])
+            for x in data["for"]:
+                win = sc._s_wins(small, x)
+                seats = [[win[a][b] for a, b in zip((0,) + cuts, cuts + (12,))] for cuts in itertools.combinations(range(1, 12), 3)]
+                seats = [sum(s) for s in seats if None not in s]
+                assert seats and [max(seats), seats.count(max(seats))] == sc._s_seats(small, x)[:2] == sc._c_seats(small, x), (level, seed, x)
+
+
 def test_fidelity_guess_rate():
     """Listing everything scores 0, and a random set of statement numbers scores under 5 percent on average."""
     if "fidelity" not in MODULES:
@@ -539,7 +555,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 156, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 159, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]

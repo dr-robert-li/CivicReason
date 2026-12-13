@@ -2,6 +2,9 @@
 
 Solver: works on the grouped profile through first-preference and pairwise tables. Checker: expands the groups
 into single ballots and counts each rule ballot by ballot. Ties never need a redraw: the rules state a tie-break.
+From level 8 the question is how to draw constituencies. Solver: one pass along the wards, keeping the most seats
+for every number of constituencies used so far. Checker: the table of single constituencies, combined with itself
+by repeated squaring until it covers the stated number of constituencies.
 """
 import json
 from collections import Counter
@@ -20,6 +23,11 @@ from civicreason.common import build, fraction, get, listing, obj, plain, same, 
 # Levels 6 and 7 add two counts that run in rounds, each round depending on the one before: Coombs (elimination by
 # last places) and Borda elimination (the points are counted afresh after each elimination), with more candidates,
 # so more head-to-head contests and more rounds, each also asked after a withdrawal.
+# Levels 8 to 10 ask how to draw the boundaries: `wards` in a row are grouped into `seats` constituencies of
+# neighbouring wards, each within bounds on its number of voters, each electing by instant runoff; which grouping
+# gives a named list the most seats (about 10^5, 10^7 and 10^10 groupings within the bounds). A draw is used only if at most 2 percent
+# of the groupings are best and the obvious method ends short (constituencies of equal numbers of wards, then one
+# boundary moved by one ward at a time while that wins a seat).
 LEVELS = {
     1: dict(voters=7, blocs=4, candidates=3, rounds=0, q1=["plurality", "borda"], q2=["condorcet", "runoff"], whole=True),
     2: dict(voters=21, blocs=6, candidates=4, rounds=1, q1=["plurality", "runoff", "borda"], q2=["condorcet", "approval"]),
@@ -30,6 +38,9 @@ LEVELS = {
             q2=["condorcet", "imposed", "without:condorcet", "baldwin", "join:runoff"]),
     7: dict(voters=440, blocs=110, candidates=10, rounds=7, q1=["irv", "without:irv", "coombs", "without:coombs", "join:coombs"],
             q2=["condorcet", "imposed", "baldwin", "without:baldwin", "join:irv"]),
+    8: dict(voters=450, blocs=90, candidates=5, wards=30, seats=9),
+    9: dict(voters=570, blocs=114, candidates=5, wards=38, seats=11),
+    10: dict(voters=780, blocs=156, candidates=5, wards=52, seats=15),
 }
 _OFFICE = ["Warden", "Speaker", "Harbour Reeve", "Archivist", "Tribune", "Steward"]
 _RULE = {
@@ -55,8 +66,87 @@ _RULE = {
 }
 
 
+def _draw_wards(rng, level):
+    row = LEVELS[level]
+    m, n, nw, k = row["candidates"], row["voters"], row["wards"], row["seats"]
+    data = {"level": level, "polity": words(rng, 1, 3)[0], "candidates": words(rng, m), "districts": words(rng, nw), "seats": k,
+            "size": [int(0.4 * n / k), int(2 * n / k)], "blocs": []}
+    cuts = [0] + sorted(rng.sample(range(1, n), row["blocs"] - 1)) + [n]
+    camps = [rng.sample(range(m), m) for _ in range(m)]
+    for i, (lo, hi) in enumerate(zip(cuts, cuts[1:])):
+        if i % (row["blocs"] // nw) == 0:  # a new ward, with leanings of its own
+            lean = [rng.choice([1, 1, 2, 6]) for _ in camps]
+        rank = list(rng.choices(camps, lean)[0])
+        for _ in range(rng.randint(0, 2)):
+            j = rng.randrange(m - 1)
+            rank[j], rank[j + 1] = rank[j + 1], rank[j]
+        data["blocs"].append({"district": i // (row["blocs"] // nw), "count": hi - lo, "rank": rank, "approve": 1})
+    usable = []
+    for x in rng.sample(range(m), m):  # the lists to ask about: the first two for which the question is neither settled at a glance nor open to a guess
+        seats, ways, valid, _ = _s_seats(data, x)
+        if 1 < seats < k and 50 * ways <= valid and _nudged(data, x) < seats:
+            usable.append(x)
+    if len(usable) < 2:
+        return None
+    data["for"] = usable[:2]
+    return data
+
+
+def _nudged(data, x):
+    """Seats for list x where the obvious method ends: constituencies of as equal numbers of wards as can be, then one
+    boundary moved by one ward at a time for as long as that wins x a seat. -1 where the even split breaks the bounds."""
+    win, nw, k = _s_wins(data, x), len(data["districts"]), data["seats"]
+    seats = lambda cuts: sum(win[a][b] if win[a][b] is not None else -nw for a, b in zip(cuts, cuts[1:]))
+    cuts = [round(i * nw / k) for i in range(k + 1)]
+    while True:
+        moves = [cuts[:i] + [c] + cuts[i + 1:] for i in range(1, k) for c in (cuts[i] - 1, cuts[i] + 1) if cuts[i - 1] < c < cuts[i + 1]]
+        best = max(moves, key=seats)
+        if seats(best) <= seats(cuts):
+            return max(seats(cuts), -1)
+        cuts = best
+
+
+def _s_wins(data, x):
+    """win[a][b]: 1 if list x takes the seat of a constituency made of wards a to b-1, 0 if another list does, None if
+    the constituency would be outside the bounds on its number of voters."""
+    nw, cands = len(data["districts"]), list(range(len(data["candidates"])))
+    win = [[None] * (nw + 1) for _ in range(nw)]
+    for a in range(nw):
+        prof = Counter()
+        for b in range(a + 1, nw + 1):
+            for bloc in data["blocs"]:
+                if bloc["district"] == b - 1:
+                    prof[tuple(bloc["rank"]), 1, 0] += bloc["count"]
+            if data["size"][0] <= sum(prof.values()) <= data["size"][1]:
+                win[a][b] = int(_s_irv(prof, cands, data)[0] == x)
+    return win
+
+
+def _s_seats(data, x):
+    """-> [most seats for list x, number of groupings that give them, number of groupings within the bounds, one best
+    grouping as the number of wards in each constituency]. best[b]: the same for the first b wards in the
+    constituencies made so far."""
+    win, nw = _s_wins(data, x), len(data["districts"])
+    best = {0: [0, 1, 1, []]}
+    for _ in range(data["seats"]):
+        new = {}
+        for a, (seats, ways, valid, sizes) in best.items():
+            for b in range(a + 1, nw + 1):
+                if win[a][b] is not None:
+                    old = new.setdefault(b, [-1, 0, 0, None])
+                    old[2] += valid
+                    if seats + win[a][b] > old[0]:
+                        old[:2], old[3] = [seats + win[a][b], 0], sizes + [b - a]
+                    if seats + win[a][b] == old[0]:
+                        old[1] += ways
+        best = new
+    return best.get(nw)
+
+
 def _draw(rng, level):
     row = LEVELS[level]
+    if "wards" in row:
+        return _draw_wards(rng, level)
     m, n = row["candidates"], row["voters"]
     data = {"level": level, "polity": words(rng, 1, 3)[0], "office": rng.choice(_OFFICE), "candidates": words(rng, m), "districts": words(rng, 4),
             "ask": [row["q1"], row["q2"]], "quota": rng.choice([40, 50, 60]), "minority": None, "blocs": []}
@@ -221,6 +311,8 @@ def _s_imposed(prof, cands, data):
 
 
 def solve(data):
+    if "seats" in data:
+        return [_s_seats(data, x)[0] for x in data["for"]]
     return _answers(data, _s_ballots, {"plurality": _s_plurality, "runoff": _s_runoff, "borda": _s_borda, "irv": _s_irv, "coombs": _s_coombs,
                                        "baldwin": _s_baldwin, "condorcet": _s_condorcet, "approval": _s_approval, "imposed": _s_imposed})
 
@@ -346,12 +438,67 @@ def _c_imposed(votes, cands, data):
             and all(r.index(b) < r.index(a) for r, _, _ in inner)]
 
 
+def _c_seats(data, x):
+    """-> [most seats for list x, number of groupings that give them]. one[a][b] is [seats, ways] for wards a to b-1 as
+    a single constituency (None where that is not allowed); two tables are combined into the table for the constituencies
+    of the first followed by those of the second, and the table for the stated number is built by repeated squaring."""
+    nw, cands = len(data["districts"]), list(range(len(data["candidates"])))
+    one = [[None] * (nw + 1) for _ in range(nw + 1)]
+    for a in range(nw):
+        votes = []
+        for b in range(a + 1, nw + 1):
+            votes += [(bloc["rank"], 1, 0) for bloc in data["blocs"] if bloc["district"] == b - 1 for _ in range(bloc["count"])]
+            if data["size"][0] <= len(votes) <= data["size"][1]:
+                one[a][b] = [1 if _c_irv(votes, cands, data)[0] == x else 0, 1]
+
+    def join(first, second):
+        out = [[None] * (nw + 1) for _ in range(nw + 1)]
+        for a in range(nw + 1):
+            for mid in range(a + 1, nw + 1):
+                if first[a][mid]:
+                    for b in range(mid + 1, nw + 1):
+                        if second[mid][b]:
+                            seats, ways = first[a][mid][0] + second[mid][b][0], first[a][mid][1] * second[mid][b][1]
+                            if out[a][b] is None or seats > out[a][b][0]:
+                                out[a][b] = [seats, 0]
+                            if seats == out[a][b][0]:
+                                out[a][b][1] += ways
+        return out
+
+    whole, power, k = None, one, data["seats"]
+    while k:
+        if k & 1:
+            whole = power if whole is None else join(whole, power)
+        power, k = join(power, power), k >> 1
+    return whole[0][nw]
+
+
 def check(data):
+    if "seats" in data:
+        return [_c_seats(data, x)[0] for x in data["for"]]
     return _answers(data, _c_ballots, {"plurality": _c_plurality, "runoff": _c_runoff, "borda": _c_borda, "irv": _c_irv, "coombs": _c_coombs,
                                        "baldwin": _c_baldwin, "condorcet": _c_condorcet, "approval": _c_approval, "imposed": _c_imposed})
 
 
 # ---- text ----
+
+def _render_wards(data):
+    names, wards = data["candidates"], data["districts"]
+    lines = [f"{data['polity']} elects a council of {data['seats']} members, one from each of {data['seats']} constituencies, and the boundaries are still to be drawn. "
+             f"Its {len(wards)} wards lie along the river in this order: {listing(wards)}. A constituency is a run of neighbouring wards; every ward belongs to "
+             f"exactly one constituency, and every constituency must have at least {data['size'][0]} and at most {data['size'][1]} voters. "
+             f"The same {len(names)} lists stand in every constituency, here in ballot-paper order: {listing(names)}. All {sum(b['count'] for b in data['blocs'])} "
+             "voters rank all the lists, and the ballots below are the ones they will cast whatever the boundaries.", "", "Rules.",
+             "- The seat of a constituency goes to the instant-runoff winner among the ballots of its wards: count every ballot for its highest-ranked list "
+             "still in the race. A list with more than half of all ballots of the constituency wins. Otherwise the list with the fewest ballots is eliminated "
+             "and the count is repeated.",
+             "- Ties: whenever lists are level on ballots, the one earlier in ballot-paper order is treated as ahead of the other "
+             "(so of two lists level for elimination, the later one is eliminated).", "",
+             "Ballots. Each line is a group of voters from one ward who cast identical ballots, best first:"]
+    for i, b in enumerate(data["blocs"], 1):
+        lines.append(f"{i}. {b['count']} voter{'s' if b['count'] > 1 else ''} from {wards[b['district']]}: " + " > ".join(names[c] for c in b["rank"]) + ".")
+    return "\n".join(lines)
+
 
 def render(data):
     names, kinds = data["candidates"], {u.split(":")[-1] for q in data["ask"] for u in q} | {u.split(":")[0] for q in data["ask"] for u in q}
@@ -407,6 +554,14 @@ def _unit(data, unit, value):
 def make(seed, level):
     data, answer, rejected = build("social_choice", seed, level, _draw, solve, check)
     questions = []
+    if "seats" in data:
+        for x, most in zip(data["for"], answer):
+            name = data["candidates"][x]
+            q = (f"Question. How should the wards be grouped into the {data['seats']} constituencies so that the {name} list wins as many seats as possible? "
+                 f"If several groupings give {name} equally many seats, any one of them is a full answer. Give the number of wards in each constituency, in order along the river.\n"
+                 "End with a last line in exactly this form: FINAL: [<wards in the first constituency>, <wards in the second>, ...]")
+            questions.append({"q": q, "answer": {"most": most, "win": _s_wins(data, x)}, "final": json.dumps(_s_seats(data, x)[3])})
+        return {"text": _render_wards(data), "questions": questions, "rejected": rejected, "data": data}
     for units, values in zip(data["ask"], answer):
         parts = [_unit(data, u, v) for u, v in zip(units, values)]
         text = "Question. Give: " + "; ".join(f"({chr(97 + i)}) {ask}" for i, (_, ask, _, _) in enumerate(parts)) + "."
@@ -418,7 +573,14 @@ def make(seed, level):
 
 
 def score(question, final):
-    """Fraction of the asked results that are exactly right; where the level's row says `whole`, 1 only when all are."""
+    """Fraction of the asked results that are exactly right; where the level's row says `whole`, 1 only when all are.
+    From level 8: 1 for any grouping within the rules that gives the list as many seats as the best one, 0 for any other."""
     o = obj(final)
+    if "win" in question["answer"]:
+        win = question["answer"]["win"]
+        if not isinstance(o, list) or not all(isinstance(size, int) and not isinstance(size, bool) and size > 0 for size in o) or sum(o) != len(win):
+            return 0.0
+        seats = [win[sum(o[:i])][sum(o[:i + 1])] for i in range(len(o))]
+        return float(None not in seats and sum(seats) == question["answer"]["most"])
     units = [same(get(o, key), want) for key, want in question["answer"].items()]
     return float(all(units)) if question["whole"] else fraction(units)
