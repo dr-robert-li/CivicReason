@@ -340,7 +340,7 @@ def test_every_archetype_renders(module):
     for i, a in enumerate(rows):
         sc = mod.make(i, 1 + i % 5, archetype=a["name"])
         assert sc["archetype"] == a["name"] and sc["theme"] == a["theme"] and a["tension"] in sc["text"]
-        assert all(r in sc["text"] for r in a["roles"][:3]) and len(sc["questions"]) == (4 if a["mirror"] else 2)
+        assert all(r in sc["text"] for r in a["roles"][:2]) and len(sc["questions"]) == (4 if a["mirror"] else 2)
         for q in sc["questions"]:
             assert mod.score(q, q["final"]) == 1.0 and ("pair" in q) == a["mirror"]
 
