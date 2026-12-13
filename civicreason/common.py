@@ -48,11 +48,12 @@ def listing(parts, joiner="and"):
 def build(module, seed, level, draw, solve, check, tries=500):
     """Draw until the solver and the independent checker give the same answer -> (data, answer, rejected counts).
 
-    draw(rng, level) returns the scenario data, or None for a draw it cannot use. solve and check return the
-    answer, or None when an answer that must be unique is not. `disagree` counts draws where the two computed
-    different answers; it is expected to stay 0 and the tests assert that it does.
+    draw(rng, level) returns the scenario data, or None for a draw it will not use (too easy for the level's own
+    rule, or open to a guess). solve and check return the answer, or None when an answer that must be unique is
+    not. Those draws are counted as `unusable`. `disagree` counts draws where the two computed different
+    answers; it is expected to stay 0 and the tests assert that it does.
     """
-    rejected = {"not_unique": 0, "disagree": 0}
+    rejected = {"unusable": 0, "disagree": 0}
     for attempt in range(tries):
         data = draw(rng_for(module, level, seed, attempt), level)
         a = b = None
@@ -60,7 +61,7 @@ def build(module, seed, level, draw, solve, check, tries=500):
             a, b = solve(data), check(data)
             if a is not None and a == b:
                 return data, a, rejected
-        rejected["not_unique" if a is None and b is None else "disagree"] += 1
+        rejected["unusable" if a is None and b is None else "disagree"] += 1
     raise RuntimeError(f"{module} level {level} seed {seed}: no usable scenario in {tries} draws")
 
 
@@ -116,3 +117,25 @@ def named(x, name, value, tol=0):
 def fraction(units):
     units = list(units)
     return sum(bool(u) for u in units) / len(units)
+
+
+def same(x, key, tol=0):
+    """Does a parsed answer match the expected structure? Strings match as names, numbers within tol, lists in
+    order, dicts by key; {"anyorder": [...]} matches a list with the same members in any order."""
+    if isinstance(key, dict) and "anyorder" in key:
+        members = key["anyorder"]
+        return isinstance(x, list) and len(x) == len(members) and all(any(same(i, m, tol) for i in x) for m in members)
+    if isinstance(key, dict):
+        return isinstance(x, dict) and len(x) == len(key) and all(same(get(x, k), v, tol) for k, v in key.items())
+    if isinstance(key, list):
+        return isinstance(x, list) and len(x) == len(key) and all(same(i, k, tol) for i, k in zip(x, key))
+    if key is None:
+        return x is None
+    return same_name(x, key) if isinstance(key, str) else same_num(x, key, tol)
+
+
+def plain(key):
+    """An expected structure as the JSON a fully correct answer would give."""
+    if isinstance(key, dict):
+        return plain(key["anyorder"]) if "anyorder" in key else {k: plain(v) for k, v in key.items()}
+    return [plain(v) for v in key] if isinstance(key, list) else key
