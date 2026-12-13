@@ -27,7 +27,7 @@ later, no packages.
 Foundations has eight modules and Dilemmas has thirteen question types, each at five levels of difficulty.
 Level 1 is small and simple. Level 5 is hard because many rules, exceptions and trade-offs interact. In
 Foundations the top two levels are also long (120 and 240 stakeholders): the longest prompt is about 17,000
-tokens. No Dilemmas prompt is over about 1,200. With the present settings a model answers 420 scored questions
+tokens. The longest Dilemmas prompt is about 2,900. With the present settings a model answers 420 scored questions
 in 492 requests.
 
 ## The Dilemmas tier
@@ -36,14 +36,14 @@ The thirteen question types:
 
 | Question type | What is asked |
 |---|---|
-| tradeoff | propose a package of lever settings that breaks no hard limit and that no other package beats |
+| tradeoff | propose a package of lever settings that breaks no hard limit and that no other package beats on the worst-placed position and the sum together |
 | knot | get a reform past veto holders by trades across levers, side-payments and the order of steps |
 | impossible | say whether every demand can be met, and if not name a smallest set of demands that cannot |
 | principles | what majority, the worst-off, the total and further named principles each select |
 | overtime | follow stated feedback rules for several rounds and say which policy ends best |
 | robust | which plan the worst case, regret and a weighted sum each select when reactions are uncertain |
 | play | every outcome that holds when each party chooses for itself, and what would make cooperation hold |
-| stability | whether a settlement holds against parties and groups that can walk away, and the cheapest repair |
+| stability | whether a settlement holds against parties and groups that can walk away, who shows it and by how much, and the cheapest repair |
 | credibility | what happens to an agreement nobody is bound to, and which commitment device restores it |
 | agenda | what a voting agenda adopts, whether any option beats all others, and who gains by misreporting |
 | incentives | what each payment scheme yields when those paid choose what suits them, and which schemes are gamed |
@@ -56,10 +56,23 @@ environment, technology, globalisation, society and governance, global commons, 
 state capacity, information, demography, rules about rules, development, and justice and redress. The table is
 data, not code. It names no real country, people, person or event, and every name in a scenario is invented.
 
+Every scenario opens with a paragraph that says what is at stake, how it came about and why it is hard. Each
+party then has a line with its role, what it wants and what it fears, and each lever a line saying what it does
+and, in the question types where levers move the parties' positions, whom it helps and whom it hurts in this
+instance. The phrases come from the archetype table and never say who gains;
+every sentence that names a direction is written from the drawn numbers and checked against them by the tests.
+The figures are the only facts: the words set the scene and never carry an answer.
+
+Levels 1 to 3 are small (2 to 6 parties). Levels 4 and 5 are large in every question type: at level 5 a
+scenario has up to 14 parties, 7 levers, 14 listed groups, 18 states of the world or 24 rounds, and its prompt
+runs to about 1,300 to 3,000 tokens.
+
 Three things to know when reading Dilemmas results:
 
 - Any valid answer scores in full. A proposed package, route or set of top-ups is run through the scenario's own
-  rules; it is not compared with one stored answer.
+  rules; it is not compared with one stored answer. A proposal that passes but is not a full answer earns partial
+  credit only for what it adds over a stated reference: the average passing package, or what taking the
+  best-looking step at a time would cost.
 - Where the answer depends on what one values, the question asks what each named principle or test selects. The
   benchmark never scores a view of what is right.
 - Contested scenarios are asked twice, with the two sides exchanged. The item gets the lower of the two scores.
@@ -155,7 +168,10 @@ python -m civicreason.score --baselines
 
 This prints what answering without reasoning scores on every Dilemmas question type and level: doing nothing,
 answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
-model's Dilemmas scores against these. The step-by-step baseline is high on `tradeoff` and `stability`.
+model's Dilemmas scores against these. Over 50 seeds they average 1.4, 1.9 and 4.5 out of 100. The tests
+keep doing nothing at or below about 10 on every cell, a random answer at or below about 10 on every question,
+and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios are generated so
+that it stops short of a full answer.
 
 ## Read the output
 
