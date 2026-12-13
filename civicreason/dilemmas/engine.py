@@ -188,7 +188,7 @@ def greedy(w, goal=None):
 # ---- text ----
 
 def signed(x):
-    return f"+{x}" if x > 0 else f"−{-x}"
+    return f"+{x}" if x > 0 else f"−{-x}" if x < 0 else "0"
 
 
 def intro(w, positions=True):
