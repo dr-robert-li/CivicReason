@@ -374,6 +374,23 @@ def test_aggregation_search_on_reduced_copies():
                 assert listed == aggregation._s_largest(ps, 10, fixed) == aggregation._c_largest(ps, 10, fixed, span), (level, seed, fixed)
 
 
+def test_political_economy_search_on_reduced_copies():
+    """Levels 8 to 10 have too many assignments of packages to districts to list. On copies cut down to the first five
+    districts, the solver's matching of two halves and the checker's pass both give what listing every assignment gives."""
+    import itertools
+    from civicreason.modules import political_economy as pe
+    for level in (8, 9, 10):
+        for seed in range(5):
+            data = _scenario("political_economy", level, seed)["data"]
+            small = dict(data, districts=data["districts"][:5], groups=[g for g in data["groups"] if g["district"] < 5])
+            need, bal = pe._s_tables(small)
+            totals = [[sum(t[d][j] for d, j in enumerate(picks)) for t in (need, bal)] for picks in itertools.product(range(len(data["packages"])), repeat=5)]
+            for floor in (min(b for _, b in totals), sorted(b for _, b in totals)[len(totals) // 2], max(b for _, b in totals)):
+                listed = min(([n, -b] for n, b in totals if b >= floor))
+                listed = [listed[0], -listed[1]]
+                assert listed == pe._s_assign(small, [floor])[0][0] == pe._c_assign(small, floor)[0], (level, seed, floor)
+
+
 def test_fidelity_guess_rate():
     """Listing everything scores 0, and a random set of statement numbers scores under 5 percent on average."""
     if "fidelity" not in MODULES:
@@ -522,7 +539,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 153, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 156, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
