@@ -13,15 +13,23 @@ from civicreason.common import build, fraction, get, listing, obj, plain, same, 
 # counts, so the work is in the rules, not in tallying). depth: candidates, and which rules are asked: rounds of
 # elimination, head-to-head cycles, results imposed on a district, a withdrawal, voters joining. `rounds` is the
 # least number of instant-runoff eliminations a draw must need (a race decided at once is not used at that level).
-# Units: plurality, runoff, borda, irv, condorcet, approval, imposed, without:<rule>, join:<rule> (runoff or irv).
+# Units: plurality, runoff, borda, irv, coombs, baldwin, condorcet, approval, imposed, without:<rule>,
+# join:<rule> (runoff, irv or coombs; one per question).
 # The two hardest levels are long as well as deep: 120 and 240 voters, in more groups of the same small size.
 # whole: the item counts only when every asked result is right (level 1, where one result alone is one of a few).
+# Levels 6 and 7 add two counts that run in rounds, each round depending on the one before: Coombs (elimination by
+# last places) and Borda elimination (the points are counted afresh after each elimination), with more candidates,
+# so more head-to-head contests and more rounds, each also asked after a withdrawal.
 LEVELS = {
     1: dict(voters=7, blocs=4, candidates=3, rounds=0, q1=["plurality", "borda"], q2=["condorcet", "runoff"], whole=True),
     2: dict(voters=21, blocs=6, candidates=4, rounds=1, q1=["plurality", "runoff", "borda"], q2=["condorcet", "approval"]),
     3: dict(voters=60, blocs=9, candidates=5, rounds=2, q1=["plurality", "runoff", "irv"], q2=["condorcet", "approval", "imposed"]),
     4: dict(voters=120, blocs=24, candidates=6, rounds=3, q1=["irv", "borda", "without:irv"], q2=["condorcet", "imposed", "join:runoff"]),
     5: dict(voters=240, blocs=60, candidates=7, rounds=4, q1=["irv", "without:irv", "join:irv"], q2=["condorcet", "imposed", "without:condorcet", "join:runoff"]),
+    6: dict(voters=360, blocs=90, candidates=9, rounds=6, q1=["irv", "without:irv", "join:irv", "coombs", "without:coombs"],
+            q2=["condorcet", "imposed", "without:condorcet", "baldwin", "join:runoff"]),
+    7: dict(voters=440, blocs=110, candidates=10, rounds=7, q1=["irv", "without:irv", "coombs", "without:coombs", "join:coombs"],
+            q2=["condorcet", "imposed", "baldwin", "without:baldwin", "join:irv"]),
 }
 _OFFICE = ["Warden", "Speaker", "Harbour Reeve", "Archivist", "Tribune", "Steward"]
 _RULE = {
@@ -32,6 +40,11 @@ _RULE = {
              "to 0 for its last; the candidate with the most points wins.",
     "irv": "Instant runoff: count every ballot for its highest-ranked candidate still in the race. A candidate with more than half of all "
            "ballots wins. Otherwise the candidate with the fewest ballots is eliminated and the count is repeated.",
+    "coombs": "Coombs count: count every ballot for its highest-ranked candidate still in the race. A candidate with more than half of all "
+              "ballots wins. Otherwise the candidate whom the most ballots rank last among those still in the race is eliminated and the count is repeated.",
+    "baldwin": "Borda elimination: every ballot gives points among the candidates still in the race (with k of them left, k-1 points to the one it "
+               "ranks highest of them, down to 0 for the one it ranks lowest). The candidate with the fewest points is eliminated and the points are "
+               "counted afresh among the rest, until one candidate is left, who wins.",
     "condorcet": "Head-to-head: X beats Y when strictly more voters rank X above Y than rank Y above X; a level contest is won by neither. "
                  "A Condorcet winner beats every other candidate head-to-head; there may be none.",
     "approval": "Approval: each voter approves the stated number of candidates from the top of their ballot; the candidate with the most "
@@ -162,6 +175,29 @@ def _s_irv(prof, cands, data):
         gone.append(loser)
 
 
+def _s_coombs(prof, cands, data):
+    live, gone, total = list(cands), [], sum(prof.values())
+    while True:
+        f = _s_firsts(prof, live)
+        w = _lead(f, live)
+        if 2 * f[w] > total:
+            return [w, f[w], gone]
+        last = _s_firsts(Counter({(rank[::-1], k, d): n for (rank, k, d), n in prof.items()}), live)
+        loser = max(live, key=lambda c: (last[c], c))
+        live.remove(loser)
+        gone.append(loser)
+
+
+def _s_baldwin(prof, cands, data):
+    pair, live, gone = _s_pairs(prof, cands), list(cands), []
+    while len(live) > 1:  # points among the live candidates are sums of head-to-head counts
+        pts = {a: sum(pair[a][b] for b in live if b != a) for a in live}
+        loser = max(live, key=lambda c: (-pts[c], c))
+        live.remove(loser)
+        gone.append(loser)
+    return [live[0], pts[live[0]], gone]
+
+
 def _s_condorcet(prof, cands, data):
     pair = _s_pairs(prof, cands)
     wins = [sum(pair[a][b] > pair[b][a] for b in cands if b != a) for a in cands]
@@ -185,8 +221,8 @@ def _s_imposed(prof, cands, data):
 
 
 def solve(data):
-    return _answers(data, _s_ballots, {"plurality": _s_plurality, "runoff": _s_runoff, "borda": _s_borda, "irv": _s_irv,
-                                       "condorcet": _s_condorcet, "approval": _s_approval, "imposed": _s_imposed})
+    return _answers(data, _s_ballots, {"plurality": _s_plurality, "runoff": _s_runoff, "borda": _s_borda, "irv": _s_irv, "coombs": _s_coombs,
+                                       "baldwin": _s_baldwin, "condorcet": _s_condorcet, "approval": _s_approval, "imposed": _s_imposed})
 
 
 # ---- checker: one ballot per voter, counted directly ----
@@ -254,6 +290,44 @@ def _c_irv(votes, cands, data):
         gone.append(low)
 
 
+def _c_coombs(votes, cands, data):
+    gone = []
+    while True:
+        live = [c for c in cands if c not in gone]
+        top, bottom = dict.fromkeys(live, 0), dict.fromkeys(live, 0)
+        for r, _, _ in votes:
+            left = [c for c in r if c not in gone]
+            top[left[0]] += 1
+            bottom[left[-1]] += 1
+        w = _most(top, live)
+        if top[w] * 2 > len(votes):
+            return [w, top[w], gone]
+        worst = live[0]
+        for c in live[1:]:
+            if bottom[c] >= bottom[worst]:
+                worst = c
+        gone.append(worst)
+
+
+def _c_baldwin(votes, cands, data):
+    gone = []
+    while True:
+        live = [c for c in cands if c not in gone]
+        pts = dict.fromkeys(live, 0)
+        for r, _, _ in votes:
+            left = [c for c in r if c not in gone]
+            for place, c in enumerate(left):
+                pts[c] += len(left) - 1 - place
+        low = live[0]
+        for c in live[1:]:
+            if pts[c] <= pts[low]:
+                low = c
+        gone.append(low)
+        if len(live) == 2:
+            w = live[0] if low == live[1] else live[1]
+            return [w, pts[w], gone]
+
+
 def _c_condorcet(votes, cands, data):
     wins = [sum(_prefer(votes, a, b) > _prefer(votes, b, a) for b in cands if b != a) for a in cands]
     top = [a for a, w in zip(cands, wins) if w == len(cands) - 1]
@@ -273,8 +347,8 @@ def _c_imposed(votes, cands, data):
 
 
 def check(data):
-    return _answers(data, _c_ballots, {"plurality": _c_plurality, "runoff": _c_runoff, "borda": _c_borda, "irv": _c_irv,
-                                       "condorcet": _c_condorcet, "approval": _c_approval, "imposed": _c_imposed})
+    return _answers(data, _c_ballots, {"plurality": _c_plurality, "runoff": _c_runoff, "borda": _c_borda, "irv": _c_irv, "coombs": _c_coombs,
+                                       "baldwin": _c_baldwin, "condorcet": _c_condorcet, "approval": _c_approval, "imposed": _c_imposed})
 
 
 # ---- text ----
@@ -303,7 +377,7 @@ def _unit(data, unit, value):
     if kind == "join":
         j = data["join"]
         ask = (f"the smallest number of extra voters, all casting the ballot {' > '.join(names[c] for c in j['rank'])}, that makes {names[j['cand']]} "
-               f"the {'instant-runoff' if rule == 'irv' else rule} winner (0 if {names[j['cand']]} wins already)")
+               f"the {dict(irv='instant-runoff', coombs='Coombs').get(rule, rule)} winner (0 if {names[j['cand']]} wins already)")
         return "join", ask, "<integer>", value
     if base == "imposed":
         ask, form = f"every head-to-head result imposed on the {data['districts'][data['minority']]} district", '[["<winner>", "<loser>"], ...]'
@@ -315,9 +389,11 @@ def _unit(data, unit, value):
     elif base == "approval":
         ask, form = "the approval winner, their approvals, and every endorsed candidate", '["<name>", <approvals>, ["<endorsed>", ...]]'
         want = [names[value[0]], value[1], {"anyorder": [names[c] for c in value[2]]}]
-    elif base == "irv":
-        ask = "the instant-runoff winner, their ballots in the deciding count, and the candidates eliminated before it, in order"
+    elif base in ("irv", "coombs", "baldwin"):
+        ask = f"the {'instant-runoff' if base == 'irv' else 'Coombs'} winner, their ballots in the deciding count, and the candidates eliminated before it, in order"
         form = '["<name>", <ballots>, ["<first eliminated>", ...]]'
+        if base == "baldwin":
+            ask, form = "the Borda-elimination winner, their points in the last count, and the candidates eliminated, in order", form.replace("ballots", "points")
         want = [names[value[0]], value[1], [names[c] for c in value[2]]]
     else:
         what = {"plurality": "first preferences", "runoff": "second-round votes", "borda": "points"}[base]
