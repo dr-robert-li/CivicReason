@@ -460,6 +460,7 @@ def main(argv=None):
     ap.add_argument("--max-cost", type=float, metavar="USD", help="stop, resumably, once the cost the endpoint reports for this file reaches this")
     ap.add_argument("--batch", action="store_true", help="use the asynchronous batch endpoint ({base}/batches) instead of one request at a time")
     ap.add_argument("--batch-chunk", type=int, default=20, metavar="N", help="items per batch; the cost cap is checked between batches (default 20)")
+    ap.add_argument("--batch-parallel", type=int, default=1, metavar="N", help="batches in flight at once; with --max-cost the first goes alone, then as many as the measured cost allows (default 1)")
     ap.add_argument("--batch-poll", type=float, default=60, metavar="SECONDS", help="seconds between checks of a batch (default 60)")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--sizes", action="store_true")
@@ -490,12 +491,13 @@ def main(argv=None):
     if args.batch:
         from civicreason import batch
         n = batch.run_batch(its, args.url, args.model, args.out, extra=extra, api_key=key, chunk=args.batch_chunk,
-                            max_cost=args.max_cost, poll=args.batch_poll)
+                            max_cost=args.max_cost, poll=args.batch_poll, parallel=args.batch_parallel)
     else:
         n = run(its, args.url, args.model, args.out, extra=extra, api_key=key, timeout=args.timeout, max_cost=args.max_cost)
-    rows = score.load(args.out)
+    rows = score.load(args.out) if Path(args.out).exists() else {}
     print(f"{n} rows written in this run; {len(rows)} of {len(its)} requests on record in {args.out}")
-    print(score.render(*score.rank({Path(args.out).stem: rows})))
+    if rows:
+        print(score.render(*score.rank({Path(args.out).stem: rows})))
 
 
 if __name__ == "__main__":
