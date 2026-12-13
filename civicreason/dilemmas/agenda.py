@@ -1,0 +1,193 @@
+"""agenda: blocs with fixed rankings, where the result depends on the procedure and on who sets it.
+
+First answer: how each option fares in pairwise votes, whether any option beats every other (often none does),
+and what a stated agenda of votes adopts; at depth the blocs vote with foresight. Second answer: the winner
+under a counting rule, and every bloc that could get something it truly ranks higher by misreporting.
+Solver: a table of pairwise margins, the survivor rule for foresight, and a constructive test for misreports.
+Checker: ballots counted bloc by bloc, the tree of votes played out, and every possible misreport tried.
+"""
+import itertools
+import json
+import sys
+
+from civicreason.common import fraction, get, obj, same, same_name, same_set
+from civicreason.dilemmas import engine
+
+NAME = "agenda"
+# One row per level. size: n blocs. depth: m options, whether the blocs vote with foresight, the counting rule
+# of the second question, and the share of scenarios in which no option beats every other.
+LEVELS = {
+    1: dict(n=3, m=3, foresight=False, rule="plurality", cycle=0.3),
+    2: dict(n=4, m=3, foresight=False, rule="plurality", cycle=0.3),
+    3: dict(n=5, m=4, foresight=False, rule="points", cycle=0.6),
+    4: dict(n=6, m=4, foresight=True, rule="points", cycle=0.6),
+    5: dict(n=8, m=5, foresight=True, rule="points", cycle=0.7),
+}
+_RULE = {"plurality": "each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins",
+         "points": "each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the "
+                   "reported ranking; the option with the most points wins"}
+
+
+def draw(rng, level, arch):
+    row = LEVELS[level]
+    n, m = row["n"], row["m"]
+    w = engine.frame(rng, arch, n, m)
+    seats = [rng.randint(1, 9) for _ in range(n)]
+    seats[0] += 1 - sum(seats) % 2  # an odd total: no pairwise vote is tied
+    if max(seats) * 2 > sum(seats):
+        return None  # no bloc decides alone
+    w.update(seats=seats, ranks=[rng.sample(range(m), m) for _ in range(n)], order=rng.sample(range(m), m), foresight=row["foresight"], rule=row["rule"])
+    s = solve(w)
+    if (s["top"] is None) != (arch["lot"] < row["cycle"]) or (not s["gainers"] and rng.random() < 0.9) or len(s["gainers"]) == n:
+        return None
+    if s["top"] is None and row["foresight"] and s["adopted"] == _s_adopted(w, _margins(w), False):
+        return None  # where foresight is asked for, it changes what is adopted
+    return w
+
+
+def _margins(w):
+    """beats[x][y]: seats ranking x above y minus seats ranking y above x."""
+    m = len(w["levers"])
+    place = [{o: i for i, o in enumerate(r)} for r in w["ranks"]]
+    return [[sum(s if p[x] < p[y] else -s for s, p in zip(w["seats"], place)) if x != y else 0 for y in range(m)] for x in range(m)]
+
+
+def _s_adopted(w, beats, foresight):
+    order = w["order"]
+    if not foresight:
+        alive = order[0]
+        for x in order[1:]:
+            alive = x if beats[x][alive] > 0 else alive
+        return alive
+    stand = [order[-1]]  # what each later stage would end in; an option survives only if it beats all of these
+    for x in reversed(order[:-1]):
+        stand.append(x if all(beats[x][z] > 0 for z in set(stand)) else stand[-1])
+    return stand[-1]
+
+
+def _tally(w, ranks):
+    """Winner under the counting rule from reported rankings; ties go to the option listed first."""
+    m = len(w["levers"])
+    pts = [0] * m
+    for s, r in zip(w["seats"], ranks):
+        for i, o in enumerate(r):
+            pts[o] += s * (m - 1 - i) if w["rule"] == "points" else s * (i == 0)
+    return pts.index(max(pts)), pts
+
+
+def _s_gains(w, b, winner):
+    """Can bloc b, alone, bring about an option it ranks above the winner?"""
+    m, s, mine = len(w["levers"]), w["seats"][b], w["ranks"][b]
+    _, rest = _tally(w, w["ranks"][:b] + [[]] + w["ranks"][b + 1:])  # the other blocs' count
+    ahead = lambda x, px, o, po: px > po or (px == po and x < o)
+    for x in mine[:mine.index(winner)]:
+        if w["rule"] == "plurality":
+            if all(ahead(x, rest[x] + s, o, rest[o]) for o in range(m) if o != x):
+                return True
+            continue
+        mark, left = rest[x] + s * (m - 1), [o for o in range(m) if o != x]
+        for p in range(m - 2, -1, -1):  # hand out the next most points to anyone who stays behind x with them
+            fit = next((o for o in left if ahead(x, mark, o, rest[o] + s * p)), None)
+            if fit is None:
+                break
+            left.remove(fit)
+        if not left:
+            return True
+    return False
+
+
+def solve(w):
+    beats, m = _margins(w), len(w["levers"])
+    wins = [sum(v > 0 for v in row) for row in beats]
+    winner, _ = _tally(w, w["ranks"])
+    return {"wins": wins, "top": wins.index(m - 1) if m - 1 in wins else None, "adopted": _s_adopted(w, beats, w["foresight"]),
+            "winner": winner, "gainers": [b for b in range(len(w["actors"])) if _s_gains(w, b, winner)]}
+
+
+def _c_vote(w, x, y, by=None):
+    """Which of x and y has more seats behind it, each bloc backing the one it ranks higher (or, with `by`, the
+    one whose consequence by[...] it ranks higher)."""
+    by = by or {x: x, y: y}
+    if by[x] == by[y]:
+        return x
+    for_x = sum(s for s, r in zip(w["seats"], w["ranks"]) if r.index(by[x]) < r.index(by[y]))
+    return x if for_x > sum(w["seats"]) - for_x else y
+
+
+def _c_end(w, alive, i):
+    """What is finally adopted if `alive` has come through the votes before stage i."""
+    if i == len(w["order"]):
+        return alive
+    x = w["order"][i]
+    if not w["foresight"]:
+        return _c_end(w, _c_vote(w, alive, x), i + 1)
+    ends = {alive: _c_end(w, alive, i + 1), x: _c_end(w, x, i + 1)}
+    return ends[_c_vote(w, alive, x, ends)]
+
+
+def check(w):
+    m, n = len(w["levers"]), len(w["actors"])
+    wins = [sum(_c_vote(w, x, y) == x for y in range(m) if y != x) for x in range(m)]
+    top = [x for x in range(m) if all(_c_vote(w, x, y) == x for y in range(m) if y != x)]
+    winner, _ = _tally(w, w["ranks"])
+    gainers = []
+    for b in range(n):
+        ends = {_tally(w, w["ranks"][:b] + [list(r)] + w["ranks"][b + 1:])[0] for r in itertools.permutations(range(m))}
+        if any(w["ranks"][b].index(o) < w["ranks"][b].index(winner) for o in ends):
+            gainers.append(b)
+    return {"wins": wins, "top": top[0] if top else None, "adopted": _c_end(w, w["order"][0], 1), "winner": winner, "gainers": gainers}
+
+
+def render(w):
+    L, names = engine.LETTERS, [a["name"] for a in w["actors"]]
+    lines = engine.intro(w, positions=False)
+    lines += ["", "The parties sit in an assembly as blocs; each bloc votes as one, with all its seats. Seats: " + ", ".join(f"{x} {s}" for x, s in zip(names, w["seats"])) + ".",
+              "", "The options before the assembly, of which exactly one will be adopted:"]
+    lines += [f"{L[o]}. {name[0].upper() + name[1:]}." for o, name in enumerate(w["levers"])]
+    lines += ["", "How each bloc ranks the options, best first:"] + [f"- {x}: " + ", ".join(L[o] for o in r) for x, r in zip(names, w["ranks"])]
+    order = [L[o] for o in w["order"]]
+    lines += ["", "A pairwise vote is a vote between two options: the one with more seats behind it wins.",
+              "", f"The agenda. {order[0]} is first put against {order[1]}; " + "; ".join(f"the winner is then put against {o}" for o in order[2:])
+              + ("; " if order[2:] else "") + "the winner of the last vote is adopted."]
+    lines.append("In every vote each bloc backs whichever of the two leads, through the votes still to come, to the final result it ranks higher, knowing that "
+                 "all blocs will vote this way in every later vote." if w["foresight"] else "In every vote each bloc backs whichever of the two it ranks higher.")
+    return "\n".join(lines)
+
+
+def questions(w, ans):
+    L, names = engine.LETTERS, [a["name"] for a in w["actors"]]
+    letters = list(L[:len(w["levers"])])
+    q1 = ("Question. (a) For each option, how many of the other options does it beat in a pairwise vote in which each bloc backs the one it ranks higher? "
+          "(b) Which option beats every other option in such votes, if any? (c) Which option is adopted under the agenda?\n"
+          'End with a last line in exactly this form: FINAL: {"wins": {' + ", ".join(f'"{x}": <number>' for x in letters)
+          + '}, "beats_all": "<option letter, or none>", "adopted": "<option letter>"}')
+    q2 = (f"Question. Set the agenda aside. The assembly decides by this rule instead: {_RULE[w['rule']]}; a tie goes to the option listed first. "
+          "(a) Which option wins if every bloc reports its true ranking? (b) Which blocs could, each acting alone while all the others report their true "
+          "rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.\n"
+          'End with a last line in exactly this form: FINAL: {"winner": "<option letter>", "gainers": ["<bloc>", ...]}')
+    a1 = {"wins": dict(zip(letters, ans["wins"])), "beats_all": "none" if ans["top"] is None else L[ans["top"]], "adopted": L[ans["adopted"]]}
+    a2 = {"winner": L[ans["winner"]], "gainers": [names[b] for b in ans["gainers"]]}
+    return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": names}]
+
+
+def score(question, final):
+    """First question: fraction of its three parts right (all the pairwise counts make one part). Second: half for
+    the winner, half for exactly the right set of blocs."""
+    o, a = obj(final), question["answer"]
+    if "wins" in a:
+        return fraction(same(get(o, k), v) for k, v in a.items())
+    return fraction([same_name(get(o, "winner"), a["winner"]), same_set(get(o, "gainers"), a["gainers"])])
+
+
+def baseline(q, kind, rng):
+    a = q["answer"]
+    if "wins" in a or kind == "greedy":
+        return None
+    return {"winner": rng.choice(q["names"]) if kind == "random" else "A", "gainers": rng.sample(q["names"], rng.randint(0, len(q["names"]))) if kind == "random" else []}
+
+
+def make(seed, level, archetype=None):
+    return engine.make(sys.modules[__name__], seed, level, archetype)
+
+
+canon = engine.canon
