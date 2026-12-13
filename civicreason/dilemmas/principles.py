@@ -20,8 +20,8 @@ LEVELS = {
     1: dict(n=3, k=2, settings=1, touch=2, links=0, plans=3, rules=_BASE, differ=2),
     2: dict(n=4, k=3, settings=2, touch=2, links=0, plans=3, rules=_BASE, differ=2),
     3: dict(n=6, k=3, settings=2, touch=3, links=1, plans=4, rules=_BASE + ["pairwise"], differ=3),
-    4: dict(n=8, k=4, settings=2, touch=3, links=2, plans=5, rules=_BASE + ["pairwise", "limited_loss"], differ=3),
-    5: dict(n=10, k=5, settings=2, touch=4, links=3, plans=5, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=3),
+    4: dict(n=10, k=5, settings=2, touch=4, links=4, plans=6, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=3),
+    5: dict(n=14, k=7, settings=3, touch=5, links=8, plans=8, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4),
 }
 _RULES = {
     "majority": ("Each member backs the plan under which its own party stands highest; members of a party with two or more equal-best plans back none. "
