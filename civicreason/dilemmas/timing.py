@@ -5,13 +5,14 @@ changed. First answer: the weighted sum each option reaches when played as well 
 option by weighted sum, and the best by its guaranteed (lowest) result, which is often a different one. Which
 option is best is spread evenly over the options, so "wait for the facts" is right only some of the time.
 Solver: backward from the last news, one set of still-possible states at a time. Checker: every complete plan
-of an option (a choice for each thing that might be learned), tried state by state.
+of the choices an option makes before the true state is known (a choice for each thing that might be learned),
+tried state by state, with every choice that is made once the state is known tried in that state.
 """
 import itertools
 import json
 import sys
 
-from civicreason.common import fraction, get, named, obj, same_name, same_num
+from civicreason.common import fraction, get, named, obj, same_num
 from civicreason.dilemmas import engine
 
 NAME = "timing"
@@ -21,8 +22,8 @@ LEVELS = {
     1: dict(states=2, k=2, rounds=1, groups=0, switches=1),
     2: dict(states=3, k=2, rounds=1, groups=0, switches=1),
     3: dict(states=4, k=3, rounds=2, groups=2, switches=1),
-    4: dict(states=5, k=3, rounds=2, groups=2, switches=1),
-    5: dict(states=5, k=3, rounds=2, groups=3, switches=2),
+    4: dict(states=6, k=4, rounds=2, groups=3, switches=2),
+    5: dict(states=9, k=5, rounds=2, groups=4, switches=2),
 }
 
 
@@ -42,7 +43,7 @@ def draw(rng, level, arch):
         groups = [sorted(order[sum(sizes[:i]):sum(sizes[:i + 1])]) for i in range(len(sizes))]
     first = rng.randint(1, 4)
     undo = rng.randint(1, 4)
-    w.update(weights=_split(rng, 10, n), value=[[rng.randint(0, 20) for _ in range(n)] for _ in range(k)], groups=sorted(groups),
+    w.update(weights=_split(rng, 10 if n < 8 else 20, n), value=[[rng.randint(0, 20) for _ in range(n)] for _ in range(k)], groups=sorted(groups),
              delay=[0, first, first + rng.randint(2, 5)], premium=rng.randint(1, 3), undo=[undo, undo + rng.randint(1, 3)], switches=row["switches"],
              options=[{"name": "now", "t": 0}] + [{"name": "wait" if row["rounds"] == 1 else f"wait_{t}", "t": t} for t in range(1, row["rounds"] + 1)]
              + [{"name": "flexible"}])
@@ -82,24 +83,27 @@ def solve(w):
 
 
 def _c_results(w, opt):
-    """For every complete plan of an option, its result in each state."""
-    n, measures = len(w["weights"]), range(len(w["value"]))
-    if "t" in opt:
-        sets = _sets(w, opt["t"])
-        for plan in itertools.product(measures, repeat=len(sets)):
-            yield [w["value"][plan[i]][s] - w["delay"][opt["t"]] for s in range(n) for i, known in enumerate(sets) if s in known]
-        return
-    group = [next(i for i, g in enumerate(w["groups"]) if s in g) for s in range(n)]
-    lasts = list(itertools.product(measures, repeat=n)) if w["switches"] == 2 else [None]
-    for start in measures:
-        for mid in itertools.product(measures, repeat=len(w["groups"])):
-            for last in lasts:
-                out = []
-                for s in range(n):
-                    m1 = mid[group[s]]
-                    m2 = last[s] if last else m1
-                    out.append(w["value"][m2][s] - w["premium"] - w["undo"][0] * (m1 != start) - w["undo"][1] * (m2 != m1))
-                yield out
+    """For every plan of the choices made before the true state is known (one choice for each thing that might be
+    learned), its result in each state. A choice made once the true state is known touches that state alone, so
+    every measure is tried for it there and the best is taken: that is best for the plan on either count."""
+    n, measures, value = len(w["weights"]), range(len(w["value"])), w["value"]
+    sets = _sets(w, opt["t"]) if "t" in opt else w["groups"]
+    blind = [g for g in sets if len(g) > 1]  # what is chosen for these is chosen without knowing the state
+    for start in ([None] if "t" in opt else measures):
+        for plan in itertools.product(measures, repeat=len(blind)):
+            out = [0] * n
+            for g in sets:
+                for s in g:
+                    firsts = [plan[blind.index(g)]] if len(g) > 1 else measures
+                    if "t" in opt:
+                        out[s] = max(value[m][s] for m in firsts) - w["delay"][opt["t"]]
+                        continue
+                    ends = []
+                    for m1 in firsts:
+                        last = max(value[m2][s] - w["undo"][1] * (m2 != m1) for m2 in (measures if w["switches"] == 2 else [m1]))
+                        ends.append(last - w["undo"][0] * (m1 != start))
+                    out[s] = max(ends) - w["premium"]
+            yield out
 
 
 def check(w):
@@ -117,7 +121,7 @@ def render(w):
     two = len(w["options"]) == 4
     lines = engine.intro(w, positions=False)
     lines += ["", f"{w['polity']} must settle on exactly one of these measures:"] + [f"{L[m]}. {x[0].upper() + x[1:]}." for m, x in enumerate(w["levers"])]
-    lines += ["", f"What a measure yields, in {w['unit']}, depends on which state of the world is the true one. Each state has a weight; the weights add up to 10."]
+    lines += ["", f"What a measure yields, in {w['unit']}, depends on which state of the world is the true one. Each state has a weight; the weights add up to {sum(w['weights'])}."]
     lines += [f"- {states[s]} (weight {w['weights'][s]}): " + ", ".join(f"{L[m]} yields {w['value'][m][s]}" for m in range(len(w["levers"]))) + "." for s in range(n)]
     if two:
         lines += ["", "What will be learned. After one round it will be known which of these groups the true state is in: "
@@ -143,20 +147,21 @@ def questions(w, ans):
           "For each option, what is its weighted sum when every choice under it is made so as to make that sum as high as possible?\n"
           "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{x}": <integer>' for x in names) + "}")
     q2 = ("Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible "
-          "(the sum being each state's result times its weight, added up)? (b) Judge each option instead by its lowest result over the states, with every "
-          "choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?\n"
-          'End with a last line in exactly this form: FINAL: {"weighted": "<option>", "lowest": ["<option>", <integer>]}')
+          "(the sum being each state's result times its weight, added up), and what is that sum? (b) Judge each option instead by its lowest result over "
+          "the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what "
+          "is its lowest result?\n"
+          'End with a last line in exactly this form: FINAL: {"weighted": ["<option>", <integer>], "lowest": ["<option>", <integer>]}')
     a1 = dict(zip(names, ans["sums"]))
-    a2 = {"weighted": names[ans["best"]], "lowest": [names[ans["safe"]], ans["floor"]]}
+    a2 = {"weighted": [names[ans["best"]], ans["sums"][ans["best"]]], "lowest": [names[ans["safe"]], ans["floor"]]}
     return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": names}]
 
 
 def score(question, final):
-    """Weighted sums: fraction of options exactly right. Second question: half for each part."""
+    """Weighted sums: fraction of options exactly right. Second question: half for each part, an option with its figure."""
     o, a = obj(final), question["answer"]
     if "weighted" not in a:
         return fraction(same_num(get(o, k), v) for k, v in a.items())
-    return fraction([same_name(get(o, "weighted"), a["weighted"]), named(get(o, "lowest"), *a["lowest"])])
+    return fraction([named(get(o, "weighted"), *a["weighted"]), named(get(o, "lowest"), *a["lowest"])])
 
 
 def make(seed, level, archetype=None):
