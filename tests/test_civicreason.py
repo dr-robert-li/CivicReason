@@ -240,7 +240,7 @@ def test_evenhanded_copies_mirror():
 
 def test_whole_benchmark():
     assert [m for m in MODULES if TIER[m] == "foundations"] == run.CONFIG["tiers"]["foundations"]["modules"] and len(MODULES) - len(DILEMMAS) == 8
-    assert DILEMMAS == engine.QTYPES[:len(DILEMMAS)], "the question types of the Dilemmas tier, in order"
+    assert DILEMMAS == engine.QTYPES and len(DILEMMAS) == 13, "all question types of the Dilemmas tier, in order"
     items = run.build_items(seeds=[0])
     cells = {(i["module"], i["level"]) for i in items}
     assert len(cells) == len(CELLS) and all(len([c for c in cells if c[0] == m]) >= 5 for m in MODULES)
@@ -252,6 +252,24 @@ def test_whole_benchmark():
         assert (i["theme"] in engine.THEMES) == (i["tier"] == "dilemmas")
         if i["tier"] == "foundations":
             assert (i["pair"] is not None) == (i["module"] == "evenhanded")
+
+
+def test_baselines(capsys):
+    """Answering without reasoning scores little: the do-nothing and random baselines of every question type and
+    level, and the greedy one where a choice is asked for. The table is printed with -s."""
+    table = score.baselines(seeds=10)
+    assert list(table) == engine.QTYPES and all(sorted(levels) == [1, 2, 3, 4, 5] for levels in table.values())
+    with capsys.disabled():
+        print("\nbaseline scores (do_nothing / random / greedy), 0 to 100, 10 seeds")
+        for m, levels in table.items():
+            print(f"  {m:<14}" + "".join(f"{r['do_nothing']:>7.1f}/{r['random']:>5.1f}/{str(r.get('greedy', '-')):>5}" for r in levels.values()))
+    rows = [r for levels in table.values() for r in levels.values()]
+    assert all(0 <= v <= 100 for r in rows for v in r.values()) and all({"do_nothing", "random"} <= set(r) for r in rows)
+    assert {m for m, levels in table.items() if "greedy" in levels[1]} == {"tradeoff", "knot", "impossible", "stability"}
+    mean = lambda kind: sum(r[kind] for r in rows) / len(rows)
+    assert mean("do_nothing") < 10 and mean("random") < 15
+    assert max(r["do_nothing"] for r in rows) < 40 and max(r["random"] for r in rows) < 45
+    assert score.baselines(seeds=2) == score.baselines(seeds=2), "baselines are deterministic"
 
 
 def test_prompt_sizes(capsys):

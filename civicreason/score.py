@@ -1,6 +1,7 @@
 """CivicReason scorer: outcomes, module and headline scores, clustered bootstrap intervals, paired comparison, ranks.
 
     python -m civicreason.score results/*.jsonl [--out summary.json]
+    python -m civicreason.score --baselines [N]      what answering without reasoning scores, over N seeds
 
 Reads the per-item files written by civicreason.run. Standard library only; makes no requests of any kind.
 Scores are on 0 to 100. Nothing here states a threshold or a verdict.
@@ -245,11 +246,52 @@ def render(table, sums):
     return "\n".join(out)
 
 
+def baselines(seeds=20):
+    """{question type: {level: {baseline: mean score 0-100}}} for the Dilemmas tier, over fresh seeds. do_nothing
+    answers in the right form with zeros, nobody and nothing; random answers in the right form at random (a random
+    admissible choice where a choice is asked for); greedy takes the best-looking single step until none helps, and
+    exists only where a choice is asked for. A paired item counts the lower of its two copies, as in the headline."""
+    from civicreason.dilemmas import engine
+    out = {}
+    for tier, name, mod in modules():
+        for level in sorted(mod.LEVELS) if tier == "dilemmas" else ():
+            marks = {}
+            for seed in range(seeds):
+                rng = random.Random(f"civicreason/baseline/{name}/{level}/{seed}")
+                pairs = {}  # (question, baseline) -> scores of its one or two copies
+                for i, q in enumerate(mod.make(seed, level)["questions"]):
+                    for kind in ("do_nothing", "random", "greedy"):
+                        final = engine.baseline(mod, q, kind, rng)
+                        if final is not None:
+                            pairs.setdefault((q.get("pair", i), kind), []).append(mod.score(q, final))
+                for (_, kind), scores in pairs.items():
+                    marks.setdefault(kind, []).append(min(scores))
+            out.setdefault(name, {})[level] = {kind: round(100 * sum(v) / len(v), 1) for kind, v in marks.items()}
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("files", nargs="+", help="result files written by civicreason.run")
+    ap.add_argument("files", nargs="*", help="result files written by civicreason.run")
     ap.add_argument("--out", help="write the summary JSON here")
+    ap.add_argument("--baselines", nargs="?", type=int, const=20, metavar="SEEDS", help="print what the no-reasoning baselines score on the Dilemmas tier")
     args = ap.parse_args(argv)
+    if args.baselines:
+        table = baselines(args.baselines)
+        kinds = ("do_nothing", "random", "greedy")
+        print(f"baseline scores, 0 to 100, mean over {args.baselines} seeds; - where a question type has no such baseline")
+        print(f"{'question type':<14}{'level':>6}" + "".join(f"{k:>12}" for k in kinds))
+        for name, levels in table.items():
+            for level, row in levels.items():
+                print(f"{name:<14}{level:>6}" + "".join(f"{row.get(k, '-'):>12}" for k in kinds))
+        for k in kinds:
+            cells = [row[k] for levels in table.values() for row in levels.values() if k in row]
+            print(f"{'all, ' + k:<32}{sum(cells) / len(cells):>6.1f}  over {len(cells)} cells")
+        if args.out:
+            Path(args.out).write_text(json.dumps({"spec_version": CONFIG["spec_version"], "seeds": args.baselines, "baselines": table}, indent=1) + "\n")
+        return
+    if not args.files:
+        ap.error("give result files, or --baselines")
     models = {Path(f).stem: load(f) for f in args.files}
     table, sums = rank(models)
     print(render(table, sums))

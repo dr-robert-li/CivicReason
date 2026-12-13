@@ -22,6 +22,7 @@ LEVELS = {
     4: dict(n=8, k=5, touch=3, links=3, floors=2, blocks=2, caps=2, unless=True),
     5: dict(n=10, k=6, touch=4, links=5, floors=3, blocks=3, caps=3, unless=True),
 }
+_TRAP = 0.4  # share of scenarios in which improving one lever at a time from the present state ends short of a full answer
 
 
 def draw(rng, level, arch):
@@ -33,10 +34,17 @@ def draw(rng, level, arch):
     a = rng.randrange(row["n"])  # the present state is not an answer: one party will not stay where it stands
     w["limits"].append({"kind": "floor", "actor": a, "min": w["base"][a] + rng.randint(1, 3)})
     s = solve(w)
-    # refuse draws a guess would do well on: few packages may pass, and very few may be unbeaten
-    if s is None or s["passing"] < 3 or s["passing"] > 3 ** row["k"] // 3 or len(s["front"]) > max(2, 3 ** row["k"] // 25):
+    # refuse draws a guess would do well on: few packages may pass, and at most a third of those may be unbeaten
+    if s is None or s["passing"] < 4 or s["passing"] > 3 ** row["k"] // 3 or len(s["front"]) > min(s["passing"] // 3, max(2, 3 ** row["k"] // 25)):
         return None
+    g = engine.greedy(w)
+    if arch["lot"] * 7 % 1 < _TRAP and engine.passes(w, g) and not _beaten(_counts(w, g), s["front"]):
+        return None  # a trap: improving one lever at a time does not reach a full answer
     return w
+
+
+def _beaten(mine, front):
+    return any(f != mine and all(x >= y for x, y in zip(f, mine)) for f in front)
 
 
 def _summary(rows):
@@ -126,7 +134,7 @@ def score(question, final):
     if pkg is None or not engine.passes(w, pkg):
         return 0.0
     mine = _counts(w, pkg)
-    if not any(f != mine and all(x >= y for x, y in zip(f, mine)) for f in a["front"]):
+    if not _beaten(mine, a["front"]):
         return 1.0
     return 0.5 * sum((m - lo) / (hi - lo) if hi > lo else 1 for m, lo, hi in zip(mine, a["worst"], a["best"])) / 3
 

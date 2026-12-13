@@ -256,7 +256,7 @@ def make(mod, seed, level, archetype=None):
     printed twice (copies a and b); the scorer gives each question the lower of its two copies' scores."""
     # lot: one number per scenario that stays the same over the attempts, for choices that must not drift towards whatever is easy to draw
     arch = dict(pick(mod.NAME, level, seed, archetype), lot=random.Random(f"civicreason/lot/{mod.NAME}/{level}/{seed}").random())
-    data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check, tries=3000)
+    data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check, tries=20000)
     views = [("a", data), ("b", mirror(data))] if data["mirror"] else [("", data)]
     questions, texts = [], []
     for copy_, view in views:
