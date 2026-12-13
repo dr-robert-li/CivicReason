@@ -257,6 +257,7 @@ def test_module(module, level):
         assert len(sc["questions"]) >= 2
         for q in sc["questions"]:
             assert mod.score(q, q["final"]) == 1.0
+            assert score.classify(f"FINAL: {q['final']}", "stop", lambda final: mod.score(q, final)) == (q["final"], "answered", 1.0), "the computed answer is one the scorer reads"
             bumped = [mod.score(q, json.dumps(b)) for b in _bumped(json.loads(q["final"]))]
             # where any valid choice is a full answer (redline, questions marked open), one changed value can still be valid
             if q.get("open"):
