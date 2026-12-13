@@ -12,11 +12,11 @@ from civicreason.common import build, listing, measures, num, obj, people, words
 # of statement (single positions, then counts and majorities, then two-way filters, comparisons, "every ... also",
 # "in every district at least one"), and how many commitments carry conditions and ceilings to be misread.
 LEVELS = {
-    1: dict(n=6, measures=3, statements=6, conds=0.0, ceilings=0.0, types=["stance"]),
+    1: dict(n=6, measures=3, statements=8, conds=0.0, ceilings=0.0, types=["stance"]),
     2: dict(n=20, measures=4, statements=8, conds=0.0, ceilings=0.4, types=["stance", "stance", "ceiling", "count"]),
     3: dict(n=60, measures=5, statements=10, conds=0.25, ceilings=0.4, types=["stance", "cond", "ceiling", "count", "most", "none"]),
-    4: dict(n=60, measures=6, statements=12, conds=0.3, ceilings=0.5, types=["stance", "cond", "count", "most", "none", "both", "compare", "implies"]),
-    5: dict(n=60, measures=6, statements=14, conds=0.4, ceilings=0.5, types=["cond", "count", "none", "both", "both", "compare", "implies", "implies", "every_district"]),
+    4: dict(n=120, measures=6, statements=12, conds=0.3, ceilings=0.5, types=["stance", "cond", "count", "most", "none", "both", "compare", "implies"]),
+    5: dict(n=240, measures=6, statements=14, conds=0.4, ceilings=0.5, types=["cond", "count", "none", "both", "both", "compare", "implies", "implies", "every_district"]),
 }
 _GUILDS = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds"]
 _LEVY = ["hearth rate", "gate rate", "quay rate", "plough rate"]
