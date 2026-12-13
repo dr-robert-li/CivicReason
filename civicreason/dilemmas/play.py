@@ -8,6 +8,7 @@ party's own choice brings it given the others' total, lowest and highest contrib
 case, and deviation gains in closed form. Checker: the table of every outcome's payoffs, every outcome against
 every one-party change, and instruments tried at rising strength with the payoffs added up term by term.
 """
+import copy
 import functools
 import itertools
 import json
@@ -28,6 +29,11 @@ LEVELS = {
     5: dict(n=6, top=3, parts=["sum", "weakest", "best", "threshold"], spill=5),
     6: dict(n=7, top=3, parts=["sum", "weakest", "best", "threshold"], spill=8, pair=4),
     7: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=12, pair=8),
+    # from level 8 the first question is a search: the cheapest set of priced changes to costs and returns under which every
+    # party keeps to full contribution by all, each within what it is ready to forgo
+    8: dict(n=6, top=3, parts=["sum", "weakest", "best", "threshold"], spill=5, menu=18),
+    9: dict(n=7, top=3, parts=["sum", "weakest", "best", "threshold"], spill=8, pair=4, menu=24),
+    10: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=10, pair=6, menu=32),
 }
 _PARTS = {"sum": "For every unit put in by anyone, itself included, each party gets its per-unit return",
           "weakest": "The lowest contribution among the parties, counted once, is worth to each party its floor return per unit",
@@ -49,6 +55,12 @@ def draw(rng, level, arch):
         return None
     if zero in s["stable"] and rng.random() < (0.95 if len(s["stable"]) == 1 else 0.9):
         return None  # "nobody puts anything in" may be an answer, but not the usual one
+    if "menu" in row:  # a change moves one party's unit cost or one of its returns; each priced item is two of them
+        spots = [([("unit_cost", a)], [-3, -2, -1, 1, 2]) for a in range(n)] + [([("parts", p, a)], [-2, -1, 1, 2]) for p in row["parts"] for a in range(n)]
+        w["menu"] = engine.menu(rng, row["menu"], spots)
+        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))
+        if not w["goal"]:
+            return None
     return w
 
 
@@ -67,7 +79,39 @@ def _pay(w, prof):
     return out
 
 
+def _s_ends(w, chosen):
+    """For each party, what full contribution by all brings it less the most that any smaller contribution of its own would, with the chosen changes made."""
+    w, n, top = engine.amended(w, chosen), len(w["actors"]), w["top"]
+    per, low, high, bonus = (w["parts"].get(p, [0] * n) for p in ("sum", "weakest", "best", "threshold"))
+    ends = []
+    for a in range(n):
+        got = []
+        for c in range(top + 1):  # the others all at the top
+            total = (n - 1) * top + c
+            got.append(per[a] * total + low[a] * c + high[a] * top + bonus[a] * (total >= w["need"]) - w["unit_cost"][a] * c
+                       + sum(d * top for j, to, d in w["spill"] if to == a and j != a) + sum(d * c for j, to, d in w["spill"] if to == a and j == a)
+                       + sum(d * c for mine, _, d in w["pair"] if mine == a))
+        ends.append(got[top] - max(got[:top]))
+    return ends
+
+
+def _c_ends(w, chosen):
+    then = copy.deepcopy({k: w[k] for k in ("unit_cost", "parts", "spill", "pair", "need")})
+    for i in chosen:
+        for *at, a, by in w["menu"][i]["moves"]:
+            (then["unit_cost"] if at == ["unit_cost"] else then["parts"][at[1]])[a] += by
+    full = [w["top"]] * len(w["actors"])
+    return [_c_pay(then, full, a) - max(_c_pay(then, full[:a] + [c] + full[a + 1:], a) for c in range(w["top"])) for a in range(len(full))]
+
+
 def solve(w):
+    out = _solve(w)
+    if out and "menu" in w:
+        out["found"] = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
+    return out if out is None or out.get("found", 1) else None
+
+
+def _solve(w):
     n, moves, need, cost = len(w["actors"]), range(w["top"] + 1), w["need"], w["unit_cost"]
     per, low, high, bonus = (w["parts"].get(p, [0] * n) for p in ("sum", "weakest", "best", "threshold"))
 
@@ -156,6 +200,13 @@ def _c_holds(w, prof, **instrument):
 
 
 def check(w):
+    out = _check(w)
+    if out and "menu" in w:
+        out["found"] = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
+    return out if out is None or out.get("found", 1) else None
+
+
+def _check(w):
     n, moves = len(w["actors"]), range(w["top"] + 1)
     pay = {p: _pay(w, p) for p in itertools.product(moves, repeat=n)}  # every outcome with every party's payoff in it
     stable = [list(p) for p in pay if all(pay[p[:a] + (d,) + p[a + 1:]][a] <= pay[p][a] for a in range(n) for d in moves)]
@@ -199,6 +250,17 @@ def questions(w, ans):
           f'End with a last line in exactly this form: FINAL: {{"cooperative": {form}, "fine": <integer>, "bond": <integer>, "loss": <integer>}}')
     a1 = {"outcomes": ans["stable"]}
     a2 = {"cooperative": ans["coop"], "fine": ans["fine"], "bond": ans["bond"], "loss": ans["loss"]}
+    if "menu" in w:
+        names = [a["name"] for a in w["actors"]]
+        label = {"sum": "per-unit return", "weakest": "floor return per unit", "best": "peak return per unit", "threshold": "bonus"}
+        part = lambda *at, a, by: f"{'raises' if by > 0 else 'lowers'} the {'unit cost' if at == ('unit_cost',) else label[at[1]]} of {names[a]} by {abs(by)}"
+        lines = ", ".join(f"{x} {-v}" for x, v in zip(names, w["goal"]))
+        return [engine.search_question(w | ans, f"The parties want an arrangement under which everyone puts in {w['top']} units. Before they decide, costs and returns can be changed by the "
+                                       "arrangements below.", lambda m: "It " + " and ".join(part(*move[:-2], a=move[-2], by=move[-1]) for move in m["moves"]),
+                                       f"A party keeps to putting in {w['top']} units, the others doing so too, as long as no smaller contribution of its own would leave it better off by more "
+                                       f"than the party is ready to forgo. What each is ready to forgo: {lines} (a figure below 0 means that keeping to it must leave the party better off "
+                                       "by that much than any smaller contribution would). Which arrangements should be made so that every party keeps to it, at the lowest total cost?"),
+                {"q": q2, "answer": a2, "final": json.dumps(a2)}]
     return [{"q": q1, "answer": dict(a1, n=len(w["actors"]), top=w["top"]), "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2)}]
 
 
@@ -207,6 +269,8 @@ def score(question, final):
     the exact set. Second question: fraction of its four parts exactly right; the fine, the bond and the loss are
     all measured from the cooperative outcome and count only when that outcome is right."""
     o, a = obj(final), question["answer"]
+    if "measures" in a:
+        return engine.search_score(question, final)
     if "outcomes" not in a:
         return fraction(same(get(o, k), v) for k, v in a.items()) if same(get(o, "cooperative"), a["cooperative"]) else 0.0
     given = get(o, "outcomes")
