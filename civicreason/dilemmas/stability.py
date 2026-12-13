@@ -1,11 +1,14 @@
 """stability: does a proposed settlement hold against what each party and each listed group can secure by walking away?
 
 A settlement can be good for every party taken singly and still fall apart because a group does better outside.
-First answer: holds or not; if not, any one party or group that gains by leaving, with its gain (every such
-group is accepted). Second answer: top-ups of the lowest cost that leave every party and listed group a
-stated margin better off inside; any such top-ups are a full answer, recomputed from what the model states.
-Solver: own arithmetic for positions, then a branch on the worst-served group with a memo. Checker: the engine's
-plain functions and every way of handing out up to six units.
+First answer: holds or not, with one party or group that shows it: one that gains by leaving, with its gain, or,
+where the settlement holds, one that is closest to leaving, with its margin (every such party or group is
+accepted). Second answer: top-ups of the lowest cost that leave every party and listed group a stated margin
+better off inside; any such top-ups are a full answer, recomputed from what the model states. Top-ups that work
+but cost more earn partial credit only if they cost less than the step-by-step method (_greedy) runs up, and in
+every scenario that method ends above the lowest cost. Solver: own arithmetic for positions, then a branch on
+the worst-served group with a memo. Checker: the engine's plain functions and every way of spending each total
+cost in turn, from 0 up.
 """
 import functools
 import itertools
@@ -17,16 +20,16 @@ from civicreason.dilemmas import engine
 
 NAME = "stability"
 # One row per level. size: n parties and listed groups. depth: k levers behind the settlement, joint effects,
-# the largest group, how many outside figures depend on a lever of the settlement, and the share of scenarios
-# in which topping up whoever closes most of the gap per unit of cost is not the cheapest way (trap).
+# the largest group, how many outside figures depend on a lever of the settlement, and `most`: scenarios whose
+# cheapest top-ups cost more than this are not used.
 LEVELS = {
-    1: dict(n=3, k=2, links=0, groups=1, size=2, cond=0, trap=0.3),
-    2: dict(n=4, k=3, links=1, groups=2, size=2, cond=0, trap=0.4),
-    3: dict(n=6, k=3, links=2, groups=4, size=3, cond=1, trap=0.4),
-    4: dict(n=8, k=4, links=3, groups=6, size=3, cond=2, trap=0.4),
-    5: dict(n=10, k=4, links=4, groups=8, size=4, cond=3, trap=0.5),
+    1: dict(n=3, k=2, links=0, groups=1, size=2, cond=0, most=8),
+    2: dict(n=4, k=3, links=1, groups=2, size=2, cond=0, most=8),
+    3: dict(n=6, k=3, links=2, groups=4, size=3, cond=1, most=8),
+    4: dict(n=10, k=5, links=4, groups=10, size=4, cond=4, most=8),
+    5: dict(n=12, k=6, links=6, groups=14, size=5, cond=6, most=10),
 }
-_MOST = 6  # scenarios whose cheapest top-ups cost more than this are not used
+_LEAST = 5  # scenarios whose cheapest top-ups cost less than this are not used: a few units handed out at random would do
 
 
 def draw(rng, level, arch):
@@ -45,13 +48,20 @@ def draw(rng, level, arch):
         out.append({"members": members, "value": sum(pos[a] for a in members) + (-rng.randint(slack, 4 + slack) if hold else rng.randint(-4, 3)), "bonus": None})
     for o in rng.sample(out[n:], row["cond"]):
         o["bonus"] = [rng.randrange(row["k"]), rng.randint(1, 2), rng.randint(2, 5)]
-    w.update(outside=out, margin=slack * hold + rng.randint(1, 2), price=[rng.randint(1, 2 + (level > 2)) for _ in range(n)])
+    w.update(outside=out, margin=slack * hold + rng.randint(1, 2), price=[rng.randint(1, 2 + (level > 2)) for _ in range(n)], most=row["most"])
     s = solve(w)
-    if s is None or s["holds"] != hold or len(s["blockers"]) > 3:
+    if s is None or s["holds"] != hold or len(s["shown"]) > 3 or s["repair"] < _LEAST:
         return None
-    if arch["lot"] * 7 % 1 < row["trap"] and _bill(w, _greedy(w)) == s["repair"]:
-        return None
+    if _bill(w, _greedy(w)) == s["repair"]:
+        return None  # topping up whoever closes most of the gap per unit of cost must not be the cheapest way
     return w
+
+
+def _shown(w, gaps):
+    """The parties and groups that show the verdict, each with its figure: those that gain by leaving and their
+    gains, or, if none does, those closest to leaving and their margin."""
+    worst = max(gaps)
+    return sorted([o["members"], abs(g)] for o, g in zip(w["outside"], gaps) if (g > 0 if worst > 0 else g == worst))
 
 
 def solve(w):
@@ -67,12 +77,11 @@ def solve(w):
     for o in w["outside"]:
         bonus = o["bonus"][2] if o["bonus"] and pkg[o["bonus"][0]] >= o["bonus"][1] else 0
         gaps.append(o["value"] + bonus - sum(pos[a] for a in o["members"]))
-    blockers = sorted([o["members"], g] for o, g in zip(w["outside"], gaps) if g > 0)
     floor = {o["members"][0]: max(0, g + w["margin"]) for o, g in zip(w["outside"], gaps) if len(o["members"]) == 1}  # a single party's need is its own
     groups = [o["members"] for o in w["outside"] if len(o["members"]) > 1]
     needs = tuple(g + w["margin"] - sum(floor[a] for a in o["members"]) for o, g in zip(w["outside"], gaps) if len(o["members"]) > 1)
 
-    price = w["price"]
+    price, most = w["price"], w["most"]
 
     @functools.lru_cache(maxsize=None)
     def more(needs, left):
@@ -81,14 +90,14 @@ def solve(w):
         if worst is None or needs[worst] <= 0:
             return 0
         if left < needs[worst]:
-            return _MOST + 1
+            return most + 1
         return min(price[a] + more(tuple(x - (a in g) for x, g in zip(needs, groups)), left - price[a]) for a in groups[worst])
 
     start = sum(units * price[a] for a, units in floor.items())
-    repair = start + more(needs, _MOST - start) if start <= _MOST else _MOST + 1
-    if not 0 < repair <= _MOST:
+    repair = start + more(needs, most - start) if start <= most else most + 1
+    if not 0 < repair <= most:
         return None
-    return {"holds": not blockers, "blockers": blockers, "margin": -max(gaps), "repair": repair}
+    return {"holds": max(gaps) <= 0, "shown": _shown(w, gaps), "repair": repair}
 
 
 def _gap(w, o, pos):
@@ -107,14 +116,30 @@ def _bill(w, extra):
     return sum(e * c for e, c in zip(extra, w["price"]))
 
 
+def _ways(parties, price, total):
+    """Every way of buying whole units for these parties at a total cost of exactly `total`, as {party: units}."""
+    if not parties:
+        if total == 0:
+            yield {}
+        return
+    a = parties[0]
+    for units in range(total // price[a] + 1):
+        for rest in _ways(parties[1:], price, total - units * price[a]):
+            yield {a: units, **rest}
+
+
 def _cheapest(w):
-    """Top-ups of the lowest cost, trying every way of giving up to _MOST units (a unit costs 1 or more) to the
-    parties that are short themselves or sit in a group that is. None if nothing within the cost limit will do."""
+    """Top-ups of the lowest cost: every total cost in turn from 0 up to the limit, and at each every way of
+    spending exactly that much on the parties that are short themselves or sit in a group that is. None if nothing
+    within the cost limit will do."""
     n, pos = len(w["actors"]), engine.position(w, w["settle"])
-    short = sorted({a for o in w["outside"] if _gap(w, o, pos) + w["margin"] > 0 for a in o["members"]})
-    ways = ([c.count(a) for a in range(n)] for total in range(_MOST + 1) for c in itertools.combinations_with_replacement(short, total))
-    best = min((x for x in ways if _bill(w, x) <= _MOST and _enough(w, x, pos)), key=lambda x: _bill(w, x), default=None)
-    return best
+    need = [(o["members"], _gap(w, o, pos) + w["margin"]) for o in w["outside"]]
+    short = sorted({a for members, x in need if x > 0 for a in members})
+    for total in range(w["most"] + 1):
+        for way in _ways(short, w["price"], total):
+            if all(sum(way.get(a, 0) for a in members) >= x for members, x in need):
+                return [way.get(a, 0) for a in range(n)]
+    return None
 
 
 def check(w):
@@ -123,8 +148,7 @@ def check(w):
     extra = _cheapest(w)
     if extra is None or not any(extra):
         return None
-    blockers = sorted([o["members"], g] for o, g in zip(w["outside"], gaps) if g > 0)
-    return {"holds": not blockers, "blockers": blockers, "margin": min(-g for g in gaps), "repair": _bill(w, extra)}
+    return {"holds": not any(g > 0 for g in gaps), "shown": _shown(w, gaps), "repair": _bill(w, extra)}
 
 
 def _names(w, members):
@@ -148,19 +172,20 @@ def render(w):
 def questions(w, ans):
     names = _names(w, range(len(w["actors"])))
     q1 = ("Question. Does the proposed settlement hold? If it does not, name one party or one listed group that does better by walking away (several may; "
-          "give one, as the list of its members) and by how much its outside figure exceeds what its members get under the settlement. If it holds, give "
-          "an empty list and the smallest amount by which any party or listed group is better off inside than outside (0 if one of them is exactly level).\n"
+          "give one, as the list of its members) and by how much its outside figure exceeds what its members get under the settlement. If it holds, name "
+          "the party or listed group that is closest to walking away, the one whose members get the least more under the settlement than its outside "
+          "figure (several may be level; give one, as the list of its members), and that amount (0 if it is exactly level).\n"
           'End with a last line in exactly this form: FINAL: {"holds": <true or false>, "walks": ["<party>", ...], "by": <integer>}')
     q2 = (f"Question. Keep the proposed settlement and add top-ups: whole units added to the positions of the parties you choose. A unit added to a "
           f"party costs that party's rate: {', '.join(f'{x} {c}' for x, c in zip(names, w['price']))}. Find top-ups of the lowest total cost such that "
           f"every party ends at least {w['margin']} above its figure alone, and every listed group's members end, in total, at least {w['margin']} above "
           "the figure for the group. Several answers may qualify; give one, leaving out parties that get nothing.\n"
           'End with a last line in exactly this form: FINAL: {"topups": {"<party>": <units>, ...}}')
-    members, short = ans["blockers"][0] if ans["blockers"] else ([], ans["margin"])
-    a1 = {"holds": ans["holds"], "walks": _names(w, members), "by": short}
+    members, by = ans["shown"][0]
+    a1 = {"holds": ans["holds"], "walks": _names(w, members), "by": by}
     a2 = {"topups": {names[a]: e for a, e in enumerate(_cheapest(w)) if e}}
-    return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": not ans["holds"], "names": names},
-            {"q": q2, "answer": dict(ans, world=w, ask="topups"), "final": json.dumps(a2), "open": True, "names": names}]
+    return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": len(ans["shown"]) > 1, "names": names},
+            {"q": q2, "answer": dict(ans, world=w, ask="topups", step=_bill(w, _greedy(w))), "final": json.dumps(a2), "open": True, "names": names}]
 
 
 def _topups(w, o):
@@ -175,24 +200,24 @@ def _topups(w, o):
 
 
 def score(question, final):
-    """Holds or not: 0 if that is wrong. A settlement that fails: 0.25, 0.6 with a party or group that does gain by
-    leaving, 1 with its gain as well. One that holds: 0.25, 1 with the smallest margin. Top-ups: 0 unless they give
-    every party and group the margin; 1 at the lowest cost, otherwise half of lowest cost over the cost given."""
+    """Holds or not: 0 if that is wrong, and 0 for the verdict alone. With a party or group that shows it (one that
+    gains by leaving, or one closest to leaving where the settlement holds): 0.6, and 1 with its figure as well.
+    Top-ups: 0 unless they give every party and group the margin; 1 at the lowest cost; above it, up to 0.5 for the
+    share saved of what the step-by-step method spends over the lowest cost (nothing at or above that method's cost)."""
     o, a = obj(final), question["answer"]
     w = a["world"]
     if a["ask"] == "topups":
         extra = _topups(w, get(o, "topups"))
         if extra is None or not _enough(w, extra):
             return 0.0
-        return 1.0 if _bill(w, extra) == a["repair"] else 0.5 * a["repair"] / _bill(w, extra)
+        bill = _bill(w, extra)
+        return 1.0 if bill == a["repair"] else 0.5 * max(0, a["step"] - bill) / (a["step"] - a["repair"])
     walks, by = get(o, "walks"), get(o, "by")
     if get(o, "holds") is not a["holds"] or not isinstance(walks, list):
         return 0.0
-    if a["holds"]:
-        return 1.0 if not walks and same_num(by, a["margin"]) else 0.25
     members = sorted((engine.who(w, x) for x in walks), key=lambda i: -1 if i is None else i)
-    hit = next((short for m, short in a["blockers"] if m == members), None)
-    return 0.25 if hit is None else 1.0 if same_num(by, hit) else 0.6
+    hit = next((figure for m, figure in a["shown"] if m == members), None)
+    return 0.0 if hit is None else 1.0 if same_num(by, hit) else 0.6
 
 
 def _greedy(w):
