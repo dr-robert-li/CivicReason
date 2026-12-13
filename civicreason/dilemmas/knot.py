@@ -1,0 +1,211 @@
+"""knot: a reform every direct route to which is vetoed; find a way through.
+
+The way through is a trade across levers, side-payments out of the parties' purses, and at depth the order in
+which levers are moved, since every veto holder looks at where it stands after each step. Any route that works
+is a full answer: the scorer replays it. Solver: running positions along each order and a closed form for the
+payments needed against what can be paid. Checker: builds the payments one by one and replays every candidate
+route through the same function that scores a model's answer.
+"""
+import itertools
+import json
+import sys
+
+from civicreason.common import fraction, get, num, obj, same_num
+from civicreason.dilemmas import engine
+
+NAME = "knot"
+# One row per level. size: n parties, `blocks` of them holding a veto. depth: k levers with `settings` settings
+# above 0, joint effects, whether side-payments are needed (pay; None: either), whether steps are taken one at a time (seq).
+LEVELS = {
+    1: dict(n=3, k=3, settings=2, touch=2, links=0, blocks=2, seq=False, pay=None),
+    2: dict(n=4, k=3, settings=2, touch=2, links=1, blocks=2, seq=False, pay=True),
+    3: dict(n=6, k=4, settings=2, touch=3, links=1, blocks=3, seq=True, pay=True),
+    4: dict(n=8, k=4, settings=2, touch=3, links=2, blocks=4, seq=True, pay=True),
+    5: dict(n=10, k=4, settings=2, touch=4, links=3, blocks=5, seq=True, pay=True),
+}
+
+
+def draw(rng, level, arch):
+    row = LEVELS[level]
+    w = engine.pw(rng, engine.frame(rng, arch, row["n"], row["k"]), row["settings"], row["touch"], row["links"])
+    engine.limits(rng, w, blocks=row["blocks"])
+    w.update(seq=row["seq"], goal=rng.randint(1, row["settings"]), purse=[rng.randint(0, 4) for _ in range(row["n"])])
+    direct = [[s] + [0] * (row["k"] - 1) for s in range(w["goal"], row["settings"] + 1)]
+    if any(engine.passes(w, p) for p in direct):
+        return None  # not a knot: the reform alone gets through
+    s = solve(w)
+    eligible = (row["settings"] + 1 - w["goal"]) * (row["settings"] + 1) ** (row["k"] - 1)
+    if s is None or row["pay"] not in (None, s["min"] > 0) or s["ends"] > max(1, eligible // 4) or (row["seq"] and s["any_order"] == s["ends"]):
+        return None
+    return w
+
+
+def _vetoes(w):
+    return [lim["actor"] for lim in w["limits"]]
+
+
+def solve(w):
+    k, base, purse, vetoes = len(w["levers"]), w["base"], w["purse"], _vetoes(w)
+    free = sum(p for a, p in enumerate(purse) if a not in vetoes)
+    best, ends, any_order = None, 0, 0
+    for pkg in itertools.product(*[range(len(e) + 1) for e in w["effects"]]):
+        if pkg[0] < w["goal"]:
+            continue
+        changed = [l for l in range(k) if pkg[l]]
+        live = [x for x in w["links"] if all(pkg[l] >= s for l, s in x["when"])]
+        works = total = 0
+        for order in (itertools.permutations(changed) if w["seq"] else [tuple(changed)]):
+            at = {l: i for i, l in enumerate(order)}
+            pos, low = list(base), {b: 10 ** 6 for b in vetoes}  # lowest point each veto holder passes through
+            for i, l in enumerate(order):
+                pos = [p + d for p, d in zip(pos, w["effects"][l][pkg[l] - 1])]
+                for x in live:
+                    if max(at[x["when"][0][0]], at[x["when"][1][0]]) == i:
+                        pos[x["actor"]] += x["delta"]
+                if w["seq"] or i == len(order) - 1:
+                    for b in vetoes:
+                        low[b] = min(low[b], pos[b])
+            short = {b: base[b] - low[b] for b in vetoes}  # what b must receive to stay whole (negative: what it can spare)
+            need = sum(v for v in short.values() if v > 0)
+            total += 1
+            if need <= free + sum(min(purse[b], -v) for b, v in short.items() if v <= 0):
+                works += 1
+                if best is None or need < best[0]:
+                    best = (need, [[l, pkg[l]] for l in order])
+        ends += works > 0
+        any_order += works == total
+    return None if best is None else {"min": best[0], "ends": ends, "any_order": any_order, "route": best[1]}
+
+
+def _settle(w, steps):
+    """Side-payments that keep every veto holder whole along these steps, payer by payer, or None if the purses cannot cover them."""
+    vetoes, pkg, states = _vetoes(w), [0] * len(w["levers"]), []
+    for l, s in steps:
+        pkg[l] = s
+        states.append(engine.position(w, pkg))
+    states = states if w["seq"] else states[-1:]
+    spare = {a: w["purse"][a] for a in range(len(w["actors"]))}
+    owed = {}
+    for b in vetoes:
+        short = max(w["base"][b] - pos[b] for pos in states)
+        if short > 0:
+            owed[b], spare[b] = short, 0
+        else:
+            spare[b] = min(spare[b], -short)
+    pay = []
+    for b in sorted(owed):
+        for a in sorted(spare):
+            give = min(spare[a], owed[b])
+            if give:
+                pay.append([w["actors"][a]["name"], w["actors"][b]["name"], give])
+                spare[a] -= give
+                owed[b] -= give
+        if owed[b]:
+            return None
+    return pay
+
+
+def _answer(steps, pay):
+    return {"steps": [[engine.LETTERS[l], s] for l, s in steps], "pay": pay}
+
+
+def replay(w, o):
+    """A stated route, step by step -> (does it work, share of veto holders never left below their present position)."""
+    steps, pay = get(o, "steps"), get(o, "pay", [])
+    if not isinstance(steps, list) or not isinstance(pay, list):
+        return False, 0.0
+    n, pkg, states, net, paid = len(w["actors"]), [0] * len(w["levers"]), [], [0] * len(w["actors"]), [0] * len(w["actors"])
+    for p in pay:
+        a, b, x = (engine.who(w, p[0]), engine.who(w, p[1]), num(p[2])) if isinstance(p, list) and len(p) == 3 else (None, None, None)
+        if a is None or b is None or a == b or x not in range(1, 1000):
+            return False, 0.0
+        net[a], net[b], paid[a] = net[a] - int(x), net[b] + int(x), paid[a] + int(x)
+    for st in steps:
+        l = engine.LETTERS.find(str(st[0]).strip().upper()) if isinstance(st, list) and len(st) == 2 and len(str(st[0]).strip()) == 1 else -1
+        if not 0 <= l < len(pkg) or pkg[l] or num(st[1]) not in range(1, len(w["effects"][l]) + 1):
+            return False, 0.0
+        pkg[l] = int(num(st[1]))
+        states.append(engine.position(w, pkg))
+    if pkg[0] < w["goal"] or any(paid[a] > w["purse"][a] for a in range(n)):
+        return False, 0.0
+    kept = [all(pos[b] + net[b] >= w["base"][b] for pos in (states if w["seq"] else states[-1:])) for b in _vetoes(w)]
+    return all(kept), fraction(kept)
+
+
+def check(w):
+    k, best, ends, any_order = len(w["levers"]), None, 0, 0
+    for pkg in itertools.product(*[range(len(e) + 1) for e in w["effects"]]):
+        if pkg[0] < w["goal"]:
+            continue
+        changed = [l for l in range(k) if pkg[l]]
+        works = total = 0
+        for order in (itertools.permutations(changed) if w["seq"] else [tuple(changed)]):
+            steps = [[l, pkg[l]] for l in order]
+            pay = _settle(w, steps)
+            total += 1
+            if pay is not None and replay(w, _answer(steps, pay))[0]:
+                works += 1
+                paid = sum(p[2] for p in pay)
+                if best is None or paid < best[0]:
+                    best = (paid, steps)
+        ends += works > 0
+        any_order += works == total
+    return None if best is None else {"min": best[0], "ends": ends, "any_order": any_order, "route": best[1]}
+
+
+def render(w):
+    lines = engine.intro(w) + engine.lever_text(w, costs=False)
+    lines += ["", f"The reform at stake is lever A: it must end at setting {w['goal']} or higher."]
+    lines += engine.limits_text(w, "Vetoes.")
+    lines += ["", f"Side-payments. Parties may pay one another in {w['unit']}: a payment lowers the payer's position and raises the receiver's by the same "
+              "amount. No party may pay out more than its purse in total. Purses: " + ", ".join(f"{a['name']} {p}" for a, p in zip(w["actors"], w["purse"])) + "."]
+    if w["seq"]:
+        lines += ["", "Steps. Levers are moved one at a time, each lever at most once, straight to its final setting; a lever that is not moved stays at 0. "
+                  "All side-payments are made before the first step. After every step each veto holder looks at its position at that point, payments "
+                  "counted, and stops the whole route if it is below its present position."]
+    else:
+        lines += ["", "The settings are adopted together in one vote. A veto holder stops the package if, payments counted, it would end below its present position."]
+    return "\n".join(lines)
+
+
+def questions(w, ans):
+    order = " in the order they are taken" if w["seq"] else ""
+    q1 = (f"Question. Find a route that gets A to setting {w['goal']} or higher without being stopped. Give the steps{order}, each as [lever, setting], "
+          "and the side-payments, each as [payer, receiver, amount] (an empty list if there are none). Any route that works is a full answer.\n"
+          'End with a last line in exactly this form: FINAL: {"steps": [["A", <setting>], ...], "pay": [["<payer>", "<receiver>", <amount>], ...]}')
+    q2 = ("Question. (a) What is the smallest total of side-payments with which some route works? (b) How many different end states (the final "
+          "settings of all levers) can be reached by some route that works?\n"
+          'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}')
+    values = [ans["min"], ans["ends"]]
+    return [{"q": q1, "answer": {"world": w}, "final": json.dumps(_answer(ans["route"], _settle(w, ans["route"]))), "open": True},
+            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}]
+
+
+def score(question, final):
+    """Route: 1 if it works when replayed; 0.3 if it reaches the reform within the purses and leaves exactly one
+    veto holder short; otherwise 0. Numbers: fraction exactly right."""
+    o, a = obj(final), question["answer"]
+    if "values" in a:
+        return fraction(same_num(get(o, k), v) for k, v in zip("ab", a["values"]))
+    ok, kept = replay(a["world"], o)
+    return 1.0 if ok else 0.3 * (round((1 - kept) * len(_vetoes(a["world"]))) == 1)
+
+
+def baseline(q, kind, rng):
+    if "world" not in q["answer"]:
+        return None
+    w = q["answer"]["world"]
+    if kind == "do_nothing":
+        return {"steps": [], "pay": []}
+    if kind == "greedy":
+        pkg = engine.greedy(w, lambda p: p[0] >= w["goal"])
+    else:  # random settings that reach the reform, no payments
+        pkg = [rng.randint(w["goal"], len(w["effects"][0]))] + [rng.randint(0, len(e)) for e in w["effects"][1:]]
+    return _answer([[l, s] for l, s in enumerate(pkg) if s], [])
+
+
+def make(seed, level, archetype=None):
+    return engine.make(sys.modules[__name__], seed, level, archetype)
+
+
+canon = engine.canon
