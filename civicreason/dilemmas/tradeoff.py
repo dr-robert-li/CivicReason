@@ -22,9 +22,12 @@ LEVELS = {
     3: dict(n=6, k=4, settings=3, touch=3, links=2, floors=2, blocks=2, caps=1, unless=True),
     4: dict(n=10, k=6, settings=3, touch=4, links=6, floors=3, blocks=3, caps=3, unless=True),
     5: dict(n=12, k=7, settings=3, touch=5, links=10, floors=4, blocks=4, caps=4, unless=True),
+    6: dict(n=14, k=8, settings=3, touch=6, links=16, floors=5, blocks=5, caps=5, unless=True),
+    7: dict(n=16, k=8, settings=4, touch=7, links=24, floors=6, blocks=6, caps=6, unless=True),
 }
 _FULL = 0.06  # at most this share of the passing packages may be full answers, so a random passing package is rarely one
 _STEP = 0.2  # the most the step-by-step baseline (engine.greedy) may score on a scenario that is used
+_LAST = [None, None]  # the scenario the random baseline was last asked about and its passing packages, which take a while to list at the top levels
 
 
 def draw(rng, level, arch):
@@ -65,9 +68,15 @@ def _result(found):
 def solve(w):
     k, budget, lims, base = len(w["levers"]), w["budget"], w["limits"], w["base"]
     found = []
+    # A branch is cut when a party with a floor or a veto can no longer be brought up to it: reach[l][a] is the most
+    # that levers l onwards and every joint effect could still add to party a.
+    reach = [[sum(x["delta"] for x in w["links"] if x["actor"] == a and x["delta"] > 0) for a in range(len(base))]]
+    for rows in reversed(w["effects"]):
+        reach.insert(0, [r + max(0, *(row[a] for row in rows)) for a, r in enumerate(reach[0])])
+    need = [(lim["actor"], lim["min"] if lim["kind"] == "floor" else base[lim["actor"]]) for lim in lims if lim["kind"] in ("floor", "block")]
 
     def go(l, pkg, pos, spent):
-        if spent > budget:
+        if spent > budget or any(pos[a] + reach[l][a] < least for a, least in need):
             return
         if l < k:
             go(l + 1, pkg + [0], pos, spent)
@@ -98,7 +107,10 @@ def _counts(w, pkg):
 
 
 def _passing(w):
-    return [p for p in itertools.product(*[range(len(e) + 1) for e in w["effects"]]) if engine.passes(w, p)]
+    """Every package that passes. The cost and the limits on lever settings are looked at first: they need no positions."""
+    caps = [lim for lim in w["limits"] if lim["kind"] == "cap"]
+    return [p for p in itertools.product(*[range(len(e) + 1) for e in w["effects"]])
+            if engine.cost(w, p) <= w["budget"] and all(engine.holds(w, lim, p, None) for lim in caps) and engine.passes(w, p)]
 
 
 def check(w):
@@ -166,7 +178,9 @@ def baseline(q, kind, rng):
     if kind == "words":
         return engine.lettered(engine.wordy(w))
     if kind == "random":  # random among the packages that pass
-        return engine.lettered(rng.choice(_passing(w)))
+        if _LAST[0] is not w:
+            _LAST[:] = [w, _passing(w)]
+        return engine.lettered(rng.choice(_LAST[1]))
     return engine.lettered([0] * len(w["levers"]))
 
 

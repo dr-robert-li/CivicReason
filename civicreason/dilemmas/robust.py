@@ -16,6 +16,8 @@ from civicreason.dilemmas import engine
 NAME = "robust"
 # One row per level. size: plans and states of the world (one reaction of each party whose reaction is open).
 # depth: k measures, plans to compare (of up to `width` measures), joint effects inside a plan, and the tests asked.
+# `cross` of the joint effects depend on the reactions of two parties at once, so that a plan's results cannot be
+# added up party by party.
 _BASE = ["worst_case", "regret", "weighted"]
 LEVELS = {
     1: dict(n=3, k=3, plans=3, width=3, reactions=[2], links=0, rules=_BASE, differ=2),
@@ -23,8 +25,11 @@ LEVELS = {
     3: dict(n=5, k=4, plans=4, width=3, reactions=[3], links=2, rules=_BASE, differ=2),
     4: dict(n=8, k=6, plans=6, width=3, reactions=[3, 3], links=4, rules=_BASE + ["safe"], differ=3),
     5: dict(n=10, k=8, plans=8, width=4, reactions=[3, 3, 2], links=7, rules=_BASE + ["safe"], differ=3),
+    6: dict(n=12, k=8, plans=12, width=5, reactions=[3, 3, 3, 2], links=12, cross=6, rules=_BASE + ["safe"], differ=3),
+    7: dict(n=14, k=8, plans=16, width=6, reactions=[3, 3, 3, 3, 2], links=20, cross=12, rules=_BASE + ["safe"], differ=3),
 }
-_REACT = [["goes along", "resists", "pulls out"], ["stays calm", "retaliates", "splits"], ["holds firm", "wavers", "walks away"]]
+_REACT = [["goes along", "resists", "pulls out"], ["stays calm", "retaliates", "splits"], ["holds firm", "wavers", "walks away"],
+          ["signs on", "stalls", "defects"], ["keeps quiet", "protests", "goes to court"]]
 _RULES = {
     "worst_case": ("Each plan is judged by its lowest result over the states of the world; the plan whose lowest result is highest is selected.", "its lowest result"),
     "regret": ("In each state, a plan's regret is the best result any plan gets in that state minus its own. Each plan is judged by its largest "
@@ -48,6 +53,9 @@ def draw(rng, level, arch):
     for pair in rng.sample(pairs, row["links"]):
         a = rng.randrange(len(axes))
         w["links"].append({"pair": pair, "axis": a, "reaction": rng.randrange(len(axes[a]["weights"])), "delta": rng.choice([-5, -4, -3, 3, 4, 5])})
+        if len(w["links"]) <= row.get("cross", 0):  # it also takes a stated reaction of a second party
+            b = rng.choice([x for x in range(len(axes)) if x != a])
+            w["links"][-1]["also"] = [b, rng.randrange(len(axes[b]["weights"]))]
     if not all(any(set(x["pair"]) <= set(p) for p in w["plans"]) for x in w["links"]):
         return None  # every joint effect must bear on some plan
     lows = sorted((min(r) for r in _table(w, None)[1]), reverse=True)
@@ -79,7 +87,7 @@ def _table(w, drop):
         fixed = sum(w["gain"][m] for m in plan)
         per = [[sum(w["val"][m][a][r] for m in plan) for r in range(len(ax["weights"]))] for a, ax in enumerate(axes)]
         live = [x for x in w["links"] if x["pair"][0] in plan and x["pair"][1] in plan]
-        table.append([fixed + sum(per[a][r] for a, r in enumerate(st)) + sum(x["delta"] for x in live if st[x["axis"]] == x["reaction"]) for st in states])
+        table.append([fixed + sum(per[a][r] for a, r in enumerate(st)) + sum(x["delta"] for x in live if st[x["axis"]] == x["reaction"] and ("also" not in x or st[x["also"][0]] == x["also"][1])) for st in states])
     return weights, table
 
 
@@ -116,7 +124,7 @@ def _result(w, plan, state):
         for a, r in state.items():
             total += w["val"][m][a][r]
     for x in w["links"]:
-        if all(m in plan for m in x["pair"]) and state[x["axis"]] == x["reaction"]:
+        if all(m in plan for m in x["pair"]) and all(state[a] == r for a, r in [(x["axis"], x["reaction"])] + ([x["also"]] if "also" in x else [])):
             total += x["delta"]
     return total
 
@@ -126,16 +134,15 @@ def _c_map(w, drop):
     for a, ax in enumerate(w["axes"]):
         states = [dict(st, **{str(a): r}) for st in states for r in range(len(ax["weights"])) if drop != [a, r]]
     states = [{int(a): r for a, r in st.items()} for st in states]
-    out = {}
+    out, every = {}, [[_result(w, plan, st) for st in states] for plan in w["plans"]]  # every result, worked out once
     for rule in w["rules"]:
         marks = {}
-        for p, plan in enumerate(w["plans"]):
-            results = [_result(w, plan, st) for st in states]
-            weighted = sum(_result(w, plan, st) * math.prod(w["axes"][a]["weights"][r] for a, r in st.items()) for st in states)
+        for p, results in enumerate(every):
+            weighted = sum(x * math.prod(w["axes"][a]["weights"][r] for a, r in st.items()) for x, st in zip(results, states))
             if rule == "worst_case":
                 marks[p] = min(results)
             elif rule == "regret":
-                marks[p] = -max(max(_result(w, other, st) for other in w["plans"]) - _result(w, plan, st) for st in states)
+                marks[p] = -max(max(other[i] for other in every) - x for i, x in enumerate(results))
             elif rule == "weighted" or min(results) >= w["floor"]:
                 marks[p] = weighted
         winners = [p for p in marks if marks[p] == max(marks.values())]
@@ -169,7 +176,8 @@ def render(w):
         lines.append(f"{engine.LETTERS[m]}. {engine.label(w, m)}. Fixed {engine.signed(w['gain'][m])}; " + ", ".join(parts) + ".")
     if w["links"]:
         lines += ["", "Joint effects, for a plan that contains both measures:"]
-        lines += [f"- {engine.LETTERS[x['pair'][0]]} with {engine.LETTERS[x['pair'][1]]}: {engine.signed(x['delta'])} if {_react(w, x['axis'], x['reaction'])}." for x in w["links"]]
+        lines += [f"- {engine.LETTERS[x['pair'][0]]} with {engine.LETTERS[x['pair'][1]]}: {engine.signed(x['delta'])} if {_react(w, x['axis'], x['reaction'])}"
+                  + (f" and {_react(w, *x['also'])}." if "also" in x else ".") for x in w["links"]]
     lines += ["", "Plans. A plan's result in a state is the sum of its measures' worth in that state, plus any joint effects."]
     lines += [f"Plan {i}: " + " and ".join(engine.LETTERS[m] for m in plan) + "." for i, plan in enumerate(w["plans"], 1)]
     lines += ["", "Tests. Each selects one plan."] + [f"- {rule}: {_RULES[rule][0].format(floor=w['floor'])}" for rule in w["rules"]]

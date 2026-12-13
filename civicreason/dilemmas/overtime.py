@@ -16,13 +16,19 @@ from civicreason.dilemmas import engine
 
 NAME = "overtime"
 # One row per level. size: u parties with a quantity of their own, around one shared quantity. depth: rounds,
-# policies to compare, and the chance that the item is a decoy (the textbook remedy is not the best policy).
+# policies to compare, and the chance that the item is a decoy (the textbook remedy is not the best policy). A shape
+# has four policies; any beyond those are phased: one of the four for a stated number of rounds, then another.
+# The shapes run their course in about ten rounds. Past level 5 a scenario is the same course taken `slow` times
+# more slowly (every change per round is that many times smaller) in figures `scale` times larger, so that it can
+# be followed for `slow` times as many rounds, in whole numbers, without dying out or growing without bound.
 LEVELS = {
     1: dict(u=2, rounds=3, policies=2, decoy=0.2),
     2: dict(u=2, rounds=4, policies=3, decoy=0.3),
     3: dict(u=3, rounds=4, policies=3, decoy=0.4),
     4: dict(u=4, rounds=7, policies=4, decoy=0.5),
     5: dict(u=6, rounds=10, policies=4, decoy=0.5),
+    6: dict(u=8, rounds=30, policies=6, decoy=0.5, slow=3, scale=12),
+    7: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
 }
 
 
@@ -113,17 +119,32 @@ _SHAPES = {"tragedy of the commons": _commons, "fixes that fail": _fixes, "succe
 
 def draw(rng, level, arch):
     row = LEVELS[level]
-    w = engine.frame(rng, arch, row["u"], row["policies"] - 1)
+    w = engine.frame(rng, arch, row["u"], min(row["policies"], 4) - 1)
     lot = arch["lot"] * len(_SHAPES)  # the shape and whether it is a decoy are fixed for the scenario, not redrawn with each attempt
     shape = sorted(_SHAPES)[int(lot)]
-    long = 1 + row["rounds"] // 5
+    slow, scale = row.get("slow", 1), row.get("scale", 1)
+    long = 1 + row["rounds"] // slow // 5
     names, init, rules, policies, target, high = _SHAPES[shape](rng, row["u"], long)
+    if scale > 1:
+        init = [v * scale + rng.randrange(scale) if v else 0 for v in init]
+        for r in {id(r): r for p in [P(rules)] + policies for r in p["rules"]}.values():  # each rule once: policies share some
+            if r["of"] is None:
+                r["num"] *= scale // slow
+            else:
+                r["den"] *= slow
+            if r["if"] and not r["if"][3]:
+                r["if"][2] *= scale
+        for p in policies:
+            p["caps"] = [[v, cap * scale] for v, cap in p["caps"]]
+    for _ in range(row["policies"] - 4):  # a phased policy: [the policy in force first, for how many rounds, the policy in force after that]
+        a, b = rng.sample(range(4), 2)
+        policies.append(dict(P(), first=[a, rng.randint(row["rounds"] // 3, 2 * row["rounds"] // 3), b]))
     w.update(shape=shape, vars=names, init=init, rules=rules, policies=policies[:row["policies"]], target=target, high=high, rounds=row["rounds"],
              decoy=lot % 1 < row["decoy"], ask=rng.randrange(row["policies"]) if level > 2 else 0)
     s = solve(w)
     want = w["decoy"] if rng.random() < 0.98 else not w["decoy"]  # one attempt in fifty tries the other kind, in case the wanted kind cannot be drawn
     w["decoy"] = s is not None and s["best"] != 1
-    if s is None or w["decoy"] != want or max(map(max, s["end"])) > 400 * long:
+    if s is None or w["decoy"] != want or max(map(max, s["end"])) > 400 * long * scale:
         return None
     if level > 1 and all(_switches(w, p) == 0 for p in w["policies"]):
         return None  # past level 1 some conditional rule must switch on or off along the way
@@ -163,9 +184,9 @@ def _best(w, end):
 def solve(w):
     end = []
     for policy in w["policies"]:
-        x = w["init"]
-        for _ in range(w["rounds"]):
-            x = _step(w, policy, x)
+        x, (a, h, b) = w["init"], policy.get("first", [None, 0, None])
+        for r in range(w["rounds"]):
+            x = _step(w, policy if a is None else w["policies"][a if r < h else b], x)
         end.append(x)
     best = _best(w, end)
     return None if best is None else {"end": end, "best": best}
@@ -175,7 +196,11 @@ def check(w):
     end = []
     for policy in w["policies"]:
         state = dict(enumerate(w["init"]))
-        for _ in range(w["rounds"]):
+        plan = [policy] * w["rounds"]  # the policy in force in each round
+        if "first" in policy:
+            a, h, b = policy["first"]
+            plan = [w["policies"][a]] * h + [w["policies"][b]] * (w["rounds"] - h)
+        for policy in plan:
             change = {v: 0 for v in state}
             for rule in w["rules"] + policy["rules"]:
                 if rule["if"]:
@@ -225,6 +250,10 @@ def render(w):
     for i, policy in enumerate(w["policies"]):
         if i == 0:
             lines.append("A. Leave things as they are: nothing is added to the rules above.")
+            continue
+        if "first" in policy:
+            a, h, b = policy["first"]
+            lines.append(f"{engine.LETTERS[i]}. Policy {engine.LETTERS[a]} is in force for the first {h} rounds, then policy {engine.LETTERS[b]} for the other {w['rounds'] - h}.")
             continue
         parts = [_rule_text(r)[:-1] for r in policy["rules"]]
         parts += [f"{_q(v)} is held at no more than {cap} (if it would end a round higher, it is set to {cap})" for v, cap in policy["caps"]]

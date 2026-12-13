@@ -13,7 +13,8 @@ from civicreason.dilemmas import engine
 
 NAME = "principles"
 # One row per level. size: n parties (each with members). depth: k levers with `settings` settings above 0,
-# joint effects, plans on the table, the principles asked, and how many different plans they must select.
+# joint effects, plans on the table, the principles asked, and how many different plans they must select. `loss`
+# widens the limit of the limited-loss principle, which few of many plans would pass otherwise.
 _BASE = ["majority", "worst_off", "total"]
 LEVELS = {
     1: dict(n=3, k=2, settings=1, touch=2, links=0, plans=3, rules=_BASE, differ=2),
@@ -21,6 +22,8 @@ LEVELS = {
     3: dict(n=6, k=3, settings=2, touch=3, links=1, plans=4, rules=_BASE + ["pairwise"], differ=3),
     4: dict(n=10, k=5, settings=2, touch=4, links=4, plans=6, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=3),
     5: dict(n=14, k=7, settings=3, touch=5, links=8, plans=8, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4),
+    6: dict(n=18, k=8, settings=3, touch=6, links=20, plans=16, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4, loss=3),
+    7: dict(n=24, k=8, settings=3, touch=8, links=44, plans=28, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4, loss=3),
 }
 _RULES = {
     "majority": ("Each member backs the plan under which its own party stands highest; members of a party with two or more equal-best plans back none. "
@@ -44,7 +47,7 @@ def draw(rng, level, arch):
         plan = [rng.randint(0, row["settings"]) for _ in range(row["k"])]
         plans += [plan] * (plan not in plans)
     w.update(size=[rng.randint(2, 9) for _ in range(row["n"])], plans=plans, rules=row["rules"],
-             line=sorted(w["base"])[row["n"] // 2], loss=rng.randint(1, 4), drop=None)
+             line=sorted(w["base"])[row["n"] // 2], loss=rng.randint(1, 4) * row.get("loss", 1), drop=None)
     first = _s_map(w, range(row["plans"]))
     if first is None or len({p for p, _ in first.values() if p}) < row["differ"]:
         return None
@@ -93,8 +96,16 @@ def _s_map(w, plans):
         elif rule == "limited_loss":
             got = _top({p: total[p] for p in plans if min(x - b for x, b in zip(pos[p], base)) >= -w["loss"]})
         else:
-            margin = {p: min(sum(size[a] * ((pos[p][a] > pos[q][a]) - (pos[p][a] < pos[q][a])) for a in range(n)) for q in plans if q != p) for p in plans}
-            got = _top({p: m for p, m in margin.items() if m > 0})
+            margin = {}  # the narrowest margin of each plan that wins every one of its contests; a plan is dropped at its first contest not won
+            for p in plans:
+                for q in plans:
+                    if q != p:
+                        m = sum(size[a] * ((pos[p][a] > pos[q][a]) - (pos[p][a] < pos[q][a])) for a in range(n))
+                        margin[p] = min(m, margin.get(p, m))
+                        if m <= 0:
+                            del margin[p]
+                            break
+            got = _top(margin)
         if got is None:
             return None
         out[rule] = [got[0] + 1, got[1]]

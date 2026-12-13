@@ -5,7 +5,13 @@ and what a stated agenda of votes adopts; at depth the blocs vote with foresight
 under a counting rule, and every bloc that could get something it truly ranks higher by misreporting.
 Solver: a table of pairwise margins, the survivor rule for foresight, and a constructive test for misreports.
 Checker: ballots counted bloc by bloc, the tree of votes played out, and every possible misreport tried.
+Past level 5 the first question also asks which options the chair could get adopted by reordering the agenda
+(the last `free` places of it). Solver: the survivor rule run back from the end of every such order at once,
+orders that have left the same survivors taken together. Checker: the tree of votes played out for each order.
+With eight options a bloc has 40,320 rankings to report, too many to count out for every bloc, so there the
+checker builds each ranking place by place from the top and gives a start up once no ending of it can win.
 """
+import functools
 import itertools
 import json
 import sys
@@ -15,13 +21,16 @@ from civicreason.dilemmas import engine
 
 NAME = "agenda"
 # One row per level. size: n blocs. depth: m options, whether the blocs vote with foresight, the counting rule
-# of the second question, and the share of scenarios in which no option beats every other.
+# of the second question, the share of scenarios in which no option beats every other, and `free`: how many
+# places at the end of the agenda the chair may reorder (asked about where it is set).
 LEVELS = {
     1: dict(n=3, m=3, foresight=False, rule="plurality", cycle=0.3),
     2: dict(n=4, m=3, foresight=False, rule="plurality", cycle=0.3),
     3: dict(n=5, m=4, foresight=False, rule="points", cycle=0.6),
     4: dict(n=8, m=5, foresight=True, rule="points", cycle=0.6),
     5: dict(n=13, m=7, foresight=True, rule="points", cycle=0.7),
+    6: dict(n=19, m=8, foresight=True, rule="points", cycle=0.8, free=4),
+    7: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, free=8),
 }
 _RULE = {"plurality": "each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins",
          "points": "each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the "
@@ -53,12 +62,14 @@ def draw(rng, level, arch):
         r.append(rng.choice(sorted(set(last) - set(r))))
         ranks.append(r[:1] + rng.sample(sorted(set(range(m)) - set(r)), m - 2) + r[1:])
     w.update(seats=seats, ranks=ranks, order=rng.sample(range(m), m), foresight=row["foresight"], rule=row["rule"],
-             turn=engine.reasons(rng, sorted(turn)))
+             turn=engine.reasons(rng, sorted(turn)), free=row.get("free", 0))
     s = solve(w)
     if (s["top"] is None) != (arch["lot"] < row["cycle"]) or (not s["gainers"] and rng.random() < 0.97) or len(s["gainers"]) == n:
         return None
     if s["top"] is None and row["foresight"] and s["adopted"] == _s_adopted(w, _margins(w), False):
         return None  # where foresight is asked for, it changes what is adopted
+    if w["free"] and s["top"] is None and len(s["possible"]) == 1 and rng.random() < 0.9:
+        return None  # where the chair's choice of order is asked about, it mostly has more than one result
     if s["gainers"] == _wordy(ranks)[1] and rng.random() < 0.5:
         return None  # who could gain by misreporting is a matter of the seats: half the draws where the first choices alone give it away are not used
     return w
@@ -89,6 +100,27 @@ def _s_adopted(w, beats, foresight):
     for x in reversed(order[:-1]):
         stand.append(x if all(beats[x][z] > 0 for z in set(stand)) else stand[-1])
     return stand[-1]
+
+
+def _s_possible(w, beats):
+    """The options that some order of the agenda's last `free` places gets adopted, the blocs voting with foresight."""
+    cut = len(w["order"]) - w["free"]
+
+    @functools.lru_cache(maxsize=None)
+    def back(left, stand, last):
+        """From the end of the agenda backwards: `left` are the free options not yet placed, `stand` the survivors so far, `last` the latest of them."""
+        if not left:
+            for x in reversed(w["order"][:cut]):
+                if all(beats[x][z] > 0 for z in stand):
+                    stand, last = stand | {x}, x
+            return {last}
+        out = set()
+        for x in left:
+            through = all(beats[x][z] > 0 for z in stand)
+            out |= back(left - {x}, stand | {x} if through else stand, x if through else last)
+        return out
+
+    return sorted(back(frozenset(w["order"][cut:]), frozenset(), None))
 
 
 def _tally(w, ranks):
@@ -127,38 +159,53 @@ def solve(w):
     wins = [sum(v > 0 for v in row) for row in beats]
     winner, pts = _tally(w, w["ranks"])
     return {"wins": wins, "top": wins.index(m - 1) if m - 1 in wins else None, "adopted": _s_adopted(w, beats, w["foresight"]),
-            "winner": winner, "count": pts[winner], "gainers": [b for b in range(len(w["actors"])) if _s_gains(w, b, winner)]}
+            "winner": winner, "count": pts[winner], "gainers": [b for b in range(len(w["actors"])) if _s_gains(w, b, winner)],
+            **({"possible": _s_possible(w, beats)} if w["free"] else {})}
 
 
-def _c_vote(w, x, y, by=None):
-    """Which of x and y has more seats behind it, each bloc backing the one it ranks higher (or, with `by`, the
-    one whose consequence by[...] it ranks higher)."""
-    by = by or {x: x, y: y}
-    if by[x] == by[y]:
-        return x
-    for_x = sum(s for s, r in zip(w["seats"], w["ranks"]) if r.index(by[x]) < r.index(by[y]))
+def _c_vote(w, x, y):
+    """Which of x and y has more seats behind it, each bloc backing the one it ranks higher."""
+    for_x = sum(s for s, r in zip(w["seats"], w["ranks"]) if r.index(x) <= r.index(y))
     return x if for_x > sum(w["seats"]) - for_x else y
 
 
-def _c_end(w, alive, i):
-    """What is finally adopted if `alive` has come through the votes before stage i."""
-    if i == len(w["order"]):
-        return alive
-    x = w["order"][i]
-    if not w["foresight"]:
-        return _c_end(w, _c_vote(w, alive, x), i + 1)
-    ends = {alive: _c_end(w, alive, i + 1), x: _c_end(w, x, i + 1)}
-    return ends[_c_vote(w, alive, x, ends)]
+def _c_can(w, rest, s, x):
+    """Is there a ranking that a bloc of s seats could report, on top of the others' count `rest`, under which x wins? Rankings are built
+    place by place from the top; a start is given up once some other option is sure to finish ahead of x however the rest is filled in."""
+    m = len(rest)
+    give = lambda p: s * (p if w["rule"] == "points" else p == m - 1)  # what the bloc adds to an option it leaves p options below
+
+    def go(left, p, mark, placed):
+        """left: options not yet placed. p: how many are still unplaced, less one. mark: x's count once placed. placed: counts of the others placed."""
+        most = rest[x] + give(p) if mark is None else mark  # the most x can end with
+        if any(c > most or (c == most and o < x) for o, c in placed + [(o, rest[o]) for o in left if o != x]):
+            return False
+        return not left or any(go(left - {o}, p - 1, rest[x] + give(p) if o == x else mark, placed + [(o, rest[o] + give(p))] * (o != x)) for o in left)
+
+    return go(frozenset(range(m)), m - 1, None, [])
 
 
 def check(w):
     m, n = len(w["levers"]), len(w["actors"])
-    wins = [sum(_c_vote(w, x, y) == x for y in range(m) if y != x) for x in range(m)]
-    top = [x for x in range(m) if all(_c_vote(w, x, y) == x for y in range(m) if y != x)]
+    vote = functools.lru_cache(maxsize=None)(lambda x, y: _c_vote(w, x, y))
+    wins = [sum(vote(x, y) == x for y in range(m) if y != x) for x in range(m)]
+    top = [x for x in range(m) if all(vote(x, y) == x for y in range(m) if y != x)]
+
+    @functools.lru_cache(maxsize=None)
+    def end(alive, rest):
+        """What is finally adopted if `alive` has come through the votes so far and the options in `rest` are still to be put up, in turn.
+        With foresight a vote is in effect between what each side of it would end in."""
+        if not rest:
+            return alive
+        return vote(end(alive, rest[1:]), end(rest[0], rest[1:])) if w["foresight"] else end(vote(alive, rest[0]), rest[1:])
+
     winner, pts = _tally(w, w["ranks"])
     gainers = []
     for b in range(n):
         _, rest = _tally(w, w["ranks"][:b] + [[]] + w["ranks"][b + 1:])  # the other blocs' count, to which every ranking b could report is added in turn
+        if m > 7:  # too many rankings to count out one by one
+            gainers += [b] * any(_c_can(w, rest, w["seats"][b], x) for x in w["ranks"][b][:w["ranks"][b].index(winner)])
+            continue
         ends = set()
         for r in itertools.permutations(range(m)):
             mine = list(rest)
@@ -167,7 +214,11 @@ def check(w):
             ends.add(mine.index(max(mine)))
         if any(w["ranks"][b].index(o) < w["ranks"][b].index(winner) for o in ends):
             gainers.append(b)
-    return {"wins": wins, "top": top[0] if top else None, "adopted": _c_end(w, w["order"][0], 1), "winner": winner, "count": pts[winner], "gainers": gainers}
+    out = {"wins": wins, "top": top[0] if top else None, "adopted": end(w["order"][0], tuple(w["order"][1:])), "winner": winner, "count": pts[winner], "gainers": gainers}
+    if w["free"]:
+        orders = [w["order"][:m - w["free"]] + list(tail) for tail in itertools.permutations(w["order"][m - w["free"]:])]
+        out["possible"] = sorted({end(o[0], tuple(o[1:])) for o in orders})
+    return out
 
 
 def render(w):
@@ -193,28 +244,36 @@ def questions(w, ans):
     L, names = engine.LETTERS, [a["name"] for a in w["actors"]]
     letters = list(L[:len(w["levers"])])
     q1 = ("Question. (a) For each option, how many of the other options does it beat in a pairwise vote in which each bloc backs the one it ranks higher? "
-          "(b) Which option beats every other option in such votes, if any? (c) Which option is adopted under the agenda?\n"
+          "(b) Which option beats every other option in such votes, if any? (c) Which option is adopted under the agenda?"
+          + (" (d) The chair could put the options on the agenda in any other order. " if w["free"] == len(letters) else
+             f" (d) The chair could put the last {w['free']} options on the agenda ({', '.join(L[o] for o in w['order'][-w['free']:])}) in any other "
+             "order, the ones before them staying where they are. " if w["free"] else "")
+          + ("With the blocs voting in the same way whatever the order, which options would be adopted under at least one order open to the chair? "
+             "Give every such option, the one adopted under the agenda as it stands among them." if w["free"] else "") + "\n"
           'End with a last line in exactly this form: FINAL: {"wins": {' + ", ".join(f'"{x}": <number>' for x in letters)
-          + '}, "beats_all": "<option letter, or none>", "adopted": "<option letter>"}')
+          + '}, "beats_all": "<option letter, or none>", "adopted": "<option letter>"' + (', "possible": ["<option letter>", ...]' if w["free"] else "") + "}")
     q2 = (f"Question. Set the agenda aside. The assembly decides by this rule instead: {_RULE[w['rule']]}; a tie goes to the option listed first. "
           f"(a) Which option wins if every bloc reports its true ranking, and with how many {'points' if w['rule'] == 'points' else 'seats'}? (b) Which blocs "
           "could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by "
           "reporting some other ranking? Give every such bloc; there may be none.\n"
           f'End with a last line in exactly this form: FINAL: {{"winner": ["<option letter>", <its {"points" if w["rule"] == "points" else "seats"}>], "gainers": ["<bloc>", ...]}}')
     a1 = {"wins": dict(zip(letters, ans["wins"])), "beats_all": "none" if ans["top"] is None else L[ans["top"]], "adopted": L[ans["adopted"]]}
+    if w["free"]:
+        a1["possible"] = [L[o] for o in ans["possible"]]
     a2 = {"winner": [L[ans["winner"]], ans["count"]], "gainers": [names[b] for b in ans["gainers"]]}
     return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]},
             {"q": q2, "answer": dict(a2, letters=letters, ranks=w["ranks"]), "final": json.dumps(a2), "names": names}]
 
 
 def score(question, final):
-    """First question: fraction of its three parts right (all the pairwise counts make one part; the other two are
-    each one of a few letters and count only when the pairwise counts are right). Second: half for the winner with
+    """First question: fraction of its three parts right, four where the chair's choice of order is asked about (all the
+    pairwise counts make one part; the others are letters and count only when the pairwise counts are right). Second: half for the winner with
     its count, half for exactly the right set of blocs."""
     o, a = obj(final), question["answer"]
     if "wins" in a:
         counts = same(get(o, "wins"), a["wins"])
-        return fraction([counts] + [counts and same(get(o, k), a[k]) for k in ("beats_all", "adopted")])
+        return fraction([counts] + [counts and same(get(o, k), a[k]) for k in ("beats_all", "adopted")]
+                        + ([counts and same_set(get(o, "possible"), a["possible"])] if "possible" in a else []))
     return fraction([named(get(o, "winner"), *a["winner"]), same_set(get(o, "gainers"), a["gainers"])])
 
 

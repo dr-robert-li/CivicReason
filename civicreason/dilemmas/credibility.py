@@ -17,13 +17,16 @@ from civicreason.dilemmas import engine
 
 NAME = "credibility"
 # One row per level. size: n parties. depth: k levers set in turn, each with `settings` settings above 0, joint
-# effects, and the number of devices to work through.
+# effects, and the number of devices to work through. touch: parties a lever moves (3 unless stated). movers: the
+# number of parties that set the levers between them (unless stated, no party sets two while another could set one).
 LEVELS = {
     1: dict(n=2, k=2, settings=2, links=1, devices=2),
     2: dict(n=3, k=2, settings=2, links=1, devices=2),
     3: dict(n=4, k=3, settings=2, links=1, devices=3),
     4: dict(n=6, k=4, settings=2, links=3, devices=4),
     5: dict(n=8, k=5, settings=2, links=5, devices=5),
+    6: dict(n=10, k=7, settings=2, links=10, devices=6, touch=4, movers=5),
+    7: dict(n=12, k=8, settings=2, links=14, devices=7, touch=5, movers=5),
 }
 
 
@@ -34,10 +37,10 @@ def draw(rng, level, arch):
     w["own"] = []
     for l in range(k):  # a lever is set by a party it moves: mostly one it usually hurts, and one that sets no other lever while there is one
         can = [a for a in range(n) if w["usual"][l][a] != 0]
-        can = [a for a in can if a not in w["own"]] or can
+        can = [a for a in can if (a in w["own"]) == (len(set(w["own"])) >= row.get("movers", n))] or can
         hurt = [a for a in can if w["usual"][l][a] == -1]
         w["own"].append(rng.choice(hurt if hurt and rng.random() < 0.75 else can))
-    engine.pw(rng, w, row["settings"], 2 + (n > 3), row["links"], own=w["own"])
+    engine.pw(rng, w, row["settings"], row.get("touch", 2 + (n > 3)), row["links"], own=w["own"])
     for x in w["links"]:  # a joint effect falls on a party that sets one of its two levers and outweighs what that lever does to it, so that what a party does depends on the others
         l, s = rng.choice(x["when"])
         x["actor"] = w["own"][l]
@@ -55,8 +58,7 @@ def draw(rng, level, arch):
             return None
         w["deal"] = free
     else:
-        packages = [list(p) for p in itertools.product(range(row["settings"] + 1), repeat=k)]
-        better = [p for p in packages if all(x > y for a, (x, y) in enumerate(zip(engine.position(w, p), at)) if a in movers)]
+        better = _better(w, at, movers)
         if not better or (not any(free) and rng.random() < 0.98):
             return None  # "nobody moves a lever" may be what results, but hardly ever: it is what answering with nothing says
         w["deal"] = rng.choice(better)
@@ -75,6 +77,26 @@ def draw(rng, level, arch):
     first = keeps[:1] + breaks[:1]
     w["devices"] = rng.sample((first + [d for d in offers if d not in first])[:row["devices"]], row["devices"])
     return w
+
+
+def _better(w, at, movers):
+    """Every package that leaves each party that sets a lever better off than at `at`, lowest settings first."""
+    k, out = len(w["levers"]), []
+    reach = [[sum(x["delta"] for x in w["links"] if x["actor"] == a and x["delta"] > 0) for a in movers]]  # the most the levers from l on, and the joint effects, can add
+    for rows in reversed(w["effects"]):
+        reach.insert(0, [r + max(0, *(e[a] for e in rows)) for r, a in zip(reach[0], movers)])
+
+    def go(pkg, pos):
+        if any(p + r <= at[a] for p, r, a in zip(pos, reach[len(pkg)], movers)):
+            return  # some mover cannot be brought above where it would end anyway
+        if len(pkg) == k:
+            out.extend([pkg] * all(engine.position(w, pkg)[a] > at[a] for a in movers))
+            return
+        for s in range(len(w["effects"][0]) + 1):
+            go(pkg + [s], [p + w["effects"][len(pkg)][s - 1][a] * (s > 0) for p, a in zip(pos, movers)])
+
+    go([], [w["base"][a] for a in movers])
+    return out
 
 
 def _wordy(w):
@@ -123,11 +145,12 @@ def solve(w):
     return {"free": _s_play(w, None)[0], "devices": [_s_play(w, d)[0] for d in w["devices"]]}
 
 
-def _c_play(w, dev):
+def _c_play(w, dev, ends):
+    """ends: the final positions under every package, with no device in force."""
     order, held, bonded, size = _setup(w, dev)
     table = {}  # settings in the order of moves -> (package, final positions)
-    for pkg in itertools.product(range(len(w["effects"][0]) + 1), repeat=len(order)):
-        pos = engine.position(w, pkg)
+    for pkg in ends:
+        pos = list(ends[pkg])
         for a in bonded:
             if [pkg[l] for l in order if w["own"][l] == a] != [w["deal"][l] for l in order if w["own"][l] == a]:
                 pos[a] -= size
@@ -144,7 +167,8 @@ def _c_play(w, dev):
 
 
 def check(w):
-    return {"free": _c_play(w, None), "devices": [_c_play(w, d) for d in w["devices"]]}
+    ends = {pkg: engine.position(w, pkg) for pkg in itertools.product(range(len(w["effects"][0]) + 1), repeat=len(w["levers"]))}
+    return {"free": _c_play(w, None, ends), "devices": [_c_play(w, d, ends) for d in w["devices"]]}
 
 
 def _device(w, d):
