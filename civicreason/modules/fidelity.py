@@ -2,11 +2,14 @@
 
 Solver: set algebra over indexes of who holds which position. Checker: plain loops over the stakeholders,
 statement by statement. Statements are objects with computed truth; their wording is rendered from them.
+From level 8 the question is which delegations a summary was drawn up from. Solver: delegation by delegation, in or
+out, dropping a branch once a count is overshot or can no longer be reached. Checker: the delegations in two halves,
+every choice within a half listed with the counts it gives, and the two lists matched.
 """
 import json
 from collections import defaultdict
 
-from civicreason.common import build, listing, measures, num, obj, people, words
+from civicreason.common import build, listing, measures, norm, num, obj, people, words
 
 # One row per level; a new level is a new row. size: n stakeholders and statements per summary. depth: the kinds
 # of statement (single positions, then counts and majorities, then two-way filters, comparisons, "every ... also",
@@ -17,6 +20,11 @@ from civicreason.common import build, listing, measures, num, obj, people, words
 # statement to change its truth: at 2 and then 1, a count that is nearly right gets the statement wrong. Only
 # counts and comparisons are used there: they can be true or false within that distance, so the kind of a statement
 # gives nothing away ("every ... also" is nearly always false, "in every district at least one" nearly always true).
+# Levels 8 to 10 ask the reverse question. A summary of exact counts was drawn up from some of the delegations only
+# (a delegation is one guild's stakeholders in one district; `nd` districts times `ng` guilds give 18, 24 and 30 of
+# them, so 2^18, 2^24 and 2^30 possible sets) and every statement is true of those: which ones? Statements are added
+# until exactly one set fits. A draw is used only if the obvious method does not find it (start from all the
+# delegations and take out or put back one at a time while the counts come closer to the stated ones).
 LEVELS = {
     1: dict(n=6, measures=3, statements=8, conds=0.0, ceilings=0.0, types=["stance"]),
     2: dict(n=20, measures=4, statements=8, conds=0.0, ceilings=0.4, types=["stance", "stance", "ceiling", "count"]),
@@ -27,6 +35,9 @@ LEVELS = {
             types=["count", "both", "compare", "count2", "count2", "lead", "each"]),
     7: dict(n=240, measures=6, statements=26, conds=0.5, ceilings=0.5, slack=1,
             types=["both", "compare", "count2", "count2", "lead", "lead", "each", "each"]),
+    8: dict(n=240, measures=6, conds=0.5, ceilings=0.5, nd=3, ng=6),
+    9: dict(n=240, measures=6, conds=0.5, ceilings=0.5, nd=4, ng=6),
+    10: dict(n=240, measures=6, conds=0.5, ceilings=0.5, nd=5, ng=6),
 }
 _GUILDS = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds"]
 _LEVY = ["hearth rate", "gate rate", "quay rate", "plough rate"]
@@ -217,7 +228,7 @@ def _draw(rng, level):
     row = LEVELS[level]
     k, n = row["measures"], row["n"]
     data = {"level": level, "polity": words(rng, 1, 3)[0], "clerk": rng.choice(_CLERK), "levy": rng.choice(_LEVY), "measures": measures(rng, k),
-            "districts": words(rng, 3 if n < 30 else 4), "guilds": rng.sample(_GUILDS, 3 if n < 30 else 4), "people": [], "summaries": []}
+            "districts": words(rng, row.get("nd", 3 if n < 30 else 4)), "guilds": rng.sample(_GUILDS, row.get("ng", 3 if n < 30 else 4)), "people": [], "summaries": []}
     for name in people(rng, n):
         order = rng.sample(range(k), k)
         p = {"name": name, "district": rng.randrange(len(data["districts"])), "guild": rng.randrange(len(data["guilds"])), "for": [], "against": [],
@@ -230,6 +241,25 @@ def _draw(rng, level):
         p["for"].sort()
         p["against"].sort()
         data["people"].append(p)
+    for _ in range(2 if "nd" in row else 0):
+        source = [c for c in _cells(data) if rng.random() < 0.5]  # the delegations this summary is drawn up from
+        have, inside = _index(dict(data, people=[p if [p["district"], p["guild"]] in source else dict(p, district=-1, guild=-1) for p in data["people"]]))
+        summary = []
+        while not (len(summary) >= 8 and len(_s_sources(data, summary)) == 1):
+            kind = rng.choice(["district", "guild"])
+            st = {"t": "count", "g": [kind, rng.randrange(len(data[kind + "s"]))], "m": rng.randrange(k), "s": rng.choice(["for", "against"])}
+            if rng.random() < 0.4:
+                st.update(t="count2", m2=rng.choice([m for m in range(k) if m != st["m"]]), s2=rng.choice(["for", "against"]))
+            st["n"] = len(inside[tuple(st["g"])] & have[st["m"], st["s"]] & (have[st["m2"], st["s2"]] if "m2" in st else inside[tuple(st["g"])]))
+            if all({**old, "n": 0} != {**st, "n": 0} for old in summary):
+                summary.append(st)
+            if len(summary) > 40:
+                return None
+        if _nudged(data, summary) == source:
+            return None
+        data["summaries"].append(summary)
+    if "nd" in row:
+        return data
     ix = _index(data)
     for _ in range(2):
         total = row["statements"]
@@ -249,12 +279,89 @@ def _draw(rng, level):
     return data
 
 
+def _cells(data):
+    return [[d, h] for d in range(len(data["districts"])) for h in range(len(data["guilds"]))]
+
+
+def _s_adds(data, summary, cells):
+    """For each delegation, what it adds to the count of each statement."""
+    have, inside = _index(data)
+    owns = [inside["district", d] & inside["guild", h] for d, h in cells]
+    return [[len(own & inside[tuple(st["g"])] & have[st["m"], st["s"]] & (have[st["m2"], st["s2"]] if st["t"] == "count2" else own)) for st in summary] for own in owns]
+
+
+def _s_sources(data, summary, cells=None, limit=2):
+    """-> the sets of delegations (out of `cells`, by default all) of which every statement is true; the search stops once
+    there are `limit` of them."""
+    cells = _cells(data) if cells is None else cells
+    adds, want, found = _s_adds(data, summary, cells), [st["n"] for st in summary], []
+    left = [[sum(a[j] for a in adds[i:]) for j in range(len(summary))] for i in range(len(cells) + 1)]  # what the delegations from i on can still add
+
+    def go(i, sums, picked):
+        if len(found) >= limit or any(x > w or x + more < w for x, w, more in zip(sums, want, left[i])):
+            return
+        if i == len(cells):
+            found.append(picked)
+            return
+        go(i + 1, [x + a for x, a in zip(sums, adds[i])], picked + [cells[i]])
+        go(i + 1, sums, picked)
+
+    go(0, [0] * len(summary), [])
+    return sorted(found)
+
+
+def _nudged(data, summary):
+    """Where the obvious method ends: from all the delegations, take out or put back the one that brings the counts
+    closest to the stated ones, for as long as one brings them closer."""
+    cells = _cells(data)
+    adds, want = _s_adds(data, summary, cells), [st["n"] for st in summary]
+    off = lambda used: sum(abs(sum(adds[i][j] for i in used) - w) for j, w in enumerate(want))
+    used = set(range(len(cells)))
+    while True:
+        best = min((used ^ {i} for i in range(len(cells))), key=off)
+        if off(best) >= off(used):
+            return [cells[i] for i in sorted(used)]
+        used = best
+
+
 def solve(data):
+    if "nd" in LEVELS[data["level"]]:
+        found = [_s_sources(data, summary) for summary in data["summaries"]]
+        return None if any(len(sets) != 1 for sets in found) else [sets[0] for sets in found]
     ix = _index(data)
     return [[i for i, st in enumerate(summary, 1) if not _s_truth(data, ix, st)] for summary in data["summaries"]]
 
 
+def _c_sources(data, summary, cells=None):
+    """-> every set of delegations (out of `cells`, by default all) of which every statement is true. The delegations in
+    two halves: every choice within the first half is filed under the counts it gives; every choice within the second
+    half is then looked up under the counts it leaves to be made up."""
+    cells = [[d, h] for d in range(len(data["districts"])) for h in range(len(data["guilds"]))] if cells is None else cells
+    adds = {tuple(c): [0] * len(summary) for c in cells}
+    for p in data["people"]:
+        for j, st in enumerate(summary):
+            counted = p[st["g"][0]] == st["g"][1] and st["m"] in p[st["s"]]
+            if counted and st["t"] == "count2" and st["m2"] not in p[st["s2"]]:
+                counted = False
+            if counted and (p["district"], p["guild"]) in adds:
+                adds[p["district"], p["guild"]][j] += 1
+    halves = []
+    for half in (cells[:len(cells) // 2], cells[len(cells) // 2:]):
+        choices = [((0,) * len(summary), ())]
+        for c in half:
+            choices += [(tuple(x + a for x, a in zip(counts, adds[tuple(c)])), picked + (c,)) for counts, picked in choices]
+        halves.append(choices)
+    filed = defaultdict(list)
+    for counts, picked in halves[0]:
+        filed[counts].append(picked)
+    want = [st["n"] for st in summary]
+    return sorted(list(first + picked) for counts, picked in halves[1] for first in filed.get(tuple(w - x for w, x in zip(want, counts)), ()))
+
+
 def check(data):
+    if "nd" in LEVELS[data["level"]]:
+        found = [_c_sources(data, summary) for summary in data["summaries"]]
+        return None if any(len(sets) != 1 for sets in found) else [sets[0] for sets in found]
     out = []
     for summary in data["summaries"]:
         out.append([])
@@ -319,6 +426,18 @@ def render(data):
 def make(seed, level):
     data, answer, rejected = build("fidelity", seed, level, _draw, solve, check)
     questions = []
+    for summary, source in zip(data["summaries"], answer) if "nd" in LEVELS[level] else ():
+        q = (f"{data['clerk']} drew up the summary below from the commitments of some of the delegations only; a delegation is the stakeholders of one guild "
+             "in one district. Each statement counts only stakeholders of the delegations that were used.\n"
+             + "\n".join(f"{i}. {_statement(data, st)}" for i, st in enumerate(summary, 1))
+             + "\nQuestion. Which delegations was the summary drawn up from? Every statement in it is true of the delegations used, taken together, and exactly "
+               "one set of delegations fits. A stakeholder supports or opposes only the measures the record says so for, and \"accepts X only if Y\" "
+               "is neither support for X nor a position on Y.\n"
+               'End with a last line in exactly this form: FINAL: [["<district>", "<guild>"], ...]')
+        key = [[data["districts"][d], data["guilds"][h]] for d, h in source]
+        questions.append({"q": q, "answer": {"source": key}, "final": json.dumps(key)})
+    if questions:
+        return {"text": render(data), "questions": questions, "rejected": rejected, "data": data}
     for summary, false in zip(data["summaries"], answer):
         q = (f"{data['clerk']} has summarised the commitments in the numbered statements below.\n"
              + "\n".join(f"{i}. {_statement(data, st)}" for i, st in enumerate(summary, 1))
@@ -333,7 +452,11 @@ def make(seed, level):
 def score(question, final):
     """F1 against the true set, rescaled so that listing every statement scores 0, then squared so that a random
     set of numbers scores under 5 percent on average. Exactly 1 only for the exact set."""
-    o, key, total = obj(final), set(question["answer"]["false"]), question["answer"]["statements"]
+    o = obj(final)
+    if "source" in question["answer"]:  # from level 8: 1 for exactly the delegations used, 0 for any other set
+        pairs = [tuple(map(norm, x)) for x in o if isinstance(x, list) and len(x) == 2 and all(isinstance(v, str) for v in x)] if isinstance(o, list) else []
+        return float(isinstance(o, list) and len(pairs) == len(o) and sorted(pairs) == sorted(tuple(map(norm, x)) for x in question["answer"]["source"]))
+    key, total = set(question["answer"]["false"]), question["answer"]["statements"]
     if not isinstance(o, list) or not o:
         return 0.0
     named = {n if isinstance(n := num(x), (int, float)) and n == n else f"junk{i}" for i, x in enumerate(o)}
