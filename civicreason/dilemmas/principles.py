@@ -25,6 +25,9 @@ LEVELS = {
     6: dict(n=18, k=8, settings=3, touch=6, links=20, plans=16, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4, loss=3),
     7: dict(n=24, k=8, settings=3, touch=8, links=44, plans=28, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4, loss=3),
 }
+# from level 8 the second question is a search over all packages: the cheapest new plan that clears a bar on four counts at once
+LEVELS.update({8: dict(LEVELS[5], k=8, settings=4, loss=4, search=True), 9: dict(LEVELS[5], n=18, k=8, settings=6, links=12, loss=6, search=True),
+               10: dict(LEVELS[5], n=24, k=8, settings=9, touch=7, links=16, loss=9, search=True)})
 _RULES = {
     "majority": ("Each member backs the plan under which its own party stands highest; members of a party with two or more equal-best plans back none. "
                  "The plan with the most backers is selected.", "backers"),
@@ -55,6 +58,10 @@ def draw(rng, level, arch):
     if ("limited_loss" in first and not 2 <= within < row["plans"]) or (first.get("pairwise") == [0, 0] and rng.random() < 0.8):
         return None  # "nothing qualifies" must not be the usual answer
     w["drop"] = rng.choice(sorted({p for p, _ in first.values() if p})) - 1  # the plan withdrawn in the second question is one that was selected
+    if "search" in row:
+        engine.lever_menu(rng, w)
+        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))
+        return w if w["goal"] else None
     return w if solve(w) else None
 
 
@@ -112,8 +119,27 @@ def _s_map(w, plans):
     return out
 
 
+def _s_ends(w, chosen):
+    """A new plan made up of the chosen settings on four counts: the worst-placed party's position, the sum of positions over all
+    members, that sum over the members of the parties now below the line, and the largest loss of any party against its present
+    position (counted downwards). None if two of the settings are of the same lever."""
+    pos, at, size, base = list(w["base"]), {}, w["size"], w["base"]
+    for i in chosen:
+        l, s = w["menu"][i]["set"]
+        if l in at:
+            return None
+        at[l] = s
+        pos = [p + d for p, d in zip(pos, w["effects"][l][s - 1])]
+    for link in w["links"]:
+        if all(at.get(l, 0) >= s for l, s in link["when"]):
+            pos[link["actor"]] += link["delta"]
+    return [min(pos), sum(m * x for m, x in zip(size, pos)), sum(m * x for m, x, b in zip(size, pos, base) if b < w["line"]), min(x - b for x, b in zip(pos, base))]
+
+
 def solve(w):
     both = [_s_map(w, list(range(len(w["plans"])))), _s_map(w, [p for p in range(len(w["plans"])) if p != w["drop"]])]
+    if None not in both and "menu" in w:
+        both[1] = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
     return None if None in both else both
 
 
@@ -143,14 +169,29 @@ def _c_map(w, plans):
     return out
 
 
+def _c_ends(w, chosen):
+    pkg = engine.packed(w, chosen)
+    if pkg is None:
+        return None
+    pos, total, needy, loss = engine.position(w, pkg), 0, 0, 0
+    for a, x in enumerate(pos):
+        total += w["size"][a] * x
+        if w["base"][a] < w["line"]:
+            needy += w["size"][a] * x
+        loss = max(loss, w["base"][a] - x)
+    return [sorted(pos)[0], total, needy, -loss]
+
+
 def check(w):
     both = [_c_map(w, list(range(len(w["plans"])))), _c_map(w, [p for p in range(len(w["plans"])) if p != w["drop"]])]
+    if None not in both and "menu" in w:
+        both[1] = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
     return None if None in both else both
 
 
 def render(w):
     lines = engine.intro(w) + ["Members: " + ", ".join(f"{a['name']} {m}" for a, m in zip(w["actors"], w["size"])) + "."]
-    lines += engine.lever_text(w, costs=False) + ["", "Plans on the table. Exactly one is adopted; a lever a plan does not mention stays at 0."]
+    lines += engine.lever_text(w, costs="menu" in w) + ["", "Plans on the table. Exactly one is adopted; a lever a plan does not mention stays at 0."]
     for i, plan in enumerate(w["plans"], 1):
         lines.append(f"Plan {i}: " + (", ".join(f"{engine.LETTERS[l]} at {s}" for l, s in enumerate(plan) if s) or "every lever at 0") + ".")
     lines += ["", "Principles. Each selects one plan, by its own test."]
@@ -164,12 +205,21 @@ def questions(w, ans):
           f"End with a last line in exactly this form: FINAL: {form}")
     q2 = (f"Question. Plan {w['drop'] + 1} is withdrawn; the other plans keep their numbers. For each principle, which of the remaining plans does it "
           f"select, and with what figure?\nEnd with a last line in exactly this form: FINAL: {form}")
+    if "menu" in w:
+        low, total, needy, loss = w["goal"]
+        return [{"q": q1, "answer": ans[0], "final": json.dumps(ans[0])},
+                engine.package_question(dict(w, found=ans[1]), "Set the plans on the table aside. A new plan is to be drawn up that every camp can defend: any setting for every lever, at the cost "
+                                        f"of its settings. It must leave the worst-placed party at {low} or higher; the sum of positions over all members at {total} or more; the sum of "
+                                        f"positions over the members of the parties whose present position is below {w['line']} at {needy} or more; and no party more than {-loss} below "
+                                        "its present position. Which plan does all four at the lowest total cost?")]
     return [{"q": q, "answer": a, "final": json.dumps(a)} for q, a in ((q1, ans[0]), (q2, ans[1]))]
 
 
 def score(question, final):
     """Fraction of the principles for which both the plan and its figure are right."""
     o = obj(final)
+    if "package" in question["answer"]:
+        return engine.search_score(question, final)
     return fraction(same(get(o, rule), key) for rule, key in question["answer"].items())
 
 
