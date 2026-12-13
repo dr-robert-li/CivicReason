@@ -1,0 +1,61 @@
+"""CivicReason batch path against the local stub endpoint of test_runner. No request leaves this machine."""
+import json
+
+import pytest
+
+from civicreason import batch, run, score, trace
+from test_runner import KEY, THOUGHT, _items, _stored, stub  # noqa: F401  (stub is a fixture)
+
+
+def test_batch_submit_poll_results(stub, tmp_path, capsys):
+    out, its = tmp_path / "m.jsonl", _items(["right", "wrong", "silent", "flaky", "moderated"])
+    extra = run.options(["stubco"], True, True, "high")
+    go = lambda **kw: batch.run_batch(its, stub.url, "author/m", out, extra=extra, api_key=KEY, chunk=2, poll=0, sleep=lambda s: None, **kw)
+    assert go() == 5 and len(stub.batches) == 3
+    first = json.loads(stub.submitted[0], object_pairs_hook=list)
+    assert [k for k, _ in first] == ["endpoint", "model", "completion_window", "provider", "requests"], "the endpoint refuses a body with `requests` not last"
+    sub = json.loads(stub.submitted[0])
+    assert (sub["endpoint"], sub["model"], sub["completion_window"]) == ("/v1/chat/completions", "author/m", "24h")
+    assert sub["provider"] == {"only": ["stubco"], "allow_fallbacks": False} and "data_collection" in capsys.readouterr().err
+    assert [r["custom_id"] for r in sub["requests"]] == ["stub/1/0/q0", "stub/1/1/q0"]
+    body = sub["requests"][0]["body"]
+    assert set(body) == {"model", "messages", "temperature", "seed", "max_tokens", "reasoning"} and body["reasoning"] == {"effort": "high"}
+    assert all(set(h) <= {"accept-encoding", "content-type", "content-length", "host", "user-agent", "connection", "authorization"} for h in stub.headers)
+    # results come back paginated and out of order; rows and traces are the ones the direct path writes
+    rows = score.load(out)
+    assert [rows[i["id"]]["outcome"] for i in its] == ["answered", "answered", "no_answer", "api_error", "no_answer"] and stub.pages == 5
+    assert rows["stub/1/4/q0"]["cause"] == "moderation" and [rows[i["id"]]["batch"] for i in its] == ["batch-0", "batch-0", "batch-1", "batch-1", "batch-2"]
+    direct = tmp_path / "direct.jsonl"
+    run.run(its[:1], stub.url, "author/m", direct, extra=extra, timeout=10)
+    d, b = score.load(direct)["stub/1/0/q0"], rows["stub/1/0/q0"]
+    assert set(b) == set(d) | {"batch"} and b["trace_sha256"] == d["trace_sha256"] and (b["score"], b["served_provider"], b["cost"]) == (1.0, "StubCo", 0.25)
+    assert b["params"] == {k: v for k, v in body.items() if k != "messages"}
+    assert trace.read(trace.path_for(out))[b["trace_sha256"]]["reasoning"] == THOUGHT and KEY not in _stored(out)
+    log = [json.loads(line) for line in out.with_suffix(".batches.jsonl").read_text().splitlines()]
+    assert log[0] == {"batch": "batch-0", "items": ["stub/1/0/q0", "stub/1/1/q0"]} and log[1] == {"batch": "batch-0", "status": "completed", "cost": 0.5}
+    # the cost of a batch as a whole (3 x 0.5) counts, not the sum of its rows
+    assert run.spent(out, {"batch-0": 0.5, "batch-1": 0.5, "batch-2": 0.5}) == 1.5 and run.spent(out) == 0.75
+    # the next run sends only the request that failed
+    stub.flaky = False
+    assert go() == 1 and len(stub.batches) == 4 and json.loads(stub.submitted[-1])["requests"][0]["custom_id"] == "stub/1/3/q0"
+    assert score.load(out)["stub/1/3/q0"]["outcome"] == "answered" and go() == 0 and len(stub.batches) == 4
+
+
+def test_batch_resumes_by_polling_and_respects_the_cap(stub, tmp_path, capsys):
+    out, its = tmp_path / "m.jsonl", _items(["right"] * 6)
+
+    def dropped(seconds):
+        raise KeyboardInterrupt  # the session drops while the first batch is still running
+
+    with pytest.raises(KeyboardInterrupt):
+        batch.run_batch(its, stub.url, "m", out, chunk=2, poll=0, sleep=dropped)
+    assert len(stub.batches) == 1 and not out.exists() and "batch-0" in out.with_suffix(".batches.jsonl").read_text()
+    go = lambda **kw: batch.run_batch(its, stub.url, "m", out, chunk=2, poll=0, sleep=lambda s: None, **kw)
+    # resumed: the saved batch is polled and collected, not submitted again; then the cap (1.0) stops the run after the second batch
+    assert go(max_cost=1.0) == 4 and len(stub.batches) == 2 and "cap of 1.0 USD" in capsys.readouterr().err
+    assert go(max_cost=1.0) == 0 and len(stub.batches) == 2
+    stub.broke = True  # the endpoint refuses a batch it estimates to be over the balance
+    assert go() == 0 and len(stub.submitted) == 3 and len(stub.batches) == 2 and "402" in capsys.readouterr().err
+    stub.broke, stub.batch_cost, stub.ends = False, None, "expired"
+    assert go() == 2 and "ended as expired" in capsys.readouterr().err and len(score.load(out)) == 6  # what an expired batch did finish is kept
+    assert run.spent(out, {"batch-0": 0.5, "batch-1": 0.5, "batch-2": None}) == 1.5, "a batch that reports no cost of its own counts by its rows"

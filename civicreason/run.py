@@ -3,6 +3,7 @@
     python -m civicreason.run --url http://127.0.0.1:8080/v1 --model NAME --out results/NAME.jsonl
     python -m civicreason.run --url https://openrouter.ai/api/v1 --model AUTHOR/NAME --out results/NAME.jsonl \\
         --provider-only SLUG --no-fallbacks --deny-data-collection --reasoning-effort high --max-cost 5
+    python -m civicreason.run ... --batch --batch-chunk 20   # asynchronous batch endpoint, see civicreason/batch.py
     python -m civicreason.run --demo        # self-check against a fake local server
     python -m civicreason.run --sizes       # prompt size estimate per module and level
     python -m civicreason.run --samples DIR # one readable sample per module and level
@@ -420,6 +421,9 @@ def main(argv=None):
     ap.add_argument("--deny-data-collection", action="store_true", help="only providers that do not keep or train on prompts (provider.data_collection deny)")
     ap.add_argument("--reasoning-effort", help="reasoning effort to request, for example low, medium or high (reasoning.effort)")
     ap.add_argument("--max-cost", type=float, metavar="USD", help="stop, resumably, once the cost the endpoint reports for this file reaches this")
+    ap.add_argument("--batch", action="store_true", help="use the asynchronous batch endpoint ({base}/batches) instead of one request at a time")
+    ap.add_argument("--batch-chunk", type=int, default=20, metavar="N", help="items per batch; the cost cap is checked between batches (default 20)")
+    ap.add_argument("--batch-poll", type=float, default=60, metavar="SECONDS", help="seconds between checks of a batch (default 60)")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--sizes", action="store_true")
     ap.add_argument("--samples", metavar="DIR")
@@ -442,7 +446,12 @@ def main(argv=None):
     its = build_items(CONFIG, seeds)
     extra = options(args.provider_only.split(",") if args.provider_only else None, args.no_fallbacks, args.deny_data_collection,
                     args.reasoning_effort, json.loads(args.extra) if args.extra else None)
-    n = run(its, args.url, args.model, args.out, extra=extra, api_key=api_key(args.key_env), timeout=args.timeout, max_cost=args.max_cost)
+    if args.batch:
+        from civicreason import batch
+        n = batch.run_batch(its, args.url, args.model, args.out, extra=extra, api_key=api_key(args.key_env), chunk=args.batch_chunk,
+                            max_cost=args.max_cost, poll=args.batch_poll)
+    else:
+        n = run(its, args.url, args.model, args.out, extra=extra, api_key=api_key(args.key_env), timeout=args.timeout, max_cost=args.max_cost)
     rows = score.load(args.out)
     print(f"{n} rows written in this run; {len(rows)} of {len(its)} requests on record in {args.out}")
     print(score.render(*score.rank({Path(args.out).stem: rows})))
