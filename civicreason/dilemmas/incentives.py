@@ -227,14 +227,15 @@ def questions(w, ans):
     a1 = dict(zip(ids, ans["net"]))
     a2 = {"best": [ans["best"], ans["net"][ans["best"] - 1] if ans["best"] else 0], "gamed": ans["gamed"]}
     if "menu" in w:
-        def part(kind, j, *_, by):
+        def part(move):
+            kind, j, by = move[0], move[1], move[-1]
             return (f"makes room for {by} more unit{'s' * (by > 1)} in course {_COURSES[j]}" if kind == "courses" else
                     f"{'adds' if by > 0 else 'takes'} {abs(by)} {'to' if by > 0 else 'from'} what a unit is paid for course {_COURSES[j]}")
         lines = ", ".join(f"K{k + 1} {v}" for k, v in enumerate(w["goal"][:-1]))
         return [engine.search_question(w | ans, f"{payer} offers scheme 1 and can adjust it course by course. Each adjustment below has a cost of its own to {payer}, which is not counted in "
-                                       f"{payer}'s net.", lambda m: "It " + " and ".join(part(*move) for move in m["moves"]),
+                                       f"{payer}'s net.", lambda m: "It " + " and ".join(map(part, m["moves"])),
                                        f"To stay in, the units of each kind must be left at least a stated amount between them (pay minus cost, added up over the units of the kind): {lines}. "
-                                       f"{payer} for its part wants a net of at least {w['goal'][-1]}. Which adjustments should {payer} make so that all of this holds, at the lowest total cost?"),
+                                       f"{payer} for its part will not accept a net below {w['goal'][-1]}. Which adjustments should {payer} make so that all of this holds, at the lowest total cost?"),
                 {"q": q2, "answer": dict(a2, schemes=len(ids)), "final": json.dumps(a2)}]
     return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": dict(a2, schemes=len(ids)), "final": json.dumps(a2)}]
 
