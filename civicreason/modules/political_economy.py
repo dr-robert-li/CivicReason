@@ -14,12 +14,23 @@ from civicreason.common import build, fraction, get, obj, plain, same, words
 # on tax and levy together; `marginal` adds the question of what a household keeps of a rise in income;
 # `contest` is the least number of different groups that must come out worst off across the packages (a draw where
 # one group is worst off whatever the package is not used at that level).
+# Levels 6 and 7 keep 240 groups and add rules that act on the other rules: `fade` (the untaxed amount shrinks as
+# income rises), `relief` (no hearth levy for households with enough dependants, unless their income is too high),
+# `means` (the district supplement or surcharge depends on income), `credit` (a flat amount for households up to an
+# income line, set at one of the two lowest incomes of the pool). `incomes` is a narrower pool; with the credit it makes the worst-off group a contest between
+# kinds of household that the rules decide, where at level 5 it is a household of the lowest income; `rise` are the rises in income asked about, in units
+# of STEP, wide enough to cross the edges of bands, tapers and reliefs; the district is larger, and there are more
+# packages and bands.
 LEVELS = {
     1: dict(groups=6, district=3, packages=2, bands=1, allowance=False, grant=True, levy=False, adjust=False, taper=False, cap=False, marginal=False, contest=1),
     2: dict(groups=20, district=4, packages=3, bands=2, allowance=True, grant=True, levy=False, adjust=False, taper=False, cap=False, marginal=False, contest=1),
     3: dict(groups=60, district=5, packages=3, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=False, cap=False, marginal=False, contest=2),
     4: dict(groups=120, district=5, packages=3, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=True, cap=False, marginal=True, contest=2),
     5: dict(groups=240, district=5, packages=4, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=True, cap=True, marginal=True, contest=3),
+    6: dict(groups=240, district=20, packages=5, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=True, cap=True, marginal=True, contest=3,
+            fade=True, relief=True, means=True, credit=True, incomes=[100, 120, 120, 140, 140, 160, 180, 200], rise=[2, 3, 4]),
+    7: dict(groups=240, district=40, packages=6, bands=4, allowance=True, grant=True, levy=True, adjust=True, taper=True, cap=True, marginal=True, contest=4,
+            fade=True, relief=True, means=True, credit=True, incomes=[120, 120, 140, 140, 160, 160, 180], rise=[3, 4, 5]),
 }
 STEP = 20  # every income, allowance and band edge is a multiple of this
 _TRADES = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds", "glassblowers", "carters", "potters", "salters"]
@@ -38,7 +49,11 @@ def _package(rng, row, name, n_districts):
             "levy": rng.choice([0, 1, 2, 3]) if row["levy"] else 0,
             "adjust": [rng.randrange(n_districts), rng.choice([-15, -10, -5, 5, 10, 15])] if row["adjust"] and rng.random() < 0.7 else None,
             "taper": [rng.choice([100, 120, 160, 200]), rng.choice([4, 5, 10])] if row["taper"] and rng.random() < 0.8 else None,
-            "cap": rng.choice([20, 25, 30]) if row["cap"] and rng.random() < 0.7 else None}
+            "cap": rng.choice([20, 25, 30]) if row["cap"] and rng.random() < 0.7 else None,
+            "fade": [rng.choice([80, 100, 120, 140]), rng.choice([20, 40])] if row.get("fade") and rng.random() < 0.7 else None,
+            "relief": [rng.choice([2, 3]), rng.choice([100, 140, 180])] if row.get("relief") and rng.random() < 0.7 else None,
+            "means": rng.choice([120, 140, 160]) if row.get("means") and rng.random() < 0.7 else None,
+            "credit": [rng.choice(sorted(set(row["incomes"]))[:2]), rng.choice([15, 20, 25, 30])] if row.get("credit") and rng.random() < 0.7 else None}
 
 
 def _draw(rng, level):
@@ -51,30 +66,42 @@ def _draw(rng, level):
     inside = set(rng.sample(range(n), row["district"]))
     for i, name in enumerate(words(rng, n)):
         members = rng.randint(1, 6)
-        data["groups"].append({"name": f"the {name} {rng.choice(_TRADES)}", "households": rng.randint(1, 6), "income": rng.choice(_INCOMES), "members": members,
+        data["groups"].append({"name": f"the {name} {rng.choice(_TRADES)}", "households": rng.randint(1, 6), "income": rng.choice(row.get("incomes", _INCOMES)), "members": members,
                                "dependants": rng.randrange(members), "district": asked if i in inside else rng.choice([d for d in range(nd) if d != asked])})
     lowest = {min(range(n), key=lambda i: _s_net(pkg, data["groups"][i], data["groups"][i]["income"])) for pkg in data["packages"]}
     if len(lowest) < row["contest"]:
         return None
     with_dependants = [i for i, g in enumerate(data["groups"]) if g["dependants"]]
     data["ask"] = {"district": asked, "costs": 10 * rng.randint(5, 40), "probe": rng.choice(with_dependants or [0])}
+    if "rise" in row:
+        data["ask"]["rise"] = STEP * rng.choice(row["rise"])
     return data
 
 
 def _s_net(pkg, g, income):
-    taxable, tax, lo = max(0, income - pkg["allowance"]), 0, 0
+    allowance = pkg["allowance"]
+    if pkg.get("fade"):
+        allowance = max(0, allowance - 20 * (max(0, income - pkg["fade"][0]) // pkg["fade"][1]))
+    taxable, tax, lo = max(0, income - allowance), 0, 0
     for hi, rate in pkg["bands"]:
         top = taxable if hi is None else min(taxable, hi)
         if top > lo:
             tax += (top - lo) * rate // 100
         lo = hi
     due = tax + pkg["levy"] * g["members"]
+    if pkg.get("relief") and g["dependants"] >= pkg["relief"][0] and income <= pkg["relief"][1]:
+        due = tax
     if pkg["cap"]:
         due = min(due, income * pkg["cap"] // 100)
     grant = pkg["grant"] * g["dependants"]
     if pkg["taper"]:
         grant = max(0, grant - max(0, income - pkg["taper"][0]) // pkg["taper"][1])
-    return income - due + grant + (pkg["adjust"][1] if pkg["adjust"] and pkg["adjust"][0] == g["district"] else 0)
+    adjust = pkg["adjust"][1] if pkg["adjust"] and pkg["adjust"][0] == g["district"] else 0
+    if adjust and pkg.get("means") and (income > pkg["means"] if adjust > 0 else income < pkg["means"]):
+        adjust = 0
+    if pkg.get("credit") and income <= pkg["credit"][0]:
+        grant += pkg["credit"][1]
+    return income - due + grant + adjust
 
 
 def solve(data):
@@ -84,21 +111,28 @@ def solve(data):
         worst.append([i, net])
         balance.append(sum(g["households"] * (g["income"] - _s_net(pkg, g, g["income"])) for g in groups if g["district"] == ask["district"]) - ask["costs"])
         probe = groups[ask["probe"]]
-        gain.append(_s_net(pkg, probe, probe["income"] + STEP) - _s_net(pkg, probe, probe["income"]))
+        gain.append(_s_net(pkg, probe, probe["income"] + ask.get("rise", STEP)) - _s_net(pkg, probe, probe["income"]))
     floors = [net for _, net in worst]
     return [[worst, floors.index(max(floors))], [balance, gain if data["marginal"] else []]]
 
 
 def _c_net(pkg, g, income):
-    tax = 0  # in hundredths
+    tax, untaxed = 0, pkg["allowance"]  # tax in hundredths
+    if pkg.get("fade"):
+        at, width = pkg["fade"]
+        while at + width <= income and untaxed > 0:
+            at += width
+            untaxed -= 20
     for start in range(0, income, STEP):
-        over = start - pkg["allowance"]
+        over = start - untaxed
         if over >= 0:
             for hi, rate in pkg["bands"]:
                 if hi is None or over < hi:
                     tax += STEP * rate
                     break
-    paid = Fraction(tax, 100) + sum(pkg["levy"] for _ in range(g["members"]))
+    paid = Fraction(tax, 100)
+    if not pkg.get("relief") or g["dependants"] < pkg["relief"][0] or income > pkg["relief"][1]:
+        paid += sum(pkg["levy"] for _ in range(g["members"]))
     if pkg["cap"] and paid > Fraction(pkg["cap"] * income, 100):
         paid = Fraction(pkg["cap"] * income, 100)
     grant = sum(pkg["grant"] for _ in range(g["dependants"]))
@@ -108,8 +142,12 @@ def _c_net(pkg, g, income):
             at += pkg["taper"][1]
             grant -= 1
     net = income - paid + grant
+    if pkg.get("credit") and not income > pkg["credit"][0]:
+        net += pkg["credit"][1]
     if pkg["adjust"] and pkg["adjust"][0] == g["district"]:
-        net += pkg["adjust"][1]
+        amount, line = pkg["adjust"][1], pkg.get("means")
+        if line is None or (amount > 0 and income <= line) or (amount < 0 and income >= line):
+            net += amount
     return int(net) if net.denominator == 1 else float(net)
 
 
@@ -126,7 +164,7 @@ def check(data):
         worst.append(low)
         balance.append(total - ask["costs"])
         probe = groups[ask["probe"]]
-        gain.append(_c_net(pkg, probe, probe["income"] + STEP) - _c_net(pkg, probe, probe["income"]))
+        gain.append(_c_net(pkg, probe, probe["income"] + (ask["rise"] if "rise" in ask else STEP)) - _c_net(pkg, probe, probe["income"]))
     best = 0
     for i, (_, net) in enumerate(worst):
         if net > worst[best][1]:
@@ -141,6 +179,8 @@ def _package_text(data, pkg):
     base = f"income above the first {pkg['allowance']}" if pkg["allowance"] else "income"
     if pkg["allowance"]:
         parts.append(f"The first {pkg['allowance']} of a household's income is untaxed.")
+        if pkg.get("fade"):
+            parts.append(f"This untaxed amount shrinks by 20 for every full {pkg['fade'][1]} of the household's income above {pkg['fade'][0]}, but never below 0.")
     if len(rates) == 1:
         parts.append(f"All {base} is taxed at {rates[0]}.")
     else:
@@ -148,15 +188,20 @@ def _package_text(data, pkg):
         parts.append(f"Of the {base}, " + ", ".join(steps) + f", and the rest at {rates[-1]}.")
     if pkg["levy"]:
         parts.append(f"Hearth levy: {pkg['levy']} per household member.")
+        if pkg.get("relief"):
+            parts.append(f"A household with {pkg['relief'][0]} or more dependants pays no hearth levy, unless its income is above {pkg['relief'][1]}.")
     if pkg["cap"]:
         parts.append(f"Income tax and hearth levy together are limited to {pkg['cap']}% of the household's income.")
     if pkg["grant"]:
         parts.append(f"Grant: {pkg['grant']} per dependant.")
     if pkg["taper"]:
         parts.append(f"A household's total grant is reduced by 1 for every {pkg['taper'][1]} of its income above {pkg['taper'][0]}, but never below 0.")
+    if pkg.get("credit"):
+        parts.append(f"A household with an income of at most {pkg['credit'][0]} receives a credit of {pkg['credit'][1]}.")
     if pkg["adjust"]:
         d, amount = pkg["adjust"]
-        parts.append(f"Each household in {data['districts'][d]} " + (f"receives a supplement of {amount}." if amount > 0 else f"pays a surcharge of {-amount}."))
+        who = f" with an income of at {'most' if amount > 0 else 'least'} {pkg['means']}" if pkg.get("means") else ""
+        parts.append(f"Each household in {data['districts'][d]}{who} " + (f"receives a supplement of {amount}." if amount > 0 else f"pays a surcharge of {-amount}."))
     return f"Package {pkg['name']}. " + " ".join(parts)
 
 
@@ -190,7 +235,7 @@ def make(seed, level):
     form = '{"balance": {"<package>": <amount>, ...}'
     if data["marginal"]:
         a2["gain"] = dict(zip(names, gain))
-        q2 += (f" (b) Under each package, by how much would the net income of a household in group G{ask['probe'] + 1} change if its income rose by {STEP} "
+        q2 += (f" (b) Under each package, by how much would the net income of a household in group G{ask['probe'] + 1} change if its income rose by {ask.get('rise', STEP)} "
                "(negative if it would fall)?")
         form += ', "gain": {"<package>": <amount>, ...}'
     q2 += f"\nEnd with a last line in exactly this form: FINAL: {form}}}"
