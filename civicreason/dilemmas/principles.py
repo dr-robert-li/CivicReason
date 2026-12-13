@@ -4,7 +4,6 @@ The answer is a mapping from principle to the plan it selects and the figure tha
 treated as the right one; each sub-answer is a matter of fact. The second question withdraws a plan. Solver:
 sums over parties weighted by members. Checker: one record per member, counted one by one.
 """
-import itertools
 import json
 import sys
 from collections import Counter
@@ -40,8 +39,11 @@ _RULES = {
 def draw(rng, level, arch):
     row = LEVELS[level]
     w = engine.pw(rng, engine.frame(rng, arch, row["n"], row["k"]), row["settings"], row["touch"], row["links"])
-    packages = list(itertools.product(range(row["settings"] + 1), repeat=row["k"]))
-    w.update(size=[rng.randint(2, 9) for _ in range(row["n"])], plans=[list(p) for p in rng.sample(packages, row["plans"])], rules=row["rules"],
+    plans = []
+    while len(plans) < row["plans"]:  # different plans, without listing every package there is
+        plan = [rng.randint(0, row["settings"]) for _ in range(row["k"])]
+        plans += [plan] * (plan not in plans)
+    w.update(size=[rng.randint(2, 9) for _ in range(row["n"])], plans=plans, rules=row["rules"],
              line=sorted(w["base"])[row["n"] // 2], loss=rng.randint(1, 4), drop=None)
     first = _s_map(w, range(row["plans"]))
     if first is None or len({p for p, _ in first.values() if p}) < row["differ"]:

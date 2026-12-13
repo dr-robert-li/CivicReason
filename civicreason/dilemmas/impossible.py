@@ -157,6 +157,8 @@ def baseline(q, kind, rng):
     if kind == "greedy":  # the hill-climbed package if it meets everything, otherwise "every demand conflicts"
         pkg = engine.greedy(w)
         return {"possible": True, "package": engine.lettered(pkg)} if engine.passes(w, pkg) else {"possible": False, "conflict": list(range(1, n + 1))}
+    if kind == "words":  # the levers said to help more parties than they hurt, offered as a package that meets everything
+        return {"possible": True, "package": engine.lettered(engine.wordy(w))}
     if kind == "random" and rng.random() < 0.5:
         return {"possible": False, "conflict": sorted(rng.sample(range(1, n + 1), rng.randint(2, 3)))}
     return {"possible": True, "package": engine.lettered([rng.randint(0, len(e)) if kind == "random" else 0 for e in w["effects"]])}

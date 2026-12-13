@@ -163,6 +163,8 @@ def baseline(q, kind, rng):
     w = q["answer"]["world"]
     if kind == "greedy":
         return engine.lettered(engine.greedy(w))
+    if kind == "words":
+        return engine.lettered(engine.wordy(w))
     if kind == "random":  # random among the packages that pass
         return engine.lettered(rng.choice(_passing(w)))
     return engine.lettered([0] * len(w["levers"]))

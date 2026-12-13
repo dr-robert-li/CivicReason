@@ -7,9 +7,12 @@ rankings, hidden kinds) and prints it after the common opening. The narratives (
 names, the tension, and the phrases of the opening paragraph, of each party's stake and of what each lever does)
 are data in archetypes.md; nothing in the code is specific to one archetype.
 
-The words never carry an answer. A phrase from the table says what a party wants or what a lever does, never who
-gains or loses; every sentence that names a direction (who is helped, who is hurt, which lever suits a party) is
-written from the drawn numbers.
+The words agree with the numbers by construction. The table gives every lever a usual direction for every role
+(helps, hurts, leaves alone); a scenario draws which roles a lever touches and by how much, and takes the sign
+from the table. A stated share of the effects (one in six, at least one) is turned the other way, and each of
+those is printed with a reason. The two exchanged sides of a mirrored archetype have no usual direction: theirs
+is drawn and printed as part of the draft. The words still never carry an answer: sizes, costs, joint effects
+and limits are numbers only.
 
 The plain functions here (position, cost, holds) are what the scorers use to recompute everything from the
 settings a model states, and what the brute-force checkers use. Solvers do their own arithmetic.
@@ -39,6 +42,10 @@ _WANT = ["wants to {}; fears {}", "aims to {}; dreads {}", "hopes to {}; worries
 _CROWD = ["The matter has been argued over for a long time, and every party knows the others' case by heart.",
           "None of the parties is acting in bad faith, and each of them has been told more than once to give way.",
           "Positions have hardened with each round of argument, and nobody expects the question to settle itself."]
+# Why an effect runs against its lever's usual direction ({} is the party): for one that hurts, for one that helps. They fit any archetype.
+AGAINST = {-1: ["it is paid for by a levy on {}", "it arrives too late for {}", "it comes with conditions {} cannot meet", "it draws activity away from {}"],
+           1: ["{} is exempted from it and its rivals are not", "{} is paid in full for what it gives up, and more",
+               "it lifts a heavier burden that {} carried before", "{} supplies what it calls for"]}
 _CLOSE = ["What follows states the case in figures, and the figures alone decide the answers.",
           "The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.",
           "Whatever the words above may suggest, only the figures and rules stated below count."]
@@ -46,7 +53,7 @@ _CLOSE = ["What follows states the case in figures, and the figures alone decide
 
 def _table():
     """The archetype rows, each with its story phrases: {"stake", "origin", "hard": variants, "roles": {role: (wants, fears)},
-    "levers": {lever: what it does}}."""
+    "levers": {lever: what it does}, "usual": {lever: its usual direction for each role, in the order of the roles}}."""
     rows, blocks, block = [], {}, None
     for line in (Path(__file__).parent / "archetypes.md").read_text().splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -55,16 +62,26 @@ def _table():
                          "levers": [x.strip() for x in cells[4].split(";")], "tension": cells[5], "suits": cells[6].split(), "mirror": cells[7] == "yes"})
         elif line.startswith("### "):
             block = blocks.setdefault(line[4:].strip(), {})
-        elif line.startswith("- ") and block is not None and ": " in line:
-            key, text = line[2:].split(": ", 1)
-            block[key] = text.strip()
+        elif line.startswith("- ") and block is not None:
+            head, _, usual = line[2:].partition(" > ")
+            key, _, text = head.partition(": ")
+            block.update({key: text.strip()} if text else {}, **({">" + key: usual} if usual else {}))
     spare = blocks.get("Spare levers", {})
     for a in rows:
         b = blocks.get(a["name"], {})
         a["story"] = {**{k: b.get(k, "").split(" / ") for k in ("stake", "origin", "hard")},
                       "roles": {r: tuple(x.split(" ", 2)[2] if i == 0 else x.split(" ", 1)[1] for i, x in enumerate(b[r].split("; "))) for r in a["roles"] if r in b},
-                      "levers": {x: (b | spare).get(x, "") for x in a["levers"] + _SPARE}}
+                      "levers": {x: (b | spare).get(x, "") for x in a["levers"] + _SPARE},
+                      "usual": {x: _usual(b.get(">" + x, ""), a) for x in a["levers"] + _SPARE}}
     return rows
+
+
+def _usual(text, a):
+    """A direction line ("helps r, s; hurts t") as one mark per role: 1 helps, -1 hurts, 0 leaves alone, and None
+    for the two exchanged sides of a mirrored archetype."""
+    sign = {r: s for part in text.split("; ") for s, word in ((1, "helps "), (-1, "hurts ")) if part.startswith(word) for r in part[len(word):].split(", ")}
+    assert set(sign) <= set(a["roles"]), (a["name"], text)
+    return [None if a["mirror"] and i < 2 else sign.get(r, 0) for i, r in enumerate(a["roles"])]
 
 
 ARCHETYPES = _table()
@@ -103,25 +120,43 @@ def frame(rng, arch, n, k=0):
     parts += [r.choice(_CROWD)] * (level != 2) + [r.choice(_CLOSE)]
     for a in w["actors"]:
         a["stake"] = r.choice(_WANT).format(*story["roles"][a["role"]])
-    w.update(story=" ".join(parts), gloss=[story["levers"][x] for x in w["levers"]], verbs=r.randrange(len(UP)))
+    w.update(story=" ".join(parts), gloss=[story["levers"][x] for x in w["levers"]], verbs=r.randrange(len(UP)),
+             usual=[[story["usual"][x][i % len(arch["roles"])] for i in range(n)] for x in w["levers"]])  # usual[lever][party]
     return w
 
 
 def pw(rng, w, settings=2, touch=2, links=0, own=None):
     """Adds to a frame: present positions, the effect of every lever setting on the parties it touches, costs, and
     joint effects that apply when two levers are both at or above stated settings. own[l], if given, is a party
-    lever l must touch."""
+    lever l must touch. Which parties a lever touches and by how much is drawn; the direction is the lever's usual
+    one for the party's role, except for the effects listed in w["turn"] as [lever, party, reason]: one in six of
+    the effects that have a usual direction, and at least one, run against it."""
     n, k = len(w["actors"]), len(w["levers"])
     w["base"] = [rng.randint(6, 14) for _ in range(n)]
     w["effects"], w["cost"], w["links"] = [], [], []
+    signs = []
     for l in range(k):
-        hit = rng.sample(range(n), min(n, touch + rng.randint(0, 1)))
-        if own and own[l] not in hit:
-            hit[0] = own[l]
-        sign = {a: rng.choice([1, 1, -1]) for a in hit}
-        up, down = rng.sample(hit, 2)
-        sign[up], sign[down] = 1, -1  # every lever has someone who gains and someone who loses
-        size = {a: rng.randint(1, 3) for a in hit}
+        way = [rng.choice([1, -1]) if u is None else u for u in w["usual"][l]]  # no usual direction (an exchanged side): drawn
+        hit = [own[l]] if own else []
+        for want in (1, -1):  # where the parties present allow it, every lever has someone who gains and someone who loses
+            pool = [a for a in range(n) if way[a] == want and a not in hit]
+            if pool and not any(way[a] == want for a in hit):
+                hit.append(rng.choice(pool))
+        rest = {s: [a for a in range(n) if way[a] == s and a not in hit] for s in (1, -1)}
+        for _ in range(touch + rng.randint(0, 1) - len(hit)):  # the other parties touched: two in three are gainers while both kinds are left
+            pool = rest[1 if rest[1] and (not rest[-1] or rng.random() < 2 / 3) else -1]
+            if pool:
+                hit.append(pool.pop(rng.randrange(len(pool))))
+        signs.append({a: way[a] for a in sorted(hit)})
+    pairs = [(l, a) for l in range(k) for a in signs[l] if w["usual"][l][a] is not None]
+    safe = [(l, a) for l, a in pairs if list(signs[l].values()).count(signs[l][a]) > 1]  # turning one of these leaves its lever a gainer and a loser
+    count = max(1, (len(pairs) + 3) // 6) if pairs else 0
+    w["turn"] = [[l, a, rng.randrange(len(AGAINST[1]))] for l, a in sorted(rng.sample(safe if len(safe) >= count else pairs, count))]
+    for l, a, _ in w["turn"]:
+        signs[l][a] *= -1
+    for l in range(k):
+        sign = signs[l]
+        size = {a: rng.randint(1, 3) for a in sign}
         rows, costs, c = [], [], 0
         for s in range(1, settings + 1):
             rows.append([sign[a] * (size[a] * s + rng.randint(0, 1)) if a in sign else 0 for a in range(n)])
@@ -208,6 +243,17 @@ def who(w, x):
     return next((i for i, a in enumerate(w["actors"]) if isinstance(x, str) and common.norm(x) == common.norm(a["name"])), None)
 
 
+def said(w):
+    """What the words say and nothing else: for every lever, +1, -1 or 0 for each party (helps, hurts, not named)."""
+    return [[(d > 0) - (d < 0) for d in rows[-1]] for rows in w["effects"]]
+
+
+def wordy(w, who=None):
+    """Baseline that reads only the words: every lever at its top setting if it is said to help more parties than
+    it hurts (counting only the parties in `who`, if given), otherwise at 0."""
+    return [len(rows) * (sum(s for a, s in enumerate(signs) if who is None or a in who) > 0) for rows, signs in zip(w["effects"], said(w))]
+
+
 def greedy(w, goal=None):
     """Baseline: from the present state, keep making the one-lever change that most reduces the number of hard
     limits broken, then most raises the sum of positions, until no single change helps."""
@@ -281,10 +327,15 @@ def tilt(w, ups, downs, lead="It"):
 def lever_text(w, costs=True, owners=None):
     """The levers, their settings and stated effects, joint effects and the budget."""
     out = ["", "Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are" + (" and costs nothing." if costs else ".")]
+    name = lambda a: w["actors"][a]["name"]
     for l in range(len(w["levers"])):
         top = w["effects"][l][-1]  # a lever moves a party the same way at every setting above 0
-        out.append(f"{LETTERS[l]}. {label(w, l)}." + (f" Set by {w['actors'][owners[l]]['name']}." if owners else "")
-                   + " " + tilt(w, [a for a, d in enumerate(top) if d > 0], [a for a, d in enumerate(top) if d < 0], "As drafted here it"))
+        turned = {a: i for x, a, i in w["turn"] if x == l}
+        split = lambda drawn: [[a for a, d in enumerate(top) if d * s > 0 and a not in turned and (w["usual"][l][a] is None) == drawn] for s in (1, -1)]
+        tells = [tilt(w, *split(False))]  # the usual direction, then each effect that runs against it with its reason, then what is drawn
+        tells += [f"Here it {(UP if top[a] > 0 else DOWN)[w['verbs']]} {name(a)}, because {AGAINST[1 if top[a] > 0 else -1][i].format(name(a))}." for a, i in sorted(turned.items())]
+        tells.append(tilt(w, *split(True), "As drafted here it"))
+        out.append(f"{LETTERS[l]}. {label(w, l)}." + (f" Set by {name(owners[l])}." if owners else "") + "".join(f" {s}" for s in tells if s))
         for s, row in enumerate(w["effects"][l], 1):
             eff = ", ".join(f"{w['actors'][a]['name']} {signed(d)}" for a, d in enumerate(row) if d)
             out.append(f"   Setting {s}" + (f" (cost {w['cost'][l][s - 1]})" if costs else "") + f": {eff}.")
@@ -368,8 +419,9 @@ def _blank(x, names, rng):
 
 def baseline(mod, q, kind, rng):
     """FINAL line of a baseline that does no reasoning: `do_nothing`, `random` (random but admissible where the
-    question asks for a choice) or `greedy`. None when the question type has no such baseline."""
+    question asks for a choice), `greedy`, or `words` (reads which party each lever is said to help or hurt, and no
+    number). None when the question type has no such baseline."""
     own = mod.baseline(q, kind, rng) if hasattr(mod, "baseline") else None
-    if own is None and kind != "greedy":
+    if own is None and kind in ("do_nothing", "random"):
         own = _blank(json.loads(q["final"]), q.get("names"), rng if kind == "random" else None)
     return None if own is None else json.dumps(own)

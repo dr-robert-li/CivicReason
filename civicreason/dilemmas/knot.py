@@ -33,11 +33,30 @@ def draw(rng, level, arch):
     direct = [[s] + [0] * (row["k"] - 1) for s in range(w["goal"], row["settings"] + 1)]
     if any(engine.passes(w, p) for p in direct):
         return None  # not a knot: the reform alone gets through
+    if _works(w, _wordy(w)) and rng.random() < 0.95:
+        return None  # the trade the words alone point to may be one that works with the right payments, but hardly ever
     s = solve(w)
     eligible = (row["settings"] + 1 - w["goal"]) * (row["settings"] + 1) ** (row["k"] - 1)
     if s is None or s["min"] == 0 or s["ends"] > max(1, eligible // 4) or (row["seq"] and s["any_order"] == s["ends"]):
         return None  # some payment must be needed, few end states may be reachable, and where steps are taken in turn the order must matter
     return w
+
+
+def _wordy(w):
+    """The end state a reader of the words alone goes for: the reform at its top setting with every other lever
+    that is said to help more veto holders than it hurts."""
+    return [len(w["effects"][0])] + engine.wordy(w, _vetoes(w))[1:]
+
+
+def _works(w, pkg):
+    """Do these settings get through in some order, with the side-payments that keep every veto holder whole?"""
+    changed = [l for l in range(len(pkg)) if pkg[l]]
+    for order in itertools.permutations(changed) if w["seq"] else [changed]:
+        steps = [[l, pkg[l]] for l in order]
+        pay = _settle(w, steps)
+        if pay is not None and replay(w, _answer(steps, pay))[0]:
+            return True
+    return False
 
 
 def _vetoes(w):
@@ -204,6 +223,9 @@ def baseline(q, kind, rng):
     w = q["answer"]["world"]
     if kind == "do_nothing":
         return {"steps": [], "pay": []}
+    if kind == "words":  # the reform at its top setting, after every other lever said to help more veto holders than it hurts; no payments
+        pkg = _wordy(w)
+        return _answer([[l, s] for l, s in enumerate(pkg) if s and l] + [[0, pkg[0]]], [])
     if kind == "greedy":
         pkg = engine.greedy(w, lambda p: p[0] >= w["goal"])
     else:  # random settings that reach the reform, no payments

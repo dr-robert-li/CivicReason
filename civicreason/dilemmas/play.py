@@ -177,7 +177,7 @@ def score(question, final):
 
 def baseline(q, kind, rng):
     a = q["answer"]
-    if "outcomes" not in a or kind == "greedy":
+    if "outcomes" not in a or kind not in ("do_nothing", "random"):
         return None
     return {"outcomes": [[rng.randint(0, a["top"]) if kind == "random" else 0 for _ in range(a["n"])]]}
 

@@ -234,6 +234,11 @@ def _greedy(w):
 def baseline(q, kind, rng):
     a = q["answer"]
     w = a["world"]
+    if kind == "words":  # whoever the settlement's levers are said to hurt most walks away, or gets a unit
+        hurt = [sum(signs[p] < 0 for signs, s in zip(engine.said(w), w["settle"]) if s) for p in range(len(w["actors"]))]
+        if a["ask"] != "topups":
+            return {"holds": False, "walks": [w["actors"][hurt.index(max(hurt))]["name"]], "by": 0}
+        return {"topups": {w["actors"][p]["name"]: 1 for p, h in enumerate(hurt) if h}}
     if a["ask"] != "topups":
         return None
     extra = _greedy(w) if kind == "greedy" else [0] * len(w["actors"])

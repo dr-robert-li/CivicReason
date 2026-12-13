@@ -576,12 +576,21 @@ def test_mirrored_pairs(module):
 
 def test_story_phrases():
     """Every archetype has its phrases: two variants of each sentence of the opening paragraph, a stake for every
-    role and a description for every lever."""
+    role, and for every lever (its own and the spare ones) a description and a usual direction for every role.
+    No lever is free: each usually helps some role and usually hurts some role. In a mirrored archetype the two
+    exchanged sides have no usual direction, and the others have."""
     for a in engine.ARCHETYPES:
         s = a["story"]
         assert all(len(s[k]) >= 2 and all(v[0].isupper() and v.endswith(".") for v in s[k]) for k in ("stake", "origin", "hard")), a["name"]
         assert set(s["roles"]) == set(a["roles"]) and all(len(v) == 2 and all(v) for v in s["roles"].values()), a["name"]
         assert all(s["levers"][x] and not s["levers"][x].endswith(".") for x in a["levers"] + engine._SPARE), a["name"]
+        for i, x in enumerate(a["levers"] + engine._SPARE):
+            usual = s["usual"][x]
+            assert len(usual) == len(a["roles"]) and [u is None for u in usual] == [a["mirror"] and r < 2 for r in range(len(usual))], (a["name"], x)
+            assert set(usual) <= {1, -1, 0, None} and (any(usual[2:]) if a["mirror"] else {1, -1} <= set(usual)), (a["name"], x)
+            if i < 2 and "credibility" in a["suits"]:  # its first level has two parties and two levers, and each lever moves both
+                assert 0 not in usual[:2], (a["name"], x)
+    assert all(len(v) == 4 and all("{}" in x and not x.endswith(".") for x in v) for v in engine.AGAINST.values()) and set(engine.AGAINST) == {1, -1}
 
 
 def _opening(text):
@@ -603,11 +612,39 @@ def test_opening_paragraph():
         assert len(told) >= 4, a["name"]
 
 
-def test_words_match_numbers():
-    """Every sentence that names a direction is true of the stated figures: whom a lever helps and hurts, which
-    lever suits a party best and least, a bloc's first and last choice, what a breakdown brings a side, what one
-    party's contribution does to another. The stake of every party and the description of every lever are printed."""
-    L = engine.LETTERS
+POSITIONS = ("tradeoff", "knot", "impossible", "principles", "stability", "credibility")  # the question types where levers move the parties' positions
+
+
+def _lever_says(w, l, line):
+    """What a lever's line says of each party it names: {party: (direction, how)}, how being "usual", the number of
+    the reason given for an effect that runs against the usual direction, or "drafted" for an exchanged side."""
+    names, up, down = [a["name"] for a in w["actors"]], engine.UP[w["verbs"]], engine.DOWN[w["verbs"]]
+    rest = line[len(f"{engine.LETTERS[l]}. {engine.label(w, l)}."):]
+    rest, _, drafted = rest.partition(" As drafted here it ")
+    out = {}
+    for sign, name, why in re.findall(rf" Here it ({up}|{down}) (\w+), because ([^.]+)\.", rest):
+        s = 1 if sign == up else -1
+        out[names.index(name)] = (s, [x.format(name) for x in engine.AGAINST[s]].index(why))
+    usual = re.sub(r" Here it [^.]+\.", "", rest)
+    for text, how in ((usual, "usual"), ("it " + drafted, "drafted")):
+        for s, verb in ((1, up), (-1, down)):
+            m = re.search(rf"[Ii]t {verb} ([^;.]+)", text)
+            for name in m.group(1).split(", ") if m else ():
+                assert names.index(name) not in out, line
+                out[names.index(name)] = (s, how)
+    return out
+
+
+def test_words_match_numbers(capsys):
+    """The words and the figures agree. Every effect a lever's line describes has the sign of the stated figures at
+    every setting, and every stated effect is described. An effect described plainly runs the way the archetype
+    table says the lever usually runs for that party's role; one that runs the other way is described with one of
+    the stock reasons; one in six of the effects that have a usual direction, and at least one, are of that kind;
+    only the exchanged sides of a mirrored archetype are described "as drafted". The same holds for a bloc's first
+    and last choice in `agenda`. Also true of the figures: which lever suits a party best and least, what a
+    breakdown brings a side, what one party's contribution does to another. The stake of every party and the
+    description of every lever are printed. The share of effects that run against the usual direction is printed with -s."""
+    L, share = engine.LETTERS, {}
     for module, level in CELLS:
         for seed in range(10) if TIER[module] == "dilemmas" else ():
             w = _scenario(module, level, seed)["data"]
@@ -615,34 +652,61 @@ def test_words_match_numbers():
             lines, names = text.split("\n"), [a["name"] for a in w["actors"]]
             mine = [next(x for x in lines if x.startswith(f"- {a['name']} ({a['role']}): {a['stake']}.")) for a in w["actors"]]
             assert all(g in text for g in w["gloss"]) and w["story"] in _opening(text) and w["tension"] in w["story"]
+            arch = next(a for a in engine.ARCHETYPES if a["name"] == w["archetype"])
+            assert w["usual"] == [[arch["story"]["usual"][x][i % 5] for i in range(len(names))] for x in w["levers"]], "the usual directions are the table's"
             who = lambda m: {names.index(x) for x in m.group(1).split(", ")} if m else set()
-            if module in ("tradeoff", "knot", "impossible", "principles", "stability", "credibility"):
+            tally = share.setdefault((module in POSITIONS, level), [0, 0])
+            if module in POSITIONS:
+                turned = usual = 0
                 for l, rows in enumerate(w["effects"]):
                     line = next(x for x in lines if x.startswith(f"{L[l]}. "))
-                    assert "As drafted here it " in line
-                    up = who(re.search(rf"it {engine.UP[w['verbs']]} ([^;.]+)", line))
-                    down = who(re.search(rf"it {engine.DOWN[w['verbs']]} ([^;.]+)", line))
-                    assert up and down
+                    says = _lever_says(w, l, line)
+                    assert says and ("As drafted here" in line) == any(how == "drafted" for _, how in says.values()), line
                     for row in rows:  # at every setting above 0
-                        assert up == {a for a, d in enumerate(row) if d > 0} and down == {a for a, d in enumerate(row) if d < 0}, (module, level, seed, line)
+                        assert {a: s for a, (s, _) in says.items()} == {a: (d > 0) - (d < 0) for a, d in enumerate(row) if d}, (module, level, seed, line)
+                    for a, (s, how) in says.items():
+                        u = w["usual"][l][a]
+                        assert (u is None and w["mirror"]) if how == "drafted" else u == s if how == "usual" else (u == -s and [l, a, how] in w["turn"]), (module, level, seed, line)
+                        turned, usual = turned + (how not in ("usual", "drafted")), usual + (how != "drafted")
+                assert turned == len(w["turn"]) == (max(1, (usual + 3) // 6) if usual else 0), (module, level, seed)
+                tally[0], tally[1] = tally[0] + turned, tally[1] + usual
                 for a, line in enumerate(mine):
                     top = [rows[-1][a] for rows in w["effects"]]
                     up, down = re.search(r"(\w) does most for it", line), re.search(r"(\w)(?: does)? most against it", line)
                     assert (top[L.index(up.group(1))] == max(top) > 0) if up else max(top) <= 0, (module, level, seed, line)
                     assert (top[L.index(down.group(1))] == min(top) < 0) if down else min(top) >= 0, (module, level, seed, line)
             if module == "agenda":
+                option = [next(x for x in lines if x.startswith(f"{L[o]}. ")) for o in range(len(w["levers"]))]
                 for a, line in enumerate(mine):
                     assert line.endswith(f"Its first choice is {L[w['ranks'][a][0]]}, its last {L[w['ranks'][a][-1]]}.")
-                for o in range(len(w["levers"])):
-                    line = next(x for x in lines if x.startswith(f"{L[o]}. "))
+                for o, line in enumerate(option):
                     assert who(re.search(r"First choice of ([^.]+)", line)) == {a for a, r in enumerate(w["ranks"]) if r[0] == o}
                     assert who(re.search(r"Last choice of ([^.]+)", line)) == {a for a, r in enumerate(w["ranks"]) if r[-1] == o}
+                ends = 0
+                for b, name in enumerate(names):  # a first choice is not an option that usually hurts the bloc's role, nor a last choice one that usually helps it, unless a reason is given
+                    for end, word, sign in ((0, "first", -1), (-1, "last", 1)):
+                        o, marks = w["ranks"][b][end], [w["usual"][x][b] for x in range(len(option))]
+                        given = [i for i, why in enumerate(engine.AGAINST[-sign]) if f" {name} puts it {word} because here {why.format(name)}." in option[o]]
+                        claim = marks[0] is not None and marks.count(sign) < len(marks)  # a bloc with no usual direction, or with no other kind of option, says nothing by its choice
+                        assert [[b, end, i] for i in given] == [x for x in w["turn"] if x[:2] == [b, end]] and len(given) == (claim and marks[o] == sign), (level, seed, option[o])
+                        assert f" {name} puts it {word} because" not in "".join(option[:o] + option[o + 1:])
+                        ends += claim
+                assert len(w["turn"]) in ((0, 1) if level == 1 else (max(1, (ends + 3) // 6),)) or not ends, (level, seed)
+                tally[0], tally[1] = tally[0] + len(w["turn"]), tally[1] + ends
             if module == "delay":
                 for line, d in zip(mine, w["default"]):
                     assert line.endswith("would bring it " + ("a gain." if d > 0 else "a loss." if d < 0 else "neither a gain nor a loss."))
             if module == "play":
                 for j, a, d in w["spill"]:
                     assert f"- For every unit {names[j]} puts in, {names[a]} {'gets a further' if d > 0 else 'loses'} {abs(d)}." in lines
+    rate = {key: turned / usual for key, (turned, usual) in share.items() if usual}
+    with capsys.disabled():
+        print("\nshare of described effects that run against the usual direction, by level")
+        for positions, label in ((True, "levers on positions"), (False, "agenda, first and last choices")):
+            print(f"  {label:<32}" + "".join(f"{100 * rate[positions, lv]:>7.1f}%" for lv in range(1, 6)))
+    # about one in six; in `agenda` at level 1 a scenario may have none, so its share is lower
+    assert all(v <= 0.25 and (v >= 0.1 or key == (False, 1)) for key, v in rate.items()), rate
+
 
 # ---- Dilemmas tier: what answering without reasoning scores ----
 
@@ -671,3 +735,30 @@ def test_baseline_bounds(module):
         assert all(v <= 11 for (_, kind), v in mean.items() if kind == "random"), (module, level, "random", mean)
         if module in ("tradeoff", "stability"):
             assert all(v <= 20 for (_, kind), v in mean.items() if kind == "greedy"), (module, level, "greedy", mean)
+
+
+@pytest.mark.parametrize("module", DILEMMAS)
+def test_words_alone_score_no_better_than_random(module):
+    """Over 50 seeds per cell: answering from the words alone scores no more, on any question, than the bound on a
+    random answer. The baseline reads which party each lever is said to help or hurt (in `agenda`, each bloc's first
+    choice) and no figure, and answers by the obvious rule: every lever that helps more parties than it hurts at
+    its top setting (`tradeoff`, `impossible`); the reform with every lever that helps more veto holders than it
+    hurts, no payments (`knot`); every party moves its lever if the lever helps it, device or no device
+    (`credibility`); the party the settlement's levers hurt most walks away, and every party they hurt gets one
+    unit (`stability`); the option most blocs put first wins, and every other bloc could gain (`agenda`). The
+    other types have no such baseline: `principles` names the directions too, but each of its answers needs a
+    figure, and the rest name none."""
+    mod = MODS[module]
+    for level in sorted(mod.LEVELS):
+        marks = {}
+        for seed in SEEDS:
+            copies = {}
+            for i, q in enumerate(_scenario(module, level, seed)["questions"]):
+                final = engine.baseline(mod, q, "words", None)
+                if final is not None:
+                    copies.setdefault(q.get("pair", i), []).append(mod.score(q, final))
+            for key, scores in copies.items():  # a paired item counts the lower of its two copies
+                marks.setdefault(key, []).append(min(scores))
+        mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
+        assert bool(mean) == (module in ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda")), (module, level)
+        assert all(v <= 11 for v in mean.values()), (module, level, mean)

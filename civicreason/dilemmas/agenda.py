@@ -36,7 +36,24 @@ def draw(rng, level, arch):
     seats[0] += 1 - sum(seats) % 2  # an odd total: no pairwise vote is tied
     if max(seats) * 2 > sum(seats):
         return None  # no bloc decides alone
-    w.update(seats=seats, ranks=[rng.sample(range(m), m) for _ in range(n)], order=rng.sample(range(m), m), foresight=row["foresight"], rule=row["rule"])
+    # What the words say of a ranking is its two ends. A bloc does not put first an option that usually hurts its role, or last one
+    # that usually helps it, except for the ends listed in w["turn"] as [bloc, end, reason]: one in six, and at least one. At level 1
+    # half the draws have none: three blocs whose rankings run in a circle seldom leave room for exactly one such end.
+    usual = w["usual"]
+    against = lambda b, end: [o for o in range(m) if usual[o][b] == (1 if end else -1)]
+    ends = [(b, end) for b in range(n) for end in (0, -1) if usual[0][b] is not None and len(against(b, end)) < m]
+    can = [e for e in ends if against(*e)]
+    turn = rng.sample(can, min(len(can), max(1, (len(ends) + 3) // 6))) if level > 1 or rng.random() < 0.5 else []
+    ranks = []
+    for b in range(n):
+        first, last = ([o for o in range(m) if ((b, end) in turn) == (o in against(b, end)) or (b, end) not in ends] for end in (0, -1))
+        r = [rng.choice(first)]
+        if not set(last) - set(r):
+            return None
+        r.append(rng.choice(sorted(set(last) - set(r))))
+        ranks.append(r[:1] + rng.sample(sorted(set(range(m)) - set(r)), m - 2) + r[1:])
+    w.update(seats=seats, ranks=ranks, order=rng.sample(range(m), m), foresight=row["foresight"], rule=row["rule"],
+             turn=[[b, end, rng.randrange(len(engine.AGAINST[1]))] for b, end in sorted(turn)])
     s = solve(w)
     if (s["top"] is None) != (arch["lot"] < row["cycle"]) or (not s["gainers"] and rng.random() < 0.97) or len(s["gainers"]) == n:
         return None
@@ -151,7 +168,8 @@ def render(w):
               "", "The options before the assembly, of which exactly one will be adopted:"]
     for o in range(len(w["levers"])):
         first, last = (", ".join(x for x, r in zip(names, w["ranks"]) if r[i] == o) for i in (0, -1))
-        lines.append(f"{L[o]}. {engine.label(w, o)}." + (f" First choice of {first}." if first else "") + (f" Last choice of {last}." if last else ""))
+        why = [f" {names[b]} puts it {'last' if end else 'first'} because here {engine.AGAINST[-1 if end else 1][i].format(names[b])}." for b, end, i in w["turn"] if w["ranks"][b][end] == o]
+        lines.append(f"{L[o]}. {engine.label(w, o)}." + (f" First choice of {first}." if first else "") + (f" Last choice of {last}." if last else "") + "".join(why))
     lines += ["", "How each bloc ranks the options, best first:"] + [f"- {x}: " + ", ".join(L[o] for o in r) for x, r in zip(names, w["ranks"])]
     order = [L[o] for o in w["order"]]
     lines += ["", "A pairwise vote is a vote between two options: the one with more seats behind it wins.",
@@ -177,7 +195,7 @@ def questions(w, ans):
     a1 = {"wins": dict(zip(letters, ans["wins"])), "beats_all": "none" if ans["top"] is None else L[ans["top"]], "adopted": L[ans["adopted"]]}
     a2 = {"winner": [L[ans["winner"]], ans["count"]], "gainers": [names[b] for b in ans["gainers"]]}
     return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]},
-            {"q": q2, "answer": dict(a2, letters=letters), "final": json.dumps(a2), "names": names}]
+            {"q": q2, "answer": dict(a2, letters=letters, ranks=w["ranks"]), "final": json.dumps(a2), "names": names}]
 
 
 def score(question, final):
@@ -195,6 +213,10 @@ def baseline(q, kind, rng):
     a = q["answer"]
     if "wins" in a or kind == "greedy":
         return None
+    if kind == "words":  # the option most blocs put first wins; every bloc that put another one first could gain. No count can be read off the words.
+        firsts = [r[0] for r in a["ranks"]]
+        top = max(sorted(set(firsts)), key=firsts.count)
+        return {"winner": [a["letters"][top], 0], "gainers": [x for x, f in zip(q["names"], firsts) if f != top]}
     if kind == "random":
         return {"winner": [rng.choice(a["letters"]), rng.randint(0, 2 * a["winner"][1] + 2)], "gainers": rng.sample(q["names"], rng.randint(0, len(q["names"])))}
     return {"winner": ["A", 0], "gainers": []}

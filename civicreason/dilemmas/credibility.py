@@ -19,8 +19,8 @@ NAME = "credibility"
 # One row per level. size: n parties. depth: k levers set in turn, each with `settings` settings above 0, joint
 # effects, and the number of devices to work through.
 LEVELS = {
-    1: dict(n=2, k=2, settings=2, links=0, devices=2),
-    2: dict(n=3, k=2, settings=2, links=0, devices=2),
+    1: dict(n=2, k=2, settings=2, links=1, devices=2),
+    2: dict(n=3, k=2, settings=2, links=1, devices=2),
     3: dict(n=4, k=3, settings=2, links=1, devices=3),
     4: dict(n=6, k=4, settings=2, links=3, devices=4),
     5: dict(n=8, k=5, settings=2, links=5, devices=5),
@@ -31,15 +31,19 @@ def draw(rng, level, arch):
     row = LEVELS[level]
     n, k = row["n"], row["k"]
     w = engine.frame(rng, arch, n, k)
-    w["own"] = rng.sample(range(n), min(n, k)) + [rng.randrange(n) for _ in range(k - n)]
+    w["own"] = []
+    for l in range(k):  # a lever is set by a party it moves: mostly one it usually hurts, and one that sets no other lever while there is one
+        can = [a for a in range(n) if w["usual"][l][a] != 0]
+        can = [a for a in can if a not in w["own"]] or can
+        hurt = [a for a in can if w["usual"][l][a] == -1]
+        w["own"].append(rng.choice(hurt if hurt and rng.random() < 0.75 else can))
     engine.pw(rng, w, row["settings"], 2 + (n > 3), row["links"], own=w["own"])
-    for l, a in enumerate(w["own"]):  # mostly, moving a lever costs the party that sets it and helps someone else
-        b = next(b for b in range(n) if w["effects"][l][0][b] < 0)
-        if w["effects"][l][0][a] > 0 and rng.random() < 0.6:
-            for r in w["effects"][l]:
-                r[a], r[b] = r[b], r[a]
+    for x in w["links"]:  # a joint effect falls on a party that sets one of its two levers, so that what a party does depends on the others
+        x["actor"] = w["own"][rng.choice(x["when"])[0]]
     w["deal"] = [0] * k
     free, at = _s_play(w, None)
+    if free == _wordy(w) and rng.random() < 0.98:
+        return None  # what the words alone point to may be what results, but hardly ever: sizes and joint effects decide
     movers = sorted(set(w["own"]))
     easy = arch["lot"] < 0.12  # the agreement that needs no device: what the parties would do anyway
     if easy:
@@ -52,6 +56,8 @@ def draw(rng, level, arch):
         if not better or (not any(free) and rng.random() < 0.98):
             return None  # "nobody moves a lever" may be what results, but hardly ever: it is what answering with nothing says
         w["deal"] = rng.choice(better)
+        if w["deal"] == _wordy(w) and rng.random() < 0.9:
+            return None  # nor is the agreed package often the one the words point to
     offers = [{"kind": "bond", "actors": [a], "size": rng.randint(1, 6)} for a in movers] + [{"kind": "bond", "actors": movers, "size": rng.randint(1, 6)}]
     offers += [{"kind": "delegate", "lever": l} for l in range(k)]
     offers += [{"kind": "move", "lever": l, "to": to} for l in range(k) for to in ("first", "last") if l != (0 if to == "first" else k - 1)]
@@ -62,7 +68,14 @@ def draw(rng, level, arch):
         return None  # some device must deliver the agreed package and, where one is needed, some must not
     first = keeps[:1] + breaks[:1]
     w["devices"] = rng.sample((first + [d for d in offers if d not in first])[:row["devices"]], row["devices"])
+    if any(_s_play(w, d)[0] == _wordy(w) for d in w["devices"]) and rng.random() < 0.9:
+        return None  # nor does a device often bring it about
     return w
+
+
+def _wordy(w):
+    """What a reader of the words alone expects: a party moves its lever to the top if the lever is said to help it, and leaves it otherwise."""
+    return [len(rows) * (signs[a] > 0) for rows, signs, a in zip(w["effects"], engine.said(w), w["own"])]
 
 
 def _setup(w, dev):
@@ -159,13 +172,21 @@ def questions(w, ans):
           "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{i}": {form}' for i in range(1, len(w["devices"]) + 1)) + "}")
     a1 = engine.lettered(ans["free"])
     a2 = {str(i): engine.lettered(p) for i, p in enumerate(ans["devices"], 1)}
-    return [{"q": q1, "answer": {"free": a1}, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2)}]
+    return [{"q": q1, "answer": {"free": a1, "world": w}, "final": json.dumps(a1)}, {"q": q2, "answer": {"devices": a2, "world": w}, "final": json.dumps(a2)}]
 
 
 def score(question, final):
     """The package without a device: right or wrong. Devices: fraction whose whole package is right."""
     o, a = obj(final), question["answer"]
-    return float(same(o, a["free"])) if "free" in a else fraction(same(get(o, k), v) for k, v in a.items())
+    return float(same(o, a["free"])) if "free" in a else fraction(same(get(o, k), v) for k, v in a["devices"].items())
+
+
+def baseline(q, kind, rng):
+    """words: the package of _wordy, with or without a device (what a device changes is a matter of the figures)."""
+    if kind != "words":
+        return None
+    said = engine.lettered(_wordy(q["answer"]["world"]))
+    return said if "free" in q["answer"] else {k: said for k in q["answer"]["devices"]}
 
 
 def make(seed, level, archetype=None):

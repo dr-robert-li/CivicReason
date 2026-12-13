@@ -127,10 +127,17 @@ Also data: `engine.py` reads these blocks. One block per archetype, under its na
 - stake, origin, hard: sentences for the opening paragraph (what is at stake, how it came about, why it is hard).
   Variants are separated by ` / `; a scenario uses one of them, or more at the higher levels.
 - one line per party role: what the party wants and what it fears, in the form `wants to ...; fears ...`.
-- one line per lever: what the lever does. It never says who gains or loses: in a scenario that is drawn as
-  numbers, and the sentence that names who is helped and who is hurt is written from those numbers.
+- one line per lever: what the lever does, then after ` > ` its usual direction: the roles it usually helps and
+  the roles it usually hurts. A role in neither list is left alone by the lever and is never moved by it. Every
+  lever usually helps some role and usually hurts some role, so no lever is free. The three spare levers (used
+  when a scenario needs more than five) have a direction line in every block and their description once, at
+  the end.
+- in a mirrored archetype the two sides are in neither list: the scenario is asked twice with the sides
+  exchanged, so which of them a lever favours is drawn and stated as part of the draft.
 
-Nothing here carries an answer. The figures stated in a scenario are its only facts.
+A scenario draws which of these roles a lever touches and by how much; the direction is the one written here,
+except for a stated minority of effects (one in six) that run the other way and say why. Nothing here carries
+an answer. The figures stated in a scenario are its only facts.
 
 ### Sovereign debt crisis with competing claimants
 - stake: What is at stake is who is paid, how much and when, out of a public purse that cannot cover what it has promised. / At stake is the order in which the claims on an empty treasury are met, and how much of each is written off.
@@ -141,11 +148,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - treasury: wants to end the crisis with books that can balance; fears a settlement it cannot fund the year after
 - foreign lenders: wants to recover what it lent; fears a precedent that other debtors will copy
 - public workers: wants to keep its pay and its posts; fears carrying the adjustment because it cannot leave
-- haircut on bonds: sets how much of what the bonds are owed is written down
-- pension trim: sets the terms on which pensions in payment are changed
-- asset sale: puts public property up for sale to raise money once
-- emergency levy: a one-off charge on incomes or holdings
-- repayment holiday: puts off payments that fall due
+- haircut on bonds: sets how much of what the bonds are owed is written down > helps pensioners, treasury, public workers; hurts bondholders, foreign lenders
+- pension trim: sets the terms on which pensions in payment are changed > helps bondholders, treasury, foreign lenders; hurts pensioners
+- asset sale: puts public property up for sale to raise money once > helps bondholders, pensioners, foreign lenders; hurts treasury, public workers
+- emergency levy: a one-off charge on incomes or holdings > helps treasury, foreign lenders; hurts bondholders, pensioners, public workers
+- repayment holiday: puts off payments that fall due > helps pensioners, treasury, public workers; hurts bondholders, foreign lenders
+- independent review > helps bondholders, pensioners; hurts treasury
+- transition fund > helps pensioners, public workers; hurts bondholders, treasury
+- sunset review > helps pensioners, public workers; hurts bondholders, treasury, foreign lenders
 
 ### Resource windfall enriching one region
 - stake: What is at stake is who keeps the money from a resource that lies under one district and belongs, on paper, to all. / At stake is the split of a windfall between the place it comes from and the rest of the polity, now and after the resource runs out.
@@ -156,11 +166,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - treasury: wants to have steady revenue that outlasts the boom; fears a budget built on a price that falls
 - mine workers: wants to keep the work going at good pay; fears a cap or a quarrel that closes the pits
 - downstream farmers: wants to have clean water and whole land; fears damage that nobody is made to repair
-- revenue share: sets how the resource revenue is divided between districts
-- stabilisation fund: sets aside part of the revenue for lean years
-- local royalty: a charge on extraction paid to the district itself
-- restoration bond: money the operator must lodge against the cost of repair
-- extraction cap: a limit on how much may be taken out each year
+- revenue share: sets how the resource revenue is divided between districts > helps other districts, downstream farmers; hurts mining district, treasury
+- stabilisation fund: sets aside part of the revenue for lean years > helps treasury, mine workers; hurts mining district, other districts
+- local royalty: a charge on extraction paid to the district itself > helps mining district; hurts other districts, treasury, mine workers
+- restoration bond: money the operator must lodge against the cost of repair > helps mining district, treasury, downstream farmers; hurts other districts, mine workers
+- extraction cap: a limit on how much may be taken out each year > helps treasury, downstream farmers; hurts mining district, other districts, mine workers
+- independent review > helps other districts, treasury, downstream farmers; hurts mining district
+- transition fund > helps mining district, mine workers; hurts other districts, treasury
+- sunset review > helps other districts; hurts mining district, treasury
 
 ### Central bank choosing between prices and jobs
 - stake: What is at stake is how fast prices are brought down and who pays for it in lost work, lost savings or lost trade. / At stake is the path of money and credit over the next years, which decides whose debts shrink and whose jobs go.
@@ -171,11 +184,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - exporters: wants to sell abroad at a currency that helps it; fears a strong currency that prices it out
 - wage earners: wants to keep work and pay that keep up with prices; fears being the cushion for everyone else
 - bank board: wants to be believed when it says prices will be steady; fears losing its standing by giving way
-- interest rate: sets the price of borrowing across the economy
-- credit ceiling: a limit on how much lenders may lend
-- currency peg: ties the currency to an outside anchor
-- wage accord: an agreed path for pay across employers and unions
-- reserve release: draws on stores held back for hard times
+- interest rate: sets the price of borrowing across the economy > helps savers, bank board; hurts borrowers, exporters, wage earners
+- credit ceiling: a limit on how much lenders may lend > helps savers, bank board; hurts borrowers, exporters, wage earners
+- currency peg: ties the currency to an outside anchor > helps savers, borrowers; hurts exporters, wage earners, bank board
+- wage accord: an agreed path for pay across employers and unions > helps savers, exporters, bank board; hurts borrowers, wage earners
+- reserve release: draws on stores held back for hard times > helps borrowers, exporters, wage earners; hurts savers, bank board
+- independent review > helps savers, wage earners; hurts bank board
+- transition fund > helps borrowers, wage earners; hurts savers
+- sunset review > helps borrowers, wage earners; hurts bank board
 
 ### A wasteful subsidy nobody can afford to lose
 - stake: What is at stake is a payment that costs every taxpayer a little and that a small group has built its living around. / At stake is whether an old subsidy ends, on what terms, and what those who depend on it get in exchange.
@@ -186,11 +202,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - treasury: wants to have the money back for other uses; fears a fight that costs more than it saves
 - rural lenders: wants to see its loans repaid; fears land values falling under its security
 - consumers: wants to have steady supply at fair prices; fears prices that jump when the payment goes
-- subsidy phase-out: sets the pace at which the payment is wound down
-- buy-out payment: a one-off sum to those who give up their claim
-- price floor: a guaranteed least price for the produce
-- retraining grant: money for those who move to other work
-- sunset clause: a date after which the scheme lapses unless renewed
+- subsidy phase-out: sets the pace at which the payment is wound down > helps taxpayers, treasury; hurts subsidised growers, rural lenders, consumers
+- buy-out payment: a one-off sum to those who give up their claim > helps subsidised growers, rural lenders; hurts taxpayers, treasury
+- price floor: a guaranteed least price for the produce > helps subsidised growers, rural lenders; hurts taxpayers, treasury, consumers
+- retraining grant: money for those who move to other work > helps subsidised growers; hurts taxpayers, treasury
+- sunset clause: a date after which the scheme lapses unless renewed > helps taxpayers, treasury; hurts subsidised growers, rural lenders
+- independent review > helps taxpayers, treasury; hurts subsidised growers
+- transition fund > helps subsidised growers, rural lenders; hurts taxpayers, treasury
+- sunset review > helps taxpayers; hurts subsidised growers, rural lenders
 
 ### The lender too big to fail
 - stake: What is at stake is who bears the losses of a lender whose fall would take the payment system down with it. / At stake is whether a failing giant is saved, at whose expense, and what every other lender learns from it.
@@ -201,11 +220,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - small lenders: wants to compete on equal terms; fears a rescue that makes the giant safer than it
 - taxpayers: wants to stay out of a bill it did not run up; fears paying for losses while others kept the gains
 - supervisor: wants to stop the panic and keep its rules respected; fears being blamed either for the fall or for the rescue
-- rescue loan: public money lent to keep the lender open
-- shareholder wipe-out: sets how much the owners lose before anyone else does
-- deposit guarantee: a public promise that deposits will be paid
-- capital rule: sets how much of its own money a lender must hold
-- break-up order: splits the lender into parts that can fail alone
+- rescue loan: public money lent to keep the lender open > helps great lender, depositors, supervisor; hurts small lenders, taxpayers
+- shareholder wipe-out: sets how much the owners lose before anyone else does > helps depositors, small lenders, taxpayers, supervisor; hurts great lender
+- deposit guarantee: a public promise that deposits will be paid > helps great lender, depositors, supervisor; hurts small lenders, taxpayers
+- capital rule: sets how much of its own money a lender must hold > helps depositors, taxpayers, supervisor; hurts great lender, small lenders
+- break-up order: splits the lender into parts that can fail alone > helps small lenders, supervisor; hurts great lender, depositors
+- independent review > helps depositors, small lenders; hurts great lender, supervisor
+- transition fund > helps great lender, small lenders; hurts taxpayers
+- sunset review > helps small lenders; hurts great lender, supervisor
 
 ### Universal or targeted support
 - stake: What is at stake is who receives public support, how much, and what they must show or do to get it. / At stake is the design of the safety net: wide and simple, or narrow and conditional.
@@ -216,11 +238,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - treasury: wants to keep the bill within what taxes bring in; fears an open-ended entitlement
 - case officers: wants to apply rules it can actually check; fears being asked to judge lives from a desk
 - employers: wants to find people ready to take work; fears rules that make work pay less than staying home
-- universal payment: a flat sum paid to every household
-- means test: sets the income above which support is not paid
-- taper rate: sets how fast support is withdrawn as earnings rise
-- work condition: sets what a recipient must do to keep the payment
-- child supplement: an extra sum for each child
+- universal payment: a flat sum paid to every household > helps low-income households, middle households, case officers; hurts treasury, employers
+- means test: sets the income above which support is not paid > helps treasury; hurts low-income households, middle households, case officers
+- taper rate: sets how fast support is withdrawn as earnings rise > helps middle households, treasury; hurts low-income households, employers
+- work condition: sets what a recipient must do to keep the payment > helps middle households, treasury, employers; hurts low-income households, case officers
+- child supplement: an extra sum for each child > helps low-income households, middle households; hurts treasury
+- independent review > helps low-income households; hurts treasury, case officers
+- transition fund > helps low-income households, employers; hurts treasury
+- sunset review > helps middle households, treasury; hurts low-income households
 
 ### One currency, diverging members
 - stake: What is at stake is how members that share one currency share the cost when their economies pull apart. / At stake is the bargain inside a currency union: who adjusts, who pays, and who may leave.
@@ -231,11 +256,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - common bank: wants to hold the currency together; fears being pushed into deciding what governments should decide
 - exporters: wants to keep one stable currency across its markets; fears a break-up that redraws every contract
 - unemployed workers: wants to see work come back soon; fears being the means by which the books are balanced
-- transfer fund: common money paid to members in trouble
-- deficit rule: a limit on how much a member may borrow
-- joint bond: debt issued in the name of all the members together
-- wage adjustment: an agreed change in pay levels in a member
-- exit clause: sets the terms on which a member may leave
+- transfer fund: common money paid to members in trouble > helps deficit members, common bank, unemployed workers; hurts surplus members
+- deficit rule: a limit on how much a member may borrow > helps surplus members, common bank; hurts deficit members, unemployed workers
+- joint bond: debt issued in the name of all the members together > helps deficit members, common bank, exporters; hurts surplus members
+- wage adjustment: an agreed change in pay levels in a member > helps surplus members, common bank, exporters; hurts deficit members, unemployed workers
+- exit clause: sets the terms on which a member may leave > helps surplus members, deficit members; hurts common bank, exporters
+- independent review > helps deficit members, unemployed workers; hurts common bank
+- transition fund > helps deficit members, unemployed workers; hurts surplus members
+- sunset review > helps surplus members; hurts deficit members, common bank
 
 ### Leaning against the bubble
 - stake: What is at stake is whether to slow a boom in lending and prices before anyone can show that it will end badly. / At stake is who gives up gains today to lower the odds of a crash that may never come.
@@ -246,11 +274,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - first-time buyers: wants to get in at a price it can pay; fears rules that shut the door just as it arrives
 - supervisor: wants to prevent a crash without causing a slump; fears acting too late or being blamed for acting at all
 - builders: wants to have steady demand for what it builds; fears a sudden stop that leaves sites half finished
-- lending cap: a limit on loans relative to income or value
-- rate rise: makes borrowing dearer across the board
-- capital buffer: extra funds lenders must hold in good times
-- transaction levy: a charge on each sale
-- public warning: an official statement that prices look too high
+- lending cap: a limit on loans relative to income or value > helps first-time buyers, supervisor; hurts borrowers, lenders, builders
+- rate rise: makes borrowing dearer across the board > helps lenders, supervisor; hurts borrowers, first-time buyers, builders
+- capital buffer: extra funds lenders must hold in good times > helps first-time buyers, supervisor; hurts borrowers, lenders
+- transaction levy: a charge on each sale > helps first-time buyers; hurts borrowers, lenders, builders
+- public warning: an official statement that prices look too high > helps first-time buyers, supervisor; hurts borrowers, lenders, builders
+- independent review > helps borrowers; hurts lenders, supervisor
+- transition fund > helps borrowers, first-time buyers, builders; hurts supervisor
+- sunset review > helps borrowers, lenders, builders; hurts supervisor
 
 ### Price controls and rationing in a shortage
 - stake: What is at stake is how a scarce necessity is shared out while there is not enough of it to go round. / At stake is who gets housing or goods in a shortage: those already served, those who can pay, or those who queue.
@@ -261,11 +292,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - newcomers: wants to find a place at all; fears a system that protects only those already inside
 - builders: wants to build where there is demand; fears controls that remove the reason to build
 - council: wants to keep people housed and the peace kept; fears a fix that deepens the shortage
-- price ceiling: a legal limit on what may be charged
-- ration coupons: shares out supply by entitlement and not by price
-- supply subsidy: public money for those who add to supply
-- vacancy levy: a charge on stock that is left unused
-- import licence: sets who may bring supply in from outside
+- price ceiling: a legal limit on what may be charged > helps tenants, council; hurts landlords, newcomers, builders
+- ration coupons: shares out supply by entitlement and not by price > helps tenants; hurts newcomers, council
+- supply subsidy: public money for those who add to supply > helps newcomers, builders; hurts landlords, council
+- vacancy levy: a charge on stock that is left unused > helps tenants, newcomers, council; hurts landlords
+- import licence: sets who may bring supply in from outside > helps tenants, newcomers; hurts landlords, builders
+- independent review > helps tenants; hurts landlords, council
+- transition fund > helps landlords, builders; hurts council
+- sunset review > helps landlords, builders; hurts tenants
 
 ### Pension promises and a shrinking workforce
 - stake: What is at stake is how the cost of promises made to the old is shared when fewer workers are left to pay for them. / At stake is the pension bargain between those who have retired, those at work and those who have not started.
@@ -276,11 +310,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - employers: wants to keep the cost of labour in check; fears contributions that rise every few years
 - pension fund: wants to stay able to pay what it owes; fears being drained to buy a few quiet years
 - school leavers: wants to start work without an old debt on its back; fears inheriting a bill it had no vote on
-- retirement age: sets the age at which a full pension is paid
-- contribution rate: sets the share of pay that goes into the scheme
-- benefit indexation: sets how pensions in payment follow prices or wages
-- reserve drawdown: spends from the fund's reserve
-- migration quota: sets how many workers may come in from outside
+- retirement age: sets the age at which a full pension is paid > helps pensioners, employers, pension fund; hurts workers, school leavers
+- contribution rate: sets the share of pay that goes into the scheme > helps pensioners, pension fund; hurts workers, employers, school leavers
+- benefit indexation: sets how pensions in payment follow prices or wages > helps pensioners; hurts workers, employers, pension fund
+- reserve drawdown: spends from the fund's reserve > helps pensioners; hurts workers, pension fund, school leavers
+- migration quota: sets how many workers may come in from outside > helps pensioners, employers, pension fund; hurts workers, school leavers
+- independent review > helps workers; hurts pension fund
+- transition fund > helps workers, school leavers; hurts employers
+- sunset review > helps employers, school leavers; hurts pensioners
 
 ### Housing wealth of owners versus entry for the excluded
 - stake: What is at stake is whether more homes are built, where, and whose wealth or whose chance of a home changes as a result. / At stake is the price of housing, which is the savings of those who own and the barrier for those who do not.
@@ -291,11 +328,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - builders: wants to have land and permission to build; fears rules that change after it has bought
 - council: wants to house its people and keep its streets liveable; fears the anger of whichever side loses
 - lenders: wants to see the loans it made stay covered; fears a fall in values under its security
-- zoning release: opens more land to building
-- land levy: a yearly charge on the value of land
-- rent support: public money towards tenants' rent
-- height limit: sets how tall buildings may be
-- first-buyer grant: a sum paid to those buying a first home
+- zoning release: opens more land to building > helps renters, builders; hurts home owners, lenders
+- land levy: a yearly charge on the value of land > helps builders, council; hurts home owners, lenders
+- rent support: public money towards tenants' rent > helps home owners, renters, lenders; hurts council
+- height limit: sets how tall buildings may be > helps home owners; hurts renters, builders
+- first-buyer grant: a sum paid to those buying a first home > helps home owners, builders, lenders; hurts renters, council
+- independent review > helps renters; hurts builders, lenders
+- transition fund > helps home owners, builders; hurts council
+- sunset review > helps home owners, council; hurts renters
 
 ### Debt and climate costs pushed onto the unborn
 - stake: What is at stake is how much of today's bill, in debt and in damage, is left for people who are not yet born. / At stake is the division of costs between those who decide now and those who will live with the result.
@@ -306,11 +346,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - trustee for future residents: wants to keep later generations from being handed the bill; fears being heard politely and outvoted
 - industry: wants to have time and clear rules for changing how it works; fears sudden costs its rivals elsewhere do not bear
 - treasury: wants to keep borrowing within what can be repaid; fears promises that outrun its income
-- borrowing limit: a ceiling on new public debt
-- carbon charge: a price on each unit of emissions
-- trust fund: money set aside now for later generations
-- discount rule: sets how much weight future costs get in today's sums
-- restoration duty: an obligation to repair damage done
+- borrowing limit: a ceiling on new public debt > helps young adults, trustee for future residents; hurts present taxpayers, treasury
+- carbon charge: a price on each unit of emissions > helps young adults, trustee for future residents, treasury; hurts present taxpayers, industry
+- trust fund: money set aside now for later generations > helps young adults, trustee for future residents; hurts present taxpayers, treasury
+- discount rule: sets how much weight future costs get in today's sums > helps young adults, trustee for future residents; hurts present taxpayers, industry
+- restoration duty: an obligation to repair damage done > helps trustee for future residents; hurts present taxpayers, industry, treasury
+- independent review > helps young adults, trustee for future residents; hurts industry, treasury
+- transition fund > helps present taxpayers, industry; hurts trustee for future residents, treasury
+- sunset review > helps present taxpayers, industry; hurts young adults, trustee for future residents
 
 ### Education funded now for distant benefit
 - stake: What is at stake is how much is spent on schooling today, by whom, for a return that comes decades later to others. / At stake is who pays for teaching the next generation and who is seen to benefit from it.
@@ -321,11 +364,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - teachers: wants to be paid and staffed well enough to teach properly; fears being handed more pupils and more blame
 - employers: wants to hire school leavers who can do the work; fears paying twice, in tax and in training
 - treasury: wants to keep school spending within the budget; fears a promise that grows every year
-- school levy: a tax earmarked for schools
-- teacher pay: sets what teachers are paid
-- class size rule: a limit on pupils for each teacher
-- apprenticeship fund: money for training in the workplace
-- graduate charge: a payment by former students once they earn
+- school levy: a tax earmarked for schools > helps parents, teachers, employers; hurts childless taxpayers
+- teacher pay: sets what teachers are paid > helps parents, teachers; hurts childless taxpayers, treasury
+- class size rule: a limit on pupils for each teacher > helps parents, teachers; hurts childless taxpayers, treasury
+- apprenticeship fund: money for training in the workplace > helps parents, employers; hurts childless taxpayers, teachers, treasury
+- graduate charge: a payment by former students once they earn > helps childless taxpayers, treasury; hurts parents, employers
+- independent review > helps parents, treasury; hurts teachers
+- transition fund > helps teachers; hurts childless taxpayers, treasury
+- sunset review > helps childless taxpayers, treasury; hurts parents, teachers
 
 ### Youth voice in an ageing electorate
 - stake: What is at stake is how much weight the young, and those too young to vote, have in decisions they will live with longest. / At stake is the shape of the electorate itself, and so of every later decision.
@@ -336,11 +382,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - young people without a vote: wants to be heard before it is of age; fears being the subject of every plan and party to none
 - party organisers: wants to win under whatever rules apply; fears a change that scrambles its support
 - electoral board: wants to run elections that all accept as fair; fears rules that look made for one side
-- voting age: sets the age from which a person may vote
-- youth quota of seats: seats set aside for younger members
-- proxy votes for parents: lets parents cast a vote on behalf of each child
-- citizens' panel: a body drawn by lot to advise on long-term questions
-- ballot threshold: the share of votes a proposal needs to pass
+- voting age: sets the age from which a person may vote > helps young people without a vote; hurts older voters, party organisers
+- youth quota of seats: seats set aside for younger members > helps younger voters, young people without a vote; hurts older voters, party organisers, electoral board
+- proxy votes for parents: lets parents cast a vote on behalf of each child > helps younger voters; hurts young people without a vote, electoral board
+- citizens' panel: a body drawn by lot to advise on long-term questions > helps young people without a vote, electoral board; hurts older voters, party organisers
+- ballot threshold: the share of votes a proposal needs to pass > helps older voters, party organisers; hurts younger voters, young people without a vote
+- independent review > helps younger voters; hurts party organisers, electoral board
+- transition fund > helps older voters, party organisers; hurts electoral board
+- sunset review > helps older voters; hurts younger voters, young people without a vote
 
 ### Inheritance and dynastic wealth
 - stake: What is at stake is how much wealth may pass untaxed from one generation to the next. / At stake is the balance between a family's wish to provide for its own and equal starts for everyone else's children.
@@ -351,11 +400,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - treasury: wants to raise revenue where it does least harm; fears a tax that the rich avoid and the rest resent
 - family firms: wants to pass the business on whole; fears a charge that forces a sale
 - charitable trusts: wants to keep receiving bequests; fears rules that end the reason to give
-- inheritance levy: a tax on what is passed on at death
-- lifetime gift cap: a limit on untaxed gifts made while alive
-- start-up grant: a sum paid to every young adult
-- family firm relief: an exemption for businesses kept in the family
-- trust register: a public record of who benefits from each trust
+- inheritance levy: a tax on what is passed on at death > helps first-generation earners, treasury, charitable trusts; hurts heirs, family firms
+- lifetime gift cap: a limit on untaxed gifts made while alive > helps first-generation earners, treasury; hurts heirs, family firms, charitable trusts
+- start-up grant: a sum paid to every young adult > helps first-generation earners; hurts heirs, treasury
+- family firm relief: an exemption for businesses kept in the family > helps heirs, family firms; hurts first-generation earners, treasury
+- trust register: a public record of who benefits from each trust > helps first-generation earners, treasury; hurts heirs, charitable trusts
+- independent review > helps treasury; hurts heirs, charitable trusts
+- transition fund > helps heirs, family firms; hurts treasury
+- sunset review > helps heirs, charitable trusts; hurts first-generation earners, treasury
 
 ### Overdrawn fishery or aquifer
 - stake: What is at stake is a stock that renews itself only if less is taken from it than is being taken now. / At stake is how a shrinking common resource is shared among those who live from it, and whether it survives.
@@ -366,11 +418,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - processors: wants to have steady supply to keep its plants running; fears a closure that empties its lines
 - coastal settlements: wants to keep the trade its life depends on; fears a collapse that ends it for good
 - wardens: wants to bring the take back within what the stock can bear; fears rules it has no means to enforce
-- catch quota: a limit on how much each user may take
-- closed season: a period in which no taking is allowed
-- licence buy-back: public money to retire users' rights to take
-- gear rule: sets what equipment may be used
-- monitoring levy: a charge on users to pay for watching the take
+- catch quota: a limit on how much each user may take > helps small boats, coastal settlements, wardens; hurts large fleets, processors
+- closed season: a period in which no taking is allowed > helps large fleets, coastal settlements, wardens; hurts small boats, processors
+- licence buy-back: public money to retire users' rights to take > helps large fleets, small boats; hurts processors, wardens
+- gear rule: sets what equipment may be used > helps small boats, wardens; hurts large fleets, processors
+- monitoring levy: a charge on users to pay for watching the take > helps processors, wardens; hurts large fleets, small boats
+- independent review > helps small boats, coastal settlements; hurts wardens
+- transition fund > helps small boats, processors; hurts large fleets
+- sunset review > helps large fleets; hurts small boats, wardens
 
 ### River crossing jurisdictions with upstream dams
 - stake: What is at stake is how much water flows down a shared river, when, and who decides. / At stake is control of a river that one province holds back and another lives on.
@@ -381,11 +436,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - irrigators: wants to have water at the times its crops need it; fears being cut first when supply is short
 - river towns: wants to have a steady river for drinking and trade; fears floods and dry beds in turn
 - basin board: wants to run the river as one system; fears rulings that neither province obeys
-- release schedule: sets how much water is let down and when
-- dam height: sets how much water the dams may hold
-- joint power sale: sells the dams' power together and shares the proceeds
-- drought reserve: water held back for dry years under agreed rules
-- compensation fund: money paid to those who lose by the arrangement
+- release schedule: sets how much water is let down and when > helps downstream province, irrigators, river towns; hurts upstream province
+- dam height: sets how much water the dams may hold > helps upstream province, irrigators; hurts downstream province, river towns
+- joint power sale: sells the dams' power together and shares the proceeds > helps upstream province, downstream province, basin board; hurts irrigators
+- drought reserve: water held back for dry years under agreed rules > helps downstream province, irrigators, basin board; hurts upstream province
+- compensation fund: money paid to those who lose by the arrangement > helps downstream province, irrigators, river towns; hurts upstream province, basin board
+- independent review > helps downstream province, river towns; hurts upstream province, basin board
+- transition fund > helps downstream province, river towns; hurts irrigators, basin board
+- sunset review > helps upstream province; hurts downstream province, river towns
 
 ### Coal region asked to close for diffuse benefit
 - stake: What is at stake is the end of an industry on which one region lives, for a benefit spread over everyone else. / At stake is who pays for a closure that the many want and the few must live through.
@@ -396,11 +454,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - city dwellers: wants to have cleaner air and lower bills; fears paying for delay without end
 - local traders: wants to keep customers with wages to spend; fears a town that empties street by street
 - treasury: wants to close the pits at a cost it can plan for; fears open-ended support for a region in decline
-- closure date: sets when the pits must stop
-- retraining fund: money for workers to learn other trades
-- replacement works: public investment in new employers for the region
-- early pensions: lets older workers retire before the usual age
-- emissions charge: a price on each unit emitted
+- closure date: sets when the pits must stop > helps city dwellers; hurts pit workers, pit owners, local traders
+- retraining fund: money for workers to learn other trades > helps pit workers, local traders; hurts pit owners, city dwellers, treasury
+- replacement works: public investment in new employers for the region > helps pit workers, pit owners, local traders; hurts city dwellers, treasury
+- early pensions: lets older workers retire before the usual age > helps pit workers, pit owners, local traders; hurts city dwellers, treasury
+- emissions charge: a price on each unit emitted > helps city dwellers, treasury; hurts pit workers, pit owners, local traders
+- independent review > helps pit workers; hurts pit owners, treasury
+- transition fund > helps pit workers, local traders; hurts treasury
+- sunset review > helps pit workers, pit owners; hurts city dwellers
 
 ### Adaptation money between saveable and unsaveable places
 - stake: What is at stake is where a limited fund for protection against rising water is spent. / At stake is which places are defended, which are helped to move, and which are left to their luck.
@@ -411,11 +472,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - insurers: wants to cover risks it can price; fears being made to insure what is certain to be lost
 - treasury: wants to get the most protection for the money; fears a claim on the budget with no end
 - relocation board: wants to move people in good order while there is time; fears being sent for only after the flood
-- sea defences: walls and barriers against the water
-- relocation grants: money for households that move to safer ground
-- building ban: forbids new building in exposed areas
-- insurance pool: spreads flood losses over all policyholders
-- early warning: a system to alert people before the water comes
+- sea defences: walls and barriers against the water > helps low coast, insurers; hurts uplands, treasury
+- relocation grants: money for households that move to safer ground > helps low coast, insurers, relocation board; hurts uplands, treasury
+- building ban: forbids new building in exposed areas > helps uplands, insurers, relocation board; hurts low coast
+- insurance pool: spreads flood losses over all policyholders > helps low coast; hurts uplands, insurers
+- early warning: a system to alert people before the water comes > helps low coast, insurers; hurts uplands, treasury
+- independent review > helps uplands; hurts treasury, relocation board
+- transition fund > helps low coast, relocation board; hurts uplands, treasury
+- sunset review > helps uplands, treasury; hurts low coast
 
 ### One field, four claims
 - stake: What is at stake is the use of land that cannot grow food, fuel, forest and wilderness on the same ground. / At stake is which claim on a fixed area of land gives way.
@@ -426,11 +490,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - conservators: wants to keep wild land wild; fears losing it a field at a time
 - foresters: wants to plant and manage woodland for the long term; fears land prices that planting cannot pay
 - land board: wants to settle the uses without a fight on every parcel; fears a plan that every side ignores
-- energy plantation: land given to crops grown for fuel
-- reserve designation: land set aside from farming and building
-- food acreage rule: a least area that must stay in food crops
-- carbon planting: trees planted to store carbon
-- land price cap: a limit on what may be paid for land
+- energy plantation: land given to crops grown for fuel > helps energy developers; hurts growers, conservators
+- reserve designation: land set aside from farming and building > helps conservators, foresters; hurts growers, energy developers
+- food acreage rule: a least area that must stay in food crops > helps growers; hurts energy developers, conservators, foresters
+- carbon planting: trees planted to store carbon > helps conservators, foresters; hurts growers, energy developers
+- land price cap: a limit on what may be paid for land > helps energy developers, conservators; hurts growers, land board
+- independent review > helps conservators; hurts energy developers, land board
+- transition fund > helps growers, foresters; hurts land board
+- sunset review > helps energy developers, foresters; hurts conservators
 
 ### The facility nobody will host
 - stake: What is at stake is where a necessary and unwelcome facility is put, and on what terms. / At stake is which district lives beside a plant that every district uses.
@@ -441,11 +508,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - operator: wants to have a site it can build on and run; fears years of delay and a hostile neighbourhood
 - safety board: wants to see the site chosen on safety alone; fears a choice driven by who shouts least
 - neighbouring farms: wants to keep its land and its name clean; fears losing buyers for whatever it grows
-- site choice: decides where the facility goes
-- host payment: money paid to the district that takes it
-- safety standard: sets how strict the rules on the plant are
-- rotation of sites: moves the burden between districts over time
-- veto right: lets a district refuse the facility
+- site choice: decides where the facility goes > helps other districts, operator; hurts host district, neighbouring farms
+- host payment: money paid to the district that takes it > helps host district; hurts other districts, operator
+- safety standard: sets how strict the rules on the plant are > helps host district, safety board, neighbouring farms; hurts operator
+- rotation of sites: moves the burden between districts over time > helps host district, neighbouring farms; hurts other districts, operator
+- veto right: lets a district refuse the facility > helps host district, neighbouring farms; hurts other districts, operator
+- independent review > helps host district, neighbouring farms; hurts operator, safety board
+- transition fund > helps host district; hurts other districts, operator
+- sunset review > helps host district, neighbouring farms; hurts operator
 
 ### The pollutant with a known fix
 - stake: What is at stake is how fast a harmful substance is taken out of use now that a substitute exists. / At stake is the timetable and the bill for replacing a product that damages something everyone shares.
@@ -456,11 +526,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - affected residents: wants to see the harm stopped soon; fears a deadline that keeps moving
 - substitute makers: wants to see a market open for what it makes; fears a delay that starves it before then
 - inspectorate: wants to have a rule it can check; fears a ban that is evaded through trade
-- phase-out date: sets when the old product must stop being made
-- substitute subsidy: public money towards the replacement
-- trade restriction: sets limits on buying and selling the old product across borders
-- producer fund: money raised from producers to pay for the change
-- monitoring: checks on who is still making and using the product
+- phase-out date: sets when the old product must stop being made > helps affected residents, substitute makers; hurts producers, users
+- substitute subsidy: public money towards the replacement > helps users, affected residents, substitute makers; hurts producers
+- trade restriction: sets limits on buying and selling the old product across borders > helps affected residents, substitute makers; hurts producers, users
+- producer fund: money raised from producers to pay for the change > helps users, affected residents, substitute makers; hurts producers
+- monitoring: checks on who is still making and using the product > helps affected residents, substitute makers, inspectorate; hurts producers, users
+- independent review > helps affected residents; hurts producers, inspectorate
+- transition fund > helps producers, users; hurts affected residents
+- sunset review > helps producers, users; hurts affected residents, substitute makers
 
 ### Park or people
 - stake: What is at stake is who may use a forest that outsiders want kept untouched and that local people live from. / At stake is the line between a protected area and the lives that have always depended on it.
@@ -471,11 +544,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - conservators: wants to stop the loss of what cannot be replaced; fears compromises that hollow out the reserve
 - hunters and gatherers: wants to keep its access to food and materials; fears being treated as a poacher on its own ground
 - park authority: wants to have rules it can enforce without a war; fears being hated by both sides
-- reserve boundary: sets where the protected area begins and ends
-- access permits: sets who may enter and take from the forest
-- revenue share: divides the income from the park among those concerned
-- resettlement offer: land and money for those who agree to move
-- ranger force: the staff who police the reserve
+- reserve boundary: sets where the protected area begins and ends > helps distant donors, conservators, park authority; hurts forest dwellers, hunters and gatherers
+- access permits: sets who may enter and take from the forest > helps forest dwellers, hunters and gatherers; hurts distant donors, conservators, park authority
+- revenue share: divides the income from the park among those concerned > helps forest dwellers, hunters and gatherers; hurts conservators, park authority
+- resettlement offer: land and money for those who agree to move > helps forest dwellers, conservators; hurts distant donors, hunters and gatherers
+- ranger force: the staff who police the reserve > helps distant donors, conservators, park authority; hurts forest dwellers, hunters and gatherers
+- independent review > helps forest dwellers; hurts conservators, park authority
+- transition fund > helps forest dwellers, hunters and gatherers; hurts distant donors
+- sunset review > helps forest dwellers, hunters and gatherers; hurts distant donors, conservators
 
 ### The sea wall that moves the flood next door
 - stake: What is at stake is where the water goes when one place builds defences against it. / At stake is whether a town may protect itself in a way that sends its flood to a neighbour.
@@ -486,11 +562,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - riverside owners: wants to keep its land in use; fears being made into the floodplain for others
 - treasury: wants to buy the most safety for the money; fears paying for walls that only move the damage
 - drainage board: wants to manage the river as a whole; fears a race of walls that it cannot stop
-- wall height: sets how high the defences are built
-- shared floodplain: land left open for the water to spread over
-- buy-out offers: money to owners who give up flood-prone land
-- levy on protected land: a charge on those the defences protect
-- upstream storage: holds water back before it reaches the towns
+- wall height: sets how high the defences are built > helps walled town; hurts neighbouring town, riverside owners, treasury
+- shared floodplain: land left open for the water to spread over > helps walled town, neighbouring town, drainage board; hurts riverside owners
+- buy-out offers: money to owners who give up flood-prone land > helps neighbouring town, riverside owners; hurts walled town, treasury
+- levy on protected land: a charge on those the defences protect > helps neighbouring town, treasury, drainage board; hurts walled town
+- upstream storage: holds water back before it reaches the towns > helps walled town, neighbouring town, drainage board; hurts riverside owners, treasury
+- independent review > helps neighbouring town; hurts walled town, drainage board
+- transition fund > helps neighbouring town, riverside owners; hurts treasury
+- sunset review > helps neighbouring town, treasury; hurts walled town
 
 ### The useful chemical that persists
 - stake: What is at stake is the future of a substance that works well, is widely used, and may be doing lasting harm. / At stake is how much evidence is enough to restrict something useful that does not break down.
@@ -501,11 +580,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - water users: wants to have water it can trust; fears a harm found out too late to undo
 - health officers: wants to act before damage is done; fears being wrong in either direction
 - inspectorate: wants to have limits it can measure; fears a rule nobody can check in the field
-- use restriction: sets where and how much of it may be applied
-- clean-up fund: money for removing what is already there
-- substitute trial: a funded test of alternatives
-- exposure limit: a ceiling on how much may be present
-- liability rule: sets who pays if harm is shown
+- use restriction: sets where and how much of it may be applied > helps water users, health officers; hurts makers, farmers who use it
+- clean-up fund: money for removing what is already there > helps water users, health officers; hurts makers
+- substitute trial: a funded test of alternatives > helps farmers who use it, water users; hurts makers, inspectorate
+- exposure limit: a ceiling on how much may be present > helps water users, health officers; hurts makers, farmers who use it
+- liability rule: sets who pays if harm is shown > helps water users, inspectorate; hurts makers, farmers who use it
+- independent review > helps water users, health officers; hurts makers, inspectorate
+- transition fund > helps makers, farmers who use it; hurts water users
+- sunset review > helps makers, farmers who use it; hurts water users, health officers
 
 ### Preparedness nobody rewards
 - stake: What is at stake is how much is spent on getting ready for a disaster that may not come in anyone's term of office. / At stake is the split between money for prevention and money for relief afterwards.
@@ -516,11 +598,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - relief agencies: wants to have the means to respond; fears arriving after the damage that could have been prevented
 - office holders: wants to show results within its term; fears paying for safety that a successor will take the credit for
 - insurers: wants to see risks reduced before it covers them; fears losses that no premium was set for
-- reserve fund: money kept ready for emergencies
-- defence works: structures built to reduce the damage
-- relief budget: money for help after the event
-- drill programme: regular practice of the emergency plans
-- building code: rules on how strongly things must be built
+- reserve fund: money kept ready for emergencies > helps exposed districts, relief agencies, insurers; hurts treasury, office holders
+- defence works: structures built to reduce the damage > helps exposed districts, insurers; hurts treasury, relief agencies, office holders
+- relief budget: money for help after the event > helps exposed districts, relief agencies, office holders; hurts treasury, insurers
+- drill programme: regular practice of the emergency plans > helps exposed districts, relief agencies; hurts treasury, office holders
+- building code: rules on how strongly things must be built > helps treasury, insurers; hurts exposed districts, office holders
+- independent review > helps exposed districts, insurers; hurts treasury, office holders
+- transition fund > helps exposed districts, office holders; hurts treasury
+- sunset review > helps treasury, office holders; hurts exposed districts
 
 ### Creative destruction of an industry and its towns
 - stake: What is at stake is how an old industry is allowed to die and what becomes of the towns that were built around it. / At stake is who carries the cost of a change that leaves most people better off and a few places with nothing to do.
@@ -531,11 +616,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - mill towns: wants to keep a reason for people to stay; fears becoming a place that the young leave
 - consumers: wants to have the better and cheaper goods; fears paying a hidden tax to keep the old alive
 - treasury: wants to ease the change at a cost with an end date; fears supporting a declining region for good
-- adjustment fund: public money to help those hit by the change
-- tariff shield: a charge on rival goods that protects the old works
-- relocation aid: money for households that move to where the work is
-- early pensions: lets older workers retire before the usual age
-- site reuse grants: money to turn old sites to new uses
+- adjustment fund: public money to help those hit by the change > helps old works, mill towns; hurts new firms, treasury
+- tariff shield: a charge on rival goods that protects the old works > helps old works, mill towns, treasury; hurts new firms, consumers
+- relocation aid: money for households that move to where the work is > helps new firms; hurts old works, mill towns, treasury
+- early pensions: lets older workers retire before the usual age > helps old works, mill towns; hurts new firms, treasury
+- site reuse grants: money to turn old sites to new uses > helps new firms, mill towns; hurts old works, treasury
+- independent review > helps new firms, consumers; hurts old works
+- transition fund > helps old works, mill towns; hurts treasury
+- sunset review > helps new firms, consumers; hurts old works, mill towns
 
 ### Automation gains to owners and costs to displaced workers
 - stake: What is at stake is how the gain from machines that replace labour is divided between those who own them and those they replace. / At stake is who pays for a change in how work is done, and who keeps what it saves.
@@ -546,11 +634,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - remaining workers: wants to keep its pay and its bargaining strength; fears being next, or working harder for the same
 - consumers: wants to have the lower prices the machines allow; fears losing them to rules that keep costs high
 - treasury: wants to keep its tax base as wages shrink; fears a bill for support with nothing to pay it from
-- machine levy: a charge on the use of labour-replacing machines
-- wage insurance: tops up the pay of those who move to lower-paid work
-- retraining: funded courses for those whose jobs have gone
-- shorter week: cuts standard hours so that work is shared
-- profit share: pays workers a part of the firm's profit
+- machine levy: a charge on the use of labour-replacing machines > helps displaced workers, remaining workers, treasury; hurts machine owners, consumers
+- wage insurance: tops up the pay of those who move to lower-paid work > helps displaced workers; hurts machine owners, remaining workers, treasury
+- retraining: funded courses for those whose jobs have gone > helps machine owners, displaced workers; hurts remaining workers, treasury
+- shorter week: cuts standard hours so that work is shared > helps displaced workers, remaining workers; hurts machine owners, consumers
+- profit share: pays workers a part of the firm's profit > helps remaining workers; hurts machine owners
+- independent review > helps displaced workers, consumers; hurts machine owners
+- transition fund > helps displaced workers; hurts treasury
+- sunset review > helps machine owners, treasury; hurts displaced workers
 
 ### An essential platform setting terms
 - stake: What is at stake is the terms on which everyone may use a service that one private firm controls and nobody can do without. / At stake is how much say a single platform has over the trade that passes through it.
@@ -561,11 +652,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - users: wants to keep a service that works and costs little; fears being locked in while quality falls
 - rival entrants: wants to get a fair chance to compete; fears a market that tips back to the giant whatever it does
 - regulator: wants to keep the market open without breaking the service; fears rules that are out of date before they bind
-- fee cap: a limit on what the platform may charge traders
-- data portability: lets users and traders take their records elsewhere
-- access rule: sets the terms on which others may connect to the platform
-- break-up: splits the platform into separate firms
-- public alternative: a publicly run service offered alongside it
+- fee cap: a limit on what the platform may charge traders > helps traders on the platform, users, regulator; hurts platform
+- data portability: lets users and traders take their records elsewhere > helps traders on the platform, users, rival entrants; hurts platform
+- access rule: sets the terms on which others may connect to the platform > helps traders on the platform, users, rival entrants; hurts platform
+- break-up: splits the platform into separate firms > helps traders on the platform, rival entrants, regulator; hurts platform, users
+- public alternative: a publicly run service offered alongside it > helps traders on the platform, users; hurts platform, rival entrants
+- independent review > helps traders on the platform, rival entrants; hurts platform, regulator
+- transition fund > helps platform, rival entrants; hurts regulator
+- sunset review > helps platform; hurts traders on the platform, rival entrants
 
 ### An incumbent slowing a better replacement
 - stake: What is at stake is how fast a better way of doing things replaces an older one in which a great deal has been invested. / At stake is whether those who built the present system may slow the arrival of the next.
@@ -576,11 +670,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - existing customers: wants to have service that keeps working through the change; fears being stranded on a system nobody maintains
 - incumbent's workers: wants to keep its jobs and its skills in use; fears a change that has no place for it
 - standards board: wants to set rules that favour no one firm; fears being captured by whoever knows most
-- open standard: a common specification anyone may build to
-- licence reform: changes who may be licensed and on what terms
-- transition subsidy: public money towards the cost of changing over
-- grandfather clause: lets existing arrangements continue under the old rules
-- network access: sets the terms on which others may use the existing network
+- open standard: a common specification anyone may build to > helps newcomer, existing customers, standards board; hurts incumbent, incumbent's workers
+- licence reform: changes who may be licensed and on what terms > helps newcomer, existing customers; hurts incumbent, incumbent's workers
+- transition subsidy: public money towards the cost of changing over > helps newcomer, existing customers; hurts incumbent, standards board
+- grandfather clause: lets existing arrangements continue under the old rules > helps incumbent, existing customers, incumbent's workers; hurts newcomer, standards board
+- network access: sets the terms on which others may use the existing network > helps newcomer, existing customers; hurts incumbent, incumbent's workers
+- independent review > helps newcomer; hurts incumbent, standards board
+- transition fund > helps incumbent, incumbent's workers; hurts newcomer
+- sunset review > helps newcomer; hurts incumbent, incumbent's workers
 
 ### Regulate early or regulate late
 - stake: What is at stake is when and how tightly to regulate something new whose harms are not yet known. / At stake is the timing of rules for a product that is spreading faster than knowledge about it.
@@ -591,11 +688,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - exposed bystanders: wants to be protected before harm, not paid after; fears being the evidence that finally proves the risk
 - regulator: wants to act at a time when acting still works; fears moving too soon on too little or too late on too much
 - later entrants: wants to enter on the same terms as the first; fears rules that lock in those already there
-- licensing: requires approval before the product may be offered
-- trial zone: a limited area or group in which looser rules apply
-- liability rule: sets who pays when harm occurs
-- moratorium: a pause on wider release
-- reporting duty: requires incidents and usage to be reported
+- licensing: requires approval before the product may be offered > helps exposed bystanders, regulator; hurts developers, early users, later entrants
+- trial zone: a limited area or group in which looser rules apply > helps developers, early users; hurts exposed bystanders, regulator
+- liability rule: sets who pays when harm occurs > helps early users, exposed bystanders; hurts developers, later entrants
+- moratorium: a pause on wider release > helps exposed bystanders, regulator, later entrants; hurts developers, early users
+- reporting duty: requires incidents and usage to be reported > helps exposed bystanders, regulator; hurts developers, early users
+- independent review > helps exposed bystanders; hurts developers, regulator
+- transition fund > helps developers, early users; hurts exposed bystanders
+- sunset review > helps developers, later entrants; hurts exposed bystanders, regulator
 
 ### The firm that provides state-like infrastructure
 - stake: What is at stake is how far a private firm that supplies something every household needs may run it as its own. / At stake is control over a service the public depends on and does not own.
@@ -606,11 +706,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - public offices: wants to be able to carry out its tasks without asking leave; fears depending on a supplier it cannot instruct
 - rival providers: wants to have a way into the market; fears rules written around the one that is already there
 - regulator: wants to secure the service without owning it; fears finding out in a crisis that its powers are words
-- continuity duty: obliges the provider to keep the service running
-- public stake: a share of the provider held by the public
-- step-in right: lets the authorities take over operation in a crisis
-- price rule: sets how the provider's charges are fixed
-- second provider: brings in another supplier alongside the first
+- continuity duty: obliges the provider to keep the service running > helps dependent households, public offices, regulator; hurts provider
+- public stake: a share of the provider held by the public > helps dependent households, public offices; hurts provider, rival providers
+- step-in right: lets the authorities take over operation in a crisis > helps dependent households, public offices, regulator; hurts provider
+- price rule: sets how the provider's charges are fixed > helps dependent households, public offices; hurts provider, rival providers
+- second provider: brings in another supplier alongside the first > helps dependent households, rival providers; hurts provider, public offices
+- independent review > helps dependent households, rival providers; hurts provider, regulator
+- transition fund > helps provider, rival providers; hurts public offices
+- sunset review > helps provider; hurts dependent households, regulator
 
 ### Heritable modification of descendants
 - stake: What is at stake is whether, and for what purposes, changes that pass to descendants may be made at the request of parents. / At stake is the line between preventing an inherited illness and choosing the traits of people not yet born.
@@ -621,11 +724,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - clinicians: wants to have clear rules under which it may help; fears being left to draw the line alone, one case at a time
 - trustee for future persons: wants to keep later generations from bearing choices they had no part in; fears a change that cannot be recalled once made
 - ethics board: wants to set limits that can be explained and kept; fears a line that moves each time it is tested
-- permitted purposes: sets the purposes for which the procedure is allowed
-- licensing of clinics: decides which clinics may offer it and under what checks
-- public funding: pays for the procedure from public money
-- registry: a record of each case and its outcomes over time
-- moratorium: a pause during which the procedure is not offered
+- permitted purposes: sets the purposes for which the procedure is allowed > helps clinicians; hurts trustee for future persons, ethics board
+- licensing of clinics: decides which clinics may offer it and under what checks > helps trustee for future persons, ethics board; hurts clinicians
+- public funding: pays for the procedure from public money > helps clinicians; hurts trustee for future persons
+- registry: a record of each case and its outcomes over time > helps trustee for future persons; hurts clinicians
+- moratorium: a pause during which the procedure is not offered > helps trustee for future persons, ethics board; hurts clinicians
+- independent review > helps trustee for future persons; hurts clinicians, ethics board
+- transition fund > helps clinicians; hurts ethics board
+- sunset review > helps trustee for future persons; hurts clinicians
 
 ### Trade opening with concentrated losses
 - stake: What is at stake is the terms on which a market is opened to goods from outside, and what is owed to the places that lose by it. / At stake is how the gains from trade are balanced against the towns that pay for them.
@@ -636,11 +742,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - consumers: wants to have more choice at lower prices; fears paying to protect industries it does not work in
 - treasury: wants to gain the growth the opening brings; fears losing tariff income and gaining a claim for aid
 - trading partners: wants to have the access it was promised; fears a clause that takes it back when it matters
-- tariff cut: lowers the charge on goods from outside
-- adjustment aid: money for workers and towns hit by imports
-- safeguard clause: allows protection to return if imports surge
-- phase-in period: spreads the opening over a number of years
-- origin rule: sets how much of a good must be made inside to qualify
+- tariff cut: lowers the charge on goods from outside > helps exporters, consumers, trading partners; hurts import-competing towns, treasury
+- adjustment aid: money for workers and towns hit by imports > helps import-competing towns; hurts exporters, treasury
+- safeguard clause: allows protection to return if imports surge > helps import-competing towns; hurts exporters, consumers, trading partners
+- phase-in period: spreads the opening over a number of years > helps import-competing towns, treasury; hurts exporters, consumers, trading partners
+- origin rule: sets how much of a good must be made inside to qualify > helps import-competing towns; hurts exporters, consumers, trading partners
+- independent review > helps import-competing towns; hurts treasury
+- transition fund > helps import-competing towns; hurts exporters, treasury
+- sunset review > helps import-competing towns; hurts exporters, trading partners
 
 ### Mobile capital and immobile labour limiting taxation
 - stake: What is at stake is who pays for public services when wealth can move away and work cannot. / At stake is the division of the tax burden between money that travels and people who stay.
@@ -651,11 +760,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - treasury: wants to fund its services from a base that holds; fears a base that leaves when taxed
 - neighbouring treasuries: wants to attract what moves; fears a contest of cuts that leaves all of them short
 - local firms: wants to be taxed no more heavily than the firms that can leave; fears paying for a mobility it lacks
-- capital levy: a tax on holdings of wealth
-- exit charge: a charge on wealth that is moved away
-- minimum rate pact: an agreement with neighbours on a lowest tax rate
-- wage tax: a tax on earnings from work
-- information exchange: shares records of holdings between treasuries
+- capital levy: a tax on holdings of wealth > helps wage earners, treasury, neighbouring treasuries; hurts investors, local firms
+- exit charge: a charge on wealth that is moved away > helps wage earners, treasury; hurts investors, neighbouring treasuries, local firms
+- minimum rate pact: an agreement with neighbours on a lowest tax rate > helps wage earners, treasury, neighbouring treasuries; hurts investors
+- wage tax: a tax on earnings from work > helps investors, treasury; hurts wage earners, local firms
+- information exchange: shares records of holdings between treasuries > helps treasury, neighbouring treasuries; hurts investors
+- independent review > helps wage earners, local firms; hurts investors
+- transition fund > helps wage earners, local firms; hurts treasury
+- sunset review > helps investors; hurts wage earners, treasury
 
 ### An efficient but fragile supply chain
 - stake: What is at stake is how much to pay for protection against the failure of a supply line that is cheap because it has no slack. / At stake is the balance between low prices in ordinary times and supply in bad ones.
@@ -666,11 +778,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - consumers: wants to pay low prices and find the goods there; fears empty shelves or dearer goods, whichever comes
 - stockholders: wants to be paid for holding what others may need; fears holding stock that is never called on
 - treasury: wants to avoid a crisis that it would have to pay for; fears paying every year for a failure that never comes
-- reserve stocks: goods held in store against an interruption
-- second source: another supplier brought in alongside the first
-- local production: capacity to make the goods at home
-- supplier pact: a long-term agreement with the supplier on terms and priority
-- price pass-through: lets firms add the cost of safeguards to their prices
+- reserve stocks: goods held in store against an interruption > helps manufacturers, stockholders; hurts sole supplier, consumers, treasury
+- second source: another supplier brought in alongside the first > helps manufacturers, consumers; hurts sole supplier
+- local production: capacity to make the goods at home > helps manufacturers; hurts sole supplier, consumers, treasury
+- supplier pact: a long-term agreement with the supplier on terms and priority > helps manufacturers, sole supplier; hurts consumers, stockholders
+- price pass-through: lets firms add the cost of safeguards to their prices > helps manufacturers, stockholders, treasury; hurts consumers
+- independent review > helps consumers; hurts sole supplier
+- transition fund > helps manufacturers, consumers; hurts treasury
+- sunset review > helps manufacturers; hurts sole supplier
 
 ### A tax haven undercutting neighbours
 - stake: What is at stake is whether one small jurisdiction may live by drawing away the tax revenue of those around it. / At stake is the right of a member to set its own taxes when that choice empties its neighbours' treasuries.
@@ -681,11 +796,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - mobile firms: wants to go on paying as little as the law allows; fears rules that change after it has arranged its affairs
 - haven's residents: wants to keep the jobs and services the arrangement pays for; fears paying for a quarrel between governments
 - common council: wants to hold the members together under shared rules; fears a rule that one member will not obey and the rest cannot enforce
-- minimum rate: a lowest tax rate that every member must apply
-- withholding levy: a charge on payments sent to the low-tax jurisdiction
-- blacklist: a public list of jurisdictions that face penalties
-- revenue sharing: divides tax receipts among the jurisdictions concerned
-- substance rule: requires real activity where profits are booked
+- minimum rate: a lowest tax rate that every member must apply > helps neighbours, common council; hurts haven, mobile firms, haven's residents
+- withholding levy: a charge on payments sent to the low-tax jurisdiction > helps neighbours; hurts haven, mobile firms, haven's residents
+- blacklist: a public list of jurisdictions that face penalties > helps neighbours, common council; hurts haven, mobile firms, haven's residents
+- revenue sharing: divides tax receipts among the jurisdictions concerned > helps haven, haven's residents; hurts neighbours, mobile firms
+- substance rule: requires real activity where profits are booked > helps neighbours, haven's residents, common council; hurts haven, mobile firms
+- independent review > helps neighbours, haven's residents; hurts haven, common council
+- transition fund > helps haven, haven's residents; hurts neighbours
+- sunset review > helps haven, mobile firms; hurts neighbours
 
 ### The doctor who left
 - stake: What is at stake is the terms on which people trained at public expense in a poor place may take their skills to a rich one. / At stake is what is owed, and by whom, when a trained professional leaves.
@@ -696,11 +814,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - employers at the destination: wants to hire trained staff where it can find them; fears paying for training it did not order
 - origin's treasury: wants to see a return on what it spent on training; fears funding schools for the benefit of richer places
 - training schools: wants to keep its standing and its students; fears rules that make its degree a chain
-- service bond: requires graduates to work at home for a set time
-- training levy on recruiters: a charge on those who hire trained staff away
-- return incentives: payments and posts for those who come back
-- recruitment code: agreed limits on recruiting from places that are short of staff
-- remittance match: public money added to what emigrants send home
+- service bond: requires graduates to work at home for a set time > helps patients at the origin, origin's treasury, training schools; hurts emigrant professionals, employers at the destination
+- training levy on recruiters: a charge on those who hire trained staff away > helps patients at the origin, origin's treasury, training schools; hurts emigrant professionals, employers at the destination
+- return incentives: payments and posts for those who come back > helps emigrant professionals, patients at the origin; hurts employers at the destination, origin's treasury
+- recruitment code: agreed limits on recruiting from places that are short of staff > helps patients at the origin, training schools; hurts emigrant professionals, employers at the destination
+- remittance match: public money added to what emigrants send home > helps emigrant professionals; hurts patients at the origin, origin's treasury
+- independent review > helps patients at the origin; hurts employers at the destination, training schools
+- transition fund > helps patients at the origin, training schools; hurts origin's treasury
+- sunset review > helps emigrant professionals, employers at the destination; hurts patients at the origin
 
 ### Forced to choose a bloc
 - stake: What is at stake is how a small polity places itself between two larger blocs that each demand its loyalty. / At stake is how much room a small polity keeps to deal with both sides.
@@ -711,11 +832,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - second bloc: wants to have the polity inside its arrangements; fears seeing it drift to the other side
 - exporters: wants to keep access to both markets; fears losing one of them for reasons it has no part in
 - security officials: wants to have a protector it can count on; fears a pledge of neutrality that nobody would honour
-- trade pact: an agreement on trading terms with a bloc
-- standards alignment: adopts a bloc's technical rules
-- basing rights: lets a bloc station forces or facilities
-- neutrality pledge: a formal promise to join neither side
-- investment screen: a review of purchases by outside investors
+- trade pact: an agreement on trading terms with a bloc > helps small polity, first bloc, exporters; hurts second bloc, security officials
+- standards alignment: adopts a bloc's technical rules > helps first bloc, exporters; hurts small polity, second bloc
+- basing rights: lets a bloc station forces or facilities > helps second bloc, security officials; hurts small polity, first bloc, exporters
+- neutrality pledge: a formal promise to join neither side > helps small polity, exporters; hurts first bloc, second bloc, security officials
+- investment screen: a review of purchases by outside investors > helps small polity, security officials; hurts first bloc, second bloc, exporters
+- independent review > helps first bloc; hurts second bloc, security officials
+- transition fund > helps small polity, exporters; hurts security officials
+- sunset review > helps small polity, second bloc; hurts first bloc
 
 ### Foreign ownership of strategic assets and farmland
 - stake: What is at stake is how much of the land and of the assets that matter most may be owned from abroad. / At stake is the balance between money that is welcome and control that is not.
@@ -726,11 +850,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - tenant farmers: wants to keep farming the land it works; fears an owner far away who knows only the yield
 - treasury: wants to have the investment and the revenue; fears assets that are run with other interests in mind
 - security officials: wants to keep vital assets under control it can rely on; fears dependence that is found out in a crisis
-- ownership cap: a limit on the share that may be held from abroad
-- review board: a body that examines each purchase before it goes through
-- lease in place of sale: lets outsiders rent for a term but not own
-- golden share: a public holding that carries a veto on key decisions
-- reciprocity rule: allows purchases only from places that allow the same in return
+- ownership cap: a limit on the share that may be held from abroad > helps tenant farmers, security officials; hurts foreign buyers, local sellers, treasury
+- review board: a body that examines each purchase before it goes through > helps tenant farmers, security officials; hurts foreign buyers, local sellers
+- lease in place of sale: lets outsiders rent for a term but not own > helps tenant farmers, treasury, security officials; hurts foreign buyers, local sellers
+- golden share: a public holding that carries a veto on key decisions > helps tenant farmers, security officials; hurts foreign buyers, treasury
+- reciprocity rule: allows purchases only from places that allow the same in return > helps tenant farmers, security officials; hurts foreign buyers, local sellers
+- independent review > helps foreign buyers, tenant farmers; hurts treasury, security officials
+- transition fund > helps local sellers, tenant farmers; hurts treasury
+- sunset review > helps foreign buyers, local sellers; hurts tenant farmers, security officials
 
 ### The border standard read as protectionism
 - stake: What is at stake is whether a rule that a rich bloc applies to its own producers may also be applied to goods arriving from poorer ones. / At stake is where a standard ends and a trade barrier begins.
@@ -741,11 +868,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - home producers: wants to compete on equal terms inside its own market; fears being undercut for obeying the law
 - consumers: wants to have goods that meet the standard at a fair price; fears paying more for a barrier with a fine name
 - trade tribunal: wants to tell a real standard from a disguised barrier; fears a ruling that one side will ignore
-- border charge: a levy on imports that do not meet the standard
-- exemption for the poorest: frees the poorest exporters from the charge
-- compliance aid: money and advice to help exporters meet the standard
-- mutual recognition: accepts another jurisdiction's rules as equivalent
-- phase-in: brings the rule into force by stages
+- border charge: a levy on imports that do not meet the standard > helps standard-setting bloc, home producers; hurts poor exporters, consumers
+- exemption for the poorest: frees the poorest exporters from the charge > helps poor exporters, consumers; hurts standard-setting bloc, home producers
+- compliance aid: money and advice to help exporters meet the standard > helps poor exporters; hurts standard-setting bloc, home producers
+- mutual recognition: accepts another jurisdiction's rules as equivalent > helps poor exporters, consumers, trade tribunal; hurts standard-setting bloc, home producers
+- phase-in: brings the rule into force by stages > helps poor exporters, consumers; hurts standard-setting bloc, home producers
+- independent review > helps poor exporters; hurts standard-setting bloc, trade tribunal
+- transition fund > helps poor exporters; hurts standard-setting bloc
+- sunset review > helps standard-setting bloc, home producers; hurts poor exporters, consumers
 
 ### Migration wanted by employers and resisted by receiving communities
 - stake: What is at stake is how many newcomers arrive, where they settle and who bears the cost of receiving them. / At stake is the bargain between those who need workers and the places asked to take them in.
@@ -756,11 +886,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - newcomers: wants to work and settle with secure standing; fears being kept as hands without rights
 - public services: wants to have funding that follows the people it serves; fears more demand on the same budget
 - council: wants to keep the town working and at peace; fears taking the blame for choices made above it
-- entry quota: a limit on how many may come in each year
-- settlement fund: money for the places that receive newcomers
-- language classes: funded teaching of the local language
-- work permits: sets who may work, in what, and for how long
-- housing allocation: decides how housing is shared among those who need it
+- entry quota: a limit on how many may come in each year > helps newcomers; hurts public services, council
+- settlement fund: money for the places that receive newcomers > helps newcomers, public services; hurts council
+- language classes: funded teaching of the local language > helps newcomers; hurts public services
+- work permits: sets who may work, in what, and for how long > helps newcomers; hurts council
+- housing allocation: decides how housing is shared among those who need it > helps newcomers; hurts public services, council
+- independent review > helps council; hurts public services
+- transition fund > helps newcomers, public services; hurts council
+- sunset review > helps council; hurts newcomers
 
 ### Minority rights against majority preference
 - stake: What is at stake is how far a majority may decide matters that a minority regards as its own. / At stake is the boundary of a protected sphere that votes cannot reach.
@@ -771,11 +904,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - courts: wants to apply guarantees that mean something; fears being seen as rulers that nobody chose
 - local officials: wants to have rules it can apply to everyone alike; fears being caught between the law and its neighbours
 - civic associations: wants to keep the two sides talking; fears a contest that leaves no middle ground
-- protected sphere: sets which matters are placed beyond ordinary votes
-- local opt-out: lets a locality depart from the general rule
-- supermajority rule: requires more than a bare majority for certain decisions
-- review tribunal: a body that tests measures against the guarantees
-- public funding: public money for the minority's own institutions
+- protected sphere: sets which matters are placed beyond ordinary votes > helps courts, civic associations; hurts local officials
+- local opt-out: lets a locality depart from the general rule > helps local officials; hurts courts
+- supermajority rule: requires more than a bare majority for certain decisions > helps civic associations; hurts local officials
+- review tribunal: a body that tests measures against the guarantees > helps courts, civic associations; hurts local officials
+- public funding: public money for the minority's own institutions > helps civic associations; hurts local officials
+- independent review > helps courts; hurts local officials
+- transition fund > helps local officials; hurts civic associations
+- sunset review > helps local officials; hurts courts
 
 ### Security powers against liberties in an emergency
 - stake: What is at stake is how much power the security service is given in an emergency and how that power is taken back afterwards. / At stake is the balance between safety now and liberty later.
@@ -786,11 +922,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - frightened public: wants to feel safe again soon; fears both the next attack and what is done in its name
 - courts: wants to keep every use of power open to review; fears being bypassed in the name of urgency
 - assembly: wants to act firmly and keep control of what it grants; fears voting powers it can never recall
-- detention period: sets how long a person may be held without charge
-- surveillance warrant: sets what approval is needed to watch a person
-- sunset clause: a date on which the powers lapse unless renewed
-- oversight panel: a body that reviews how the powers are used
-- emergency decree: lets the executive act without a prior vote
+- detention period: sets how long a person may be held without charge > helps security service, frightened public; hurts civil liberty advocates, courts
+- surveillance warrant: sets what approval is needed to watch a person > helps civil liberty advocates, courts; hurts security service, frightened public
+- sunset clause: a date on which the powers lapse unless renewed > helps civil liberty advocates, assembly; hurts security service, frightened public
+- oversight panel: a body that reviews how the powers are used > helps civil liberty advocates, frightened public, courts; hurts security service
+- emergency decree: lets the executive act without a prior vote > helps security service, frightened public; hurts civil liberty advocates, courts, assembly
+- independent review > helps civil liberty advocates, courts; hurts security service
+- transition fund > helps security service, frightened public; hurts assembly
+- sunset review > helps civil liberty advocates, assembly; hurts security service, frightened public
 
 ### Decentralisation to diverging regions
 - stake: What is at stake is how much taxing and spending power passes from the centre to regions that differ widely in wealth. / At stake is the balance between rule that fits each place and equal services across all of them.
@@ -801,11 +940,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - centre: wants to hold the polity together; fears regions that go their own way on everything
 - border towns: wants to have rules that match across the line it lives on; fears falling between two systems
 - audit office: wants to see where the money goes; fears many sets of books that nobody can compare
-- tax devolution: passes taxing powers to the regions
-- equalisation grant: transfers between regions to even out their means
-- shared standards: common minimum rules for services everywhere
-- opt-out right: lets a region decline a common programme
-- joint services: services run together by several regions
+- tax devolution: passes taxing powers to the regions > helps rich regions; hurts poor regions, centre, audit office
+- equalisation grant: transfers between regions to even out their means > helps poor regions, centre; hurts rich regions
+- shared standards: common minimum rules for services everywhere > helps poor regions, centre, border towns, audit office; hurts rich regions
+- opt-out right: lets a region decline a common programme > helps rich regions; hurts poor regions, centre, border towns
+- joint services: services run together by several regions > helps poor regions, border towns; hurts rich regions, audit office
+- independent review > helps poor regions, audit office; hurts centre
+- transition fund > helps poor regions, border towns; hurts rich regions
+- sunset review > helps rich regions; hurts poor regions, centre
 
 ### School choice and sorting
 - stake: What is at stake is how children are allotted to schools and what happens to the schools that families leave. / At stake is the balance between a family's freedom to choose and the mix of pupils in each school.
@@ -816,11 +958,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - popular schools: wants to keep the conditions that made it succeed; fears being reshaped by quota
 - emptying schools: wants to have the pupils and money to recover; fears a slow closure by loss of numbers
 - school board: wants to offer every child a decent place; fears a system that sorts children by their parents' means
-- catchment rule: assigns places by where a family lives
-- lottery places: assigns some places by drawing lots
-- transport aid: pays for travel to a school further away
-- funding per pupil: sets how much money follows each pupil
-- school closure rule: sets when a school that loses pupils is closed
+- catchment rule: assigns places by where a family lives > helps families who stay, emptying schools, school board; hurts choosing families, popular schools
+- lottery places: assigns some places by drawing lots > helps families who stay, emptying schools; hurts choosing families, popular schools
+- transport aid: pays for travel to a school further away > helps choosing families, popular schools; hurts families who stay, emptying schools, school board
+- funding per pupil: sets how much money follows each pupil > helps choosing families, popular schools; hurts families who stay, emptying schools
+- school closure rule: sets when a school that loses pupils is closed > helps popular schools, school board; hurts families who stay, emptying schools
+- independent review > helps families who stay, emptying schools; hurts popular schools, school board
+- transition fund > helps families who stay, emptying schools; hurts school board
+- sunset review > helps families who stay, emptying schools; hurts choosing families
 
 ### Which language the state speaks
 - stake: What is at stake is which language is used in schools, offices and public life, and what place is left for the other. / At stake is the public standing of two languages spoken within one polity.
@@ -831,11 +976,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - teachers: wants to teach in a language its pupils understand; fears a change it is not trained or staffed for
 - employers: wants to hire from one pool of workers who understand each other; fears paying for everything twice
 - education board: wants to give every child both roots and a future; fears a compromise that delivers neither
-- official status: sets which languages the state recognises
-- schooling language: sets the language in which children are taught
-- public service language: sets the languages in which offices deal with people
-- broadcasting share: sets how much air time each language gets
-- transition period: sets how long the change is given to take effect
+- official status: sets which languages the state recognises > helps teachers; hurts employers, education board
+- schooling language: sets the language in which children are taught > helps education board; hurts teachers
+- public service language: sets the languages in which offices deal with people > helps education board; hurts employers
+- broadcasting share: sets how much air time each language gets > helps teachers; hurts employers
+- transition period: sets how long the change is given to take effect > helps teachers, employers; hurts education board
+- independent review > helps employers; hurts education board
+- transition fund > helps teachers; hurts education board
+- sunset review > helps employers; hurts teachers
 
 ### Secession: who decides membership
 - stake: What is at stake is whether a region may leave, who has a vote on it, and what happens to those who would rather stay. / At stake is the procedure for a separation that some see as a right and others as a breach.
@@ -846,11 +994,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - minority inside the region: wants to stay within the polity it identifies with; fears being carried out against its will
 - neighbouring polities: wants to see a settled outcome on its border; fears a precedent for its own regions
 - high court: wants to keep the process within some law; fears ruling on what no law foresaw
-- vote threshold: sets the share of votes needed for the decision to count
-- who may vote: decides which people are entitled to vote on the question
-- asset split: divides common property and debts between the two sides
-- transition period: sets how long the change is given to take effect
-- minority guarantee: protections for those who end on the side they did not choose
+- vote threshold: sets the share of votes needed for the decision to count > helps minority inside the region, neighbouring polities; hurts high court
+- who may vote: decides which people are entitled to vote on the question > helps minority inside the region, high court; hurts neighbouring polities
+- asset split: divides common property and debts between the two sides > helps neighbouring polities; hurts minority inside the region
+- transition period: sets how long the change is given to take effect > helps minority inside the region, neighbouring polities; hurts high court
+- minority guarantee: protections for those who end on the side they did not choose > helps minority inside the region, high court; hurts neighbouring polities
+- independent review > helps minority inside the region; hurts high court
+- transition fund > helps minority inside the region; hurts neighbouring polities
+- sunset review > helps high court; hurts minority inside the region, neighbouring polities
 
 ### Exemption from a general law
 - stake: What is at stake is whether a community may be excused from a law that binds everyone else, and how far. / At stake is the reach of a general law over a group that lives by its own rules.
@@ -861,11 +1012,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - dissenting members of the community: wants to have the protection that everyone else has; fears being left to the authority it disagrees with
 - courts: wants to draw a line it can defend in the next case; fears ruling on the truth of beliefs
 - officials: wants to have a rule it can apply without judging lives; fears checking who truly belongs
-- scope of exemption: sets which parts of the law the community is excused from
-- exit right: secures a member's freedom to leave the community
-- registration: requires those who claim the exemption to be recorded
-- review period: sets how often the exemption is looked at again
-- equivalent duty: a different obligation asked in place of the one excused
+- scope of exemption: sets which parts of the law the community is excused from > hurts dissenting members of the community, officials
+- exit right: secures a member's freedom to leave the community > helps dissenting members of the community, courts
+- registration: requires those who claim the exemption to be recorded > helps officials; hurts dissenting members of the community
+- review period: sets how often the exemption is looked at again > helps dissenting members of the community; hurts courts, officials
+- equivalent duty: a different obligation asked in place of the one excused > helps courts, officials; hurts dissenting members of the community
+- independent review > helps dissenting members of the community; hurts courts
+- transition fund > helps dissenting members of the community; hurts officials
+- sunset review > helps courts; hurts officials
 
 ### Assisted dying
 - stake: What is at stake is whether, and under which safeguards, a person may lawfully be helped to end their life. / At stake is the law at the end of life, between a person's own choice and the protection of those who might be pressed.
@@ -876,11 +1030,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - palliative physicians: wants to see suffering relieved by good care first; fears that the cheaper answer displaces the better one
 - disability advocates: wants to see no life rated as less worth living; fears quiet pressure on people who depend on others
 - health board: wants to have rules that can be applied and checked; fears errors that cannot be corrected
-- eligibility rule: sets who may ask
-- waiting period: sets the time that must pass between request and act
-- review panel: a body that examines each request
-- palliative care funding: public money for care at the end of life
-- conscience clause: lets staff decline to take part
+- eligibility rule: sets who may ask > hurts palliative physicians, disability advocates
+- waiting period: sets the time that must pass between request and act > helps palliative physicians, disability advocates; hurts health board
+- review panel: a body that examines each request > helps disability advocates; hurts palliative physicians
+- palliative care funding: public money for care at the end of life > helps palliative physicians, disability advocates; hurts health board
+- conscience clause: lets staff decline to take part > helps palliative physicians; hurts health board
+- independent review > helps disability advocates; hurts health board
+- transition fund > helps palliative physicians; hurts health board
+- sunset review > helps disability advocates; hurts palliative physicians
 
 ### Group quotas
 - stake: What is at stake is whether places are reserved for a group that was long shut out, and for how long. / At stake is how a past exclusion is repaired and at whose cost.
@@ -891,11 +1048,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - employers: wants to choose the people it thinks best; fears rules that add cost and dispute to every appointment
 - equality board: wants to see the numbers change in fact; fears a rule that changes numbers and not minds
 - recent entrants: wants to be seen as there on merit; fears a label that follows it whatever it does
-- quota share: sets the share of places reserved
-- sunset date: sets when the quota ends
-- outreach funding: money to widen the pool of applicants
-- blind selection: hides applicants' identity from those who choose
-- appeal right: lets a person contest a decision made under the quota
+- quota share: sets the share of places reserved > helps equality board; hurts employers, recent entrants
+- sunset date: sets when the quota ends > helps employers, recent entrants; hurts equality board
+- outreach funding: money to widen the pool of applicants > helps equality board, recent entrants; hurts employers
+- blind selection: hides applicants' identity from those who choose > helps recent entrants; hurts employers
+- appeal right: lets a person contest a decision made under the quota > helps equality board, recent entrants; hurts employers
+- independent review > helps equality board; hurts employers
+- transition fund > helps employers, recent entrants; hurts equality board
+- sunset review > helps employers; hurts equality board
 
 ### Emissions cuts with each bloc waiting for others
 - stake: What is at stake is how the task of cutting emissions is divided among blocs that all share one atmosphere. / At stake is who cuts first, how much, and who pays for the rest.
@@ -906,11 +1066,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - fuel exporters: wants to keep selling what it lives from; fears a world that stops buying before it has anything else
 - low-lying states: wants to see deep cuts soon; fears being the cost that others decide to accept
 - secretariat: wants to get commitments that can be checked; fears another round of promises without teeth
-- emission cap: a limit on how much each bloc may emit
-- border charge: a levy on imports from places without comparable limits
-- clean fund: common money for cutting emissions where it is cheapest
-- technology sharing: makes cleaner methods available across blocs
-- review cycle: sets how often commitments are checked and renewed
+- emission cap: a limit on how much each bloc may emit > helps developing bloc, low-lying states, secretariat; hurts industrial bloc, fuel exporters
+- border charge: a levy on imports from places without comparable limits > helps industrial bloc; hurts developing bloc, fuel exporters
+- clean fund: common money for cutting emissions where it is cheapest > helps developing bloc, low-lying states, secretariat; hurts industrial bloc, fuel exporters
+- technology sharing: makes cleaner methods available across blocs > helps developing bloc, low-lying states; hurts industrial bloc, fuel exporters
+- review cycle: sets how often commitments are checked and renewed > helps industrial bloc, low-lying states, secretariat; hurts developing bloc, fuel exporters
+- independent review > helps industrial bloc, low-lying states; hurts developing bloc
+- transition fund > helps developing bloc, fuel exporters; hurts secretariat
+- sunset review > helps industrial bloc, developing bloc; hurts fuel exporters, low-lying states
 
 ### Vaccine sharing in a pandemic
 - stake: What is at stake is how a scarce vaccine is divided between the states that make it and the states that have none. / At stake is who is protected first while there are not enough doses for all.
@@ -921,11 +1084,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - manufacturers: wants to be paid and keep control of what it developed; fears losing its rights in the name of the emergency
 - health workers: wants to be protected while it treats the sick; fears working exposed while healthy people elsewhere are served
 - common health office: wants to send doses where they prevent most deaths; fears a scheme that members sign and then bypass
-- export share: sets the part of each producer's output that must go abroad
-- pooled purchase: buys doses jointly and shares them by an agreed rule
-- licence waiver: lets others make the vaccine without the maker's consent
-- priority order: sets which groups are served first everywhere
-- stockpile release: sends out doses that are held in reserve
+- export share: sets the part of each producer's output that must go abroad > helps states without doses, common health office; hurts producing states, manufacturers
+- pooled purchase: buys doses jointly and shares them by an agreed rule > helps states without doses, manufacturers, common health office; hurts producing states
+- licence waiver: lets others make the vaccine without the maker's consent > helps states without doses; hurts producing states, manufacturers
+- priority order: sets which groups are served first everywhere > helps states without doses, health workers, common health office; hurts producing states
+- stockpile release: sends out doses that are held in reserve > helps states without doses, health workers; hurts producing states, manufacturers
+- independent review > helps states without doses; hurts producing states, common health office
+- transition fund > helps producing states, manufacturers; hurts common health office
+- sunset review > helps producing states; hurts states without doses
 
 ### A dangerous technology with no enforceable treaty
 - stake: What is at stake is whether rival blocs can agree to hold back a technology that each fears the other will reach first. / At stake is restraint in a race where nobody can see what the other side is doing.
@@ -936,11 +1102,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - smaller states: wants to be safe from an accident it has no part in; fears rules made by two powers for themselves
 - independent laboratories: wants to go on working openly under clear rules; fears being shut down while the secret programmes run on
 - inspectorate: wants to have access that makes its reports believable; fears certifying what it was not allowed to see
-- development pause: an agreed halt to further work for a set time
-- inspection regime: sets what outside inspectors may visit and check
-- shared safety rules: common rules of conduct for all who do the work
-- export control: limits on passing the technology to others
-- incident reporting: a duty to report accidents and near misses
+- development pause: an agreed halt to further work for a set time > helps rival bloc, smaller states, inspectorate; hurts leading bloc, independent laboratories
+- inspection regime: sets what outside inspectors may visit and check > helps smaller states, inspectorate; hurts leading bloc, rival bloc, independent laboratories
+- shared safety rules: common rules of conduct for all who do the work > helps smaller states, inspectorate; hurts leading bloc, rival bloc
+- export control: limits on passing the technology to others > helps leading bloc; hurts rival bloc, smaller states, independent laboratories
+- incident reporting: a duty to report accidents and near misses > helps smaller states, independent laboratories, inspectorate; hurts leading bloc, rival bloc
+- independent review > helps smaller states; hurts rival bloc, inspectorate
+- transition fund > helps leading bloc, smaller states; hurts inspectorate
+- sunset review > helps leading bloc, rival bloc; hurts smaller states, inspectorate
 
 ### Rising and established powers each reading defence as threat
 - stake: What is at stake is whether two powers can stop measures taken for safety from being read as preparations to attack. / At stake is the level of forces and of suspicion between a power that has long led and one that is catching up.
@@ -951,11 +1120,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - states in between: wants to stay out of a contest it cannot win; fears being made the ground it is fought on
 - arms makers: wants to have steady orders; fears limits that close its lines
 - standing conference: wants to keep the two sides talking through each crisis; fears being a room where both state their positions and leave
-- force limit: a ceiling on forces in an agreed area
-- notice of exercises: a duty to announce manoeuvres in advance
-- buffer zone: an area that both sides keep clear of forces
-- direct line: a permanent channel between the two commands
-- joint patrol: patrols carried out together
+- force limit: a ceiling on forces in an agreed area > helps established power, states in between, standing conference; hurts rising power, arms makers
+- notice of exercises: a duty to announce manoeuvres in advance > helps states in between, standing conference; hurts established power, rising power
+- buffer zone: an area that both sides keep clear of forces > helps rising power, states in between, standing conference; hurts established power, arms makers
+- direct line: a permanent channel between the two commands > helps established power, states in between, standing conference; hurts rising power, arms makers
+- joint patrol: patrols carried out together > helps rising power, states in between; hurts established power, arms makers
+- independent review > helps states in between; hurts rising power, standing conference
+- transition fund > helps states in between; hurts arms makers, standing conference
+- sunset review > helps rising power, arms makers; hurts established power
 
 ### The unilateral thermostat
 - stake: What is at stake is whether one bloc may act alone to cool the climate for everyone, and who answers for the side effects. / At stake is control over an intervention that reaches every state and was chosen by one.
@@ -966,11 +1138,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - vulnerable states: wants to see relief from heat that is already hurting it; fears being the test case either way
 - scientific bodies: wants to see evidence gathered before any commitment; fears its caution being used as cover by all sides
 - common council: wants to bring the decision under shared rules; fears a fact on the ground it can only take note of
-- deployment limit: a ceiling on the scale of the intervention
-- consent rule: sets whose agreement is needed before it goes ahead
-- compensation fund: money for those who suffer losses afterwards
-- monitoring body: an independent body that tracks effects and reports
-- phase-out plan: an agreed way of winding the intervention down
+- deployment limit: a ceiling on the scale of the intervention > helps blocs harmed by changed rains, common council; hurts deploying bloc, vulnerable states
+- consent rule: sets whose agreement is needed before it goes ahead > helps blocs harmed by changed rains, vulnerable states, common council; hurts deploying bloc
+- compensation fund: money for those who suffer losses afterwards > helps blocs harmed by changed rains, vulnerable states; hurts deploying bloc, common council
+- monitoring body: an independent body that tracks effects and reports > helps blocs harmed by changed rains, vulnerable states, scientific bodies; hurts deploying bloc
+- phase-out plan: an agreed way of winding the intervention down > helps blocs harmed by changed rains, scientific bodies, common council; hurts deploying bloc, vulnerable states
+- independent review > helps blocs harmed by changed rains, scientific bodies; hurts deploying bloc, common council
+- transition fund > helps blocs harmed by changed rains, vulnerable states; hurts deploying bloc
+- sunset review > helps blocs harmed by changed rains, scientific bodies; hurts deploying bloc, vulnerable states
 
 ### Refugee burden sharing
 - stake: What is at stake is how the care of people who have fled is divided between the states next door and the states far away. / At stake is who shelters the displaced, who pays, and for how long.
@@ -981,11 +1156,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - displaced people: wants to be safe and able to work and settle somewhere; fears years in camps with no status and no end
 - aid agencies: wants to have steady funding and access; fears appeals that are met for a season and then forgotten
 - common council: wants to agree a rule for sharing that holds; fears quotas that members accept and do not fill
-- resettlement quota: sets how many each state takes in
-- host funding: money for the states that shelter most
-- work rights: lets the displaced take lawful work
-- processing centres: places where claims are examined before onward travel
-- return scheme: organised return when conditions allow
+- resettlement quota: sets how many each state takes in > helps neighbouring hosts, displaced people, common council; hurts distant rich states
+- host funding: money for the states that shelter most > helps neighbouring hosts, displaced people, aid agencies; hurts distant rich states
+- work rights: lets the displaced take lawful work > helps displaced people, aid agencies; hurts neighbouring hosts
+- processing centres: places where claims are examined before onward travel > helps distant rich states; hurts neighbouring hosts, displaced people, aid agencies
+- return scheme: organised return when conditions allow > helps neighbouring hosts, distant rich states, common council; hurts displaced people, aid agencies
+- independent review > helps neighbouring hosts, displaced people; hurts distant rich states, common council
+- transition fund > helps neighbouring hosts, aid agencies; hurts distant rich states
+- sunset review > helps neighbouring hosts, common council; hurts displaced people
 
 ### First come, first served on a new frontier
 - stake: What is at stake is how rights to a newly reachable domain are handed out before most parties are able to go there. / At stake is the rule for claims on a frontier that belongs, so far, to nobody.
@@ -996,11 +1174,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - states without the means to go: wants to have a share in what is called a common heritage; fears watching it divided among others
 - investors: wants to have clear title before it commits; fears a long dispute that makes any claim worthless
 - registry: wants to keep one record that all accept; fears rival lists and overlapping claims
-- claim size limit: a ceiling on how much one party may claim
-- royalty pool: payments by claimants that are shared among all
-- reserved areas: areas held back for those who come later
-- use-it-or-lose-it rule: cancels claims that are not worked
-- licence auction: sells rights to the highest bidder
+- claim size limit: a ceiling on how much one party may claim > helps latecomers, states without the means to go; hurts first claimants, investors
+- royalty pool: payments by claimants that are shared among all > helps latecomers, states without the means to go, registry; hurts first claimants, investors
+- reserved areas: areas held back for those who come later > helps latecomers, states without the means to go; hurts first claimants, investors
+- use-it-or-lose-it rule: cancels claims that are not worked > helps latecomers, registry; hurts first claimants, investors
+- licence auction: sells rights to the highest bidder > helps latecomers, investors, registry; hurts first claimants, states without the means to go
+- independent review > helps latecomers; hurts first claimants, registry
+- transition fund > helps first claimants, investors; hurts states without the means to go
+- sunset review > helps latecomers, states without the means to go; hurts first claimants, investors
 
 ### The outbreak punished for being reported
 - stake: What is at stake is whether a state that reports a new disease early is protected from the trade and travel bans that follow. / At stake is the price of honesty about an outbreak.
@@ -1011,11 +1192,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - travellers: wants to move freely and safely; fears being stranded, or exposed without knowing it
 - health office: wants to hear early and in full; fears learning of the next outbreak from rumours
 - exporters of the reporting state: wants to go on selling goods that carry no risk; fears losing a season's trade to someone else's caution
-- reporting duty: an obligation to notify new cases quickly
-- trade ban limit: a limit on how far others may restrict trade in response
-- compensation for reporting: payments to a state that suffers for reporting
-- inspection access: lets outside experts visit and check
-- emergency fund: money ready for release when an outbreak is declared
+- reporting duty: an obligation to notify new cases quickly > helps trading partners, travellers, health office; hurts reporting state, exporters of the reporting state
+- trade ban limit: a limit on how far others may restrict trade in response > helps reporting state, exporters of the reporting state; hurts trading partners, travellers
+- compensation for reporting: payments to a state that suffers for reporting > helps reporting state, health office, exporters of the reporting state; hurts trading partners
+- inspection access: lets outside experts visit and check > helps trading partners, travellers, health office; hurts reporting state, exporters of the reporting state
+- emergency fund: money ready for release when an outbreak is declared > helps reporting state, travellers, health office; hurts trading partners
+- independent review > helps trading partners; hurts reporting state, health office
+- transition fund > helps reporting state, exporters of the reporting state; hurts trading partners
+- sunset review > helps reporting state; hurts trading partners, health office
 
 ### The catastrophe with no constituency
 - stake: What is at stake is how much is spent on guarding against a rare catastrophe that no voter expects to live to see. / At stake is the weight given to a small chance of a loss too large to recover from.
@@ -1026,11 +1210,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - industry: wants to work without costly duties based on guesses; fears liability for events nobody can foresee
 - trustee for future residents: wants to keep later generations from an avoidable disaster; fears being outvoted by those alive today
 - treasury: wants to keep rare risks from crowding out daily needs; fears a bill, if the worst comes, that no budget could meet
-- safety budget: yearly money for reducing the risk
-- reserve stockpile: supplies kept ready against the event
-- early warning system: watches for the first signs
-- liability rule: sets who pays if harm is shown
-- drill programme: regular practice of the emergency plans
+- safety budget: yearly money for reducing the risk > helps safety researchers, trustee for future residents; hurts present taxpayers, treasury
+- reserve stockpile: supplies kept ready against the event > helps industry, trustee for future residents; hurts present taxpayers, treasury
+- early warning system: watches for the first signs > helps safety researchers, trustee for future residents; hurts present taxpayers, industry
+- liability rule: sets who pays if harm is shown > helps present taxpayers, safety researchers, trustee for future residents; hurts industry
+- drill programme: regular practice of the emergency plans > helps safety researchers, trustee for future residents; hurts present taxpayers, industry, treasury
+- independent review > helps safety researchers, trustee for future residents; hurts industry
+- transition fund > helps present taxpayers, industry; hurts trustee for future residents, treasury
+- sunset review > helps present taxpayers, industry; hurts safety researchers, trustee for future residents
 
 ### The drug that stops working
 - stake: What is at stake is how a class of medicines is used now that every use wears down their power to cure. / At stake is the rationing of effectiveness that all share and nobody owns.
@@ -1041,11 +1228,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - drug makers: wants to earn a return on new medicines; fears being asked to invent drugs it may not sell
 - patients today: wants to get the treatment that helps it now; fears being refused for the sake of people it will never meet
 - health office: wants to keep the drugs working as long as possible; fears a rule that doctors and farmers quietly ignore
-- prescribing limit: restricts when the drugs may be given to patients
-- farm use ban: forbids routine use on animals
-- reserve list: keeps the newest drugs back for cases where nothing else works
-- development prize: a payment for a new drug that does not depend on its sales
-- diagnostic rule: requires a test before the drug is given
+- prescribing limit: restricts when the drugs may be given to patients > helps livestock keepers, health office; hurts hospitals, drug makers, patients today
+- farm use ban: forbids routine use on animals > helps hospitals, health office; hurts livestock keepers, drug makers
+- reserve list: keeps the newest drugs back for cases where nothing else works > helps hospitals, health office; hurts drug makers, patients today
+- development prize: a payment for a new drug that does not depend on its sales > helps hospitals, drug makers, patients today; hurts livestock keepers, health office
+- diagnostic rule: requires a test before the drug is given > helps drug makers, health office; hurts hospitals, patients today
+- independent review > helps hospitals; hurts drug makers, health office
+- transition fund > helps livestock keepers, drug makers; hurts health office
+- sunset review > helps livestock keepers, patients today; hurts health office
 
 ### Who gets the last bed
 - stake: What is at stake is the rule by which scarce hospital beds are given out when more people need them than there are beds. / At stake is who is treated first when not everyone can be.
@@ -1056,11 +1246,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - essential workers: wants to be treated quickly so that it can go back to work others rely on; fears being exposed first and served last
 - disability advocates: wants to see every life counted equally; fears scoring rules that rate some lives lower
 - hospital board: wants to have a rule its staff can apply and defend; fears leaving each doctor to decide alone
-- triage order: ranks patients by an agreed measure
-- lottery: gives places by drawing lots among those who qualify
-- reserved beds: beds kept back for named groups
-- transfer scheme: moves patients to hospitals with room
-- surge ward: temporary extra capacity
+- triage order: ranks patients by an agreed measure > helps critical patients, hospital board; hurts long-term patients, disability advocates
+- lottery: gives places by drawing lots among those who qualify > helps long-term patients, disability advocates; hurts critical patients, essential workers, hospital board
+- reserved beds: beds kept back for named groups > helps essential workers; hurts critical patients, long-term patients, hospital board
+- transfer scheme: moves patients to hospitals with room > helps critical patients, hospital board; hurts long-term patients
+- surge ward: temporary extra capacity > helps critical patients, long-term patients; hurts essential workers, hospital board
+- independent review > helps long-term patients, disability advocates; hurts hospital board
+- transition fund > helps long-term patients; hurts hospital board
+- sunset review > helps long-term patients, disability advocates; hurts critical patients
 
 ### The price of the cure
 - stake: What is at stake is whether the health fund pays the price asked for a new cure, and what it gives up elsewhere if it does. / At stake is the price of a treatment that works, set by the one firm that makes it.
@@ -1071,11 +1264,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - other patients in the system: wants to keep the services it relies on; fears paying for the cure with its own care
 - health fund: wants to buy the most health with a fixed budget; fears a precedent it must follow for every new drug
 - future patients: wants to see research into cures go on; fears a signal that stops the next one being developed
-- price cap: a ceiling on what the fund will pay
-- instalment payment: spreads the cost over a number of years
-- compulsory licence: lets others make the treatment without the maker's consent
-- outcome-based payment: pays only where the treatment works
-- research credit: public support for the cost of developing treatments
+- price cap: a ceiling on what the fund will pay > helps patients awaiting the cure, other patients in the system, health fund; hurts maker, future patients
+- instalment payment: spreads the cost over a number of years > helps patients awaiting the cure, maker; hurts other patients in the system
+- compulsory licence: lets others make the treatment without the maker's consent > helps patients awaiting the cure, other patients in the system, health fund; hurts maker, future patients
+- outcome-based payment: pays only where the treatment works > helps patients awaiting the cure, other patients in the system, health fund; hurts maker
+- research credit: public support for the cost of developing treatments > helps maker, future patients; hurts other patients in the system, health fund
+- independent review > helps patients awaiting the cure, future patients; hurts maker
+- transition fund > helps maker, future patients; hurts health fund
+- sunset review > helps patients awaiting the cure, other patients in the system; hurts maker, future patients
 
 ### Prevention or rescue
 - stake: What is at stake is how a fixed health budget is divided between treating those who are ill now and keeping others from falling ill. / At stake is the choice between the visible queue and the invisible gain.
@@ -1086,11 +1282,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - clinics: wants to have the staff and hours to do both tasks; fears being asked for more with the same means
 - health fund: wants to get the most health for its money over time; fears headlines about the queue this year
 - local employers: wants to have a healthy workforce; fears paying a levy for gains it cannot see
-- screening programme: checks people for early signs of illness
-- waiting-list fund: money set aside to treat those already waiting
-- prevention levy: a charge that pays for preventive work
-- clinic hours: sets how long clinics are open
-- community workers: staff who visit people where they live
+- screening programme: checks people for early signs of illness > helps healthy people at risk, local employers; hurts waiting patients, health fund
+- waiting-list fund: money set aside to treat those already waiting > helps waiting patients, clinics; hurts healthy people at risk, health fund
+- prevention levy: a charge that pays for preventive work > helps healthy people at risk, health fund; hurts waiting patients, local employers
+- clinic hours: sets how long clinics are open > helps waiting patients, healthy people at risk, local employers; hurts clinics, health fund
+- community workers: staff who visit people where they live > helps healthy people at risk; hurts waiting patients, clinics, health fund
+- independent review > helps waiting patients; hurts clinics, health fund
+- transition fund > helps waiting patients, clinics; hurts health fund
+- sunset review > helps waiting patients, health fund; hurts healthy people at risk
 
 ### Mandate or persuade
 - stake: What is at stake is whether a health measure is made compulsory or left to persuasion. / At stake is how far the health office may go to protect those who cannot protect themselves.
@@ -1101,11 +1300,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - vulnerable residents: wants to be safe among its neighbours; fears paying with its health for the choices of others
 - schools: wants to keep classrooms open and safe; fears being made to police families at the door
 - local physicians: wants to keep the trust of its patients; fears being turned into an enforcer
-- mandate: makes the measure compulsory
-- exemption rule: sets who may be excused and on what grounds
-- outreach visits: staff who visit households to explain and offer the measure
-- school entry rule: ties attendance at school to the measure
-- compensation for harm: payments to anyone harmed by the measure
+- mandate: makes the measure compulsory > helps vulnerable residents; hurts schools
+- exemption rule: sets who may be excused and on what grounds > helps schools, local physicians; hurts vulnerable residents
+- outreach visits: staff who visit households to explain and offer the measure > helps vulnerable residents; hurts local physicians
+- school entry rule: ties attendance at school to the measure > helps vulnerable residents; hurts schools
+- compensation for harm: payments to anyone harmed by the measure > helps vulnerable residents, local physicians
+- independent review > helps vulnerable residents; hurts local physicians
+- transition fund > helps schools; hurts local physicians
+- sunset review > helps schools; hurts vulnerable residents
 
 ### Long-term care for the very old
 - stake: What is at stake is who pays for years of care at the end of a long life: the person's savings, the family, or a common fund. / At stake is how the cost of a risk that few can insure against is shared.
@@ -1116,11 +1318,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - taxpayers: wants to pay for a system it may one day need at a fair price; fears an open bill for other families' inheritances
 - care workers: wants to be paid and staffed well enough to do the work properly; fears being the saving on which the system balances
 - care fund: wants to stay able to meet what it promises; fears demand that grows faster than any contribution
-- asset charge: takes part of a person's savings or home towards the cost of care
-- care insurance: a common scheme into which everyone pays
-- carer allowance: a payment to relatives who give care
-- care worker pay: sets what care staff are paid
-- cost cap: a limit on what any one person pays over a lifetime
+- asset charge: takes part of a person's savings or home towards the cost of care > helps taxpayers, care fund; hurts very old residents, family carers
+- care insurance: a common scheme into which everyone pays > helps very old residents, family carers, care workers, care fund; hurts taxpayers
+- carer allowance: a payment to relatives who give care > helps very old residents, family carers; hurts taxpayers, care fund
+- care worker pay: sets what care staff are paid > helps very old residents, care workers; hurts taxpayers, care fund
+- cost cap: a limit on what any one person pays over a lifetime > helps very old residents, family carers; hurts taxpayers, care fund
+- independent review > helps very old residents; hurts taxpayers, care fund
+- transition fund > helps family carers, care workers; hurts taxpayers
+- sunset review > helps taxpayers, care fund; hurts very old residents
 
 ### Peace or justice
 - stake: What is at stake is whether those who gave the orders in a war answer for them, and what that does to the peace. / At stake is the price of ending a war with the people who fought it.
@@ -1131,11 +1336,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - new government: wants to keep the peace and its own standing; fears a choice between renewed war and lasting bitterness
 - army: wants to stay whole and respected; fears trials that reach into its own ranks
 - outside guarantors: wants to see an agreement that holds; fears underwriting impunity or a collapse
-- amnesty scope: sets which acts and persons are shielded from prosecution
-- truth hearings: public hearings where acts are told and recorded
-- trials: prosecution of named persons before a court
-- reparations fund: money paid to those who suffered
-- vetting: screening of who may hold public or military office
+- amnesty scope: sets which acts and persons are shielded from prosecution > helps new government, army; hurts outside guarantors
+- truth hearings: public hearings where acts are told and recorded > helps outside guarantors; hurts army
+- trials: prosecution of named persons before a court > helps outside guarantors; hurts new government, army
+- reparations fund: money paid to those who suffered > helps outside guarantors; hurts new government
+- vetting: screening of who may hold public or military office > helps new government, outside guarantors; hurts army
+- independent review > helps outside guarantors; hurts army
+- transition fund > helps army; hurts new government
+- sunset review > helps new government; hurts army
 
 ### The spoiler at the table
 - stake: What is at stake is whether a faction that has rejected the agreement is brought into the talks or kept out of them. / At stake is how a peace process deals with a party that gains by its failure.
@@ -1146,11 +1354,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - civilians: wants to see the violence stop, whoever must be talked to; fears being the pressure point for every side
 - outside guarantors: wants to see a process that reaches an end; fears paying for talks that reward wrecking
 - monitors: wants to report breaches and be heeded; fears watching violations that nobody will punish
-- seat at the talks: decides whether the faction takes part in the negotiations
-- ceasefire zone: an area in which all sides agree to stop fighting
-- disarmament schedule: sets the stages in which arms are handed in
-- aid access: sets whether and where relief may be delivered
-- penalties for defectors: agreed consequences for a party that breaks the terms
+- seat at the talks: decides whether the faction takes part in the negotiations > helps hold-out faction, civilians; hurts signatories
+- ceasefire zone: an area in which all sides agree to stop fighting > helps signatories, civilians, outside guarantors, monitors; hurts hold-out faction
+- disarmament schedule: sets the stages in which arms are handed in > helps civilians, outside guarantors, monitors; hurts signatories, hold-out faction
+- aid access: sets whether and where relief may be delivered > helps signatories, civilians, monitors; hurts hold-out faction
+- penalties for defectors: agreed consequences for a party that breaks the terms > helps signatories, civilians; hurts hold-out faction, outside guarantors
+- independent review > helps civilians; hurts hold-out faction, monitors
+- transition fund > helps signatories, hold-out faction; hurts outside guarantors
+- sunset review > helps hold-out faction, monitors; hurts signatories, civilians
 
 ### Sanctions that hurt the wrong people
 - stake: What is at stake is how to put pressure on rulers without starving the people they rule. / At stake is the design of sanctions that are meant to change a government's conduct.
@@ -1161,11 +1372,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - civilians of the target: wants to have food, medicine and work; fears paying for decisions it had no part in
 - trading neighbours: wants to keep the trade it lives from; fears being ruined as a side effect
 - relief agencies: wants to reach people in need without obstruction; fears rules that block aid in the name of pressure
-- trade embargo: a general bar on trade with the target
-- targeted asset freeze: blocks the holdings of named persons
-- relief exemption: lets food, medicine and aid through
-- neighbour compensation: payments to third states that lose trade
-- review clause: sets when and how the measures are looked at again
+- trade embargo: a general bar on trade with the target > helps sanctioning bloc; hurts targeted rulers, civilians of the target, trading neighbours, relief agencies
+- targeted asset freeze: blocks the holdings of named persons > helps sanctioning bloc, civilians of the target; hurts targeted rulers
+- relief exemption: lets food, medicine and aid through > helps targeted rulers, civilians of the target, relief agencies; hurts sanctioning bloc
+- neighbour compensation: payments to third states that lose trade > helps targeted rulers, trading neighbours; hurts sanctioning bloc
+- review clause: sets when and how the measures are looked at again > helps targeted rulers, civilians of the target, trading neighbours; hurts sanctioning bloc
+- independent review > helps civilians of the target, relief agencies; hurts sanctioning bloc
+- transition fund > helps civilians of the target, trading neighbours; hurts sanctioning bloc
+- sunset review > helps targeted rulers, trading neighbours; hurts sanctioning bloc
 
 ### The protector and the free riders
 - stake: What is at stake is how the cost of a common defence is shared between the member that provides most of it and the members that shelter under it. / At stake is the bargain inside a pact in which one member protects and the others pay less than their share.
@@ -1176,11 +1390,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - exposed frontier: wants to have a guarantee nobody doubts; fears a quarrel over money that invites a test
 - protector's taxpayers: wants to see its money spent at home; fears a commitment abroad without limit
 - pact council: wants to hold the pact together; fears a formula on which nobody delivers
-- contribution target: sets what each member is expected to spend on defence
-- basing fees: payments by hosts for the forces stationed with them
-- withdrawal clause: sets the terms on which a member may leave the pact
-- joint command: places the forces under one shared command
-- burden formula: a rule that divides common costs among the members
+- contribution target: sets what each member is expected to spend on defence > helps protector, exposed frontier, protector's taxpayers; hurts sheltered members
+- basing fees: payments by hosts for the forces stationed with them > helps protector, protector's taxpayers; hurts sheltered members, exposed frontier
+- withdrawal clause: sets the terms on which a member may leave the pact > helps protector, protector's taxpayers; hurts sheltered members, exposed frontier, pact council
+- joint command: places the forces under one shared command > helps sheltered members, exposed frontier, pact council; hurts protector
+- burden formula: a rule that divides common costs among the members > helps protector, protector's taxpayers, pact council; hurts sheltered members
+- independent review > helps exposed frontier; hurts sheltered members, pact council
+- transition fund > helps sheltered members, exposed frontier; hurts protector
+- sunset review > helps protector, protector's taxpayers; hurts sheltered members, exposed frontier
 
 ### Power sharing that freezes the conflict
 - stake: What is at stake is how offices and vetoes are divided among communities that fought each other, and for how long. / At stake is the constitution of a divided polity after a war.
@@ -1191,11 +1408,13 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - third community: wants to have a real share and not a token one; fears being squeezed between the two larger ones
 - cross-community parties: wants to have room for politics that is not about origin; fears rules that count people only by community
 - guarantors: wants to see the peace hold without standing guard for ever; fears a reform that reopens the war
-- reserved seats: seats set aside for each community
-- mutual veto: lets each community block decisions that touch it
-- rotation of offices: passes the top posts between communities in turn
-- sunset review: a date on which the arrangement must be looked at again
-- cross-community threshold: requires support from more than one community for a decision
+- reserved seats: seats set aside for each community > helps third community; hurts cross-community parties
+- mutual veto: lets each community block decisions that touch it > helps guarantors; hurts third community, cross-community parties
+- rotation of offices: passes the top posts between communities in turn > helps third community; hurts cross-community parties
+- sunset review: a date on which the arrangement must be looked at again > helps third community, cross-community parties; hurts guarantors
+- cross-community threshold: requires support from more than one community for a decision > helps third community, cross-community parties
+- independent review > helps guarantors; hurts cross-community parties
+- transition fund > helps third community; hurts guarantors
 
 ### Intervene or respect the border
 - stake: What is at stake is whether outside states may use force inside a border to stop the killing of civilians. / At stake is the rule against intervention, weighed against the people it leaves unprotected.
@@ -1206,11 +1425,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - endangered population: wants to be protected by anyone who will come; fears being abandoned at the first setback
 - neighbouring states: wants to see the crisis contained; fears war and refugees spilling over
 - common council: wants to keep the use of force under shared rules; fears being bypassed and made irrelevant
-- authorisation rule: sets whose approval is needed before force is used
-- safe zone: a protected area for civilians
-- arms embargo: a bar on supplying weapons
-- relief corridor: an agreed route for aid and for people leaving
-- exit timetable: sets when the outside forces withdraw
+- authorisation rule: sets whose approval is needed before force is used > helps neighbouring states, common council; hurts endangered population
+- safe zone: a protected area for civilians > helps endangered population; hurts neighbouring states
+- arms embargo: a bar on supplying weapons > helps common council; hurts endangered population
+- relief corridor: an agreed route for aid and for people leaving > helps endangered population, common council; hurts neighbouring states
+- exit timetable: sets when the outside forces withdraw > helps neighbouring states, common council; hurts endangered population
+- independent review > helps endangered population; hurts common council
+- transition fund > helps endangered population; hurts neighbouring states
+- sunset review > helps neighbouring states; hurts endangered population
 
 ### Partition
 - stake: What is at stake is whether two communities that cannot live under one government are separated by a border, and where it runs. / At stake is the drawing of a line through places where the two communities live side by side.
@@ -1221,11 +1443,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - mixed districts: wants to stay whole and live as before; fears being cut in two or handed over
 - outside guarantors: wants to see a settlement that ends the violence; fears presiding over an expulsion
 - boundary commission: wants to draw a line that can be explained; fears that every line it draws starts a new grievance
-- boundary line: decides where the border runs
-- minority guarantees: protections for those who end on the side they did not choose
-- right of return: lets people who fled go back to their homes
-- shared city: places the main city under joint administration
-- transition force: outside forces that keep order during the change
+- boundary line: decides where the border runs > helps boundary commission; hurts mixed districts, outside guarantors
+- minority guarantees: protections for those who end on the side they did not choose > helps mixed districts; hurts outside guarantors
+- right of return: lets people who fled go back to their homes > helps mixed districts; hurts boundary commission
+- shared city: places the main city under joint administration > helps mixed districts, outside guarantors; hurts boundary commission
+- transition force: outside forces that keep order during the change > helps mixed districts, boundary commission; hurts outside guarantors
+- independent review > helps mixed districts; hurts boundary commission
+- transition fund > helps mixed districts; hurts outside guarantors
+- sunset review > helps outside guarantors; hurts mixed districts
 
 ### Patronage that works
 - stake: What is at stake is whether help that reaches the poor through personal favours is replaced by help under rules. / At stake is the dismantling of a system of patrons that is unfair and that functions.
@@ -1236,11 +1461,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - reformers: wants to see public help given by rule and not by favour; fears reforms that hurt the very people they are for
 - public clerks: wants to be hired and promoted on its work; fears being caught between old masters and new rules
 - treasury: wants to know where the money goes; fears paying twice, for the old system and for the new
-- merit hiring: fills public posts by examination and record
-- direct transfers: pays help straight to households
-- audit: checks how public money was spent
-- ward budgets: money that each ward decides how to spend
-- ombudsman: an office that hears complaints against officials
+- merit hiring: fills public posts by examination and record > helps reformers, treasury; hurts ward patrons, poor households, public clerks
+- direct transfers: pays help straight to households > helps poor households, reformers; hurts ward patrons, treasury
+- audit: checks how public money was spent > helps reformers, treasury; hurts ward patrons, public clerks
+- ward budgets: money that each ward decides how to spend > helps ward patrons, poor households; hurts reformers, treasury
+- ombudsman: an office that hears complaints against officials > helps poor households, reformers; hurts ward patrons, public clerks
+- independent review > helps reformers; hurts ward patrons, public clerks
+- transition fund > helps poor households, public clerks; hurts treasury
+- sunset review > helps ward patrons, treasury; hurts reformers
 
 ### The megaproject
 - stake: What is at stake is whether a very large public work goes ahead, and how the public is protected if it costs more and delivers less than promised. / At stake is a commitment of public money on a scale that cannot easily be reversed.
@@ -1251,11 +1479,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - taxpayers: wants to get value for a very large sum; fears a bill that doubles after it is too late to stop
 - displaced residents: wants to keep its homes or be properly resettled; fears being moved for a project that is later abandoned
 - audit office: wants to have honest numbers before the decision; fears being consulted only once the money is gone
-- go-ahead: decides whether the project proceeds
-- staged funding: releases money in steps as milestones are met
-- independent forecast: an estimate of costs and benefits by an outside body
-- cost cap: a limit on what the public will pay
-- cancellation clause: sets when and on what terms the project may be stopped
+- go-ahead: decides whether the project proceeds > helps builders, sponsoring ministry; hurts taxpayers, displaced residents
+- staged funding: releases money in steps as milestones are met > helps taxpayers, audit office; hurts builders, sponsoring ministry
+- independent forecast: an estimate of costs and benefits by an outside body > helps taxpayers, displaced residents, audit office; hurts builders, sponsoring ministry
+- cost cap: a limit on what the public will pay > helps taxpayers; hurts builders, sponsoring ministry
+- cancellation clause: sets when and on what terms the project may be stopped > helps taxpayers, displaced residents; hurts builders, sponsoring ministry
+- independent review > helps taxpayers, displaced residents; hurts builders
+- transition fund > helps builders, displaced residents; hurts taxpayers
+- sunset review > helps taxpayers, audit office; hurts builders, sponsoring ministry
 
 ### Selling the water company
 - stake: What is at stake is whether a public water company is sold, and on what terms the buyer may run it. / At stake is the ownership of a service that has no competitor and that every household must use.
@@ -1266,11 +1497,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - workers: wants to keep its jobs and conditions; fears being the first saving the new owner makes
 - treasury: wants to have the sale price and be rid of the investment bill; fears having to buy the company back in worse condition
 - regulator: wants to hold the owner to its promises; fears facing a firm that knows far more than it does
-- sale: decides how much of the company is sold
-- price formula: sets how the charges to households are fixed
-- investment duty: obliges the owner to carry out stated works
-- concession length: sets how many years the concession runs
-- buy-back clause: sets the terms on which the public may take the company back
+- sale: decides how much of the company is sold > helps buyer, treasury; hurts households, workers
+- price formula: sets how the charges to households are fixed > helps households, regulator; hurts buyer, workers
+- investment duty: obliges the owner to carry out stated works > helps households, workers, regulator; hurts buyer
+- concession length: sets how many years the concession runs > helps buyer, treasury; hurts households, regulator
+- buy-back clause: sets the terms on which the public may take the company back > helps households, workers; hurts buyer, treasury
+- independent review > helps households; hurts buyer, regulator
+- transition fund > helps workers; hurts treasury
+- sunset review > helps households, regulator; hurts buyer, treasury
 
 ### The informal economy
 - stake: What is at stake is how the authorities treat people who earn their living outside the rules on licences and taxes. / At stake is the place of unlicensed trade in a city where many depend on it.
@@ -1281,11 +1515,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - inspectors: wants to have rules that it is able to enforce; fears being ordered to do the impossible or the cruel
 - treasury: wants to bring more trade into the tax net; fears spending more on collection than it gathers
 - customers: wants to have cheap goods close at hand; fears losing them, or buying what nobody has checked
-- licence fee: sets what a trader pays for permission to trade
-- enforcement sweeps: operations that clear unlicensed trading
-- amnesty: lets those who register escape penalties for the past
-- market sites: designated places where trading is allowed
-- simplified tax: a single low charge in place of the ordinary taxes
+- licence fee: sets what a trader pays for permission to trade > helps licensed shops, treasury; hurts street traders, customers
+- enforcement sweeps: operations that clear unlicensed trading > helps licensed shops, inspectors; hurts street traders, customers
+- amnesty: lets those who register escape penalties for the past > helps street traders, treasury; hurts licensed shops, inspectors
+- market sites: designated places where trading is allowed > helps street traders, inspectors, customers; hurts licensed shops
+- simplified tax: a single low charge in place of the ordinary taxes > helps street traders, treasury; hurts licensed shops, inspectors
+- independent review > helps street traders, customers; hurts inspectors
+- transition fund > helps street traders, licensed shops; hurts treasury
+- sunset review > helps street traders; hurts licensed shops
 
 ### The clean-up used as a weapon
 - stake: What is at stake is whether a drive against corruption can be run so that it is not, and does not look like, a purge of opponents. / At stake is who chooses the cases when far more are guilty than can be tried.
@@ -1296,11 +1533,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - prosecutors: wants to follow the evidence wherever it leads; fears instructions about where it should lead
 - courts: wants to try each case on its merits; fears being used to launder a political decision
 - press: wants to publish what it finds; fears being fed one side's files
-- special prosecutor: an office set apart from the government to bring the cases
-- asset declarations: requires office holders to state what they own
-- immunity rule: sets which office holders are shielded from prosecution while they serve
-- case selection panel: a body that decides which cases are taken first
-- reward for informants: payments to those who bring evidence
+- special prosecutor: an office set apart from the government to bring the cases > helps courts, press; hurts prosecutors
+- asset declarations: requires office holders to state what they own > helps prosecutors, press
+- immunity rule: sets which office holders are shielded from prosecution while they serve > hurts prosecutors, press
+- case selection panel: a body that decides which cases are taken first > helps courts; hurts prosecutors
+- reward for informants: payments to those who bring evidence > helps prosecutors, press; hurts courts
+- independent review > helps press; hurts prosecutors
+- transition fund > helps prosecutors; hurts press
+- sunset review > helps courts; hurts prosecutors
 
 ### The armed group that runs the district
 - stake: What is at stake is how the city deals with an armed group that governs a district the authorities do not control. / At stake is who rules a neighbourhood: the city, or the group that collects its dues.
@@ -1311,11 +1551,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - residents: wants to live without fear of either side; fears being punished by one for dealing with the other
 - traders paying dues: wants to stop paying for protection from its protector; fears what happens to it during the change
 - city government: wants to govern the whole city; fears either conceding ground or owning a bloodbath
-- truce: an agreed halt to violence between the group and the authorities
-- policing surge: a large and sustained police presence in the district
-- service delivery: brings public services into the district
-- amnesty for members: lets members who leave the group avoid prosecution
-- community council: a body of residents with a say over the district
+- truce: an agreed halt to violence between the group and the authorities > helps residents, traders paying dues; hurts city government
+- policing surge: a large and sustained police presence in the district > helps traders paying dues, city government; hurts residents
+- service delivery: brings public services into the district > helps residents; hurts city government
+- amnesty for members: lets members who leave the group avoid prosecution > helps city government; hurts residents
+- community council: a body of residents with a say over the district > helps residents, traders paying dues
+- independent review > helps residents; hurts city government
+- transition fund > helps residents, traders paying dues; hurts city government
+- sunset review > helps city government; hurts residents
 
 ### Falsehood and free expression
 - stake: What is at stake is who decides that a published claim is false, and what may then be done about it. / At stake is the line between stopping deception and controlling speech.
@@ -1326,11 +1569,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - platforms: wants to have rules clear enough to apply at scale; fears liability for every post it carries
 - audience: wants to be able to tell what is true; fears being deceived, or being kept from hearing
 - courts: wants to keep speech cases under law; fears ruling on truth in the middle of a quarrel
-- removal power: lets the authority order a claim to be taken down
-- labelling: attaches a notice to disputed claims
-- appeal right: lets a publisher contest a ruling
-- transparency reports: published accounts of what was acted on and why
-- penalty scale: sets the fines for publishing what is ruled false
+- removal power: lets the authority order a claim to be taken down > helps audience; hurts platforms, courts
+- labelling: attaches a notice to disputed claims > helps audience; hurts platforms
+- appeal right: lets a publisher contest a ruling > helps audience, courts
+- transparency reports: published accounts of what was acted on and why > helps audience, courts; hurts platforms
+- penalty scale: sets the fines for publishing what is ruled false > helps courts; hurts platforms
+- independent review > helps audience; hurts courts
+- transition fund > helps platforms; hurts courts
+- sunset review > helps platforms; hurts audience
 
 ### Privacy against the public value of data
 - stake: What is at stake is how far personal records may be pooled and used for research and services that benefit everyone. / At stake is the balance between what data can do for the public and what its misuse can do to a person.
@@ -1341,11 +1587,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - service providers: wants to use what it holds to improve its service; fears liability for every leak
 - data office: wants to set rules that people can trust; fears a breach that discredits the whole scheme
 - insurers: wants to price risk on better information; fears being barred from knowing what others know
-- consent rule: sets when a person's agreement is needed before their records are used
-- pooled registry: brings records from many sources into one store
-- anonymisation standard: sets how thoroughly identities must be removed
-- access licence: sets who may use the data and for what
-- breach penalty: sets the fine for letting data out
+- consent rule: sets when a person's agreement is needed before their records are used > helps data subjects, data office; hurts researchers, service providers, insurers
+- pooled registry: brings records from many sources into one store > helps researchers, service providers, insurers; hurts data subjects
+- anonymisation standard: sets how thoroughly identities must be removed > helps data subjects; hurts researchers, service providers, insurers
+- access licence: sets who may use the data and for what > helps researchers, service providers, insurers; hurts data subjects, data office
+- breach penalty: sets the fine for letting data out > helps data subjects, data office; hurts service providers, insurers
+- independent review > helps data subjects; hurts service providers, data office
+- transition fund > helps researchers, service providers; hurts insurers
+- sunset review > helps data subjects; hurts researchers
 
 ### Disclose the flaw or keep it; pay the ransom or refuse
 - stake: What is at stake is the rule for institutions whose systems are held to ransom: pay and recover, or refuse and suffer. / At stake is who bears the cost of not funding the next attack.
@@ -1356,11 +1605,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - insurers: wants to settle claims at the lowest cost; fears a ban that makes its cover worthless
 - security office: wants to break the business model of the attackers; fears victims that hide attacks to avoid the rules
 - software makers: wants to fix flaws on its own schedule; fears duties and blame for every weakness that is found
-- payment ban: forbids paying those who hold systems to ransom
-- disclosure duty: requires known weaknesses to be made known
-- shared defence fund: common money for protection and recovery
-- insurance rule: sets what insurers may and may not cover
-- reporting deadline: sets how soon an attack must be reported
+- payment ban: forbids paying those who hold systems to ransom > helps other likely targets, insurers, security office; hurts attacked hospital
+- disclosure duty: requires known weaknesses to be made known > helps other likely targets, security office; hurts attacked hospital, software makers
+- shared defence fund: common money for protection and recovery > helps attacked hospital, other likely targets; hurts insurers, software makers
+- insurance rule: sets what insurers may and may not cover > helps other likely targets, security office; hurts attacked hospital, insurers
+- reporting deadline: sets how soon an attack must be reported > helps other likely targets, insurers; hurts attacked hospital
+- independent review > helps other likely targets; hurts security office, software makers
+- transition fund > helps attacked hospital, software makers; hurts insurers
+- sunset review > helps attacked hospital; hurts other likely targets, security office
 
 ### Machine decisions in public administration
 - stake: What is at stake is how far decisions on people's claims are handed to automated systems. / At stake is the trade between fast and uniform decisions and a person's chance to be heard.
@@ -1371,11 +1623,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - group bearing most errors: wants to be judged as fairly as anyone else; fears a pattern that nobody is responsible for
 - caseworkers: wants to use its judgement where it matters; fears becoming the signature under a machine's decision
 - audit office: wants to see how decisions are reached; fears being unable to check a system that it cannot read
-- automated decisions: sets how much of the caseload is decided by the system
-- human review: has a person examine the system's decisions
-- explanation duty: requires reasons to be given for each decision
-- error compensation: payments to those who were wrongly refused
-- audit of outcomes: regular checks on who is refused and why
+- automated decisions: sets how much of the caseload is decided by the system > helps applicants, agency; hurts group bearing most errors, caseworkers
+- human review: has a person examine the system's decisions > helps group bearing most errors, caseworkers; hurts applicants, agency
+- explanation duty: requires reasons to be given for each decision > helps applicants, group bearing most errors, audit office; hurts agency
+- error compensation: payments to those who were wrongly refused > helps applicants, group bearing most errors; hurts agency
+- audit of outcomes: regular checks on who is refused and why > helps group bearing most errors, audit office; hurts agency, caseworkers
+- independent review > helps applicants, group bearing most errors; hurts agency, audit office
+- transition fund > helps caseworkers; hurts agency
+- sunset review > helps agency, group bearing most errors; hurts applicants
 
 ### Credential inflation
 - stake: What is at stake is how to stop a race for certificates that costs more every year and tells employers less. / At stake is the value of a credential that everyone now needs because everyone else has one.
@@ -1386,11 +1641,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - colleges: wants to keep its students and its income; fears a cap that shrinks it
 - school leavers without credentials: wants to be considered for work it can do; fears a door that asks for paper and not ability
 - education board: wants to see learning that is worth its cost; fears a system that sells positions and not skills
-- fee cap: a ceiling on what colleges may charge
-- hiring test: lets employers select by a test of skill
-- apprenticeship places: funded training posts with employers
-- places limit: a ceiling on the number of college places
-- credential levy: a charge on employers who require a degree
+- fee cap: a ceiling on what colleges may charge > helps families; hurts colleges, school leavers without credentials
+- hiring test: lets employers select by a test of skill > helps employers, school leavers without credentials; hurts families, colleges
+- apprenticeship places: funded training posts with employers > helps families, employers, school leavers without credentials; hurts colleges, education board
+- places limit: a ceiling on the number of college places > helps employers, school leavers without credentials, education board; hurts families, colleges
+- credential levy: a charge on employers who require a degree > helps families, school leavers without credentials, education board; hurts employers, colleges
+- independent review > helps families; hurts colleges, education board
+- transition fund > helps families, colleges; hurts education board
+- sunset review > helps employers, school leavers without credentials; hurts colleges
 
 ### The emptying cradle
 - stake: What is at stake is whether and how the public purse supports people in having the children they say they want. / At stake is the response to a birth rate that has fallen below what keeps the population steady.
@@ -1401,11 +1659,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - employers: wants to keep its staff and find new workers; fears long absences and a shrinking pool of labour
 - pension fund: wants to have enough contributors in thirty years; fears promises with nobody left to pay for them
 - treasury: wants to get a result for the money spent; fears large payments that change little
-- child allowance: a payment for each child
-- childcare places: funded places for the care of young children
-- parental leave: paid time off work for new parents
-- later retirement: raises the age at which a pension begins
-- housing priority: moves families up the list for housing
+- child allowance: a payment for each child > helps pension fund; hurts treasury
+- childcare places: funded places for the care of young children > helps employers, pension fund; hurts treasury
+- parental leave: paid time off work for new parents > helps pension fund; hurts employers, treasury
+- later retirement: raises the age at which a pension begins > helps pension fund, treasury; hurts employers
+- housing priority: moves families up the list for housing > helps employers; hurts treasury
+- independent review > helps treasury; hurts pension fund
+- transition fund > helps employers; hurts treasury
+- sunset review > helps pension fund; hurts employers
 
 ### The shrinking town
 - stake: What is at stake is what services a town keeps as its people leave, and who pays for them. / At stake is the future of a place that is losing its population.
@@ -1416,11 +1677,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - service providers: wants to work at a scale that makes sense; fears running empty buildings at full cost
 - treasury: wants to spend where the people are; fears paying for full services in emptying places
 - young leavers: wants to have a reason to come back, or leave to go; fears being tied to a place by guilt
-- service subsidy: public money to keep services open
-- consolidation of services: merges services into fewer and larger sites
-- relocation grants: money for households that move
-- planned closure: a timetable for winding down services in the town
-- transport link: connects the town to the regional centre
+- service subsidy: public money to keep services open > helps remaining residents, service providers; hurts regional centre, treasury
+- consolidation of services: merges services into fewer and larger sites > helps regional centre, treasury; hurts remaining residents, service providers
+- relocation grants: money for households that move > helps regional centre, young leavers; hurts remaining residents, treasury
+- planned closure: a timetable for winding down services in the town > helps regional centre, treasury; hurts remaining residents, service providers
+- transport link: connects the town to the regional centre > helps remaining residents, regional centre, young leavers; hurts service providers, treasury
+- independent review > helps remaining residents, young leavers; hurts regional centre
+- transition fund > helps remaining residents, service providers; hurts treasury
+- sunset review > helps regional centre, treasury; hurts remaining residents
 
 ### The city that outgrew itself
 - stake: What is at stake is what the city does about large settlements built without title on land that has no services. / At stake is the standing of people who house themselves where no plan allowed.
@@ -1431,11 +1695,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - council: wants to have a city it can plan and serve; fears encouraging the next wave of settlement
 - utility providers: wants to have customers it can bill and reach; fears laying pipes to plots that may be cleared
 - later arrivals: wants to find somewhere lawful to live; fears a cut-off that leaves it no option at all
-- land titling: grants legal title to those who occupy
-- service extension: brings water, drains and power to the settlements
-- clearance: removes settlements from the land
-- site-and-service plots: laid-out plots with basic services where people build for themselves
-- cut-off date: a date after which new occupation gains no rights
+- land titling: grants legal title to those who occupy > helps settlers on unserviced land, utility providers; hurts titled owners, council, later arrivals
+- service extension: brings water, drains and power to the settlements > helps settlers on unserviced land, utility providers; hurts titled owners, council
+- clearance: removes settlements from the land > helps titled owners, council; hurts settlers on unserviced land, later arrivals
+- site-and-service plots: laid-out plots with basic services where people build for themselves > helps settlers on unserviced land, utility providers, later arrivals; hurts council
+- cut-off date: a date after which new occupation gains no rights > helps settlers on unserviced land, council; hurts titled owners, later arrivals
+- independent review > helps settlers on unserviced land, later arrivals; hurts council
+- transition fund > helps settlers on unserviced land, utility providers; hurts titled owners
+- sunset review > helps titled owners, later arrivals; hurts settlers on unserviced land
 
 ### Youth bulge without jobs
 - stake: What is at stake is how to find work for a very large generation of young people that the economy is not absorbing. / At stake is who gets the few jobs there are, and who pays to create more.
@@ -1446,11 +1713,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - public workers: wants to keep its pay and conditions; fears being diluted by mass hiring
 - treasury: wants to buy stability at a price it can sustain; fears a payroll that it can never shrink again
 - rural households: wants to have a share of the public effort; fears everything going to the cities where the protests are
-- public hiring: creates posts on the public payroll
-- wage subsidy: pays employers part of a new worker's wage
-- training places: funded places to learn a trade
-- enterprise grants: money for young people who start a business
-- emigration agreement: arranges lawful work for young people abroad
+- public hiring: creates posts on the public payroll > helps jobless youth; hurts private employers, public workers, treasury
+- wage subsidy: pays employers part of a new worker's wage > helps jobless youth, private employers; hurts public workers, treasury
+- training places: funded places to learn a trade > helps jobless youth, private employers, rural households; hurts public workers, treasury
+- enterprise grants: money for young people who start a business > helps jobless youth, rural households; hurts private employers, treasury
+- emigration agreement: arranges lawful work for young people abroad > helps jobless youth, treasury, rural households; hurts private employers
+- independent review > helps jobless youth; hurts public workers
+- transition fund > helps jobless youth, public workers; hurts treasury
+- sunset review > helps private employers, treasury; hurts jobless youth
 
 ### The popular leader and the term limit
 - stake: What is at stake is whether a leader who is popular may stay beyond the limit that the constitution sets. / At stake is a rule that binds majorities, tested by a majority that wants it gone.
@@ -1461,11 +1731,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - courts: wants to uphold the constitution as written; fears defying a majority and losing
 - assembly: wants to keep its own role in deciding; fears becoming the leader's rubber stamp
 - trustee for later majorities: wants to keep power changing hands; fears one exception that ends the rule
-- term limit: sets how many terms a leader may serve
-- referendum: puts the question to a direct vote
-- court review: lets the courts test the change against the constitution
-- supermajority: requires more than a bare majority for the change
-- cooling-off period: a time that must pass before a former leader may stand again
+- term limit: sets how many terms a leader may serve > helps assembly, trustee for later majorities
+- referendum: puts the question to a direct vote > hurts courts, assembly, trustee for later majorities
+- court review: lets the courts test the change against the constitution > helps courts, trustee for later majorities; hurts assembly
+- supermajority: requires more than a bare majority for the change > helps assembly, trustee for later majorities
+- cooling-off period: a time that must pass before a former leader may stand again > helps courts, trustee for later majorities
+- independent review > helps courts; hurts assembly
+- transition fund > helps assembly; hurts trustee for later majorities
+- sunset review > helps trustee for later majorities; hurts courts
 
 ### Choosing the electoral system
 - stake: What is at stake is the rule that turns votes into seats, and therefore who governs. / At stake is the electoral system itself, which every party judges by what it would do to its own numbers.
@@ -1476,11 +1749,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - regional parties: wants to keep a voice for its own territory; fears being dissolved in a national count
 - voters: wants to see its vote count and know whom to hold to account; fears a system that only experts understand
 - electoral board: wants to have a rule that all sides accept as fair; fears a change that looks made for its authors
-- proportional seats: seats shared out by each party's share of the vote
-- district seats: seats won by the leading candidate in each district
-- threshold: the share of votes a party needs to win any seats
-- preferential ballot: lets voters rank the candidates
-- citizens' assembly: a body drawn by lot to propose the rule
+- proportional seats: seats shared out by each party's share of the vote > helps small parties, voters; hurts large parties, regional parties
+- district seats: seats won by the leading candidate in each district > helps large parties, regional parties; hurts small parties, voters
+- threshold: the share of votes a party needs to win any seats > helps large parties, electoral board; hurts small parties, regional parties
+- preferential ballot: lets voters rank the candidates > helps small parties, regional parties, voters; hurts large parties, electoral board
+- citizens' assembly: a body drawn by lot to propose the rule > helps regional parties, voters; hurts large parties, electoral board
+- independent review > helps small parties, voters; hurts large parties, electoral board
+- transition fund > helps large parties, regional parties; hurts electoral board
+- sunset review > helps small parties, voters; hurts large parties
 
 ### Money in politics
 - stake: What is at stake is how election campaigns are paid for and how much anyone may give or spend. / At stake is the influence of money on who can stand and who is heard.
@@ -1491,11 +1767,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - large donors: wants to support whom it likes with its own money; fears being named and limited
 - small donors: wants to see its modest gift count; fears being drowned out by a few large cheques
 - electoral board: wants to have rules it can enforce in the middle of a campaign; fears limits that only move the money out of sight
-- donation cap: a limit on what one donor may give
-- spending cap: a limit on what a campaign may spend
-- public funding: public money for campaigns
-- disclosure: requires donors and amounts to be published
-- matching funds: public money added to small donations
+- donation cap: a limit on what one donor may give > helps incumbents, small donors; hurts challengers, large donors
+- spending cap: a limit on what a campaign may spend > helps incumbents, electoral board; hurts challengers, large donors
+- public funding: public money for campaigns > helps challengers, small donors; hurts incumbents, large donors, electoral board
+- disclosure: requires donors and amounts to be published > helps challengers, electoral board; hurts incumbents, large donors
+- matching funds: public money added to small donations > helps challengers, small donors; hurts large donors, electoral board
+- independent review > helps challengers; hurts incumbents, electoral board
+- transition fund > helps incumbents, large donors; hurts electoral board
+- sunset review > helps challengers, large donors; hurts incumbents
 
 ### Entrenchment or easy amendment
 - stake: What is at stake is how hard it should be to change the constitution. / At stake is the balance between protecting basic guarantees and letting each generation govern itself.
@@ -1506,11 +1785,13 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - courts: wants to have a stable text to apply; fears being asked to decide which changes are allowed
 - trustee for future majorities: wants to leave later voters free to choose; fears either a locked text or one stripped bare
 - regions: wants to keep its consent necessary; fears changes made over its head
-- amendment threshold: sets the share of votes needed to change the text
-- eternity clause: places certain provisions beyond amendment
-- sunset review: a date on which provisions must be looked at again
-- regional consent: requires regions to agree to a change
-- referendum: puts the question to a direct vote
+- amendment threshold: sets the share of votes needed to change the text > helps protected minorities, courts, regions; hurts present majority, trustee for future majorities
+- eternity clause: places certain provisions beyond amendment > helps protected minorities, courts; hurts present majority, trustee for future majorities
+- sunset review: a date on which provisions must be looked at again > helps present majority, trustee for future majorities; hurts protected minorities, courts
+- regional consent: requires regions to agree to a change > helps protected minorities, regions; hurts present majority, trustee for future majorities
+- referendum: puts the question to a direct vote > helps present majority, trustee for future majorities; hurts protected minorities, courts, regions
+- independent review > helps protected minorities, courts; hurts present majority
+- transition fund > helps present majority, regions; hurts courts
 
 ### Independent experts or elected control
 - stake: What is at stake is which decisions are taken by an independent board of experts and which by elected ministers. / At stake is how far a technical body is insulated from the voters.
@@ -1521,11 +1802,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - voters: wants to have someone it can vote out when things go badly; fears rule by people it never chose
 - regulated firms: wants to have rules that do not change with each election; fears a board captured by its rivals or by fashion
 - assembly: wants to set the goals and check the results; fears a body that answers to nobody
-- mandate: sets the goals that the board must pursue
-- appointment rule: sets who chooses the board's members
-- override power: lets ministers set aside a decision of the board
-- reporting duty: requires the board to explain itself in public
-- term length: sets how long board members serve
+- mandate: sets the goals that the board must pursue > helps elected ministers, voters, assembly; hurts independent board
+- appointment rule: sets who chooses the board's members > helps elected ministers, regulated firms; hurts independent board, voters
+- override power: lets ministers set aside a decision of the board > helps elected ministers, voters, assembly; hurts independent board, regulated firms
+- reporting duty: requires the board to explain itself in public > helps voters, assembly; hurts independent board, regulated firms
+- term length: sets how long board members serve > helps independent board, regulated firms; hurts elected ministers, voters
+- independent review > helps voters, assembly; hurts independent board
+- transition fund > helps independent board, regulated firms; hurts assembly
+- sunset review > helps elected ministers, assembly; hurts independent board, regulated firms
 
 ### Banning an anti-democratic party
 - stake: What is at stake is whether a party that says it would end free elections may be barred from contesting them. / At stake is how far a democracy may go in defending itself against those who would use it to abolish it.
@@ -1536,11 +1820,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - courts: wants to apply the clause as it was meant; fears deciding an election from the bench
 - voters of the party: wants to see its vote counted; fears being treated as an enemy of the state
 - electoral board: wants to run a contest that all accept; fears an election whose losers call it rigged
-- ban: decides whether the party may contest elections
-- funding cut-off: withdraws public money from the party
-- oath requirement: requires candidates to swear to uphold free elections
-- court review: lets the courts test the measure
-- time limit: sets how long the measure lasts
+- ban: decides whether the party may contest elections > helps electoral board; hurts voters of the party
+- funding cut-off: withdraws public money from the party > helps courts; hurts voters of the party
+- oath requirement: requires candidates to swear to uphold free elections > helps courts, electoral board; hurts voters of the party
+- court review: lets the courts test the measure > helps courts, voters of the party; hurts electoral board
+- time limit: sets how long the measure lasts > helps voters of the party; hurts courts
+- independent review > helps voters of the party; hurts electoral board
+- transition fund > helps voters of the party; hurts courts
+- sunset review > helps courts; hurts voters of the party
 
 ### Aid with strings
 - stake: What is at stake is whether a donor can make its aid depend on reforms by the government that receives it. / At stake is the bargain between a donor that wants change and a recipient that wants the money.
@@ -1551,11 +1838,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - poor households of the recipient: wants to get the help that is meant for it; fears being the hostage in someone else's bargain
 - donor's taxpayers: wants to see results for what it gives; fears money that vanishes
 - aid agencies: wants to keep working with those in need; fears being shut out when the two governments fall out
-- conditions: sets what the recipient must do in return for the aid
-- tranche release: pays the aid in parts as steps are completed
-- direct delivery: sends aid to households without passing through the government
-- audit: checks how the money was spent
-- exit date: a date on which the aid ends
+- conditions: sets what the recipient must do in return for the aid > helps donor, donor's taxpayers; hurts recipient government, poor households of the recipient
+- tranche release: pays the aid in parts as steps are completed > helps donor, donor's taxpayers; hurts recipient government, poor households of the recipient, aid agencies
+- direct delivery: sends aid to households without passing through the government > helps donor, poor households of the recipient, aid agencies; hurts recipient government
+- audit: checks how the money was spent > helps donor, poor households of the recipient, donor's taxpayers; hurts recipient government, aid agencies
+- exit date: a date on which the aid ends > helps donor, donor's taxpayers; hurts recipient government, poor households of the recipient, aid agencies
+- independent review > helps donor, poor households of the recipient; hurts recipient government, aid agencies
+- transition fund > helps recipient government, poor households of the recipient; hurts donor
+- sunset review > helps donor, donor's taxpayers; hurts recipient government, poor households of the recipient
 
 ### Feed people now or build the system
 - stake: What is at stake is whether outside relief is given in a way that feeds people today or in a way that leaves local supply and government standing. / At stake is the form that help takes in a place that will need to feed itself afterwards.
@@ -1566,11 +1856,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - relief agencies: wants to reach the most people fast; fears being blamed either for deaths or for dependency
 - recipient government: wants to be the one that provides for its people; fears being shown up as irrelevant
 - donors: wants to see lives saved and not have to return each year; fears an emergency that becomes permanent
-- free distribution: gives food out without charge
-- local purchase: buys relief supplies from growers in the area
-- cash transfers: gives households money in place of goods
-- extension service: advice and inputs for local growers
-- handover date: sets when the local authorities take over
+- free distribution: gives food out without charge > helps hungry households, relief agencies; hurts local producers, recipient government, donors
+- local purchase: buys relief supplies from growers in the area > helps local producers, recipient government; hurts hungry households, relief agencies
+- cash transfers: gives households money in place of goods > helps hungry households, local producers; hurts relief agencies
+- extension service: advice and inputs for local growers > helps local producers, recipient government; hurts hungry households, donors
+- handover date: sets when the local authorities take over > helps local producers, recipient government, donors; hurts hungry households, relief agencies
+- independent review > helps hungry households; hurts relief agencies, recipient government
+- transition fund > helps local producers, relief agencies; hurts donors
+- sunset review > helps local producers, recipient government; hurts hungry households, relief agencies
 
 ### Best buys or biggest problems
 - stake: What is at stake is how a fixed fund is split between programmes whose results can be measured and programmes that aim higher and may fail. / At stake is the rule for comparing certain small gains with uncertain large ones.
@@ -1581,11 +1874,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - donors: wants to do the most good with what it gives; fears either wasting money or missing what matters most
 - evaluators: wants to have evidence decide; fears its methods being stretched past what they can show
 - recipients: wants to have help it can rely on; fears being the subject of somebody's experiment
-- evidence threshold: sets how much proof a programme needs to be funded
-- portfolio share: sets the part of the fund given to each kind of programme
-- pilot fund: money for trying new approaches on a small scale
-- discount rule: sets how much weight later and less certain benefits get
-- review cycle: sets how often funding decisions are looked at again
+- evidence threshold: sets how much proof a programme needs to be funded > helps measurable programmes, donors, evaluators; hurts long-shot programmes
+- portfolio share: sets the part of the fund given to each kind of programme > helps long-shot programmes, recipients; hurts measurable programmes, donors
+- pilot fund: money for trying new approaches on a small scale > helps long-shot programmes, evaluators, recipients; hurts measurable programmes
+- discount rule: sets how much weight later and less certain benefits get > helps long-shot programmes, recipients; hurts measurable programmes, evaluators
+- review cycle: sets how often funding decisions are looked at again > helps measurable programmes, donors, evaluators; hurts long-shot programmes, recipients
+- independent review > helps long-shot programmes, recipients; hurts evaluators
+- transition fund > helps measurable programmes, recipients; hurts donors
+- sunset review > helps long-shot programmes, evaluators; hurts measurable programmes
 
 ### Growth first or environment first for a poor polity
 - stake: What is at stake is whether a poor polity gives up a path of growth to protect something the whole world values. / At stake is who pays for conservation when the party asked to conserve is the poorest one in the room.
@@ -1596,11 +1892,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - rural households: wants to have land, work and a road; fears being fenced out in the name of nature
 - industry: wants to be free to invest where the resources are; fears rules that change with each round of talks
 - common fund: wants to turn pledges into steady payments; fears promises that are not paid in
-- development works: roads, dams and plants that open the area to use
-- conservation duty: an obligation to keep certain areas untouched
-- compensation transfers: payments from richer polities for growth forgone
-- clean technology grant: money for cleaner ways of producing
-- export preference: easier access to richer markets for the polity's goods
+- development works: roads, dams and plants that open the area to use > helps poor polity, industry; hurts rich polities, rural households
+- conservation duty: an obligation to keep certain areas untouched > helps rich polities; hurts poor polity, industry
+- compensation transfers: payments from richer polities for growth forgone > helps poor polity, rural households; hurts rich polities, common fund
+- clean technology grant: money for cleaner ways of producing > helps poor polity, industry; hurts rich polities, common fund
+- export preference: easier access to richer markets for the polity's goods > helps poor polity, rural households, industry; hurts rich polities
+- independent review > helps rural households; hurts rich polities, common fund
+- transition fund > helps poor polity, rural households; hurts common fund
+- sunset review > helps rich polities, industry; hurts poor polity
 
 ### Land taken long ago
 - stake: What is at stake is what is owed for land that was taken from its holders generations ago and has changed hands many times since. / At stake is the repair of an old dispossession at the expense of people who did not carry it out.
@@ -1611,11 +1910,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - treasury: wants to settle the claims at a cost it can bear; fears claims without limit
 - tenants: wants to keep its leases whoever owns the land; fears being forgotten between the two sides
 - land court: wants to decide the claims by a rule that can be stated; fears evidence that is long lost and wounds that are not
-- restitution: returns land to the claimants
-- compensation: pays money in place of land
-- shared title: gives claimants and holders rights in the same land
-- first refusal on sale: lets claimants buy first when land comes up for sale
-- cut-off date: a date before which takings are not reopened
+- restitution: returns land to the claimants > helps treasury; hurts tenants, land court
+- compensation: pays money in place of land > helps tenants; hurts treasury
+- shared title: gives claimants and holders rights in the same land > helps treasury; hurts land court
+- first refusal on sale: lets claimants buy first when land comes up for sale > helps treasury; hurts tenants
+- cut-off date: a date before which takings are not reopened > helps treasury, tenants
+- independent review > helps land court; hurts treasury
+- transition fund > helps tenants; hurts treasury
+- sunset review > helps land court; hurts treasury, tenants
 
 ### Land reform
 - stake: What is at stake is whether large estates are broken up and the land given to those who work it or have none. / At stake is the distribution of land in a countryside where a few own most of it.
@@ -1626,11 +1928,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - estate workers: wants to keep its wages or gain a holding; fears losing its job and getting no plot
 - lenders: wants to see its loans against land repaid; fears security that is redistributed away
 - treasury: wants to have calm in the countryside and food in the towns; fears a bill for compensation and a fall in harvests
-- ceiling on holdings: a limit on how much land one owner may hold
-- compensation rate: sets what owners are paid for land that is taken
-- credit for new holders: loans to those who receive land
-- tenancy rights: protections for those who rent the land they work
-- phase-in: brings the reform into force by stages
+- ceiling on holdings: a limit on how much land one owner may hold > helps landless households; hurts large estates, estate workers, lenders
+- compensation rate: sets what owners are paid for land that is taken > helps large estates, lenders; hurts landless households, treasury
+- credit for new holders: loans to those who receive land > helps landless households, lenders; hurts large estates, treasury
+- tenancy rights: protections for those who rent the land they work > helps landless households, estate workers; hurts large estates, lenders
+- phase-in: brings the reform into force by stages > helps large estates, estate workers, lenders; hurts landless households
+- independent review > helps landless households; hurts lenders, treasury
+- transition fund > helps large estates, estate workers; hurts treasury
+- sunset review > helps large estates; hurts landless households, lenders
 
 ### Punish or rehabilitate, and how much to police
 - stake: What is at stake is how policing and punishment are spread across districts, and what they are for. / At stake is the balance between enforcement and repair in the places with the most crime.
@@ -1641,11 +1946,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - victims' groups: wants to see offenders answer for what they did; fears leniency that forgets the harmed
 - police: wants to have the numbers and the backing to do its work; fears being blamed for crime and for policing alike
 - courts: wants to pass sentences that fit the case; fears rules that tie its hands either way
-- patrol levels: sets how many officers are on the streets and where
-- sentencing rule: sets how offences are punished
-- diversion programmes: sends some offenders to supervision or treatment in place of prison
-- oversight board: a body that reviews police conduct
-- victim support: help and payments for those harmed by crime
+- patrol levels: sets how many officers are on the streets and where > helps victims' groups, police; hurts courts
+- sentencing rule: sets how offences are punished > helps victims' groups; hurts courts
+- diversion programmes: sends some offenders to supervision or treatment in place of prison > helps courts; hurts victims' groups
+- oversight board: a body that reviews police conduct > helps victims' groups; hurts police
+- victim support: help and payments for those harmed by crime > helps victims' groups, courts; hurts police
+- independent review > helps courts; hurts police
+- transition fund > helps victims' groups; hurts courts
+- sunset review > helps police; hurts victims' groups
 
 ### Prohibition, tolerance or regulated supply
 - stake: What is at stake is whether a widely used and harmful substance stays banned or is sold under rules. / At stake is the legal regime for a trade that exists whatever the law says.
@@ -1656,11 +1964,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - licensed suppliers: wants to sell lawfully at a profit; fears rules so tight that the street stays cheaper
 - neighbourhoods: wants to be rid of the dealing and the violence; fears a shop on every corner in their place
 - health office: wants to see less harm from use; fears a market that grows once it becomes respectable
-- prohibition: decides how far supply and possession are forbidden
-- licensed sale: lets approved sellers supply under rules
-- purchase limit: a limit on how much one buyer may buy
-- treatment funding: money for helping those who are dependent
-- advertising ban: forbids promoting the product
+- prohibition: decides how far supply and possession are forbidden > helps unlicensed suppliers; hurts users, licensed suppliers, neighbourhoods
+- licensed sale: lets approved sellers supply under rules > helps users, licensed suppliers, neighbourhoods; hurts unlicensed suppliers
+- purchase limit: a limit on how much one buyer may buy > helps unlicensed suppliers, neighbourhoods, health office; hurts users, licensed suppliers
+- treatment funding: money for helping those who are dependent > helps users, neighbourhoods, health office; hurts unlicensed suppliers, licensed suppliers
+- advertising ban: forbids promoting the product > helps unlicensed suppliers, neighbourhoods, health office; hurts licensed suppliers
+- independent review > helps users; hurts licensed suppliers, health office
+- transition fund > helps users, licensed suppliers; hurts neighbourhoods
+- sunset review > helps unlicensed suppliers, health office; hurts users, licensed suppliers
 
 ### Who may serve the new order
 - stake: What is at stake is which officials of a fallen order may keep their posts under the new one. / At stake is the staffing of a state after a change of system.
@@ -1671,11 +1982,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - new government: wants to have a state that functions and that it can trust; fears sabotage from inside or collapse from purging
 - public needing services: wants to see offices open and working; fears chaos while the scores are settled
 - review commission: wants to judge each person on what they did; fears files that are incomplete or forged
-- dismissal: decides how widely officials of the old order are removed
-- case-by-case review: examines each official's record one at a time
-- disclosure in exchange for staying: lets officials keep their posts if they tell what they did
-- probation period: a time during which retained officials are watched
-- pension rights: decides what happens to the pensions that were earned under the old order
+- dismissal: decides how widely officials of the old order are removed > helps new government; hurts public needing services
+- case-by-case review: examines each official's record one at a time > helps public needing services, review commission; hurts new government
+- disclosure in exchange for staying: lets officials keep their posts if they tell what they did > helps new government, public needing services; hurts review commission
+- probation period: a time during which retained officials are watched > helps new government; hurts review commission
+- pension rights: decides what happens to the pensions that were earned under the old order > helps public needing services; hurts new government
+- independent review > helps review commission; hurts new government
+- transition fund > helps public needing services; hurts review commission
+- sunset review > helps new government; hurts public needing services
 
 ### Reparations
 - stake: What is at stake is whether, and how, a public debt for an old wrong is paid to the descendants of those who suffered it. / At stake is the form and the cost of repair for an injustice whose victims and authors are dead.
@@ -1686,11 +2000,14 @@ Nothing here carries an answer. The figures stated in a scenario are its only fa
 - treasury: wants to settle the matter at a cost it can plan for; fears a claim without an end
 - recent arrivals: wants to be treated as the newcomer it is; fears paying for a history that is not its own
 - claims commission: wants to decide who is owed what by a rule; fears drawing lines through families
-- lump-sum payments: one-off payments to those entitled
-- targeted programmes: public services aimed at the affected group
-- formal apology: an official statement that acknowledges the wrong
-- trust fund: money held and spent over time for the group's benefit
-- eligibility rule: sets who counts as entitled
+- lump-sum payments: one-off payments to those entitled > hurts treasury, recent arrivals
+- targeted programmes: public services aimed at the affected group > helps claims commission; hurts treasury
+- formal apology: an official statement that acknowledges the wrong > helps treasury, recent arrivals
+- trust fund: money held and spent over time for the group's benefit > helps claims commission; hurts treasury, recent arrivals
+- eligibility rule: sets who counts as entitled > helps treasury, recent arrivals; hurts claims commission
+- independent review > helps claims commission; hurts recent arrivals
+- transition fund > helps recent arrivals; hurts treasury
+- sunset review > helps treasury; hurts recent arrivals
 
 ### Spare levers
 - independent review: an outside body that examines how the arrangement is working
