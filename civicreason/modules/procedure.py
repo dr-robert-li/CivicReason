@@ -12,12 +12,18 @@ from civicreason.common import MISSING, OUTLOOKS, build, fraction, get, listing,
 # One row per level; a new level is a new row. size: members, in `factions` voting blocs. depth: amendments in
 # order, bill terms they change, a second chamber, a committee stage, absences with quorum, veto and override,
 # amendments put only if an earlier one was (not) adopted, factions that abstain, pacts between factions.
+# Every level has a committee: with the amendments and the passage decided by the same members, a bill that took
+# an amendment could never be defeated. The two hardest levels are long as well as deep: 120 and 240 members, in
+# more factions of the same small size.
+# The outcome is set by the seed, in rotation through the outcomes the level allows (`outcomes` below), so any run
+# of consecutive seeds has them in equal numbers.
+# whole: the item counts only when every sub-answer is right (level 1, where one tally alone is one of a few).
 LEVELS = {
-    1: dict(members=7, factions=3, amendments=3, params=1, chambers=1, committee=False, absences=False, veto=False, conditional=False, abstain=False, pact=False),
+    1: dict(members=7, factions=3, amendments=3, params=1, chambers=1, committee=True, absences=False, veto=False, conditional=False, abstain=False, pact=False, whole=True),
     2: dict(members=20, factions=4, amendments=4, params=2, chambers=1, committee=True, absences=True, veto=False, conditional=False, abstain=False, pact=False),
     3: dict(members=60, factions=6, amendments=5, params=2, chambers=2, committee=True, absences=True, veto=True, conditional=False, abstain=False, pact=False),
-    4: dict(members=60, factions=8, amendments=6, params=3, chambers=2, committee=True, absences=True, veto=True, conditional=True, abstain=True, pact=False),
-    5: dict(members=60, factions=10, amendments=8, params=3, chambers=2, committee=True, absences=True, veto=True, conditional=True, abstain=True, pact=True),
+    4: dict(members=120, factions=16, amendments=6, params=3, chambers=2, committee=True, absences=True, veto=True, conditional=True, abstain=True, pact=False),
+    5: dict(members=240, factions=40, amendments=8, params=3, chambers=2, committee=True, absences=True, veto=True, conditional=True, abstain=True, pact=True),
 }
 _PARAMS = [(["levy rate", "toll rate", "tithe rate"], list(range(3, 16))),
            (["exemption threshold", "relief threshold"], list(range(10, 100, 10))),
@@ -33,7 +39,12 @@ def _split(rng, total, parts):
     return [b - a for a, b in zip(cuts, cuts[1:])]
 
 
-def _draw(rng, level):
+def outcomes(level):
+    row = LEVELS[level]
+    return ["enacted", "defeated"] + ["lapsed"] * row["absences"] + ["vetoed", "enacted over veto"] * row["veto"]
+
+
+def _draw(rng, level, want):
     row = LEVELS[level]
     nf, two = row["factions"], row["chambers"] == 2
     lower = round(row["members"] * 0.6) if two else row["members"]
@@ -73,11 +84,18 @@ def _draw(rng, level):
             if rng.random() < 0.3:
                 f["pact"] = rng.choice([j for j in range(nf) if j != i])
     if row["veto"]:
-        data["veto"] = {"signs_if": cond(), "override": rng.choice([[2, 3], [3, 5]])}
-    votes = solve(data)[0][0]
+        data["veto"] = {"signs_if": cond(), "override": rng.choice([[1, 2], [3, 5], [2, 3]])}
+    if want == "lapsed":  # a walk-out: whole factions stay away from one floor sitting until it has no quorum
+        sitting = rng.randrange(row["chambers"])
+        seats = [f["seats"][sitting] for f in data["factions"]]
+        for i in rng.sample(range(nf), nf):
+            if 2 * sum(n - f["away"].get(f"floor{sitting}", 0) for n, f in zip(seats, data["factions"])) <= sum(seats):
+                break
+            data["factions"][i]["away"][f"floor{sitting}"] = seats[i]
+    (votes, _), (_, _, outcome) = solve(data)
     if not any(v and v[0] > v[1] for v in votes) or not any(v and v[0] <= v[1] for v in votes):
         return None  # an amendment stage where everything carries, or nothing does, is not used
-    return data
+    return data if outcome == want else None
 
 
 def _apply(text, amendment):
@@ -241,7 +259,7 @@ def render(data):
                      + "Without a quorum at a floor sitting the bill lapses.")
     if data["veto"]:
         num, den = data["veto"]["override"]
-        share = {(2, 3): "two-thirds", (3, 5): "three-fifths"}[(num, den)]
+        share = {(1, 2): "one half", (3, 5): "three-fifths", (2, 3): "two-thirds"}[(num, den)]
         steps.append(f"A bill that has passed goes to the {data['executive']}, who signs it only if {_cond_text(data, data['veto']['signs_if'])} and otherwise vetoes it. "
                      f"After a veto each chamber votes once more, at its override sitting. The veto is overridden only if, in every chamber, the Yes votes are at "
                      f"least {share} of all the seats of that chamber (present or not).")
@@ -278,35 +296,38 @@ def render(data):
 
 
 def make(seed, level):
-    data, ((votes, text), (floors, override, outcome)), rejected = build("procedure", seed, level, _draw, solve, check)
+    want = outcomes(level)[seed % len(outcomes(level))]
+    data, ((votes, text), (floors, override, outcome)), rejected = build("procedure", seed, level, lambda rng, lv: _draw(rng, lv, want), solve, check, tries=5000)
     two = data["chambers"] == 2
     a1 = {"amendments": {str(i): v for i, v in enumerate(votes, 1)}, "text": {p["name"]: v for p, v in zip(data["params"], text)}}
     q1 = ("Question. (a) For each amendment, the Yes and No votes it received, or null if it was not put. (b) The terms of the bill after the amendment stage.\n"
           'End with a last line in exactly this form: FINAL: {"amendments": {"1": [<yes>, <no>] or null, ...}, "text": {'
           + ", ".join(f'"{p["name"]}": <value>' for p in data["params"]) + "}}")
-    a2 = dict(zip(_KEYS if two else ["floor"], floors))
-    parts = ["(a) The Yes and No votes on passage " + (f"in the {data['lower']} (\"lower\") and in the {data['upper']} (\"upper\")" if two else "on the floor")
+    a2 = {"adopted": {str(i): v[0] for i, v in enumerate(votes, 1) if v and v[0] > v[1]}, **dict(zip(_KEYS if two else ["floor"], floors))}
+    parts = ["The amendments that were adopted, each with the Yes votes it received.",
+             "The Yes and No votes on passage " + (f"in the {data['lower']} (\"lower\") and in the {data['upper']} (\"upper\")" if two else "on the floor")
              + ", or null where no vote was decided (no quorum, or the bill did not get that far)."]
-    form = ", ".join(f'"{k}": [<yes>, <no>] or null' for k in a2)
-    outcomes = ["enacted", "defeated"] + (["lapsed"] if any(f["away"] for f in data["factions"]) else [])
+    form = '"adopted": {"<amendment number>": <yes>, ...}, ' + ", ".join(f'"{k}": [<yes>, <no>] or null' for k in a2 if k != "adopted")
+    named = ["enacted", "defeated"] + (["lapsed"] if any(f["away"] for f in data["factions"]) else [])
     if data["veto"]:
         a2["override"] = override
-        outcomes += ["vetoed", "enacted over veto"]
+        named += ["vetoed", "enacted over veto"]
         parts.append("The Yes votes at the override in each chamber, or null if there was no veto.")
         form += ', "override": [<lower yes>, <upper yes>] or null'
     a2["outcome"] = outcome
-    parts.append("The outcome: one of " + ", ".join(f'"{o}"' for o in outcomes) + ".")
-    q2 = "Question. " + " ".join(p if i == 0 else f"({chr(97 + i)}) {p}" for i, p in enumerate(parts)) + f'\nEnd with a last line in exactly this form: FINAL: {{{form}, "outcome": "<outcome>"}}'
+    parts.append("The outcome: one of " + ", ".join(f'"{o}"' for o in named) + ".")
+    q2 = "Question. " + " ".join(f"({chr(97 + i)}) {p}" for i, p in enumerate(parts)) + f'\nEnd with a last line in exactly this form: FINAL: {{{form}, "outcome": "<outcome>"}}'
     return {"text": render(data), "rejected": rejected, "data": data,
-            "questions": [{"q": q, "answer": a, "final": json.dumps(plain(a))} for q, a in ((q1, a1), (q2, a2))]}
+            "questions": [{"q": q, "answer": a, "whole": LEVELS[level].get("whole", False), "final": json.dumps(plain(a))} for q, a in ((q1, a1), (q2, a2))]}
 
 
 def score(question, final):
-    """Fraction of the sub-answers that are exactly right. The outcome counts only when every tally is right."""
+    """Fraction of the sub-answers that are exactly right. The outcome counts only when every tally is right.
+    Where the level's row says `whole`, 1 only when all of them are."""
     o, a = obj(final), question["answer"]
     if "amendments" in a:
         units = [same(get(get(o, "amendments"), k, MISSING), v) for k, v in a["amendments"].items()] + [same(get(o, "text"), a["text"])]
     else:
         units = [same(get(o, k, MISSING), v) for k, v in a.items() if k != "outcome"]
         units.append(all(units) and same(get(o, "outcome"), a["outcome"]))
-    return fraction(units)
+    return float(all(units)) if question["whole"] else fraction(units)

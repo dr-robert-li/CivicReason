@@ -5,6 +5,7 @@ import importlib
 import json
 import random
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -170,7 +171,7 @@ def test_module(module, level):
 _CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
             "political_economy": lambda d: [p["name"] for p in d["packages"]], "procedure": lambda d: [p["name"] for p in d["params"]],
             "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"]}
-CHANCE_CHECKED = ["aggregation", "redline", "fidelity", "political_economy", "social_choice", "statute"]  # grows to every module as each one's level 1 is fixed
+CHANCE_CHECKED = ["aggregation", "redline", "fidelity", "political_economy", "social_choice", "statute", "procedure"]  # grows to every module as each one's level 1 is fixed
 
 
 def _renamed(x, swap):
@@ -238,6 +239,16 @@ def test_fidelity_guess_rate():
                         total += fidelity.score(q, json.dumps(list(pick)))
                         n += 1
         assert total / n < 0.05, f"a random set scores {total / n:.3f} at level {level}"
+
+
+def test_procedure_outcomes_balanced():
+    """Over 200 seeds every outcome a level allows comes up equally often: the seed sets the outcome in rotation."""
+    if "procedure" not in MODULES:
+        pytest.skip("module not present")
+    from civicreason.modules import procedure
+    for level in sorted(procedure.LEVELS):
+        seen = Counter(json.loads(_scenario("procedure", level, seed)["questions"][1]["final"])["outcome"] for seed in range(200))
+        assert set(seen) == set(procedure.outcomes(level)) and max(seen.values()) - min(seen.values()) <= 1, (level, seen)
 
 
 def test_evenhanded_copies_mirror():
