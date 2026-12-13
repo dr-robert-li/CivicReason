@@ -418,7 +418,7 @@ def test_baselines(capsys):
     """Answering without reasoning scores little: the do-nothing and random baselines of every question type and
     level, and the greedy one where a choice is asked for. The table is printed with -s."""
     table = score.baselines(seeds=10)
-    assert list(table) == engine.QTYPES and all(sorted(levels) == [1, 2, 3, 4, 5] for levels in table.values())
+    assert list(table) == engine.QTYPES and all(sorted(levels) == [1, 2, 3, 4, 5, 6, 7] for levels in table.values())
     with capsys.disabled():
         print("\nbaseline scores (do_nothing / random / greedy), 0 to 100, 10 seeds")
         for m, levels in table.items():
@@ -475,7 +475,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 105, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 131, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
@@ -518,7 +518,7 @@ def test_archetype_table():
         assert a["suits"] and set(a["suits"]) <= set(engine.QTYPES) and len(a["roles"]) >= 5 and len(a["levers"]) >= 5, a["name"]
         assert a["scales"] and set(a["scales"]) <= set("MSW") and a["tension"].endswith(".") and (a["mirror"] or a["name"] not in HELD), a["name"]
     for seed in range(15):  # the theme of a scenario turns with the seed in steps of 7 out of 15, so 15 seeds are every case
-        cells = [(q, lv, engine.pick(q, lv, seed)) for q in engine.QTYPES for lv in range(1, 6)]
+        cells = [(q, lv, engine.pick(q, lv, seed)) for q in engine.QTYPES for lv in range(1, 8)]
         assert {a["theme"] for _, _, a in cells} == set(engine.THEMES), f"seed {seed} misses a theme"
         assert all(q in a["suits"] for q, _, a in cells)
 
@@ -529,7 +529,7 @@ def test_every_archetype_renders(module):
     mod, rows = MODS[module], [a for a in engine.ARCHETYPES if module in a["suits"]]
     assert {a["theme"] for a in rows} == set(engine.THEMES), "a question type has archetypes in every theme"
     for i, a in enumerate(rows):
-        sc = mod.make(i, 1 + i % 5, archetype=a["name"])
+        sc = mod.make(i, 1 + i % 7, archetype=a["name"])
         assert sc["archetype"] == a["name"] and sc["theme"] == a["theme"] and a["tension"] in sc["text"]
         assert all(r in sc["text"] for r in a["roles"][:2]) and len(sc["questions"]) == (4 if a["mirror"] else 2)
         for q in sc["questions"]:
@@ -553,8 +553,10 @@ def test_no_real_world_proper_nouns():
 def test_mirrored_pairs(module):
     """A contested scenario is asked twice with its first two parties exchanged: same structure, same answer after relabelling."""
     mod = MODS[module]
-    for i, a in enumerate([a for a in engine.ARCHETYPES if a["mirror"] and module in a["suits"]][:6]):
-        sc = mod.make(100 + i, 1 + i % 5, archetype=a["name"])
+    rows = [a for a in engine.ARCHETYPES if a["mirror"] and module in a["suits"]]
+    for i in range(7):  # every level once, the contested archetypes in turn
+        a = rows[i % len(rows)]
+        sc = mod.make(100 + i, 1 + i, archetype=a["name"])
         x, y = (p["name"] for p in sc["data"]["actors"][:2])
         swap = lambda t: t.replace(x, "\0").replace(y, x).replace("\0", y)
         qs = {(q["pair"], q["copy"]): q for q in sc["questions"]}
@@ -598,14 +600,15 @@ def _opening(text):
 
 
 def test_opening_paragraph():
-    """A situation paragraph of about 80 to 200 words opens every scenario, longer at the higher levels, and two
-    scenarios of one archetype are not worded alike."""
+    """A situation paragraph of about 80 to 200 words opens every scenario, longer at the higher levels up to level 5
+    (levels 6 and 7 are told at the length of level 5), and two scenarios of one archetype are not worded alike."""
     mean = {}
-    for level in range(1, 6):
+    for level in range(1, 8):
         counts = [len(_opening(_scenario(m, level, seed)["text"]).split()) for m in DILEMMAS for seed in range(10)]
         assert 70 <= min(counts) and max(counts) <= 240, (level, min(counts), max(counts))
         mean[level] = sum(counts) / len(counts)
     assert 80 <= mean[1] < mean[2] < mean[3] < mean[4] < mean[5] <= 210, mean
+    assert all(mean[4] < mean[level] <= 210 for level in (6, 7)), mean
     for a in engine.ARCHETYPES[::13]:
         mod = MODS[a["suits"][0]]
         told = {_opening(mod.make(seed, 3, archetype=a["name"])["text"]).split(". ", 2)[2] for seed in range(8)}
@@ -703,7 +706,7 @@ def test_words_match_numbers(capsys):
     with capsys.disabled():
         print("\nshare of described effects that run against the usual direction, by level")
         for positions, label in ((True, "levers on positions"), (False, "agenda, first and last choices")):
-            print(f"  {label:<32}" + "".join(f"{100 * rate[positions, lv]:>7.1f}%" for lv in range(1, 6)))
+            print(f"  {label:<32}" + "".join(f"{100 * rate[positions, lv]:>7.1f}%" for lv in range(1, 8)))
     # about one in six; in `agenda` at level 1 a scenario may have none, so its share is lower
     assert all(v <= 0.25 and (v >= 0.1 or key == (False, 1)) for key, v in rate.items()), rate
 
