@@ -59,3 +59,21 @@ def test_batch_resumes_by_polling_and_respects_the_cap(stub, tmp_path, capsys):
     stub.broke, stub.batch_cost, stub.ends = False, None, "expired"
     assert go() == 2 and "ended as expired" in capsys.readouterr().err and len(score.load(out)) == 6  # what an expired batch did finish is kept
     assert run.spent(out, {"batch-0": 0.5, "batch-1": 0.5, "batch-2": None}) == 1.5, "a batch that reports no cost of its own counts by its rows"
+
+
+def test_batches_in_parallel(stub, tmp_path):
+    its = _items(["right"] * 8)
+    order = []
+    real = batch.submit
+    go = lambda out, **kw: batch.run_batch(its, stub.url, "author/m", out, api_key=KEY, chunk=2, poll=0, sleep=lambda s: order.append("wait"), **kw)
+    batch.submit = lambda *a, **k: (order.append("submit"), real(*a, **k))[1]
+    try:
+        assert go(tmp_path / "a.jsonl", parallel=3) == 8 and order[:4] == ["submit", "submit", "submit", "wait"]  # no cap: three fly at once
+        del order[:]
+        stub.batch_cost = 0.5  # 0.25 per item: after the probe, 0.5 + 2 * 0.25 * (items in flight + 2) must stay under the cap
+        assert go(tmp_path / "b.jsonl", parallel=3, max_cost=2.6) == 8
+        first_wait = order.index("wait")
+        assert order[:first_wait] == ["submit"], "the first batch goes alone"
+        assert order.count("submit") == 4 and "".join(o[0] for o in order).split("w")[-1].count("s") <= 2
+    finally:
+        batch.submit = real

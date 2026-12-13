@@ -62,14 +62,14 @@ def _reply(result):
         return run.failure(e)
 
 
-def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, chunk=20, max_cost=None, poll=60, sleep=time.sleep):
+def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, chunk=20, max_cost=None, poll=60, sleep=time.sleep, parallel=1):
     """Run every item not yet in `out` through the batch endpoint. Returns the number of rows written.
 
-    max_cost (USD) is checked before each submission against the cost reported so far, so one chunk can overshoot it by
-    its own cost: size the chunks against the worst case. HTTP 402 on submission ends the run cleanly.
+    Up to `parallel` batches are in flight at once and all are watched together. max_cost (USD) holds like this: the
+    first batch goes alone as a probe; after that a further batch is submitted only while the cost reported so far plus
+    twice the measured mean cost per item for every item in flight stays under the cap. The cap can still be passed by
+    what is in flight, so size the chunks against the worst case. HTTP 402 on submission ends the run cleanly.
     """
-    # ponytail: one batch in flight at a time, so the cap can act on reported cost. Several in flight would be faster
-    # and would spend up to that many chunks past the cap; add when turnaround, not spend, is the limit.
     out = run.prepare(out)
     state = out.with_suffix(".batches.jsonl")
     base = url.rstrip("/").removesuffix("/chat/completions")
@@ -89,20 +89,23 @@ def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, 
 
     written = 0
 
-    def collect(batch_id):
-        """Wait for one batch, write its rows and traces, and close it in the state file."""
+    fails = {}
+
+    def ended(batch_id):
+        """The batch's record if it has ended, else None."""
+        try:
+            info = _json(f"{base}/batches/{batch_id}", api_key)
+            fails[batch_id] = 0
+        except (run.ApiError, OSError) as e:
+            fails[batch_id] = fails.get(batch_id, 0) + 1
+            if fails[batch_id] >= cfg["max_consecutive_errors"]:
+                raise run.Stop(f"batch {batch_id} could not be checked ({e})") from None
+            return None
+        return info if info.get("status") in ENDED else None
+
+    def collect(batch_id, info):
+        """Write an ended batch's rows and traces, and close it in the state file."""
         nonlocal written
-        fails = 0
-        while True:
-            try:
-                info, fails = _json(f"{base}/batches/{batch_id}", api_key), 0
-            except (run.ApiError, OSError) as e:
-                info, fails = {}, fails + 1
-                if fails >= cfg["max_consecutive_errors"]:
-                    raise run.Stop(f"batch {batch_id} could not be checked ({e})") from None
-            if info.get("status") in ENDED:
-                break
-            sleep(poll)
         try:
             got = {(r.get("custom_id") or "").replace("-", "/"): r for r in results(base, batch_id, api_key)}
         except run.ApiError:
@@ -115,26 +118,46 @@ def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, 
                 it = by_id[item_id]
                 run.record(out, it, model, cfg, run.request_body(it, model, cfg, extra), (), *_reply(got[item_id]), batch=batch_id)
                 written += 1
-        closed[batch_id] = (info.get("usage") or {}).get("cost")  # guess: the cost of the whole batch is reported here
+        closed[batch_id] = (info.get("usage") or {}).get("cost")  # the cost is reported for the whole batch only
         run.append(state, {"batch": batch_id, "status": info["status"], "cost": closed[batch_id]})
         if info["status"] != "completed":
             raise run.Stop(f"batch {batch_id} ended as {info['status']}")
 
     try:
-        for batch_id in [b for b in sent if b not in closed]:  # a dropped session picks up here
-            collect(batch_id)
-        skip = run.done_ids(out)
+        flying = [b for b in sent if b not in closed]  # a dropped session picks up here
+        skip = run.done_ids(out) | {i for b in flying for i in sent[b]}
         todo = [it for it in items if it["id"] not in skip]
-        for i in range(0, len(todo), chunk):
+        parts = [todo[i:i + chunk] for i in range(0, len(todo), chunk)]
+
+        def may_submit():
+            if len(flying) >= parallel:
+                return False
             total = run.spent(out, closed)
-            if max_cost is not None and total >= max_cost:
-                raise run.Stop(f"reported cost {total:.4f} USD has reached the cap of {max_cost} USD")
-            part = todo[i:i + chunk]
-            # guess: each request body is a whole chat completion body, `model` included
-            batch_id = submit(base, model, [(it["id"], run.request_body(it, model, cfg, extra)) for it in part], provider, api_key)
-            sent[batch_id] = [it["id"] for it in part]
-            run.append(state, {"batch": batch_id, "items": sent[batch_id]})
-            collect(batch_id)
+            if max_cost is None or not flying:
+                if max_cost is not None and total >= max_cost:
+                    raise run.Stop(f"reported cost {total:.4f} USD has reached the cap of {max_cost} USD")
+                return True
+            costed = [b for b in closed if closed[b] is not None and b in sent]
+            n = sum(len(sent[b]) for b in costed)
+            if not n:
+                return False  # the first batch goes alone: nothing is known about the cost yet
+            mean = sum(closed[b] for b in costed) / n
+            return total + 2 * mean * (sum(len(sent[b]) for b in flying) + len(parts[0])) <= max_cost
+
+        while flying or parts:
+            while parts and may_submit():
+                part = parts.pop(0)
+                # each request body is a whole chat completion body, `model` included
+                batch_id = submit(base, model, [(it["id"], run.request_body(it, model, cfg, extra)) for it in part], provider, api_key)
+                sent[batch_id] = [it["id"] for it in part]
+                run.append(state, {"batch": batch_id, "items": sent[batch_id]})
+                flying.append(batch_id)
+            done = [(b, info) for b in list(flying) if (info := ended(b))]
+            for batch_id, info in done:
+                flying.remove(batch_id)
+                collect(batch_id, info)
+            if not done:
+                sleep(poll)
     except (run.Stop, run.ApiError) as e:
         print(f"stopping: {e}; run again to resume", file=sys.stderr)
     print(f"{len(closed)} of {len(sent)} batches collected; reported cost so far {run.spent(out, closed):.4f} USD", file=sys.stderr)
