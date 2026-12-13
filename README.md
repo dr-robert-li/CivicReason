@@ -58,10 +58,13 @@ data, not code. It names no real country, people, person or event, and every nam
 
 Every scenario opens with a paragraph that says what is at stake, how it came about and why it is hard. Each
 party then has a line with its role, what it wants and what it fears, and each lever a line saying what it does
-and, in the question types where levers move the parties' positions, whom it helps and whom it hurts in this
-instance. The phrases come from the archetype table and never say who gains;
-every sentence that names a direction is written from the drawn numbers and checked against them by the tests.
-The figures are the only facts: the words set the scene and never carry an answer.
+and, in the question types where levers move the parties' positions, whom it helps and whom it hurts. The
+archetype table gives every lever a usual direction for every role, and a scenario takes the sign of each
+effect from it, so a lever described as aid for the towns raises the towns' position. One effect in six runs
+the other way and says why ("Here it hurts Velo, because it is paid for by a levy on Velo"), so a model has to
+read the stated effects and cannot answer from what it expects. Sizes, costs, joint effects and limits are
+drawn, and the tests check that answering from the words alone scores no better than a random answer. The
+figures are the only facts.
 
 Levels 1 to 3 are small (2 to 6 parties). Levels 4 and 5 are large in every question type: at level 5 a
 scenario has up to 14 parties, 7 levers, 14 listed groups, 18 states of the world or 24 rounds, and its prompt
@@ -173,7 +176,7 @@ python -m civicreason.score --baselines
 
 This prints what answering without reasoning scores on every Dilemmas question type and level: doing nothing,
 answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
-model's Dilemmas scores against these. Over 50 seeds they average 1.4, 1.9 and 4.5 out of 100. The tests
+model's Dilemmas scores against these. Over 50 seeds they average 1.3, 2.0 and 4.6 out of 100. The tests
 keep doing nothing at or below about 10 on every cell, a random answer at or below about 10 on every question,
 and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios are generated so
 that it stops short of a full answer.

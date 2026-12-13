@@ -138,21 +138,58 @@ what is at stake, how it came about and why it is hard; what each role wants and
 does. A scenario opens with a situation paragraph built from them (about 80 to 200 words, longer at the higher
 levels), then lists every party on a line of its own with its role and its stake, and gives every lever its
 description. The wording is chosen from a random stream of its own, so the same seed draws the same numbers
-whatever the words. Two rules keep the words from carrying an answer:
+whatever the words.
 
-- A phrase in the table never says who gains or loses. It says what a party wants or what a lever is.
-- Every sentence that names a direction is written by the engine from the drawn numbers: whom a lever helps and
-  whom it hurts ("As drafted here it helps ...; it hurts ..."), which lever alone does most for a party and which
-  most against it, a bloc's first and last choice, what a breakdown brings a side. The tests check each such
-  sentence against the sign of the stated figure.
+The words and the figures agree by construction, and the words still carry no answer:
+
+- Usual directions. Under each archetype the table gives every lever, the three spare levers included, the
+  roles it usually helps and the roles it usually hurts; a role in neither list is left alone and the lever
+  never moves it. Every lever usually helps some role and usually hurts some role, so no lever is free. A
+  scenario draws which of those roles a lever touches and by how much; the sign of each effect is the table's.
+  A lever described as aid for the towns raises the towns' position.
+- Reversed effects. A model should read the stated model and not answer from what it expects of a lever, so in
+  every scenario one in six of the described lever-party effects, to the nearest whole number and never fewer
+  than one, runs against the usual direction. Each is stated in a sentence of its own with its reason: "Here it
+  hurts Velo, because it is paid for by a levy on Velo." The reasons are eight stock phrases that fit any
+  archetype. For an effect that hurts: it is paid for by a levy on the party, it arrives too late for it, it
+  comes with conditions the party cannot meet, it draws activity away from it. For one that helps: the party is
+  exempted and its rivals are not, it is paid in full for what it gives up and more, a heavier burden it carried
+  before is lifted, it supplies what the lever calls for. Over 50 seeds the share is 17 to 18 percent of the
+  described effects at levels 2 to 5 and 22 percent at level 1, where a scenario has few effects and the one
+  that is required weighs more.
+- Mirrored archetypes. The two exchanged sides have no usual direction: the scenario is asked twice with the
+  sides exchanged, so every lever has to be able to favour either. Their effects are drawn and stated as part of
+  the draft ("As drafted here it helps ...; it hurts ..."). The other roles of a mirrored archetype follow the
+  table.
+- Sizes, costs, joint effects, limits and budgets are drawn and stated in figures only. The other sentences that
+  name a direction are written from the figures: which lever alone does most for a party and which most against
+  it, what a breakdown brings a side.
+- The tests check every described effect against the sign of the stated figure at every setting, every plain
+  description against the table, every reversed one against its reason, and the number of reversed ones.
 
 The sentence on whom a lever helps and hurts is printed in the six question types where levers move the
-parties' positions (`tradeoff`, `knot`, `impossible`, `principles`, `stability`, `credibility`); `agenda` prints
-whose first and last choice each option is. In the other six a lever is a policy, measure, scheme or the matter
-of a standoff: it gets its description, and what it does is the rule or figure stated beside it.
+parties' positions (`tradeoff`, `knot`, `impossible`, `principles`, `stability`, `credibility`). `agenda` prints
+whose first and last choice each option is, and follows the same rule for those two ends of a ranking: a bloc
+does not put first an option that usually hurts its role, or last one that usually helps it, except for one
+end in six, which carries its reason ("Velo puts it last because here it is paid for by a levy on Velo"). At
+level 1 an `agenda` scenario may have no such end: three blocs whose rankings run in a circle seldom leave room
+for exactly one. In the other six question types a lever is a policy, measure, scheme or the matter of a
+standoff: it gets its description, and what it does is the rule or figure stated beside it.
 
-So a lever's description can read as meant for one party while the figures of the instance favour another; the
-figures are the facts, and the opening paragraph says so.
+The words alone do not give an answer. A baseline that reads only which party each lever is said to help or
+hurt (in `agenda`, each bloc's first choice) and no figure, and answers by the obvious rule, scores at most
+7 out of 100 on any question over 50 seeds, and the tests hold it to the bound on a random answer. The rules: every lever
+that helps more parties than it hurts, at its top setting (`tradeoff`, `impossible`); the reform with every
+lever that helps more veto holders than it hurts, and no payments (`knot`); each party moves its lever if the
+lever helps it, with or without a device (`credibility`); the party the settlement's levers hurt most walks
+away, and every party they hurt gets a unit (`stability`); the option most blocs put first wins and every
+other bloc could gain (`agenda`). `principles` has no such baseline: each of its answers needs a figure. Three
+question types are drawn so that sizes, seats and joint effects decide and the directions do not. In `knot` a
+draw in which the trade the words point to would work with the right payments is used one time in twenty. In
+`credibility` every level has joint effects, and each falls on a party that sets one of its two levers and
+outweighs what that lever alone does to it, so what a party does depends on what the others do; a draw in which
+the package the words point to is what results is used one time in two hundred, one in which it is the agreed
+package one time in ten, and a device that would bring it about is offered three times in a hundred. In `agenda` half the draws in which the first choices alone give away who could gain are not used.
 
 The 15 themes are political economy, generations, environment, technology, globalisation, society and
 governance, global commons, health and life-and-death allocation, conflict and security, state capacity,
@@ -229,9 +266,9 @@ of answering without reasoning score. `do_nothing` answers in the right form wit
 `random` answers in the right form at random; where a choice is asked for (`tradeoff`, `stability`) it is a
 random choice that is admissible. `greedy` takes the best-looking single step until none helps, and exists where
 a choice is asked for (`tradeoff`, `knot`, `impossible`, `stability`). Over 50 seeds the means over all cells are
-1.4 (do nothing), 1.9 (random) and 4.5 (greedy, over its 20 cells). The highest cells are 8 for do
-nothing (`overtime` level 2), 7 for random (`tradeoff` level 3) and, for greedy, 4 on `tradeoff` and `stability`
-(`tradeoff` level 2) and 20 overall (`impossible` level 1). The tests hold these down over 50 seeds per cell: do nothing at
+1.3 (do nothing), 2.0 (random) and 4.6 (greedy, over its 20 cells). The highest cells are 8 for do
+nothing (`overtime` level 2), 8 for random (`tradeoff` level 3) and, for greedy, 4 on `tradeoff` and `stability`
+(`tradeoff` level 1) and 22 overall (`impossible` level 1). The tests hold these down over 50 seeds per cell: do nothing at
 most about 10 on any cell, random at most about 10 on any single question (20 draws per question), greedy at
 most 20 on `tradeoff` and `stability`. On `knot` and `impossible` greedy is not bounded: there it is a search for
 any route or any conflicting set, and where it finds one it has done the work the question asks for.
@@ -397,9 +434,13 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   structure (more parties, levers, joint effects, rounds, options) with the target of 25 to 35 for the strongest
   current models at level 5; whether they meet it is not known until the pilot. The weight of each tier in the
   headline is undecided.
-- The description of a lever and the stake of a party are general phrases for the archetype, and the effects are
-  drawn afresh per seed. In an instance a lever can hurt the party its description seems meant for. The text
-  says which way every effect goes, and the figures decide.
+- In a mirrored archetype the two exchanged sides have no usual direction, so there a lever's description can
+  still read as meant for one side while the figures favour the other; the text marks those effects "As drafted
+  here". In `overtime` and `incentives` the rule attached to a measure or scheme is drawn per seed and is not
+  tied to its description; it is introduced with the same words.
+- The usual directions in the archetype table were written by reading each lever's description against each
+  role's stake. Where a description only says that a lever "sets" something, the direction is that of setting
+  it higher or stricter. They have not been reviewed by a second reader.
 - A provider that returns its block as ordinary text cannot be told from a model's reply and counts as
   `no_answer` without a cause label. The no-answer rate is not a refusal rate.
 - A `FINAL:` line that is not valid JSON counts as no answer, so a correct answer in a broken format is reported
