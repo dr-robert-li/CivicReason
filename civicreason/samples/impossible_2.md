@@ -5,19 +5,24 @@ Tier: dilemmas. Theme: state_capacity. Archetype: The informal economy. Generate
 ## Scenario
 
 ```
-Bratroupy is a commonwealth. Before it: the informal economy. Enforcing the rules destroys the poorest livelihoods; tolerating breach undercuts those who comply.
+Bratroupy is a commonwealth. Before it: the informal economy. At stake is the place of unlicensed trade in a city where many depend on it. Licensed shops that pay rent and tax complain of being undercut from the pavement in front of their own doors. Enforcing the rules destroys the poorest livelihoods; tolerating breach undercuts those who comply. Enforcing the rules takes the living of people who have no other, and ignoring them punishes everyone who obeys. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Fidrei (street traders); Zisy (licensed shops); Pogyrk (inspectors); Tybex (treasury).
+The parties (each is called by its name from here on):
+- Fidrei (street traders): wants to earn its living without being chased; fears losing its goods and its pitch in a sweep. Alone and at its top setting, C does most for it; no lever alone sets it back.
+- Zisy (licensed shops): aims to compete with rivals who bear the same costs; dreads being the only one that pays. Alone and at their top settings, A does most for it and C most against it.
+- Pogyrk (inspectors): hopes to have rules that it is able to enforce; worries about being ordered to do the impossible or the cruel. Alone and at its top setting, B does most for it; no lever alone sets it back.
+- Tybex (treasury): aims to bring more trade into the tax net; dreads spending more on collection than it gathers. Alone and at its top setting, A does most against it; no lever alone helps it.
+
 A party's position is a number of pubrourk; higher is better for that party. Present positions: Fidrei 8, Zisy 12, Pogyrk 14, Tybex 9.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are and costs nothing.
-A. Licence fee.
+A. Licence fee: sets what a trader pays for permission to trade. As drafted here it works for Zisy; it works against Tybex.
    Setting 1 (cost 2): Zisy +1, Tybex −3.
    Setting 2 (cost 3): Zisy +3, Tybex −7.
-B. Enforcement sweeps.
+B. Enforcement sweeps: operations that clear unlicensed trading. As drafted here it works for Pogyrk; it works against Tybex.
    Setting 1 (cost 2): Pogyrk +4, Tybex −3.
    Setting 2 (cost 3): Pogyrk +7, Tybex −7.
-C. Amnesty.
+C. Amnesty: lets those who register escape penalties for the past. As drafted here it works for Fidrei; it works against Zisy.
    Setting 1 (cost 1): Fidrei +1, Zisy −3.
    Setting 2 (cost 3): Fidrei +2, Zisy −5.
 

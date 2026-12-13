@@ -5,19 +5,23 @@ Tier: dilemmas. Theme: globalisation. Archetype: A tax haven undercutting neighb
 ## Scenario
 
 ```
-Zedesteir is a republic. Before it: a tax haven undercutting neighbours. One jurisdiction gains by wearing away the others' revenue base.
+Zedesteir is a republic. Before it: a tax haven undercutting neighbours. What is at stake is whether one small jurisdiction may live by drawing away the tax revenue of those around it. The neighbours tolerated it while the sums were small, and the sums are no longer small. One jurisdiction gains by wearing away the others' revenue base. None of the parties is acting in bad faith, and each of them has been told more than once to give way. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Fygre (haven); Rubren (neighbours); Zoutix (mobile firms).
+The parties (each is called by its name from here on):
+- Fygre (haven): aims to keep the one advantage it has; dreads being forced back into poverty by richer neighbours. Alone and at its top setting, B does most for it; no lever alone sets it back.
+- Rubren (neighbours): wants to tax the business that is done on its ground; fears a base that drains away year by year. Alone and at its top setting, A does most for it; no lever alone sets it back.
+- Zoutix (mobile firms): hopes to go on paying as little as the law allows; worries about rules that change after it has arranged its affairs. Alone and at its top setting, C does most against it; no lever alone helps it.
+
 A party's position is a number of retreil; higher is better for that party. Present positions: Fygre 13, Rubren 12, Zoutix 9.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are.
-A. Minimum rate.
+A. Minimum rate: a lowest tax rate that every member must apply. As drafted here it favours Fygre, Rubren; it harms Zoutix.
    Setting 1: Fygre +1, Rubren +4, Zoutix −2.
    Setting 2: Fygre +2, Rubren +6, Zoutix −5.
-B. Withholding levy.
+B. Withholding levy: a charge on payments sent to the low-tax jurisdiction. As drafted here it favours Fygre, Rubren; it harms Zoutix.
    Setting 1: Fygre +2, Rubren +3, Zoutix −2.
    Setting 2: Fygre +3, Rubren +4, Zoutix −5.
-C. Blacklist.
+C. Blacklist: a public list of jurisdictions that face penalties. As drafted here it favours Rubren; it harms Zoutix.
    Setting 1: Rubren +2, Zoutix −3.
    Setting 2: Rubren +2, Zoutix −6.
 

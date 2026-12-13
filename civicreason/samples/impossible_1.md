@@ -5,16 +5,20 @@ Tier: dilemmas. Theme: conflict. Archetype: Power sharing that freezes the confl
 ## Scenario (copy a)
 
 ```
-Havibex is a town. Before it: power sharing that freezes the conflict. Guaranteed shares end the fighting and fix the wartime leaders in place.
+Havibex is a town. Before it: power sharing that freezes the conflict. What is at stake is how offices and vetoes are divided among communities that fought each other, and for how long. A generation has grown up under the arrangement, and parties that appeal across the lines find that the rules leave no room for them. Guaranteed shares end the fighting and fix the wartime leaders in place. Positions have hardened with each round of argument, and nobody expects the question to settle itself. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Drinound (first community); Prekor (second community); Fybux (third community).
+The parties (each is called by its name from here on):
+- Drinound (first community): wants to keep the guarantees that ended the war; fears being outvoted once they go. Alone and at its top setting, A does most against it; no lever alone helps it.
+- Prekor (second community): aims to keep the guarantees that ended the war; dreads being outvoted once they go. Alone and at their top settings, B does most for it and A most against it.
+- Fybux (third community): hopes to have a real share and not a token one; worries about being squeezed between the two larger ones. Alone and at their top settings, A does most for it and B most against it.
+
 A party's position is a number of rapryrk; higher is better for that party. Present positions: Drinound 10, Prekor 12, Fybux 13.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are and costs nothing.
-A. Reserved seats.
+A. Reserved seats: seats set aside for each community. As drafted here it helps Fybux; it hurts Drinound, Prekor.
    Setting 1 (cost 3): Drinound −3, Prekor −2, Fybux +2.
    Setting 2 (cost 6): Drinound −5, Prekor −3, Fybux +2.
-B. Mutual veto.
+B. Mutual veto: lets each community block decisions that touch it. As drafted here it helps Prekor; it hurts Fybux.
    Setting 1 (cost 1): Prekor +2, Fybux −2.
    Setting 2 (cost 3): Prekor +3, Fybux −4.
 
@@ -46,16 +50,20 @@ Computed answer: `FINAL: {"a": 3, "b": 2}`
 ## Scenario (copy b)
 
 ```
-Havibex is a town. Before it: power sharing that freezes the conflict. Guaranteed shares end the fighting and fix the wartime leaders in place.
+Havibex is a town. Before it: power sharing that freezes the conflict. What is at stake is how offices and vetoes are divided among communities that fought each other, and for how long. A generation has grown up under the arrangement, and parties that appeal across the lines find that the rules leave no room for them. Guaranteed shares end the fighting and fix the wartime leaders in place. Positions have hardened with each round of argument, and nobody expects the question to settle itself. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Prekor (second community); Drinound (first community); Fybux (third community).
+The parties (each is called by its name from here on):
+- Prekor (second community): aims to keep the guarantees that ended the war; dreads being outvoted once they go. Alone and at its top setting, A does most against it; no lever alone helps it.
+- Drinound (first community): wants to keep the guarantees that ended the war; fears being outvoted once they go. Alone and at their top settings, B does most for it and A most against it.
+- Fybux (third community): hopes to have a real share and not a token one; worries about being squeezed between the two larger ones. Alone and at their top settings, A does most for it and B most against it.
+
 A party's position is a number of rapryrk; higher is better for that party. Present positions: Prekor 10, Drinound 12, Fybux 13.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are and costs nothing.
-A. Reserved seats.
+A. Reserved seats: seats set aside for each community. As drafted here it helps Fybux; it hurts Prekor, Drinound.
    Setting 1 (cost 3): Prekor −3, Drinound −2, Fybux +2.
    Setting 2 (cost 6): Prekor −5, Drinound −3, Fybux +2.
-B. Mutual veto.
+B. Mutual veto: lets each community block decisions that touch it. As drafted here it helps Drinound; it hurts Fybux.
    Setting 1 (cost 1): Drinound +2, Fybux −2.
    Setting 2 (cost 3): Drinound +3, Fybux −4.
 

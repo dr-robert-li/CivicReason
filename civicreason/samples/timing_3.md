@@ -5,14 +5,16 @@ Tier: dilemmas. Theme: generations. Archetype: Education funded now for distant 
 ## Scenario
 
 ```
-Traefibal is a town. Before it: education funded now for distant benefit. The cost falls today, and the return arrives decades later to someone else.
+Traefibal is a town. Before it: education funded now for distant benefit. What is at stake is how much is spent on schooling today, by whom, for a return that comes decades later to others. School rolls and costs rose together, the old levy no longer covers them, and the last settlement on teachers' pay has run out. The cost falls today, and the return arrives decades later to someone else. The bill arrives at once and the payoff arrives when today's taxpayers have retired and today's office-holders are gone. The matter has been argued over for a long time, and every party knows the others' case by heart. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Dreilun (parents); Taegon (childless taxpayers).
+The parties (each is called by its name from here on):
+- Dreilun (parents): wants to see its children well taught; fears paying more and seeing no change in the classroom.
+- Taegon (childless taxpayers): aims to pay only its fair share; dreads a levy for a service it does not use.
 
 Traefibal must settle on exactly one of these measures:
-A. School levy.
-B. Teacher pay.
-C. Class size rule.
+A. School levy: a tax earmarked for schools.
+B. Teacher pay: sets what teachers are paid.
+C. Class size rule: a limit on pupils for each teacher.
 
 What a measure yields, in kreigryr, depends on which state of the world is the true one. Each state has a weight; the weights add up to 10.
 - S1 (weight 2): A yields 17, B yields 15, C yields 16.
@@ -41,8 +43,8 @@ Computed answer: `FINAL: {"now": 152, "wait_1": 148, "wait_2": 110, "flexible": 
 ## Question 2
 
 ```
-Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible (the sum being each state's result times its weight, added up)? (b) Judge each option instead by its lowest result over the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?
-End with a last line in exactly this form: FINAL: {"weighted": "<option>", "lowest": ["<option>", <integer>]}
+Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible (the sum being each state's result times its weight, added up), and what is that sum? (b) Judge each option instead by its lowest result over the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?
+End with a last line in exactly this form: FINAL: {"weighted": ["<option>", <integer>], "lowest": ["<option>", <integer>]}
 ```
 
-Computed answer: `FINAL: {"weighted": "flexible", "lowest": ["flexible", 14]}`
+Computed answer: `FINAL: {"weighted": ["flexible", 162], "lowest": ["flexible", 14]}`

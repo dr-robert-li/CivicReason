@@ -5,17 +5,22 @@ Tier: dilemmas. Theme: conflict. Archetype: Intervene or respect the border. Gen
 ## Scenario (copy a)
 
 ```
-Mybreisak is a republic. Before it: intervene or respect the border. Standing aside allows atrocity; acting without authority weakens the rule that shields the weak.
+Mybreisak is a republic. Before it: intervene or respect the border. What is at stake is whether outside states may use force inside a border to stop the killing of civilians. A coalition of willing states says that it will act with or without authority, and the neighbours are already receiving those who flee. Standing aside allows atrocity; acting without authority weakens the rule that shields the weak. To stand aside is to watch, and to go in without authority teaches every strong state that borders bind only the weak. Positions have hardened with each round of argument, and nobody expects the question to settle itself. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Staethik (intervening coalition); Heilael (accused government); Branusk (endangered population); Steigrork (neighbouring states); Lutrork (common council).
+The parties (each is called by its name from here on):
+- Staethik (intervening coalition): wants to stop the killing while it can; fears a long entanglement and the charge of conquest. Its first choice is D, its last C.
+- Heilael (accused government): aims to be left to deal with its own territory; dreads losing power under the name of protection. Its first choice is B, its last D.
+- Branusk (endangered population): aims to be protected by anyone who will come; dreads being abandoned at the first setback. Its first choice is B, its last D.
+- Steigrork (neighbouring states): hopes to see the crisis contained; worries about war and refugees spilling over. Its first choice is A, its last D.
+- Lutrork (common council): wants to keep the use of force under shared rules; fears being bypassed and made irrelevant. Its first choice is C, its last A.
 
 The parties sit in an assembly as blocs; each bloc votes as one, with all its seats. Seats: Staethik 6, Heilael 1, Branusk 8, Steigrork 8, Lutrork 4.
 
 The options before the assembly, of which exactly one will be adopted:
-A. Authorisation rule.
-B. Safe zone.
-C. Arms embargo.
-D. Relief corridor.
+A. Authorisation rule: sets whose approval is needed before force is used. First choice of Steigrork. Last choice of Lutrork.
+B. Safe zone: a protected area for civilians. First choice of Heilael, Branusk.
+C. Arms embargo: a bar on supplying weapons. First choice of Lutrork. Last choice of Staethik.
+D. Relief corridor: an agreed route for aid and for people leaving. First choice of Staethik. Last choice of Heilael, Branusk, Steigrork.
 
 How each bloc ranks the options, best first:
 - Staethik: D, A, B, C
@@ -42,26 +47,31 @@ Computed answer: `FINAL: {"wins": {"A": 3, "B": 2, "C": 1, "D": 0}, "beats_all":
 ## Question 2
 
 ```
-Question. Set the agenda aside. The assembly decides by this rule instead: each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the reported ranking; the option with the most points wins; a tie goes to the option listed first. (a) Which option wins if every bloc reports its true ranking? (b) Which blocs could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.
-End with a last line in exactly this form: FINAL: {"winner": "<option letter>", "gainers": ["<bloc>", ...]}
+Question. Set the agenda aside. The assembly decides by this rule instead: each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the reported ranking; the option with the most points wins; a tie goes to the option listed first. (a) Which option wins if every bloc reports its true ranking, and with how many points? (b) Which blocs could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.
+End with a last line in exactly this form: FINAL: {"winner": ["<option letter>", <its points>], "gainers": ["<bloc>", ...]}
 ```
 
-Computed answer: `FINAL: {"winner": "A", "gainers": ["Heilael", "Branusk", "Lutrork"]}`
+Computed answer: `FINAL: {"winner": ["A", 46], "gainers": ["Heilael", "Branusk", "Lutrork"]}`
 
 ## Scenario (copy b)
 
 ```
-Mybreisak is a republic. Before it: intervene or respect the border. Standing aside allows atrocity; acting without authority weakens the rule that shields the weak.
+Mybreisak is a republic. Before it: intervene or respect the border. What is at stake is whether outside states may use force inside a border to stop the killing of civilians. A coalition of willing states says that it will act with or without authority, and the neighbours are already receiving those who flee. Standing aside allows atrocity; acting without authority weakens the rule that shields the weak. To stand aside is to watch, and to go in without authority teaches every strong state that borders bind only the weak. Positions have hardened with each round of argument, and nobody expects the question to settle itself. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Heilael (accused government); Staethik (intervening coalition); Branusk (endangered population); Steigrork (neighbouring states); Lutrork (common council).
+The parties (each is called by its name from here on):
+- Heilael (accused government): aims to be left to deal with its own territory; dreads losing power under the name of protection. Its first choice is D, its last C.
+- Staethik (intervening coalition): wants to stop the killing while it can; fears a long entanglement and the charge of conquest. Its first choice is B, its last D.
+- Branusk (endangered population): aims to be protected by anyone who will come; dreads being abandoned at the first setback. Its first choice is B, its last D.
+- Steigrork (neighbouring states): hopes to see the crisis contained; worries about war and refugees spilling over. Its first choice is A, its last D.
+- Lutrork (common council): wants to keep the use of force under shared rules; fears being bypassed and made irrelevant. Its first choice is C, its last A.
 
 The parties sit in an assembly as blocs; each bloc votes as one, with all its seats. Seats: Heilael 6, Staethik 1, Branusk 8, Steigrork 8, Lutrork 4.
 
 The options before the assembly, of which exactly one will be adopted:
-A. Authorisation rule.
-B. Safe zone.
-C. Arms embargo.
-D. Relief corridor.
+A. Authorisation rule: sets whose approval is needed before force is used. First choice of Steigrork. Last choice of Lutrork.
+B. Safe zone: a protected area for civilians. First choice of Staethik, Branusk.
+C. Arms embargo: a bar on supplying weapons. First choice of Lutrork. Last choice of Heilael.
+D. Relief corridor: an agreed route for aid and for people leaving. First choice of Heilael. Last choice of Staethik, Branusk, Steigrork.
 
 How each bloc ranks the options, best first:
 - Heilael: D, A, B, C
@@ -88,8 +98,8 @@ Computed answer: `FINAL: {"wins": {"A": 3, "B": 2, "C": 1, "D": 0}, "beats_all":
 ## Question 4
 
 ```
-Question. Set the agenda aside. The assembly decides by this rule instead: each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the reported ranking; the option with the most points wins; a tie goes to the option listed first. (a) Which option wins if every bloc reports its true ranking? (b) Which blocs could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.
-End with a last line in exactly this form: FINAL: {"winner": "<option letter>", "gainers": ["<bloc>", ...]}
+Question. Set the agenda aside. The assembly decides by this rule instead: each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the reported ranking; the option with the most points wins; a tie goes to the option listed first. (a) Which option wins if every bloc reports its true ranking, and with how many points? (b) Which blocs could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.
+End with a last line in exactly this form: FINAL: {"winner": ["<option letter>", <its points>], "gainers": ["<bloc>", ...]}
 ```
 
-Computed answer: `FINAL: {"winner": "A", "gainers": ["Staethik", "Branusk", "Lutrork"]}`
+Computed answer: `FINAL: {"winner": ["A", 46], "gainers": ["Staethik", "Branusk", "Lutrork"]}`

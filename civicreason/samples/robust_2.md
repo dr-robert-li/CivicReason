@@ -5,9 +5,13 @@ Tier: dilemmas. Theme: commons. Archetype: Rising and established powers each re
 ## Scenario
 
 ```
-Broufamer is a compact of realms. Before it: rising and established powers each reading defence as threat. A move made for defence leaves the other side less secure.
+Broufamer is a compact of realms. Before it: rising and established powers each reading defence as threat. What is at stake is whether two powers can stop measures taken for safety from being read as preparations to attack. The rising power built forces to match its new weight, the established one answered by reinforcing its own, and each quotes the other's build-up as its reason. A move made for defence leaves the other side less secure. Each side knows its own intentions and can only guess at the other's, and guns bought for defence look the same as guns bought for attack. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Groubreind (established power); Brotraek (rising power); Veivus (states in between); Moufin (arms makers).
+The parties (each is called by its name from here on):
+- Groubreind (established power): wants to keep the order it built and leads; fears being displaced by slow and deniable steps.
+- Brotraek (rising power): wants to have a place that matches its weight; fears being hemmed in before it gets there.
+- Veivus (states in between): aims to stay out of a contest it cannot win; dreads being made the ground it is fought on.
+- Moufin (arms makers): aims to have steady orders; dreads limits that close its lines.
 
 The polity must adopt one plan. A plan's result is a number of grothux for the polity as a whole; higher is better.
 
@@ -16,10 +20,10 @@ What is not known is how Moufin will react.
 Each reaction is one state of the world, with that weight.
 
 Measures. A measure is worth its fixed amount plus the amount stated for each reaction that occurs.
-A. Force limit: fixed −1; +1 if Moufin goes along, −3 if Moufin resists, −6 if Moufin pulls out.
-B. Notice of exercises: fixed +3; −5 if Moufin goes along, −1 if Moufin resists, +7 if Moufin pulls out.
-C. Buffer zone: fixed −2; +5 if Moufin goes along, +3 if Moufin resists, +2 if Moufin pulls out.
-D. Direct line: fixed −2; −6 if Moufin goes along, −5 if Moufin resists, +7 if Moufin pulls out.
+A. Force limit: a ceiling on forces in an agreed area. Fixed −1; +1 if Moufin goes along, −3 if Moufin resists, −6 if Moufin pulls out.
+B. Notice of exercises: a duty to announce manoeuvres in advance. Fixed +3; −5 if Moufin goes along, −1 if Moufin resists, +7 if Moufin pulls out.
+C. Buffer zone: an area that both sides keep clear of forces. Fixed −2; +5 if Moufin goes along, +3 if Moufin resists, +2 if Moufin pulls out.
+D. Direct line: a permanent channel between the two commands. Fixed −2; −6 if Moufin goes along, −5 if Moufin resists, +7 if Moufin pulls out.
 
 Joint effects, for a plan that contains both measures:
 - A with B: −5 if Moufin resists.

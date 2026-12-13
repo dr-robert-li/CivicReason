@@ -5,19 +5,26 @@ Tier: dilemmas. Theme: information. Archetype: Privacy against the public value 
 ## Scenario
 
 ```
-Brikyhy is a town. Before it: privacy against the public value of data. The benefit is shared and grows with completeness; the risk falls on individuals and cannot be undone.
+Brikyhy is a town. Before it: privacy against the public value of data. What is at stake is how far personal records may be pooled and used for research and services that benefit everyone. A breach at a service provider last year showed just as clearly what the same records reveal about individuals. The benefit is shared and grows with completeness; the risk falls on individuals and cannot be undone. The registry is useful only if nearly everyone is in it, and each person who is in it carries a risk that cannot be taken back once the data is out. None of the parties is acting in bad faith, and each of them has been told more than once to give way. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Moukoun (data subjects); Teirok (researchers); Prifesk (service providers); Keidak (data office); Porusk (insurers); Pythex (data subjects).
+The parties (each is called by its name from here on):
+- Moukoun (data subjects): aims to keep control of what is known about it; dreads exposure that cannot be undone. No lever alone moves it.
+- Teirok (researchers): aims to have complete data to learn from; dreads rules that leave gaps where the answers are. Alone and at its top setting, A does most for it; no lever alone sets it back.
+- Prifesk (service providers): wants to use what it holds to improve its service; fears liability for every leak. Alone and at its top setting, C does most against it; no lever alone helps it.
+- Keidak (data office): aims to set rules that people can trust; dreads a breach that discredits the whole scheme. No lever alone moves it.
+- Porusk (insurers): wants to price risk on better information; fears being barred from knowing what others know. Alone and at their top settings, C does most for it and B most against it.
+- Pythex (data subjects): hopes to keep control of what is known about it; worries about exposure that cannot be undone. Alone and at its top setting, B does most for it; no lever alone sets it back.
+
 A party's position is a number of mougreirk; higher is better for that party. Present positions: Moukoun 13, Teirok 13, Prifesk 10, Keidak 9, Porusk 14, Pythex 6.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are and costs nothing.
-A. Consent rule.
+A. Consent rule: sets when a person's agreement is needed before their records are used. As drafted here it helps Teirok, Pythex; it hurts Porusk.
    Setting 1 (cost 1): Teirok +2, Porusk −2, Pythex +2.
    Setting 2 (cost 2): Teirok +4, Porusk −2, Pythex +4.
-B. Pooled registry.
+B. Pooled registry: brings records from many sources into one store. As drafted here it helps Teirok, Pythex; it hurts Porusk.
    Setting 1 (cost 2): Teirok +2, Porusk −3, Pythex +2.
    Setting 2 (cost 5): Teirok +4, Porusk −4, Pythex +5.
-C. Anonymisation standard.
+C. Anonymisation standard: sets how thoroughly identities must be removed. As drafted here it helps Teirok, Porusk; it hurts Prifesk.
    Setting 1 (cost 1): Teirok +1, Prifesk −3, Porusk +1.
    Setting 2 (cost 3): Teirok +3, Prifesk −7, Porusk +2.
 

@@ -5,11 +5,14 @@ Tier: dilemmas. Theme: society. Archetype: Secession: who decides membership. Ge
 ## Scenario (copy a)
 
 ```
-Muzeidus is a concert of blocs. Before it: secession: who decides membership. There is no neutral answer to who the voters are, and some people are stranded either way.
+Muzeidus is a concert of blocs. Before it: secession: who decides membership. What is at stake is whether a region may leave, who has a vote on it, and what happens to those who would rather stay. A movement for leaving won the region's last election, and the remainder answered that the matter concerns everyone. There is no neutral answer to who the voters are, and some people are stranded either way. Whether the voters are the region or the whole polity decides the result before a single vote is cast, and no neutral ground exists for choosing between them. None of the parties is acting in bad faith, and each of them has been told more than once to give way. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Droufak (leaving region); Steithouth (remainder); Priskek (minority inside the region).
+The parties (each is called by its name from here on):
+- Droufak (leaving region): aims to decide its own future by its own vote; dreads a rule that lets others hold it in. A breakdown of the standoff would bring it a gain.
+- Steithouth (remainder): aims to have a say in the break-up of what it belongs to; dreads losing territory, assets and neighbours by a vote it had no part in. A breakdown of the standoff would bring it a loss.
+- Priskek (minority inside the region): hopes to stay within the polity it identifies with; worries about being carried out against its will. A breakdown of the standoff would bring it a loss.
 
-The sides are in a standoff over vote threshold. It runs for at most 6 rounds. The sides take turns to move, in the order Droufak, Steithouth, Priskek, and then round again: Droufak moves in rounds 1, 4; Steithouth moves in rounds 2, 5; Priskek moves in rounds 3, 6.
+The sides are in a standoff over vote threshold (sets the share of votes needed for the decision to count). It runs for at most 6 rounds. The sides take turns to move, in the order Droufak, Steithouth, Priskek, and then round again: Droufak moves in rounds 1, 4; Steithouth moves in rounds 2, 5; Priskek moves in rounds 3, 6.
 
 In its round, the side to move either concedes or holds.
 Conceding ends the standoff at once. The side that concedes bears its price of conceding, and every other side receives a gain:
@@ -44,11 +47,14 @@ Computed answer: `FINAL: {"concedes": "Priskek", "round": 3, "ends_with": {"Drou
 ## Scenario (copy b)
 
 ```
-Muzeidus is a concert of blocs. Before it: secession: who decides membership. There is no neutral answer to who the voters are, and some people are stranded either way.
+Muzeidus is a concert of blocs. Before it: secession: who decides membership. What is at stake is whether a region may leave, who has a vote on it, and what happens to those who would rather stay. A movement for leaving won the region's last election, and the remainder answered that the matter concerns everyone. There is no neutral answer to who the voters are, and some people are stranded either way. Whether the voters are the region or the whole polity decides the result before a single vote is cast, and no neutral ground exists for choosing between them. None of the parties is acting in bad faith, and each of them has been told more than once to give way. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Steithouth (remainder); Droufak (leaving region); Priskek (minority inside the region).
+The parties (each is called by its name from here on):
+- Steithouth (remainder): aims to have a say in the break-up of what it belongs to; dreads losing territory, assets and neighbours by a vote it had no part in. A breakdown of the standoff would bring it a gain.
+- Droufak (leaving region): aims to decide its own future by its own vote; dreads a rule that lets others hold it in. A breakdown of the standoff would bring it a loss.
+- Priskek (minority inside the region): hopes to stay within the polity it identifies with; worries about being carried out against its will. A breakdown of the standoff would bring it a loss.
 
-The sides are in a standoff over vote threshold. It runs for at most 6 rounds. The sides take turns to move, in the order Steithouth, Droufak, Priskek, and then round again: Steithouth moves in rounds 1, 4; Droufak moves in rounds 2, 5; Priskek moves in rounds 3, 6.
+The sides are in a standoff over vote threshold (sets the share of votes needed for the decision to count). It runs for at most 6 rounds. The sides take turns to move, in the order Steithouth, Droufak, Priskek, and then round again: Steithouth moves in rounds 1, 4; Droufak moves in rounds 2, 5; Priskek moves in rounds 3, 6.
 
 In its round, the side to move either concedes or holds.
 Conceding ends the standoff at once. The side that concedes bears its price of conceding, and every other side receives a gain:

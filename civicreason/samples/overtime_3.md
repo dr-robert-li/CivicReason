@@ -5,9 +5,12 @@ Tier: dilemmas. Theme: technology. Archetype: Regulate early or regulate late. G
 ## Scenario
 
 ```
-Lifugram is a dominion. Before it: regulate early or regulate late. Early on the harms cannot be known, and later the thing is too entrenched to control.
+Lifugram is a dominion. Before it: regulate early or regulate late. What is at stake is when and how tightly to regulate something new whose harms are not yet known. The product moved from laboratories to ordinary use within a few years, and the first reports of harm are scattered and disputed. Early on the harms cannot be known, and later the thing is too entrenched to control. Rules written now are written in ignorance and may forbid the wrong things; rules written later meet an industry too large to move. None of the parties is acting in bad faith, and each of them has been told more than once to give way. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Krubrar (developers); Thoubryr (early users); Noudraex (exposed bystanders).
+The parties (each is called by its name from here on):
+- Krubrar (developers): aims to have room to try things before rules harden; dreads a licence regime that only the largest can afford.
+- Thoubryr (early users): wants to keep what already helps it; fears losing it to a ban meant for someone else's misuse.
+- Noudraex (exposed bystanders): wants to be protected before harm, not paid after; fears being the evidence that finally proves the risk.
 
 The matter is followed through these quantities, with their values now:
 Q1. the shared reserve: 51
@@ -29,8 +32,8 @@ What happens each round. Every change in a round is worked out from the values a
 
 Policies. Exactly one is in force for all 4 rounds.
 A. Leave things as they are: nothing is added to the rules above.
-B. Licensing: in addition, each round, Q2 falls by 1/4 of Q2; Q3 falls by 1/4 of Q3; Q4 falls by 1/4 of Q4.
-C. Trial zone: in addition, each round, Q1 rises by 1.
+B. Licensing: requires approval before the product may be offered. As drafted here it means that, in addition, each round, Q2 falls by 1/4 of Q2; Q3 falls by 1/4 of Q3; Q4 falls by 1/4 of Q4.
+C. Trial zone: a limited area or group in which looser rules apply. As drafted here it means that, in addition, each round, Q1 rises by 1.
 ```
 
 ## Question 1

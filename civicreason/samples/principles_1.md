@@ -5,16 +5,20 @@ Tier: dilemmas. Theme: rules. Archetype: Banning an anti-democratic party. Gener
 ## Scenario (copy a)
 
 ```
-Veskaefeik is a town. Before it: banning an anti-democratic party. Tolerating a party that would end free elections risks them, and banning it uses the power it is accused of wanting.
+Veskaefeik is a town. Before it: banning an anti-democratic party. What is at stake is whether a party that says it would end free elections may be barred from contesting them. The party grew from the fringe to a tenth of the vote, and its leaders have said plainly what they would do with a majority. Tolerating a party that would end free elections risks them, and banning it uses the power it is accused of wanting. Positions have hardened with each round of argument, and nobody expects the question to settle itself. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Rouhysk (party facing the ban); Soutrath (parties seeking the ban); Troumy (courts).
+The parties (each is called by its name from here on):
+- Rouhysk (party facing the ban): hopes to stand for election like any other; worries about being abolished by its rivals through a court. Alone and at their top settings, B does most for it and A most against it.
+- Soutrath (parties seeking the ban): aims to protect the system before it is too late; dreads being seen to remove a competitor. Alone and at its top setting, A does most for it; no lever alone sets it back.
+- Troumy (courts): wants to apply the clause as it was meant; fears deciding an election from the bench. Alone and at their top settings, A does most for it and B most against it.
+
 A party's position is a number of paseirk; higher is better for that party. Present positions: Rouhysk 11, Soutrath 10, Troumy 11.
 Members: Rouhysk 7, Soutrath 3, Troumy 3.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are.
-A. Ban.
+A. Ban: decides whether the party may contest elections. As drafted here it works for Soutrath, Troumy; it works against Rouhysk.
    Setting 1: Rouhysk −2, Soutrath +2, Troumy +3.
-B. Funding cut-off.
+B. Funding cut-off: withdraws public money from the party. As drafted here it works for Rouhysk, Soutrath; it works against Troumy.
    Setting 1: Rouhysk +2, Soutrath +2, Troumy −3.
 
 Plans on the table. Exactly one is adopted; a lever a plan does not mention stays at 0.
@@ -49,16 +53,20 @@ Computed answer: `FINAL: {"majority": [3, 7], "worst_off": [1, 9], "total": [3, 
 ## Scenario (copy b)
 
 ```
-Veskaefeik is a town. Before it: banning an anti-democratic party. Tolerating a party that would end free elections risks them, and banning it uses the power it is accused of wanting.
+Veskaefeik is a town. Before it: banning an anti-democratic party. What is at stake is whether a party that says it would end free elections may be barred from contesting them. The party grew from the fringe to a tenth of the vote, and its leaders have said plainly what they would do with a majority. Tolerating a party that would end free elections risks them, and banning it uses the power it is accused of wanting. Positions have hardened with each round of argument, and nobody expects the question to settle itself. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Soutrath (parties seeking the ban); Rouhysk (party facing the ban); Troumy (courts).
+The parties (each is called by its name from here on):
+- Soutrath (parties seeking the ban): aims to protect the system before it is too late; dreads being seen to remove a competitor. Alone and at their top settings, B does most for it and A most against it.
+- Rouhysk (party facing the ban): hopes to stand for election like any other; worries about being abolished by its rivals through a court. Alone and at its top setting, A does most for it; no lever alone sets it back.
+- Troumy (courts): wants to apply the clause as it was meant; fears deciding an election from the bench. Alone and at their top settings, A does most for it and B most against it.
+
 A party's position is a number of paseirk; higher is better for that party. Present positions: Soutrath 11, Rouhysk 10, Troumy 11.
 Members: Soutrath 7, Rouhysk 3, Troumy 3.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are.
-A. Ban.
+A. Ban: decides whether the party may contest elections. As drafted here it works for Rouhysk, Troumy; it works against Soutrath.
    Setting 1: Soutrath −2, Rouhysk +2, Troumy +3.
-B. Funding cut-off.
+B. Funding cut-off: withdraws public money from the party. As drafted here it works for Soutrath, Rouhysk; it works against Troumy.
    Setting 1: Soutrath +2, Rouhysk +2, Troumy −3.
 
 Plans on the table. Exactly one is adopted; a lever a plan does not mention stays at 0.

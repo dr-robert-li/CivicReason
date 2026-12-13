@@ -5,16 +5,19 @@ Tier: dilemmas. Theme: commons. Archetype: First come, first served on a new fro
 ## Scenario
 
 ```
-Seilenux is a league of states. Before it: first come, first served on a new frontier. Nobody will invest without a secure claim, and secure claims leave nothing for those who come later.
+Seilenux is a league of states. Before it: first come, first served on a new frontier. At stake is the rule for claims on a frontier that belongs, so far, to nobody. Most states lack the means to go and are told that the old rule of first arrival will apply. Nobody will invest without a secure claim, and secure claims leave nothing for those who come later. The matter has been argued over for a long time, and every party knows the others' case by heart. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Groudith (first claimants); Vuhar (latecomers); Suthun (states without the means to go).
+The parties (each is called by its name from here on):
+- Groudith (first claimants): aims to hold securely what it reached and developed; dreads rules that are rewritten once it has paid the cost. Its first choice is B, its last C.
+- Vuhar (latecomers): aims to find something left when it arrives; dreads a map with every good site already taken. Its first choice is A, its last B.
+- Suthun (states without the means to go): wants to have a share in what is called a common heritage; fears watching it divided among others. Its first choice is C, its last A.
 
 The parties sit in an assembly as blocs; each bloc votes as one, with all its seats. Seats: Groudith 2, Vuhar 6, Suthun 7.
 
 The options before the assembly, of which exactly one will be adopted:
-A. Claim size limit.
-B. Royalty pool.
-C. Reserved areas.
+A. Claim size limit: a ceiling on how much one party may claim. First choice of Vuhar. Last choice of Suthun.
+B. Royalty pool: payments by claimants that are shared among all. First choice of Groudith. Last choice of Vuhar.
+C. Reserved areas: areas held back for those who come later. First choice of Suthun. Last choice of Groudith.
 
 How each bloc ranks the options, best first:
 - Groudith: B, A, C
@@ -39,8 +42,8 @@ Computed answer: `FINAL: {"wins": {"A": 1, "B": 1, "C": 1}, "beats_all": "none",
 ## Question 2
 
 ```
-Question. Set the agenda aside. The assembly decides by this rule instead: each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins; a tie goes to the option listed first. (a) Which option wins if every bloc reports its true ranking? (b) Which blocs could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.
-End with a last line in exactly this form: FINAL: {"winner": "<option letter>", "gainers": ["<bloc>", ...]}
+Question. Set the agenda aside. The assembly decides by this rule instead: each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins; a tie goes to the option listed first. (a) Which option wins if every bloc reports its true ranking, and with how many seats? (b) Which blocs could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.
+End with a last line in exactly this form: FINAL: {"winner": ["<option letter>", <its seats>], "gainers": ["<bloc>", ...]}
 ```
 
-Computed answer: `FINAL: {"winner": "C", "gainers": ["Groudith"]}`
+Computed answer: `FINAL: {"winner": ["C", 7], "gainers": ["Groudith"]}`

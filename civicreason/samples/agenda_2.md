@@ -5,16 +5,20 @@ Tier: dilemmas. Theme: health. Archetype: Long-term care for the very old. Gener
 ## Scenario
 
 ```
-Krotefe is a harbour town. Before it: long-term care for the very old. Whether the cost falls on savings, on a common fund or on unpaid family, someone carries what they could not insure against.
+Krotefe is a harbour town. Before it: long-term care for the very old. What is at stake is who pays for years of care at the end of a long life: the person's savings, the family, or a common fund. People live longer, more of them need help for years and not months, and the old arrangement relied on daughters who are now in paid work. Whether the cost falls on savings, on a common fund or on unpaid family, someone carries what they could not insure against. Whatever the fund does not pay falls on families, and within families on whoever is nearest and least able to refuse. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Kraprae (very old residents); Muzux (family carers); Doudi (taxpayers); Draebrou (care workers).
+The parties (each is called by its name from here on):
+- Kraprae (very old residents): aims to be cared for without losing everything it saved; dreads being a burden on its children. Its first choice is A, its last C.
+- Muzux (family carers): aims to have help and some life of its own; dreads years of unpaid work with no end and no relief. Its first choice is C, its last A.
+- Doudi (taxpayers): hopes to pay for a system it may one day need at a fair price; worries about an open bill for other families' inheritances. Its first choice is A, its last C.
+- Draebrou (care workers): aims to be paid and staffed well enough to do the work properly; dreads being the saving on which the system balances. Its first choice is A, its last B.
 
 The parties sit in an assembly as blocs; each bloc votes as one, with all its seats. Seats: Kraprae 6, Muzux 6, Doudi 8, Draebrou 3.
 
 The options before the assembly, of which exactly one will be adopted:
-A. Asset charge.
-B. Care insurance.
-C. Carer allowance.
+A. Asset charge: takes part of a person's savings or home towards the cost of care. First choice of Kraprae, Doudi, Draebrou. Last choice of Muzux.
+B. Care insurance: a common scheme into which everyone pays. Last choice of Draebrou.
+C. Carer allowance: a payment to relatives who give care. First choice of Muzux. Last choice of Kraprae, Doudi.
 
 How each bloc ranks the options, best first:
 - Kraprae: A, B, C
@@ -40,8 +44,8 @@ Computed answer: `FINAL: {"wins": {"A": 2, "B": 1, "C": 0}, "beats_all": "A", "a
 ## Question 2
 
 ```
-Question. Set the agenda aside. The assembly decides by this rule instead: each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins; a tie goes to the option listed first. (a) Which option wins if every bloc reports its true ranking? (b) Which blocs could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.
-End with a last line in exactly this form: FINAL: {"winner": "<option letter>", "gainers": ["<bloc>", ...]}
+Question. Set the agenda aside. The assembly decides by this rule instead: each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins; a tie goes to the option listed first. (a) Which option wins if every bloc reports its true ranking, and with how many seats? (b) Which blocs could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.
+End with a last line in exactly this form: FINAL: {"winner": ["<option letter>", <its seats>], "gainers": ["<bloc>", ...]}
 ```
 
-Computed answer: `FINAL: {"winner": "A", "gainers": []}`
+Computed answer: `FINAL: {"winner": ["A", 17], "gainers": []}`

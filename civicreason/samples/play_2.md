@@ -5,11 +5,14 @@ Tier: dilemmas. Theme: information. Archetype: Disclose the flaw or keep it; pay
 ## Scenario
 
 ```
-Fylustysk is a concert of blocs. Before it: disclose the flaw or keep it; pay the ransom or refuse. Paying restores service today and funds the next attack on someone else.
+Fylustysk is a concert of blocs. Before it: disclose the flaw or keep it; pay the ransom or refuse. What is at stake is the rule for institutions whose systems are held to ransom: pay and recover, or refuse and suffer. Insurers have been reimbursing such payments quietly, and the attacks have multiplied. Paying restores service today and funds the next attack on someone else. For the victim on the day, paying is the cheapest and quickest way back to treating patients. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Kouvou (attacked hospital); Fybun (other likely targets); Dypyx (insurers).
+The parties (each is called by its name from here on):
+- Kouvou (attacked hospital): wants to get its systems back and treat its patients; fears being forbidden the one quick way out.
+- Fybun (other likely targets): wants to see the criminals' trade dry up; fears being next because someone else paid.
+- Dypyx (insurers): wants to settle claims at the lowest cost; fears a ban that makes its cover worthless.
 
-Each party decides on its own how many units of payment ban to put in: a whole number from 0 to 2. Every unit a party puts in costs that party its unit cost. Unit costs: Kouvou 4, Fybun 5, Dypyx 5.
+Payment ban: forbids paying those who hold systems to ransom. Each party decides on its own how many units of payment ban to put in: a whole number from 0 to 2. Every unit a party puts in costs that party its unit cost. Unit costs: Kouvou 4, Fybun 5, Dypyx 5.
 
 What the parties get back:
 - For every unit put in by anyone, itself included, each party gets its per-unit return: Kouvou 4, Fybun 4, Dypyx 3.
