@@ -31,7 +31,7 @@ LEVELS = {
     # package that results leaves every party at or above the least it will settle for
     8: dict(n=8, k=5, settings=2, links=5, devices=5, menu=18),
     9: dict(n=10, k=5, settings=2, links=6, devices=5, menu=24),
-    10: dict(n=12, k=4, settings=3, links=6, devices=4, touch=4, menu=32),
+    10: dict(n=12, k=5, settings=2, links=6, devices=5, menu=32),
 }
 
 

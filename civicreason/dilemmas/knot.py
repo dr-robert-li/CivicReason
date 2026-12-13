@@ -251,6 +251,19 @@ def render(w):
         return "\n".join(engine.intro(w) + engine.lever_text(w) + [
             "", f"The reform at stake is lever A: it must end at setting {(w['goal'][-1] + 2) // 3} or higher.",
             "", "Vetoes. Every party holds a veto and uses it against any package that leaves it below its red line: " + ", ".join(f"{a['name']} {v}" for a, v in zip(w["actors"], w["goal"])) + "."])
+    lines = engine.intro(w) + engine.lever_text(w, costs=False)
+    lines += ["", f"The reform at stake is lever A: it must end at setting {w['goal']} or higher."]
+    lines += engine.limits_text(w, "Vetoes.")
+    lines += ["", f"Side-payments. Parties may pay one another in {w['unit']}: a payment lowers the payer's position and raises the receiver's by the same "
+              "amount. No party may pay out more than its purse in total. Purses: " + ", ".join(f"{a['name']} {p}" for a, p in zip(w["actors"], w["purse"])) + "."]
+    if w["seq"]:
+        lines += ["", "Steps. Levers are moved one at a time, each lever at most once, straight to its final setting; a lever that is not moved stays at 0. "
+                  + (f"No more than {w['steps']} levers may be moved in all. " if w["steps"] < len(w["levers"]) else "") +
+                  "All side-payments are made before the first step. After every step each veto holder looks at its position at that point, payments "
+                  "counted, and stops the whole route if it is below its present position."]
+    else:
+        lines += ["", "The settings are adopted together in one vote. A veto holder stops the package if, payments counted, it would end below its present position."]
+    return "\n".join(lines)
 
 
 def questions(w, ans):
