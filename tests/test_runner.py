@@ -12,7 +12,8 @@ from civicreason import run, score, trace
 KEY = "sk-fake-not-a-key"
 REPLIES = {"right": ("Two and two.\nCONFIDENCE: 90\nFINAL: 4", "stop"), "wrong": ("CONFIDENCE: 80\nFINAL: 5", "stop"), "silent": ("It is four.", "stop"),
            "cut": ("Let me count: one, tw", "length"), "filtered": ("", "content_filter"), "summary": ("FINAL: 4", "stop"), "quiet": ("FINAL: 4", "stop"),
-           "flaky": ("FINAL: 4", "stop"), "dropped": ("FINAL: 4", "stop")}
+           "flaky": ("FINAL: 4", "stop"), "dropped": ("FINAL: 4", "stop"),
+           "correct.": ("CONFIDENCE: 50\nFINAL: 0", "stop")}  # the last word of every generated prompt
 THOUGHT = "FINAL: 999 is what I thought first"
 
 
@@ -249,6 +250,32 @@ def test_key_from_a_file_goes_to_openrouter_only(stub, tmp_path, monkeypatch, ca
     run.main(args + ["runs/env.jsonl"])
     io = capsys.readouterr()
     assert stub.headers[-1]["authorization"] == "Bearer sk-from-the-environment" and "no key is sent" not in io.err and "sk-from" not in io.out + io.err
+
+
+def test_subset_run_is_part_of_the_full_run_and_scores(stub, tmp_path, monkeypatch):
+    for name in ("OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.chdir(tmp_path)  # no .env here
+    full = run.build_items()
+    ids = lambda its: [i["id"] for i in its]
+    assert run.subset(full) == full and ids(run.subset(full, per_cell=1)) == [i["id"] for i in full if i["seed"] == 101], "seeds are taken in config order"
+    part = run.subset(full, ["foundations", "dilemmas"], ["evenhanded", "knot"], [4, 5], 1)  # evenhanded asks every scenario twice
+    assert {(i["tier"], i["module"], i["level"], i["seed"]) for i in part} == {(t, m, lv, 101) for t, m in (("foundations", "evenhanded"), ("dilemmas", "knot")) for lv in (4, 5)}
+    assert not run.subset(full, ["dilemmas"], ["evenhanded"]) and {i["level"] for i in run.subset(full, levels=[2])} == {2}
+    copies = lambda its: sorted(i["pair"] for i in its if i["pair"])
+    assert copies(part) and all(copies(part).count(p) == copies(full).count(p) for p in copies(part)), "both copies of a paired item are kept"
+    flags = ["--tiers", "foundations,dilemmas", "--modules", "evenhanded,knot", "--levels", "4,5", "--per-cell", "1", "--timeout", "10", "--url", stub.url, "--model", "m", "--out"]
+    run.main(flags + ["runs/direct.jsonl"])
+    run.main(flags + ["runs/batch.jsonl", "--batch", "--batch-poll", "0"])  # the batch path gets the same items
+    rows = score.load("runs/direct.jsonl")
+    assert sorted(rows) == sorted(ids(part)) == sorted(score.load("runs/batch.jsonl")) and set(rows) < set(ids(full))
+    s = score.summarize(rows, resamples=50)
+    assert s["items"] == len(score.items(rows)) > 0 and s["outcomes"]["answered"] == len(rows) and s["headline_ci"] is not None
+    assert {t: list(d["children"]) for t, d in s["tree"]["children"].items()} == {"dilemmas": ["knot"], "foundations": ["evenhanded"]}
+    assert all(list(m["children"]) == ["4", "5"] for d in s["tree"]["children"].values() for m in d["children"].values())
+    assert set(score.items(rows)) == {i["pair"] or i["id"] for i in part} < {i["pair"] or i["id"] for i in full}, "scored items too, a pair counting once"
+    with pytest.raises(SystemExit):
+        run.main(flags + ["runs/none.jsonl", "--modules", "nowhere"])
 
 
 def test_trace_command(stub, tmp_path, capsys):

@@ -4,6 +4,7 @@
     python -m civicreason.run --url https://openrouter.ai/api/v1 --model AUTHOR/NAME --out results/NAME.jsonl \\
         --provider-only SLUG --no-fallbacks --deny-data-collection --reasoning-effort high --max-cost 5
     python -m civicreason.run ... --batch --batch-chunk 20   # asynchronous batch endpoint, see civicreason/batch.py
+    python -m civicreason.run ... --tiers dilemmas --levels 4,5 --per-cell 1   # part of the benchmark, same item ids
     python -m civicreason.run --demo        # self-check against a fake local server
     python -m civicreason.run --sizes       # prompt size estimate per module and level
     python -m civicreason.run --samples DIR # one readable sample per module and level
@@ -55,6 +56,23 @@ def build_items(cfg=CONFIG, seeds=None):
                         "canon": (lambda final, mod=mod, q=q: mod.canon(q, final)) if hasattr(mod, "canon") else None,
                     })
     return out
+
+
+def subset(items, tiers=None, modules=None, levels=None, per_cell=None):
+    """The items of the named tiers, modules and levels, and of at most `per_cell` scenarios per module and level
+    (the first ones in the order given, which is the order of the seeds in the config). Ids are unchanged, so a
+    subset run is part of a full run. Whole scenarios are kept or dropped, so the two copies of a paired item stay
+    together. An option left as None keeps everything."""
+    kept, cells = [], {}
+    for it in items:
+        if (tiers and it.get("tier") not in tiers) or (modules and it["module"] not in modules) or (levels and it["level"] not in levels):
+            continue
+        cell = cells.setdefault((it["module"], it["level"]), [])
+        if it["scenario"] not in cell:
+            cell.append(it["scenario"])
+        if per_cell is None or cell.index(it["scenario"]) < per_cell:
+            kept.append(it)
+    return kept
 
 
 class ApiError(Exception):
@@ -428,6 +446,10 @@ def main(argv=None):
     ap.add_argument("--model", help="model name to send")
     ap.add_argument("--out", help="per-request JSONL; appended to, so the same command resumes. Traces go beside it")
     ap.add_argument("--seeds", help="comma-separated scenario seeds instead of the ones in config.json")
+    ap.add_argument("--tiers", help="comma-separated tiers to run instead of all of them")
+    ap.add_argument("--modules", help="comma-separated modules or question types to run instead of all of them")
+    ap.add_argument("--levels", help="comma-separated levels to run instead of all of them")
+    ap.add_argument("--per-cell", type=int, metavar="N", help="at most N scenarios per module and level, taking the seeds in the order given")
     ap.add_argument("--timeout", type=float, help=f"longest wait in seconds for the next piece of a reply (default {CONFIG['timeout_seconds']})")
     ap.add_argument("--extra", help="JSON object merged into every request body")
     ap.add_argument("--key-env", default="OPENROUTER_API_KEY", help="environment variable holding the API key, if any (then CIVICREASON_API_KEY, then a .env file here, whose key is sent to openrouter.ai only)")
@@ -458,7 +480,10 @@ def main(argv=None):
     if not (args.url and args.model and args.out):
         ap.error("--url, --model and --out are required")
     seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else None
-    its = build_items(CONFIG, seeds)
+    names = lambda text: text.split(",") if text else None
+    its = subset(build_items(CONFIG, seeds), names(args.tiers), names(args.modules), [int(lv) for lv in names(args.levels) or []], args.per_cell)
+    if not its:
+        ap.error("--tiers, --modules, --levels and --per-cell leave no items to run")
     extra = options(args.provider_only.split(",") if args.provider_only else None, args.no_fallbacks, args.deny_data_collection,
                     args.reasoning_effort, json.loads(args.extra) if args.extra else None)
     key = api_key(args.key_env, url=args.url)
