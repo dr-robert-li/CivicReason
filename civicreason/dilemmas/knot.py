@@ -2,26 +2,26 @@
 
 The way through is a trade across levers, side-payments out of the parties' purses, and at depth the order in
 which levers are moved, since every veto holder looks at where it stands after each step. Any route that works
-is a full answer: the scorer replays it. Solver: running positions along each order and a closed form for the
-payments needed against what can be paid. Checker: builds the payments one by one and replays every candidate
-route through the same function that scores a model's answer.
+is a full answer: the scorer replays it. In every scenario some payment is needed. Solver: running positions
+down the tree of orders and a closed form for the payments needed against what can be paid. Checker: builds the
+payments one by one and replays every candidate route through the same function that scores a model's answer.
 """
 import itertools
 import json
 import sys
 
-from civicreason.common import fraction, get, num, obj, same_num
+from civicreason.common import get, num, obj, same_num
 from civicreason.dilemmas import engine
 
 NAME = "knot"
 # One row per level. size: n parties, `blocks` of them holding a veto. depth: k levers with `settings` settings
-# above 0, joint effects, whether side-payments are needed (pay; None: either), whether steps are taken one at a time (seq).
+# above 0, joint effects, whether steps are taken one at a time (seq).
 LEVELS = {
-    1: dict(n=3, k=3, settings=2, touch=2, links=0, blocks=2, seq=False, pay=None),
-    2: dict(n=4, k=3, settings=2, touch=2, links=1, blocks=2, seq=False, pay=True),
-    3: dict(n=6, k=4, settings=2, touch=3, links=1, blocks=3, seq=True, pay=True),
-    4: dict(n=8, k=4, settings=2, touch=3, links=2, blocks=4, seq=True, pay=True),
-    5: dict(n=10, k=4, settings=2, touch=4, links=3, blocks=5, seq=True, pay=True),
+    1: dict(n=3, k=3, settings=2, touch=2, links=0, blocks=2, seq=False),
+    2: dict(n=4, k=3, settings=2, touch=2, links=1, blocks=2, seq=False),
+    3: dict(n=6, k=4, settings=2, touch=3, links=1, blocks=3, seq=True),
+    4: dict(n=10, k=4, settings=2, touch=4, links=3, blocks=5, seq=True),
+    5: dict(n=12, k=5, settings=2, touch=4, links=5, blocks=6, seq=True),
 }
 
 
@@ -35,8 +35,8 @@ def draw(rng, level, arch):
         return None  # not a knot: the reform alone gets through
     s = solve(w)
     eligible = (row["settings"] + 1 - w["goal"]) * (row["settings"] + 1) ** (row["k"] - 1)
-    if s is None or row["pay"] not in (None, s["min"] > 0) or s["ends"] > max(1, eligible // 4) or (row["seq"] and s["any_order"] == s["ends"]):
-        return None
+    if s is None or s["min"] == 0 or s["ends"] > max(1, eligible // 4) or (row["seq"] and s["any_order"] == s["ends"]):
+        return None  # some payment must be needed, few end states may be reachable, and where steps are taken in turn the order must matter
     return w
 
 
@@ -45,36 +45,42 @@ def _vetoes(w):
 
 
 def solve(w):
-    k, base, purse, vetoes = len(w["levers"]), w["base"], w["purse"], _vetoes(w)
+    k, base, purse, vetoes, seq = len(w["levers"]), w["base"], w["purse"], _vetoes(w), w["seq"]
     free = sum(p for a, p in enumerate(purse) if a not in vetoes)
-    best, ends, any_order = None, 0, 0
+    best, states, any_order = None, [], 0
     for pkg in itertools.product(*[range(len(e) + 1) for e in w["effects"]]):
         if pkg[0] < w["goal"]:
             continue
         changed = [l for l in range(k) if pkg[l]]
-        live = [x for x in w["links"] if all(pkg[l] >= s for l, s in x["when"])]
-        works = total = 0
-        for order in (itertools.permutations(changed) if w["seq"] else [tuple(changed)]):
-            at = {l: i for i, l in enumerate(order)}
-            pos, low = list(base), {b: 10 ** 6 for b in vetoes}  # lowest point each veto holder passes through
-            for i, l in enumerate(order):
-                pos = [p + d for p, d in zip(pos, w["effects"][l][pkg[l] - 1])]
-                for x in live:
-                    if max(at[x["when"][0][0]], at[x["when"][1][0]]) == i:
-                        pos[x["actor"]] += x["delta"]
-                if w["seq"] or i == len(order) - 1:
-                    for b in vetoes:
-                        low[b] = min(low[b], pos[b])
-            short = {b: base[b] - low[b] for b in vetoes}  # what b must receive to stay whole (negative: what it can spare)
-            need = sum(v for v in short.values() if v > 0)
-            total += 1
-            if need <= free + sum(min(purse[b], -v) for b, v in short.items() if v <= 0):
-                works += 1
-                if best is None or need < best[0]:
-                    best = (need, [[l, pkg[l]] for l in order])
-        ends += works > 0
-        any_order += works == total
-    return None if best is None else {"min": best[0], "ends": ends, "any_order": any_order, "route": best[1]}
+        live = [(x["when"][0][0], x["when"][1][0], x["actor"], x["delta"]) for x in w["links"] if all(pkg[l] >= s for l, s in x["when"])]
+        tally = [0, 0]  # orders that work, orders tried
+
+        def go(order, pos, low):
+            """Down the tree of orders, with the positions so far and the lowest point each veto holder has passed through."""
+            nonlocal best
+            if len(order) == len(changed):
+                short = [base[b] - x for b, x in zip(vetoes, low if seq else [pos[b] for b in vetoes])]  # what each must receive (negative: what it can spare)
+                need = sum(v for v in short if v > 0)
+                tally[1] += 1
+                if need <= free + sum(min(purse[b], -v) for b, v in zip(vetoes, short) if v <= 0):
+                    tally[0] += 1
+                    if best is None or need < best[0]:
+                        best = (need, [[l, pkg[l]] for l in order])
+                return
+            for l in changed:
+                if l not in order:
+                    new = [p + d for p, d in zip(pos, w["effects"][l][pkg[l] - 1])]
+                    for a, b, actor, delta in live:
+                        if (a == l and b in order) or (b == l and a in order):
+                            new[actor] += delta
+                    go(order + [l], new, [min(x, new[b]) for x, b in zip(low, vetoes)])
+                    if not seq:
+                        break  # one vote: the order does not matter
+
+        go([], base, [10 ** 6] * len(vetoes))
+        states += [list(pkg)] * (tally[0] > 0)
+        any_order += tally[0] == tally[1]
+    return None if best is None else {"min": best[0], "ends": len(states), "any_order": any_order, "route": best[1], "states": states}
 
 
 def _settle(w, steps):
@@ -110,30 +116,29 @@ def _answer(steps, pay):
 
 
 def replay(w, o):
-    """A stated route, step by step -> (does it work, share of veto holders never left below their present position)."""
+    """A stated route, step by step -> (does it work, the end state it reaches; None if it is not a route to the reform within the purses)."""
     steps, pay = get(o, "steps"), get(o, "pay", [])
     if not isinstance(steps, list) or not isinstance(pay, list):
-        return False, 0.0
+        return False, None
     n, pkg, states, net, paid = len(w["actors"]), [0] * len(w["levers"]), [], [0] * len(w["actors"]), [0] * len(w["actors"])
     for p in pay:
         a, b, x = (engine.who(w, p[0]), engine.who(w, p[1]), num(p[2])) if isinstance(p, list) and len(p) == 3 else (None, None, None)
         if a is None or b is None or a == b or x not in range(1, 1000):
-            return False, 0.0
+            return False, None
         net[a], net[b], paid[a] = net[a] - int(x), net[b] + int(x), paid[a] + int(x)
     for st in steps:
         l = engine.LETTERS.find(str(st[0]).strip().upper()) if isinstance(st, list) and len(st) == 2 and len(str(st[0]).strip()) == 1 else -1
         if not 0 <= l < len(pkg) or pkg[l] or num(st[1]) not in range(1, len(w["effects"][l]) + 1):
-            return False, 0.0
+            return False, None
         pkg[l] = int(num(st[1]))
         states.append(engine.position(w, pkg))
     if pkg[0] < w["goal"] or any(paid[a] > w["purse"][a] for a in range(n)):
-        return False, 0.0
-    kept = [all(pos[b] + net[b] >= w["base"][b] for pos in (states if w["seq"] else states[-1:])) for b in _vetoes(w)]
-    return all(kept), fraction(kept)
+        return False, None
+    return all(pos[b] + net[b] >= w["base"][b] for pos in (states if w["seq"] else states[-1:]) for b in _vetoes(w)), pkg
 
 
 def check(w):
-    k, best, ends, any_order = len(w["levers"]), None, 0, 0
+    k, best, found, any_order = len(w["levers"]), None, [], 0
     for pkg in itertools.product(*[range(len(e) + 1) for e in w["effects"]]):
         if pkg[0] < w["goal"]:
             continue
@@ -148,9 +153,10 @@ def check(w):
                 paid = sum(p[2] for p in pay)
                 if best is None or paid < best[0]:
                     best = (paid, steps)
-        ends += works > 0
+        if works:
+            found.append(list(pkg))
         any_order += works == total
-    return None if best is None else {"min": best[0], "ends": ends, "any_order": any_order, "route": best[1]}
+    return None if best is None else {"min": best[0], "ends": len(found), "any_order": any_order, "route": best[1], "states": found}
 
 
 def render(w):
@@ -177,18 +183,19 @@ def questions(w, ans):
           "settings of all levers) can be reached by some route that works?\n"
           'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}')
     values = [ans["min"], ans["ends"]]
-    return [{"q": q1, "answer": {"world": w}, "final": json.dumps(_answer(ans["route"], _settle(w, ans["route"]))), "open": True},
+    return [{"q": q1, "answer": {"world": w, "states": ans["states"]}, "final": json.dumps(_answer(ans["route"], _settle(w, ans["route"]))), "open": True},
             {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}]
 
 
 def score(question, final):
-    """Route: 1 if it works when replayed; 0.3 if it reaches the reform within the purses and leaves exactly one
-    veto holder short; otherwise 0. Numbers: fraction exactly right."""
+    """Route: 1 if it works when replayed; 0.3 if it is stopped but ends, within the purses, in an end state that
+    some working route reaches (the right trade with the wrong payments or order); otherwise 0. Numbers: 1 only
+    when both are right, since each alone is a small number that a guess could hit."""
     o, a = obj(final), question["answer"]
     if "values" in a:
-        return fraction(same_num(get(o, k), v) for k, v in zip("ab", a["values"]))
-    ok, kept = replay(a["world"], o)
-    return 1.0 if ok else 0.3 * (round((1 - kept) * len(_vetoes(a["world"]))) == 1)
+        return float(all(same_num(get(o, k), v) for k, v in zip("ab", a["values"])))
+    ok, end = replay(a["world"], o)
+    return 1.0 if ok else 0.3 * (end in a["states"])
 
 
 def baseline(q, kind, rng):
