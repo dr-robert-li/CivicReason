@@ -6,7 +6,7 @@
     python -m civicreason.run --samples DIR # one readable sample per module and level
 
 One request per question, one JSON line per request (flushed and fsynced), resumable: request ids already in
-the output file are skipped, except ones that ended in `error`, which are tried again. Standard library only.
+the output file are skipped, except ones that ended in `api_error`, which are tried again. Standard library only.
 """
 import argparse
 import hashlib
@@ -63,8 +63,8 @@ def ask(url, payload, timeout, api_key=None):
 
 
 def done_ids(out):
-    """Request ids in the output file that have an answer on record (anything but `error`)."""
-    return {i for i, r in score.load(out).items() if r.get("outcome") != "error"} if Path(out).exists() else set()
+    """Request ids in the output file that have an outcome on record (anything but `api_error`)."""
+    return {i for i, r in score.load(out).items() if r.get("outcome") != "api_error"} if Path(out).exists() else set()
 
 
 def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=None, timeout=None, reasoning_out=None):
@@ -158,7 +158,7 @@ def write_samples(directory, seed=9000, cfg=CONFIG):
 
 
 def demo():
-    """Self-check against a fake local server: correct, wrong, no FINAL line, truncated, HTTP error, resume."""
+    """Self-check against a fake local server: right, wrong, no FINAL line, truncated, HTTP error, resume."""
     import tempfile
     import threading
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -202,7 +202,7 @@ def demo():
                 f.write('{"id": "stub/1/2/q0", "mod')  # the process died in the middle of a row
             assert run(its, url, "fake", out, timeout=10) == 3 and len(seen) == 5, "resume must skip the two finished requests"
             rows = score.load(out)
-            assert [rows[i["id"]]["outcome"] for i in its] == ["correct", "wrong", "no_answer", "truncated", "error"], rows
+            assert [rows[i["id"]]["outcome"] for i in its] == ["answered", "answered", "no_answer", "truncated", "api_error"], rows
             assert "HTTP 500" in rows["stub/1/4/q0"]["error"] and rows["stub/1/0/q0"]["reasoning_chars"] > 0
             first = seen[0]
             assert (first["temperature"], first["seed"], first["max_tokens"], first["top_k"]) == (CONFIG["temperature"], 0, CONFIG["max_tokens"], 40)
@@ -211,7 +211,7 @@ def demo():
             fail["on"] = False
             assert run(its, url, "fake", out, timeout=10) == 1 and len(seen) == 6, "resume must retry only the errored request"
             rows = score.load(out)
-            assert rows["stub/1/4/q0"]["outcome"] == "correct" and rows["stub/1/4/q0"]["final"] == "4"
+            assert rows["stub/1/4/q0"]["outcome"] == "answered" and rows["stub/1/4/q0"]["final"] == "4"
             s = score.summarize(rows)
             assert s["headline"] == 40.0 and s["outcomes"]["truncated"] == 1 and s["tokens_per_request"]["completion"] == 7
             assert s["calibration"]["expected_calibration_error"] == 45.0 and s["calibration"]["without_confidence"] == 3
@@ -219,7 +219,7 @@ def demo():
             server.shutdown()
             server.server_close()
         assert run(its, url, "fake", Path(tmp) / "dead.jsonl", timeout=5) == CONFIG["max_consecutive_errors"], "a dead server must stop the run"
-    print("demo ok: correct, wrong, no_answer, truncated, error, torn-line resume, error retry, dead-server stop, confidence, no tools")
+    print("demo ok: answered, no_answer, truncated, api_error, torn-line resume, error retry, dead-server stop, confidence, no tools")
 
 
 def main(argv=None):
