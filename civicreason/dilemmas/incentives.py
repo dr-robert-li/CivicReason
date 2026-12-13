@@ -14,15 +14,19 @@ from civicreason.dilemmas import engine
 
 NAME = "incentives"
 # One row per level. size: kinds of unit. depth: courses open to a unit (the first is always "do nothing") and
-# the schemes compared; plain: the share of scenarios in which paying per measured point is the best scheme.
+# the schemes compared; plain: the share of scenarios in which paying per measured point is the best scheme. With
+# `places`, a course has room for a stated number of units and the units choose one after another, kind by kind, so
+# that what a unit takes depends on what the units before it took.
 LEVELS = {
     1: dict(kinds=2, courses=3, schemes=["rate", "bonus", "cap"], plain=0.3),
     2: dict(kinds=2, courses=4, schemes=["rate", "bonus", "cap"], plain=0.3),
     3: dict(kinds=3, courses=4, schemes=["rate", "bonus", "inspect"], plain=0.3),
     4: dict(kinds=4, courses=6, schemes=["rate", "bonus", "cap", "inspect", "bonus"], plain=0.2),
     5: dict(kinds=6, courses=8, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect"], plain=0.15),
+    6: dict(kinds=8, courses=10, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], plain=0.15, places=True),
+    7: dict(kinds=14, courses=16, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], plain=0.15, places=True),
 }
-_COURSES = "PQRSTUVW"
+_COURSES = "PQRSTUVWXYZJKLMN"
 
 
 def draw(rng, level, arch):
@@ -41,6 +45,9 @@ def draw(rng, level, arch):
         s = {"kind": kind, "rate": rng.randint(1, 2), "at": rng.randint(3, 8), "sum": rng.randint(4, 14), "fee": rng.randint(1, 2) if kind == "inspect" else 0}
         schemes.append(s)
     w.update(counts=[rng.randint(2, 6) for _ in range(kinds)], courses=courses, schemes=schemes)
+    if row.get("places"):
+        for c in courses[1:]:
+            c["places"] = rng.randint(2, sum(w["counts"]) // 4)
     s = solve(w)
     if s is None or (s["best"] == 1) != (arch["lot"] < row["plain"]) or (s["best"] == 0 and rng.random() < 0.8) or len(s["gamed"]) == len(schemes):
         return None
@@ -65,11 +72,14 @@ def solve(w):
     for i, s in enumerate(w["schemes"], 1):
         pays = [_pay(s, c) for c in w["courses"]]
         net = -s["fee"] * sum(w["counts"])
+        room = [c.get("places", sum(w["counts"])) for c in w["courses"]]
         for k, count in enumerate(w["counts"]):
-            pick = max(range(len(pays)), key=lambda c: (pays[c] - w["courses"][c]["cost"][k], -c))
-            net += count * (w["courses"][pick]["benefit"] - pays[pick])
-            if pays[pick] > w["courses"][pick]["benefit"] and i not in gamed:
-                gamed.append(i)
+            for pick in sorted(range(len(pays)), key=lambda c: (w["courses"][c]["cost"][k] - pays[c], c)):  # the courses as this kind ranks them
+                take = min(count, room[pick])
+                room[pick], count = room[pick] - take, count - take
+                net += take * (w["courses"][pick]["benefit"] - pays[pick])
+                if take and pays[pick] > w["courses"][pick]["benefit"] and i not in gamed:
+                    gamed.append(i)
         nets.append(net)
     top = max(nets)
     if nets.count(top) > 1 or top == 0:
@@ -92,13 +102,16 @@ def _c_pay(s, course):
 def check(w):
     nets, gamed = [], set()
     for i, s in enumerate(w["schemes"], 1):
-        net = 0
+        net, taken = 0, [0] * len(w["courses"])
         for k, count in enumerate(w["counts"]):
             for _ in range(count):  # one unit at a time
                 best, left = None, None
-                for c in w["courses"]:
+                for j, c in enumerate(w["courses"]):
+                    if taken[j] == c.get("places"):
+                        continue  # no room left
                     if left is None or _c_pay(s, c) - c["cost"][k] > left:
                         best, left = c, _c_pay(s, c) - c["cost"][k]
+                taken[w["courses"].index(best)] += 1
                 net += best["benefit"] - _c_pay(s, best) - s["fee"]
                 if _c_pay(s, best) > best["benefit"]:
                     gamed.add(i)
@@ -131,11 +144,14 @@ def render(w):
               "costs a unit an amount that depends on the unit's kind."]
     for letter, c in zip(_COURSES, w["courses"]):
         costs = ", ".join(f"{k} {x}" for k, x in zip(kinds, c["cost"]))
-        lines.append(f"{letter}. Measured result {c['measured']}, real benefit {c['benefit']}; cost to a unit: {costs}." if c["measured"] else
-                     f"{letter}. Do nothing: measured result 0, real benefit 0, no cost.")
+        room = f"; room for {c['places']} units" if "places" in c else ""
+        lines.append(f"{letter}. Measured result {c['measured']}, real benefit {c['benefit']}; cost to a unit: {costs}{room}." if c["measured"] else
+                     f"{letter}. Do nothing: measured result 0, real benefit 0, no cost" + (", room for every unit." if "places" in w["courses"][1] else "."))
     lines += ["", "Schemes. Exactly one is offered."]
     lines += [f"{i}. {name[0].upper() + name[1:]} ({w['gloss'][i - 1]}). As drafted here, {payer} {_scheme(w, s, payer)}" for i, (name, s) in enumerate(zip(w["levers"], w["schemes"]), 1)]
-    lines += ["", "Each unit takes the course that leaves it the most: its pay minus its cost. If courses tie for a unit, it takes the one listed first.",
+    how = ("The units choose one after another: every unit of kind K1 first, then every unit of K2, and so on. Each unit takes, among the courses that still "
+           "have room, the one" if "places" in w["courses"][1] else "Each unit takes the course")
+    lines += ["", f"{how} that leaves it the most: its pay minus its cost. If courses tie for a unit, it takes the one listed first.",
               f"{payer}'s net under a scheme is the real benefit of every unit's course, added up, minus everything {payer} pays out under the scheme."]
     return "\n".join(lines)
 
