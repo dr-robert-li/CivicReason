@@ -2,6 +2,8 @@
 
 Every answer is a list of stakeholder numbers, so a count cannot be guessed. Solver: an index of positions and a
 pruned depth-first search over platforms. Checker: plain loops and enumeration of every platform.
+From level 8 there are too many platforms to enumerate: the solver searches with bit masks and a bound
+(`_s_largest`), the checker makes one pass over the measures (`_c_largest`).
 """
 import itertools
 import json
@@ -17,6 +19,10 @@ from civicreason.common import build, fraction, get, listing, measures, obj, peo
 # Levels 6 and 7 add depth and no length: `standing` positions per guild, which a member holds on every measure their
 # own record does not cover; a share of them `binding`, which replace the own record; `mandates` per district,
 # which come last. Every answer is then about the positions a stakeholder holds, not only the ones on their own line.
+# Levels 8 to 10 ask only for the largest coalition, over 2^17, 2^24 and 2^30 platforms. `span`: everything a
+# stakeholder's line names lies within that many neighbouring measures of the list, which is what lets the checker
+# count without enumerating. `trap`: a draw is used only if the obvious method ends short of the largest group
+# (adopt what more stakeholders favour than oppose, then change one measure at a time while the group grows).
 LEVELS = {
     1: dict(n=8, measures=3, stances=2, conds=0, needs=1, whole=True),
     2: dict(n=20, measures=4, stances=3, conds=1, needs=1),
@@ -25,6 +31,9 @@ LEVELS = {
     5: dict(n=240, measures=10, stances=4, conds=3, needs=2),
     6: dict(n=240, measures=10, stances=4, conds=3, needs=2, standing=2, binding=0.0, mandates=0),
     7: dict(n=240, measures=10, stances=4, conds=3, needs=2, standing=3, binding=0.34, mandates=2),
+    8: dict(n=240, measures=17, stances=4, conds=3, needs=2, span=6, trap=True),
+    9: dict(n=240, measures=24, stances=4, conds=3, needs=2, span=6, trap=True),
+    10: dict(n=240, measures=30, stances=4, conds=3, needs=2, span=5, trap=True),
 }
 _GUILDS = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds", "glassblowers", "carters", "potters", "salters"]
 _SUP = ["supports", "backs", "is in favour of", "wants"]
@@ -39,8 +48,11 @@ def _draw(rng, level):
     data = {"level": level, "polity": words(rng, 1, 3)[0], "body": rng.choice(_BODY), "measures": measures(rng, k),
             "districts": words(rng, 3 if row["n"] < 30 else 5), "guilds": rng.sample(_GUILDS, 4),
             "words": {"sup": rng.choice(_SUP), "opp": rng.choice(_OPP), "cond": rng.choice(_COND)}, "people": []}
+    near = range(k)
     for name in people(rng, row["n"]):
-        order = rng.sample(range(k), k)
+        if "span" in row:  # this stakeholder's line names only these neighbouring measures
+            near = range(rng.randrange(k - row["span"] + 1), k)[:row["span"]]
+        order = rng.sample(near, len(near))
         p = {"name": name, "district": rng.randrange(len(data["districts"])), "guild": rng.randrange(4), "for": [], "against": [], "conds": []}
         for _ in range(rng.randint(1, row["stances"])):
             p["for" if rng.random() < 0.6 else "against"].append(order.pop())
@@ -49,7 +61,7 @@ def _draw(rng, level):
                 break
             a = order.pop()
             need = [[m, m in p["for"] or (m not in p["against"] and rng.random() < 0.7)]
-                    for m in rng.sample([m for m in range(k) if m != a], rng.randint(1, row["needs"]))]
+                    for m in rng.sample([m for m in near if m != a], rng.randint(1, row["needs"]))]
             p["conds"].append({"if": a, "need": sorted(need)})
         p["for"].sort()
         p["against"].sort()
@@ -64,7 +76,25 @@ def _draw(rng, level):
         data["standing"] = [[[m, rng.random() < 0.5, rng.random() < row["binding"]] for m in sorted(rng.sample(range(k), row["standing"]))] for _ in data["guilds"]]
         data["mandates"] = [[[m, rng.random() < 0.5] for m in sorted(rng.sample(range(k), row["mandates"]))] for _ in data["districts"]]
         data["ask"]["platform"] = sorted(set(_held(data)[data["people"].index(anchor)]["for"]) | extra)
+    if row.get("trap"):
+        for fixed in ({}, {must: True, mustnot: False}):
+            top = _c_largest(data["people"], k, fixed, row["span"])
+            if top is None or len(top) == _climb(data["people"], k, fixed):
+                return None
     return data
+
+
+def _climb(ps, k, fixed):
+    """Size of the group where the obvious method ends: adopt each measure that more stakeholders favour than oppose,
+    then change one measure at a time for as long as the group that endorses the platform grows."""
+    plat = [fixed.get(m, sum(m in p["for"] for p in ps) > sum(m in p["against"] for p in ps)) for m in range(k)]
+    size = lambda pl: sum(_endorses(p, pl) for p in ps)
+    here = size(plat)
+    while True:
+        there, m = max((size(plat[:m] + [not plat[m]] + plat[m + 1:]), m) for m in range(k) if m not in fixed)
+        if there <= here:
+            return here
+        plat[m], here = not plat[m], there
 
 
 def _held(data):
@@ -93,9 +123,66 @@ def _still_in(p, i, chosen):
     return True
 
 
+def _s_largest(ps, k, fixed):
+    """The largest group that endorses one platform, or None when it is not the only one of its size. Depth-first over
+    the measures, the stakeholders still in kept as a bit mask. A branch is dropped when those whose whole line is
+    decided, plus the most that each later measure could still bring in, fall short of the best group found."""
+    ends, out, conds = [0] * k, [[0, 0] for _ in range(k)], [[] for _ in range(k)]
+    for n, p in enumerate(ps):
+        ends[max(p["for"] + p["against"] + [m for c in p["conds"] for m in [c["if"]] + [x for x, _ in c["need"]]])] |= 1 << n
+        for m in p["for"]:
+            out[m][False] |= 1 << n
+        for m in p["against"]:
+            out[m][True] |= 1 << n
+        for c in p["conds"]:
+            conds[max([c["if"]] + [x for x, _ in c["need"]])].append((1 << n, c))
+
+    def decide(i, alive, chosen):  # who is still in once measure i is decided
+        alive &= ~out[i][chosen[i]]
+        for bit, c in conds[i]:
+            if alive & bit and chosen[c["if"]] and any(chosen[m] != want for m, want in c["need"]):
+                alive &= ~bit
+        return alive
+
+    more = []  # more[i]: the most stakeholders whose line ends at measure i that any setting of the measures they name keeps in
+    for i in range(k):
+        lo = min([m for n, p in enumerate(ps) if ends[i] >> n & 1 for m in p["for"] + p["against"] + [c["if"] for c in p["conds"]] + [x for c in p["conds"] for x, _ in c["need"]]], default=i)
+        best = 0
+        for setting in itertools.product(*[[fixed[m]] if m in fixed else [True, False] for m in range(lo, i + 1)]):
+            chosen, alive = dict(zip(range(lo, i + 1), setting)), ends[i]
+            for m in range(lo, i + 1):
+                alive = decide(m, alive, chosen)
+            best = max(best, alive.bit_count())
+        more.append(best)
+    later = [sum(more[i + 1:]) for i in range(k)]
+    done = [sum(ends[:i + 1]) for i in range(k)]
+    best, groups = [1], set()
+
+    def go(i, alive, chosen):
+        if i == k:
+            if alive.bit_count() > best[0]:
+                best[0] = alive.bit_count()
+                groups.clear()
+            groups.add(alive)
+            return
+        kids = []
+        for adopt in ([fixed[i]] if i in fixed else [True, False]):
+            left = decide(i, alive, chosen + [adopt])
+            kids.append(((left & done[i]).bit_count() + later[i], adopt, left))
+        for bound, adopt, left in sorted(kids, reverse=True):
+            if bound >= best[0]:
+                go(i + 1, left, chosen + [adopt])
+
+    go(0, (1 << len(ps)) - 1, [])
+    return [n + 1 for n in range(len(ps)) if min(groups) >> n & 1] if len(groups) == 1 else None
+
+
 def solve(data):
     """Stakeholders by their numbers in the list. None when a largest group is empty or not the only one of its size."""
     ps, k, ask = _held(data), len(data["measures"]), data["ask"]
+    if "span" in LEVELS[data["level"]]:
+        free, bound = _s_largest(ps, k, {}), _s_largest(ps, k, {ask["must"]: True, ask["mustnot"]: False})
+        return None if free is None or bound is None else [[free], [bound]]
     index = defaultdict(list)
     for n, p in enumerate(ps, 1):
         for m in p["for"]:
@@ -169,8 +256,38 @@ def _c_record(data, p):
     return held
 
 
+def _c_largest(ps, k, fixed, span):
+    """Checker where there are too many platforms to enumerate and every line names only measures within `span`
+    neighbouring ones: one pass over the measures, keeping for every setting of the last span-1 of them the most
+    endorsers among the stakeholders whose lines end there or earlier, and (as bit masks) up to two groups of that size,
+    which is enough to tell whether the largest group is the only one. A stakeholder is counted at the last measure named."""
+    ends = [[] for _ in range(k)]
+    for n, p in enumerate(ps):
+        ends[max(p["for"] + p["against"] + [c["if"] for c in p["conds"]] + [m for c in p["conds"] for m, _ in c["need"]])].append(n)
+    states = {(): (0, {0})}
+    for i in range(k):
+        new = {}
+        for tail, (size, groups) in states.items():
+            for adopt in ([fixed[i]] if i in fixed else [True, False]):
+                recent = tail + (adopt,)
+                platform = dict(zip(range(i + 1 - len(recent), i + 1), recent))
+                mask = sum(1 << n for n in ends[i] if _endorses(ps[n], platform))
+                key, total = recent[1 - span:], size + len([n for n in ends[i] if mask >> n & 1])
+                if key not in new or total > new[key][0]:
+                    new[key] = (total, set())
+                if total == new[key][0]:
+                    new[key][1].update(sorted(g | mask for g in groups)[:2])
+        states = new
+    best = max(size for size, _ in states.values())
+    groups = set().union(*[groups for size, groups in states.values() if size == best])
+    return [n + 1 for n in range(len(ps)) if min(groups) >> n & 1] if best and len(groups) == 1 else None
+
+
 def check(data):
     ps, k, ask = data["people"], len(data["measures"]), data["ask"]
+    if "span" in LEVELS[data["level"]]:
+        both = [_c_largest(ps, k, fixed, LEVELS[data["level"]]["span"]) for fixed in ({}, {ask["must"]: True, ask["mustnot"]: False})]
+        return None if None in both else [[both[0]], [both[1]]]
     if "standing" in data:
         ps = [_c_record(data, p) for p in ps]
     a, b = [], []
@@ -240,6 +357,10 @@ def _questions(data, answer):
           "In each case exactly one group is the largest. " + numbers + ".\n"
           'End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}')
     whole = LEVELS[data["level"]].get("whole", False)
+    if "span" in LEVELS[data["level"]]:  # the largest coalition, asked twice
+        ask1, ask2 = q2.split("\n")[0][len("Question. (a) "):].split(" (b) ")
+        tail = f"Exactly one group is the largest. Give it as a list of stakeholder numbers (the numbers that start the lines above).\nEnd with a last line in exactly this form: FINAL: {{\"a\": [<stakeholder number>, ...]}}"
+        q1, q2 = f"Question. {ask1}\n{tail}", f"Question. {ask2}\n{tail}"
     return [{"q": q, "answer": a, "whole": whole, "final": json.dumps(dict(zip("abc", a)))} for q, a in ((q1, answer[0]), (q2, answer[1]))]
 
 
