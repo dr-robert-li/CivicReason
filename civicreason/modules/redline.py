@@ -13,12 +13,19 @@ from civicreason.common import build, get, num, obj, people, words
 # space), limits per stakeholder, options joined in one limit (arity), share of limits with an "unless" exception,
 # share of stakeholders who are veto holders (sparing them comes first, which turns the count into a trade-off).
 # The two hardest levels are long as well as deep: 120 and 240 stakeholders.
+# Levels 6 and 7 keep 240 stakeholders and add depth: more dimensions, `min_arity` (the fewest options one limit
+# joins; at 2 no limit can be read off one option alone), `save` (share of exceptions that carry an exception of
+# their own, "except with"), and `trap`: a draw is used only if the obvious method ends short of an optimal package
+# in both questions (start from the option of each dimension that the fewest limits name, veto holders' limits
+# first, then change one dimension at a time while that gives a better package).
 LEVELS = {
     1: dict(n=8, dims=4, options=3, limits=2, arity=1, unless=0.0, veto=0.0),
     2: dict(n=20, dims=4, options=3, limits=2, arity=2, unless=0.0, veto=0.0),
     3: dict(n=60, dims=5, options=3, limits=2, arity=2, unless=0.15, veto=0.0),
     4: dict(n=120, dims=6, options=3, limits=3, arity=3, unless=0.3, veto=0.15),
     5: dict(n=240, dims=8, options=3, limits=3, arity=3, unless=0.5, veto=0.25),
+    6: dict(n=240, dims=9, options=3, limits=3, arity=3, unless=0.5, veto=0.3, min_arity=1, save=0.3, trap=True),
+    7: dict(n=240, dims=10, options=3, limits=3, arity=3, unless=0.6, veto=0.35, min_arity=2, save=0.5, trap=True),
 }
 MAX_OPTIMAL_SHARE = 0.04  # a draw is not used when more than this share of all packages is optimal (a guess would score)
 _DIMS = ["bridge toll", "market hours", "grain reserve", "watch levy", "school tithe", "canal dredging", "militia term", "salt duty",
@@ -35,14 +42,18 @@ def _marks(data):
     holders = {}
     for i, p in enumerate(data["people"]):
         for limit in p["limits"]:
-            key = (tuple(map(tuple, limit["all"])), tuple(limit["unless"] or ()))
+            key = (tuple(map(tuple, limit["all"])), tuple(limit["unless"] or ()), tuple(limit.get("save") or ()))
             holders[key] = holders.get(key, 0) | 1 << i
     marked = dict.fromkeys(itertools.product(*sizes), 0)
-    for (pinned, unless), mask in holders.items():
+    for (pinned, unless, save), mask in holders.items():
         pinned = dict(pinned)
         axes = [[pinned[d]] if d in pinned else [o for o in r if (d, o) != unless] for d, r in enumerate(sizes)]
         for pkg in itertools.product(*axes):
             marked[pkg] |= mask
+        if save:  # the packages the exception would have spared, had they not included the option that cancels it
+            pinned.update([unless, save])
+            for pkg in itertools.product(*[[pinned[d]] if d in pinned else r for d, r in enumerate(sizes)]):
+                marked[pkg] |= mask
     return marked
 
 
@@ -51,6 +62,31 @@ def _pool(data, marks, skip=None):
     keep = sum(1 << i for i, p in enumerate(data["people"]) if p["district"] != skip)
     veto = sum(1 << i for i, p in enumerate(data["people"]) if p["veto"]) & keep
     return [[(mask & veto).bit_count(), (mask & keep).bit_count()] for mask in marks.values()]
+
+
+def _shortcut(data, skip):
+    """Where the obvious method ends, as [veto holders breached, stakeholders breached]: start from the option of each
+    dimension that the fewest limits name (veto holders' limits first), then change one dimension at a time for as
+    long as that gives a better package."""
+    sizes = [range(len(d["options"])) for d in data["dims"]]
+    people = [p for p in data["people"] if p["district"] != skip]
+    named = [[[0, 0] for _ in r] for r in sizes]
+    for p in people:
+        for d, o in [code for limit in p["limits"] for code in limit["all"]]:
+            named[d][o][0] += p["veto"]
+            named[d][o][1] += 1
+
+    def value(pkg):
+        hit = [p["veto"] for p in people if any(_crossed(limit, pkg) for limit in p["limits"])]
+        return [sum(hit), len(hit)]
+
+    pkg = [min(r, key=lambda o: named[d][o]) for d, r in enumerate(sizes)]
+    here = value(pkg)
+    while True:
+        there, d, o = min((value(pkg[:d] + [o] + pkg[d + 1:]), d, o) for d, r in enumerate(sizes) for o in r)
+        if there >= here:
+            return here
+        pkg[d], here = o, there
 
 
 def _draw(rng, level):
@@ -62,15 +98,19 @@ def _draw(rng, level):
     for name in people(rng, row["n"]):
         limits = []
         for _ in range(rng.randint(1, row["limits"])):
-            ds = rng.sample(range(nd), rng.randint(1, row["arity"]))
+            ds = rng.sample(range(nd), rng.randint(row.get("min_arity", 1), row["arity"]))
             limit = {"all": [[d, rng.choices(range(no), dislike[d])[0]] for d in sorted(ds)], "unless": None}
             if rng.random() < row["unless"]:
                 d = rng.choice([d for d in range(nd) if d not in ds])
                 limit["unless"] = [d, rng.randrange(no)]
+                if row.get("save") and rng.random() < row["save"]:
+                    limit["save"] = [rng.choice([x for x in range(nd) if x not in ds + [d]]), rng.randrange(no)]
             if limit not in limits:
                 limits.append(limit)
         data["people"].append({"name": name, "district": rng.randrange(4), "veto": rng.random() < row["veto"], "limits": limits})
     data["skip"] = rng.randrange(4)  # the second question drops this district's stakeholders
+    if row.get("trap") and any(_shortcut(data, skip) == _search(data, skip)[0] for skip in (None, data["skip"])):
+        return None
     marks, data["mean"] = _marks(data), []
     for skip in (None, data["skip"]):
         pool = _pool(data, marks, skip)
@@ -83,7 +123,10 @@ def _draw(rng, level):
 
 
 def _crossed(limit, pkg):
-    return all(pkg[d] == o for d, o in limit["all"]) and not (limit["unless"] and pkg[limit["unless"][0]] == limit["unless"][1])
+    spared = limit["unless"] and pkg[limit["unless"][0]] == limit["unless"][1]
+    if spared and limit.get("save"):  # an exception with an exception of its own
+        spared = pkg[limit["save"][0]] != limit["save"][1]
+    return all(pkg[d] == o for d, o in limit["all"]) and not spared
 
 
 def _search(data, skip=None):
@@ -95,9 +138,11 @@ def _search(data, skip=None):
         if p["district"] != skip:
             for limit in p["limits"]:
                 last = dict(limit["all"] + ([limit["unless"]] if limit["unless"] else []))
-                d = max(last)
+                d, save = max(last), limit.get("save")
+                if save:  # decided once its last dimension is; which options leave it open is left to _crossed
+                    d = max(d, save[0])
                 for o in range(no):
-                    if (o == last[d]) != (limit["unless"] is not None and limit["unless"][0] == d):
+                    if save or (o == last[d]) != (limit["unless"] is not None and limit["unless"][0] == d):
                         due[d][o].append((1 << i, limit))
     veto = sum(1 << i for i, p in enumerate(data["people"]) if p["veto"])
     cost = lambda dead: [(dead & veto).bit_count(), dead.bit_count()]  # can only grow as more dimensions are chosen
@@ -137,7 +182,8 @@ def _code(d, o):
 
 
 def _limit_text(limit):
-    return "+".join(_code(d, o) for d, o in limit["all"]) + (f" unless {_code(*limit['unless'])}" if limit["unless"] else "")
+    return ("+".join(_code(d, o) for d, o in limit["all"]) + (f" unless {_code(*limit['unless'])}" if limit["unless"] else "")
+            + (f" except with {_code(*limit['save'])}" if limit.get("save") else ""))
 
 
 def render(data):
@@ -149,6 +195,9 @@ def render(data):
         rules += " A limit written as codes joined by + (such as A1+D2) is breached only by a package that includes all of those options."
     if any(l["unless"] for p in data["people"] for l in p["limits"]):
         rules += " A limit followed by \"unless\" and a code (such as B3 unless C1) is not breached by a package that includes the option after \"unless\"."
+    if any(l.get("save") for p in data["people"] for l in p["limits"]):
+        rules += (" Where \"except with\" and a further code follow (such as B3 unless C1 except with D2), the option after \"except with\" cancels the "
+                  "exception: a package that includes it breaches the limit whether or not it includes the option after \"unless\".")
     rules += " A stakeholder is breached when at least one of their limits is breached."
     better = "A package is better than another when it breaches fewer stakeholders."
     if any(p["veto"] for p in data["people"]):
