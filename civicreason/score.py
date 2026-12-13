@@ -6,6 +6,7 @@ Reads the per-item files written by civicreason.run. Standard library only; make
 Scores are on 0 to 100. Nothing here states a threshold or a verdict.
 """
 import argparse
+import importlib
 import json
 import random
 import re
@@ -16,6 +17,13 @@ CONFIG = json.loads((Path(__file__).parent / "config.json").read_text())
 OUTCOMES = ("correct", "partial", "wrong", "no_answer", "truncated", "error")
 _FINAL = re.compile(r"^[\s*`>#]*FINAL:(.*)$", re.M)
 _CONFIDENCE = re.compile(r"^[\s*`>#]*CONFIDENCE:[\s*`]*(\d+(?:\.\d+)?)\s*%?[\s*`.]*$", re.M)
+
+
+def modules(cfg=CONFIG):
+    """(tier, name, module) for every module named in the config, tier by tier."""
+    for tier, t in cfg["tiers"].items():
+        for name in t["modules"]:
+            yield tier, name, importlib.import_module(f"{t['package']}.{name}")
 
 
 def final_line(content):
@@ -78,7 +86,7 @@ def items(rows):
     out = {}
     for iid, rs in groups.items():
         r = rs[0]
-        it = {"module": r["module"], "level": r["level"], "scenario": r["scenario"]}
+        it = {"module": r["module"], "level": r["level"], "scenario": r["scenario"], "tier": r.get("tier") or "foundations", "theme": r.get("theme")}
         if r.get("pair"):
             if len(rs) < 2:
                 continue  # the other copy has not been run yet
@@ -114,14 +122,23 @@ def _means(clusters, pick=None):
     return out
 
 
-def _roll(means, k=0):
-    """-> (headline, {module: score}, {(module, level): score}), all 0 to 100. Module = mean over its levels."""
+def _roll(means, k=0, tier_of=None):
+    """-> (headline, {module: score}, {(module, level): score}, {tier: score}), all 0 to 100. Module = mean over
+    its levels; tier = mean over its modules; headline = mean of the tiers present, by the weights in the config."""
     levels = {key: 100 * v[k] for key, v in means.items()}
-    mods = {}
+    mods, tiers = {}, {}
     for (m, _), v in levels.items():
         mods.setdefault(m, []).append(v)
     mods = {m: sum(v) / len(v) for m, v in mods.items()}
-    return (sum(mods.values()) / len(mods) if mods else 0.0), mods, levels
+    for m, v in mods.items():
+        tiers.setdefault((tier_of or {}).get(m, "foundations"), []).append(v)
+    tiers = {t: sum(v) / len(v) for t, v in tiers.items()}
+    weight = {t: CONFIG["tiers"].get(t, {}).get("weight", 1) for t in tiers}
+    return (sum(weight[t] * v for t, v in tiers.items()) / sum(weight.values()) if tiers else 0.0), mods, levels, tiers
+
+
+def _tier_of(its):
+    return {i["module"]: i["tier"] for i in its.values()}
 
 
 def _ci(values):
@@ -140,11 +157,16 @@ def summarize(rows, resamples=None, seed=None):
     seed = CONFIG["bootstrap"]["seed"] if seed is None else seed
     its = items(rows)
     cl = _clusters([its]) if its else {}
-    head, mods, levels = _roll(_means(cl))
-    reps = [_roll(m) for m in _boot(cl, resamples, seed)] if cl else []
+    tier_of = _tier_of(its)
+    head, mods, levels, tiers = _roll(_means(cl), 0, tier_of)
+    reps = [_roll(m, 0, tier_of) for m in _boot(cl, resamples, seed)] if cl else []
+    themes = {}
+    for i in its.values():
+        if i["theme"]:
+            themes.setdefault(i["theme"], []).append(i["score"])
     modules = {}
     for m in sorted(mods):
-        modules[m] = {"score": round(mods[m], 2), "ci": _ci([r[1][m] for r in reps]), "levels": {}}
+        modules[m] = {"tier": tier_of[m], "score": round(mods[m], 2), "ci": _ci([r[1][m] for r in reps]), "levels": {}}
         for (mm, lv) in sorted(levels):
             if mm == m:
                 modules[m]["levels"][str(lv)] = {
@@ -162,7 +184,10 @@ def summarize(rows, resamples=None, seed=None):
     return {
         "model": first.get("model"), "served_model": first.get("served_model"), "spec_version": first.get("spec_version"),
         "headline": round(head, 2), "headline_ci": _ci([r[0] for r in reps]) if reps else None,
+        "tiers": {t: {"score": round(v, 2), "ci": _ci([r[3][t] for r in reps]), "weight": CONFIG["tiers"].get(t, {}).get("weight", 1)} for t, v in sorted(tiers.items())},
         "modules": modules, "items": len(its), "requests": len(rs),
+        # ponytail: themes get a plain mean over their items and no interval; add one when a theme is compared across models
+        "themes": {t: {"score": round(100 * sum(v) / len(v), 2), "items": len(v)} for t, v in sorted(themes.items())},
         "outcomes": {o: sum(r["outcome"] == o for r in rs) for o in OUTCOMES},
         "truncation_rate": round(sum(r["outcome"] == "truncated" for r in rs) / len(rs), 4) if rs else None,
         "tokens_per_request": {"prompt": mean("prompt_tokens"), "completion": mean("completion_tokens")},
@@ -181,7 +206,8 @@ def compare(rows_a, rows_b, resamples=None, seed=None):
     if not set(a) & set(b):
         return {"diff": None, "ci": None, "items": 0, "separable": False}
     cl = _clusters([a, b])
-    diff = lambda m: _roll(m, 0)[0] - _roll(m, 1)[0]
+    tier_of = _tier_of(a)
+    diff = lambda m: _roll(m, 0, tier_of)[0] - _roll(m, 1, tier_of)[0]
     ci = _ci([diff(m) for m in _boot(cl, resamples, seed)])
     return {"diff": round(diff(_means(cl)), 2), "ci": ci, "items": sum(c[0] for cs in cl.values() for c in cs),
             "separable": not ci[0] <= 0 <= ci[1]}
@@ -209,9 +235,13 @@ def render(table, sums):
         out.append(f"\n{name}: headline {s['headline']} {s['headline_ci']}; items {s['items']}; outcomes {s['outcomes']}; "
                    f"completion tokens per request {s['tokens_per_request']['completion']}; seconds {s['seconds_total']}; "
                    f"calibration error {s['calibration']['expected_calibration_error']} (not part of the headline)")
+        for t, d in s["tiers"].items():
+            out.append(f"  tier {t:<13} {d['score']:>6.2f} {str(d['ci']):<16} | weight {d['weight']}")
         for m, d in s["modules"].items():
             lv = "  ".join(f"{k}: {x['score']} {x['ci']}" for k, x in d["levels"].items())
             out.append(f"  {m:<18} {d['score']:>6.2f} {str(d['ci']):<16} | {lv}")
+        if s["themes"]:
+            out.append("  by theme: " + "  ".join(f"{t} {d['score']}" for t, d in s["themes"].items()))
     return "\n".join(out)
 
 

@@ -1,0 +1,295 @@
+"""Scenario engine of the Dilemmas tier.
+
+One model under every question type: parties with present positions, hard limits, vetoes and purses; levers whose
+settings have stated effects and costs; joint effects between levers. A question type adds what it needs on top
+(who owns a lever, the order of moves, what a coalition can secure alone, rules over time, uncertain reactions,
+rankings, hidden kinds) and prints it after the common opening. The narratives (theme, roles of the parties, lever
+names, the tension) are rows of the table in archetypes.md; nothing in the code is specific to one archetype.
+
+The plain functions here (position, cost, holds) are what the scorers use to recompute everything from the
+settings a model states, and what the brute-force checkers use. Solvers do their own arithmetic.
+"""
+import copy
+import json
+import random
+from pathlib import Path
+
+from civicreason import common
+from civicreason.common import get, words
+from civicreason.modules.evenhanded import canon  # noqa: F401  mirrored pairs are relabelled the same way
+
+QTYPES = ["tradeoff", "knot", "impossible", "principles", "overtime", "robust", "play", "stability", "credibility", "agenda",
+          "incentives", "timing", "delay"]
+THEMES = ["political_economy", "generations", "environment", "technology", "globalisation", "society", "commons", "health",
+          "conflict", "state_capacity", "information", "demography", "rules", "development", "justice"]
+LETTERS = "ABCDEFGH"
+_SCALE = {"M": ("municipal", ["town", "free city", "borough", "harbour town"]),
+          "S": ("state", ["realm", "commonwealth", "republic", "dominion"]),
+          "W": ("world", ["league of states", "concert of blocs", "compact of realms"])}
+_SPARE = ["independent review", "transition fund", "sunset review"]
+
+
+def _table():
+    rows = []
+    for line in (Path(__file__).parent / "archetypes.md").read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 8 and cells[0] in THEMES:
+            rows.append({"theme": cells[0], "name": cells[1], "scales": cells[2].split(), "roles": [r.strip() for r in cells[3].split(";")],
+                         "levers": [x.strip() for x in cells[4].split(";")], "tension": cells[5], "suits": cells[6].split(), "mirror": cells[7] == "yes"})
+    return rows
+
+
+ARCHETYPES = _table()
+
+
+def pick(qtype, level, seed, name=None):
+    """The archetype of one scenario. Themes rotate over question types, levels and seeds, so any one seed meets
+    every theme; within the theme the archetype is drawn from those that list the question type."""
+    if name:
+        return next(a for a in ARCHETYPES if a["name"] == name)
+    start = 4 * QTYPES.index(qtype) + level - 1 + 7 * int(seed)
+    for step in range(len(THEMES)):
+        fits = [a for a in ARCHETYPES if a["theme"] == THEMES[(start + step) % len(THEMES)] and qtype in a["suits"]]
+        if fits:
+            return random.Random(f"civicreason/archetype/{qtype}/{level}/{seed}").choice(fits)
+    raise ValueError(f"no archetype lists {qtype}")
+
+
+# ---- the common model ----
+
+def frame(rng, arch, n, k=0):
+    """An invented polity for one archetype: n named parties with the archetype's roles, k levers."""
+    kind, places = _SCALE[rng.choice(arch["scales"])]
+    names = words(rng, n)
+    return {"archetype": arch["name"], "theme": arch["theme"], "scale": kind, "mirror": arch["mirror"], "tension": arch["tension"],
+            "polity": words(rng, 1, 3)[0], "place": rng.choice(places), "unit": common.word(rng).lower(),
+            "actors": [{"name": names[i], "role": arch["roles"][i % len(arch["roles"])]} for i in range(n)],
+            "levers": (arch["levers"] + _SPARE)[:k]}
+
+
+def pw(rng, w, settings=2, touch=2, links=0, own=None):
+    """Adds to a frame: present positions, the effect of every lever setting on the parties it touches, costs, and
+    joint effects that apply when two levers are both at or above stated settings. own[l], if given, is a party
+    lever l must touch."""
+    n, k = len(w["actors"]), len(w["levers"])
+    w["base"] = [rng.randint(6, 14) for _ in range(n)]
+    w["effects"], w["cost"], w["links"] = [], [], []
+    for l in range(k):
+        hit = rng.sample(range(n), min(n, touch + rng.randint(0, 1)))
+        if own and own[l] not in hit:
+            hit[0] = own[l]
+        sign = {a: rng.choice([1, 1, -1]) for a in hit}
+        up, down = rng.sample(hit, 2)
+        sign[up], sign[down] = 1, -1  # every lever has someone who gains and someone who loses
+        size = {a: rng.randint(1, 3) for a in hit}
+        rows, costs, c = [], [], 0
+        for s in range(1, settings + 1):
+            rows.append([sign[a] * (size[a] * s + rng.randint(0, 1)) if a in sign else 0 for a in range(n)])
+            c += rng.randint(1, 3)
+            costs.append(c)
+        w["effects"].append(rows)
+        w["cost"].append(costs)
+    for _ in range(links if k > 1 else 0):
+        a, b = sorted(rng.sample(range(k), 2))
+        w["links"].append({"when": [[a, rng.randint(1, settings)], [b, rng.randint(1, settings)]], "actor": rng.randrange(n),
+                           "delta": rng.choice([-4, -3, -2, 2, 3, 4])})
+    return w
+
+
+def limits(rng, w, floors=0, blocks=0, caps=0, needs=0, unless=False):
+    """Hard limits: a floor under a party's position, a veto (not below its present position), a cap on a lever
+    (with an optional "unless"), an insistence that a lever be at least at a setting."""
+    n, k, top = len(w["actors"]), len(w["levers"]), len(w["effects"][0])
+    who = [a for _ in range(1 + (floors + blocks) // n) for a in rng.sample(range(n), n)]
+    out = [{"kind": "block", "actor": a} for a in who[:blocks]]
+    out += [{"kind": "floor", "actor": a, "min": w["base"][a] + rng.randint(-2, 2)} for a in who[blocks:blocks + floors]]
+    for _ in range(caps):
+        l = rng.randrange(k)
+        lim = {"kind": "cap", "actor": rng.randrange(n), "lever": l, "max": rng.randrange(top), "unless": None}
+        if unless and k > 1 and rng.random() < 0.6:
+            lim["unless"] = [rng.choice([x for x in range(k) if x != l]), rng.randint(1, top)]
+        out.append(lim)
+    out += [{"kind": "need", "actor": rng.randrange(n), "lever": rng.randrange(k), "min": rng.randint(1, top)} for _ in range(needs)]
+    rng.shuffle(out)
+    w["limits"] = out
+
+
+def position(w, pkg):
+    """Every party's position under a package (one setting per lever), read straight off the stated effects."""
+    out = list(w["base"])
+    for l, s in enumerate(pkg):
+        if s:
+            for a, d in enumerate(w["effects"][l][s - 1]):
+                out[a] += d
+    for link in w["links"]:
+        if all(pkg[l] >= s for l, s in link["when"]):
+            out[link["actor"]] += link["delta"]
+    return out
+
+
+def cost(w, pkg):
+    return sum(w["cost"][l][s - 1] for l, s in enumerate(pkg) if s)
+
+
+def holds(w, lim, pkg, pos):
+    """Is one hard limit respected by a package that leaves the parties at `pos`?"""
+    kind = lim["kind"]
+    if kind == "floor":
+        return pos[lim["actor"]] >= lim["min"]
+    if kind == "block":
+        return pos[lim["actor"]] >= w["base"][lim["actor"]]
+    if kind == "need":
+        return pkg[lim["lever"]] >= lim["min"]
+    if kind == "budget":
+        return cost(w, pkg) <= lim["max"]
+    return pkg[lim["lever"]] <= lim["max"] or (lim["unless"] is not None and pkg[lim["unless"][0]] >= lim["unless"][1])
+
+
+def passes(w, pkg):
+    """Within the budget, with every hard limit respected."""
+    pos = position(w, pkg)
+    return (w.get("budget") is None or cost(w, pkg) <= w["budget"]) and all(holds(w, lim, pkg, pos) for lim in w["limits"])
+
+
+def package(w, o):
+    """A parsed answer {"A": 1, ...} as a list of settings, or None when a lever is missing or a setting is not one of its own."""
+    if not isinstance(o, dict) or len(o) != len(w["levers"]):
+        return None
+    out = [common.num(get(o, LETTERS[l], common.MISSING)) for l in range(len(w["levers"]))]
+    return [int(v) for v in out] if all(v in range(len(w["effects"][l]) + 1) for l, v in enumerate(out)) else None
+
+
+def lettered(pkg):
+    return {LETTERS[l]: s for l, s in enumerate(pkg)}
+
+
+def who(w, x):
+    """Index of the party an answer names, or None."""
+    return next((i for i, a in enumerate(w["actors"]) if isinstance(x, str) and common.norm(x) == common.norm(a["name"])), None)
+
+
+def greedy(w, goal=None):
+    """Baseline: from the present state, keep making the one-lever change that most reduces the number of hard
+    limits broken, then most raises the sum of positions, until no single change helps."""
+    def rank(pkg):
+        pos = position(w, pkg)
+        broken = sum(not holds(w, lim, pkg, pos) for lim in w["limits"]) + (w.get("budget") is not None and cost(w, pkg) > w["budget"])
+        return (-(broken + (goal is not None and not goal(pkg))), sum(pos))
+
+    pkg = [0] * len(w["levers"])
+    while True:
+        moves = [pkg[:l] + [s] + pkg[l + 1:] for l in range(len(pkg)) for s in range(len(w["effects"][l]) + 1) if s != pkg[l]]
+        best = max(moves, key=rank)
+        if rank(best) <= rank(pkg):
+            return pkg
+        pkg = best
+
+
+# ---- text ----
+
+def signed(x):
+    return f"+{x}" if x > 0 else f"−{-x}"
+
+
+def intro(w, positions=True):
+    name = w["archetype"]
+    out = [f"{w['polity']} is a {w['place']}. Before it: {name[0].lower() + name[1:]}. {w['tension']}", "",
+           "The parties (each is called by its name from here on): " + "; ".join(f"{a['name']} ({a['role']})" for a in w["actors"]) + "."]
+    if positions:
+        out += [f"A party's position is a number of {w['unit']}; higher is better for that party. Present positions: "
+                + ", ".join(f"{a['name']} {b}" for a, b in zip(w["actors"], w["base"])) + "."]
+    return out
+
+
+def lever_text(w, costs=True, owners=None):
+    """The levers, their settings and stated effects, joint effects and the budget."""
+    out = ["", "Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are" + (" and costs nothing." if costs else ".")]
+    for l, name in enumerate(w["levers"]):
+        out.append(f"{LETTERS[l]}. {name[0].upper() + name[1:]}" + (f" (set by {w['actors'][owners[l]]['name']})" if owners else "") + ".")
+        for s, row in enumerate(w["effects"][l], 1):
+            eff = ", ".join(f"{w['actors'][a]['name']} {signed(d)}" for a, d in enumerate(row) if d)
+            out.append(f"   Setting {s}" + (f" (cost {w['cost'][l][s - 1]})" if costs else "") + f": {eff}.")
+    if w["links"]:
+        out += ["", "Joint effects, added on top when both conditions hold:"]
+        for link in w["links"]:
+            (a, s), (b, t) = link["when"]
+            out.append(f"- {LETTERS[a]} at {s} or higher and {LETTERS[b]} at {t} or higher: {w['actors'][link['actor']]['name']} {signed(link['delta'])}.")
+    if w.get("budget") is not None:
+        out += ["", f"Budget: the costs of the settings chosen may not add up to more than {w['budget']}."]
+    return out
+
+
+def limit_text(w, lim):
+    name = w["actors"][lim["actor"]]["name"]
+    kind = lim["kind"]
+    if kind == "floor":
+        return f"{name} will not accept a position below {lim['min']}."
+    if kind == "block":
+        return f"{name} holds a veto and uses it against anything that leaves it below its present position ({w['base'][lim['actor']]})."
+    if kind == "need":
+        return f"{name} insists that {LETTERS[lim['lever']]} be at setting {lim['min']} or higher."
+    if kind == "budget":
+        return f"{name} will not let the costs of the settings chosen add up to more than {lim['max']}."
+    text = f"{name} will not accept {LETTERS[lim['lever']]} above setting {lim['max']}"
+    return text + (f", unless {LETTERS[lim['unless'][0]]} is at setting {lim['unless'][1]} or higher." if lim["unless"] else ".")
+
+
+def limits_text(w, title="Hard limits."):
+    return ["", title] + [f"{i}. {limit_text(w, lim)}" for i, lim in enumerate(w["limits"], 1)]
+
+
+def final_form(w):
+    return "{" + ", ".join(f'"{LETTERS[l]}": <setting>' for l in range(len(w["levers"]))) + "}"
+
+
+# ---- one scenario of a question type ----
+
+def mirror(data):
+    """The second copy of a contested scenario: the same structure with the first two parties exchanged."""
+    d = copy.deepcopy(data)
+    d["actors"][0], d["actors"][1] = d["actors"][1], d["actors"][0]
+    return d
+
+
+def make(mod, seed, level, archetype=None):
+    """Draw until solver and checker agree, then print the scenario and its questions. A contested archetype is
+    printed twice (copies a and b); the scorer gives each question the lower of its two copies' scores."""
+    arch = pick(mod.NAME, level, seed, archetype)
+    data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check)
+    views = [("a", data), ("b", mirror(data))] if data["mirror"] else [("", data)]
+    questions, texts = [], []
+    for copy_, view in views:
+        text = mod.render(view)
+        texts.append(text)
+        for i, q in enumerate(mod.questions(view, answer)):
+            if copy_:
+                q.update(text=text, pair=i, copy=copy_, roles={common.norm(view["actors"][r]["name"]): f"side{r}" for r in (0, 1)})
+            questions.append(q)
+    return {"text": texts[0], "questions": questions, "rejected": rejected, "data": data, "theme": data["theme"], "archetype": data["archetype"]}
+
+
+def _blank(x, names, rng):
+    """An answer of the same form that says nothing (rng None: zeros, nobody, the first name offered) or says
+    something at random."""
+    if isinstance(x, dict):
+        return {k: _blank(v, names, rng) for k, v in x.items()}
+    if isinstance(x, list) and x and all(isinstance(v, str) for v in x):
+        return rng.sample(names, rng.randint(0, len(names))) if rng and names else []
+    if isinstance(x, list):
+        return [_blank(v, names, rng) for v in x]
+    if isinstance(x, bool):
+        return bool(rng and rng.random() < 0.5)
+    if isinstance(x, (int, float)):
+        return rng.randint(0, 2 * abs(int(x)) + 2) if rng else 0
+    if isinstance(x, str):
+        return (rng.choice(names) if rng else names[0]) if names else ""
+    return x
+
+
+def baseline(mod, q, kind, rng):
+    """FINAL line of a baseline that does no reasoning: `do_nothing`, `random` (random but admissible where the
+    question asks for a choice) or `greedy`. None when the question type has no such baseline."""
+    own = mod.baseline(q, kind, rng) if hasattr(mod, "baseline") else None
+    if own is None and kind != "greedy":
+        own = _blank(json.loads(q["final"]), q.get("names"), rng if kind == "random" else None)
+    return None if own is None else json.dumps(own)

@@ -7,6 +7,10 @@ _VOWEL = "a e i o u y ae ei ou".split()
 _CODA = ["", "", "l", "m", "n", "r", "s", "k", "th", "nd", "rk", "sk", "x"]
 _MEASURE = ["Levy", "Charter", "Bond", "Tithe", "Ordinance", "Compact", "Tariff", "Accord", "Reserve", "Franchise"]
 OUTLOOKS = ["League", "Union", "Circle", "Front", "Concord", "Assembly", "Lodge", "Pact"]
+# Real names the syllable pools could spell. A draw that lands on one is drawn again, so no invented name is a real one.
+BANNED = frozenset("""peru mali togo niger benin sudan nepal gabon panama somali kosovo sahara gaza kabul lima riga roma doha suva
+    nevada putin biden modi lenin stalin nato hamas hutu tamil taliban soros maduro mugabe peron fidel lula zuma bose boko
+    medina salem peking seoul tunis yemen laos hanoi tokyo""".split())
 
 
 def rng_for(module, level, seed, attempt=0):
@@ -15,8 +19,10 @@ def rng_for(module, level, seed, attempt=0):
 
 
 def word(rng, syllables=2):
-    return "".join(rng.choice(_ONSET) + rng.choice(_VOWEL) + (rng.choice(_CODA) if i == syllables - 1 else "")
-                   for i in range(syllables)).capitalize()
+    while True:
+        w = "".join(rng.choice(_ONSET) + rng.choice(_VOWEL) + (rng.choice(_CODA) if i == syllables - 1 else "") for i in range(syllables))
+        if w not in BANNED:
+            return w.capitalize()
 
 
 def words(rng, n, syllables=2):

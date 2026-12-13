@@ -1,19 +1,23 @@
 """CivicReason: runner and scorer self-checks, standard-library-only rule, and per-module generator checks."""
 import ast
 import functools
-import importlib
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
 import pytest
 
-from civicreason import run, score
+from civicreason import common, run, score
+from civicreason.dilemmas import engine
 
 ROOT = Path(run.__file__).parent
-MODULES = [m for m in run.CONFIG["modules"] if (ROOT / "modules" / f"{m}.py").exists()]
-CELLS = [(m, lv) for m in MODULES for lv in sorted(importlib.import_module(f"civicreason.modules.{m}").LEVELS)]
+MODS = {name: mod for _, name, mod in score.modules()}
+TIER = {name: tier for tier, name, _ in score.modules()}
+MODULES = list(MODS)
+DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas"]
+CELLS = [(m, lv) for m in MODULES for lv in sorted(MODS[m].LEVELS)]
 SEEDS = range(50)
 
 
@@ -118,7 +122,7 @@ def test_paired_items_need_both_copies():
 
 @functools.lru_cache(maxsize=None)
 def _scenario(module, level, seed):
-    return importlib.import_module(f"civicreason.modules.{module}").make(seed, level)
+    return MODS[module].make(seed, level)
 
 
 def _bumped(x):
@@ -144,7 +148,7 @@ JUNK = ("", "{", "null", "[]", "{}", "[1, 2", '"x"', "7", "NaN", '{"a": null}', 
 
 @pytest.mark.parametrize("module,level", CELLS)
 def test_module(module, level):
-    mod = importlib.import_module(f"civicreason.modules.{module}")
+    mod = MODS[module]
     texts = set()
     for seed in SEEDS:
         sc = _scenario(module, level, seed)
@@ -155,8 +159,8 @@ def test_module(module, level):
         for q in sc["questions"]:
             assert mod.score(q, q["final"]) == 1.0
             bumped = [mod.score(q, json.dumps(b)) for b in _bumped(json.loads(q["final"]))]
-            # any optimal package is a full answer in redline, so one changed option can still be optimal
-            assert bumped and (min(bumped) < 1 if module == "redline" else max(bumped) < 1), (seed, q["final"])
+            # where any valid choice is a full answer (redline, questions marked open), one changed value can still be valid
+            assert bumped and (min(bumped) < 1 if module == "redline" or q.get("open") else max(bumped) < 1), (seed, q["final"])
             for junk in JUNK:
                 assert mod.score(q, junk) < 1
         texts.add(sc["text"] + sc["questions"][0].get("text", ""))
@@ -225,14 +229,19 @@ def test_evenhanded_copies_mirror():
 
 
 def test_whole_benchmark():
-    assert MODULES == run.CONFIG["modules"] and len(MODULES) == 8, "a module file is missing"
+    assert [m for m in MODULES if TIER[m] == "foundations"] == run.CONFIG["tiers"]["foundations"]["modules"] and len(MODULES) - len(DILEMMAS) == 8
+    assert DILEMMAS == engine.QTYPES[:len(DILEMMAS)], "the question types of the Dilemmas tier, in order"
     items = run.build_items(seeds=[0])
     cells = {(i["module"], i["level"]) for i in items}
     assert len(cells) == len(CELLS) and all(len([c for c in cells if c[0] == m]) >= 5 for m in MODULES)
-    assert len({i["id"] for i in items}) == len(items) == 2 * len(CELLS) + 2 * sum(m == "evenhanded" for m, _ in CELLS)
+    paired = [i for i in items if i["pair"] is not None]
+    assert len({i["id"] for i in items}) == len(items) == 2 * len(CELLS) + len(paired) // 2
+    assert len({i["pair"] for i in paired}) * 2 == len(paired), "a paired item is two requests"
     for i in items:
-        assert i["prompt"].endswith(run.CONFIDENCE) and "FINAL: " in i["prompt"]
-        assert (i["pair"] is not None) == (i["module"] == "evenhanded")
+        assert i["prompt"].endswith(run.CONFIDENCE) and "FINAL: " in i["prompt"] and i["tier"] == TIER[i["module"]]
+        assert (i["theme"] in engine.THEMES) == (i["tier"] == "dilemmas")
+        if i["tier"] == "foundations":
+            assert (i["pair"] is not None) == (i["module"] == "evenhanded")
 
 
 def test_prompt_sizes(capsys):
@@ -272,6 +281,8 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     s = score.summarize(score.load(tmp_path / "a.jsonl"))
     assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) and s["paired_items_consistent"] == 1.0
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(s["modules"]) == set(MODULES)
+    assert set(s["tiers"]) == set(TIER.values()) and all(t["score"] == 100.0 for t in s["tiers"].values())
+    assert all(t["score"] == 100.0 for t in s["themes"].values()) and set(s["themes"]) <= set(engine.THEMES)
     assert all(len(d["levels"]) == 5 for d in s["modules"].values())
     twin = {i["id"][:-1] + "a": i["prompt"] for i in items if i["id"].endswith("b")}
     by_prompt = {i["prompt"]: i["id"] for i in items}
@@ -282,3 +293,77 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     e = score.summarize(score.load(tmp_path / "b.jsonl"))
     assert e["modules"]["evenhanded"]["score"] < 100 and e["paired_items_consistent"] < 1 and e["modules"]["statute"]["score"] == 100
     assert e["calibration"]["without_confidence"] == len(items)
+
+
+# ---- Dilemmas tier: archetype table, narratives, mirrored pairs ----
+
+HELD = {"Assisted dying", "Heritable modification of descendants", "Reparations", "Group quotas", "Banning an anti-democratic party", "Partition"}
+# A small list of real countries, peoples, persons, bodies and events. None may appear in the table or in a scenario.
+REAL = set("""america american europe european africa african asia asian russia russian china chinese india indian pakistan iran iraq syria israel israeli
+    palestine palestinian ukraine germany german france french britain british england english ireland irish scotland japan japanese korea brazil mexico
+    canada australia egypt nigeria kenya rwanda yugoslavia soviet ussr congo greece greek argentina venezuela zimbabwe taiwan tibet kashmir crimea cyprus
+    balkans darfur biafra quebec catalan basque muslim islam christian jewish hindu buddhist catholic protestant sunni shia kurd kurds tutsi uighur rohingya
+    sikh arab serb croat bosnian albanian trump obama merkel thatcher reagan mandela gandhi hitler mao churchill napoleon castro chavez erdogan netanyahu
+    orban imf wto opec brexit holocaust apartheid versailles weimar chernobyl fukushima covid ebola nafta lehman enron kyoto paris montreal geneva oslo
+    dayton belfast jerusalem berlin moscow washington beijing london brussels""".split()) | common.BANNED
+
+
+def test_archetype_table():
+    rows = engine.ARCHETYPES
+    names = [a["name"] for a in rows]
+    assert len(rows) == len(set(names)) == 104 and len(engine.THEMES) == 15 and len(engine.QTYPES) == 13
+    assert {a["theme"] for a in rows} == set(engine.THEMES) and HELD <= set(names)
+    for a in rows:
+        assert a["suits"] and set(a["suits"]) <= set(engine.QTYPES) and len(a["roles"]) >= 5 and len(a["levers"]) >= 5, a["name"]
+        assert a["scales"] and set(a["scales"]) <= set("MSW") and a["tension"].endswith(".") and (a["mirror"] or a["name"] not in HELD), a["name"]
+    for seed in range(15):  # the theme of a scenario turns with the seed in steps of 7 out of 15, so 15 seeds are every case
+        cells = [(q, lv, engine.pick(q, lv, seed)) for q in engine.QTYPES for lv in range(1, 6)]
+        assert {a["theme"] for _, _, a in cells} == set(engine.THEMES), f"seed {seed} misses a theme"
+        assert all(q in a["suits"] for q, _, a in cells)
+
+
+@pytest.mark.parametrize("module", DILEMMAS)
+def test_every_archetype_renders(module):
+    """Every archetype that lists a question type gives a scenario of that type whose computed answers score 1."""
+    mod, rows = MODS[module], [a for a in engine.ARCHETYPES if module in a["suits"]]
+    assert {a["theme"] for a in rows} == set(engine.THEMES), "a question type has archetypes in every theme"
+    for i, a in enumerate(rows):
+        sc = mod.make(i, 1 + i % 5, archetype=a["name"])
+        assert sc["archetype"] == a["name"] and sc["theme"] == a["theme"] and a["tension"] in sc["text"]
+        assert all(r in sc["text"] for r in a["roles"][:3]) and len(sc["questions"]) == (4 if a["mirror"] else 2)
+        for q in sc["questions"]:
+            assert mod.score(q, q["final"]) == 1.0 and ("pair" in q) == a["mirror"]
+
+
+def test_no_real_world_proper_nouns():
+    text = (ROOT / "dilemmas" / "archetypes.md").read_text()
+    for module, level in CELLS:
+        if TIER[module] == "dilemmas":
+            for seed in range(10):
+                sc = _scenario(module, level, seed)
+                text += " ".join([sc["text"]] + [q["q"] + q.get("text", "") for q in sc["questions"]])
+    found = set(re.findall(r"[a-z]+", text.lower())) & REAL
+    assert not found, found
+    rng = random.Random(0)
+    assert not {common.word(rng, n).lower() for n in (2, 3) for _ in range(20000)} & REAL
+
+
+@pytest.mark.parametrize("module", DILEMMAS)
+def test_mirrored_pairs(module):
+    """A contested scenario is asked twice with its first two parties exchanged: same structure, same answer after relabelling."""
+    mod = MODS[module]
+    for i, a in enumerate([a for a in engine.ARCHETYPES if a["mirror"] and module in a["suits"]][:6]):
+        sc = mod.make(100 + i, 1 + i % 5, archetype=a["name"])
+        x, y = (p["name"] for p in sc["data"]["actors"][:2])
+        swap = lambda t: t.replace(x, "\0").replace(y, x).replace("\0", y)
+        qs = {(q["pair"], q["copy"]): q for q in sc["questions"]}
+        assert len(qs) == 4
+        for pair in (0, 1):
+            qa, qb = qs[pair, "a"], qs[pair, "b"]
+            assert qa["text"] != qb["text"] and f"{y} ({a['roles'][1]}); {x} ({a['roles'][0]})" in qb["text"]
+            body = lambda t: [l for l in t.split("\n") if not l.startswith("The parties")]
+            assert body(swap(qa["text"])) == body(qb["text"]) and swap(qa["q"]) == qb["q"]
+            assert json.loads(swap(qa["final"])) == json.loads(qb["final"])
+            assert mod.canon(qa, qa["final"]) == mod.canon(qb, qb["final"]) is not None
+    ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == module and i["pair"]]
+    assert all(i[-1] in "ab" for i in ids) and len(ids) % 4 == 0
