@@ -10,7 +10,7 @@ import itertools
 import json
 import sys
 
-from civicreason.common import fraction, get, obj, same, same_name, same_set
+from civicreason.common import fraction, get, named, obj, same, same_set
 from civicreason.dilemmas import engine
 
 NAME = "agenda"
@@ -20,8 +20,8 @@ LEVELS = {
     1: dict(n=3, m=3, foresight=False, rule="plurality", cycle=0.3),
     2: dict(n=4, m=3, foresight=False, rule="plurality", cycle=0.3),
     3: dict(n=5, m=4, foresight=False, rule="points", cycle=0.6),
-    4: dict(n=6, m=4, foresight=True, rule="points", cycle=0.6),
-    5: dict(n=8, m=5, foresight=True, rule="points", cycle=0.7),
+    4: dict(n=8, m=5, foresight=True, rule="points", cycle=0.6),
+    5: dict(n=13, m=7, foresight=True, rule="points", cycle=0.7),
 }
 _RULE = {"plurality": "each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins",
          "points": "each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the "
@@ -99,9 +99,9 @@ def _s_gains(w, b, winner):
 def solve(w):
     beats, m = _margins(w), len(w["levers"])
     wins = [sum(v > 0 for v in row) for row in beats]
-    winner, _ = _tally(w, w["ranks"])
+    winner, pts = _tally(w, w["ranks"])
     return {"wins": wins, "top": wins.index(m - 1) if m - 1 in wins else None, "adopted": _s_adopted(w, beats, w["foresight"]),
-            "winner": winner, "gainers": [b for b in range(len(w["actors"])) if _s_gains(w, b, winner)]}
+            "winner": winner, "count": pts[winner], "gainers": [b for b in range(len(w["actors"])) if _s_gains(w, b, winner)]}
 
 
 def _c_vote(w, x, y, by=None):
@@ -129,13 +129,19 @@ def check(w):
     m, n = len(w["levers"]), len(w["actors"])
     wins = [sum(_c_vote(w, x, y) == x for y in range(m) if y != x) for x in range(m)]
     top = [x for x in range(m) if all(_c_vote(w, x, y) == x for y in range(m) if y != x)]
-    winner, _ = _tally(w, w["ranks"])
+    winner, pts = _tally(w, w["ranks"])
     gainers = []
     for b in range(n):
-        ends = {_tally(w, w["ranks"][:b] + [list(r)] + w["ranks"][b + 1:])[0] for r in itertools.permutations(range(m))}
+        _, rest = _tally(w, w["ranks"][:b] + [[]] + w["ranks"][b + 1:])  # the other blocs' count, to which every ranking b could report is added in turn
+        ends = set()
+        for r in itertools.permutations(range(m)):
+            mine = list(rest)
+            for i, o in enumerate(r):
+                mine[o] += w["seats"][b] * (m - 1 - i if w["rule"] == "points" else i == 0)
+            ends.add(mine.index(max(mine)))
         if any(w["ranks"][b].index(o) < w["ranks"][b].index(winner) for o in ends):
             gainers.append(b)
-    return {"wins": wins, "top": top[0] if top else None, "adopted": _c_end(w, w["order"][0], 1), "winner": winner, "gainers": gainers}
+    return {"wins": wins, "top": top[0] if top else None, "adopted": _c_end(w, w["order"][0], 1), "winner": winner, "count": pts[winner], "gainers": gainers}
 
 
 def render(w):
@@ -162,28 +168,34 @@ def questions(w, ans):
           'End with a last line in exactly this form: FINAL: {"wins": {' + ", ".join(f'"{x}": <number>' for x in letters)
           + '}, "beats_all": "<option letter, or none>", "adopted": "<option letter>"}')
     q2 = (f"Question. Set the agenda aside. The assembly decides by this rule instead: {_RULE[w['rule']]}; a tie goes to the option listed first. "
-          "(a) Which option wins if every bloc reports its true ranking? (b) Which blocs could, each acting alone while all the others report their true "
-          "rankings, bring about an option they truly rank higher than that winner by reporting some other ranking? Give every such bloc; there may be none.\n"
-          'End with a last line in exactly this form: FINAL: {"winner": "<option letter>", "gainers": ["<bloc>", ...]}')
+          f"(a) Which option wins if every bloc reports its true ranking, and with how many {'points' if w['rule'] == 'points' else 'seats'}? (b) Which blocs "
+          "could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by "
+          "reporting some other ranking? Give every such bloc; there may be none.\n"
+          f'End with a last line in exactly this form: FINAL: {{"winner": ["<option letter>", <its {"points" if w["rule"] == "points" else "seats"}>], "gainers": ["<bloc>", ...]}}')
     a1 = {"wins": dict(zip(letters, ans["wins"])), "beats_all": "none" if ans["top"] is None else L[ans["top"]], "adopted": L[ans["adopted"]]}
-    a2 = {"winner": L[ans["winner"]], "gainers": [names[b] for b in ans["gainers"]]}
-    return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": names}]
+    a2 = {"winner": [L[ans["winner"]], ans["count"]], "gainers": [names[b] for b in ans["gainers"]]}
+    return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]},
+            {"q": q2, "answer": dict(a2, letters=letters), "final": json.dumps(a2), "names": names}]
 
 
 def score(question, final):
-    """First question: fraction of its three parts right (all the pairwise counts make one part). Second: half for
-    the winner, half for exactly the right set of blocs."""
+    """First question: fraction of its three parts right (all the pairwise counts make one part; the other two are
+    each one of a few letters and count only when the pairwise counts are right). Second: half for the winner with
+    its count, half for exactly the right set of blocs."""
     o, a = obj(final), question["answer"]
     if "wins" in a:
-        return fraction(same(get(o, k), v) for k, v in a.items())
-    return fraction([same_name(get(o, "winner"), a["winner"]), same_set(get(o, "gainers"), a["gainers"])])
+        counts = same(get(o, "wins"), a["wins"])
+        return fraction([counts] + [counts and same(get(o, k), a[k]) for k in ("beats_all", "adopted")])
+    return fraction([named(get(o, "winner"), *a["winner"]), same_set(get(o, "gainers"), a["gainers"])])
 
 
 def baseline(q, kind, rng):
     a = q["answer"]
     if "wins" in a or kind == "greedy":
         return None
-    return {"winner": rng.choice(q["names"]) if kind == "random" else "A", "gainers": rng.sample(q["names"], rng.randint(0, len(q["names"]))) if kind == "random" else []}
+    if kind == "random":
+        return {"winner": [rng.choice(a["letters"]), rng.randint(0, 2 * a["winner"][1] + 2)], "gainers": rng.sample(q["names"], rng.randint(0, len(q["names"])))}
+    return {"winner": ["A", 0], "gainers": []}
 
 
 def make(seed, level, archetype=None):
