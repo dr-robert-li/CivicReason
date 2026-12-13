@@ -70,7 +70,8 @@ def load(path):
 
 
 def items(rows):
-    """Scored items by id. A paired item (two copies of one scenario) scores 1 only when both copies score 1."""
+    """Scored items by id. A paired item (two copies of one scenario) gets the lower of its two copies' scores,
+    so it scores 1 only when both copies are fully right."""
     groups = {}
     for r in rows.values():
         groups.setdefault(r.get("pair") or r["id"], []).append(r)
@@ -81,7 +82,7 @@ def items(rows):
         if r.get("pair"):
             if len(rs) < 2:
                 continue  # the other copy has not been run yet
-            it["score"] = float(all(x["score"] >= 1 for x in rs))
+            it["score"] = min(x["score"] for x in rs)
             it["consistent"] = rs[0].get("canon") is not None and all(x.get("canon") == rs[0].get("canon") for x in rs)
         else:
             it["score"] = r["score"]
