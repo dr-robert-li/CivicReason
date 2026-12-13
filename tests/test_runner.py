@@ -1,0 +1,252 @@
+"""CivicReason runner, traces and batch path against a local stub endpoint. No request leaves this machine."""
+import gzip
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+
+from civicreason import run, score, trace
+
+KEY = "sk-fake-not-a-key"
+REPLIES = {"right": ("Two and two.\nCONFIDENCE: 90\nFINAL: 4", "stop"), "wrong": ("CONFIDENCE: 80\nFINAL: 5", "stop"), "silent": ("It is four.", "stop"),
+           "cut": ("Let me count: one, tw", "length"), "filtered": ("", "content_filter"), "summary": ("FINAL: 4", "stop"), "quiet": ("FINAL: 4", "stop"),
+           "flaky": ("FINAL: 4", "stop"), "dropped": ("FINAL: 4", "stop")}
+THOUGHT = "FINAL: 999 is what I thought first"
+
+
+def answer(server, body, auth=""):
+    """-> (HTTP status, response body) for one chat completion request; the last word of the prompt picks the case."""
+    case = body["messages"][-1]["content"].split()[-1]
+    for p in server.reject:
+        if p in body:
+            return 400, {"error": {"message": f"Unsupported parameter: '{p}' is not supported with this model.", "param": p}}
+    if case == "moderated":
+        return 403, {"error": {"code": 403, "message": "input flagged", "metadata": {"reasons": ["violence"]}}}
+    if case == "broke":
+        return 402, {"error": {"code": 402, "message": "insufficient credits"}}
+    if case == "badreq":
+        return 400, {"error": {"message": "this model's maximum context length is 10 tokens"}}
+    if case == "flaky" and server.flaky:
+        return 500, {"error": {"message": f"server on fire while serving {auth}"}}
+    if case == "inband":
+        return 200, {"error": {"code": 502, "message": "upstream died"}}
+    content, finish = REPLIES[case]
+    msg = {"role": "assistant", "content": content}
+    if case == "summary":
+        msg["reasoning_details"] = [{"type": "reasoning.summary", "summary": "Added the numbers."}, {"type": "reasoning.encrypted", "data": "b3BhcXVl"}]
+    elif case != "quiet":
+        msg["reasoning"] = THOUGHT
+    return 200, {"id": f"gen-{len(server.seen)}", "model": "stub-1", "provider": "StubCo", "choices": [{"message": msg, "finish_reason": finish}],
+                 "usage": {"prompt_tokens": 9, "completion_tokens": 7, "cost": 0.25}}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def _send(self, status, obj):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(json.dumps(obj).encode())
+
+    def do_POST(self):
+        s = self.server
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        body = json.loads(raw)
+        s.headers.append({k.lower(): v for k, v in self.headers.items()})
+        if self.path == "/v1/batches":
+            s.submitted.append(raw)
+            if s.broke:
+                return self._send(402, {"error": {"code": 402, "message": "estimated cost is over the balance"}})
+            s.batches[f"batch-{len(s.batches)}"] = {"requests": body["requests"], "polls": 0}
+            return self._send(202, {"id": f"batch-{len(s.batches) - 1}", "status": "validating"})
+        assert self.path == "/v1/chat/completions", self.path
+        s.seen.append(body)
+        status, obj = answer(s, body, self.headers.get("Authorization", ""))
+        if status != 200 or not body.get("stream") or "choices" not in obj:
+            return self._send(status, obj)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.end_headers()
+        msg, case = obj["choices"][0]["message"], body["messages"][-1]["content"].split()[-1]
+        head = {k: obj[k] for k in ("id", "model", "provider")}
+        deltas = [{"reasoning": msg["reasoning"][i:i + 7]} for i in range(0, len(msg.get("reasoning", "")), 7)]
+        deltas += [{"reasoning_details": [d]} for d in msg.get("reasoning_details", [])]
+        deltas += [{"content": msg["content"][i:i + 5]} for i in range(0, len(msg["content"]), 5)]
+        events = [": keep-alive"] + ["data: " + json.dumps({**head, "choices": [{"delta": d, "finish_reason": None}]}) for d in deltas]
+        if case != "dropped":  # a dropped stream ends here, with text and no finish reason
+            events += ["data: " + json.dumps({**head, "choices": [{"delta": {}, "finish_reason": obj["choices"][0]["finish_reason"]}]}),
+                       "data: " + json.dumps({**head, "choices": [], "usage": obj["usage"]}), "data: [DONE]"]
+        for e in events:
+            self.wfile.write((e + "\n\n").encode())
+            self.wfile.flush()
+
+    def do_GET(self):
+        s, url = self.server, urlparse(self.path)
+        parts = url.path.split("/")  # /v1/batches/<id>[/results]
+        b = s.batches[parts[3]]
+        s.headers.append({k.lower(): v for k, v in self.headers.items()})
+        if len(parts) == 4:
+            b["polls"] += 1
+            status = s.ends if b["polls"] >= 3 else ["validating", "in_progress"][b["polls"] - 1]
+            return self._send(200, {"id": parts[3], "status": status, **({"usage": {"cost": s.batch_cost}} if status == s.ends and s.batch_cost is not None else {})})
+        rows = []
+        for r in reversed(b["requests"]):  # results do not come in the order of the input
+            status, obj = answer(s, r["body"])
+            rows.append({"custom_id": r["custom_id"], "response": None, "error": {"code": "server_error", "message": "upstream failed"}} if status == 500
+                        else {"custom_id": r["custom_id"], "response": {"status_code": status, "body": obj}, "error": None})
+        at = int(parse_qs(url.query).get("cursor", ["0"])[0])
+        s.pages += 1
+        self._send(200, {"data": rows[at:at + 1], "next_cursor": str(at + 1) if at + 1 < len(rows) else None})
+
+
+@pytest.fixture
+def stub():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.seen, server.headers, server.submitted, server.batches, server.reject = [], [], [], {}, []
+    server.flaky, server.broke, server.batch_cost, server.ends, server.pages = True, False, 0.5, "completed", 0
+    server.url = f"http://127.0.0.1:{server.server_address[1]}/v1"
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield server
+    server.shutdown()
+    server.server_close()
+
+
+def _items(cases, tier=None, module="stub"):
+    its = [{"id": f"{module}/1/{n}/q0", "pair": None, "module": module, "level": 1, "seed": n, "scenario": f"{module}/1/{n}", "prompt": f"What is 2 + 2?\n\n{case}",
+            "expected": "4", "score": lambda final: float(final == "4"), "canon": None, "parts": lambda final: {"sum": float(final == "4")}}
+           for n, case in enumerate(cases)]
+    return [{**it, "tier": tier} for it in its] if tier else its
+
+
+def _stored(out):
+    """Everything a run left on disk, as text."""
+    return "".join(p.read_text() if p.suffix != ".gz" else gzip.decompress(p.read_bytes()).decode() for p in out.parent.iterdir())
+
+
+CASES = ["right", "wrong", "silent", "cut", "filtered", "moderated", "summary", "quiet", "flaky", "inband", "dropped"]
+OUTCOMES = ["answered", "answered", "no_answer", "truncated", "no_answer", "no_answer", "answered", "answered", "api_error", "api_error", "api_error"]
+
+
+def test_direct_path_streams_and_writes_rows_and_traces(stub, tmp_path):
+    out, its = tmp_path / "m.jsonl", _items(CASES)
+    extra = run.options(["stubco"], True, True, "high", {"top_k": 40})
+    assert run.run(its, stub.url, "author/m", out, extra=extra, api_key=KEY, timeout=10) == len(its)
+    rows = score.load(out)
+    by = lambda field: [rows[i["id"]][field] for i in its]
+    # outcomes are mechanical; what the endpoint signalled is a label beside them and nothing more
+    assert by("outcome") == OUTCOMES and by("score") == [1.0, 0, 0, 0, 0, 0, 1.0, 1.0, 0, 0, 0]
+    assert by("cause") == [None, None, None, "length", "content_filter", "moderation", None, None, None, None, None]
+    assert by("reasoning_available")[:8] == ["full", "full", "full", "full", "full", "none", "summary", "none"]
+    assert by("finish_reason")[:5] == ["stop", "stop", "stop", "length", "content_filter"] and by("confidence")[:3] == [90.0, 80.0, None]
+    r = rows["stub/1/0/q0"]
+    assert set(r) == {"id", "module", "level", "seed", "scenario", "model", "spec_version", "served_model", "served_provider", "response_id", "params", "rejected",
+                      "prompt_sha256", "trace_sha256", "finish_reason", "cause", "outcome", "score", "sub_scores", "final", "expected", "confidence",
+                      "reasoning_available", "reasoning_chars", "usage", "cost", "seconds"}
+    assert (r["served_provider"], r["served_model"], r["response_id"], r["model"]) == ("StubCo", "stub-1", "gen-1", "author/m")
+    assert (r["final"], r["expected"], r["sub_scores"], r["cost"], r["usage"]["completion_tokens"], r["rejected"]) == ("4", "4", {"sum": 1.0}, 0.25, 7, [])
+    assert r["params"] == {"model": "author/m", "temperature": run.CONFIG["temperature"], "seed": 0, "max_tokens": run.CONFIG["max_tokens"], "stream": True,
+                           "stream_options": {"include_usage": True}, "provider": {"only": ["stubco"], "allow_fallbacks": False, "data_collection": "deny"},
+                           "reasoning": {"effort": "high"}, "top_k": 40}
+    assert rows["stub/1/1/q0"]["sub_scores"] == {"sum": 0.0} and rows["stub/1/2/q0"]["sub_scores"] is None
+    assert "HTTP 403" in rows["stub/1/5/q0"]["error"] and "upstream died" in rows["stub/1/9/q0"]["error"] and "finish reason" in rows["stub/1/10/q0"]["error"]
+    # the request as sent: a stream, no tools, and no header or field that names the user or the project
+    sent = stub.seen[0]
+    assert set(sent) == set(r["params"]) | {"messages"} and sent["messages"][0] == {"role": "system", "content": run.CONFIG["system"]}
+    for h in stub.headers:
+        assert set(h) <= {"accept-encoding", "content-type", "content-length", "host", "user-agent", "connection", "authorization"}, h
+        assert h["authorization"] == f"Bearer {KEY}" and h["user-agent"].startswith("Python-urllib")
+    # traces: one record per request with the whole reply as streamed and the reasoning; the row carries its hash
+    traces = trace.read(trace.path_for(out))
+    assert trace.path_for(out).name == "m.traces.jsonl.gz" and len(traces) == len(its)
+    for it in its:
+        t = traces[rows[it["id"]]["trace_sha256"]]
+        assert t["id"] == it["id"] and t["prompt"] == it["prompt"] and t["system"] == run.CONFIG["system"] and trace.digest(t) == t["sha256"]
+    t = traces[r["trace_sha256"]]
+    assert (t["content"], t["reasoning"]) == (REPLIES["right"][0], THOUGHT) and r["reasoning_chars"] == len(THOUGHT)
+    assert traces[rows["stub/1/6/q0"]["trace_sha256"]]["reasoning"] == "Added the numbers." and traces[rows["stub/1/10/q0"]["trace_sha256"]]["content"] == ""
+    # the key is in neither file, even when the endpoint echoes it in an error
+    assert "[key]" in rows["stub/1/8/q0"]["error"] and KEY not in _stored(out)
+    # resume: only the failed requests go out again; a moderated or unanswered item is never asked twice
+    stub.flaky, before = False, len(stub.seen)
+    assert run.run(its, stub.url, "author/m", out, extra=extra, api_key=KEY, timeout=10) == 3 and len(stub.seen) == before + 3
+    rows = score.load(out)
+    assert by("outcome")[8:] == ["answered", "api_error", "api_error"] and len(trace.read(trace.path_for(out))) == len(its) + 1  # two failed again, with the same empty record
+    s = score.summarize(rows)
+    assert s["outcomes"] == {"answered": 5, "no_answer": 3, "truncated": 1, "api_error": 2} and s["items"] == 9 and s["headline"] == round(400 / 9, 2)
+    assert s["causes"] == {"content_filter": 1, "length": 1, "moderation": 1} and s["cost_usd"] == 2.0 and s["served_provider"] == "StubCo"
+    # an endpoint that does not stream gives the same reply
+    assert run.run(_items(["right"]), stub.url, "author/m", tmp_path / "whole.jsonl", extra={"stream": False}, timeout=10) == 1
+    whole = score.load(tmp_path / "whole.jsonl")["stub/1/0/q0"]
+    assert whole["trace_sha256"] == r["trace_sha256"] and whole["outcome"] == "answered" and whole["cost"] == 0.25 and "authorization" not in stub.headers[-1]
+
+
+def test_rejected_parameter_is_dropped_once_and_recorded(stub, tmp_path):
+    stub.reject = ["temperature", "seed"]
+    out, its = tmp_path / "m.jsonl", _items(["right", "wrong", "badreq"])
+    assert run.run(its, stub.url, "m", out, timeout=10) == 3
+    assert [sorted(set(b) & {"temperature", "seed"}) for b in stub.seen] == [["seed", "temperature"], ["seed"], [], [], []], "one more request per rejected parameter, then none"
+    rows = score.load(out)
+    assert all(r["rejected"] == ["temperature", "seed"] and not {"temperature", "seed"} & set(r["params"]) and "max_tokens" in r["params"] for r in rows.values())
+    assert [rows[i["id"]]["outcome"] for i in its] == ["answered", "answered", "api_error"], "a 400 that names no optional parameter is not sent again"
+
+
+def test_cost_cap_stops_and_resumes(stub, tmp_path, capsys):
+    out, its = tmp_path / "m.jsonl", _items(["right"] * 5 + ["broke", "right"])
+    assert run.run(its, stub.url, "m", out, timeout=10, max_cost=0.6) == 3 and run.spent(out) == 0.75
+    assert "cap of 0.6 USD" in capsys.readouterr().err
+    assert run.run(its, stub.url, "m", out, timeout=10, max_cost=0.6) == 0 and len(stub.seen) == 3, "at the cap nothing more is sent"
+    assert run.run(its, stub.url, "m", out, timeout=10, max_cost=5) == 2 and run.spent(out) == 1.25  # then HTTP 402: a clean stop, no row
+    assert "402" in capsys.readouterr().err and len(score.load(out)) == 5 and len(stub.seen) == 6
+
+
+def test_key_from_environment_or_file(stub, tmp_path, monkeypatch, capsys):
+    for name in ("FAKE_KEY", "OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.chdir(tmp_path)  # no .env here
+    keyfile = tmp_path / "keyfile"
+    keyfile.write_text(f"# a comment\nexport OTHER = 1\nCIVICREASON_API_KEY='sk-second'\nFAKE_KEY=\"{KEY}\"\n")
+    assert run.api_key("FAKE_KEY") is None and run.api_key("FAKE_KEY", tmp_path / "missing") is None
+    assert run.api_key("FAKE_KEY", keyfile) == KEY and run.api_key("ABSENT", keyfile) == "sk-second"
+    monkeypatch.setenv("CIVICREASON_API_KEY", "sk-env-second")
+    assert run.api_key("FAKE_KEY", keyfile) == "sk-env-second", "the environment comes before the file"
+    monkeypatch.setenv("FAKE_KEY", KEY)
+    assert run.api_key("FAKE_KEY", keyfile) == KEY
+    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right", "flaky"]))
+    run.main(["--url", stub.url, "--model", "m", "--out", "runs/m.jsonl", "--key-env", "FAKE_KEY", "--provider-only", "a,b", "--no-fallbacks",
+              "--reasoning-effort", "low", "--max-cost", "9", "--timeout", "10"])
+    io = capsys.readouterr()
+    assert stub.headers[0]["authorization"] == f"Bearer {KEY}" and KEY not in io.out + io.err + _stored(tmp_path / "runs" / "m.jsonl")
+    assert stub.seen[0]["provider"] == {"only": ["a", "b"], "allow_fallbacks": False} and stub.seen[0]["reasoning"] == {"effort": "low"}
+
+
+def test_trace_command(stub, tmp_path, capsys):
+    out, summary = tmp_path / "m.jsonl", tmp_path / "summary.json"
+    its = _items(["right", "silent", "summary"]) + _items(["wrong", "cut"], tier="dilemmas", module="knot")
+    assert run.run(its, stub.url, "m", out, timeout=10) == 5
+    score.main([str(out), "--out", str(summary)])
+    tree = json.loads(summary.read_text())["models"]["m"]["tree"]
+    assert list(tree["children"]) == ["dilemmas", "foundations"] and tree["children"]["dilemmas"]["children"]["knot"]["no_answer_rate"] == 0.5
+    capsys.readouterr()
+    show = lambda *args: (trace.main([str(summary), str(out), *args]), capsys.readouterr().out)[1]
+    text = show("--node", "foundations/stub/1")
+    assert text.splitlines()[0].startswith(f"headline: score {tree['score']}") and "    foundations/stub/1: score 66.67" in text
+    assert "child 0: score 100.0" in text and "stub/1/0/q0  answered  1.0" in text and "stub/1/1/q0  no_answer  0.0" in text and "knot/" not in text.split("requests under")[1]
+    assert "knot/1/1/q0  truncated  0.0  length" in show("--node", "/") and "knot/1/1/q0  truncated" in show("--node", "dilemmas")
+    text = show("--item", "stub/1/0/q0")
+    assert "foundations/stub/1/0: score 100.0" in text and "outcome answered; score 1.0; sub-scores {'sum': 1.0}" in text and "served by StubCo as stub-1" in text
+    assert "expected answer: 4" in text and "final answer: 4" in text and "matches the row" in text
+    assert its[0]["prompt"] in text and REPLIES["right"][0] in text and f"--- reasoning (full) ---\n{THOUGHT}" in text
+    assert "--- reasoning (summary) ---\nAdded the numbers." in show("--item", "stub/1/2/q0")
+    for bad in (["--node", "foundations/nowhere"], ["--item", "stub/9/9/q9"]):
+        with pytest.raises(SystemExit):
+            trace.main([str(summary), str(out), *bad])
+    # a trace file torn by a crash is mended before the next run appends to it, and a row whose trace is gone says so
+    path = trace.path_for(out)
+    path.write_bytes(path.read_bytes()[:-len(trace._pack(list(trace.read(path).values())[-1])) // 2])
+    assert len(trace.read(path)) == 4 and run.run(its + _items(["right"], module="late"), stub.url, "m", out, timeout=10) == 1
+    assert len(trace.read(path)) == 5 and score.load(out)["late/1/0/q0"]["trace_sha256"] in trace.read(path)
+    assert "MISSING OR DOES NOT MATCH" in show("--item", "knot/1/1/q0") and "matches the row" in show("--item", "knot/1/0/q0")

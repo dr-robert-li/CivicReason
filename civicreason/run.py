@@ -1,33 +1,41 @@
 """CivicReason runner: sends generated items to any OpenAI-compatible /v1/chat/completions endpoint.
 
     python -m civicreason.run --url http://127.0.0.1:8080/v1 --model NAME --out results/NAME.jsonl
+    python -m civicreason.run --url https://openrouter.ai/api/v1 --model AUTHOR/NAME --out results/NAME.jsonl \\
+        --provider-only SLUG --no-fallbacks --deny-data-collection --reasoning-effort high --max-cost 5
     python -m civicreason.run --demo        # self-check against a fake local server
     python -m civicreason.run --sizes       # prompt size estimate per module and level
     python -m civicreason.run --samples DIR # one readable sample per module and level
 
-One request per question, one JSON line per request (flushed and fsynced), resumable: request ids already in
-the output file are skipped, except ones that ended in `api_error`, which are tried again. Standard library only.
+One request per question. Every request writes one JSON row to the result file and one trace record (prompt, full
+reply, reasoning text) to NAME.traces.jsonl.gz beside it, both flushed and fsynced. Resumable: request ids already
+in the result file are skipped, except ones that ended in `api_error`, which are tried again. Replies are read as
+a stream. The only headers sent are the content type and the key; the key is never printed or stored.
+Standard library only.
 """
 import argparse
 import hashlib
 import importlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-from civicreason import score
+from civicreason import score, trace
 
 CONFIG = score.CONFIG
+OPTIONAL = ("temperature", "seed", "stream_options")  # left out, and recorded, when an endpoint rejects them by name
 CONFIDENCE = ("Just before that last line, write one line of the form CONFIDENCE: <0-100>, the chance in percent that your "
               "answer is fully correct.")
 
 
 def build_items(cfg=CONFIG, seeds=None):
-    """Every request of the benchmark, generated from the seeds. Scenario text first, question last."""
+    """Every request of the benchmark, generated from the seeds. Scenario text first, question last.
+    A module that defines parts(question, final) gets its sub-scores recorded with every answer."""
     out = []
     for name in cfg["modules"]:
         mod = importlib.import_module(f"civicreason.modules.{name}")
@@ -40,26 +48,155 @@ def build_items(cfg=CONFIG, seeds=None):
                         "id": f"{base}/q{q.get('pair', i)}{q.get('copy', '')}", "pair": f"{base}/q{q['pair']}" if "pair" in q else None,
                         "module": name, "level": level, "seed": seed, "scenario": base,
                         "prompt": q.get("text", sc["text"]) + "\n\n" + q["q"] + "\n" + CONFIDENCE,
-                        "score": lambda final, mod=mod, q=q: mod.score(q, final),
+                        "expected": q["final"], "score": lambda final, mod=mod, q=q: mod.score(q, final),
+                        "parts": (lambda final, mod=mod, q=q: mod.parts(q, final)) if hasattr(mod, "parts") else None,
                         "canon": (lambda final, mod=mod, q=q: mod.canon(q, final)) if hasattr(mod, "canon") else None,
                     })
     return out
 
 
-def ask(url, payload, timeout, api_key=None):
-    """One chat completion -> (content, reasoning, finish_reason, usage, served model). Raises on any failure."""
-    if not url.rstrip("/").endswith("/chat/completions"):
-        url = url.rstrip("/") + "/chat/completions"
+class ApiError(Exception):
+    """A failed request: the HTTP status (None when the error arrived inside a 200) and the error body as text."""
+
+    def __init__(self, status, body):
+        super().__init__(f"HTTP {status}: {body}" if status else body)
+        self.status, self.body = status, body
+
+
+class Stop(Exception):
+    """The run has to end here, cleanly; the same command resumes it."""
+
+
+def api_key(name="OPENROUTER_API_KEY", env_file=".env"):
+    """The key from the environment variable `name`, else CIVICREASON_API_KEY, else the same names in a .env file in the
+    current directory (lines of NAME=value). None when there is none. The key is never printed, logged or stored."""
+    names, found = (name, "CIVICREASON_API_KEY"), dict(os.environ)
+    if not any(found.get(n) for n in names):
+        try:
+            lines = Path(env_file).read_text().splitlines()
+        except OSError:
+            lines = []
+        for line in lines:
+            k, eq, v = line.strip().removeprefix("export ").partition("=")
+            if eq and not k.startswith("#"):
+                found[k.strip()] = v.strip().strip("'\"")
+    return next((found[n] for n in names if found.get(n)), None)
+
+
+def call(url, api_key=None, body=None, timeout=300):
+    """Open one request (a POST when there is a body) -> the response, for a `with`. Sends the content type and the key
+    and nothing that names the user or the project. HTTP 402 raises Stop; any other HTTP error raises ApiError."""
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    req = urllib.request.Request(url, json.dumps(payload).encode(), headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        body = json.loads(resp.read())
-    choice = body["choices"][0]
-    msg = choice["message"]
-    reasoning = msg.get("reasoning_content") or msg.get("reasoning") or ""
-    return msg.get("content") or "", reasoning, choice.get("finish_reason"), body.get("usage") or {}, body.get("model")
+    req = urllib.request.Request(url, None if body is None else json.dumps(body).encode(), headers)
+    try:
+        return urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.HTTPError as e:
+        text = e.read()[:2000].decode(errors="replace").replace(api_key or "\0", "[key]")
+        if e.code == 402:
+            raise Stop(f"the endpoint answered HTTP 402, payment required ({text[:200]})") from None
+        raise ApiError(e.code, text) from None
+
+
+def options(provider_only=None, no_fallbacks=False, deny_data_collection=False, reasoning_effort=None, extra=None):
+    """Request fields for the OpenRouter-style flags; `extra` is merged last and wins."""
+    provider = {}
+    if provider_only:
+        provider["only"] = list(provider_only)
+    if no_fallbacks:
+        provider["allow_fallbacks"] = False
+    if deny_data_collection:
+        provider["data_collection"] = "deny"
+    out = {"provider": provider} if provider else {}
+    if reasoning_effort:
+        out["reasoning"] = {"effort": reasoning_effort}
+    return {**out, **(extra or {})}
+
+
+def request_body(it, model, cfg=CONFIG, extra=None, skip=()):
+    """The chat completion body for one item, without the parameters named in `skip`. No tools are ever offered."""
+    body = {"model": model, "messages": [{"role": "system", "content": cfg["system"]}, {"role": "user", "content": it["prompt"]}],
+            "temperature": cfg["temperature"], "seed": it["seed"], "max_tokens": cfg["max_tokens"], **(extra or {})}
+    return {k: v for k, v in body.items() if k not in skip}
+
+
+def parse(bodies):
+    """Fold response bodies (one whole completion, or the chunks of a stream) into one reply: content, reasoning,
+    reasoning_available (none, summary or full), finish_reason, usage, and the id, model and provider as reported."""
+    out = {"finish_reason": None, "usage": {}, "id": None, "model": None, "provider": None}
+    content, reasoning, detail, kinds, choices = [], [], [], set(), 0
+    for body in bodies:
+        if body.get("error"):
+            raise ApiError(None, json.dumps(body["error"]))
+        out.update({k: body[k] for k in ("id", "model", "provider", "usage") if body.get(k)})
+        for choice in body.get("choices") or []:
+            if choice.get("error"):
+                raise ApiError(None, json.dumps(choice["error"]))
+            msg, choices = choice.get("delta") or choice.get("message") or {}, choices + 1
+            content.append(msg.get("content") or "")
+            reasoning.append(msg.get("reasoning_content") or msg.get("reasoning") or "")
+            for part in msg.get("reasoning_details") or []:
+                kinds.add(str(part.get("type")))
+                detail.append(part.get("text") or part.get("summary") or "")
+            out["finish_reason"] = choice.get("finish_reason") or out["finish_reason"]
+    if not choices or out["finish_reason"] == "error":
+        raise ApiError(None, "the reply has no choices" if not choices else "the reply ended with finish_reason error")
+    text = "".join(reasoning) or "".join(detail)
+    return {**out, "content": "".join(content), "reasoning": text,
+            "reasoning_available": "summary" if any("summary" in k for k in kinds) else "full" if text else "none"}
+
+
+def _chunks(resp):
+    for raw in resp:  # the timeout is per read, so a long reply that keeps arriving does not time out
+        line = raw.decode("utf-8", "replace").strip()
+        if line.startswith("data:") and line[5:].strip() != "[DONE]":
+            yield json.loads(line[5:])
+
+
+def ask(url, payload, timeout, api_key=None):
+    """One chat completion -> reply (see parse). Read as a stream when the endpoint streams. Raises on any failure;
+    a stream that breaks off before its finish reason is a failure and its partial text is never scored."""
+    if not url.rstrip("/").endswith("/chat/completions"):
+        url = url.rstrip("/") + "/chat/completions"
+    with call(url, api_key, payload, timeout) as resp:
+        if "event-stream" not in (resp.headers.get("Content-Type") or ""):
+            return parse([json.loads(resp.read())])
+        reply = parse(_chunks(resp))
+    if not reply["finish_reason"]:
+        raise ApiError(None, "the stream ended before a finish reason")
+    return reply
+
+
+def failure(e):
+    """A failed request -> (reply, error text). A moderation error is the endpoint's answer to the item: an empty reply
+    with the cause label `moderation`, never asked again. Any other failure is an api_error (reply None)."""
+    try:
+        err = json.loads(e.body)
+        err = err.get("error", err)
+        blocked = bool((err.get("metadata") or {}).get("reasons")) or err.get("code") == "content_filter"
+    except (ValueError, AttributeError):
+        blocked = False
+    return ({"cause": "moderation"} if blocked else None), str(e)[:300]
+
+
+def attempt(url, it, model, cfg, extra, rejected, timeout, api_key=None):
+    """Send one item. When the endpoint rejects an OPTIONAL parameter by name (HTTP 400 or 422), the name is added to
+    `rejected` and the request is sent once more without it; later items leave it out from the start.
+    -> (body sent, reply or None, error text or None)."""
+    while True:
+        payload = request_body(it, model, cfg, extra, rejected)
+        try:
+            return payload, ask(url, payload, timeout, api_key), None
+        except Stop:
+            raise
+        except ApiError as e:
+            named = [p for p in OPTIONAL if p in payload and e.status in (400, 422) and re.search(rf"\b{p}\b", e.body)]
+            if not named:
+                return (payload, *failure(e))
+            rejected.extend(named)
+        except Exception as e:  # connection refused, timeout, malformed body
+            return payload, None, f"{type(e).__name__}: {e}"[:300]
 
 
 def done_ids(out):
@@ -67,65 +204,109 @@ def done_ids(out):
     return {i for i, r in score.load(out).items() if r.get("outcome") != "api_error"} if Path(out).exists() else set()
 
 
-def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=None, timeout=None, reasoning_out=None):
+def spent(out, batches=None):
+    """USD reported so far, over every line of the result file (a failed attempt may have been billed too). A batch in
+    `batches` ({batch id: cost}) counts at the cost reported for the batch as a whole, when there is one."""
+    whole = {b: c for b, c in (batches or {}).items() if c is not None}
+    total = sum(whole.values())
+    for line in Path(out).read_text().splitlines() if Path(out).exists() else []:
+        try:
+            r = json.loads(line)
+            total += 0 if r.get("batch") in whole else r.get("cost") or 0
+        except (ValueError, AttributeError):
+            pass  # a line torn by a crash
+    return total
+
+
+def prepare(out):
+    """Make a result file and its traces safe to append to after a crash -> the path."""
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for path in (out, out.with_suffix(".batches.jsonl")):
+        if path.exists() and path.read_bytes()[-1:] not in (b"", b"\n"):
+            with path.open("a") as f:  # a line torn by a crash: start the next row on its own line
+                f.write("\n")
+    trace.mend(trace.path_for(out))
+    return out
+
+
+def append(path, row):
+    with Path(path).open("a") as f:
+        f.write(json.dumps(row) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, seconds=None, batch=None):
+    """Write one request's trace record, then its result row -> the row. `reply` None is a failed request (api_error).
+    The cause label says what the endpoint signalled (length, content_filter, moderation); it never changes a score."""
+    r = reply or {}
+    content, reasoning, finish, usage = r.get("content") or "", r.get("reasoning") or "", r.get("finish_reason"), r.get("usage") or {}
+    final, outcome, s = score.classify(content, finish, it["score"], None if reply is not None else error or "no reply")
+    sub = None
+    if outcome == "answered" and it.get("parts"):
+        try:
+            sub = it["parts"](final)
+        except Exception:  # as with the score: a malformed answer never stops a run
+            pass
+    row = {"id": it["id"], "module": it["module"], "level": it["level"], "seed": it["seed"], "scenario": it["scenario"],
+           "model": model, "spec_version": cfg["spec_version"],
+           "served_model": r.get("model"), "served_provider": r.get("provider"), "response_id": r.get("id"),
+           "params": {k: v for k, v in params.items() if k != "messages"}, "rejected": list(rejected),
+           "prompt_sha256": hashlib.sha256(it["prompt"].encode()).hexdigest(),
+           "trace_sha256": trace.append(trace.path_for(out), {"id": it["id"], "system": cfg["system"], "prompt": it["prompt"],
+                                                               "content": content, "reasoning": reasoning}),
+           "finish_reason": finish, "cause": r.get("cause") or (finish if finish in ("length", "content_filter") else None),
+           "outcome": outcome, "score": s, "sub_scores": sub, "final": final, "expected": it.get("expected"),
+           "confidence": score.confidence(content), "reasoning_available": r.get("reasoning_available", "none"),
+           "reasoning_chars": len(reasoning), "usage": usage, "cost": usage.get("cost"), "seconds": seconds}
+    if it.get("tier"):
+        row["tier"] = it["tier"]
+    if it.get("pair"):
+        row["pair"] = it["pair"]
+        row["canon"] = it["canon"](final) if it.get("canon") and outcome == "answered" else None
+    if error:
+        row["error"] = error
+    if batch:
+        row["batch"] = batch
+    append(out, row)
+    return row
+
+
+def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=None, timeout=None, max_cost=None):
     """Run every item not yet in `out`. Returns the number of requests sent.
 
     before(item_id) is called before each request (a launcher can pace or check its server there).
-    extra is merged into the request body; no tools are ever offered. The thinking text is not scored; it is written to
-    reasoning_out (one JSON line per request) when that path is given, and only counted otherwise.
+    extra is merged into the request body; no tools are ever offered. timeout is the longest wait for the next piece
+    of a reply. max_cost (USD) ends the run once the cost the endpoint has reported for this file reaches it.
     """
     timeout = timeout or cfg["timeout_seconds"]
-    out = Path(out)
-    out.parent.mkdir(parents=True, exist_ok=True)
+    out = prepare(out)
     skip = done_ids(out)
-    if out.exists() and out.read_bytes()[-1:] not in (b"", b"\n"):
-        with out.open("a") as f:  # a line torn by a crash: start the next row on its own line
-            f.write("\n")
-    sent = errors = 0
+    extra = {"stream": True, "stream_options": {"include_usage": True}, **(extra or {})}
+    rejected, sent, errors, total = [], 0, 0, spent(out)
     for it in items:
         if it["id"] in skip:
             continue
+        if max_cost is not None and total >= max_cost:
+            print(f"stopping: reported cost {total:.4f} USD has reached the cap of {max_cost} USD; run again with a higher --max-cost to resume", file=sys.stderr)
+            break
         if before:
             before(it["id"])
-        payload = {"model": model, "messages": [{"role": "system", "content": cfg["system"]}, {"role": "user", "content": it["prompt"]}],
-                   "temperature": cfg["temperature"], "seed": it["seed"], "max_tokens": cfg["max_tokens"], **(extra or {})}
-        content = reasoning = ""
-        finish, usage, served, error = None, {}, None, None
         t0 = time.time()
         try:
-            content, reasoning, finish, usage, served = ask(url, payload, timeout, api_key)
-        except urllib.error.HTTPError as e:
-            error = f"HTTP {e.code}: {e.read()[:300].decode(errors='replace')}"
-        except Exception as e:  # connection refused, timeout, malformed body
-            error = f"{type(e).__name__}: {e}"[:300]
-        final, outcome, s = score.classify(content, finish, it["score"], error)
-        row = {"id": it["id"], "module": it["module"], "level": it["level"], "seed": it["seed"], "scenario": it["scenario"],
-               "model": model, "served_model": served, "spec_version": cfg["spec_version"],
-               "prompt_sha256": hashlib.sha256(it["prompt"].encode()).hexdigest(),
-               "temperature": payload["temperature"], "max_tokens": payload["max_tokens"],
-               "content": content, "reasoning_chars": len(reasoning), "finish_reason": finish, "usage": usage,
-               "seconds": round(time.time() - t0, 2), "final": final, "confidence": score.confidence(content), "outcome": outcome, "score": s}
-        if it.get("pair"):
-            row["pair"] = it["pair"]
-            row["canon"] = it["canon"](final) if it.get("canon") and final is not None else None
-        if error:
-            row["error"] = error
-        _append(out, row)
-        if reasoning_out and reasoning:
-            _append(Path(reasoning_out), {"id": it["id"], "reasoning": reasoning})
+            params, reply, error = attempt(url, it, model, cfg, extra, rejected, timeout, api_key)
+        except Stop as e:
+            print(f"stopping: {e}; run again to resume", file=sys.stderr)
+            break
+        row = record(out, it, model, cfg, params, rejected, reply, error, round(time.time() - t0, 2))
+        total += row["cost"] or 0
         sent += 1
-        errors = errors + 1 if error else 0
+        errors = errors + 1 if row["outcome"] == "api_error" else 0
         if errors >= cfg["max_consecutive_errors"]:
             print(f"stopping: {errors} requests in a row failed ({error}); run again to resume", file=sys.stderr)
             break
     return sent
-
-
-def _append(path, row):
-    with path.open("a") as f:
-        f.write(json.dumps(row) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
 
 
 def sizes(cfg=CONFIG):
@@ -203,7 +384,10 @@ def demo():
             assert run(its, url, "fake", out, timeout=10) == 3 and len(seen) == 5, "resume must skip the two finished requests"
             rows = score.load(out)
             assert [rows[i["id"]]["outcome"] for i in its] == ["answered", "answered", "no_answer", "truncated", "api_error"], rows
-            assert "HTTP 500" in rows["stub/1/4/q0"]["error"] and rows["stub/1/0/q0"]["reasoning_chars"] > 0
+            assert "HTTP 500" in rows["stub/1/4/q0"]["error"] and rows["stub/1/0/q0"]["reasoning_available"] == "full"
+            kept = trace.read(trace.path_for(out))[rows["stub/1/0/q0"]["trace_sha256"]]
+            assert kept["reasoning"].startswith("FINAL: 999") and kept["content"].endswith("FINAL: 4") and kept["prompt"] == its[0]["prompt"]
+            assert rows["stub/1/3/q0"]["cause"] == "length" and rows["stub/1/0/q0"]["served_model"] == "fake-1"
             first = seen[0]
             assert (first["temperature"], first["seed"], first["max_tokens"], first["top_k"]) == (CONFIG["temperature"], 0, CONFIG["max_tokens"], 40)
             assert "tools" not in first and [rows[i["id"]]["confidence"] for i in its[:3]] == [90.0, 80.0, None]
@@ -219,19 +403,23 @@ def demo():
             server.shutdown()
             server.server_close()
         assert run(its, url, "fake", Path(tmp) / "dead.jsonl", timeout=5) == CONFIG["max_consecutive_errors"], "a dead server must stop the run"
-    print("demo ok: answered, no_answer, truncated, api_error, torn-line resume, error retry, dead-server stop, confidence, no tools")
+    print("demo ok: answered, no_answer, truncated, api_error, traces, torn-line resume, error retry, dead-server stop, confidence, no tools")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--url", help="base URL ending in /v1 (or the full /chat/completions URL)")
     ap.add_argument("--model", help="model name to send")
-    ap.add_argument("--out", help="per-request JSONL; appended to, so the same command resumes")
+    ap.add_argument("--out", help="per-request JSONL; appended to, so the same command resumes. Traces go beside it")
     ap.add_argument("--seeds", help="comma-separated scenario seeds instead of the ones in config.json")
-    ap.add_argument("--timeout", type=float, help=f"seconds per request (default {CONFIG['timeout_seconds']})")
+    ap.add_argument("--timeout", type=float, help=f"longest wait in seconds for the next piece of a reply (default {CONFIG['timeout_seconds']})")
     ap.add_argument("--extra", help="JSON object merged into every request body")
-    ap.add_argument("--key-env", default="CIVICREASON_API_KEY", help="environment variable holding the API key, if any")
-    ap.add_argument("--reasoning-out", help="also write the thinking text here, one JSON line per request")
+    ap.add_argument("--key-env", default="OPENROUTER_API_KEY", help="environment variable holding the API key, if any (then CIVICREASON_API_KEY, then a .env file here)")
+    ap.add_argument("--provider-only", help="comma-separated provider slugs the request may be served by (provider.only)")
+    ap.add_argument("--no-fallbacks", action="store_true", help="never route to another provider (provider.allow_fallbacks false)")
+    ap.add_argument("--deny-data-collection", action="store_true", help="only providers that do not keep or train on prompts (provider.data_collection deny)")
+    ap.add_argument("--reasoning-effort", help="reasoning effort to request, for example low, medium or high (reasoning.effort)")
+    ap.add_argument("--max-cost", type=float, metavar="USD", help="stop, resumably, once the cost the endpoint reports for this file reaches this")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--sizes", action="store_true")
     ap.add_argument("--samples", metavar="DIR")
@@ -252,10 +440,11 @@ def main(argv=None):
         ap.error("--url, --model and --out are required")
     seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else None
     its = build_items(CONFIG, seeds)
-    n = run(its, args.url, args.model, args.out, extra=json.loads(args.extra) if args.extra else None,
-            api_key=os.environ.get(args.key_env), timeout=args.timeout, reasoning_out=args.reasoning_out)
+    extra = options(args.provider_only.split(",") if args.provider_only else None, args.no_fallbacks, args.deny_data_collection,
+                    args.reasoning_effort, json.loads(args.extra) if args.extra else None)
+    n = run(its, args.url, args.model, args.out, extra=extra, api_key=api_key(args.key_env), timeout=args.timeout, max_cost=args.max_cost)
     rows = score.load(args.out)
-    print(f"sent {n} requests; {len(rows)} of {len(its)} on record in {args.out}")
+    print(f"{n} rows written in this run; {len(rows)} of {len(its)} requests on record in {args.out}")
     print(score.render(*score.rank({Path(args.out).stem: rows})))
 
 

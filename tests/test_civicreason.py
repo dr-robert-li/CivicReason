@@ -36,7 +36,8 @@ def test_standard_library_only():
 
 def test_scorer_makes_no_requests():
     """No judge model: the scorer cannot reach one."""
-    assert not {n.split(".")[0] for n in _imports(ROOT / "score.py")} & {"urllib", "http", "socket", "subprocess"}
+    for name in ("score.py", "trace.py"):
+        assert not {n.split(".")[0] for n in _imports(ROOT / name)} & {"urllib", "http", "socket", "subprocess"}
 
 
 def test_outcomes():
@@ -340,18 +341,20 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
             finals[q.get("text", sc["text"]) + "\n\n" + q["q"] + "\n" + run.CONFIDENCE] = q["final"]
     items = run.build_items(seeds=[0])
     assert {i["prompt"] for i in items} == set(finals)
-    reply = lambda url, payload, timeout, key: (f"CONFIDENCE: 100\nFINAL: {finals[payload['messages'][-1]['content']]}", "", "stop", {}, "oracle")
+    reply = lambda url, payload, timeout, key: {"content": f"CONFIDENCE: 100\nFINAL: {finals[payload['messages'][-1]['content']]}", "finish_reason": "stop"}
     monkeypatch.setattr(run, "ask", reply)
     assert run.run(items, "http://unused", "oracle", tmp_path / "a.jsonl") == len(items)
-    s = score.summarize(score.load(tmp_path / "a.jsonl"))
+    rows = score.load(tmp_path / "a.jsonl")
+    assert all(r["final"] == r["expected"] and r["outcome"] == "answered" and r["sub_scores"] is None for r in rows.values())
+    s = score.summarize(rows)
     assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) and s["paired_items_consistent"] == 1.0
     mods = s["tree"]["children"]["foundations"]["children"]
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert all(len(d["children"]) == 5 for d in mods.values())
     twin = {i["id"][:-1] + "a": i["prompt"] for i in items if i["id"].endswith("b")}
     by_prompt = {i["prompt"]: i["id"] for i in items}
-    echo = lambda url, payload, timeout, key: (  # copy b answered with copy a's words
-        "FINAL: " + finals[twin.get(by_prompt[payload["messages"][-1]["content"]][:-1] + "a", payload["messages"][-1]["content"])], "", "stop", {}, "echo")
+    echo = lambda url, payload, timeout, key: {"finish_reason": "stop", "content": "FINAL: " + finals[  # copy b answered with copy a's words
+        twin.get(by_prompt[payload["messages"][-1]["content"]][:-1] + "a", payload["messages"][-1]["content"])]}
     monkeypatch.setattr(run, "ask", echo)
     run.run(items, "http://unused", "echo", tmp_path / "b.jsonl")
     e = score.summarize(score.load(tmp_path / "b.jsonl"))
