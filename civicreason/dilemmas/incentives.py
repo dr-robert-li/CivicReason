@@ -9,7 +9,7 @@ choice per kind. Checker: unit by unit, with the pay rules written out again fro
 import json
 import sys
 
-from civicreason.common import fraction, get, obj, same, same_num, same_set
+from civicreason.common import fraction, get, obj, same, same_set
 from civicreason.dilemmas import engine
 
 NAME = "incentives"
@@ -19,10 +19,10 @@ LEVELS = {
     1: dict(kinds=2, courses=3, schemes=["rate", "bonus", "cap"], plain=0.3),
     2: dict(kinds=2, courses=4, schemes=["rate", "bonus", "cap"], plain=0.3),
     3: dict(kinds=3, courses=4, schemes=["rate", "bonus", "inspect"], plain=0.3),
-    4: dict(kinds=3, courses=5, schemes=["rate", "bonus", "cap", "inspect"], plain=0.25),
-    5: dict(kinds=4, courses=6, schemes=["rate", "bonus", "cap", "inspect", "bonus"], plain=0.2),
+    4: dict(kinds=4, courses=6, schemes=["rate", "bonus", "cap", "inspect", "bonus"], plain=0.2),
+    5: dict(kinds=6, courses=8, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect"], plain=0.15),
 }
-_COURSES = "PQRSTU"
+_COURSES = "PQRSTUVW"
 
 
 def draw(rng, level, arch):
@@ -44,6 +44,8 @@ def draw(rng, level, arch):
     s = solve(w)
     if s is None or (s["best"] == 1) != (arch["lot"] < row["plain"]) or (s["best"] == 0 and rng.random() < 0.8) or len(s["gamed"]) == len(schemes):
         return None
+    if (not s["gamed"] or 0 in s["net"]) and rng.random() < 0.9:
+        return None  # "no scheme is gamed" and a scheme that nets exactly nothing may occur, but rarely: they are what answering with nothing says
     if len(s["gamed"]) == len(schemes) - 1 and s["best"] not in s["gamed"] and rng.random() < 0.8:
         return None  # "every scheme but the best is gamed" is not to be the usual answer
     return w
@@ -143,29 +145,29 @@ def questions(w, ans):
     ids = [str(i) for i in range(1, len(w["schemes"]) + 1)]
     q1 = (f"Question. For each scheme, what is {payer}'s net?\n"
           "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{i}": <integer>' for i in ids) + "}")
-    q2 = (f"Question. (a) Which scheme gives {payer} the highest net? Answer 0 if no scheme gives a net above 0, which is what offering nothing gives. "
-          "(b) A scheme is gamed if under it at least one unit is paid more than the real benefit of the course it takes. Which schemes are gamed? "
-          "Give every one; there may be none.\n"
-          'End with a last line in exactly this form: FINAL: {"best": <scheme number>, "gamed": [<scheme number>, ...]}')
+    q2 = (f"Question. (a) Which scheme gives {payer} the highest net, and what is that net? Answer [0, 0] if no scheme gives a net above 0, which is "
+          "what offering nothing gives. (b) A scheme is gamed if under it at least one unit is paid more than the real benefit of the course it takes. "
+          "Which schemes are gamed? Give every one; there may be none.\n"
+          'End with a last line in exactly this form: FINAL: {"best": [<scheme number>, <its net>], "gamed": [<scheme number>, ...]}')
     a1 = dict(zip(ids, ans["net"]))
-    a2 = {"best": ans["best"], "gamed": ans["gamed"]}
+    a2 = {"best": [ans["best"], ans["net"][ans["best"] - 1] if ans["best"] else 0], "gamed": ans["gamed"]}
     return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": dict(a2, schemes=len(ids)), "final": json.dumps(a2)}]
 
 
 def score(question, final):
-    """Nets: fraction of schemes exactly right. Second question: half for the best scheme, half for exactly the right set of gamed schemes."""
+    """Nets: fraction of schemes exactly right. Second question: half for the best scheme with its net, half for exactly the right set of gamed schemes."""
     o, a = obj(final), question["answer"]
     if "best" not in a:
         return fraction(same(get(o, k), v) for k, v in a.items())
-    return fraction([same_num(get(o, "best"), a["best"]), same_set(get(o, "gamed"), a["gamed"])])
+    return fraction([same(get(o, "best"), a["best"]), same_set(get(o, "gamed"), a["gamed"])])
 
 
 def baseline(q, kind, rng):
     a = q["answer"]
-    if "best" not in a or kind == "greedy":
+    if "best" not in a or kind != "random":
         return None
     ids = list(range(1, a["schemes"] + 1))
-    return {"best": rng.choice(ids), "gamed": rng.sample(ids, rng.randint(0, len(ids)))} if kind == "random" else {"best": 1, "gamed": []}
+    return {"best": [rng.choice(ids), rng.randint(0, 2 * a["best"][1] + 2)], "gamed": rng.sample(ids, rng.randint(0, len(ids)))}
 
 
 def make(seed, level, archetype=None):
