@@ -255,7 +255,7 @@ def make(mod, seed, level, archetype=None):
     """Draw until solver and checker agree, then print the scenario and its questions. A contested archetype is
     printed twice (copies a and b); the scorer gives each question the lower of its two copies' scores."""
     arch = pick(mod.NAME, level, seed, archetype)
-    data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check)
+    data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check, tries=3000)
     views = [("a", data), ("b", mirror(data))] if data["mirror"] else [("", data)]
     questions, texts = [], []
     for copy_, view in views:

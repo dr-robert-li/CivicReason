@@ -4,7 +4,7 @@
     "foundations": {"package": "civicreason.modules", "weight": 0.3, "seeds": [101, 102],
                     "modules": ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]},
     "dilemmas": {"package": "civicreason.dilemmas", "weight": 0.7, "seeds": [101, 102],
-                 "modules": ["tradeoff", "knot"]}
+                 "modules": ["tradeoff", "knot", "impossible"]}
   },
   "temperature": 0.7,
   "max_tokens": 32000,
