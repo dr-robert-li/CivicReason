@@ -77,11 +77,14 @@ def norm(x):
     return " ".join(str(x).lower().split())
 
 
-def get(d, key):
+MISSING = object()  # matches nothing, so an answer that leaves a key out is not read as null
+
+
+def get(d, key, default=None):
     """Value under `key` in a parsed answer, ignoring case and spacing of keys."""
     if not isinstance(d, dict):
-        return None
-    return {norm(k): v for k, v in d.items()}.get(norm(key))
+        return default
+    return {norm(k): v for k, v in d.items()}.get(norm(key), default)
 
 
 def num(x):
