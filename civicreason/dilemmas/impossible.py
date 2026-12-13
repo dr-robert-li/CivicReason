@@ -18,14 +18,15 @@ NAME = "impossible"
 # One row per level. size: n parties and their numbered demands. depth: k levers (`settings` settings above 0,
 # two unless stated), joint effects, caps that carry an "unless", `core`, the least size of a conflicting set, and
 # `ease`, by how much the position demands are set lower so that large scenarios are not riddled with small conflicts.
+# `possible`: the share of scenarios in which some package meets every demand (where unset, three draws in ten aim at one).
 LEVELS = {
     1: dict(n=3, k=2, demands=4, touch=2, links=0, unless=False, core=2),
     2: dict(n=4, k=3, demands=5, touch=2, links=0, unless=False, core=2),
     3: dict(n=6, k=3, demands=7, touch=3, links=1, unless=True, core=2),
     4: dict(n=10, k=5, demands=11, touch=4, links=3, unless=True, core=3, ease=2),
     5: dict(n=12, k=6, demands=14, touch=4, links=5, unless=True, core=3, ease=3),
-    6: dict(n=14, k=8, demands=16, touch=5, links=8, unless=True, core=4, ease=3),
-    7: dict(n=16, k=8, demands=18, touch=6, links=12, unless=True, core=4, ease=4, settings=3),
+    6: dict(n=14, k=8, demands=16, touch=5, links=8, unless=True, core=4, ease=3, possible=0.2),
+    7: dict(n=16, k=8, demands=18, touch=6, links=12, unless=True, core=4, ease=4, settings=3, possible=0.2),
 }
 
 
@@ -50,7 +51,8 @@ def draw(rng, level, arch):
     lims.append({"kind": "budget", "actor": rng.randrange(n), "max": rng.randint(total // 4, total // 2)})
     rng.shuffle(lims)
     w["limits"] = lims
-    want, s = rng.random() < 0.3, solve(w)
+    # past level 5 the share of scenarios with a package is held by the scenario's lot: drawn afresh each time it drifts up, a package being the easier to draw
+    want, s = arch["lot"] < row["possible"] if "possible" in row else rng.random() < 0.3, solve(w)
     if s["possible"] != want:
         return None
     if want:
