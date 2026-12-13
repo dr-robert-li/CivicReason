@@ -11,12 +11,22 @@ from civicreason.common import build, listing, measures, num, obj, people, words
 # One row per level; a new level is a new row. size: n stakeholders and statements per summary. depth: the kinds
 # of statement (single positions, then counts and majorities, then two-way filters, comparisons, "every ... also",
 # "in every district at least one"), and how many commitments carry conditions and ceilings to be misread.
+# Levels 6 and 7 keep 240 stakeholders and add statements that need several exact counts: `count2` (a group and
+# two positions), `lead` (more from one district or guild than from any other), `each` (in every district more
+# on one side than on the other). `slack` is the most stakeholders whose commitments would have to change for a
+# statement to change its truth: at 2 and then 1, a count that is nearly right gets the statement wrong. Only
+# counts and comparisons are used there: they can be true or false within that distance, so the kind of a statement
+# gives nothing away ("every ... also" is nearly always false, "in every district at least one" nearly always true).
 LEVELS = {
     1: dict(n=6, measures=3, statements=8, conds=0.0, ceilings=0.0, types=["stance"]),
     2: dict(n=20, measures=4, statements=8, conds=0.0, ceilings=0.4, types=["stance", "stance", "ceiling", "count"]),
     3: dict(n=60, measures=5, statements=10, conds=0.25, ceilings=0.4, types=["stance", "cond", "ceiling", "count", "most", "none"]),
     4: dict(n=120, measures=6, statements=12, conds=0.3, ceilings=0.5, types=["stance", "cond", "count", "most", "none", "both", "compare", "implies"]),
     5: dict(n=240, measures=6, statements=14, conds=0.4, ceilings=0.5, types=["cond", "count", "none", "both", "both", "compare", "implies", "implies", "every_district"]),
+    6: dict(n=240, measures=6, statements=20, conds=0.4, ceilings=0.5, slack=2,
+            types=["count", "both", "compare", "count2", "count2", "lead", "each"]),
+    7: dict(n=240, measures=6, statements=26, conds=0.5, ceilings=0.5, slack=1,
+            types=["both", "compare", "count2", "count2", "lead", "lead", "each", "each"]),
 }
 _GUILDS = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds"]
 _LEVY = ["hearth rate", "gate rate", "quay rate", "plough rate"]
@@ -59,7 +69,35 @@ def _s_truth(data, ix, st):
         return inside[tuple(st["g"])] & have[st["m1"], st["s1"]] <= have[st["m2"], st["s2"]]
     if t == "every_district":
         return all(inside["district", d] & held for d in range(len(data["districts"])))
+    if t == "count2":
+        return len(inside[tuple(st["g"])] & held & have[st["m2"], st["s2"]]) == st["n"]
+    if t in ("lead", "each"):
+        return _margin(data, ix, st) > 0
     raise ValueError(t)
+
+
+def _margin(data, ix, st):
+    """`lead`: this group's count less the highest count of another group of its kind. `each`: the smallest lead,
+    over the districts, of the side named over the other side. The statement is true when this is above 0."""
+    have, inside = ix
+    kind, mine = st.get("g", ["district", 0])
+    counts = [[len(inside[kind, x] & have[st["m"], side]) for x in range(len(data[kind + "s"]))] for side in (st["s"], "against" if st["s"] == "for" else "for")]
+    if st["t"] == "lead":
+        return counts[0][mine] - max(counts[0][:mine] + counts[0][mine + 1:])
+    return min(a - b for a, b in zip(*counts))
+
+
+def _slack(data, ix, st):
+    """How many stakeholders' commitments would have to change for the statement to change its truth, for the kinds of
+    statement the top levels use (counts and comparisons); they take only statements where this is small."""
+    have, inside = ix
+    t = st["t"]
+    if t in ("lead", "each", "compare"):
+        margin = len(inside[tuple(st["g1"])] & have[st["m"], st["s"]]) - len(inside[tuple(st["g2"])] & have[st["m"], st["s"]]) if t == "compare" else _margin(data, ix, st)
+        return margin if margin > 0 else 1 - margin
+    group = inside["district", st["d"]] & inside["guild", st["h"]] if t == "both" else inside[tuple(st["g"])]
+    hits = len(group & have[st["m"], st["s"]] & (have[st["m2"], st["s2"]] if t == "count2" else group))
+    return max(1, abs(hits - st["n"]))
 
 
 def _c_truth(data, st):
@@ -98,6 +136,24 @@ def _c_truth(data, st):
             if not any(p["district"] == d and st["m"] in p[st["s"]] for p in ps):
                 return False
         return True
+    if t == "count2":
+        return sum(1 for p in ps if member(p, st["g"]) and st["m"] in p[st["s"]] and st["m2"] in p[st["s2"]]) == st["n"]
+    if t == "lead":
+        kind, mine = st["g"]
+        tally = [0] * len(data[kind + "s"])
+        for p in ps:
+            if st["m"] in p[st["s"]]:
+                tally[p[kind]] += 1
+        return all(tally[mine] > n for x, n in enumerate(tally) if x != mine)
+    if t == "each":
+        for d in range(len(data["districts"])):
+            ahead = 0
+            for p in ps:
+                if p["district"] == d:
+                    ahead += (st["m"] in p[st["s"]]) - (st["m"] in p["against" if st["s"] == "for" else "for"])
+            if ahead <= 0:
+                return False
+        return True
     raise ValueError(t)
 
 
@@ -106,6 +162,7 @@ def _propose(rng, data, ix, t, want):
     have, inside = ix
     ps, k = data["people"], len(data["measures"])
     group = lambda: rng.choice([["district", rng.randrange(len(data["districts"]))], ["guild", rng.randrange(len(data["guilds"]))]])
+    slack = LEVELS[data["level"]].get("slack")
     for _ in range(200):
         m, s, i = rng.randrange(k), rng.choice(["for", "against"]), rng.randrange(len(ps))
         p = ps[i]
@@ -144,11 +201,14 @@ def _propose(rng, data, ix, t, want):
             st = {"t": t, "g": g, "m1": m, "s1": s, "m2": m2, "s2": rng.choice(["for", "against"])}
             if len(inside[tuple(g)] & have[m, s]) < 2:
                 continue  # "every ... who" about nobody, or about one person, is not used
-        elif t == "every_district":
+        elif t in ("every_district", "each"):
             st = {"t": t, "m": m, "s": s}
+        elif t == "count2":
+            g, m2, s2 = group(), rng.choice([x for x in range(k) if x != m]), rng.choice(["for", "against"])
+            st = {"t": t, "g": g, "m": m, "s": s, "m2": m2, "s2": s2, "n": len(inside[tuple(g)] & have[m, s] & have[m2, s2]) + (0 if want else rng.choice([-1, 1]))}
         else:
             st = {"t": t, "g": group(), "m": m, "s": s}
-        if st.get("n", 0) >= 0 and _s_truth(data, ix, st) == want:
+        if st.get("n", 0) >= 0 and _s_truth(data, ix, st) == want and (slack is None or _slack(data, ix, st) <= slack):
             return st
     return None
 
@@ -229,6 +289,14 @@ def _statement(data, st):
         return f"Exactly {st['n']} of the {data['guilds'][st['h']]} from the {data['districts'][st['d']]} district {verb(st['s'], not one)} {ms[st['m']]}."
     if t == "compare":
         return f"More stakeholders from {_group(data, st['g1'])} than from {_group(data, st['g2'])} {verb(st['s'], 1)} {ms[st['m']]}."
+    if t == "count2":
+        one = st["n"] == 1
+        return (f"Exactly {st['n']} stakeholder{'' if one else 's'} from {_group(data, st['g'])} {verb(st['s'], not one)} {ms[st['m']]} and "
+                f"{verb(st['s2'], not one)} {ms[st['m2']]}.")
+    if t == "lead":
+        return f"More stakeholders from {_group(data, st['g'])} than from any other {st['g'][0]} {verb(st['s'], 1)} {ms[st['m']]}."
+    if t == "each":
+        return f"In every district more stakeholders {verb(st['s'], 1)} {ms[st['m']]} than {verb('against' if st['s'] == 'for' else 'for', 1)} it."
     if t == "implies":
         return f"Every stakeholder from {_group(data, st['g'])} who {verb(st['s1'], 0)} {ms[st['m1']]} also {verb(st['s2'], 0)} {ms[st['m2']]}."
     return f"In every district at least one stakeholder {verb(st['s'], 0)} {ms[st['m']]}."

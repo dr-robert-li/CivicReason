@@ -343,16 +343,17 @@ def test_fidelity_guess_rate():
         pytest.skip("module not present")
     from civicreason.modules import fidelity
     import itertools
-    for level in (1, 2):
+    for level in (1, 2, 6, 7):
         total = n = 0
         for seed in range(10):
             for q in _scenario("fidelity", level, seed)["questions"]:
                 numbers = range(1, q["answer"]["statements"] + 1)
                 assert fidelity.score(q, json.dumps(list(numbers))) == 0
-                for size in range(len(numbers) + 1):
-                    for pick in itertools.combinations(numbers, size):
-                        total += fidelity.score(q, json.dumps(list(pick)))
-                        n += 1
+                rng = random.Random(seed)  # at the top levels there are too many sets to score them all: 2,000 drawn at random
+                for pick in ([p for size in range(len(numbers) + 1) for p in itertools.combinations(numbers, size)] if level < 6 else
+                             [[x for x in numbers if rng.random() < 0.5] for _ in range(2000)]):
+                    total += fidelity.score(q, json.dumps(list(pick)))
+                    n += 1
         assert total / n < 0.05, f"a random set scores {total / n:.3f} at level {level}"
 
 
@@ -484,7 +485,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 117, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 119, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
