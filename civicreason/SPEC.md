@@ -290,6 +290,12 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   subdomain; for any other URL the runner does not use it, sends no key, and says on stderr to pass the key
   through the environment variable. The key is never printed, logged or stored, and is cut out of error text
   that echoes it.
+- Part of the benchmark: `--tiers`, `--modules` and `--levels` (comma-separated) keep the named ones, and
+  `--per-cell N` keeps at most N scenarios per module and level, taking the seeds in the order of the config. The
+  selection is made once, on the generated items, so the direct and batch paths run the same items; ids do not
+  change, and a scenario is kept or dropped whole, so the two copies of a paired item stay together. The scorer
+  takes a partial file as it is: nodes without items are absent from the tree, and a paired comparison uses the
+  items both files have.
 - Cost is read from `usage.cost`. `--max-cost` ends a run once the reported total for the result file reaches it;
   HTTP 402 ends it too. Both leave the files ready for the same command to carry on.
 - Batch path (`--batch`): items are submitted in chunks to `{base}/batches`, one batch at a time; the batch ids are

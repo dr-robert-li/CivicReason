@@ -92,6 +92,11 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
 - Slow models can take over an hour per question. Replies are read as a stream, so `--timeout` (default six
   hours) is the longest wait for the next piece of a reply, not for the whole reply.
 - `--extra '{"top_k": 40}'` adds fields to every request. `--seeds 7,8,9` uses other scenarios.
+- To run part of the benchmark (a pilot, or a reference model on a budget): `--tiers dilemmas`, `--modules
+  knot,tradeoff`, `--levels 4,5` and `--per-cell 1` (at most that many scenarios per module and level, taking the
+  seeds in order) each narrow the run, and they combine. Item ids are the same as in a full run and a scenario is
+  kept or left out whole, so a partial result is scored as it is and compared with a full one on the items they
+  share. A headline from part of the benchmark is not comparable with a full headline.
 - If the endpoint refuses `temperature` or `seed`, the request is sent once more without it and every row says so.
 - Every request is kept in full. Beside `results/my-model.jsonl` (one row per request) the runner writes
   `results/my-model.traces.jsonl.gz` with the prompt, the whole reply and the model's reasoning text when the
