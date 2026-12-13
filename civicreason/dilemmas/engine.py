@@ -403,11 +403,11 @@ def amended(w, chosen):
     return out
 
 
-def red_lines(rng, w, ends):
+def red_lines(rng, w, ends, tries=40):
     """A red line for every party that some three of the measures (four where there are 19 to 32 of them) meet between them: what
-    the party ends with under those, or up to 2 less. ends(chosen) is what each party ends with. None when 40
+    the party ends with under those, or up to 2 less. ends(chosen) is what each party ends with. None when the
     tries find no three or four that need every one of their number."""
-    for _ in range(40):
+    for _ in range(tries):
         hidden = rng.sample(range(len(w["menu"])), 3 + (18 < len(w["menu"]) <= 32))
         if ends(hidden) is not None:
             lines = [v - rng.choice([0, 0, 1, 2]) for v in ends(hidden)]
