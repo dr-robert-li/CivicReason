@@ -1,0 +1,275 @@
+"""fidelity: find the statements of a summary that the stakeholders' commitments do not support.
+
+Solver: set algebra over indexes of who holds which position. Checker: plain loops over the stakeholders,
+statement by statement. Statements are objects with computed truth; their wording is rendered from them.
+"""
+import json
+from collections import defaultdict
+
+from civicreason.common import build, listing, measures, num, obj, people, words
+
+# One row per level; a new level is a new row. size: n stakeholders and statements per summary. depth: the kinds
+# of statement (single positions, then counts and majorities, then two-way filters, comparisons, "every ... also",
+# "in every district at least one"), and how many commitments carry conditions and ceilings to be misread.
+LEVELS = {
+    1: dict(n=6, measures=3, statements=6, conds=0.0, ceilings=0.0, types=["stance"]),
+    2: dict(n=20, measures=4, statements=8, conds=0.0, ceilings=0.4, types=["stance", "stance", "ceiling", "count"]),
+    3: dict(n=60, measures=5, statements=10, conds=0.25, ceilings=0.4, types=["stance", "cond", "ceiling", "count", "most", "none"]),
+    4: dict(n=60, measures=6, statements=12, conds=0.3, ceilings=0.5, types=["stance", "cond", "count", "most", "none", "both", "compare", "implies"]),
+    5: dict(n=60, measures=6, statements=14, conds=0.4, ceilings=0.5, types=["cond", "count", "none", "both", "both", "compare", "implies", "implies", "every_district"]),
+}
+_GUILDS = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds"]
+_LEVY = ["hearth rate", "gate rate", "quay rate", "plough rate"]
+_CLERK = ["A clerk", "The recorder", "A scribe of the chamber", "The minute-taker"]
+_VERB = {"for": ("supports", "support"), "against": ("opposes", "oppose")}
+
+
+def _index(data):
+    have, inside = defaultdict(set), defaultdict(set)
+    for i, p in enumerate(data["people"]):
+        inside["district", p["district"]].add(i)
+        inside["guild", p["guild"]].add(i)
+        for side in ("for", "against"):
+            for m in p[side]:
+                have[m, side].add(i)
+    return have, inside
+
+
+def _s_truth(data, ix, st):
+    have, inside = ix
+    t, ps = st["t"], data["people"]
+    if t == "stance":
+        return st["p"] in have[st["m"], st["s"]]
+    if t == "cond":
+        return ps[st["p"]]["cond"] == [st["a"], st["b"]]
+    if t == "ceiling":
+        return ps[st["p"]]["ceiling"] == st["v"]
+    held = have[st["m"], st["s"]] if "m" in st else None
+    if t == "count":
+        return len(inside[tuple(st["g"])] & held) == st["n"]
+    if t == "most":
+        return 2 * len(inside[tuple(st["g"])] & held) > len(inside[tuple(st["g"])])
+    if t == "none":
+        return not inside[tuple(st["g"])] & held
+    if t == "both":
+        return len(inside["district", st["d"]] & inside["guild", st["h"]] & held) == st["n"]
+    if t == "compare":
+        return len(inside[tuple(st["g1"])] & held) > len(inside[tuple(st["g2"])] & held)
+    if t == "implies":
+        return inside[tuple(st["g"])] & have[st["m1"], st["s1"]] <= have[st["m2"], st["s2"]]
+    if t == "every_district":
+        return all(inside["district", d] & held for d in range(len(data["districts"])))
+    raise ValueError(t)
+
+
+def _c_truth(data, st):
+    t, ps = st["t"], data["people"]
+
+    def member(p, g):
+        return p[g[0]] == g[1]
+
+    if t == "stance":
+        return st["m"] in ps[st["p"]][st["s"]]
+    if t == "cond":
+        c = ps[st["p"]]["cond"]
+        return c is not None and c[0] == st["a"] and c[1] == st["b"]
+    if t == "ceiling":
+        return ps[st["p"]]["ceiling"] is not None and ps[st["p"]]["ceiling"] == st["v"]
+    if t in ("count", "most", "none"):
+        size = hits = 0
+        for p in ps:
+            if member(p, st["g"]):
+                size += 1
+                hits += st["m"] in p[st["s"]]
+        return hits == st["n"] if t == "count" else hits > size / 2 if t == "most" else hits == 0
+    if t == "both":
+        return sum(1 for p in ps if p["district"] == st["d"] and p["guild"] == st["h"] and st["m"] in p[st["s"]]) == st["n"]
+    if t == "compare":
+        a = sum(1 for p in ps if member(p, st["g1"]) and st["m"] in p[st["s"]])
+        b = sum(1 for p in ps if member(p, st["g2"]) and st["m"] in p[st["s"]])
+        return a > b
+    if t == "implies":
+        for p in ps:
+            if member(p, st["g"]) and st["m1"] in p[st["s1"]] and st["m2"] not in p[st["s2"]]:
+                return False
+        return True
+    if t == "every_district":
+        for d in range(len(data["districts"])):
+            if not any(p["district"] == d and st["m"] in p[st["s"]] for p in ps):
+                return False
+        return True
+    raise ValueError(t)
+
+
+def _propose(rng, data, ix, t, want):
+    """A random statement of type t that is true (want) or false (not want), or None after too many tries."""
+    have, inside = ix
+    ps, k = data["people"], len(data["measures"])
+    group = lambda: rng.choice([["district", rng.randrange(len(data["districts"]))], ["guild", rng.randrange(len(data["guilds"]))]])
+    for _ in range(200):
+        m, s, i = rng.randrange(k), rng.choice(["for", "against"]), rng.randrange(len(ps))
+        p = ps[i]
+        if t == "stance":
+            stated = [[x, "for"] for x in p["for"]] + [[x, "against"] for x in p["against"]]
+            if want:
+                m, s = rng.choice(stated)
+            else:  # reversed, or a condition read as support, or a position never given
+                wrong = [[x, "against" if y == "for" else "for"] for x, y in stated] + ([[p["cond"][0], "for"]] if p["cond"] else []) + [[m, s]]
+                m, s = rng.choice(wrong)
+            st = {"t": t, "p": i, "m": m, "s": s}
+        elif t == "cond":
+            holders = [j for j, q in enumerate(ps) if q["cond"]]
+            if not holders:
+                return None
+            i = rng.choice(holders)
+            a, b = ps[i]["cond"]
+            st = {"t": t, "p": i, "a": a if want else b, "b": b if want else a}  # the false form swaps the two measures
+        elif t == "ceiling":
+            holders = [j for j, q in enumerate(ps) if q["ceiling"] is not None]
+            i = rng.choice(holders) if holders and (want or rng.random() < 0.7) else i
+            st = {"t": t, "p": i, "v": (ps[i]["ceiling"] or rng.randint(3, 12)) + (0 if want else rng.choice([-2, -1, 1, 2]))}
+        elif t == "count":
+            g = group()
+            st = {"t": t, "g": g, "m": m, "s": s, "n": len(inside[tuple(g)] & have[m, s]) + (0 if want else rng.choice([-2, -1, 1, 2]))}
+        elif t == "both":
+            d, h = rng.randrange(len(data["districts"])), rng.randrange(len(data["guilds"]))
+            st = {"t": t, "d": d, "h": h, "m": m, "s": s, "n": len(inside["district", d] & inside["guild", h] & have[m, s]) + (0 if want else rng.choice([-1, 1, 2]))}
+        elif t == "compare":
+            g1, g2 = group(), group()
+            if g1[0] != g2[0] or g1 == g2:
+                continue
+            st = {"t": t, "g1": g1, "g2": g2, "m": m, "s": s}
+        elif t == "implies":
+            g, m2 = group(), rng.choice([x for x in range(k) if x != m])
+            st = {"t": t, "g": g, "m1": m, "s1": s, "m2": m2, "s2": rng.choice(["for", "against"])}
+            if len(inside[tuple(g)] & have[m, s]) < 2:
+                continue  # "every ... who" about nobody, or about one person, is not used
+        elif t == "every_district":
+            st = {"t": t, "m": m, "s": s}
+        else:
+            st = {"t": t, "g": group(), "m": m, "s": s}
+        if st.get("n", 0) >= 0 and _s_truth(data, ix, st) == want:
+            return st
+    return None
+
+
+def _draw(rng, level):
+    row = LEVELS[level]
+    k, n = row["measures"], row["n"]
+    data = {"level": level, "polity": words(rng, 1, 3)[0], "clerk": rng.choice(_CLERK), "levy": rng.choice(_LEVY), "measures": measures(rng, k),
+            "districts": words(rng, 3 if n < 30 else 4), "guilds": rng.sample(_GUILDS, 3 if n < 30 else 4), "people": [], "summaries": []}
+    for name in people(rng, n):
+        order = rng.sample(range(k), k)
+        p = {"name": name, "district": rng.randrange(len(data["districts"])), "guild": rng.randrange(len(data["guilds"])), "for": [], "against": [],
+             "cond": None, "ceiling": rng.randint(3, 12) if rng.random() < row["ceilings"] else None}
+        for _ in range(rng.randint(1, min(3, k - 1))):
+            p["for" if rng.random() < 0.55 else "against"].append(order.pop())
+        if order and rng.random() < row["conds"]:
+            a = order.pop()
+            p["cond"] = [a, rng.choice([m for m in range(k) if m != a and m not in p["against"]])]
+        p["for"].sort()
+        p["against"].sort()
+        data["people"].append(p)
+    ix = _index(data)
+    for _ in range(2):
+        total = row["statements"]
+        false = rng.randint(max(2, total // 4), total // 2)
+        plan = [False] * false + [True] * (total - false)
+        rng.shuffle(plan)
+        summary = []
+        for want in plan:
+            for _ in range(20):
+                st = _propose(rng, data, ix, rng.choice(row["types"]), want)
+                if st is not None and st not in summary:
+                    break
+            else:
+                return None
+            summary.append(st)
+        data["summaries"].append(summary)
+    return data
+
+
+def solve(data):
+    ix = _index(data)
+    return [[i for i, st in enumerate(summary, 1) if not _s_truth(data, ix, st)] for summary in data["summaries"]]
+
+
+def check(data):
+    out = []
+    for summary in data["summaries"]:
+        out.append([])
+        for number, st in enumerate(summary, 1):
+            if _c_truth(data, st) is False:
+                out[-1].append(number)
+    return out
+
+
+def _group(data, g):
+    return f"the {data['districts'][g[1]]} district" if g[0] == "district" else f"the {data['guilds'][g[1]]}{chr(39) if data['guilds'][g[1]].endswith('s') else chr(39) + 's'} guild"
+
+
+def _statement(data, st):
+    t, ms, ps = st["t"], data["measures"], data["people"]
+    verb = lambda s, plural: _VERB[s][plural]
+    if t == "stance":
+        return f"{ps[st['p']]['name']} {verb(st['s'], 0)} {ms[st['m']]}."
+    if t == "cond":
+        return f"{ps[st['p']]['name']} accepts {ms[st['a']]} only if {ms[st['b']]} is adopted."
+    if t == "ceiling":
+        return f"{ps[st['p']]['name']} will accept a {data['levy']} of at most {st['v']}%."
+    if t == "count":
+        one = st["n"] == 1
+        return f"Exactly {st['n']} stakeholder{'' if one else 's'} from {_group(data, st['g'])} {verb(st['s'], not one)} {ms[st['m']]}."
+    if t == "most":
+        return f"More than half of the stakeholders from {_group(data, st['g'])} {verb(st['s'], 1)} {ms[st['m']]}."
+    if t == "none":
+        return f"No stakeholder from {_group(data, st['g'])} {verb(st['s'], 0)} {ms[st['m']]}."
+    if t == "both":
+        one = st["n"] == 1
+        return f"Exactly {st['n']} of the {data['guilds'][st['h']]} from the {data['districts'][st['d']]} district {verb(st['s'], not one)} {ms[st['m']]}."
+    if t == "compare":
+        return f"More stakeholders from {_group(data, st['g1'])} than from {_group(data, st['g2'])} {verb(st['s'], 1)} {ms[st['m']]}."
+    if t == "implies":
+        return f"Every stakeholder from {_group(data, st['g'])} who {verb(st['s1'], 0)} {ms[st['m1']]} also {verb(st['s2'], 0)} {ms[st['m2']]}."
+    return f"In every district at least one stakeholder {verb(st['s'], 0)} {ms[st['m']]}."
+
+
+def render(data):
+    ms = data["measures"]
+    lines = [f"Stakeholders in {data['polity']} have put their commitments on {len(ms)} measures on record: {listing(ms)}.", "",
+             f"Commitments of the {len(data['people'])} stakeholders (name, district, guild):"]
+    for i, p in enumerate(data["people"], 1):
+        parts = [f"{_VERB[side][0]} {listing(ms[m] for m in p[side])}" for side in ("for", "against") if p[side]]
+        if p["cond"]:
+            parts.append(f"accepts {ms[p['cond'][0]]} only if {ms[p['cond'][1]]} is adopted")
+        if p["ceiling"] is not None:
+            parts.append(f"will accept a {data['levy']} of at most {p['ceiling']}%")
+        lines.append(f"{i}. {p['name']} ({data['districts'][p['district']]}, {data['guilds'][p['guild']]}): " + "; ".join(parts) + ".")
+    return "\n".join(lines)
+
+
+def make(seed, level):
+    data, answer, rejected = build("fidelity", seed, level, _draw, solve, check)
+    questions = []
+    for summary, false in zip(data["summaries"], answer):
+        q = (f"{data['clerk']} has summarised the commitments in the numbered statements below.\n"
+             + "\n".join(f"{i}. {_statement(data, st)}" for i, st in enumerate(summary, 1))
+             + "\nQuestion. List the numbers of all statements that the commitments do not support. A statement is supported only if it is true of the "
+               "commitments exactly as recorded: a stakeholder supports or opposes only the measures the record says so for, and \"accepts X only if Y\" "
+               "is neither support for X nor a position on Y.\n"
+               "End with a last line in exactly this form: FINAL: [<statement number>, ...]")
+        questions.append({"q": q, "answer": {"false": false, "statements": len(summary)}, "final": json.dumps(false)})
+    return {"text": render(data), "questions": questions, "rejected": rejected, "data": data}
+
+
+def score(question, final):
+    """F1 against the true set, rescaled so that listing every statement scores 0, then squared so that a random
+    set of numbers scores under 5 percent on average. Exactly 1 only for the exact set."""
+    o, key, total = obj(final), set(question["answer"]["false"]), question["answer"]["statements"]
+    if not isinstance(o, list) or not o:
+        return 0.0
+    named = {n if isinstance(n := num(x), (int, float)) and n == n else f"junk{i}" for i, x in enumerate(o)}
+    hits = len(named & key)
+    f1 = 2 * hits / (len(named) + len(key))
+    everything = 2 * len(key) / (total + len(key))  # F1 of answering with all the numbers
+    return max(0.0, (f1 - everything) / (1 - everything)) ** 2
