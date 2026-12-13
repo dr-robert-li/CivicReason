@@ -33,14 +33,39 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   are not comparable with other results and must be labelled.
 - The server's context window should be at least 64,000 tokens: the reply (thinking and answer together) may
   use up to 32,000.
-- If the endpoint needs a key, put it in the environment variable `CIVICREASON_API_KEY` (or name another with
-  `--key-env`). The key is never written anywhere.
+- If the endpoint needs a key, put it in the environment variable `OPENROUTER_API_KEY` or `CIVICREASON_API_KEY`
+  (or name another with `--key-env`), or in a `.env` file in the directory you run from (see `.env.example`).
+  The key is sent to the `--url` you give and nowhere else; it is never printed or written to any file. No
+  header names you or your project.
 - Stopping and starting is safe: run the same command again and it carries on where it stopped. Requests that
   failed (server down, timeout) are tried again; answered ones are not. After three failures in a row the run
   stops, so a dead server does not fill the file with errors.
-- Slow models can take over an hour per question. The request timeout defaults to six hours (`--timeout` seconds).
+- Slow models can take over an hour per question. Replies are read as a stream, so `--timeout` (default six
+  hours) is the longest wait for the next piece of a reply, not for the whole reply.
 - `--extra '{"top_k": 40}'` adds fields to every request. `--seeds 7,8,9` uses other scenarios.
-- `--reasoning-out thinking.jsonl` keeps the model's thinking text in a separate file. It is never scored.
+- If the endpoint refuses `temperature` or `seed`, the request is sent once more without it and every row says so.
+- Every request is kept in full. Beside `results/my-model.jsonl` (one row per request) the runner writes
+  `results/my-model.traces.jsonl.gz` with the prompt, the whole reply and the model's reasoning text when the
+  endpoint returns it. The reasoning is never scored.
+
+### Hosted models (OpenRouter and the like)
+
+```
+python -m civicreason.run --url https://openrouter.ai/api/v1 --model author/name --out results/name.jsonl \
+    --provider-only provider-slug --no-fallbacks --deny-data-collection --reasoning-effort high --max-cost 5
+```
+
+- `--provider-only a,b` and `--no-fallbacks` pin who serves the model; the provider and model that actually
+  served each request are recorded. `--deny-data-collection` keeps to providers that do not keep or train on
+  prompts. `--reasoning-effort` asks for a reasoning effort.
+- `--max-cost 5` stops the run once the cost the endpoint has reported for this result file reaches 5 USD. Run the
+  same command with a higher cap to carry on. An out-of-credit reply (HTTP 402) stops the run the same way.
+- `--batch` uses the provider's asynchronous batch endpoint, usually at a lower price: items go out in chunks of
+  `--batch-chunk` (default 20), one batch at a time, and the runner waits for each (`--batch-poll` seconds
+  between checks). Batch ids are saved in `results/name.batches.jsonl`; if the session drops, the same command
+  picks the batch up again. The cost cap is checked between chunks, so keep chunks small. A batch cannot carry
+  the data-collection setting: set the data policy on your account. The batch path follows the provider's
+  documentation and has not yet been confirmed against a real batch.
 
 Check your setup first, without any model:
 
@@ -56,17 +81,35 @@ python -m civicreason.run --samples civicreason/samples   # write readable sampl
 python -m civicreason.score results/*.jsonl --out results/summary.json
 ```
 
-This prints a rank table and, per model, the headline and each module by level.
+This prints a rank table and, per model, the headline and each module by level, each with its no-answer rate
+and answered-only score. The summary file holds the whole score tree: headline, tier, module, level, scenario,
+item. `--tier-weights dilemmas=0.7,foundations=0.3` sets how much each tier counts once there is more than one;
+by default every module counts the same, and the summary shows the headline under several weights.
+
+To see what is behind a score:
+
+```
+python -m civicreason.trace results/summary.json results/my-model.jsonl --node foundations/aggregation/3
+python -m civicreason.trace results/summary.json results/my-model.jsonl --item aggregation/3/101/q0
+```
+
+The first lists every request under a node of the tree with its outcome and score (`--node /` is the headline).
+The second prints one item: its prompt, the reply, the reasoning, the expected answer and the score.
 
 ## Read the output
 
-- Headline: 0 to 100, the plain average of the eight module scores. A module score is the average of its levels.
+- Headline: 0 to 100, the plain average of the module scores. A module score is the average of its levels.
 - The bracket after each score is a 95% interval. It says how much the score would move with a different draw
   of scenarios.
 - "NOT SEPARABLE from next" means the difference between two neighbouring models could be chance on this set of
   items. Treat them as tied.
-- Outcomes per request: `correct`, `partial`, `wrong`, `no_answer` (no `FINAL:` line), `truncated` (ran out of
-  the 32,000 tokens before answering), `error` (the request failed).
+- Outcomes per request: `answered` (a `FINAL:` line that parses), `no_answer` (none), `truncated` (ran out of
+  the 32,000 tokens before answering), `api_error` (the request failed; it is sent again on the next run and is
+  not scored). An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
+  there is no refusal detection. Where the endpoint itself gives a signal (cut for length, content filter,
+  moderation error), it is kept as a label on the row and never changes a score.
+- No-answer rate and answered-only score: how many items had no answer, and the score over the answered items
+  alone. A large gap between the headline and the answered-only score means missing answers, not wrong ones.
 - Calibration error: each reply also states how confident the model is. The calibration error says how far that
   confidence is from how often the model was right (0 is perfect). It is reported beside the score and is not
   part of it.
