@@ -8,7 +8,9 @@ better off inside; any such top-ups are a full answer, recomputed from what the 
 but cost more earn partial credit only if they cost less than the step-by-step method (_greedy) runs up, and in
 every scenario that method ends above the lowest cost. Solver: own arithmetic for positions, then a branch on
 the worst-served group with a memo. Checker: the engine's plain functions and every way of spending each total
-cost in turn, from 0 up.
+cost in turn, from 0 up. Past 12 parties those ways are too many to list, so for each total the checker hands out
+units party by party and drops a start as soon as some party or group can no longer be given what it is short of
+with the money left.
 """
 import functools
 import itertools
@@ -21,13 +23,18 @@ from civicreason.dilemmas import engine
 NAME = "stability"
 # One row per level. size: n parties and listed groups. depth: k levers behind the settlement, joint effects,
 # the largest group, how many outside figures depend on a lever of the settlement, and `most`: scenarios whose
-# cheapest top-ups cost more than this are not used.
+# cheapest top-ups cost more than this are not used. walk: where a settlement is not meant to hold, the share of
+# groups whose outside figure may lie above what they get inside (all of them unless stated); the rest lie at or
+# just below it, so that with many groups listed only a few walk away and many are short of the margin. spread
+# widens the range those figures are drawn from, which leaves fewer groups short.
 LEVELS = {
     1: dict(n=3, k=2, links=0, groups=1, size=2, cond=0, most=8),
     2: dict(n=4, k=3, links=1, groups=2, size=2, cond=0, most=8),
     3: dict(n=6, k=3, links=2, groups=4, size=3, cond=1, most=8),
     4: dict(n=10, k=5, links=4, groups=10, size=4, cond=4, most=8),
     5: dict(n=12, k=6, links=6, groups=14, size=5, cond=6, most=10),
+    6: dict(n=16, k=8, links=10, groups=28, size=6, cond=12, most=14, walk=0.08, spread=2),
+    7: dict(n=20, k=8, links=14, groups=48, size=7, cond=20, most=14, walk=0.05, spread=6),
 }
 _LEAST = 5  # scenarios whose cheapest top-ups cost less than this are not used: a few units handed out at random would do
 
@@ -45,7 +52,8 @@ def draw(rng, level, arch):
     out = [{"members": [a], "value": pos[a] + single(), "bonus": None} for a in range(n)]
     pool = [list(c) for size in range(2, row["size"] + 1) for c in itertools.combinations(range(n), size)]
     for members in rng.sample(pool, row["groups"]):
-        out.append({"members": members, "value": sum(pos[a] for a in members) + (-rng.randint(slack, 4 + slack) if hold else rng.randint(-4, 3)), "bonus": None})
+        near = hold or ("walk" in row and rng.random() >= row["walk"])
+        out.append({"members": members, "value": sum(pos[a] for a in members) + (-rng.randint(slack * hold, 4 + slack * hold + row.get("spread", 0)) if near else rng.randint(-4, 3)), "bonus": None})
     for o in rng.sample(out[n:], row["cond"]):
         o["bonus"] = [rng.randrange(row["k"]), rng.randint(1, 2), rng.randint(2, 5)]
     w.update(outside=out, margin=slack * hold + rng.randint(1, 2), price=[rng.randint(1, 2 + (level > 2)) for _ in range(n)], most=row["most"])
@@ -78,10 +86,13 @@ def solve(w):
         bonus = o["bonus"][2] if o["bonus"] and pkg[o["bonus"][0]] >= o["bonus"][1] else 0
         gaps.append(o["value"] + bonus - sum(pos[a] for a in o["members"]))
     floor = {o["members"][0]: max(0, g + w["margin"]) for o, g in zip(w["outside"], gaps) if len(o["members"]) == 1}  # a single party's need is its own
-    groups = [o["members"] for o in w["outside"] if len(o["members"]) > 1]
-    needs = tuple(g + w["margin"] - sum(floor[a] for a in o["members"]) for o, g in zip(w["outside"], gaps) if len(o["members"]) > 1)
+    needs = [(o["members"], g + w["margin"] - sum(floor[a] for a in o["members"])) for o, g in zip(w["outside"], gaps) if len(o["members"]) > 1]
+    groups = [members for members, x in needs if x > 0]  # the groups still short once every party has what it needs for itself
+    needs = tuple(x for _, x in needs if x > 0)
 
     price, most = w["price"], w["most"]
+    cheap = [min(price[a] for a in g) for g in groups]
+    one = {a: [a in g for g in groups] for g in groups for a in g}  # what a unit to a party takes off each group's need
 
     @functools.lru_cache(maxsize=None)
     def more(needs, left):
@@ -89,9 +100,14 @@ def solve(w):
         worst = max(range(len(needs)), key=needs.__getitem__, default=None)
         if worst is None or needs[worst] <= 0:
             return 0
-        if left < needs[worst]:
+        spend, taken = 0, set()  # groups with no member in common each need units of their own: no top-ups can cost less than this
+        for i in sorted(range(len(needs)), key=lambda i: -needs[i]):
+            if needs[i] > 0 and taken.isdisjoint(groups[i]):
+                spend += needs[i] * cheap[i]
+                taken.update(groups[i])
+        if left < spend:
             return most + 1
-        return min(price[a] + more(tuple(x - (a in g) for x, g in zip(needs, groups)), left - price[a]) for a in groups[worst])
+        return min(price[a] + more(tuple(map(int.__sub__, needs, one[a])), left - price[a]) for a in groups[worst])
 
     start = sum(units * price[a] for a, units in floor.items())
     repair = start + more(needs, most - start) if start <= most else most + 1
@@ -128,6 +144,26 @@ def _ways(parties, price, total):
             yield {a: units, **rest}
 
 
+def _within(w, need, short, total):
+    """Top-ups as {party: units} that cost `total` or less and meet every need, or None. The parties in `short` are taken in turn and each
+    is given every number of units the money left pays for; a start is dropped once the money left cannot buy some group what it still lacks."""
+    price = w["price"]
+
+    def go(i, left, way):
+        for members, x in need:
+            x -= sum(way.get(a, 0) for a in members)
+            if x > 0 and x * min((price[a] for a in members if a in short[i:]), default=left + 1) > left:
+                return None
+        if i == len(short):
+            return way
+        for units in range(left // price[short[i]] + 1):
+            found = go(i + 1, left - units * price[short[i]], {**way, short[i]: units})
+            if found is not None:
+                return found
+
+    return go(0, total, {})
+
+
 def _cheapest(w):
     """Top-ups of the lowest cost: every total cost in turn from 0 up to the limit, and at each every way of
     spending exactly that much on the parties that are short themselves or sit in a group that is. None if nothing
@@ -136,6 +172,11 @@ def _cheapest(w):
     need = [(o["members"], _gap(w, o, pos) + w["margin"]) for o in w["outside"]]
     short = sorted({a for members, x in need if x > 0 for a in members})
     for total in range(w["most"] + 1):
+        if n > 12:  # too many ways of spending the total to list
+            way = _within(w, [x for x in need if x[1] > 0], short, total)
+            if way is not None:
+                return [way.get(a, 0) for a in range(n)]
+            continue
         for way in _ways(short, w["price"], total):
             if all(sum(way.get(a, 0) for a in members) >= x for members, x in need):
                 return [way.get(a, 0) for a in range(n)]
