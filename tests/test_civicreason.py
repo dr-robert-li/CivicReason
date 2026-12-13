@@ -122,7 +122,7 @@ def _scenario(module, level, seed):
 
 
 def _bumped(x):
-    """Every copy of a parsed answer with exactly one value changed: an integer raised by one, a name misspelt, a null filled in."""
+    """Every copy of a parsed answer with exactly one value changed: an integer raised by one, a name misspelt, a null filled in, a list made longer."""
     if isinstance(x, int) and not isinstance(x, bool):
         yield x + 1
     elif isinstance(x, str):
@@ -130,6 +130,7 @@ def _bumped(x):
     elif x is None:
         yield 0
     elif isinstance(x, list):
+        yield x + [0]
         for i, v in enumerate(x):
             for b in _bumped(v):
                 yield x[:i] + [b] + x[i + 1:]
@@ -163,6 +164,46 @@ def test_module(module, level):
     assert len(texts) == len(SEEDS), "two seeds gave the same text"
     again = mod.make(0, level)
     assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
+
+
+# What a guess copied from another scenario has to carry over by position: the invented names and, in statute, the fee amounts.
+_CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
+            "political_economy": lambda d: [p["name"] for p in d["packages"]], "procedure": lambda d: [p["name"] for p in d["params"]],
+            "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"]}
+CHANCE_CHECKED = ["aggregation"]  # grows to every module as each one's level 1 is fixed
+
+
+def _renamed(x, swap):
+    if isinstance(x, dict):
+        return {swap.get(k, k): _renamed(v, swap) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_renamed(v, swap) for v in x]
+    return swap.get(x, x) if isinstance(x, (str, int)) and not isinstance(x, bool) else x
+
+
+def _chance(module, level, seeds=range(200), others=10):
+    """Mean item score of a guess that knows the answer format and the base rates but does not read the scenario:
+    every item is answered with the right answers of `others` other seeds' items, names carried over by position.
+    A paired item gets the lower score of its two copies, as in the scorer."""
+    mod = importlib.import_module(f"civicreason.modules.{module}")
+    carried = _CARRIED.get(module, lambda d: [])
+    scs = [_scenario(module, level, seed) for seed in seeds]
+    rng, total, n = random.Random(0), 0.0, 0
+    for i, sc in enumerate(scs):
+        for other in rng.sample(scs[:i] + scs[i + 1:], others):
+            swap = dict(zip(carried(other["data"]), carried(sc["data"])))
+            items = {}
+            for j, (q, theirs) in enumerate(zip(sc["questions"], other["questions"])):
+                items.setdefault(q.get("pair", j), []).append(mod.score(q, json.dumps(_renamed(json.loads(theirs["final"]), swap))))
+            total += sum(map(min, items.values()))
+            n += len(items)
+    return total / n
+
+
+@pytest.mark.parametrize("module", CHANCE_CHECKED)
+def test_level_1_chance_score(module):
+    rate = _chance(module, 1)
+    assert rate <= 0.05, f"a guess from the base rates scores {rate:.3f} at level 1"
 
 
 def test_redline_guess_rate():

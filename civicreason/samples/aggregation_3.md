@@ -75,18 +75,19 @@ Commitments of the 60 stakeholders (name, district, guild):
 ## Question 1
 
 ```
-Question. (a) For how many stakeholders from the Fouskal district does the record say that the stakeholder backs the Prouskak Ordinance? (b) For how many stakeholders in all does the record say that the stakeholder backs the Prouskak Ordinance and will not have the Skapind Accord? (c) How many stakeholders endorse the platform that adopts exactly the Hinu Tariff and the Troubren Tithe and rejects every other measure?
-For (a) and (b) count only positions stated outright.
-End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>, "c": <integer>}
+Question. (a) For which stakeholders from the Fouskal district does the record say that the stakeholder backs the Prouskak Ordinance? (b) For which stakeholders, from any district, does the record say that the stakeholder backs the Prouskak Ordinance and will not have the Skapind Accord? (c) Which stakeholders endorse the platform that adopts exactly the Hinu Tariff and the Troubren Tithe and rejects every other measure?
+For (a) and (b) count only positions stated outright. Give each answer as a list of stakeholder numbers (the numbers that start the lines above), or an empty list if there is nobody.
+End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...], "c": [...]}
 ```
 
-Computed answer: `FINAL: {"a": 1, "b": 0, "c": 9}`
+Computed answer: `FINAL: {"a": [22], "b": [], "c": [6, 11, 19, 23, 28, 33, 53, 56, 57]}`
 
 ## Question 2
 
 ```
-Question. (a) What is the largest number of stakeholders who endorse one and the same platform, over all possible platforms? (b) What is that largest number if the platform must adopt the Skapind Accord and must reject the Doustaes Tariff?
-End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}
+Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest such group if the platform must adopt the Skapind Accord and must reject the Doustaes Tariff?
+In each case exactly one group is the largest. Give each answer as a list of stakeholder numbers (the numbers that start the lines above).
+End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}
 ```
 
-Computed answer: `FINAL: {"a": 30, "b": 21}`
+Computed answer: `FINAL: {"a": [1, 2, 3, 7, 8, 13, 16, 18, 19, 22, 24, 26, 28, 29, 33, 35, 37, 41, 42, 43, 44, 47, 48, 49, 50, 53, 54, 55, 56, 59], "b": [7, 8, 9, 13, 19, 24, 28, 29, 33, 35, 37, 41, 42, 43, 44, 46, 48, 53, 54, 56, 59]}`
