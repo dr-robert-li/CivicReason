@@ -21,7 +21,7 @@ LEVELS = {
 }
 _GUILDS = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds", "glassblowers", "carters", "potters", "salters"]
 _SUP = ["supports", "backs", "is in favour of", "wants"]
-_OPP = ["opposes", "rejects", "is against", "will not have"]
+_OPP = ["opposes", "objects to", "is against", "will not have"]
 _COND = ["accepts {a} only if {needs}", "can live with {a} provided {needs}", "will tolerate {a} on condition that {needs}"]
 _BODY = ["Moot", "Commons", "Diet", "Convocation", "Folk-Council"]
 
