@@ -170,7 +170,7 @@ def test_module(module, level):
 _CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
             "political_economy": lambda d: [p["name"] for p in d["packages"]], "procedure": lambda d: [p["name"] for p in d["params"]],
             "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"]}
-CHANCE_CHECKED = ["aggregation", "redline", "fidelity"]  # grows to every module as each one's level 1 is fixed
+CHANCE_CHECKED = ["aggregation", "redline", "fidelity", "political_economy"]  # grows to every module as each one's level 1 is fixed
 
 
 def _renamed(x, swap):

@@ -13,69 +13,249 @@ Package Hyskind. The first 40 of a household's income is untaxed. Of the income 
 Package Prazok. The first 20 of a household's income is untaxed. Of the income above the first 20, the first 100 is taxed at 10%, the next 120 at 30%, and the rest at 40%. Hearth levy: 2 per household member. Income tax and hearth levy together are limited to 20% of the household's income. Grant: 5 per dependant. A household's total grant is reduced by 1 for every 5 of its income above 160, but never below 0. Each household in Lakaem pays a surcharge of 15.
 
 A household's net income is its income, minus what it pays under the package, plus what it receives under the package. The worst-off group under a package is the group with the lowest net income per household; if groups are level, it is the one listed first. If packages are level, the one listed first counts as better.
-The budget balance of the Grogrex district under a package is everything its households pay, minus everything they receive, added up over every household in the district, minus the district's fixed costs of 190.
+The budget balance of the Grogrex district under a package is everything its households pay, minus everything they receive, added up over every household in the district, minus the district's fixed costs of 80.
 
-The 60 household groups (every household in a group is alike):
-G1. the Pufaend glassblowers, Lakaem: 3 households; income 400 each; 4 members, 2 of them dependants.
-G2. the Gaetaeth coopers, Hopuk: 4 households; income 40 each; 1 member, none of them a dependant.
-G3. the Brouskox masons, Brustyrk: 4 households; income 160 each; 3 members, 2 of them dependants.
-G4. the Hufaer carters, Lakaem: 5 households; income 60 each; 3 members, 1 of them a dependant.
-G5. the Tira masons, Lakaem: 4 households; income 80 each; 6 members, 3 of them dependants.
-G6. the Steikryrk glassblowers, Tyvul: 1 household; income 40 each; 4 members, none of them a dependant.
-G7. the Tefaesk salters, Brustyrk: 2 households; income 60 each; 6 members, none of them a dependant.
-G8. the Faethaerk weavers, Grogrex: 2 households; income 300 each; 3 members, 2 of them dependants.
-G9. the Bredei shepherds, Brustyrk: 5 households; income 80 each; 5 members, 4 of them dependants.
-G10. the Thogryn tanners, Lakaem: 5 households; income 400 each; 5 members, 4 of them dependants.
-G11. the Prukour salters, Brustyrk: 5 households; income 80 each; 3 members, none of them a dependant.
-G12. the Deleir tanners, Tyvul: 3 households; income 80 each; 2 members, none of them a dependant.
-G13. the Bribax masons, Lakaem: 1 household; income 120 each; 2 members, 1 of them a dependant.
-G14. the Proupeil coopers, Lakaem: 6 households; income 100 each; 4 members, 2 of them dependants.
-G15. the Trybas scribes, Brustyrk: 6 households; income 40 each; 3 members, 2 of them dependants.
-G16. the Deigeim weavers, Hopuk: 4 households; income 60 each; 2 members, none of them a dependant.
-G17. the Trurerk millers, Grogrex: 5 households; income 200 each; 5 members, none of them a dependant.
-G18. the Saehuk shepherds, Lakaem: 2 households; income 80 each; 2 members, none of them a dependant.
-G19. the Gypresk glassblowers, Grogrex: 3 households; income 60 each; 5 members, 4 of them dependants.
-G20. the Gezork coopers, Brustyrk: 1 household; income 80 each; 6 members, 5 of them dependants.
-G21. the Seibeisk weavers, Lakaem: 5 households; income 100 each; 6 members, none of them a dependant.
-G22. the Bromo potters, Brustyrk: 5 households; income 80 each; 6 members, 2 of them dependants.
-G23. the Praebes millers, Hopuk: 4 households; income 80 each; 3 members, 2 of them dependants.
-G24. the Drouvil ferrymen, Lakaem: 3 households; income 60 each; 2 members, 1 of them a dependant.
-G25. the Saerynd weavers, Hopuk: 2 households; income 60 each; 6 members, 3 of them dependants.
-G26. the Steitrom shepherds, Brustyrk: 3 households; income 40 each; 1 member, none of them a dependant.
-G27. the Bouskax ferrymen, Brustyrk: 5 households; income 80 each; 5 members, 4 of them dependants.
-G28. the Laedron shepherds, Hopuk: 1 household; income 140 each; 3 members, 1 of them a dependant.
-G29. the Kasis weavers, Tyvul: 4 households; income 120 each; 5 members, 2 of them dependants.
-G30. the Ropris tanners, Hopuk: 4 households; income 80 each; 3 members, 2 of them dependants.
-G31. the Meirask weavers, Lakaem: 6 households; income 240 each; 6 members, 3 of them dependants.
-G32. the Taezal potters, Hopuk: 2 households; income 60 each; 1 member, none of them a dependant.
-G33. the Skoukraen salters, Hopuk: 3 households; income 80 each; 4 members, 2 of them dependants.
-G34. the Tidrou tanners, Tyvul: 4 households; income 120 each; 3 members, none of them a dependant.
-G35. the Pugri tanners, Tyvul: 3 households; income 120 each; 2 members, 1 of them a dependant.
-G36. the Rikrork millers, Hopuk: 4 households; income 80 each; 5 members, 3 of them dependants.
-G37. the Baezyrk glassblowers, Grogrex: 6 households; income 100 each; 2 members, none of them a dependant.
-G38. the Hegael masons, Hopuk: 2 households; income 100 each; 1 member, none of them a dependant.
-G39. the Filas millers, Grogrex: 2 households; income 40 each; 1 member, none of them a dependant.
-G40. the Mystik glassblowers, Hopuk: 3 households; income 160 each; 5 members, 4 of them dependants.
-G41. the Gruzeth weavers, Tyvul: 4 households; income 80 each; 3 members, none of them a dependant.
-G42. the Zoler millers, Lakaem: 5 households; income 100 each; 5 members, 2 of them dependants.
-G43. the Teipral carters, Tyvul: 3 households; income 80 each; 4 members, 2 of them dependants.
-G44. the Grelus salters, Tyvul: 4 households; income 240 each; 6 members, 3 of them dependants.
-G45. the Poubeth salters, Lakaem: 1 household; income 40 each; 2 members, none of them a dependant.
-G46. the Kroraerk glassblowers, Tyvul: 2 households; income 60 each; 2 members, none of them a dependant.
-G47. the Drekoun scribes, Lakaem: 6 households; income 80 each; 6 members, 1 of them a dependant.
-G48. the Kryprund scribes, Tyvul: 3 households; income 60 each; 4 members, none of them a dependant.
-G49. the Thudro weavers, Lakaem: 1 household; income 140 each; 6 members, none of them a dependant.
-G50. the Proudrousk ferrymen, Brustyrk: 6 households; income 60 each; 6 members, 3 of them dependants.
-G51. the Debourk masons, Lakaem: 1 household; income 140 each; 5 members, 4 of them dependants.
-G52. the Trastousk scribes, Lakaem: 3 households; income 100 each; 5 members, 3 of them dependants.
-G53. the Piteim ferrymen, Lakaem: 3 households; income 200 each; 1 member, none of them a dependant.
-G54. the Difi salters, Brustyrk: 2 households; income 200 each; 5 members, 2 of them dependants.
-G55. the Meithex masons, Lakaem: 2 households; income 60 each; 5 members, 1 of them a dependant.
-G56. the Zeimesk carters, Tyvul: 1 household; income 60 each; 6 members, 5 of them dependants.
-G57. the Doupa carters, Hopuk: 2 households; income 240 each; 3 members, 2 of them dependants.
-G58. the Thugeil scribes, Brustyrk: 5 households; income 60 each; 6 members, 1 of them a dependant.
-G59. the Fosal weavers, Tyvul: 1 household; income 100 each; 3 members, 1 of them a dependant.
-G60. the Paedrisk glassblowers, Brustyrk: 5 households; income 40 each; 2 members, 1 of them a dependant.
+The 240 household groups (every household in a group is alike):
+G1. the Pufaend tanners, Tyvul: 6 households; income 60 each; 6 members, 3 of them dependants.
+G2. the Gaetaeth weavers, Hopuk: 1 household; income 60 each; 4 members, 3 of them dependants.
+G3. the Brouskox glassblowers, Hopuk: 1 household; income 40 each; 1 member, none of them a dependant.
+G4. the Hufaer glassblowers, Tyvul: 5 households; income 60 each; 6 members, 2 of them dependants.
+G5. the Tira tanners, Hopuk: 5 households; income 300 each; 6 members, 1 of them a dependant.
+G6. the Steikryrk carters, Brustyrk: 5 households; income 60 each; 1 member, none of them a dependant.
+G7. the Tefaesk coopers, Brustyrk: 5 households; income 80 each; 6 members, 5 of them dependants.
+G8. the Faethaerk glassblowers, Brustyrk: 1 household; income 40 each; 4 members, 3 of them dependants.
+G9. the Bredei glassblowers, Brustyrk: 2 households; income 80 each; 5 members, 3 of them dependants.
+G10. the Thogryn potters, Brustyrk: 2 households; income 80 each; 2 members, none of them a dependant.
+G11. the Prukour carters, Tyvul: 2 households; income 80 each; 6 members, 1 of them a dependant.
+G12. the Deleir carters, Brustyrk: 2 households; income 40 each; 1 member, none of them a dependant.
+G13. the Bribax potters, Brustyrk: 4 households; income 80 each; 1 member, none of them a dependant.
+G14. the Proupeil carters, Tyvul: 6 households; income 80 each; 6 members, 5 of them dependants.
+G15. the Trybas weavers, Tyvul: 3 households; income 400 each; 6 members, 4 of them dependants.
+G16. the Deigeim tanners, Brustyrk: 3 households; income 160 each; 6 members, 2 of them dependants.
+G17. the Trurerk coopers, Lakaem: 3 households; income 240 each; 2 members, 1 of them a dependant.
+G18. the Saehuk glassblowers, Brustyrk: 4 households; income 80 each; 6 members, 3 of them dependants.
+G19. the Gypresk carters, Brustyrk: 4 households; income 240 each; 4 members, none of them a dependant.
+G20. the Gezork weavers, Tyvul: 3 households; income 60 each; 2 members, 1 of them a dependant.
+G21. the Seibeisk scribes, Tyvul: 4 households; income 60 each; 6 members, 3 of them dependants.
+G22. the Bromo masons, Tyvul: 1 household; income 400 each; 2 members, none of them a dependant.
+G23. the Praebes glassblowers, Brustyrk: 2 households; income 80 each; 2 members, none of them a dependant.
+G24. the Drouvil coopers, Brustyrk: 6 households; income 80 each; 2 members, none of them a dependant.
+G25. the Saerynd ferrymen, Hopuk: 6 households; income 60 each; 5 members, none of them a dependant.
+G26. the Steitrom potters, Lakaem: 6 households; income 60 each; 1 member, none of them a dependant.
+G27. the Bouskax scribes, Brustyrk: 2 households; income 80 each; 3 members, 2 of them dependants.
+G28. the Laedron scribes, Hopuk: 2 households; income 80 each; 3 members, none of them a dependant.
+G29. the Kasis potters, Grogrex: 1 household; income 120 each; 2 members, 1 of them a dependant.
+G30. the Ropris carters, Lakaem: 2 households; income 80 each; 4 members, 1 of them a dependant.
+G31. the Meirask weavers, Lakaem: 5 households; income 80 each; 5 members, 4 of them dependants.
+G32. the Taezal millers, Lakaem: 5 households; income 160 each; 5 members, 4 of them dependants.
+G33. the Skoukraen millers, Lakaem: 2 households; income 100 each; 6 members, none of them a dependant.
+G34. the Tidrou carters, Hopuk: 6 households; income 40 each; 6 members, none of them a dependant.
+G35. the Pugri carters, Brustyrk: 4 households; income 120 each; 5 members, 4 of them dependants.
+G36. the Rikrork tanners, Hopuk: 5 households; income 240 each; 1 member, none of them a dependant.
+G37. the Baezyrk masons, Hopuk: 4 households; income 240 each; 3 members, 2 of them dependants.
+G38. the Hegael millers, Lakaem: 6 households; income 100 each; 3 members, 2 of them dependants.
+G39. the Filas salters, Lakaem: 1 household; income 100 each; 1 member, none of them a dependant.
+G40. the Mystik millers, Tyvul: 4 households; income 400 each; 2 members, 1 of them a dependant.
+G41. the Gruzeth tanners, Brustyrk: 4 households; income 240 each; 4 members, none of them a dependant.
+G42. the Zoler millers, Brustyrk: 4 households; income 140 each; 6 members, 2 of them dependants.
+G43. the Teipral tanners, Lakaem: 2 households; income 200 each; 2 members, none of them a dependant.
+G44. the Grelus glassblowers, Tyvul: 3 households; income 40 each; 2 members, 1 of them a dependant.
+G45. the Poubeth coopers, Brustyrk: 1 household; income 80 each; 1 member, none of them a dependant.
+G46. the Kroraerk shepherds, Tyvul: 2 households; income 120 each; 5 members, 2 of them dependants.
+G47. the Drekoun masons, Hopuk: 3 households; income 40 each; 1 member, none of them a dependant.
+G48. the Kryprund shepherds, Lakaem: 4 households; income 100 each; 4 members, none of them a dependant.
+G49. the Thudro scribes, Lakaem: 5 households; income 200 each; 5 members, 3 of them dependants.
+G50. the Proudrousk glassblowers, Brustyrk: 2 households; income 100 each; 4 members, none of them a dependant.
+G51. the Debourk scribes, Tyvul: 5 households; income 60 each; 3 members, none of them a dependant.
+G52. the Trastousk ferrymen, Brustyrk: 2 households; income 80 each; 1 member, none of them a dependant.
+G53. the Piteim weavers, Hopuk: 1 household; income 240 each; 6 members, 3 of them dependants.
+G54. the Difi masons, Hopuk: 3 households; income 40 each; 3 members, 1 of them a dependant.
+G55. the Meithex masons, Lakaem: 6 households; income 80 each; 3 members, none of them a dependant.
+G56. the Zeimesk coopers, Brustyrk: 3 households; income 80 each; 2 members, none of them a dependant.
+G57. the Doupa carters, Tyvul: 3 households; income 60 each; 2 members, 1 of them a dependant.
+G58. the Thugeil carters, Brustyrk: 3 households; income 240 each; 4 members, 3 of them dependants.
+G59. the Fosal ferrymen, Lakaem: 2 households; income 40 each; 5 members, 3 of them dependants.
+G60. the Paedrisk glassblowers, Hopuk: 2 households; income 60 each; 5 members, 3 of them dependants.
+G61. the Vounousk scribes, Hopuk: 1 household; income 40 each; 2 members, 1 of them a dependant.
+G62. the Krunas salters, Hopuk: 6 households; income 80 each; 2 members, 1 of them a dependant.
+G63. the Taven carters, Tyvul: 4 households; income 200 each; 4 members, 1 of them a dependant.
+G64. the Meitouk salters, Hopuk: 2 households; income 60 each; 1 member, none of them a dependant.
+G65. the Roufaeth coopers, Grogrex: 1 household; income 140 each; 1 member, none of them a dependant.
+G66. the Trutros potters, Brustyrk: 4 households; income 100 each; 2 members, 1 of them a dependant.
+G67. the Meiseith glassblowers, Hopuk: 5 households; income 240 each; 6 members, 1 of them a dependant.
+G68. the Badirk masons, Tyvul: 2 households; income 200 each; 1 member, none of them a dependant.
+G69. the Skigre ferrymen, Brustyrk: 6 households; income 160 each; 4 members, 3 of them dependants.
+G70. the Tydirk scribes, Tyvul: 1 household; income 100 each; 4 members, none of them a dependant.
+G71. the Steistouk millers, Tyvul: 6 households; income 100 each; 1 member, none of them a dependant.
+G72. the Dropreith tanners, Hopuk: 3 households; income 120 each; 2 members, 1 of them a dependant.
+G73. the Roukround millers, Hopuk: 4 households; income 120 each; 6 members, 1 of them a dependant.
+G74. the Nyskoul ferrymen, Grogrex: 2 households; income 160 each; 6 members, 4 of them dependants.
+G75. the Feimyn shepherds, Brustyrk: 4 households; income 60 each; 3 members, 2 of them dependants.
+G76. the Mothoul glassblowers, Hopuk: 6 households; income 400 each; 4 members, 1 of them a dependant.
+G77. the Kogyr potters, Hopuk: 6 households; income 120 each; 2 members, none of them a dependant.
+G78. the Peivund glassblowers, Lakaem: 2 households; income 100 each; 4 members, 1 of them a dependant.
+G79. the Pyrurk shepherds, Tyvul: 6 households; income 40 each; 5 members, 3 of them dependants.
+G80. the Deikas scribes, Brustyrk: 6 households; income 120 each; 1 member, none of them a dependant.
+G81. the Hitheth potters, Lakaem: 5 households; income 400 each; 2 members, none of them a dependant.
+G82. the Gouval glassblowers, Hopuk: 6 households; income 100 each; 1 member, none of them a dependant.
+G83. the Brimouth ferrymen, Hopuk: 6 households; income 80 each; 3 members, none of them a dependant.
+G84. the Skisour salters, Brustyrk: 4 households; income 140 each; 6 members, 4 of them dependants.
+G85. the Fouskae salters, Tyvul: 5 households; income 140 each; 4 members, 1 of them a dependant.
+G86. the Koukraerk carters, Brustyrk: 4 households; income 40 each; 5 members, 3 of them dependants.
+G87. the Bugurk masons, Brustyrk: 4 households; income 200 each; 4 members, 1 of them a dependant.
+G88. the Troumyrk tanners, Tyvul: 3 households; income 200 each; 6 members, 2 of them dependants.
+G89. the Steises scribes, Brustyrk: 3 households; income 40 each; 4 members, 1 of them a dependant.
+G90. the Loufol shepherds, Hopuk: 4 households; income 200 each; 5 members, none of them a dependant.
+G91. the Pisusk tanners, Brustyrk: 6 households; income 240 each; 5 members, 1 of them a dependant.
+G92. the Bothex tanners, Tyvul: 6 households; income 100 each; 6 members, none of them a dependant.
+G93. the Vagein shepherds, Brustyrk: 1 household; income 80 each; 1 member, none of them a dependant.
+G94. the Doudeind weavers, Lakaem: 4 households; income 60 each; 3 members, 1 of them a dependant.
+G95. the Kigreir shepherds, Lakaem: 6 households; income 200 each; 1 member, none of them a dependant.
+G96. the Brasurk shepherds, Brustyrk: 3 households; income 400 each; 1 member, none of them a dependant.
+G97. the Fabryr salters, Lakaem: 2 households; income 140 each; 2 members, none of them a dependant.
+G98. the Myrael masons, Lakaem: 5 households; income 40 each; 1 member, none of them a dependant.
+G99. the Pretrask ferrymen, Hopuk: 2 households; income 100 each; 4 members, 3 of them dependants.
+G100. the Preitu ferrymen, Tyvul: 6 households; income 240 each; 5 members, 3 of them dependants.
+G101. the Stogyrk tanners, Brustyrk: 6 households; income 100 each; 1 member, none of them a dependant.
+G102. the Faeskyl scribes, Tyvul: 1 household; income 160 each; 1 member, none of them a dependant.
+G103. the Renyk shepherds, Lakaem: 2 households; income 40 each; 2 members, 1 of them a dependant.
+G104. the Rakor ferrymen, Hopuk: 2 households; income 120 each; 2 members, 1 of them a dependant.
+G105. the Syvond coopers, Lakaem: 2 households; income 140 each; 5 members, none of them a dependant.
+G106. the Geilae coopers, Lakaem: 2 households; income 60 each; 4 members, 3 of them dependants.
+G107. the Loustul scribes, Lakaem: 5 households; income 140 each; 6 members, 5 of them dependants.
+G108. the Gokuk tanners, Hopuk: 2 households; income 40 each; 5 members, 1 of them a dependant.
+G109. the Degi coopers, Hopuk: 6 households; income 80 each; 4 members, 3 of them dependants.
+G110. the Sounaend carters, Hopuk: 1 household; income 60 each; 6 members, 2 of them dependants.
+G111. the Dranas masons, Tyvul: 6 households; income 400 each; 2 members, 1 of them a dependant.
+G112. the Memend millers, Hopuk: 5 households; income 40 each; 2 members, none of them a dependant.
+G113. the Nyreind ferrymen, Brustyrk: 5 households; income 140 each; 3 members, none of them a dependant.
+G114. the Ripryl tanners, Tyvul: 1 household; income 80 each; 6 members, 2 of them dependants.
+G115. the Steiskeis weavers, Lakaem: 2 households; income 400 each; 5 members, 1 of them a dependant.
+G116. the Moska glassblowers, Tyvul: 6 households; income 40 each; 4 members, 2 of them dependants.
+G117. the Skesox glassblowers, Hopuk: 2 households; income 80 each; 6 members, 5 of them dependants.
+G118. the Dritrend scribes, Brustyrk: 5 households; income 40 each; 4 members, 3 of them dependants.
+G119. the Stekrirk millers, Brustyrk: 5 households; income 100 each; 2 members, 1 of them a dependant.
+G120. the Nohys tanners, Brustyrk: 5 households; income 120 each; 3 members, 2 of them dependants.
+G121. the Pyfam glassblowers, Brustyrk: 5 households; income 80 each; 5 members, 4 of them dependants.
+G122. the Tragy masons, Tyvul: 6 households; income 40 each; 6 members, 2 of them dependants.
+G123. the Sithes weavers, Brustyrk: 6 households; income 160 each; 3 members, 1 of them a dependant.
+G124. the Kreikro salters, Tyvul: 6 households; income 40 each; 2 members, none of them a dependant.
+G125. the Trytroun carters, Hopuk: 1 household; income 140 each; 6 members, 4 of them dependants.
+G126. the Prunuk carters, Hopuk: 2 households; income 160 each; 4 members, none of them a dependant.
+G127. the Skufir shepherds, Hopuk: 5 households; income 300 each; 1 member, none of them a dependant.
+G128. the Skouvoth masons, Hopuk: 6 households; income 140 each; 5 members, 2 of them dependants.
+G129. the Krugris salters, Brustyrk: 4 households; income 400 each; 3 members, none of them a dependant.
+G130. the Naekrom glassblowers, Lakaem: 2 households; income 60 each; 3 members, 1 of them a dependant.
+G131. the Giprurk masons, Lakaem: 3 households; income 60 each; 5 members, 2 of them dependants.
+G132. the Kregox millers, Tyvul: 3 households; income 120 each; 6 members, 4 of them dependants.
+G133. the Sikreirk shepherds, Hopuk: 4 households; income 100 each; 5 members, 4 of them dependants.
+G134. the Fudrel coopers, Hopuk: 5 households; income 60 each; 1 member, none of them a dependant.
+G135. the Vuben scribes, Hopuk: 3 households; income 80 each; 6 members, 5 of them dependants.
+G136. the Rikound glassblowers, Lakaem: 6 households; income 300 each; 2 members, none of them a dependant.
+G137. the Dyvos tanners, Tyvul: 4 households; income 100 each; 5 members, 1 of them a dependant.
+G138. the Preifyx glassblowers, Tyvul: 4 households; income 120 each; 6 members, 4 of them dependants.
+G139. the Stahesk potters, Brustyrk: 6 households; income 100 each; 5 members, 4 of them dependants.
+G140. the Taelisk weavers, Brustyrk: 1 household; income 400 each; 6 members, 5 of them dependants.
+G141. the Dyral coopers, Hopuk: 5 households; income 80 each; 5 members, 4 of them dependants.
+G142. the Zabysk tanners, Brustyrk: 3 households; income 100 each; 5 members, 4 of them dependants.
+G143. the Hytourk glassblowers, Hopuk: 6 households; income 100 each; 2 members, none of them a dependant.
+G144. the Treske masons, Hopuk: 1 household; income 400 each; 5 members, 1 of them a dependant.
+G145. the Bathyx carters, Hopuk: 5 households; income 100 each; 2 members, 1 of them a dependant.
+G146. the Vaedreis tanners, Grogrex: 2 households; income 60 each; 5 members, 4 of them dependants.
+G147. the Druvaes weavers, Tyvul: 3 households; income 240 each; 3 members, none of them a dependant.
+G148. the Stoukro salters, Brustyrk: 3 households; income 60 each; 5 members, 2 of them dependants.
+G149. the Predraend ferrymen, Hopuk: 2 households; income 60 each; 6 members, 2 of them dependants.
+G150. the Troumeisk millers, Tyvul: 5 households; income 60 each; 2 members, 1 of them a dependant.
+G151. the Braegox coopers, Brustyrk: 1 household; income 300 each; 4 members, none of them a dependant.
+G152. the Tribryrk shepherds, Tyvul: 6 households; income 300 each; 6 members, none of them a dependant.
+G153. the Thethous weavers, Grogrex: 4 households; income 160 each; 1 member, none of them a dependant.
+G154. the Gradrerk coopers, Lakaem: 5 households; income 240 each; 3 members, none of them a dependant.
+G155. the Grougaerk shepherds, Hopuk: 5 households; income 40 each; 5 members, none of them a dependant.
+G156. the Rebrand weavers, Brustyrk: 6 households; income 400 each; 2 members, 1 of them a dependant.
+G157. the Bydrek weavers, Hopuk: 5 households; income 140 each; 6 members, 2 of them dependants.
+G158. the Raeskex ferrymen, Lakaem: 4 households; income 300 each; 2 members, 1 of them a dependant.
+G159. the Pruho salters, Lakaem: 5 households; income 300 each; 5 members, none of them a dependant.
+G160. the Paezaen masons, Lakaem: 2 households; income 240 each; 3 members, none of them a dependant.
+G161. the Kuvyr carters, Hopuk: 5 households; income 80 each; 3 members, 1 of them a dependant.
+G162. the Prosol scribes, Brustyrk: 2 households; income 400 each; 4 members, none of them a dependant.
+G163. the Skagum shepherds, Hopuk: 4 households; income 80 each; 6 members, 5 of them dependants.
+G164. the Laedark shepherds, Hopuk: 5 households; income 240 each; 6 members, none of them a dependant.
+G165. the Lona coopers, Tyvul: 2 households; income 240 each; 5 members, 2 of them dependants.
+G166. the Gaeproul glassblowers, Brustyrk: 2 households; income 240 each; 5 members, 4 of them dependants.
+G167. the Leiraeth weavers, Brustyrk: 5 households; income 80 each; 1 member, none of them a dependant.
+G168. the Treizeind potters, Brustyrk: 1 household; income 100 each; 5 members, 4 of them dependants.
+G169. the Ridrirk ferrymen, Brustyrk: 6 households; income 60 each; 3 members, 2 of them dependants.
+G170. the Gode coopers, Tyvul: 5 households; income 60 each; 4 members, 1 of them a dependant.
+G171. the Buhoth ferrymen, Brustyrk: 6 households; income 80 each; 1 member, none of them a dependant.
+G172. the Lakeisk scribes, Hopuk: 2 households; income 400 each; 4 members, 1 of them a dependant.
+G173. the Rokron weavers, Lakaem: 2 households; income 60 each; 5 members, 1 of them a dependant.
+G174. the Zytrond shepherds, Tyvul: 2 households; income 300 each; 6 members, 5 of them dependants.
+G175. the Neido tanners, Tyvul: 6 households; income 80 each; 1 member, none of them a dependant.
+G176. the Ragan glassblowers, Lakaem: 1 household; income 80 each; 6 members, 2 of them dependants.
+G177. the Grotind masons, Tyvul: 4 households; income 120 each; 5 members, none of them a dependant.
+G178. the Kypith glassblowers, Brustyrk: 5 households; income 160 each; 1 member, none of them a dependant.
+G179. the Vebyth carters, Brustyrk: 1 household; income 80 each; 1 member, none of them a dependant.
+G180. the Bagrand scribes, Tyvul: 2 households; income 100 each; 3 members, 2 of them dependants.
+G181. the Pisuk salters, Tyvul: 3 households; income 60 each; 2 members, 1 of them a dependant.
+G182. the Dabus glassblowers, Hopuk: 1 household; income 40 each; 5 members, 3 of them dependants.
+G183. the Rizyrk carters, Tyvul: 3 households; income 80 each; 5 members, 1 of them a dependant.
+G184. the Tibaer weavers, Tyvul: 4 households; income 100 each; 1 member, none of them a dependant.
+G185. the Gyzaeth glassblowers, Tyvul: 6 households; income 80 each; 2 members, none of them a dependant.
+G186. the Fakeil ferrymen, Hopuk: 6 households; income 140 each; 1 member, none of them a dependant.
+G187. the Bresketh coopers, Brustyrk: 2 households; income 80 each; 6 members, none of them a dependant.
+G188. the Rydrour salters, Tyvul: 3 households; income 160 each; 1 member, none of them a dependant.
+G189. the Zathu scribes, Tyvul: 4 households; income 40 each; 1 member, none of them a dependant.
+G190. the Drymeik potters, Brustyrk: 6 households; income 140 each; 4 members, 1 of them a dependant.
+G191. the Veigras millers, Hopuk: 1 household; income 240 each; 5 members, 1 of them a dependant.
+G192. the Toukak coopers, Lakaem: 6 households; income 60 each; 6 members, 3 of them dependants.
+G193. the Grepeisk coopers, Lakaem: 2 households; income 140 each; 6 members, 5 of them dependants.
+G194. the Grabrux ferrymen, Lakaem: 1 household; income 60 each; 1 member, none of them a dependant.
+G195. the Pradreisk millers, Lakaem: 4 households; income 100 each; 6 members, 5 of them dependants.
+G196. the Hogeil glassblowers, Hopuk: 4 households; income 100 each; 1 member, none of them a dependant.
+G197. the Stelal coopers, Brustyrk: 5 households; income 60 each; 4 members, 1 of them a dependant.
+G198. the Huvynd shepherds, Tyvul: 3 households; income 140 each; 5 members, 4 of them dependants.
+G199. the Gryprerk carters, Tyvul: 2 households; income 160 each; 3 members, 1 of them a dependant.
+G200. the Stystis salters, Tyvul: 4 households; income 80 each; 4 members, none of them a dependant.
+G201. the Kiva potters, Brustyrk: 2 households; income 120 each; 5 members, none of them a dependant.
+G202. the Graten salters, Tyvul: 4 households; income 300 each; 2 members, 1 of them a dependant.
+G203. the Muvi ferrymen, Lakaem: 6 households; income 160 each; 2 members, 1 of them a dependant.
+G204. the Teiloux tanners, Tyvul: 6 households; income 160 each; 4 members, 2 of them dependants.
+G205. the Thyhesk salters, Hopuk: 3 households; income 40 each; 4 members, 3 of them dependants.
+G206. the Drebrum masons, Brustyrk: 4 households; income 40 each; 2 members, 1 of them a dependant.
+G207. the Teideisk scribes, Hopuk: 3 households; income 40 each; 4 members, 3 of them dependants.
+G208. the Brothur shepherds, Hopuk: 2 households; income 60 each; 5 members, 3 of them dependants.
+G209. the Sirein salters, Tyvul: 2 households; income 60 each; 5 members, 2 of them dependants.
+G210. the Doukyl tanners, Lakaem: 2 households; income 40 each; 2 members, 1 of them a dependant.
+G211. the Traedi coopers, Brustyrk: 3 households; income 300 each; 5 members, 1 of them a dependant.
+G212. the Seitam scribes, Tyvul: 5 households; income 80 each; 6 members, 3 of them dependants.
+G213. the Deigrusk salters, Brustyrk: 6 households; income 140 each; 6 members, 2 of them dependants.
+G214. the Krezeis weavers, Lakaem: 1 household; income 40 each; 4 members, 3 of them dependants.
+G215. the Preipe ferrymen, Brustyrk: 3 households; income 80 each; 3 members, 2 of them dependants.
+G216. the Hebreir weavers, Hopuk: 2 households; income 140 each; 1 member, none of them a dependant.
+G217. the Puteisk coopers, Tyvul: 5 households; income 100 each; 1 member, none of them a dependant.
+G218. the Staepaeth tanners, Hopuk: 5 households; income 80 each; 3 members, 1 of them a dependant.
+G219. the Zouheirk potters, Lakaem: 1 household; income 40 each; 2 members, none of them a dependant.
+G220. the Muzuk millers, Tyvul: 3 households; income 60 each; 2 members, none of them a dependant.
+G221. the Prypur potters, Hopuk: 3 households; income 240 each; 1 member, none of them a dependant.
+G222. the Mousky potters, Hopuk: 3 households; income 40 each; 4 members, 1 of them a dependant.
+G223. the Skururk coopers, Brustyrk: 6 households; income 80 each; 3 members, 1 of them a dependant.
+G224. the Krougas carters, Tyvul: 1 household; income 60 each; 4 members, 3 of them dependants.
+G225. the Vypraer coopers, Hopuk: 2 households; income 60 each; 5 members, none of them a dependant.
+G226. the Prokruk coopers, Hopuk: 6 households; income 100 each; 4 members, 1 of them a dependant.
+G227. the Boudound glassblowers, Tyvul: 5 households; income 140 each; 4 members, 3 of them dependants.
+G228. the Sagas masons, Tyvul: 5 households; income 80 each; 6 members, 4 of them dependants.
+G229. the Pygum shepherds, Lakaem: 1 household; income 80 each; 1 member, none of them a dependant.
+G230. the Skadrok shepherds, Hopuk: 4 households; income 100 each; 6 members, 1 of them a dependant.
+G231. the Proba coopers, Lakaem: 4 households; income 60 each; 2 members, none of them a dependant.
+G232. the Leibraer masons, Brustyrk: 6 households; income 40 each; 4 members, 3 of them dependants.
+G233. the Rolond glassblowers, Lakaem: 5 households; income 160 each; 6 members, none of them a dependant.
+G234. the Kravourk tanners, Tyvul: 3 households; income 60 each; 5 members, 4 of them dependants.
+G235. the Teizaend salters, Lakaem: 1 household; income 60 each; 5 members, 3 of them dependants.
+G236. the Dybin coopers, Hopuk: 3 households; income 300 each; 6 members, 2 of them dependants.
+G237. the Sethax salters, Brustyrk: 5 households; income 140 each; 6 members, 2 of them dependants.
+G238. the Behind shepherds, Lakaem: 4 households; income 300 each; 5 members, 1 of them a dependant.
+G239. the Trybou scribes, Brustyrk: 4 households; income 400 each; 5 members, none of them a dependant.
+G240. the Thegaen carters, Tyvul: 2 households; income 60 each; 5 members, none of them a dependant.
 ```
 
 ## Question 1
@@ -85,13 +265,13 @@ Question. (a) Under each package, which group is worst off, and what is its net 
 End with a last line in exactly this form: FINAL: {"worst_off": {"<package>": ["<group label>", <net income>], ...}, "best_for_worst_off": "<package>"}
 ```
 
-Computed answer: `FINAL: {"worst_off": {"Steirouth": ["G2", 38], "Stybaem": ["G6", 22], "Hyskind": ["G26", 27], "Prazok": ["G45", 19]}, "best_for_worst_off": "Steirouth"}`
+Computed answer: `FINAL: {"worst_off": {"Steirouth": ["G3", 38], "Stybaem": ["G124", 26], "Hyskind": ["G89", 22], "Prazok": ["G219", 19]}, "best_for_worst_off": "Steirouth"}`
 
 ## Question 2
 
 ```
-Question. (a) Under each package, what is the budget balance of the Grogrex district (negative for a deficit)? (b) Under each package, by how much would the net income of a household in group G43 change if its income rose by 20 (negative if it would fall)?
+Question. (a) Under each package, what is the budget balance of the Grogrex district (negative for a deficit)? (b) Under each package, by how much would the net income of a household in group G133 change if its income rose by 20 (negative if it would fall)?
 End with a last line in exactly this form: FINAL: {"balance": {"<package>": <amount>, ...}, "gain": {"<package>": <amount>, ...}}
 ```
 
-Computed answer: `FINAL: {"balance": {"Steirouth": 208, "Stybaem": 31, "Hyskind": 379, "Prazok": 186}, "gain": {"Steirouth": 14, "Stybaem": 18, "Hyskind": 16, "Prazok": 18}}`
+Computed answer: `FINAL: {"balance": {"Steirouth": 81, "Stybaem": -50, "Hyskind": 165, "Prazok": 51}, "gain": {"Steirouth": 14, "Stybaem": 18, "Hyskind": 14, "Prazok": 18}}`
