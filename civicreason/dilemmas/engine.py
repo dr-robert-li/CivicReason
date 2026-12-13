@@ -151,7 +151,7 @@ def pw(rng, w, settings=2, touch=2, links=0, own=None):
     pairs = [(l, a) for l in range(k) for a in signs[l] if w["usual"][l][a] is not None]
     safe = [(l, a) for l, a in pairs if list(signs[l].values()).count(signs[l][a]) > 1]  # turning one of these leaves its lever a gainer and a loser
     count = max(1, (len(pairs) + 3) // 6) if pairs else 0
-    w["turn"] = [[l, a, rng.randrange(len(AGAINST[1]))] for l, a in sorted(rng.sample(safe if len(safe) >= count else pairs, count))]
+    w["turn"] = reasons(rng, sorted(rng.sample(safe if len(safe) >= count else pairs, count)))
     for l, a, _ in w["turn"]:
         signs[l][a] *= -1
     for l in range(k):
@@ -169,6 +169,12 @@ def pw(rng, w, settings=2, touch=2, links=0, own=None):
         w["links"].append({"when": [[a, rng.randint(1, settings)], [b, rng.randint(1, settings)]], "actor": rng.randrange(n),
                            "delta": rng.choice([-4, -3, -2, 2, 3, 4])})
     return w
+
+
+def reasons(rng, turned):
+    """Each of these with the number of a reason from AGAINST: the reasons are taken in turn from a drawn start, so neighbours differ."""
+    start = rng.randrange(len(AGAINST[1]))
+    return [[*x, (start + i) % len(AGAINST[1])] for i, x in enumerate(turned)]
 
 
 def limits(rng, w, floors=0, blocks=0, caps=0, needs=0, unless=False):

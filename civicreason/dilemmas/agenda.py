@@ -53,7 +53,7 @@ def draw(rng, level, arch):
         r.append(rng.choice(sorted(set(last) - set(r))))
         ranks.append(r[:1] + rng.sample(sorted(set(range(m)) - set(r)), m - 2) + r[1:])
     w.update(seats=seats, ranks=ranks, order=rng.sample(range(m), m), foresight=row["foresight"], rule=row["rule"],
-             turn=[[b, end, rng.randrange(len(engine.AGAINST[1]))] for b, end in sorted(turn)])
+             turn=engine.reasons(rng, sorted(turn)))
     s = solve(w)
     if (s["top"] is None) != (arch["lot"] < row["cycle"]) or (not s["gainers"] and rng.random() < 0.97) or len(s["gainers"]) == n:
         return None
