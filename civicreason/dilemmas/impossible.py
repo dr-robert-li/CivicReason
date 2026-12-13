@@ -27,6 +27,11 @@ LEVELS = {
     5: dict(n=12, k=6, demands=14, touch=4, links=5, unless=True, core=3, ease=3),
     6: dict(n=14, k=8, demands=16, touch=5, links=8, unless=True, core=4, ease=3, possible=0.2),
     7: dict(n=16, k=8, demands=18, touch=6, links=12, unless=True, core=4, ease=4, settings=3, possible=0.2),
+    # from level 8 no package meets every demand, each demand can be bought off at a price, and the first question is a
+    # search: the cheapest set of demands to buy off so that some package meets all the others
+    8: dict(n=12, k=8, demands=18, touch=5, links=8, unless=True, ease=3, possible=0, menu=True),
+    9: dict(n=14, k=8, demands=24, touch=5, links=10, unless=True, ease=3, possible=0, menu=True),
+    10: dict(n=18, k=8, demands=32, touch=6, links=12, unless=True, ease=4, possible=0, menu=True),
 }
 
 
@@ -51,6 +56,9 @@ def draw(rng, level, arch):
     lims.append({"kind": "budget", "actor": rng.randrange(n), "max": rng.randint(total // 4, total // 2)})
     rng.shuffle(lims)
     w["limits"] = lims
+    if "menu" in row:
+        w.update(menu=[{"cost": rng.randint(40, 80)} for _ in lims], goal=[1])
+        return w if solve(w) else None
     # past level 5 the share of scenarios with a package is held by the scenario's lot: drawn afresh each time it drifts up, a package being the easier to draw
     want, s = arch["lot"] < row["possible"] if "possible" in row else rng.random() < 0.3, solve(w)
     if s["possible"] != want:
@@ -99,6 +107,16 @@ def solve(w):
     tally = sum(met)  # for every package, the number of demands it meets
     most = max(m for m in range(len(lims) + 1) if not_below(tally, m))
     out = {"possible": most == len(lims), "sets": [], "most": most, "ways": not_below(tally, most).bit_count()}
+    if "menu" in w:  # one bit per package again; a set of demands bought off leaves the packages that meet all the others
+        met = [int(m.to_bytes(2 * count, "little")[::2].translate(bytes.maketrans(b"\0\1", b"01")), 2) for m in met]
+
+        def left(chosen, alive=2 ** count - 1):
+            for i, m in enumerate(met):
+                if i not in chosen:
+                    alive &= m
+            return [alive != 0]
+        out["found"] = engine.cheapest(w, left)
+        return out if out["found"] and not out["possible"] else None
     if most < len(lims):
         fails = []  # sets of demands, as bits, that some package fails; every package fails all of one of them
         # the sets of packages again, now with one bit per package: smaller numbers for the many intersections below
@@ -127,6 +145,13 @@ def check(w):
         pos = engine.position(w, pkg)
         met.append(frozenset(i for i, lim in enumerate(w["limits"]) if engine.holds(w, lim, pkg, pos)))
     most, sets = max(len(m) for m in met), []
+    if "menu" in w:  # a set of demands bought off will do if some package fails no demand outside it
+        fails = []  # what a package fails, as bits; only sets that hold no other such set matter
+        for f in sorted({sum(1 << i for i in range(n) if i not in m) for m in met}, key=int.bit_count):
+            if not any(o & f == o for o in fails):
+                fails.append(f)
+        found = engine.cheapest_check(w, lambda chosen: [any(f & ~sum(1 << i for i in chosen) == 0 for f in fails)])
+        return found and most < n and {"possible": False, "sets": [], "most": most, "ways": sum(len(m) == most for m in met), "found": found} or None
     if most < n:
         kinds = set(met)
         widest = [m for m in kinds if not any(m < o for o in kinds)]  # a set of demands can be met together only if it lies inside one of these
@@ -153,9 +178,13 @@ def questions(w, ans):
     if ans["possible"]:
         pick = next(p for p in itertools.product(*[range(len(e) + 1) for e in w["effects"]]) if engine.passes(w, p))
         final = {"possible": True, "package": engine.lettered(pick)}
-    else:
+    elif "menu" not in w:
         final = {"possible": False, "conflict": ans["sets"][0]}
     values = [ans["most"], ans["ways"]]
+    if "menu" in w:
+        return [engine.search_question(w | ans, "No package meets every demand. A demand can be bought off: for the price stated, its holder drops it.", lambda m: "The holder of demand "
+                                       f"{w['menu'].index(m) + 1} drops it", "Which demands should be bought off so that some package meets all the others, at the lowest total price?"),
+                {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}]
     return [{"q": q1, "answer": {"world": w, "possible": ans["possible"], "sets": ans["sets"]}, "final": json.dumps(final), "open": True},
             {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}]
 
@@ -167,6 +196,8 @@ def score(question, final):
     that can be met gets 0. The verdict alone earns nothing. Numbers: 1 only when both are right, since each alone
     is a small number that a guess could hit."""
     o, a = obj(final), question["answer"]
+    if "measures" in a:
+        return engine.search_score(question, final)
     if "values" in a:
         return float(all(same_num(get(o, k), v) for k, v in zip("ab", a["values"])))
     w, says = a["world"], get(o, "possible")
