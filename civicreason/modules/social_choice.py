@@ -14,12 +14,14 @@ from civicreason.common import build, fraction, get, listing, obj, plain, same, 
 # elimination, head-to-head cycles, results imposed on a district, a withdrawal, voters joining. `rounds` is the
 # least number of instant-runoff eliminations a draw must need (a race decided at once is not used at that level).
 # Units: plurality, runoff, borda, irv, condorcet, approval, imposed, without:<rule>, join:<rule> (runoff or irv).
+# The two hardest levels are long as well as deep: 120 and 240 voters, in more groups of the same small size.
+# whole: the item counts only when every asked result is right (level 1, where one result alone is one of a few).
 LEVELS = {
-    1: dict(voters=7, blocs=4, candidates=3, rounds=0, q1=["plurality", "borda"], q2=["condorcet", "runoff"]),
+    1: dict(voters=7, blocs=4, candidates=3, rounds=0, q1=["plurality", "borda"], q2=["condorcet", "runoff"], whole=True),
     2: dict(voters=21, blocs=6, candidates=4, rounds=1, q1=["plurality", "runoff", "borda"], q2=["condorcet", "approval"]),
     3: dict(voters=60, blocs=9, candidates=5, rounds=2, q1=["plurality", "runoff", "irv"], q2=["condorcet", "approval", "imposed"]),
-    4: dict(voters=60, blocs=12, candidates=6, rounds=3, q1=["irv", "borda", "without:irv"], q2=["condorcet", "imposed", "join:runoff"]),
-    5: dict(voters=60, blocs=15, candidates=7, rounds=4, q1=["irv", "without:irv", "join:irv"], q2=["condorcet", "imposed", "without:condorcet", "join:runoff"]),
+    4: dict(voters=120, blocs=24, candidates=6, rounds=3, q1=["irv", "borda", "without:irv"], q2=["condorcet", "imposed", "join:runoff"]),
+    5: dict(voters=240, blocs=60, candidates=7, rounds=4, q1=["irv", "without:irv", "join:irv"], q2=["condorcet", "imposed", "without:condorcet", "join:runoff"]),
 }
 _OFFICE = ["Warden", "Speaker", "Harbour Reeve", "Archivist", "Tribune", "Steward"]
 _RULE = {
@@ -334,11 +336,13 @@ def make(seed, level):
         text = "Question. Give: " + "; ".join(f"({chr(97 + i)}) {ask}" for i, (_, ask, _, _) in enumerate(parts)) + "."
         form = "{" + ", ".join(f'"{key}": {form}' for key, _, form, _ in parts) + "}"
         want = {key: w for key, _, _, w in parts}
-        questions.append({"q": f"{text}\nEnd with a last line in exactly this form: FINAL: {form}", "answer": want, "final": json.dumps(plain(want))})
+        questions.append({"q": f"{text}\nEnd with a last line in exactly this form: FINAL: {form}", "answer": want,
+                          "whole": LEVELS[level].get("whole", False), "final": json.dumps(plain(want))})
     return {"text": render(data), "questions": questions, "rejected": rejected, "data": data}
 
 
 def score(question, final):
-    """Fraction of the asked results that are exactly right."""
+    """Fraction of the asked results that are exactly right; where the level's row says `whole`, 1 only when all are."""
     o = obj(final)
-    return fraction(same(get(o, key), want) for key, want in question["answer"].items())
+    units = [same(get(o, key), want) for key, want in question["answer"].items()]
+    return float(all(units)) if question["whole"] else fraction(units)
