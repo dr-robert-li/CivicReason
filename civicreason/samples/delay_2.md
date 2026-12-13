@@ -5,11 +5,13 @@ Tier: dilemmas. Theme: globalisation. Archetype: Forced to choose a bloc. Genera
 ## Scenario
 
 ```
-Sudravisk is a concert of blocs. Before it: forced to choose a bloc. A small polity is pressed to choose between two blocs that each punish closeness to the other.
+Sudravisk is a concert of blocs. Before it: forced to choose a bloc. At stake is how much room a small polity keeps to deal with both sides. For years it traded with one bloc and looked to the other for protection, and both tolerated that until their own rivalry sharpened. A small polity is pressed to choose between two blocs that each punish closeness to the other. Every step towards one bloc is read by the other as a step against it, and is answered. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Pitun (small polity); Rikynd (first bloc).
+The parties (each is called by its name from here on):
+- Pitun (small polity): hopes to keep its freedom to deal with both; worries about becoming the ground on which others settle their contest. A breakdown of the standoff would bring it a loss.
+- Rikynd (first bloc): aims to have the polity inside its arrangements; dreads seeing it drift to the other side. A breakdown of the standoff would bring it neither a gain nor a loss.
 
-The sides are in a standoff over trade pact. It runs for at most 5 rounds. The sides take turns to move, in the order Pitun, Rikynd, and then round again: Pitun moves in rounds 1, 3, 5; Rikynd moves in rounds 2, 4.
+The sides are in a standoff over trade pact (an agreement on trading terms with a bloc). It runs for at most 5 rounds. The sides take turns to move, in the order Pitun, Rikynd, and then round again: Pitun moves in rounds 1, 3, 5; Rikynd moves in rounds 2, 4.
 
 In its round, the side to move either concedes or holds.
 Conceding ends the standoff at once. The side that concedes bears its price of conceding, and every other side receives a gain:

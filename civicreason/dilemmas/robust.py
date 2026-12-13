@@ -10,21 +10,21 @@ import json
 import math
 import sys
 
-from civicreason.common import fraction, get, obj, same
+from civicreason.common import fraction, get, listing, obj, same
 from civicreason.dilemmas import engine
 
 NAME = "robust"
-# One row per level. size: plans and states of the world (reactions of `axes` parties). depth: k measures, plans
-# to compare, joint effects inside a plan, and the tests asked.
+# One row per level. size: plans and states of the world (one reaction of each party whose reaction is open).
+# depth: k measures, plans to compare (of up to `width` measures), joint effects inside a plan, and the tests asked.
 _BASE = ["worst_case", "regret", "weighted"]
 LEVELS = {
-    1: dict(n=3, k=3, plans=3, reactions=[2], links=0, rules=_BASE, differ=2),
-    2: dict(n=4, k=4, plans=3, reactions=[3], links=1, rules=_BASE, differ=2),
-    3: dict(n=5, k=4, plans=4, reactions=[3], links=2, rules=_BASE, differ=2),
-    4: dict(n=6, k=5, plans=5, reactions=[2, 2], links=2, rules=_BASE + ["safe"], differ=3),
-    5: dict(n=8, k=6, plans=6, reactions=[3, 2], links=4, rules=_BASE + ["safe"], differ=3),
+    1: dict(n=3, k=3, plans=3, width=3, reactions=[2], links=0, rules=_BASE, differ=2),
+    2: dict(n=4, k=4, plans=3, width=3, reactions=[3], links=1, rules=_BASE, differ=2),
+    3: dict(n=5, k=4, plans=4, width=3, reactions=[3], links=2, rules=_BASE, differ=2),
+    4: dict(n=8, k=6, plans=6, width=3, reactions=[3, 3], links=4, rules=_BASE + ["safe"], differ=3),
+    5: dict(n=10, k=8, plans=8, width=4, reactions=[3, 3, 2], links=7, rules=_BASE + ["safe"], differ=3),
 }
-_REACT = [["goes along", "resists", "pulls out"], ["stays calm", "retaliates", "splits"]]
+_REACT = [["goes along", "resists", "pulls out"], ["stays calm", "retaliates", "splits"], ["holds firm", "wavers", "walks away"]]
 _RULES = {
     "worst_case": ("Each plan is judged by its lowest result over the states of the world; the plan whose lowest result is highest is selected.", "its lowest result"),
     "regret": ("In each state, a plan's regret is the best result any plan gets in that state minus its own. Each plan is judged by its largest "
@@ -40,7 +40,7 @@ def draw(rng, level, arch):
     row = LEVELS[level]
     w = engine.frame(rng, arch, row["n"], row["k"])
     axes = [{"actor": a, "weights": _split(rng, 10, r)} for a, r in zip(rng.sample(range(row["n"]), len(row["reactions"])), row["reactions"])]
-    sets = [m for size in (1, 2, 3) for m in itertools.combinations(range(row["k"]), size)]
+    sets = [m for size in range(1, row["width"] + 1) for m in itertools.combinations(range(row["k"]), size)]
     pairs = [list(p) for p in itertools.combinations(range(row["k"]), 2)]
     w.update(axes=axes, gain=[rng.randint(-3, 5) for _ in range(row["k"])],
              val=[[[rng.randint(-6, 7) for _ in ax["weights"]] for ax in axes] for _ in range(row["k"])],
@@ -156,17 +156,17 @@ def _react(w, a, r):
 
 def render(w):
     lines = engine.intro(w, positions=False) + ["", f"The polity must adopt one plan. A plan's result is a number of {w['unit']} for the polity as a whole; higher is better."]
-    lines += ["", "What is not known is how " + " and ".join(w["actors"][ax["actor"]]["name"] for ax in w["axes"]) + " will react."]
+    lines += ["", "What is not known is how " + listing(w["actors"][ax["actor"]]["name"] for ax in w["axes"]) + " will react."]
     for a, ax in enumerate(w["axes"]):
         lines.append("- " + ", or ".join(f"{_react(w, a, r)} (weight {x})" for r, x in enumerate(ax["weights"])) + ".")
     if len(w["axes"]) > 1:
-        lines.append("A state of the world is one reaction of each of them; its weight is the product of the two weights.")
+        lines.append("A state of the world is one reaction of each of them; its weight is the product of the weights of those reactions.")
     else:
         lines.append("Each reaction is one state of the world, with that weight.")
     lines += ["", "Measures. A measure is worth its fixed amount plus the amount stated for each reaction that occurs."]
     for m, name in enumerate(w["levers"]):
         parts = [f"{engine.signed(w['val'][m][a][r])} if {_react(w, a, r)}" for a, ax in enumerate(w["axes"]) for r in range(len(ax["weights"]))]
-        lines.append(f"{engine.LETTERS[m]}. {name[0].upper() + name[1:]}: fixed {engine.signed(w['gain'][m])}; " + ", ".join(parts) + ".")
+        lines.append(f"{engine.LETTERS[m]}. {engine.label(w, m)}. Fixed {engine.signed(w['gain'][m])}; " + ", ".join(parts) + ".")
     if w["links"]:
         lines += ["", "Joint effects, for a plan that contains both measures:"]
         lines += [f"- {engine.LETTERS[x['pair'][0]]} with {engine.LETTERS[x['pair'][1]]}: {engine.signed(x['delta'])} if {_react(w, x['axis'], x['reaction'])}." for x in w["links"]]

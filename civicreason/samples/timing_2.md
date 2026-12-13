@@ -5,13 +5,15 @@ Tier: dilemmas. Theme: political_economy. Archetype: The lender too big to fail.
 ## Scenario
 
 ```
-Badreibrirk is a harbour town. Before it: the lender too big to fail. A rescue stops the panic tonight and teaches every lender that losses will be carried by others.
+Badreibrirk is a harbour town. Before it: the lender too big to fail. What is at stake is who bears the losses of a lender whose fall would take the payment system down with it. The lender grew by buying its rivals, funded long loans with money that can leave overnight, and one bad season exposed the gap. A rescue stops the panic tonight and teaches every lender that losses will be carried by others. Letting it fall punishes the guilty and the innocent together, and saving it tells every lender that risk pays. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Broukein (great lender); Pustae (depositors).
+The parties (each is called by its name from here on):
+- Broukein (great lender): hopes to stay in business with its owners intact; worries about being broken up or wound down.
+- Pustae (depositors): aims to have its money back whenever it asks; dreads a freeze that locks its savings in.
 
 Badreibrirk must settle on exactly one of these measures:
-A. Rescue loan.
-B. Shareholder wipe-out.
+A. Rescue loan: public money lent to keep the lender open.
+B. Shareholder wipe-out: sets how much the owners lose before anyone else does.
 
 What a measure yields, in borith, depends on which state of the world is the true one. Each state has a weight; the weights add up to 10.
 - S1 (weight 4): A yields 0, B yields 14.
@@ -38,8 +40,8 @@ Computed answer: `FINAL: {"now": 139, "wait": 154, "flexible": 140}`
 ## Question 2
 
 ```
-Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible (the sum being each state's result times its weight, added up)? (b) Judge each option instead by its lowest result over the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?
-End with a last line in exactly this form: FINAL: {"weighted": "<option>", "lowest": ["<option>", <integer>]}
+Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible (the sum being each state's result times its weight, added up), and what is that sum? (b) Judge each option instead by its lowest result over the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?
+End with a last line in exactly this form: FINAL: {"weighted": ["<option>", <integer>], "lowest": ["<option>", <integer>]}
 ```
 
-Computed answer: `FINAL: {"weighted": "wait", "lowest": ["now", 13]}`
+Computed answer: `FINAL: {"weighted": ["wait", 154], "lowest": ["now", 13]}`

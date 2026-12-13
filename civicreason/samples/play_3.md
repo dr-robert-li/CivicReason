@@ -5,11 +5,14 @@ Tier: dilemmas. Theme: demography. Archetype: The city that outgrew itself. Gene
 ## Scenario
 
 ```
-Preveha is a town. Before it: the city that outgrew itself. Serving the settlements rewards occupation; clearing them moves the problem.
+Preveha is a town. Before it: the city that outgrew itself. What is at stake is what the city does about large settlements built without title on land that has no services. A generation later those settlements hold a large share of the city's people and none of its pipes. Serving the settlements rewards occupation; clearing them moves the problem. Clearing them destroys the only homes that people have and moves them to the next empty plot. None of the parties is acting in bad faith, and each of them has been told more than once to give way. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Kroural (settlers on unserviced land); Fyvys (titled owners); Skekusk (council).
+The parties (each is called by its name from here on):
+- Kroural (settlers on unserviced land): aims to have water, power and a right to stay; dreads a bulldozer at dawn.
+- Fyvys (titled owners): hopes to see its property rights upheld; worries about occupation being turned into ownership.
+- Skekusk (council): hopes to have a city it can plan and serve; worries about encouraging the next wave of settlement.
 
-Each party decides on its own how many units of land titling to put in: a whole number from 0 to 2. Every unit a party puts in costs that party its unit cost. Unit costs: Kroural 10, Fyvys 5, Skekusk 3.
+Land titling: grants legal title to those who occupy. Each party decides on its own how many units of land titling to put in: a whole number from 0 to 2. Every unit a party puts in costs that party its unit cost. Unit costs: Kroural 10, Fyvys 5, Skekusk 3.
 
 What the parties get back:
 - For every unit put in by anyone, itself included, each party gets its per-unit return: Kroural 1, Fyvys 0, Skekusk 4.

@@ -5,9 +5,12 @@ Tier: dilemmas. Theme: society. Archetype: Security powers against liberties in 
 ## Scenario
 
 ```
-Meivoleis is a town. Before it: security powers against liberties in an emergency. Powers large enough for the emergency are large enough to prevent their own return.
+Meivoleis is a town. Before it: security powers against liberties in an emergency. What is at stake is how much power the security service is given in an emergency and how that power is taken back afterwards. An attack shook public confidence, the service said that its hands were tied, and a bill of new powers was drafted within days. Powers large enough for the emergency are large enough to prevent their own return. Positions have hardened with each round of argument, and nobody expects the question to settle itself. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Stodren (security service); Maemun (civil liberty advocates); Gugein (frightened public).
+The parties (each is called by its name from here on):
+- Stodren (security service): hopes to have the means to prevent the next attack; worries about being blamed for a failure it warned about.
+- Maemun (civil liberty advocates): wants to keep the limits that protect the innocent; fears powers that outlive their reason.
+- Gugein (frightened public): hopes to feel safe again soon; worries about both the next attack and what is done in its name.
 
 The polity must adopt one plan. A plan's result is a number of gavand for the polity as a whole; higher is better.
 
@@ -16,9 +19,9 @@ What is not known is how Stodren will react.
 Each reaction is one state of the world, with that weight.
 
 Measures. A measure is worth its fixed amount plus the amount stated for each reaction that occurs.
-A. Detention period: fixed −1; +2 if Stodren goes along, −4 if Stodren resists.
-B. Surveillance warrant: fixed 0; +3 if Stodren goes along, +7 if Stodren resists.
-C. Sunset clause: fixed +1; −5 if Stodren goes along, +4 if Stodren resists.
+A. Detention period: sets how long a person may be held without charge. Fixed −1; +2 if Stodren goes along, −4 if Stodren resists.
+B. Surveillance warrant: sets what approval is needed to watch a person. Fixed 0; +3 if Stodren goes along, +7 if Stodren resists.
+C. Sunset clause: a date on which the powers lapse unless renewed. Fixed +1; −5 if Stodren goes along, +4 if Stodren resists.
 
 Plans. A plan's result in a state is the sum of its measures' worth in that state, plus any joint effects.
 Plan 1: A and B and C.

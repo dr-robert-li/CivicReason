@@ -5,11 +5,13 @@ Tier: dilemmas. Theme: state_capacity. Archetype: The informal economy. Generate
 ## Scenario
 
 ```
-Pustaprym is a town. Before it: the informal economy. Enforcing the rules destroys the poorest livelihoods; tolerating breach undercuts those who comply.
+Pustaprym is a town. Before it: the informal economy. What is at stake is how the authorities treat people who earn their living outside the rules on licences and taxes. Licensed shops that pay rent and tax complain of being undercut from the pavement in front of their own doors. Enforcing the rules destroys the poorest livelihoods; tolerating breach undercuts those who comply. The matter has been argued over for a long time, and every party knows the others' case by heart. What follows states the case in figures, and the figures alone decide the answers.
 
-The parties (each is called by its name from here on): Meizeisk (street traders); Nedroux (licensed shops).
+The parties (each is called by its name from here on):
+- Meizeisk (street traders): aims to earn its living without being chased; dreads losing its goods and its pitch in a sweep.
+- Nedroux (licensed shops): wants to compete with rivals who bear the same costs; fears being the only one that pays.
 
-Each party decides on its own how many units of licence fee to put in: a whole number from 0 to 3. Every unit a party puts in costs that party its unit cost. Unit costs: Meizeisk 3, Nedroux 7.
+Licence fee: sets what a trader pays for permission to trade. Each party decides on its own how many units of licence fee to put in: a whole number from 0 to 3. Every unit a party puts in costs that party its unit cost. Unit costs: Meizeisk 3, Nedroux 7.
 
 What the parties get back:
 - For every unit put in by anyone, itself included, each party gets its per-unit return: Meizeisk 4, Nedroux 2.

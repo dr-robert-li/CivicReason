@@ -5,9 +5,11 @@ Tier: dilemmas. Theme: generations. Archetype: Debt and climate costs pushed ont
 ## Scenario
 
 ```
-Githeigrond is a league of states. Before it: debt and climate costs pushed onto the unborn. Those who consume now can pass the bill to people who have no seat and no veto.
+Githeigrond is a league of states. Before it: debt and climate costs pushed onto the unborn. What is at stake is how much of today's bill, in debt and in damage, is left for people who are not yet born. Past growth was paid for with loans and with damage that builds up slowly, and both come due long after the spending. Those who consume now can pass the bill to people who have no seat and no veto. The matter has been argued over for a long time, and every party knows the others' case by heart. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Skeipoth (present taxpayers); Kouferk (young adults).
+The parties (each is called by its name from here on):
+- Skeipoth (present taxpayers): wants to keep its taxes and its way of life as they are; fears paying now for gains it will not see.
+- Kouferk (young adults): wants to inherit a polity that works; fears paying twice, for the old debts and for the repairs.
 
 The matter is followed through these quantities, with their values now:
 Q1. the strain on the service: 1
@@ -23,7 +25,7 @@ What happens each round. Every change in a round is worked out from the values a
 
 Policies. Exactly one is in force for all 3 rounds.
 A. Leave things as they are: nothing is added to the rules above.
-B. Borrowing limit: in addition, each round, Q4 rises by 1; Q2 falls by Q4; Q3 falls by Q4.
+B. Borrowing limit: a ceiling on new public debt. As drafted here it means that, in addition, each round, Q4 rises by 1; Q2 falls by Q4; Q3 falls by Q4.
 ```
 
 ## Question 1

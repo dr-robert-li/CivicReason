@@ -20,8 +20,8 @@ LEVELS = {
     1: dict(n=2, rounds=3, rise=False, late=0),
     2: dict(n=2, rounds=5, rise=False, late=1),
     3: dict(n=3, rounds=6, rise=True, late=1),
-    4: dict(n=3, rounds=8, rise=True, late=2),
-    5: dict(n=4, rounds=10, rise=True, late=3),
+    4: dict(n=4, rounds=12, rise=True, late=3),
+    5: dict(n=6, rounds=24, rise=True, late=5),
 }
 
 
@@ -29,21 +29,22 @@ def draw(rng, level, arch):
     row = LEVELS[level]
     n, T = row["n"], row["rounds"]
     w = engine.frame(rng, arch, n, 1)
-    w.update(rounds=T, concede=[rng.randint(4, 14) for _ in range(n)], late=[None] * n, gain=[[rng.randint(1, 10) for _ in range(n)] for _ in range(n)],
+    big = 1 + T // 8  # in a long standoff what is at stake is that many times larger, or the delay costs would settle everything in the first turn
+    w.update(rounds=T, concede=[big * rng.randint(4, 14) for _ in range(n)], late=[None] * n, gain=[[big * rng.randint(1, 10) for _ in range(n)] for _ in range(n)],
              delay=[rng.randint(1, 3) for _ in range(n)], rise=[rng.randint(0, 1) if row["rise"] else 0 for _ in range(n)],
-             default=[rng.randint(-16, 4) for _ in range(n)], change=None)
+             default=[big * rng.randint(-16, 4) for _ in range(n)], change=None)
     for i in rng.sample(range(n), row["late"]):  # a side for which giving way becomes cheap once some round is reached
-        w["concede"][i] += rng.randint(4, 8)
-        w["late"][i] = [rng.randint(n + 1, T), rng.randint(1, 4)]
+        w["concede"][i] += big * rng.randint(4, 8)
+        w["late"][i] = [rng.randint(n + 1, T), big * rng.randint(1, 4)]
     i = rng.randrange(n)
     w["change"] = rng.choice([{"kind": "deadline", "to": T + rng.choice([-2, -1, 1, 2])}, {"kind": "delay", "side": i, "to": rng.choice([x for x in range(0, 6) if x != w["delay"][i]])},
-                              {"kind": "default", "side": i, "to": w["default"][i] + rng.choice([-8, -5, 5, 8])}])
+                              {"kind": "default", "side": i, "to": w["default"][i] + big * rng.choice([-8, -5, 5, 8])}])
     first, second = solve(w)
     lot = arch["lot"]  # fixed per scenario: nobody concedes, a concession only after every side has held once, or one in the first turn
-    want = "nobody" if lot < 0.1 and not row["rise"] else "late" if lot > 0.6 and row["late"] else "early"
+    want = "nobody" if lot < 0.06 and not row["rise"] else "late" if lot > 0.6 and row["late"] else "early"
     kind = "nobody" if first[0] is None else "late" if first[1] > n else "early"
-    if kind != want or (first[:2] == second[:2] and rng.random() < 0.85):
-        return None
+    if kind != want or (first[:2] == second[:2] and rng.random() < 0.85) or (second[0] is None and rng.random() < 0.9):
+        return None  # "nobody concedes" is what answering with nothing says: it is the answer in few scenarios, before the change or after it
     return w
 
 
@@ -95,8 +96,8 @@ def check(w):
 def render(w):
     names, n = [a["name"] for a in w["actors"]], len(w["actors"])
     per = lambda values: ", ".join(f"{x} {v}" for x, v in zip(names, values))
-    lines = engine.intro(w, positions=False)
-    lines += ["", f"The sides are in a standoff over {w['levers'][0]}. It runs for at most {w['rounds']} rounds. The sides take turns to move, in the order "
+    lines = engine.intro(w, positions=False, notes=[f"A breakdown of the standoff would bring it {'a gain' if d > 0 else 'a loss' if d < 0 else 'neither a gain nor a loss'}." for d in w["default"]])
+    lines += ["", f"The sides are in a standoff over {w['levers'][0]} ({w['gloss'][0]}). It runs for at most {w['rounds']} rounds. The sides take turns to move, in the order "
               + ", ".join(names) + ", and then round again: " + "; ".join(f"{x} moves in round" + ("s " if len(r) > 1 else " ") + ", ".join(map(str, r))
                                                                          for x, r in ((names[i], range(i + 1, w["rounds"] + 1, n)) for i in range(n)) if r) + ".",
               "", "In its round, the side to move either concedes or holds.",
@@ -135,9 +136,11 @@ def questions(w, ans):
 
 
 def score(question, final):
-    """Fraction of three parts right: who concedes, the round, and what every side ends with (all of them)."""
+    """Fraction of three parts right: who concedes, the round, and what every side ends with (all of them). Who
+    and the round count only together: each alone is one of a few names or a small number."""
     o, a = obj(final), question["answer"]
-    return fraction([same_name(get(o, "concedes"), a["concedes"]), same_num(get(o, "round"), a["round"]), same(get(o, "ends_with"), a["ends_with"])])
+    met = same_name(get(o, "concedes"), a["concedes"]) and same_num(get(o, "round"), a["round"])
+    return fraction([met, met, same(get(o, "ends_with"), a["ends_with"])])
 
 
 def baseline(q, kind, rng):

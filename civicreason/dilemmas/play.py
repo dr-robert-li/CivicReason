@@ -21,8 +21,8 @@ LEVELS = {
     1: dict(n=2, top=3, parts=["sum", "threshold"], spill=0),
     2: dict(n=3, top=2, parts=["sum", "threshold"], spill=0),
     3: dict(n=3, top=2, parts=["sum", "weakest"], spill=1),
-    4: dict(n=4, top=2, parts=["sum", "weakest", "threshold"], spill=2),
-    5: dict(n=5, top=2, parts=["sum", "weakest", "best", "threshold"], spill=3),
+    4: dict(n=5, top=2, parts=["sum", "weakest", "best", "threshold"], spill=3),
+    5: dict(n=6, top=3, parts=["sum", "weakest", "best", "threshold"], spill=5),
 }
 _PARTS = {"sum": "For every unit put in by anyone, itself included, each party gets its per-unit return",
           "weakest": "The lowest contribution among the parties, counted once, is worth to each party its floor return per unit",
@@ -136,7 +136,7 @@ def render(w):
     names = [a["name"] for a in w["actors"]]
     per = lambda values: ", ".join(f"{n} {v}" for n, v in zip(names, values))
     lines = engine.intro(w, positions=False)
-    lines += ["", f"Each party decides on its own how many units of {w['levers'][0]} to put in: a whole number from 0 to {w['top']}. Every unit a party "
+    lines += ["", f"{engine.label(w, 0)}. Each party decides on its own how many units of {w['levers'][0]} to put in: a whole number from 0 to {w['top']}. Every unit a party "
               f"puts in costs that party its unit cost. Unit costs: {per(w['unit_cost'])}.", "", "What the parties get back:"]
     lines += [f"- {_PARTS[p].format(need=w['need'])}: {per(r)}." for p, r in w["parts"].items()]
     for j, a, d in w["spill"]:
@@ -163,10 +163,11 @@ def questions(w, ans):
 
 def score(question, final):
     """Outcomes: the share of overlap between the stated set and the true set (both in, over either in); 1 only for
-    the exact set. Second question: fraction of its four parts exactly right."""
+    the exact set. Second question: fraction of its four parts exactly right; the fine, the bond and the loss are
+    all measured from the cooperative outcome and count only when that outcome is right."""
     o, a = obj(final), question["answer"]
     if "outcomes" not in a:
-        return fraction(same(get(o, k), v) for k, v in a.items())
+        return fraction(same(get(o, k), v) for k, v in a.items()) if same(get(o, "cooperative"), a["cooperative"]) else 0.0
     given = get(o, "outcomes")
     if not isinstance(given, list) or not all(isinstance(p, list) and len(p) == a["n"] and all(num(c) in range(a["top"] + 1) for c in p) for p in given):
         return 0.0

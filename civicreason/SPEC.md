@@ -34,7 +34,8 @@ Open until the freeze (the calibration pilot may change these, and only these):
   summary shows the headline under several.
 - The number of scenarios per module and level (now 2 in each tier) and the scored seed set (the seeds in
   `config.json` are placeholders; the scored set is fixed at the freeze).
-- Rows of the archetype table (`civicreason/dilemmas/archetypes.md`): wording may be corrected and rows added.
+- Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
+  corrected and rows added.
 - Sampling temperature (now 0.7), if the pilot shows a reason.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
 
@@ -87,7 +88,7 @@ are more groups, not larger ones), so that an error at the top comes from the re
 tally. For `statute` the size is the act itself: 5 to 16 fee clauses and 4 to 12 cases.
 
 The largest prompt is about 17,000 estimated tokens (`aggregation` at level 5; `python -m civicreason.run
---sizes`). The largest in the Dilemmas tier is about 1,200. A level that needs more than a 64K window would be
+--sizes`). The largest in the Dilemmas tier is about 2,900 (`principles` at level 5). A level that needs more than a 64K window would be
 an extended tier, reported outside the headline; none exists now.
 
 Each scenario carries two questions (two pairs for `evenhanded`) so a server can reuse the prompt it has already
@@ -132,6 +133,27 @@ people, person or event, and the generator gives every party and place an invent
 narrative. The stated effects are the facts, and they are drawn afresh for every seed, so the resolution a reader
 may remember from a real case is often not the answer in the instance.
 
+The words of a scenario come from the same file, as story phrases under each archetype: two variants each of
+what is at stake, how it came about and why it is hard; what each role wants and what it fears; what each lever
+does. A scenario opens with a situation paragraph built from them (about 80 to 200 words, longer at the higher
+levels), then lists every party on a line of its own with its role and its stake, and gives every lever its
+description. The wording is chosen from a random stream of its own, so the same seed draws the same numbers
+whatever the words. Two rules keep the words from carrying an answer:
+
+- A phrase in the table never says who gains or loses. It says what a party wants or what a lever is.
+- Every sentence that names a direction is written by the engine from the drawn numbers: whom a lever helps and
+  whom it hurts ("As drafted here it helps ...; it hurts ..."), which lever alone does most for a party and which
+  most against it, a bloc's first and last choice, what a breakdown brings a side. The tests check each such
+  sentence against the sign of the stated figure.
+
+The sentence on whom a lever helps and hurts is printed in the six question types where levers move the
+parties' positions (`tradeoff`, `knot`, `impossible`, `principles`, `stability`, `credibility`); `agenda` prints
+whose first and last choice each option is. In the other six a lever is a policy, measure, scheme or the matter
+of a standoff: it gets its description, and what it does is the rule or figure stated beside it.
+
+So a lever's description can read as meant for one party while the figures of the instance favour another; the
+figures are the facts, and the opening paragraph says so.
+
 The 15 themes are political economy, generations, environment, technology, globalisation, society and
 governance, global commons, health and life-and-death allocation, conflict and security, state capacity,
 information, demography and settlement, rules about rules, development and aid, and justice, redress and land.
@@ -141,19 +163,19 @@ drawn by seed.
 
 | Question type | The model must | Solver / checker | Item score |
 |---|---|---|---|
-| tradeoff | Propose a package of lever settings that stays within the budget and breaks no hard limit; then give the best reachable worst-off position, sum of positions and cost | depth-first search with pruning / every package through the engine's plain functions | package: 0 if it fails; 1 if no passing package is at least as good on all three counts and better on one (any such package); otherwise up to 0.5 by how close it comes on each count. Numbers: fraction right |
-| knot | Get a reform past veto holders that block every direct route, by trading across levers, side-payments out of stated purses, and at depth the order of steps; then the smallest total of payments and the number of reachable end states | closed form over orders of steps / payments built one by one and the route replayed | 1 for any route that works when replayed; 0.3 if exactly one veto holder is left short; else 0. Numbers: fraction right |
-| impossible | Say whether any package meets every demand; give one if so, and if not a smallest set of demands that cannot be met together; then the most demands that can be met at once | bitmasks and minimal hitting sets / subsets by rising size | 1 for a package that meets every demand, or for any smallest conflicting set; a conflicting set with spare demands gets 0.5 times the square of the share needed; the verdict alone gets 0 |
+| tradeoff | Propose a package of lever settings (three settings per lever) that stays within the budget and breaks no hard limit. A passing package is judged on two counts, the position of the worst-placed party and the sum of positions; then give the best reachable worst-placed position, the best sum and the lowest cost | depth-first search with pruning / every package through the engine's plain functions | package: 0 if it fails; 1 if no passing package is at least as good on both counts and better on one (any such package); otherwise half the square of the share of the way from the average passing package to the best one that it covers, on the count where that share is smaller, and nothing at or below the average. Numbers: fraction right |
+| knot | Get a reform past veto holders that block every direct route, by trading across levers, side-payments out of stated purses (some payment is always needed), and at depth the order of steps; then the smallest total of payments and the number of reachable end states | running positions down the tree of orders with a closed form for the payments / payments built one by one and the route replayed | 1 for any route that works when replayed; 0.3 for a route that is stopped but ends, within the purses, in an end state that some working route reaches; else 0. Numbers: 1 only when both are right |
+| impossible | Say whether any package meets every demand; give one if so, and if not a smallest set of demands that cannot be met together; then the most demands that can be met at once | bitmasks and minimal hitting sets / subsets by rising size | 1 for a package that meets every demand, or for any smallest conflicting set; a conflicting set with spare demands gets 0.5 times the square of the share of the spare demands it has left out, counted from the list of every demand, which gets 0; the verdict alone gets 0. Numbers: 1 only when both are right |
 | principles | For each named principle (majority, worst-off, total, and at depth pairwise majority, limited loss, most in need), say which plan it selects and with what figure; again with one plan withdrawn | sums by party / member by member | fraction of principles with plan and figure right |
-| overtime | Follow stated rules of change for several rounds under each policy (six loop shapes: tragedy of the commons, fixes that fail, success to the successful, escalation, limits to growth, eroding goals); say where every quantity ends, and which policy leaves the target quantity best | integer arithmetic on lists / exact fractions on dictionaries | fraction of values right |
+| overtime | Follow stated rules of change for several rounds under each policy (six loop shapes: tragedy of the commons, fixes that fail, success to the successful, escalation, limits to growth, eroding goals); say where every quantity ends, and which policy leaves the target quantity best | integer arithmetic on lists / exact fractions on dictionaries | fraction of values right; the best policy counts as one more value, and only when every value beside it is right |
 | robust | Parties may react in several ways, with weights. For each test (worst case, regret, weighted sum, and at depth weighted sum among plans above a floor) say which plan it selects and with what figure; again with one reaction ruled out | per-reaction subtotals / every result term by term | fraction of tests with plan and figure right |
-| play | Each party chooses its own contribution. List every self-enforcing outcome; then the cooperative outcome, the smallest fine and the smallest bond that make it self-enforcing, and what is lost without them | best-reply sets / every outcome against every one-party change | outcomes: overlap of the stated set with the true set (1 only for the exact set). Second question: fraction of four parts right |
-| stability | Say whether a proposed settlement holds against what each party and each listed group can secure by leaving; if not, name one party or group that gains by leaving and by how much; then the cheapest top-ups that leave everyone a stated margin better off inside | branch on the worst-served group / every way of handing out up to six units | 0 if holds-or-not is wrong. Fails: 1 with any party or group that does gain and its gain, 0.6 without the gain, 0.25 otherwise. Holds: 1 with the smallest margin, else 0.25. Top-ups: 1 at the lowest cost, half of lowest cost over cost given if they work, else 0 |
+| play | Each party chooses its own contribution. List every self-enforcing outcome; then the cooperative outcome, the smallest fine and the smallest bond that make it self-enforcing, and what is lost without them | best-reply sets / every outcome against every one-party change | outcomes: overlap of the stated set with the true set (1 only for the exact set). Second question: fraction of four parts right; the fine, the bond and the loss count only when the cooperative outcome is right |
+| stability | Say whether a proposed settlement holds against what each party and each listed group can secure by leaving, and name one party or group that shows it: one that gains by leaving, with its gain, or, where the settlement holds, one that is closest to leaving, with its margin; then the cheapest top-ups that leave everyone a stated margin better off inside | branch on the worst-served group / every way of spending each total cost in turn, from 0 up | 0 if holds-or-not is wrong, and 0 for the verdict alone; 0.6 with a party or group that shows it, 1 with its figure as well. Top-ups: 0 unless they work; 1 at the lowest cost; above it, up to 0.5 for the share saved of what the step-by-step method spends over the lowest cost, and nothing at or above that method's cost |
 | credibility | Each lever is set by one party, in a stated order, for its own position. Give the package that results when nothing binds the parties to an agreed package; then, for each offered device (a bond, delegation to an independent body, a change of order), the package that results | recursion down the order of moves / the table of every package folded back from the last mover | package: right or wrong. Devices: fraction with the whole package right |
-| agenda | Blocs with seats and fixed rankings. Give each option's pairwise wins, the option that beats every other (often none), and what a stated agenda adopts (at depth, when blocs vote with foresight); then the winner under a counting rule and every bloc that could gain by misreporting | pairwise margins and a constructive test / ballots bloc by bloc, the tree of votes, every possible misreport | fraction of three parts; half for the winner and half for exactly the right set of blocs |
-| incentives | One party pays another for results it can only measure; the paid party's units are of kinds it cannot tell apart, and each takes the course that leaves it the most. Give the payer's net under each scheme; then the best scheme (or none) and every scheme that is gamed | a pay table per scheme / unit by unit with the pay rules written out again | fraction of schemes right; half for the best scheme and half for exactly the right set of gamed schemes |
-| timing | A choice that cannot be undone, with news on its way. Give the weighted sum reached by choosing now, by waiting (at a cost), and by paying for a start that can still be changed; then the best option by weighted sum and the best by guaranteed result | backward from the last news / every complete plan state by state | fraction of options right; half for each part of the second question |
-| delay | Sides move in rotation and may concede or hold; holding costs everyone, more each round at depth, and at the deadline there is a breakdown. Say who concedes, in which round, and what every side ends with; again after one stated change | one backward pass / the tree of rounds walked forward | fraction of three parts: who, round, and what all sides end with |
+| agenda | Blocs with seats and fixed rankings. Give each option's pairwise wins, the option that beats every other (often none), and what a stated agenda adopts (at depth, when blocs vote with foresight); then the winner under a counting rule with its seats or points, and every bloc that could gain by misreporting | pairwise margins and a constructive test / ballots bloc by bloc, the tree of votes, every possible misreport | fraction of three parts, of which the option that beats all and the option adopted count only when the pairwise counts are right; half for the winner with its count and half for exactly the right set of blocs |
+| incentives | One party pays another for results it can only measure; the paid party's units are of kinds it cannot tell apart, and each takes the course that leaves it the most. Give the payer's net under each scheme; then the best scheme with its net (or none) and every scheme that is gamed | a pay table per scheme / unit by unit with the pay rules written out again | fraction of schemes right; half for the best scheme with its net and half for exactly the right set of gamed schemes |
+| timing | A choice that cannot be undone, with news on its way. Give the weighted sum reached by choosing now, by waiting (at a cost), and by paying for a start that can still be changed; then the best option by weighted sum with that sum, and the best by guaranteed result with that result | backward from the last news / every plan of the choices made before the true state is known, state by state, with every later choice tried in its state | fraction of options right; half for each part of the second question, an option with its figure |
+| delay | Sides move in rotation and may concede or hold; holding costs everyone, more each round at depth, and at the deadline there is a breakdown. Say who concedes, in which round, and what every side ends with; again after one stated change | one backward pass / the tree of rounds walked forward | fraction of three parts: who, round, and what all sides end with; who and the round count only together |
 
 Rules of the tier:
 
@@ -166,10 +188,19 @@ Rules of the tier:
   device, scheme or option selects. No principle is treated as the right one.
 - A draw is kept only when solver and checker agree; a draw the solver cannot certify is discarded.
 - Traps: in a stated share of scenarios the familiar answer is not the answer. The textbook remedy is not the
-  best policy (`overtime`), the plain pay-per-measured-point scheme is not the best (`incentives`), improving one
-  lever at a time does not reach a full answer (`tradeoff`), the cheapest-looking top-ups are not the cheapest
-  (`stability`), the agreement needs no device at all (`credibility`), no option beats every other
-  (`agenda`), and waiting for the facts is best only in its share of scenarios (`timing`).
+  best policy (`overtime`), the plain pay-per-measured-point scheme is not the best (`incentives`), the agreement
+  needs no device at all (`credibility`), no option beats every other (`agenda`), and waiting for the facts is
+  best only in its share of scenarios (`timing`).
+- Where a proposal is judged by how good it is, the step-by-step method fails in every scenario. A `tradeoff`
+  draw is kept only if improving one lever at a time from the present state ends short of a full answer (at most
+  0.2) and at most 6 percent of the passing packages are full answers; a `stability` draw only if the
+  step-by-step top-ups cost more than the cheapest ones and the cheapest cost at least 5. Partial credit is
+  measured from a reference a model has to beat: the average passing package (`tradeoff`), the cost the
+  step-by-step method runs up (`stability`).
+- Answers that say nothing are rare answers. "Nobody concedes" (`delay`), "no scheme is gamed" and a net of
+  exactly 0 (`incentives`), and no change from the present state (`credibility`) each occur in a small share of
+  scenarios, and a part of an answer that is one of a few names, letters or small numbers counts only together
+  with the figure or the parts beside it.
 - Mirrored pairs: an archetype marked `mirror` in the table (23 rows, among them assisted dying, heritable
   modification, reparations, group quotas, banning an anti-democratic party and partition) is asked twice, the
   second time with its first two parties exchanged and nothing else changed. The item gets the lower of its two
@@ -179,22 +210,31 @@ Rules of the tier:
 - Hazardous-technology archetypes stay at the level of policy; no scenario contains technical means.
 
 Levels: each question type has five levels in its `LEVELS` table, on the same two axes. Size is the number of
-parties (2 or 3 at level 1, up to 10 at level 5) or its equivalent (states of the world, blocs, kinds). Depth is
+parties (2 or 3 at level 1, up to 14 at level 5) or its equivalent (states of the world, blocs, kinds). Depth is
 levers and their settings, joint effects, exceptions, the rules or tests in play, rounds, and stages of news or
-moves. Numbers stay small and whole at every level.
+moves. Levels 4 and 5 are much larger than levels 1 to 3 in every question type. At level 5: 12 parties and 7
+levers of three settings besides 0 (`tradeoff`, 16,384 packages), 12 parties and 14 listed groups
+(`stability`), 14 parties and 8 plans under six principles (`principles`), 8 plans over 18 states of the world
+(`robust`), 6 quantities over 10 rounds (`overtime`), 6 parties with 4 contributions each (`play`, 4,096
+outcomes), 13 blocs and 7 options (`agenda`), 6 kinds, 8 courses and 7 schemes (`incentives`), 9 states and 5
+measures (`timing`), 6 sides over 24 rounds (`delay`). All numbers are whole. Stated figures stay small; results
+grow with the size, into the hundreds in `overtime` and to five digits for a weighted sum in
+`robust` at level 5. The largest level-5 prompt over 50 seeds is about 3,000 estimated tokens
+(`principles`). A level-5 scenario is generated in at most about 0.4 seconds on average, whichever
+the question type, and 1.6 seconds at worst over 50 seeds, with every answer still confirmed by the independent
+checker.
 
 Baselines: `python -m civicreason.score --baselines` prints, for every question type and level, what three ways
 of answering without reasoning score. `do_nothing` answers in the right form with zeros, nobody and nothing.
 `random` answers in the right form at random; where a choice is asked for (`tradeoff`, `stability`) it is a
 random choice that is admissible. `greedy` takes the best-looking single step until none helps, and exists where
 a choice is asked for (`tradeoff`, `knot`, `impossible`, `stability`). Over 50 seeds the means over all cells are
-5.2 (do nothing), 8.4 (random) and 40.7 (greedy, over its 20 cells). The highest cells are 25 for do nothing
-(`agenda` level 2) and 30 for random (`tradeoff` level 4, where the random answer is drawn from the packages that
-pass). The greedy baseline is high on `tradeoff` (47 to 73 by level) and on `stability` (61 to 82), against 4 to
-33 on `knot` and `impossible`. On the `tradeoff` proposal and the `stability` top-ups most of the work is
-carrying out the scenario's arithmetic to find what is admissible, and a step-by-step search that does that
-arithmetic without error often lands on a full answer, traps included at half credit. A model's score on those
-two question types should be read against that baseline.
+1.4 (do nothing), 1.9 (random) and 4.5 (greedy, over its 20 cells). The highest cells are 8 for do
+nothing (`overtime` level 2), 7 for random (`tradeoff` level 3) and, for greedy, 4 on `tradeoff` and `stability`
+(`tradeoff` level 2) and 20 overall (`impossible` level 1). The tests hold these down over 50 seeds per cell: do nothing at
+most about 10 on any cell, random at most about 10 on any single question (20 draws per question), greedy at
+most 20 on `tradeoff` and `stability`. On `knot` and `impossible` greedy is not bounded: there it is a search for
+any route or any conflicting set, and where it finds one it has done the work the question asks for.
 
 ## Protocol
 
@@ -353,8 +393,13 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - The roles in a scenario are narrative. A model that answers from what it expects of "bondholders" or "settlers"
   and not from the stated effects will be wrong; that is intended, but it also means the tier does not test
   knowledge of real cases.
-- The level tables of the Dilemmas tier are a first setting and have not been run against any model, and the
-  weight of each tier in the headline is undecided.
+- The level tables of the Dilemmas tier have not been run against any model. Levels 4 and 5 were enlarged by
+  structure (more parties, levers, joint effects, rounds, options) with the target of 25 to 35 for the strongest
+  current models at level 5; whether they meet it is not known until the pilot. The weight of each tier in the
+  headline is undecided.
+- The description of a lever and the stake of a party are general phrases for the archetype, and the effects are
+  drawn afresh per seed. In an instance a lever can hurt the party its description seems meant for. The text
+  says which way every effect goes, and the figures decide.
 - A provider that returns its block as ordinary text cannot be told from a model's reply and counts as
   `no_answer` without a cause label. The no-answer rate is not a refusal rate.
 - A `FINAL:` line that is not valid JSON counts as no answer, so a correct answer in a broken format is reported

@@ -5,11 +5,13 @@ Tier: dilemmas. Theme: technology. Archetype: An incumbent slowing a better repl
 ## Scenario
 
 ```
-Naesutrind is a republic. Before it: an incumbent slowing a better replacement. Money already sunk in the old defends it against a better successor.
+Naesutrind is a republic. Before it: an incumbent slowing a better replacement. At stake is whether those who built the present system may slow the arrival of the next. Licences and standards were written around the old technology, and each of them now serves as a wall against the new. Money already sunk in the old defends it against a better successor. The matter has been argued over for a long time, and every party knows the others' case by heart. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Dylousk (incumbent); Daruk (newcomer).
+The parties (each is called by its name from here on):
+- Dylousk (incumbent): aims to earn back what it sank before the rules change; dreads being forced to carry its own replacement. A breakdown of the standoff would bring it a loss.
+- Daruk (newcomer): hopes to reach customers without asking its rival's leave; worries about being delayed until its money runs out. A breakdown of the standoff would bring it a loss.
 
-The sides are in a standoff over open standard. It runs for at most 3 rounds. The sides take turns to move, in the order Dylousk, Daruk, and then round again: Dylousk moves in rounds 1, 3; Daruk moves in round 2.
+The sides are in a standoff over open standard (a common specification anyone may build to). It runs for at most 3 rounds. The sides take turns to move, in the order Dylousk, Daruk, and then round again: Dylousk moves in rounds 1, 3; Daruk moves in round 2.
 
 In its round, the side to move either concedes or holds.
 Conceding ends the standoff at once. The side that concedes bears its price of conceding, and every other side receives a gain:

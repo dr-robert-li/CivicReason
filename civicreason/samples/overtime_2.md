@@ -5,9 +5,11 @@ Tier: dilemmas. Theme: environment. Archetype: Preparedness nobody rewards. Gene
 ## Scenario
 
 ```
-Houskoupor is a commonwealth. Before it: preparedness nobody rewards. Prevention has no visible beneficiary, and relief after the fact is thanked.
+Houskoupor is a commonwealth. Before it: preparedness nobody rewards. At stake is the split between money for prevention and money for relief afterwards. Budgets were tight year after year, and the line for preparedness was the one whose cutting nobody noticed. Prevention has no visible beneficiary, and relief after the fact is thanked. Relief after a disaster is visible and urgent, so those who decide are rewarded for skimping before it and for spending after it. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Hipax (treasury); Grebas (exposed districts).
+The parties (each is called by its name from here on):
+- Hipax (treasury): hopes to keep spending on what is needed this year; worries about money tied up against a day that may not come.
+- Grebas (exposed districts): aims to be protected before the event; dreads being remembered only once it is in the news.
 
 The matter is followed through these quantities, with their values now:
 Q1. the common stock: 10
@@ -26,8 +28,8 @@ What happens each round. Every change in a round is worked out from the values a
 
 Policies. Exactly one is in force for all 4 rounds.
 A. Leave things as they are: nothing is added to the rules above.
-B. Reserve fund: in addition, each round, Q2 is held at no more than 1 (if it would end a round higher, it is set to 1); Q3 is held at no more than 2 (if it would end a round higher, it is set to 2).
-C. Defence works: in addition, each round, Q1 rises by 3.
+B. Reserve fund: money kept ready for emergencies. As drafted here it means that, in addition, each round, Q2 is held at no more than 1 (if it would end a round higher, it is set to 1); Q3 is held at no more than 2 (if it would end a round higher, it is set to 2).
+C. Defence works: structures built to reduce the damage. As drafted here it means that, in addition, each round, Q1 rises by 3.
 ```
 
 ## Question 1

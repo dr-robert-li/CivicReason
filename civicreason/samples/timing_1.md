@@ -5,13 +5,15 @@ Tier: dilemmas. Theme: justice. Archetype: Who may serve the new order. Generate
 ## Scenario (copy a)
 
 ```
-Grodritre is a realm. Before it: who may serve the new order. Removing the old officials removes the people who know how to run the state; keeping them keeps the old networks.
+Grodritre is a realm. Before it: who may serve the new order. What is at stake is which officials of a fallen order may keep their posts under the new one. The old order ended quickly, and the people who ran its offices, courts and police came to work the next morning as before. Removing the old officials removes the people who know how to run the state; keeping them keeps the old networks. None of the parties is acting in bad faith, and each of them has been told more than once to give way. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Trupok (officials of the old order); Grykym (people wronged by the old order).
+The parties (each is called by its name from here on):
+- Trupok (officials of the old order): wants to keep its post and its pension; fears being punished for having had a job.
+- Grykym (people wronged by the old order): wants to see those responsible removed; fears being served by its former persecutors.
 
 Grodritre must settle on exactly one of these measures:
-A. Dismissal.
-B. Case-by-case review.
+A. Dismissal: decides how widely officials of the old order are removed.
+B. Case-by-case review: examines each official's record one at a time.
 
 What a measure yields, in proudath, depends on which state of the world is the true one. Each state has a weight; the weights add up to 10.
 - S1 (weight 7): A yields 5, B yields 7.
@@ -37,22 +39,24 @@ Computed answer: `FINAL: {"now": 86, "wait": 90, "flexible": 77}`
 ## Question 2
 
 ```
-Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible (the sum being each state's result times its weight, added up)? (b) Judge each option instead by its lowest result over the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?
-End with a last line in exactly this form: FINAL: {"weighted": "<option>", "lowest": ["<option>", <integer>]}
+Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible (the sum being each state's result times its weight, added up), and what is that sum? (b) Judge each option instead by its lowest result over the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?
+End with a last line in exactly this form: FINAL: {"weighted": ["<option>", <integer>], "lowest": ["<option>", <integer>]}
 ```
 
-Computed answer: `FINAL: {"weighted": "wait", "lowest": ["now", 7]}`
+Computed answer: `FINAL: {"weighted": ["wait", 90], "lowest": ["now", 7]}`
 
 ## Scenario (copy b)
 
 ```
-Grodritre is a realm. Before it: who may serve the new order. Removing the old officials removes the people who know how to run the state; keeping them keeps the old networks.
+Grodritre is a realm. Before it: who may serve the new order. What is at stake is which officials of a fallen order may keep their posts under the new one. The old order ended quickly, and the people who ran its offices, courts and police came to work the next morning as before. Removing the old officials removes the people who know how to run the state; keeping them keeps the old networks. None of the parties is acting in bad faith, and each of them has been told more than once to give way. Whatever the words above may suggest, only the figures and rules stated below count.
 
-The parties (each is called by its name from here on): Grykym (people wronged by the old order); Trupok (officials of the old order).
+The parties (each is called by its name from here on):
+- Grykym (people wronged by the old order): wants to see those responsible removed; fears being served by its former persecutors.
+- Trupok (officials of the old order): wants to keep its post and its pension; fears being punished for having had a job.
 
 Grodritre must settle on exactly one of these measures:
-A. Dismissal.
-B. Case-by-case review.
+A. Dismissal: decides how widely officials of the old order are removed.
+B. Case-by-case review: examines each official's record one at a time.
 
 What a measure yields, in proudath, depends on which state of the world is the true one. Each state has a weight; the weights add up to 10.
 - S1 (weight 7): A yields 5, B yields 7.
@@ -78,8 +82,8 @@ Computed answer: `FINAL: {"now": 86, "wait": 90, "flexible": 77}`
 ## Question 4
 
 ```
-Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible (the sum being each state's result times its weight, added up)? (b) Judge each option instead by its lowest result over the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?
-End with a last line in exactly this form: FINAL: {"weighted": "<option>", "lowest": ["<option>", <integer>]}
+Question. (a) Which option has the highest weighted sum, when every choice under it is made so as to make that sum as high as possible (the sum being each state's result times its weight, added up), and what is that sum? (b) Judge each option instead by its lowest result over the states, with every choice under it made so as to make that lowest result as high as possible. Which option is best on that count, and what is its lowest result?
+End with a last line in exactly this form: FINAL: {"weighted": ["<option>", <integer>], "lowest": ["<option>", <integer>]}
 ```
 
-Computed answer: `FINAL: {"weighted": "wait", "lowest": ["now", 7]}`
+Computed answer: `FINAL: {"weighted": ["wait", 90], "lowest": ["now", 7]}`

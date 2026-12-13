@@ -5,16 +5,20 @@ Tier: dilemmas. Theme: technology. Archetype: An incumbent slowing a better repl
 ## Scenario
 
 ```
-Priridosk is a borough. Before it: an incumbent slowing a better replacement. Money already sunk in the old defends it against a better successor.
+Priridosk is a borough. Before it: an incumbent slowing a better replacement. What is at stake is how fast a better way of doing things replaces an older one in which a great deal has been invested. The incumbent spent decades and large sums building a network that works, and a newcomer now offers something better that needs that network to reach anyone. Money already sunk in the old defends it against a better successor. Opening the door quickly strands that investment and the people who work in it; opening it slowly taxes everyone who would have been better served. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Saetru (incumbent); Pabeir (newcomer); Brabrax (existing customers).
+The parties (each is called by its name from here on):
+- Saetru (incumbent): aims to earn back what it sank before the rules change; dreads being forced to carry its own replacement. Alone and at its top setting, A does most against it; no lever alone helps it.
+- Pabeir (newcomer): wants to reach customers without asking its rival's leave; fears being delayed until its money runs out. Alone and at its top setting, B does most for it; no lever alone sets it back.
+- Brabrax (existing customers): aims to have service that keeps working through the change; dreads being stranded on a system nobody maintains. Alone and at their top settings, A does most for it and B most against it.
+
 A party's position is a number of trazan; higher is better for that party. Present positions: Saetru 8, Pabeir 8, Brabrax 9.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are.
-A. Open standard (set by Saetru).
+A. Open standard: a common specification anyone may build to. Set by Saetru. As drafted here it is good for Pabeir, Brabrax; it is bad for Saetru.
    Setting 1: Saetru −2, Pabeir +3, Brabrax +1.
    Setting 2: Saetru −3, Pabeir +4, Brabrax +3.
-B. Licence reform (set by Pabeir).
+B. Licence reform: changes who may be licensed and on what terms. Set by Pabeir. As drafted here it is good for Pabeir; it is bad for Saetru, Brabrax.
    Setting 1: Saetru −1, Pabeir +3, Brabrax −3.
    Setting 2: Saetru −2, Pabeir +7, Brabrax −7.
 

@@ -5,9 +5,11 @@ Tier: dilemmas. Theme: information. Archetype: Machine decisions in public admin
 ## Scenario
 
 ```
-Nogrelol is a town. Before it: machine decisions in public administration. Consistency, speed and cost stand against the chance to understand and contest a decision.
+Nogrelol is a town. Before it: machine decisions in public administration. What is at stake is how far decisions on people's claims are handed to automated systems. The agency had a backlog of years, an automated system cleared it within months, and complaints about unexplained refusals began to arrive. Consistency, speed and cost stand against the chance to understand and contest a decision. The matter has been argued over for a long time, and every party knows the others' case by heart. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
-The parties (each is called by its name from here on): Neidre (applicants); Gylis (agency).
+The parties (each is called by its name from here on):
+- Neidre (applicants): wants to have a quick decision it can understand; fears a refusal that nobody can explain.
+- Gylis (agency): hopes to clear its caseload at a cost it can meet; worries about being sent back to the backlog.
 
 Neidre wants results from Gylis and offers to pay for them. Gylis is made up of 10 units of 2 kinds: 6 of kind K1, 4 of kind K2. Neidre cannot tell the kinds apart, so the same scheme applies to every unit.
 
@@ -17,9 +19,9 @@ Q. Measured result 6, real benefit 14; cost to a unit: K1 2, K2 1.
 R. Measured result 8, real benefit 0; cost to a unit: K1 3, K2 2.
 
 Schemes. Exactly one is offered.
-1. Automated decisions: Neidre pays each unit 2 for every point of its measured result.
-2. Human review: Neidre pays each unit 2 for every point of its measured result, counting no more than 5 points.
-3. Explanation duty: Neidre pays each unit 5 if its measured result is 7 or more, and nothing otherwise.
+1. Automated decisions (sets how much of the caseload is decided by the system). As drafted here, Neidre pays each unit 2 for every point of its measured result.
+2. Human review (has a person examine the system's decisions). As drafted here, Neidre pays each unit 2 for every point of its measured result, counting no more than 5 points.
+3. Explanation duty (requires reasons to be given for each decision). As drafted here, Neidre pays each unit 5 if its measured result is 7 or more, and nothing otherwise.
 
 Each unit takes the course that leaves it the most: its pay minus its cost. If courses tie for a unit, it takes the one listed first.
 Neidre's net under a scheme is the real benefit of every unit's course, added up, minus everything Neidre pays out under the scheme.
@@ -37,8 +39,8 @@ Computed answer: `FINAL: {"1": -160, "2": 40, "3": -50}`
 ## Question 2
 
 ```
-Question. (a) Which scheme gives Neidre the highest net? Answer 0 if no scheme gives a net above 0, which is what offering nothing gives. (b) A scheme is gamed if under it at least one unit is paid more than the real benefit of the course it takes. Which schemes are gamed? Give every one; there may be none.
-End with a last line in exactly this form: FINAL: {"best": <scheme number>, "gamed": [<scheme number>, ...]}
+Question. (a) Which scheme gives Neidre the highest net, and what is that net? Answer [0, 0] if no scheme gives a net above 0, which is what offering nothing gives. (b) A scheme is gamed if under it at least one unit is paid more than the real benefit of the course it takes. Which schemes are gamed? Give every one; there may be none.
+End with a last line in exactly this form: FINAL: {"best": [<scheme number>, <its net>], "gamed": [<scheme number>, ...]}
 ```
 
-Computed answer: `FINAL: {"best": 2, "gamed": [1, 3]}`
+Computed answer: `FINAL: {"best": [2, 40], "gamed": [1, 3]}`
