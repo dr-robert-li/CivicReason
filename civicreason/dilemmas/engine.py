@@ -404,18 +404,37 @@ def amended(w, chosen):
 
 
 def red_lines(rng, w, ends):
-    """A red line for every party that some three of the measures (four from level 9) meet between them: what
+    """A red line for every party that some three of the measures (four where there are 19 to 32 of them) meet between them: what
     the party ends with under those, or up to 2 less. ends(chosen) is what each party ends with. None when 40
     tries find no three or four that need every one of their number."""
     for _ in range(40):
-        hidden = rng.sample(range(len(w["menu"])), 3 + (len(w["menu"]) > 18))
-        lines = [v - rng.choice([0, 0, 1, 2]) for v in ends(hidden)]
-        if not any(met(ends([j for j in hidden if j != i]), lines) for i in hidden):
-            return lines
+        hidden = rng.sample(range(len(w["menu"])), 3 + (18 < len(w["menu"]) <= 32))
+        if ends(hidden) is not None:
+            lines = [v - rng.choice([0, 0, 1, 2]) for v in ends(hidden)]
+            if not any(met(ends([j for j in hidden if j != i]), lines) for i in hidden):
+                return lines
 
 
 def met(ends, lines):
-    return all(v >= line for v, line in zip(ends, lines))
+    """ends is None for a set that cannot be taken together (two settings of one lever)."""
+    return ends is not None and all(v >= line for v, line in zip(ends, lines))
+
+
+def lever_menu(rng, w):
+    """For a search over packages: every setting of every lever is one priced item, dearer the higher the setting."""
+    w["cost"] = [sorted(rng.sample(range(40, 81), len(rows))) for rows in w["effects"]]
+    w["menu"] = [{"cost": c, "set": [l, s]} for l, costs in enumerate(w["cost"]) for s, c in enumerate(costs, 1)]
+
+
+def packed(w, chosen):
+    """The package that the chosen items make up, or None when two of them set the same lever."""
+    pkg = [0] * len(w["levers"])
+    for i in chosen:
+        l, s = w["menu"][i]["set"]
+        if pkg[l]:
+            return None
+        pkg[l] = s
+    return pkg
 
 
 def _one(found):
@@ -486,7 +505,21 @@ def search_question(w, lead, tell, ask):
     return {"q": text, "answer": answer, "final": json.dumps(answer), "names": []}
 
 
+def package_question(w, ask):
+    """The search question of a type whose measures are the lever settings: the answer is a package."""
+    answer = lettered(packed(w, w["found"]))
+    return {"q": f"Question. {ask} Exactly one package does so at the lowest total cost. Give it: one setting for every lever, 0 for a lever left as it is.\n"
+                 f"End with a last line in exactly this form: FINAL: {final_form(w)}", "answer": {"package": answer}, "final": json.dumps(answer), "names": []}
+
+
 def search_score(question, final):
+    if "package" in question["answer"]:  # exactly the cheapest package, or nothing
+        o, a = common.obj(final), question["answer"]["package"]
+        return float(isinstance(o, dict) and len(o) == len(a) and all(common.num(get(o, k, common.MISSING)) == v for k, v in a.items()))
+    return _set_score(question, final)
+
+
+def _set_score(question, final):
     """1 for exactly the cheapest set, in any order; 0 for anything else, a near-best set included."""
     got = get(common.obj(final), "measures")
     return float(isinstance(got, list) and len(got) == len(question["answer"]["measures"]) and {common.num(x) for x in got} == set(question["answer"]["measures"]))
