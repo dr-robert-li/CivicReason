@@ -21,8 +21,8 @@ LEVELS = {
     1: dict(u=2, rounds=3, policies=2, decoy=0.2),
     2: dict(u=2, rounds=4, policies=3, decoy=0.3),
     3: dict(u=3, rounds=4, policies=3, decoy=0.4),
-    4: dict(u=3, rounds=5, policies=3, decoy=0.5),
-    5: dict(u=4, rounds=6, policies=3, decoy=0.5),
+    4: dict(u=4, rounds=7, policies=4, decoy=0.5),
+    5: dict(u=6, rounds=10, policies=4, decoy=0.5),
 }
 
 
@@ -42,9 +42,11 @@ def _own(text, u):
 
 
 # ---- loop shapes. Each returns names, starting values, rules, policies (none, the textbook remedy, others), the
-# quantity judged and whether high is good. Quantity 0 is the shared one; 1..u belong to the parties. ----
+# quantity judged and whether high is good. Quantity 0 is the shared one; 1..u belong to the parties. `long` is 1
+# up to four rounds and grows with the rounds: a shared quantity that is drawn down starts that many times larger,
+# so that it is not simply used up in every policy before a long scenario ends. ----
 
-def _commons(rng, u):
+def _commons(rng, u, long=1):
     take, landed = [rng.randint(2, 5) for _ in range(u)], u + 1
     stock = sum(take) * rng.randint(2, 5)
     low, high = stock // 3, stock // 2
@@ -55,7 +57,7 @@ def _commons(rng, u):
     return (["the common stock"] + _own("what {} takes each round", u) + ["everything landed so far"], [stock] + take + [0], rules, policies, landed, True)
 
 
-def _fixes(rng, u):
+def _fixes(rng, u, long=1):
     cap, d, sore = u + 1, rng.choice([1, 2]), rng.randint(4, 30)  # the strain feeds the backlogs once it passes `sore`
     rules = [x for i in range(1, u + 1) for x in (R(i, 1, rng.randint(2, 4)), R(i, 1, 1, d, 0, [0, ">=", sore, False]))]
     slow = P([R(cap, 1, 1)] + [R(i, -1, 1, 1, cap) for i in range(1, u + 1)])
@@ -65,7 +67,7 @@ def _fixes(rng, u):
             [rng.randint(0, 3)] + [rng.randint(10, 25) for _ in range(u)] + [0], rules, [P(), slow, quick, P(slow["rules"] + quick["rules"])], 1, False)
 
 
-def _success(rng, u):
+def _success(rng, u, long=1):
     hold, g = rng.sample(range(10, 31), u), rng.randint(3, 6)
     rules = [R(i, 1, 1, rng.randint(4, 6), i) for i in range(u)]
     for i in range(u - 1):
@@ -77,18 +79,18 @@ def _success(rng, u):
     return (_own("the holding of {}", u), hold, rules, policies, last, True)
 
 
-def _escalation(rng, u):
+def _escalation(rng, u, long=1):
     arms, a, d = [rng.randint(4, 10) for _ in range(u)], rng.randint(3, 5), rng.choice([2, 3])
     rules = [R(0, 1, rng.randint(2, 6))]
     for i in range(1, u + 1):  # each party answers the next one's build-up while that is at or above its own
         rules += [R(i, 1, 1, a, 1 + i % u, [1 + i % u, ">=", i, True]), R(i, 1, 1), R(0, -1, 1, d, i)]
     policies = [P(), P(caps=[[i, arms[i - 1] + rng.randint(2, 5)] for i in range(1, u + 1)]), P([R(1, -1, 1, 3, 1), R(0, 1, rng.randint(0, 2))]), P([R(0, 1, rng.randint(2, 5))])]
-    return (["the common purse"] + _own("the build-up of {}", u), [rng.randint(40, 80)] + arms, rules, policies, 0, True)
+    return (["the common purse"] + _own("the build-up of {}", u), [rng.randint(40, 80) * long * max(1, u // 3)] + arms, rules, policies, 0, True)
 
 
-def _limits(rng, u):
+def _limits(rng, u, long=1):
     act, g = [rng.randint(4, 9) for _ in range(u)], rng.randint(2, 4)
-    reserve = sum(act) * rng.randint(2, 5)
+    reserve = sum(act) * rng.randint(2, 5) * long
     low, rules = reserve // 3, [R(0, 1, rng.randint(1, 4))]
     for i in range(1, u + 1):
         rules += [R(i, 1, 1, g, i, [0, ">=", low, False]), R(i, -1, 1, 2, i, [0, "<", low, False]), R(0, -1, 1, 1, i)]
@@ -96,7 +98,7 @@ def _limits(rng, u):
     return (["the shared reserve"] + _own("the activity of {}", u), [reserve] + act, rules, policies, 1, True)
 
 
-def _goals(rng, u):
+def _goals(rng, u, long=1):
     goal, a, e = rng.randint(30, 50), rng.randint(4, 6), rng.randint(1, 3)
     rules = []
     for i in range(1, u + 1):
@@ -114,13 +116,14 @@ def draw(rng, level, arch):
     w = engine.frame(rng, arch, row["u"], row["policies"] - 1)
     lot = arch["lot"] * len(_SHAPES)  # the shape and whether it is a decoy are fixed for the scenario, not redrawn with each attempt
     shape = sorted(_SHAPES)[int(lot)]
-    names, init, rules, policies, target, high = _SHAPES[shape](rng, row["u"])
+    long = 1 + row["rounds"] // 5
+    names, init, rules, policies, target, high = _SHAPES[shape](rng, row["u"], long)
     w.update(shape=shape, vars=names, init=init, rules=rules, policies=policies[:row["policies"]], target=target, high=high, rounds=row["rounds"],
              decoy=lot % 1 < row["decoy"], ask=rng.randrange(row["policies"]) if level > 2 else 0)
     s = solve(w)
     want = w["decoy"] if rng.random() < 0.98 else not w["decoy"]  # one attempt in fifty tries the other kind, in case the wanted kind cannot be drawn
     w["decoy"] = s is not None and s["best"] != 1
-    if s is None or w["decoy"] != want or max(map(max, s["end"])) > 400:
+    if s is None or w["decoy"] != want or max(map(max, s["end"])) > 400 * long:
         return None
     if level > 1 and all(_switches(w, p) == 0 for p in w["policies"]):
         return None  # past level 1 some conditional rule must switch on or off along the way
@@ -242,9 +245,11 @@ def questions(w, ans):
 
 
 def score(question, final):
-    """Fraction of the stated values that are right; the best policy counts as one more value."""
-    o = obj(final)
-    return fraction((same_name if isinstance(v, str) else same_num)(get(o, k), v) for k, v in question["answer"].items())
+    """Fraction of the stated values that are right; the best policy counts as one more value, and only when every
+    value beside it is right (alone it is one of a few letters)."""
+    o, a = obj(final), question["answer"]
+    values = [same_num(get(o, k), v) for k, v in a.items() if k != "best"]
+    return fraction(values + ([all(values) and same_name(get(o, "best"), a["best"])] if "best" in a else []))
 
 
 def make(seed, level, archetype=None):
