@@ -3,10 +3,12 @@
 Each party decides its own contribution. What comes back depends on the sum of contributions, the lowest one, the
 highest one, or on the sum passing a threshold, so the same story has different answers under different rules.
 The first answer is the full set of self-enforcing outcomes. The second names the cooperative outcome and the
-smallest fine and smallest bond that make it self-enforcing; both are verified by recomputing. Solver: best-reply
-sets per party, and deviation gains in closed form. Checker: every outcome against every one-party change, and
-instruments tried at rising strength.
+smallest fine and smallest bond that make it self-enforcing; both are verified by recomputing. Solver: what a
+party's own choice brings it given the others' total, lowest and highest contribution, its best reply to each such
+case, and deviation gains in closed form. Checker: the table of every outcome's payoffs, every outcome against
+every one-party change, and instruments tried at rising strength with the payoffs added up term by term.
 """
+import functools
 import itertools
 import json
 import sys
@@ -16,13 +18,16 @@ from civicreason.dilemmas import engine
 
 NAME = "play"
 # One row per level. size: n parties, each choosing 0..top. depth: the parts of the return that are in play and
-# the number of one-way spills from one party's contribution to another party.
+# the number of one-way spills from one party's contribution to another party, and of pairs: what one party gets or
+# loses for every unit that it and a named other both put in, which makes its best choice depend on who puts in what.
 LEVELS = {
     1: dict(n=2, top=3, parts=["sum", "threshold"], spill=0),
     2: dict(n=3, top=2, parts=["sum", "threshold"], spill=0),
     3: dict(n=3, top=2, parts=["sum", "weakest"], spill=1),
     4: dict(n=5, top=2, parts=["sum", "weakest", "best", "threshold"], spill=3),
     5: dict(n=6, top=3, parts=["sum", "weakest", "best", "threshold"], spill=5),
+    6: dict(n=7, top=3, parts=["sum", "weakest", "best", "threshold"], spill=8, pair=4),
+    7: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=12, pair=8),
 }
 _PARTS = {"sum": "For every unit put in by anyone, itself included, each party gets its per-unit return",
           "weakest": "The lowest contribution among the parties, counted once, is worth to each party its floor return per unit",
@@ -36,7 +41,8 @@ def draw(rng, level, arch):
     w = engine.frame(rng, arch, n, 1)
     w.update(top=row["top"], unit_cost=[rng.randint(2, 4 + 2 * n) for _ in range(n)], need=rng.randint(n, n * row["top"] - 1),
              parts={p: [rng.randint(0, 8 if p == "threshold" else 4) for _ in range(n)] for p in row["parts"]},
-             spill=[rng.sample(range(n), 2) + [rng.choice([-2, -1, 1, 2])] for _ in range(row["spill"])])
+             spill=[rng.sample(range(n), 2) + [rng.choice([-2, -1, 1, 2])] for _ in range(row["spill"])],
+             pair=[rng.sample(range(n), 2) + [rng.choice([-9, -7, -5, 3, 5])] for _ in range(row.get("pair", 0))])
     s = solve(w)
     zero = [0] * n
     if s is None or len(s["stable"]) > 6 or s["coop"] in s["stable"]:
@@ -56,26 +62,57 @@ def _pay(w, prof):
     out = [sum(g[p] * r[a] for p, r in w["parts"].items()) - w["unit_cost"][a] * c for a, c in enumerate(prof)]
     for j, a, d in w["spill"]:
         out[a] += d * prof[j]
+    for a, j, d in w["pair"]:
+        out[a] += d * min(prof[a], prof[j])
     return out
 
 
 def solve(w):
-    n, moves = len(w["actors"]), range(w["top"] + 1)
+    n, moves, need, cost = len(w["actors"]), range(w["top"] + 1), w["need"], w["unit_cost"]
+    per, low, high, bonus = (w["parts"].get(p, [0] * n) for p in ("sum", "weakest", "best", "threshold"))
+
+    @functools.lru_cache(maxsize=None)
+    def own(a, c, s, lo, hi):
+        """What its own contribution c brings party a when the others put in s in all, the least of them lo and the most hi."""
+        return per[a] * (s + c) + low[a] * min(lo, c) + high[a] * max(hi, c) + bonus[a] * (s + c >= need) - cost[a] * c
+
+    @functools.lru_cache(maxsize=None)
+    def reply(a, s, lo, hi):
+        return max(own(a, c, s, lo, hi) for c in moves)
+
+    def others(p, a):
+        """The total, the lowest and the highest contribution of the parties other than a."""
+        rest = sorted(p[:a] + p[a + 1:])
+        return sum(rest), rest[0], rest[-1]
+
+    mates = [[(j, d) for i, j, d in w["pair"] if i == a] for a in range(n)]
+
+    def gets(p, a, c):
+        """What contribution c brings party a when the others do as in p, apart from what the others' units spill onto it."""
+        return own(a, c, *others(p, a)) + sum(d * min(c, p[j]) for j, d in mates[a])
+
+    def settled(p, a):
+        rest = others(p, a)
+        if not mates[a]:
+            return own(a, p[a], *rest) == reply(a, *rest)
+        worth = [own(a, c, *rest) + sum(d * min(c, p[j]) for j, d in mates[a]) for c in moves]
+        return worth[p[a]] == max(worth)
+
+    weight = [sum(per) - cost[j] + sum(d for i, _, d in w["spill"] if i == j) for j in range(n)]  # what a unit from party j adds to the sum of payoffs through the total
+
+    def total(p):
+        return (sum(x * c for x, c in zip(weight, p)) + sum(low) * min(p) + sum(high) * max(p) + sum(bonus) * (sum(p) >= need)
+                + sum(d * min(p[i], p[j]) for i, j, d in w["pair"]))
+
     profiles = list(itertools.product(moves, repeat=n))
-    pay = {p: _pay(w, p) for p in profiles}
-    reply = {}  # (party, what the others do) -> its best payoff
-    for p in profiles:
-        for a in range(n):
-            key = (a, p[:a] + p[a + 1:])
-            reply[key] = max(reply.get(key, pay[p][a]), pay[p][a])
-    stable = [list(p) for p in profiles if all(pay[p][a] == reply[a, p[:a] + p[a + 1:]] for a in range(n))]
-    totals = {p: sum(pay[p]) for p in profiles}
+    stable = [list(p) for p in profiles if all(settled(p, a) for a in range(n))]
+    totals = {p: total(p) for p in profiles}
     best = max(totals.values())
     coop = [p for p in profiles if totals[p] == best]
     if len(coop) > 1 or not stable:
         return None
     coop = coop[0]
-    gains = {(a, d): pay[coop[:a] + (d,) + coop[a + 1:]][a] - pay[coop][a] for a in range(n) for d in moves if d != coop[a]}
+    gains = {(a, d): gets(coop, a, d) - gets(coop, a, coop[a]) for a in range(n) for d in moves if d != coop[a]}
     if any(g > 0 and d > coop[a] for (a, d), g in gains.items()):
         return None  # a party would gain by putting in more than its share: no fine on shortfalls reaches that
     short = {k: g for k, g in gains.items() if g > 0}
@@ -99,6 +136,9 @@ def _c_pay(w, prof, a, coop=None, fine=0, bond=0):
     for j, to, d in w["spill"]:
         if to == a:
             total += d * prof[j]
+    for mine, other, d in w["pair"]:
+        if mine == a:
+            total += d * sorted([prof[mine], prof[other]])[0]
     if coop is not None and prof[a] < coop[a]:
         total -= fine * (coop[a] - prof[a]) + bond
     return total
@@ -116,12 +156,11 @@ def _c_holds(w, prof, **instrument):
 
 
 def check(w):
-    n = len(w["actors"])
-    profiles = [list(p) for p in itertools.product(range(w["top"] + 1), repeat=n)]
-    total = lambda p: sum(_c_pay(w, p, a) for a in range(n))
-    stable = [p for p in profiles if _c_holds(w, p)]
-    highest = max(total(p) for p in profiles)
-    coop = [p for p in profiles if total(p) == highest]
+    n, moves = len(w["actors"]), range(w["top"] + 1)
+    pay = {p: _pay(w, p) for p in itertools.product(moves, repeat=n)}  # every outcome with every party's payoff in it
+    stable = [list(p) for p in pay if all(pay[p[:a] + (d,) + p[a + 1:]][a] <= pay[p][a] for a in range(n) for d in moves)]
+    highest = max(map(sum, pay.values()))
+    coop = [list(p) for p, x in pay.items() if sum(x) == highest]
     if len(coop) > 1 or not stable:
         return None
     coop = coop[0]
@@ -129,7 +168,7 @@ def check(w):
     bond = next((x for x in range(200) if _c_holds(w, coop, coop=coop, bond=x)), None)
     if fine is None or bond is None:
         return None
-    return {"stable": stable, "coop": coop, "fine": fine, "bond": bond, "loss": total(coop) - min(total(p) for p in stable)}
+    return {"stable": stable, "coop": coop, "fine": fine, "bond": bond, "loss": highest - min(sum(pay[tuple(p)]) for p in stable)}
 
 
 def render(w):
@@ -141,6 +180,8 @@ def render(w):
     lines += [f"- {_PARTS[p].format(need=w['need'])}: {per(r)}." for p, r in w["parts"].items()]
     for j, a, d in w["spill"]:
         lines.append(f"- For every unit {names[j]} puts in, {names[a]} {'gets a further' if d > 0 else 'loses'} {abs(d)}.")
+    for a, j, d in w["pair"]:
+        lines.append(f"- For every unit that {names[a]} and {names[j]} both put in (the lower of their two contributions), {names[a]} {'gets a further' if d > 0 else 'loses'} {abs(d)}.")
     lines += ["A party's payoff is what it gets back minus the cost of its own units.", "",
               "An outcome is one contribution for each party. It is self-enforcing if no party could get a strictly higher payoff by changing only its "
               "own contribution. Outcomes are written as the contributions in the order the parties are listed above."]
