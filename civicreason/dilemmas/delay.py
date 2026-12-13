@@ -22,6 +22,8 @@ LEVELS = {
     3: dict(n=3, rounds=6, rise=True, late=1),
     4: dict(n=4, rounds=12, rise=True, late=3),
     5: dict(n=6, rounds=24, rise=True, late=5),
+    6: dict(n=9, rounds=90, rise=True, late=8),
+    7: dict(n=12, rounds=360, rise=True, late=11),
 }
 
 
@@ -29,7 +31,9 @@ def draw(rng, level, arch):
     row = LEVELS[level]
     n, T = row["n"], row["rounds"]
     w = engine.frame(rng, arch, n, 1)
-    big = 1 + T // 8  # in a long standoff what is at stake is that many times larger, or the delay costs would settle everything in the first turn
+    # in a long standoff what is at stake is that many times larger, or the delay costs would settle everything in the first turn;
+    # past level 5 it grows with the square of the rounds, as the delay costs of a whole standoff do, so that late rounds still matter
+    big = 1 + T // 8 if T <= 24 else T * T // 140
     w.update(rounds=T, concede=[big * rng.randint(4, 14) for _ in range(n)], late=[None] * n, gain=[[big * rng.randint(1, 10) for _ in range(n)] for _ in range(n)],
              delay=[rng.randint(1, 3) for _ in range(n)], rise=[rng.randint(0, 1) if row["rise"] else 0 for _ in range(n)],
              default=[big * rng.randint(-16, 4) for _ in range(n)], change=None)
