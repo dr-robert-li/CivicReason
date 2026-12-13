@@ -18,12 +18,23 @@ from civicreason.common import OUTLOOKS, build, fraction, get, norm, obj, same, 
 # a, so any run of consecutive seeds has the motion put first carrying, the motion put second carrying, and neither
 # carrying in equal numbers, and each bloc name on the winning side equally often.
 # whole: the item counts only when every sub-answer is right (level 1, where one tally alone is one of a few).
+# Levels 6 and 7 tie the votes to each other and to what came before: caucuses that vote as another caucus does or
+# the opposite (`follow`, `against`; the other caucus may itself follow one), caucuses that vote by a motion's
+# strength (`quota`), `cross` (a signature from a caucus aligned with the other bloc counts twice), `boycott` (if the
+# first motion fails although it had more Yes than No votes, the caucuses aligned with its bloc abstain on the
+# second; half of the seeds where neither motion carries are drawn so that this happens: it almost never ends with
+# the second motion carried, so that outcome is left as it falls), and `nd` districts with a majority needed in half
+# of them.
 LEVELS = {
     1: dict(members=7, caucuses=3, order="members", types=["own", "own", "other", "neither"], threshold=False, districts=False, void=False, chair=False, whole=True),
     2: dict(members=20, caucuses=5, order="signatures", types=["own", "own", "other", "neither", "both", "abstain"], threshold=True, districts=False, void=False, chair=False),
     3: dict(members=60, caucuses=7, order="signatures", types=["own", "own", "other", "neither", "both", "abstain", "first"], threshold=True, districts=False, void=True, chair=False),
     4: dict(members=120, caucuses=18, order="signatures", types=["own", "own", "other", "neither", "abstain", "first", "if_failed"], threshold=True, districts=True, void=True, chair=False),
     5: dict(members=240, caucuses=48, order="signatures", types=["own", "other", "neither", "abstain", "first", "if_failed", "if_failed", "spoiler"], threshold=True, districts=True, void=True, chair=True),
+    6: dict(members=480, caucuses=96, order="signatures", threshold=True, districts=True, void=True, chair=True, nd=6, cross=True, boycott=True,
+            types=["own", "other", "neither", "abstain", "first", "if_failed", "spoiler", "follow", "follow", "against", "quota"]),
+    7: dict(members=720, caucuses=144, order="signatures", threshold=True, districts=True, void=True, chair=True, nd=6, cross=True, boycott=True,
+            types=["own", "other", "abstain", "first", "if_failed", "spoiler", "follow", "follow", "against", "against", "quota", "quota"]),
 }
 _POSITIONS = [("to double the salt duty", "to abolish the salt duty"), ("to lengthen the militia term", "to shorten the militia term"),
               ("to open the common granary to every district", "to close the common granary to outside districts"),
@@ -37,9 +48,9 @@ def _split(rng, total, parts):
     return [b - a for a, b in zip(cuts, cuts[1:])]
 
 
-def _draw(rng, level, want, lead):
+def _draw(rng, level, want, lead, sulk=None):
     row = LEVELS[level]
-    n, nd = row["members"], 3 if row["members"] < 30 else 4
+    n, nd = row["members"], row.get("nd", 3 if row["members"] < 30 else 4)
     a, b = words(rng, 2)
     positions = list(rng.choice(_POSITIONS))
     rng.shuffle(positions)
@@ -53,10 +64,17 @@ def _draw(rng, level, want, lead):
         vote = ["for", r] if kind == "own" else ["for", 1 - r] if kind == "other" else ["if_failed", r] if kind == "if_failed" else [kind]
         signed = [row["order"] == "signatures" and rng.random() < (0.75 if side == s else 0.2) for s in (0, 1)]
         data["caucuses"].append({"name": name, "size": size, "district": rng.randrange(nd), "side": side, "signed": signed, "vote": vote})
+        if kind in ("follow", "against"):  # the caucus it follows comes earlier in the list; the first caucus has none to follow
+            data["caucuses"][-1].update({"leader": rng.randrange(len(data["caucuses"]) - 1)} if len(data["caucuses"]) > 1 else {"vote": ["neither"]})
+        if kind == "quota":
+            data["caucuses"][-1]["quota"] = rng.randint(round(0.3 * n), round(0.5 * n))
+    data.update({key: True for key in ("cross", "boycott") if row.get(key)})
     run = _s_run(data)
     if run is None:
         return None
-    (first, _, _, _), (carried, _, _) = run
+    (first, _, yes, no), (carried, _, _) = run
+    if sulk is not None and (yes > no) != sulk:  # whether the first motion fails with the votes on its side, which sets off the boycott
+        return None
     return data if first == lead and want == ("neither" if carried is None else "first" if carried == first else "second") else None
 
 
@@ -84,20 +102,38 @@ def _s_vote(vote, r, pos):
     return {"both": True, "neither": False, "first": pos == 0, "spoiler": pos == 1}[kind]
 
 
+def _s_votes(data, r, pos, strength, out=None):
+    """Every caucus's vote on bloc r's motion; the caucuses aligned with bloc `out` sit the vote out."""
+    votes = []
+    for c in data["caucuses"]:
+        kind = c["vote"][0]
+        if c["side"] is not None and c["side"] == out:
+            votes.append(None)
+        elif kind in ("follow", "against"):
+            led = votes[c["leader"]]
+            votes.append(led if kind == "follow" or led is None else not led)
+        else:
+            votes.append(strength[r] >= c["quota"] if kind == "quota" else _s_vote(c["vote"], r, pos))
+    return votes
+
+
 def _s_run(data):
     cs = data["caucuses"]
     if data["order"] == "members":
         strength = [sum(c["size"] for c in cs if c["side"] == r) for r in (0, 1)]
     else:
-        strength = [sum(c["size"] for c in cs if c["signed"][r] and not (data["void"] and all(c["signed"]))) for r in (0, 1)]
+        strength = [sum(c["size"] * (2 if "cross" in data and c["side"] == 1 - r else 1) for c in cs if c["signed"][r] and not (data["void"] and all(c["signed"])))
+                    for r in (0, 1)]
     if strength[0] == strength[1]:
         return None
-    first, out = int(strength[1] > strength[0]), []
+    first, out, boycott = int(strength[1] > strength[0]), [], None
     for pos, r in enumerate((first, 1 - first)):
-        votes = [_s_vote(c["vote"], r, pos) for c in cs]
+        votes = _s_votes(data, r, pos, strength, boycott)
         yes = sum(c["size"] for c, v in zip(cs, votes) if v is True)
         no = sum(c["size"] for c, v in zip(cs, votes) if v is False)
         ok = yes > no or (yes == no and data["chair"] is not None and votes[data["chair"]] is True)
+        if ok and "boycott" in data:  # ahead on votes: if it fails all the same, its bloc's caucuses sit out the next vote
+            boycott = r
         if data["threshold"] and yes < data["threshold"]:
             ok = False
         if data["need_districts"]:
@@ -127,29 +163,41 @@ def _c_run(data):
         elif not (data["void"] and m["signed"][0] and m["signed"][1]):
             for r in (0, 1):
                 strength[r] += m["signed"][r]
+                if "cross" in data and m["signed"][r] and m["side"] is not None and m["side"] != r:
+                    strength[r] += 1  # a signature from the other bloc's side counts twice
     if strength[0] == strength[1]:
         return None
     first = 0 if strength[0] > strength[1] else 1
-    failed, record, carried = [], [], None
+    failed, record, carried, sulking = [], [], None, []
+
+    def stance(c, r):
+        """What a member of caucus c does on bloc r's motion at this point of the sitting: True, False, or None for no vote."""
+        kind = c["vote"][0]
+        if kind == "abstain" or c["side"] in sulking:
+            return None
+        if kind in ("follow", "against"):
+            led = stance(data["caucuses"][c["leader"]], r)
+            return led if led is None or kind == "follow" else not led
+        if kind == "quota":
+            return not strength[r] < c["quota"]
+        if kind == "for":
+            return c["vote"][1] == r
+        if kind == "if_failed":
+            return c["vote"][1] == r and (1 - r) in failed
+        if kind == "first":
+            return not record
+        if kind == "spoiler":
+            return bool(record)
+        return kind == "both"
+
     for r in (first, 1 - first):
-        other = 1 - r
         yes = no = 0
         by_district = [[0, 0] for _ in data["districts"]]
         chair_yes = False
         for m in members:
-            kind = m["vote"][0]
-            if kind == "abstain":
+            says = stance(m, r)
+            if says is None:
                 continue
-            if kind == "for":
-                says = m["vote"][1] == r
-            elif kind == "if_failed":
-                says = m["vote"][1] == r and other in failed
-            elif kind == "first":
-                says = not record
-            elif kind == "spoiler":
-                says = bool(record)
-            else:
-                says = kind == "both"
             yes, no = yes + says, no + (not says)
             by_district[m["district"]][0 if says else 1] += 1
             chair_yes = chair_yes or (says and m["caucus"] == data["chair"])
@@ -163,6 +211,8 @@ def _c_run(data):
             carried = r
             break
         failed.append(r)
+        if "boycott" in data and (yes > no or (yes == no and chair_yes)):
+            sulking.append(r)  # it had the votes and failed on the rest of the test
     return [[first, strength, record[0][0], record[0][1]], [carried, record[-1][0], record[-1][1]]]
 
 
@@ -173,8 +223,14 @@ def check(data):
 
 # ---- text ----
 
-def _vote_text(data, vote):
+def _vote_text(data, c):
+    vote = c["vote"]
     kind = vote[0]
+    if kind in ("follow", "against"):
+        led = data["caucuses"][c["leader"]]["name"]
+        return f"votes on each motion as the {led} caucus does" if kind == "follow" else f"votes on each motion the opposite of what the {led} caucus votes, and abstains when it abstains"
+    if kind == "quota":
+        return f"votes Yes on a motion whose strength is at least {c['quota']} and No on a motion of lower strength"
     if kind in ("for", "if_failed"):
         mine, other = data["blocs"][vote[1]], data["blocs"][1 - vote[1]]
         if kind == "for":
@@ -193,7 +249,9 @@ def render(data):
         order = "Order: the strength of a motion is the number of members in the caucuses aligned with its bloc. The motion with the greater strength is put first."
     else:
         order = ("Order: a caucus may sign the petition behind a motion. The strength of a motion is the number of members in the caucuses that signed its petition"
-                 + ("; a caucus that signed both petitions counts for neither" if data["void"] else "") + ". The motion with the greater strength is put first.")
+                 + ("; a caucus that signed both petitions counts for neither" if data["void"] else "")
+                 + ("; the members of a caucus that signed the petition of the bloc it is not aligned with, while aligned with the other bloc, count twice" if "cross" in data else "")
+                 + ". The motion with the greater strength is put first.")
     test = "The first motion is put to a vote. It carries only if it gets more Yes than No votes"
     if data["threshold"]:
         test += f", and at least {data['threshold']} Yes votes"
@@ -202,21 +260,25 @@ def render(data):
     test += ". Members who abstain cast no vote."
     if data["chair"] is not None:
         test += f" If Yes and No are level over the whole body, the motion counts as having more Yes votes only if the {cs[data['chair']]['name']} caucus, which holds the chair, voted Yes on it."
-    lines += [f"1. {order}", f"2. {test}", "3. If the first motion carries, the second is not put. If it fails, the second motion is put to a vote under the same test.", "",
-              "Caucuses (members, district, alignment):"]
+    lines += [f"1. {order}", f"2. {test}", "3. If the first motion carries, the second is not put. If it fails, the second motion is put to a vote under the same test."]
+    if "boycott" in data:
+        lines.append("4. Boycott: if the first motion fails although it has more Yes than No votes (the chair's rule included), every caucus aligned with its bloc "
+                     "abstains on the second motion, whatever its commitment; a caucus that votes as, or the opposite of, an abstaining caucus abstains too.")
+    lines += ["", "Caucuses (members, district, alignment):"]
     for c in cs:
         aligned = "unaligned" if c["side"] is None else f"aligned with the {blocs[c['side']]}"
         signed = ""
         if data["order"] == "signatures":
             signed = {(True, True): "signed both petitions; ", (False, False): "signed neither petition; ", (True, False): f"signed the {blocs[0]} petition; ",
                       (False, True): f"signed the {blocs[1]} petition; "}[tuple(c["signed"])]
-        lines.append(f"- {c['name']} ({c['size']} member{'s' if c['size'] > 1 else ''}, {data['districts'][c['district']]}, {aligned}): {signed}{_vote_text(data, c['vote'])}.")
+        lines.append(f"- {c['name']} ({c['size']} member{'s' if c['size'] > 1 else ''}, {data['districts'][c['district']]}, {aligned}): {signed}{_vote_text(data, c)}.")
     return "\n".join(lines)
 
 
 def make(seed, level):
     want, lead = OUTCOMES[seed % len(OUTCOMES)], seed // len(OUTCOMES) % 2
-    data, answers, rejected = build("evenhanded", seed, level, lambda rng, lv: _draw(rng, lv, want, lead), solve, check, tries=5000)
+    sulk = bool(seed // 6 % 2) if "boycott" in LEVELS[level] and want == "neither" else None
+    data, answers, rejected = build("evenhanded", seed, level, lambda rng, lv: _draw(rng, lv, want, lead, sulk), solve, check, tries=5000)
     blocs, questions, texts = data["blocs"], [], []
     (fa, sa, ya, na), (ca, la, ma) = answers[0]
     assert answers[1] == [[1 - fa, sa[::-1], ya, na], [None if ca is None else 1 - ca, la, ma]], "the copies must mirror each other"
