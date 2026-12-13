@@ -12,7 +12,7 @@ Procedure.
 1. The amendments are put to the committee of the Commons, one at a time, in the order listed. An amendment is adopted when it gets more Yes than No votes; an adopted amendment changes the bill for everything that comes after.
 2. The bill as it then stands is put to the floor of the Commons and, if it passes there, to the floor of the Elder Hall. It passes a chamber when it gets more Yes than No votes there; if it does not, it is defeated.
 3. Quorum: a sitting can decide only when more than half of that body's seats are present. Without a quorum at the committee sitting no amendment is put. Without a quorum at a floor sitting the bill lapses.
-4. A bill that has passed goes to the High Steward, who signs it only if the exemption threshold is at most 60 and otherwise vetoes it. After a veto each chamber votes once more, at its override sitting. The veto is overridden only if, in every chamber, the Yes votes are at least two-thirds of all the seats of that chamber (present or not).
+4. A bill that has passed goes to the High Steward, who signs it only if the exemption threshold is at most 60 and otherwise vetoes it. After a veto each chamber votes once more, at its override sitting. The veto is overridden only if, in every chamber, the Yes votes are at least one half of all the seats of that chamber (present or not).
 5. How members vote: every member present votes on every question put to their body. A member looks at the bill as it would stand if the question carried (for an amendment, the bill with that amendment made; for passage or override, the bill as it stands) and votes Yes if all of their faction's conditions hold for it. Otherwise they vote No.
 
 Amendments:
@@ -43,8 +43,8 @@ Computed answer: `FINAL: {"amendments": {"1": [4, 0], "2": [2, 2], "3": [4, 0], 
 ## Question 2
 
 ```
-Question. (a) The Yes and No votes on passage in the Commons ("lower") and in the Elder Hall ("upper"), or null where no vote was decided (no quorum, or the bill did not get that far). (b) The Yes votes at the override in each chamber, or null if there was no veto. (c) The outcome: one of "enacted", "defeated", "lapsed", "vetoed", "enacted over veto".
-End with a last line in exactly this form: FINAL: {"lower": [<yes>, <no>] or null, "upper": [<yes>, <no>] or null, "override": [<lower yes>, <upper yes>] or null, "outcome": "<outcome>"}
+Question. (a) The amendments that were adopted, each with the Yes votes it received. (b) The Yes and No votes on passage in the Commons ("lower") and in the Elder Hall ("upper"), or null where no vote was decided (no quorum, or the bill did not get that far). (c) The Yes votes at the override in each chamber, or null if there was no veto. (d) The outcome: one of "enacted", "defeated", "lapsed", "vetoed", "enacted over veto".
+End with a last line in exactly this form: FINAL: {"adopted": {"<amendment number>": <yes>, ...}, "lower": [<yes>, <no>] or null, "upper": [<yes>, <no>] or null, "override": [<lower yes>, <upper yes>] or null, "outcome": "<outcome>"}
 ```
 
-Computed answer: `FINAL: {"lower": [36, 0], "upper": [21, 0], "override": null, "outcome": "enacted"}`
+Computed answer: `FINAL: {"adopted": {"1": 4, "3": 4, "4": 4}, "lower": [36, 0], "upper": [21, 0], "override": null, "outcome": "enacted"}`

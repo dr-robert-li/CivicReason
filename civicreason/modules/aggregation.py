@@ -1,23 +1,25 @@
-"""aggregation: counts and largest coalitions over N stakeholders' commitments on a set of measures.
+"""aggregation: who holds which position, and the largest coalition, over N stakeholders' commitments on a set of measures.
 
-Solver: indexed counts and a pruned depth-first search over platforms. Checker: plain loops and enumeration of
-every platform.
+Every answer is a list of stakeholder numbers, so a count cannot be guessed. Solver: an index of positions and a
+pruned depth-first search over platforms. Checker: plain loops and enumeration of every platform.
 """
 import itertools
 import json
-from collections import Counter
+from collections import defaultdict
 
-from civicreason.common import build, fraction, get, listing, measures, obj, people, same_num, words
+from civicreason.common import build, fraction, get, listing, measures, obj, people, same, words
 
 # One row per level; a new level is a new row. size: n stakeholders. depth: measures (the number of platforms
 # doubles with each), stances per stakeholder, conditions per stakeholder, requirements per condition.
-# Size stops growing at 60: above that, levels get harder through interacting conditions, not through more rows.
+# The two hardest levels are long as well as deep: 120 and 240 stakeholders.
+# whole: the item counts only when every sub-answer is right (level 1, where one sub-answer alone is often an
+# empty list and so open to a guess).
 LEVELS = {
-    1: dict(n=8, measures=3, stances=2, conds=0, needs=1),
+    1: dict(n=8, measures=3, stances=2, conds=0, needs=1, whole=True),
     2: dict(n=20, measures=4, stances=3, conds=1, needs=1),
     3: dict(n=60, measures=5, stances=3, conds=1, needs=1),
-    4: dict(n=60, measures=7, stances=4, conds=2, needs=2),
-    5: dict(n=60, measures=10, stances=4, conds=3, needs=2),
+    4: dict(n=120, measures=7, stances=4, conds=2, needs=2),
+    5: dict(n=240, measures=10, stances=4, conds=3, needs=2),
 }
 _GUILDS = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds", "glassblowers", "carters", "potters", "salters"]
 _SUP = ["supports", "backs", "is in favour of", "wants"]
@@ -67,37 +69,43 @@ def _still_in(p, i, chosen):
 
 
 def solve(data):
+    """Stakeholders by their numbers in the list. None when a largest group is empty or not the only one of its size."""
     ps, k, ask = data["people"], len(data["measures"]), data["ask"]
-    index = Counter()
-    for p in ps:
+    index = defaultdict(list)
+    for n, p in enumerate(ps, 1):
         for m in p["for"]:
-            index["district", p["district"], m] += 1
+            index["district", p["district"], m].append(n)
             for x in p["against"]:
-                index["pair", m, x] += 1
+                index["pair", m, x].append(n)
     plat = set(ask["platform"])
-    c = sum(set(p["for"]) <= plat and not plat & set(p["against"])
-            and all(c["if"] not in plat or all((m in plat) == want for m, want in c["need"]) for c in p["conds"]) for p in ps)
+    c = [n for n, p in enumerate(ps, 1) if set(p["for"]) <= plat and not plat & set(p["against"])
+         and all(c["if"] not in plat or all((m in plat) == want for m, want in c["need"]) for c in p["conds"])]
 
     def largest(fixed):
-        best = 0
+        best, groups = 1, set()
 
         def go(i, alive, chosen):
             nonlocal best
-            if len(alive) <= best:
+            if len(alive) < best:
                 return
             if i == k:
-                best = len(alive)
+                if len(alive) > best:
+                    best = len(alive)
+                    groups.clear()
+                groups.add(tuple(alive))
                 return
             for adopt in ([fixed[i]] if i in fixed else [True, False]):
                 chosen.append(adopt)
-                go(i + 1, [p for p in alive if _still_in(p, i, chosen)], chosen)
+                go(i + 1, [n for n in alive if _still_in(ps[n - 1], i, chosen)], chosen)
                 chosen.pop()
 
-        go(0, ps, [])
-        return best
+        go(0, list(range(1, len(ps) + 1)), [])
+        return list(groups.pop()) if len(groups) == 1 else None
 
-    return [[index["district", ask["district"], ask["m1"]], index["pair", ask["m1"], ask["m2"]], c],
-            [largest({}), largest({ask["must"]: True, ask["mustnot"]: False})]]
+    free, bound = largest({}), largest({ask["must"]: True, ask["mustnot"]: False})
+    if free is None or bound is None:
+        return None
+    return [[index["district", ask["district"], ask["m1"]], index["pair", ask["m1"], ask["m2"]], c], [free, bound]]
 
 
 def _endorses(p, platform):
@@ -117,14 +125,21 @@ def _endorses(p, platform):
 
 def check(data):
     ps, k, ask = data["people"], len(data["measures"]), data["ask"]
-    a = b = 0
-    for p in ps:
+    a, b = [], []
+    for n, p in enumerate(ps, 1):
         if ask["m1"] in p["for"]:
-            a += p["district"] == ask["district"]
-            b += ask["m2"] in p["against"]
-    c = sum(_endorses(p, [m in ask["platform"] for m in range(k)]) for p in ps)
-    size = {pl: sum(_endorses(p, pl) for p in ps) for pl in itertools.product([True, False], repeat=k)}
-    return [[a, b, c], [max(size.values()), max(n for pl, n in size.items() if pl[ask["must"]] and not pl[ask["mustnot"]])]]
+            if p["district"] == ask["district"]:
+                a.append(n)
+            if ask["m2"] in p["against"]:
+                b.append(n)
+    group = {pl: [n for n, p in enumerate(ps, 1) if _endorses(p, pl)] for pl in itertools.product([True, False], repeat=k)}
+    both = []
+    for groups in (list(group.values()), [g for pl, g in group.items() if pl[ask["must"]] and not pl[ask["mustnot"]]]):
+        top = max(groups, key=len)
+        if not top or any(len(g) == len(top) and g != top for g in groups):
+            return None
+        both.append(top)
+    return [[a, b, group[tuple(m in ask["platform"] for m in range(k))]], both]
 
 
 def render(data):
@@ -150,15 +165,18 @@ def render(data):
 def _questions(data, answer):
     w, ms, ask = data["words"], data["measures"], data["ask"]
     platform = f"adopts exactly {listing(ms[m] for m in ask['platform'])} and rejects every other measure" if ask["platform"] else "rejects every measure"
-    q1 = (f"Question. (a) For how many stakeholders from the {data['districts'][ask['district']]} district does the record say that the stakeholder {w['sup']} {ms[ask['m1']]}? "
-          f"(b) For how many stakeholders in all does the record say that the stakeholder {w['sup']} {ms[ask['m1']]} and {w['opp']} {ms[ask['m2']]}? "
-          f"(c) How many stakeholders endorse the platform that {platform}?\n"
-          "For (a) and (b) count only positions stated outright.\n"
-          'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>, "c": <integer>}')
-    q2 = ("Question. (a) What is the largest number of stakeholders who endorse one and the same platform, over all possible platforms? "
-          f"(b) What is that largest number if the platform must adopt {ms[ask['must']]} and must reject {ms[ask['mustnot']]}?\n"
-          'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}')
-    return [{"q": q, "answer": a, "final": json.dumps(dict(zip("abc", a)))} for q, a in ((q1, answer[0]), (q2, answer[1]))]
+    numbers = "Give each answer as a list of stakeholder numbers (the numbers that start the lines above)"
+    q1 = (f"Question. (a) For which stakeholders from the {data['districts'][ask['district']]} district does the record say that the stakeholder {w['sup']} {ms[ask['m1']]}? "
+          f"(b) For which stakeholders, from any district, does the record say that the stakeholder {w['sup']} {ms[ask['m1']]} and {w['opp']} {ms[ask['m2']]}? "
+          f"(c) Which stakeholders endorse the platform that {platform}?\n"
+          "For (a) and (b) count only positions stated outright. " + numbers + ", or an empty list if there is nobody.\n"
+          'End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...], "c": [...]}')
+    q2 = ("Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? "
+          f"(b) Which stakeholders make up the largest such group if the platform must adopt {ms[ask['must']]} and must reject {ms[ask['mustnot']]}?\n"
+          "In each case exactly one group is the largest. " + numbers + ".\n"
+          'End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}')
+    whole = LEVELS[data["level"]].get("whole", False)
+    return [{"q": q, "answer": a, "whole": whole, "final": json.dumps(dict(zip("abc", a)))} for q, a in ((q1, answer[0]), (q2, answer[1]))]
 
 
 def make(seed, level):
@@ -167,6 +185,8 @@ def make(seed, level):
 
 
 def score(question, final):
-    """Fraction of the sub-answers that are exactly right."""
+    """Fraction of the sub-answers (lists of stakeholder numbers, in any order) that are exactly right; where the
+    level's row says `whole`, 1 only when all of them are."""
     o = obj(final)
-    return fraction(same_num(get(o, k), v) for k, v in zip("abc", question["answer"]))
+    units = [same(get(o, k), {"anyorder": v}) for k, v in zip("abc", question["answer"])]
+    return float(all(units)) if question["whole"] else fraction(units)

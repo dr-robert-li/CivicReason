@@ -35,18 +35,19 @@ Commitments of the 20 stakeholders (name, district, guild):
 ## Question 1
 
 ```
-Question. (a) For how many stakeholders from the Taemok district does the record say that the stakeholder backs the Sukre Franchise? (b) For how many stakeholders in all does the record say that the stakeholder backs the Sukre Franchise and objects to the Draesel Tariff? (c) How many stakeholders endorse the platform that adopts exactly the Draesel Tariff, the Zaevu Tithe and the Sukre Franchise and rejects every other measure?
-For (a) and (b) count only positions stated outright.
-End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>, "c": <integer>}
+Question. (a) For which stakeholders from the Taemok district does the record say that the stakeholder backs the Sukre Franchise? (b) For which stakeholders, from any district, does the record say that the stakeholder backs the Sukre Franchise and objects to the Draesel Tariff? (c) Which stakeholders endorse the platform that adopts exactly the Draesel Tariff, the Zaevu Tithe and the Sukre Franchise and rejects every other measure?
+For (a) and (b) count only positions stated outright. Give each answer as a list of stakeholder numbers (the numbers that start the lines above), or an empty list if there is nobody.
+End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...], "c": [...]}
 ```
 
-Computed answer: `FINAL: {"a": 2, "b": 0, "c": 8}`
+Computed answer: `FINAL: {"a": [3, 13], "b": [], "c": [3, 4, 5, 9, 10, 12, 13, 17]}`
 
 ## Question 2
 
 ```
-Question. (a) What is the largest number of stakeholders who endorse one and the same platform, over all possible platforms? (b) What is that largest number if the platform must adopt the Sukre Franchise and must reject the Zaevu Tithe?
-End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}
+Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest such group if the platform must adopt the Sukre Franchise and must reject the Zaevu Tithe?
+In each case exactly one group is the largest. Give each answer as a list of stakeholder numbers (the numbers that start the lines above).
+End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}
 ```
 
-Computed answer: `FINAL: {"a": 11, "b": 10}`
+Computed answer: `FINAL: {"a": [1, 3, 4, 5, 8, 9, 10, 11, 12, 14, 17], "b": [2, 4, 5, 8, 9, 10, 11, 15, 18, 20]}`

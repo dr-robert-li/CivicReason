@@ -12,13 +12,13 @@ from civicreason.common import build, get, num, obj, people, words
 # One row per level; a new level is a new row. size: n stakeholders. depth: dimensions and options (the package
 # space), limits per stakeholder, options joined in one limit (arity), share of limits with an "unless" exception,
 # share of stakeholders who are veto holders (sparing them comes first, which turns the count into a trade-off).
-# Size stops growing at 60: above that, levels get harder through interacting limits, not through more rows.
+# The two hardest levels are long as well as deep: 120 and 240 stakeholders.
 LEVELS = {
     1: dict(n=8, dims=4, options=3, limits=2, arity=1, unless=0.0, veto=0.0),
     2: dict(n=20, dims=4, options=3, limits=2, arity=2, unless=0.0, veto=0.0),
     3: dict(n=60, dims=5, options=3, limits=2, arity=2, unless=0.15, veto=0.0),
-    4: dict(n=60, dims=6, options=3, limits=3, arity=3, unless=0.3, veto=0.15),
-    5: dict(n=60, dims=8, options=3, limits=3, arity=3, unless=0.5, veto=0.25),
+    4: dict(n=120, dims=6, options=3, limits=3, arity=3, unless=0.3, veto=0.15),
+    5: dict(n=240, dims=8, options=3, limits=3, arity=3, unless=0.5, veto=0.25),
 }
 MAX_OPTIMAL_SHARE = 0.04  # a draw is not used when more than this share of all packages is optimal (a guess would score)
 _DIMS = ["bridge toll", "market hours", "grain reserve", "watch levy", "school tithe", "canal dredging", "militia term", "salt duty",

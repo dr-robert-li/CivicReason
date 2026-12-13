@@ -18,8 +18,8 @@ LEVELS = {
     1: dict(groups=6, district=3, packages=2, bands=1, allowance=False, grant=True, levy=False, adjust=False, taper=False, cap=False, marginal=False, contest=1),
     2: dict(groups=20, district=4, packages=3, bands=2, allowance=True, grant=True, levy=False, adjust=False, taper=False, cap=False, marginal=False, contest=1),
     3: dict(groups=60, district=5, packages=3, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=False, cap=False, marginal=False, contest=2),
-    4: dict(groups=60, district=5, packages=3, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=True, cap=False, marginal=True, contest=2),
-    5: dict(groups=60, district=5, packages=4, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=True, cap=True, marginal=True, contest=3),
+    4: dict(groups=120, district=5, packages=3, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=True, cap=False, marginal=True, contest=2),
+    5: dict(groups=240, district=5, packages=4, bands=3, allowance=True, grant=True, levy=True, adjust=True, taper=True, cap=True, marginal=True, contest=3),
 }
 STEP = 20  # every income, allowance and band edge is a multiple of this
 _TRADES = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds", "glassblowers", "carters", "potters", "salters"]

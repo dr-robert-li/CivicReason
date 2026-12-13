@@ -18,67 +18,127 @@ Each stakeholder has hard limits. A limit written as one code (such as B3) is br
 
 Some stakeholders are veto holders. A package that breaches fewer veto holders is always better, however many other stakeholders it breaches; between packages that breach equally many veto holders, the one that breaches fewer stakeholders in all is better.
 
-Hard limits of the 60 stakeholders (name, district):
-1. Paero Krigreitel (Heifoul) refuses: B1+D3; C1.
-2. Fikrael Maboger (Kropraerk, veto holder) refuses: F3 unless E2; D3+E3; C3+D3+E2 unless B1.
-3. Lapraem Vohaemind (Dubei) refuses: E2 unless B3; D3+E2; B1 unless C1.
-4. Lavir Daemupreisk (Dubei) refuses: B1+D1+F1; C1+E1+F1; E2.
-5. Kroskyrk Daezedeth (Heifoul) refuses: C3.
-6. Saerun Sathesti (Kropraerk) refuses: C1; D2+E2+F2; F2.
-7. Thibae Beitreidaex (Kropraerk) refuses: C1+D3+F1; A3+F3; B1.
-8. Brithork Butreizol (Trikel) refuses: E1 unless F1; A1+E2; B3+C1+F1.
-9. Paezou Broumurul (Dubei) refuses: C1+E3; A3+D2+E2 unless F3.
-10. Bubys Mavymaer (Trikel) refuses: C2+E3; C1+E3.
-11. Peilark Reithegeisk (Kropraerk) refuses: E3+F3.
-12. Thukuth Dagrylok (Dubei, veto holder) refuses: B1+F2; A3+F1; A1+C1 unless B3.
-13. Draeteirk Goskeiza (Dubei, veto holder) refuses: B3; A2+E2 unless C1; D3+F1.
-14. Fehisk Pryzozis (Trikel) refuses: A2+D3 unless C2; B3+D3.
-15. Zaesty Grygroufos (Kropraerk) refuses: B1+E3; A1+C3+E2.
-16. Sakaesk Krouzaepraesk (Trikel) refuses: F3.
-17. Stuhei Nekrezesk (Trikel, veto holder) refuses: C1+D3.
-18. Sykreind Bifadroun (Heifoul) refuses: F3; C3+D3; C1+D3+E3.
-19. Hihom Sihotes (Dubei) refuses: B1+C1.
-20. Proupre Graegrugo (Trikel) refuses: F1 unless E2; C1+D1+F2 unless B2.
-21. Ninae Breidafos (Trikel) refuses: B2; B3; D2+E3+F1 unless A3.
-22. Steidir Baebetouth (Kropraerk) refuses: E1.
-23. Zybim Hymyzael (Trikel) refuses: C3+E2+F3; C1.
-24. Bahyr Meipaepesk (Heifoul) refuses: A2+B1+D1; A1+B1+F2; F2.
-25. Vypask Rifameith (Kropraerk) refuses: A2.
-26. Gaebourk Baekreby (Kropraerk) refuses: B3 unless D3; E1; D3.
-27. Dokraek Skastaeren (Dubei) refuses: E2+F2; D2+E2+F1; B2+C2+E2.
-28. Zubis Bruthodroul (Trikel) refuses: E1+F3.
-29. Kelyk Draemoupos (Kropraerk) refuses: F2; A1+C1.
-30. Fugux Krekykrysk (Kropraerk) refuses: B1+C1; B1+C1+F2; B1+C3+E3.
-31. Mezyl Haebestound (Heifoul) refuses: A2+B2; B1+D1; B1+E2+F3.
-32. Haehix Triskaekou (Dubei) refuses: A2+D3.
-33. Krusturk Sazidrux (Trikel, veto holder) refuses: D3; B1+E3.
-34. Heipyn Dutraepraesk (Heifoul) refuses: B1+D1+F3; B2; C3+E2.
-35. Faedosk Graelekrem (Kropraerk) refuses: B3+C1+F1; A2+B1 unless E3; A2+C1+E2 unless F2.
-36. Gekrok Rabekrynd (Heifoul, veto holder) refuses: A3+B2+C3; C3+D2+E3; A2+F3.
-37. Voupreix Droupatym (Kropraerk) refuses: A3+C1; C1+D3+E2; B1.
-38. Grydruk Difouthyr (Heifoul) refuses: A2+D3; D3.
-39. Drutrym Vounyseir (Kropraerk) refuses: A2+D3; B1; A3+B1.
-40. Meipryx Gastokuk (Kropraerk) refuses: C2; A2+C2+E3; B1+D3.
-41. Laebrux Maekrykuth (Trikel) refuses: A2+F2 unless E2.
-42. Feibeis Fytuveim (Dubei) refuses: B1+D3+E1.
-43. Rehyn Nesekil (Trikel) refuses: A3+B1+C3; F3 unless D3; D1 unless A3.
-44. Hikous Kreidrouzun (Trikel) refuses: A2+D3+F3; B3+C1+E3 unless F2.
-45. Temeisk Thafyfei (Dubei) refuses: A3.
-46. Veiprith Peikoukex (Heifoul) refuses: C2 unless D2.
-47. Vyprex Laetimex (Kropraerk) refuses: B3+F2.
-48. Skethor Brabroverk (Dubei) refuses: E3+F1; C2.
-49. Pafom Zaepuzur (Trikel) refuses: F3; E2.
-50. Saekran Rutrepyth (Trikel) refuses: B2; B1+D3+F3 unless E3.
-51. Vipraek Deilopak (Kropraerk) refuses: A3+F1; A2.
-52. Petryk Sypygrath (Heifoul) refuses: B1; F1 unless D1; A1+D1+F2 unless B2.
-53. Zetrou Sagathyl (Kropraerk) refuses: A3+B3+F1 unless C3; B1.
-54. Moubei Gryzusteis (Heifoul) refuses: A1+B1; D3+F2; A3+C2+F1.
-55. Bregym Skyhyfeirk (Kropraerk) refuses: C1+E2.
-56. Bugru Rymoudeik (Heifoul) refuses: C1 unless B2; E3; F3.
-57. Rakil Likaetin (Kropraerk) refuses: A1+C3 unless B2.
-58. Skakae Skeitimoun (Kropraerk) refuses: D3+F1 unless A2; E3 unless F1; A3+B1+F1.
-59. Skeizind Lastosein (Dubei) refuses: A3.
-60. Drubrin Gupastyk (Dubei) refuses: A1+F3; C1+D2+F1; E1+F1 unless B2.
+Hard limits of the 120 stakeholders (name, district):
+1. Sakrael Krigreitel (Kropraerk) refuses: C1+D3+E2; B1+C3+F3 unless D2; A2+D3.
+2. Rutrask Maboger (Trikel) refuses: C1+D3+E2; A3+D3+E3; B3.
+3. Kosam Vohaemind (Heifoul) refuses: F3.
+4. Pouthim Daemupreisk (Kropraerk) refuses: C1+E2+F3; B1+D3; B1+E1+F1.
+5. Kragrand Daezedeth (Kropraerk) refuses: D3+F1; B2 unless C3.
+6. Gugrin Sathesti (Kropraerk, veto holder) refuses: A1+E2+F3; A2+F1 unless C3.
+7. Kredek Beitreidaex (Kropraerk) refuses: A3+D3+F3; D3+E1 unless C3.
+8. Thoupryrk Butreizol (Dubei) refuses: C3 unless D3; B1+D3+F3.
+9. Thipeirk Broumurul (Heifoul) refuses: C2 unless D2.
+10. Grepryn Mavymaer (Kropraerk) refuses: B3+F2.
+11. Grougraex Reithegeisk (Dubei) refuses: E3+F1; C2.
+12. Zypry Dagrylok (Trikel) refuses: F3; E2.
+13. Nedreix Goskeiza (Trikel) refuses: B2; B1+D3+F3 unless E3.
+14. Skokol Pryzozis (Kropraerk) refuses: A3+F1; A2.
+15. Skadrys Grygroufos (Heifoul) refuses: B1; F1 unless D1; A1+D1+F2 unless B2.
+16. Tupryk Krouzaepraesk (Kropraerk) refuses: A3+B3+F1 unless C3; B1.
+17. Roustath Nekrezesk (Heifoul) refuses: A1+B1; D3+F2; A3+C2+F1.
+18. Kaevyx Bifadroun (Kropraerk) refuses: C1+E2.
+19. Leiprork Sihotes (Heifoul) refuses: C1 unless B2; E3; F3.
+20. Foumyx Graegrugo (Kropraerk) refuses: A1+C3 unless B2.
+21. Graesko Breidafos (Kropraerk) refuses: D3+F1 unless A2; E3 unless F1; A3+B1+F1.
+22. Razei Baebetouth (Dubei) refuses: A3.
+23. Feky Hymyzael (Dubei) refuses: A1+F3; C1+D2+F1; E1+F1 unless B2.
+24. Pyfos Meipaepesk (Kropraerk) refuses: F1 unless E3; D3+E3 unless C1.
+25. Krili Rifameith (Trikel) refuses: F1 unless B2.
+26. Stageth Baekreby (Dubei, veto holder) refuses: B1 unless D1; A2+D3 unless B2; D3 unless A3.
+27. Gibrin Skastaeren (Dubei) refuses: C3+E3+F3; D3+E3+F1 unless C1; A2+B1+D3.
+28. Bousuk Bruthodroul (Trikel) refuses: D3 unless A1; F3; C3.
+29. Sebi Draemoupos (Dubei) refuses: D2; F3.
+30. Seiprosk Krekykrysk (Kropraerk) refuses: B1; B2+C2; A2+B1+C1.
+31. Thahaes Haebestound (Kropraerk) refuses: F3; A3+B3 unless C1.
+32. Gaezi Triskaekou (Kropraerk) refuses: D1+F2; B2+C1 unless A3; A3+C2+F1.
+33. Hyseim Sazidrux (Dubei) refuses: A2+D3+F1; E2 unless D2.
+34. Broupreis Dutraepraesk (Trikel, veto holder) refuses: D2+E3; B1+D3+E2.
+35. Rykron Graelekrem (Heifoul) refuses: E2.
+36. Leiskesk Rabekrynd (Trikel, veto holder) refuses: E2+F2; D3.
+37. Prukourk Droupatym (Heifoul) refuses: A1+F3 unless B1; A1 unless E1; A1+D3+F1.
+38. Tripri Difouthyr (Heifoul) refuses: F3.
+39. Skaezyl Vounyseir (Heifoul) refuses: F1 unless A1.
+40. Vybreir Gastokuk (Kropraerk) refuses: A3+C1+F3 unless E1; D3+E2 unless C1; A2+B1+F1 unless C3.
+41. Groutrei Maekrykuth (Kropraerk) refuses: C2 unless F1.
+42. Grathirk Fytuveim (Heifoul) refuses: D3+E3.
+43. Braethun Nesekil (Trikel) refuses: B1+C1.
+44. Rytrynd Kreidrouzun (Heifoul) refuses: C3; B1+F1; B1+C1.
+45. Zaefysk Thafyfei (Heifoul) refuses: B1; D1 unless E3.
+46. Teini Peikoukex (Dubei, veto holder) refuses: A2+B1+F3.
+47. Muror Laetimex (Trikel) refuses: D3; D1+E3 unless A2; B1+D1.
+48. Stugu Brabroverk (Trikel) refuses: C1; E3 unless C2; E3 unless A1.
+49. Kraega Zaepuzur (Trikel) refuses: D2 unless C1.
+50. Neikrund Rutrepyth (Heifoul) refuses: D1+E2+F3 unless B1; B2+D1 unless F2; A2 unless F1.
+51. Steiprul Deilopak (Trikel, veto holder) refuses: B3+C2 unless E1.
+52. Guzom Sypygrath (Dubei) refuses: D3+F1; A2+C2+F3 unless B3.
+53. Vaeskeim Sagathyl (Kropraerk, veto holder) refuses: B1; B1+D3+F1; A1+E3.
+54. Groubisk Gryzusteis (Trikel) refuses: A1+C1; A3.
+55. Goubosk Skyhyfeirk (Heifoul) refuses: A1+B3+F3.
+56. Bryskaes Rymoudeik (Dubei) refuses: A3; B1.
+57. Nyskind Likaetin (Kropraerk) refuses: A2+C1+E1.
+58. Bistaek Skeitimoun (Dubei) refuses: B1+D2+E2; A3+E2 unless B2; B3+E1+F1.
+59. Kogram Lastosein (Kropraerk) refuses: C2.
+60. Graemyr Gupastyk (Trikel) refuses: B3 unless E1; C1+D3 unless A1.
+61. Brytruth Paerogel (Trikel) refuses: B1; B1+E3+F3.
+62. Noubraerk Kraekobaem (Heifoul, veto holder) refuses: C1; B3+D3+E3 unless C3; C2+E2.
+63. Tinix Lavirosk (Kropraerk) refuses: B1+C1+D3; F1.
+64. Stutrouk Sytytrun (Heifoul) refuses: C3+D3+E1; B1+C1+D3; B1+D3+F3.
+65. Litar Thibaefeirk (Kropraerk) refuses: A2; E1.
+66. Brousith Kostuteith (Dubei) refuses: B1+D1.
+67. Stibol Gaprubys (Kropraerk) refuses: F1; C1+D3+F1; A1+D3 unless F1.
+68. Nydraer Peilatrul (Dubei, veto holder) refuses: A2+C1+D1; C3 unless E3.
+69. Daebroun Thudroutaek (Kropraerk, veto holder) refuses: E2+F2.
+70. Madar Trefiheis (Dubei) refuses: A3+B1 unless E3.
+71. Thaetox Stybybis (Dubei) refuses: A1+B1 unless D3; C1.
+72. Kramak Skuheifyr (Trikel) refuses: B1+D3; A1+E1 unless B1; F1.
+73. Sikreth Kreiprikim (Kropraerk) refuses: D1+E3; F3; B3+E3.
+74. Skolaex Moupredul (Kropraerk) refuses: A2+C1+E3; E3+F3 unless D3.
+75. Losturk Naefeidir (Dubei) refuses: C3+E2+F3; E2+F3 unless A3.
+76. Dreidreind Zybima (Dubei) refuses: A1+C1+D3; D2+F3; B1+D3+E1.
+77. Krouvaen Hyraesu (Heifoul) refuses: D3+E3; A2+B2+E3.
+78. Staegond Skekraebourk (Dubei) refuses: A1+B3 unless F1.
+79. Gretrox Dokraebreix (Heifoul) refuses: B2+E2 unless C1.
+80. Drybru Pahaekex (Dubei) refuses: A2+C1+F1; D3.
+81. Brebaesk Lybrenen (Trikel) refuses: A2+C1 unless B3.
+82. Thaveirk Mezykis (Trikel) refuses: B1+D2+F3 unless C2; A3+C1+D3.
+83. Traethum Hikrusturk (Dubei) refuses: D3+E3.
+84. Skeitrys Heipynesk (Dubei) refuses: B1+F1; C3; E2 unless B2.
+85. Zererk Tamefok (Trikel) refuses: A1+F1 unless B1; B1+D3+F1.
+86. Proukind Voupreigryth (Heifoul) refuses: C1; B1+C3+D1 unless E1; C1 unless E1.
+87. Voral Pruzouprurk (Heifoul) refuses: D3 unless B3; C1+E3 unless A1.
+88. Keikryr Romeipryx (Trikel) refuses: A1 unless C3; A3+B2+F1.
+89. Tridoth Laebrufei (Trikel) refuses: D3.
+90. Greiskul Braerehyn (Trikel) refuses: B1; F3 unless C3.
+91. Graeskaer Hikouvaerk (Heifoul) refuses: A3; F3; C1+E2 unless A1.
+92. Zonei Tremeithaek (Heifoul, veto holder) refuses: F3.
+93. Haepryl Pridraekryx (Dubei) refuses: B1; A3+D3+E3 unless C3; A1+E1 unless D1.
+94. Zefein Preskethor (Heifoul) refuses: C1; B1+C1+E2.
+95. Skougrom Pafolys (Dubei) refuses: C3+D1; D3; B1+C1+F3 unless D1.
+96. Taebrik Krapaehaek (Kropraerk) refuses: B1 unless D1; C2+E2; A2+F3.
+97. Trubrak Petrybrei (Trikel) refuses: C1+D1+E3 unless F2; A3; B1+D2.
+98. Gaesyl Troubodrak (Heifoul, veto holder) refuses: C1+E3+F1; B1+D1+E3; B1.
+99. Drabrae Geitregym (Heifoul) refuses: B1+C1 unless E2; B1.
+100. Bryvoum Bugruby (Kropraerk) refuses: B1; E3.
+101. Preipae Kikakae (Heifoul) refuses: A3+B2.
+102. Groskeim Skeizikroun (Heifoul) refuses: A2+C1+E3; B3+F1.
+103. Kygix Brineisael (Dubei) refuses: A3+E3 unless C2; C1; A2.
+104. Myvyth Heibaedyr (Trikel, veto holder) refuses: C1+E1 unless F3.
+105. Rovoth Rupaprosk (Dubei) refuses: A2+E3 unless B2.
+106. Seithork Treprutouk (Kropraerk) refuses: C1 unless D1; E3.
+107. Kulek Pousteiry (Heifoul) refuses: C1+E2+F1; A1+E2 unless C3.
+108. Pathaer Drylivask (Heifoul) refuses: B1+C3; E3.
+109. Katir Grohoumour (Kropraerk) refuses: B1+E3+F2; B1+C1+F1.
+110. Presuth Dohoutaend (Heifoul) refuses: E2; A2+C1.
+111. Skofou Vokamil (Dubei) refuses: A3+F3; C1+D3+E3; A1.
+112. Baepris Lofakeith (Trikel) refuses: D3 unless C2.
+113. Styskisk Maebybith (Heifoul) refuses: C2+D1+F1.
+114. Geithol Thouskytand (Trikel) refuses: D3 unless E1; A2; C3.
+115. Trukrynd Sisedrux (Trikel, veto holder) refuses: E3+F2 unless D3; A2+D3+F2; D1 unless B1.
+116. Steinu Tredaenim (Kropraerk) refuses: E3; C1+F3; D3+E3+F3.
+117. Kraeskei Paeskunork (Trikel) refuses: A2 unless C1; B1+F1.
+118. Traveirk Gygrastaek (Dubei) refuses: C1+F1.
+119. Prudouk Kudrouthirk (Kropraerk) refuses: D3+E2; B1+D3+F1 unless E1.
+120. Nakre Graemoumaes (Trikel) refuses: A3+C2.
 ```
 
 ## Question 1
@@ -88,13 +148,13 @@ Question. Choose the best package. If several packages are equally good, any one
 End with a last line in exactly this form: FINAL: {"A": <option number>, "B": <option number>, "C": <option number>, "D": <option number>, "E": <option number>, "F": <option number>}
 ```
 
-Computed answer: `FINAL: {"A": 1, "B": 2, "C": 3, "D": 2, "E": 1, "F": 1}`
+Computed answer: `FINAL: {"A": 1, "B": 2, "C": 2, "D": 2, "E": 1, "F": 2}`
 
 ## Question 2
 
 ```
-Question. Suppose every stakeholder from the Heifoul district leaves the talks, so their limits no longer count. Choose the best package for the stakeholders who remain. If several packages are equally good, any one of them is a full answer.
+Question. Suppose every stakeholder from the Kropraerk district leaves the talks, so their limits no longer count. Choose the best package for the stakeholders who remain. If several packages are equally good, any one of them is a full answer.
 End with a last line in exactly this form: FINAL: {"A": <option number>, "B": <option number>, "C": <option number>, "D": <option number>, "E": <option number>, "F": <option number>}
 ```
 
-Computed answer: `FINAL: {"A": 1, "B": 2, "C": 3, "D": 2, "E": 3, "F": 1}`
+Computed answer: `FINAL: {"A": 1, "B": 2, "C": 2, "D": 2, "E": 1, "F": 2}`

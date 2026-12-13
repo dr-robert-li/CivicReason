@@ -20,30 +20,34 @@ Commitments of the 6 stakeholders (name, district, guild):
 
 ```
 A scribe of the chamber has summarised the commitments in the numbered statements below.
-1. Skeiskeis Dumyzouk supports the Haekuk Reserve.
-2. Lothel Thoukreiprith supports the Doukror Reserve.
-3. Breraex Sulybound opposes the Dousath Tithe.
-4. Bygath Futroutro opposes the Haekuk Reserve.
-5. Breraex Sulybound supports the Doukror Reserve.
-6. Lothel Thoukreiprith opposes the Haekuk Reserve.
+1. Breraex Sulybound opposes the Haekuk Reserve.
+2. Rufesk Theibroha opposes the Doukror Reserve.
+3. Breraex Sulybound supports the Haekuk Reserve.
+4. Breraex Sulybound opposes the Dousath Tithe.
+5. Lothel Thoukreiprith opposes the Haekuk Reserve.
+6. Bygath Futroutro supports the Haekuk Reserve.
+7. Bygath Futroutro supports the Dousath Tithe.
+8. Kreta Deibroboun opposes the Doukror Reserve.
 Question. List the numbers of all statements that the commitments do not support. A statement is supported only if it is true of the commitments exactly as recorded: a stakeholder supports or opposes only the measures the record says so for, and "accepts X only if Y" is neither support for X nor a position on Y.
 End with a last line in exactly this form: FINAL: [<statement number>, ...]
 ```
 
-Computed answer: `FINAL: [2, 5]`
+Computed answer: `FINAL: [3, 6]`
 
 ## Question 2
 
 ```
 A scribe of the chamber has summarised the commitments in the numbered statements below.
-1. Skeiskeis Dumyzouk supports the Dousath Tithe.
-2. Breraex Sulybound opposes the Dousath Tithe.
-3. Breraex Sulybound opposes the Haekuk Reserve.
-4. Lothel Thoukreiprith opposes the Haekuk Reserve.
-5. Lothel Thoukreiprith supports the Dousath Tithe.
-6. Skeiskeis Dumyzouk supports the Haekuk Reserve.
+1. Lothel Thoukreiprith opposes the Doukror Reserve.
+2. Skeiskeis Dumyzouk supports the Haekuk Reserve.
+3. Lothel Thoukreiprith supports the Doukror Reserve.
+4. Kreta Deibroboun opposes the Haekuk Reserve.
+5. Bygath Futroutro opposes the Haekuk Reserve.
+6. Breraex Sulybound opposes the Dousath Tithe.
+7. Skeiskeis Dumyzouk opposes the Haekuk Reserve.
+8. Bygath Futroutro supports the Dousath Tithe.
 Question. List the numbers of all statements that the commitments do not support. A statement is supported only if it is true of the commitments exactly as recorded: a stakeholder supports or opposes only the measures the record says so for, and "accepts X only if Y" is neither support for X nor a position on Y.
 End with a last line in exactly this form: FINAL: [<statement number>, ...]
 ```
 
-Computed answer: `FINAL: [1, 5]`
+Computed answer: `FINAL: [3, 4, 7]`

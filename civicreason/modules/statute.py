@@ -11,8 +11,9 @@ from civicreason.common import build, fraction, get, listing, obj, people, plain
 
 # One row per level; a new level is a new row. size: fee clauses and cases. depth: tests joined in one clause,
 # surcharge clauses, halving clauses, an exemption, defined terms built from other terms, a cap on surcharges.
+# whole: the item counts only when every sub-answer is right (level 1, where a case's fee is one of six printed amounts).
 LEVELS = {
-    1: dict(fees=5, tests=1, adds=0, halves=0, exempt=False, terms=0, cap=False, cases=4),
+    1: dict(fees=5, tests=1, adds=0, halves=0, exempt=False, terms=0, cap=False, cases=4, whole=True),
     2: dict(fees=7, tests=2, adds=1, halves=0, exempt=False, terms=0, cap=False, cases=6),
     3: dict(fees=9, tests=2, adds=2, halves=0, exempt=True, terms=1, cap=False, cases=8),
     4: dict(fees=12, tests=3, adds=3, halves=1, exempt=True, terms=1, cap=True, cases=10),
@@ -289,10 +290,11 @@ def make(seed, level):
           f"{len(fees)} listed cases then add up to?\n"
           'End with a last line in exactly this form: FINAL: {"conflict": [<clause number>, <clause number>], "total_without": <amount>}')
     return {"text": render(data), "rejected": rejected, "data": data,
-            "questions": [{"q": q, "answer": a, "final": json.dumps(plain(a))} for q, a in ((q1, a1), (q2, a2))]}
+            "questions": [{"q": q, "answer": a, "whole": LEVELS[level].get("whole", False), "final": json.dumps(plain(a))} for q, a in ((q1, a1), (q2, a2))]}
 
 
 def score(question, final):
-    """Fraction of the cases (or of the two sub-answers) that are exactly right."""
+    """Fraction of the cases (or of the two sub-answers) that are exactly right; where the level's row says `whole`, 1 only when all are."""
     o = obj(final)
-    return fraction(same(get(o, key), want) for key, want in question["answer"].items())
+    units = [same(get(o, key), want) for key, want in question["answer"].items()]
+    return float(all(units)) if question["whole"] else fraction(units)

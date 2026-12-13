@@ -9,84 +9,145 @@ The Convocation of Skaedugrou is weighing 7 measures: the Gyzeix Reserve, the Bu
 
 A platform adopts some of the measures and rejects all the others. A stakeholder endorses a platform when it adopts every measure the stakeholder wants and rejects every measure the stakeholder objects to, and breaks none of the stakeholder's conditions. A condition on a measure X is broken only by a platform that adopts X while something the condition requires does not hold; a condition is not support for X. Measures a stakeholder does not mention do not affect that stakeholder.
 
-Commitments of the 60 stakeholders (name, district, guild):
-1. Drututh Hysyvyl (Drouhen, carters): wants the Brounork Bond; objects to the Bukrys Levy and the Pyvek Ordinance.
-2. Peipraes Nynidend (Drouhen, carters): objects to the Thiskund Reserve and the Pyvek Ordinance.
-3. Kodeil Tratymaen (Stetath, tanners): wants the Stotul Ordinance and the Steigrend Reserve; objects to the Gyzeix Reserve and the Brounork Bond.
-4. Hyskirk Gryhykom (Fudrin, masons): wants the Thiskund Reserve and the Pyvek Ordinance; can live with the Stotul Ordinance provided the Gyzeix Reserve is rejected.
-5. Nytoux Hulitheir (Fudrin, tanners): wants the Gyzeix Reserve, the Bukrys Levy and the Brounork Bond.
-6. Prygrae Krypunom (Drouhen, carters): objects to the Steigrend Reserve; can live with the Bukrys Levy provided the Gyzeix Reserve is rejected.
-7. Stizik Haheihysk (Drouhen, tanners): wants the Bukrys Levy and the Steigrend Reserve.
-8. Kybun Gugeivix (Goustam, ferrymen): objects to the Bukrys Levy, the Stotul Ordinance, the Pyvek Ordinance and the Steigrend Reserve.
-9. Sagris Peidreifurk (Stetath, carters): wants the Gyzeix Reserve; can live with the Brounork Bond provided the Thiskund Reserve is adopted.
-10. Girus Traetruhun (Fudrin, carters): wants the Brounork Bond; objects to the Stotul Ordinance.
-11. Kebeis Nekouthoul (Krogei, ferrymen): wants the Stotul Ordinance and the Brounork Bond; can live with the Thiskund Reserve provided the Pyvek Ordinance is adopted and the Brounork Bond is adopted.
-12. Houstoun Kouvygroul (Goustam, tanners): wants the Stotul Ordinance, the Pyvek Ordinance and the Steigrend Reserve; objects to the Bukrys Levy; can live with the Brounork Bond provided the Bukrys Levy is rejected and the Steigrend Reserve is adopted.
-13. Seitrol Moufizae (Goustam, masons): wants the Gyzeix Reserve and the Steigrend Reserve; can live with the Pyvek Ordinance provided the Stotul Ordinance is adopted.
-14. Pougreix Zetraeskym (Goustam, carters): objects to the Stotul Ordinance; can live with the Thiskund Reserve provided the Gyzeix Reserve is rejected and the Steigrend Reserve is adopted; can live with the Brounork Bond provided the Steigrend Reserve is adopted.
-15. Kokrei Kroteidri (Drouhen, tanners): wants the Thiskund Reserve; objects to the Brounork Bond; can live with the Pyvek Ordinance provided the Thiskund Reserve is adopted and the Brounork Bond is rejected.
-16. Seidrousk Kaetaebyk (Goustam, masons): wants the Thiskund Reserve; objects to the Stotul Ordinance; can live with the Gyzeix Reserve provided the Pyvek Ordinance is adopted; can live with the Brounork Bond provided the Gyzeix Reserve is adopted.
-17. Rosten Maemousteix (Stetath, carters): objects to the Gyzeix Reserve and the Bukrys Levy; can live with the Thiskund Reserve provided the Steigrend Reserve is rejected; can live with the Brounork Bond provided the Gyzeix Reserve is rejected and the Bukrys Levy is rejected.
-18. Boprael Brokrafei (Krogei, ferrymen): objects to the Brounork Bond; can live with the Gyzeix Reserve provided the Thiskund Reserve is adopted.
-19. Dougraer Pothethan (Krogei, carters): wants the Pyvek Ordinance.
-20. Grebae Geigogresk (Stetath, carters): wants the Brounork Bond; objects to the Stotul Ordinance and the Pyvek Ordinance; can live with the Gyzeix Reserve provided the Brounork Bond is adopted.
-21. Doudrux Skepiraem (Goustam, masons): wants the Gyzeix Reserve; objects to the Stotul Ordinance; can live with the Steigrend Reserve provided the Thiskund Reserve is rejected.
-22. Braethy Keivanom (Goustam, tanners): wants the Thiskund Reserve and the Steigrend Reserve; objects to the Stotul Ordinance and the Brounork Bond; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted.
-23. Groukas Treifaegris (Drouhen, ferrymen): wants the Steigrend Reserve; objects to the Gyzeix Reserve.
-24. Bropren Piratraek (Stetath, masons): wants the Steigrend Reserve; objects to the Gyzeix Reserve and the Stotul Ordinance; can live with the Thiskund Reserve provided the Gyzeix Reserve is rejected and the Bukrys Levy is rejected.
-25. Dype Veifepoth (Stetath, masons): wants the Steigrend Reserve; objects to the Bukrys Levy, the Thiskund Reserve and the Brounork Bond.
-26. Fatak Seimaetun (Krogei, masons): wants the Gyzeix Reserve and the Steigrend Reserve; objects to the Thiskund Reserve and the Brounork Bond.
-27. Proumond Groutruta (Fudrin, tanners): wants the Stotul Ordinance; can live with the Gyzeix Reserve provided the Thiskund Reserve is adopted.
-28. Droudraen Treiseigrix (Krogei, ferrymen): wants the Gyzeix Reserve and the Brounork Bond; objects to the Pyvek Ordinance.
-29. Rakork Kribrubroul (Fudrin, masons): wants the Gyzeix Reserve, the Bukrys Levy, the Stotul Ordinance and the Brounork Bond.
-30. Ketaek Subrydrysk (Krogei, tanners): wants the Brounork Bond; objects to the Gyzeix Reserve and the Bukrys Levy.
-31. Krynur Meirafes (Stetath, ferrymen): wants the Gyzeix Reserve and the Thiskund Reserve.
-32. Graethaend Braemouneind (Drouhen, carters): wants the Gyzeix Reserve; objects to the Bukrys Levy; can live with the Pyvek Ordinance provided the Gyzeix Reserve is adopted and the Brounork Bond is adopted.
-33. Pougryrk Stasouheik (Fudrin, carters): wants the Pyvek Ordinance; can live with the Brounork Bond provided the Gyzeix Reserve is adopted and the Stotul Ordinance is adopted; can live with the Bukrys Levy provided the Thiskund Reserve is rejected.
-34. Kokruth Skorythoux (Fudrin, carters): wants the Thiskund Reserve; objects to the Gyzeix Reserve, the Bukrys Levy and the Pyvek Ordinance.
-35. Zaeprei Sasihaem (Fudrin, ferrymen): wants the Stotul Ordinance and the Pyvek Ordinance; can live with the Steigrend Reserve provided the Bukrys Levy is adopted.
-36. Gaetark Breikripraex (Fudrin, tanners): wants the Gyzeix Reserve, the Thiskund Reserve and the Stotul Ordinance; can live with the Pyvek Ordinance provided the Gyzeix Reserve is adopted; can live with the Steigrend Reserve provided the Stotul Ordinance is adopted.
-37. Douskyn Bakreifouk (Stetath, masons): objects to the Pyvek Ordinance; can live with the Steigrend Reserve provided the Thiskund Reserve is rejected; can live with the Thiskund Reserve provided the Bukrys Levy is adopted and the Steigrend Reserve is rejected.
-38. Geiprou Kreipoteirk (Drouhen, carters): objects to the Thiskund Reserve; can live with the Bukrys Levy provided the Gyzeix Reserve is rejected and the Pyvek Ordinance is rejected; can live with the Stotul Ordinance provided the Bukrys Levy is adopted and the Pyvek Ordinance is adopted.
-39. Putryl Sestudroul (Goustam, ferrymen): objects to the Steigrend Reserve.
-40. Droni Kraedraemund (Goustam, tanners): wants the Thiskund Reserve and the Steigrend Reserve; objects to the Brounork Bond; can live with the Stotul Ordinance provided the Gyzeix Reserve is adopted and the Bukrys Levy is adopted; can live with the Gyzeix Reserve provided the Stotul Ordinance is adopted.
-41. Brokreix Propohyth (Goustam, tanners): wants the Bukrys Levy and the Stotul Ordinance; objects to the Thiskund Reserve and the Brounork Bond; can live with the Pyvek Ordinance provided the Thiskund Reserve is rejected and the Brounork Bond is rejected; can live with the Steigrend Reserve provided the Pyvek Ordinance is rejected and the Brounork Bond is rejected.
-42. Neityk Dretonynd (Fudrin, masons): wants the Thiskund Reserve; can live with the Bukrys Levy provided the Stotul Ordinance is adopted; can live with the Brounork Bond provided the Gyzeix Reserve is adopted and the Stotul Ordinance is rejected.
-43. Praevem Brupeivund (Goustam, tanners): wants the Thiskund Reserve and the Brounork Bond; can live with the Pyvek Ordinance provided the Stotul Ordinance is adopted.
-44. Teze Mafekaesk (Drouhen, ferrymen): objects to the Pyvek Ordinance; can live with the Brounork Bond provided the Stotul Ordinance is adopted and the Pyvek Ordinance is rejected.
-45. Nuheik Mutrustul (Krogei, carters): wants the Gyzeix Reserve and the Thiskund Reserve; can live with the Bukrys Levy provided the Gyzeix Reserve is adopted.
-46. Grobrousk Geihoskim (Fudrin, masons): wants the Bukrys Levy and the Brounork Bond; objects to the Gyzeix Reserve.
-47. Kiteix Sunabrak (Goustam, carters): objects to the Gyzeix Reserve, the Stotul Ordinance and the Pyvek Ordinance; can live with the Bukrys Levy provided the Stotul Ordinance is rejected and the Pyvek Ordinance is rejected.
-48. Krote Faehougaem (Drouhen, masons): wants the Thiskund Reserve and the Stotul Ordinance; objects to the Steigrend Reserve; can live with the Pyvek Ordinance provided the Brounork Bond is adopted; can live with the Brounork Bond provided the Gyzeix Reserve is adopted and the Steigrend Reserve is rejected.
-49. Seker Nogreibe (Krogei, ferrymen): wants the Thiskund Reserve, the Stotul Ordinance, the Steigrend Reserve and the Brounork Bond.
-50. Lufos Thydraepraek (Fudrin, tanners): wants the Thiskund Reserve and the Brounork Bond; objects to the Stotul Ordinance; can live with the Bukrys Levy provided the Brounork Bond is adopted; can live with the Gyzeix Reserve provided the Stotul Ordinance is rejected and the Pyvek Ordinance is rejected.
-51. Zusysk Hipydoul (Goustam, carters): wants the Pyvek Ordinance; can live with the Stotul Ordinance provided the Thiskund Reserve is adopted and the Steigrend Reserve is adopted; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted and the Brounork Bond is rejected.
-52. Proubrol Deibyvyn (Goustam, carters): wants the Gyzeix Reserve, the Bukrys Levy and the Stotul Ordinance.
-53. Saedon Fesketreix (Goustam, tanners): wants the Gyzeix Reserve.
-54. Heithum Peirourae (Goustam, ferrymen): wants the Thiskund Reserve; objects to the Gyzeix Reserve and the Stotul Ordinance; can live with the Steigrend Reserve provided the Brounork Bond is adopted.
-55. Fulask Ryvasynd (Krogei, carters): wants the Thiskund Reserve and the Steigrend Reserve; can live with the Stotul Ordinance provided the Pyvek Ordinance is adopted.
-56. Skouzeix Saraegu (Drouhen, ferrymen): wants the Thiskund Reserve and the Stotul Ordinance; objects to the Brounork Bond; can live with the Bukrys Levy provided the Thiskund Reserve is adopted; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted and the Stotul Ordinance is adopted.
-57. Foudraek Mostasik (Stetath, masons): wants the Gyzeix Reserve, the Bukrys Levy, the Pyvek Ordinance and the Brounork Bond.
-58. Prourok Saeridrou (Stetath, masons): wants the Thiskund Reserve and the Stotul Ordinance; objects to the Bukrys Levy and the Steigrend Reserve; can live with the Gyzeix Reserve provided the Thiskund Reserve is adopted and the Steigrend Reserve is rejected.
-59. Redrou Thoutrouthux (Drouhen, ferrymen): wants the Gyzeix Reserve, the Stotul Ordinance, the Pyvek Ordinance and the Steigrend Reserve; can live with the Thiskund Reserve provided the Steigrend Reserve is adopted; can live with the Brounork Bond provided the Steigrend Reserve is adopted.
-60. Kryvynd Drizydym (Drouhen, ferrymen): wants the Gyzeix Reserve; objects to the Stotul Ordinance, the Pyvek Ordinance and the Steigrend Reserve.
+Commitments of the 120 stakeholders (name, district, guild):
+1. Drybar Hysyvyl (Fudrin, tanners): wants the Thiskund Reserve and the Steigrend Reserve; objects to the Gyzeix Reserve; can live with the Brounork Bond provided the Steigrend Reserve is adopted.
+2. Moufork Nynidend (Goustam, tanners): wants the Bukrys Levy and the Stotul Ordinance; objects to the Gyzeix Reserve and the Thiskund Reserve; can live with the Brounork Bond provided the Thiskund Reserve is rejected and the Steigrend Reserve is adopted; can live with the Steigrend Reserve provided the Pyvek Ordinance is rejected and the Brounork Bond is rejected.
+3. Raezaerk Tratymaen (Stetath, masons): wants the Bukrys Levy; can live with the Pyvek Ordinance provided the Thiskund Reserve is adopted; can live with the Brounork Bond provided the Gyzeix Reserve is adopted and the Stotul Ordinance is rejected.
+4. Traprum Gryhykom (Goustam, tanners): wants the Thiskund Reserve and the Brounork Bond; can live with the Pyvek Ordinance provided the Stotul Ordinance is adopted.
+5. Subrath Hulitheir (Drouhen, ferrymen): objects to the Pyvek Ordinance; can live with the Brounork Bond provided the Stotul Ordinance is adopted and the Pyvek Ordinance is rejected.
+6. Gabroul Krypunom (Krogei, carters): wants the Gyzeix Reserve and the Thiskund Reserve; can live with the Bukrys Levy provided the Gyzeix Reserve is adopted.
+7. Noland Haheihysk (Fudrin, masons): wants the Bukrys Levy and the Brounork Bond; objects to the Gyzeix Reserve.
+8. Syto Gugeivix (Goustam, carters): objects to the Gyzeix Reserve, the Stotul Ordinance and the Pyvek Ordinance; can live with the Bukrys Levy provided the Stotul Ordinance is rejected and the Pyvek Ordinance is rejected.
+9. Demerk Peidreifurk (Drouhen, masons): wants the Thiskund Reserve and the Stotul Ordinance; objects to the Steigrend Reserve; can live with the Pyvek Ordinance provided the Brounork Bond is adopted; can live with the Brounork Bond provided the Gyzeix Reserve is adopted and the Steigrend Reserve is rejected.
+10. Kadrith Traetruhun (Krogei, ferrymen): wants the Thiskund Reserve, the Stotul Ordinance, the Steigrend Reserve and the Brounork Bond.
+11. Reveim Nekouthoul (Fudrin, tanners): wants the Thiskund Reserve and the Brounork Bond; objects to the Stotul Ordinance; can live with the Bukrys Levy provided the Brounork Bond is adopted; can live with the Gyzeix Reserve provided the Stotul Ordinance is rejected and the Pyvek Ordinance is rejected.
+12. Luseis Kouvygroul (Goustam, carters): wants the Pyvek Ordinance; can live with the Stotul Ordinance provided the Thiskund Reserve is adopted and the Steigrend Reserve is adopted; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted and the Brounork Bond is rejected.
+13. Treiprae Moufizae (Goustam, carters): wants the Gyzeix Reserve, the Bukrys Levy and the Stotul Ordinance.
+14. Rapex Zetraeskym (Goustam, tanners): wants the Gyzeix Reserve.
+15. Sumeirk Kroteidri (Goustam, ferrymen): wants the Thiskund Reserve; objects to the Gyzeix Reserve and the Stotul Ordinance; can live with the Steigrend Reserve provided the Brounork Bond is adopted.
+16. Fyvund Kaetaebyk (Krogei, carters): wants the Thiskund Reserve and the Steigrend Reserve; can live with the Stotul Ordinance provided the Pyvek Ordinance is adopted.
+17. Raekon Maemousteix (Drouhen, ferrymen): wants the Thiskund Reserve and the Stotul Ordinance; objects to the Brounork Bond; can live with the Bukrys Levy provided the Thiskund Reserve is adopted; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted and the Stotul Ordinance is adopted.
+18. Brisynd Brokrafei (Stetath, masons): wants the Gyzeix Reserve, the Bukrys Levy, the Pyvek Ordinance and the Brounork Bond.
+19. Nupund Pothethan (Stetath, masons): wants the Thiskund Reserve and the Stotul Ordinance; objects to the Bukrys Levy and the Steigrend Reserve; can live with the Gyzeix Reserve provided the Thiskund Reserve is adopted and the Steigrend Reserve is rejected.
+20. Leilous Geigogresk (Drouhen, ferrymen): wants the Gyzeix Reserve, the Stotul Ordinance, the Pyvek Ordinance and the Steigrend Reserve; can live with the Thiskund Reserve provided the Steigrend Reserve is adopted; can live with the Brounork Bond provided the Steigrend Reserve is adopted.
+21. Drizem Skepiraem (Drouhen, ferrymen): wants the Gyzeix Reserve; objects to the Stotul Ordinance, the Pyvek Ordinance and the Steigrend Reserve.
+22. Drafus Keivanom (Krogei, ferrymen): wants the Gyzeix Reserve, the Bukrys Levy and the Brounork Bond; can live with the Thiskund Reserve provided the Gyzeix Reserve is adopted and the Pyvek Ordinance is adopted; can live with the Pyvek Ordinance provided the Bukrys Levy is adopted and the Thiskund Reserve is adopted.
+23. Zudath Treifaegris (Fudrin, ferrymen): wants the Stotul Ordinance and the Steigrend Reserve.
+24. Skeibaeth Piratraek (Goustam, carters): wants the Pyvek Ordinance; objects to the Gyzeix Reserve; can live with the Stotul Ordinance provided the Bukrys Levy is adopted and the Brounork Bond is rejected; can live with the Steigrend Reserve provided the Bukrys Levy is adopted and the Stotul Ordinance is adopted.
+25. Tratrand Veifepoth (Krogei, tanners): wants the Thiskund Reserve and the Steigrend Reserve; objects to the Bukrys Levy and the Stotul Ordinance; can live with the Pyvek Ordinance provided the Gyzeix Reserve is adopted and the Thiskund Reserve is adopted; can live with the Gyzeix Reserve provided the Thiskund Reserve is adopted and the Pyvek Ordinance is adopted.
+26. Levound Seimaetun (Drouhen, carters): wants the Stotul Ordinance.
+27. Fokal Groutruta (Goustam, ferrymen): wants the Bukrys Levy, the Steigrend Reserve and the Brounork Bond; can live with the Pyvek Ordinance provided the Gyzeix Reserve is rejected.
+28. Kostei Treiseigrix (Fudrin, carters): wants the Gyzeix Reserve and the Steigrend Reserve; can live with the Brounork Bond provided the Thiskund Reserve is adopted.
+29. Byryl Kribrubroul (Fudrin, masons): wants the Gyzeix Reserve; objects to the Bukrys Levy and the Pyvek Ordinance; can live with the Thiskund Reserve provided the Brounork Bond is adopted.
+30. Thoumend Subrydrysk (Krogei, carters): wants the Thiskund Reserve and the Pyvek Ordinance; objects to the Steigrend Reserve and the Brounork Bond; can live with the Bukrys Levy provided the Brounork Bond is rejected.
+31. Hutrynd Meirafes (Krogei, carters): wants the Pyvek Ordinance; objects to the Brounork Bond; can live with the Bukrys Levy provided the Gyzeix Reserve is rejected and the Brounork Bond is rejected; can live with the Steigrend Reserve provided the Gyzeix Reserve is adopted and the Bukrys Levy is adopted.
+32. Povisk Braemouneind (Stetath, carters): wants the Gyzeix Reserve; objects to the Stotul Ordinance, the Pyvek Ordinance and the Steigrend Reserve.
+33. Thabrysk Stasouheik (Stetath, ferrymen): objects to the Pyvek Ordinance.
+34. Daveirk Skorythoux (Drouhen, tanners): wants the Gyzeix Reserve; can live with the Steigrend Reserve provided the Brounork Bond is adopted.
+35. Tutou Sasihaem (Fudrin, carters): wants the Stotul Ordinance; can live with the Gyzeix Reserve provided the Steigrend Reserve is rejected and the Brounork Bond is rejected; can live with the Pyvek Ordinance provided the Thiskund Reserve is adopted and the Brounork Bond is adopted.
+36. Krigraerk Breikripraex (Drouhen, tanners): wants the Gyzeix Reserve, the Stotul Ordinance and the Pyvek Ordinance.
+37. Bouro Bakreifouk (Drouhen, masons): wants the Gyzeix Reserve, the Thiskund Reserve and the Brounork Bond; objects to the Steigrend Reserve; can live with the Stotul Ordinance provided the Gyzeix Reserve is adopted.
+38. Pibren Kreipoteirk (Stetath, masons): wants the Stotul Ordinance and the Pyvek Ordinance.
+39. Veistound Sestudroul (Drouhen, tanners): wants the Bukrys Levy; objects to the Brounork Bond.
+40. Byrom Kraedraemund (Goustam, carters): wants the Steigrend Reserve; can live with the Stotul Ordinance provided the Gyzeix Reserve is adopted; can live with the Pyvek Ordinance provided the Bukrys Levy is adopted.
+41. Nuvam Propohyth (Stetath, masons): wants the Gyzeix Reserve and the Bukrys Levy; can live with the Steigrend Reserve provided the Stotul Ordinance is adopted.
+42. Drythisk Dretonynd (Fudrin, ferrymen): wants the Bukrys Levy, the Thiskund Reserve and the Pyvek Ordinance; can live with the Brounork Bond provided the Gyzeix Reserve is rejected and the Steigrend Reserve is adopted; can live with the Steigrend Reserve provided the Bukrys Levy is adopted.
+43. Kriva Brupeivund (Drouhen, ferrymen): wants the Gyzeix Reserve, the Bukrys Levy and the Steigrend Reserve.
+44. Krougyl Mafekaesk (Krogei, ferrymen): wants the Pyvek Ordinance; can live with the Stotul Ordinance provided the Steigrend Reserve is adopted; can live with the Gyzeix Reserve provided the Thiskund Reserve is adopted and the Brounork Bond is adopted.
+45. Tridrer Mutrustul (Stetath, ferrymen): objects to the Steigrend Reserve and the Brounork Bond.
+46. Zedrouth Geihoskim (Fudrin, carters): wants the Gyzeix Reserve and the Steigrend Reserve; can live with the Pyvek Ordinance provided the Thiskund Reserve is adopted; can live with the Brounork Bond provided the Stotul Ordinance is adopted.
+47. Skastund Sunabrak (Fudrin, ferrymen): objects to the Stotul Ordinance; can live with the Bukrys Levy provided the Gyzeix Reserve is adopted and the Brounork Bond is adopted.
+48. Grousku Faehougaem (Drouhen, ferrymen): wants the Bukrys Levy, the Thiskund Reserve and the Steigrend Reserve; can live with the Stotul Ordinance provided the Thiskund Reserve is adopted and the Brounork Bond is adopted.
+49. Stunoul Nogreibe (Goustam, masons): wants the Stotul Ordinance and the Pyvek Ordinance; objects to the Brounork Bond; can live with the Bukrys Levy provided the Thiskund Reserve is adopted and the Pyvek Ordinance is adopted; can live with the Gyzeix Reserve provided the Thiskund Reserve is rejected.
+50. Stolynd Thydraepraek (Drouhen, tanners): wants the Steigrend Reserve; objects to the Bukrys Levy, the Thiskund Reserve and the Stotul Ordinance; can live with the Gyzeix Reserve provided the Steigrend Reserve is adopted.
+51. Sostaek Hipydoul (Stetath, ferrymen): wants the Pyvek Ordinance; objects to the Bukrys Levy, the Thiskund Reserve and the Stotul Ordinance.
+52. Sonund Deibyvyn (Goustam, carters): wants the Thiskund Reserve; objects to the Steigrend Reserve and the Brounork Bond; can live with the Stotul Ordinance provided the Thiskund Reserve is adopted and the Steigrend Reserve is rejected; can live with the Pyvek Ordinance provided the Gyzeix Reserve is rejected and the Brounork Bond is rejected.
+53. Halysk Fesketreix (Stetath, tanners): wants the Steigrend Reserve; objects to the Bukrys Levy and the Pyvek Ordinance; can live with the Gyzeix Reserve provided the Thiskund Reserve is rejected.
+54. Danis Peirourae (Drouhen, ferrymen): objects to the Thiskund Reserve; can live with the Brounork Bond provided the Pyvek Ordinance is adopted; can live with the Steigrend Reserve provided the Gyzeix Reserve is rejected and the Stotul Ordinance is rejected.
+55. Rastein Ryvasynd (Drouhen, carters): wants the Gyzeix Reserve and the Steigrend Reserve; objects to the Thiskund Reserve and the Brounork Bond; can live with the Stotul Ordinance provided the Gyzeix Reserve is adopted; can live with the Pyvek Ordinance provided the Stotul Ordinance is adopted.
+56. Dafoul Saraegu (Drouhen, masons): wants the Steigrend Reserve; can live with the Thiskund Reserve provided the Stotul Ordinance is adopted and the Brounork Bond is rejected.
+57. Lubral Mostasik (Drouhen, masons): wants the Stotul Ordinance and the Pyvek Ordinance.
+58. Meilin Saeridrou (Stetath, masons): wants the Thiskund Reserve, the Stotul Ordinance, the Pyvek Ordinance and the Brounork Bond; can live with the Steigrend Reserve provided the Brounork Bond is adopted.
+59. Kouprir Thoutrouthux (Fudrin, ferrymen): wants the Bukrys Levy, the Pyvek Ordinance and the Steigrend Reserve; objects to the Brounork Bond; can live with the Stotul Ordinance provided the Bukrys Levy is adopted; can live with the Thiskund Reserve provided the Gyzeix Reserve is adopted.
+60. Faeskind Drizydym (Goustam, masons): wants the Pyvek Ordinance; objects to the Gyzeix Reserve, the Bukrys Levy and the Steigrend Reserve; can live with the Thiskund Reserve provided the Stotul Ordinance is adopted; can live with the Stotul Ordinance provided the Brounork Bond is adopted.
+61. Rutrak Drutugrurk (Krogei, carters): wants the Bukrys Levy and the Thiskund Reserve; objects to the Steigrend Reserve.
+62. Thynum Braetitho (Stetath, tanners): objects to the Brounork Bond.
+63. Geibom Brihyskirk (Drouhen, masons): wants the Steigrend Reserve and the Brounork Bond; objects to the Pyvek Ordinance; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted and the Brounork Bond is adopted; can live with the Stotul Ordinance provided the Pyvek Ordinance is rejected and the Brounork Bond is adopted.
+64. Gaekrysk Nytoupryth (Stetath, tanners): objects to the Gyzeix Reserve and the Thiskund Reserve.
+65. Zaemerk Skaegizik (Stetath, carters): wants the Stotul Ordinance and the Steigrend Reserve; objects to the Gyzeix Reserve.
+66. Bakaeth Kybuny (Drouhen, ferrymen): wants the Bukrys Levy and the Steigrend Reserve; can live with the Thiskund Reserve provided the Bukrys Levy is adopted and the Steigrend Reserve is adopted.
+67. Hourek Gritekyn (Krogei, carters): wants the Brounork Bond; can live with the Steigrend Reserve provided the Thiskund Reserve is adopted; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted.
+68. Stuzask Tigazael (Stetath, tanners): objects to the Bukrys Levy.
+69. Krarind Drounytreirk (Stetath, ferrymen): wants the Gyzeix Reserve, the Pyvek Ordinance and the Brounork Bond; objects to the Bukrys Levy.
+70. Susou Mipougreix (Stetath, ferrymen): wants the Steigrend Reserve; objects to the Bukrys Levy, the Stotul Ordinance and the Brounork Bond; can live with the Gyzeix Reserve provided the Thiskund Reserve is adopted and the Pyvek Ordinance is adopted; can live with the Pyvek Ordinance provided the Stotul Ordinance is rejected.
+71. Kelou Kokreibyk (Fudrin, ferrymen): objects to the Thiskund Reserve; can live with the Brounork Bond provided the Stotul Ordinance is rejected and the Pyvek Ordinance is adopted; can live with the Bukrys Levy provided the Thiskund Reserve is rejected and the Brounork Bond is adopted.
+72. Kysol Drouthymen (Drouhen, ferrymen): wants the Bukrys Levy, the Thiskund Reserve and the Steigrend Reserve; can live with the Brounork Bond provided the Pyvek Ordinance is rejected.
+73. Brahaend Bopraehath (Stetath, tanners): wants the Bukrys Levy; objects to the Stotul Ordinance.
+74. Pukuk Graeroufas (Fudrin, tanners): wants the Pyvek Ordinance.
+75. Brouthyrk Gatroudrux (Goustam, carters): wants the Gyzeix Reserve, the Stotul Ordinance, the Pyvek Ordinance and the Brounork Bond.
+76. Taekith Braethyfouth (Fudrin, tanners): wants the Steigrend Reserve; objects to the Gyzeix Reserve.
+77. Nytrynd Kateistond (Stetath, masons): wants the Thiskund Reserve and the Brounork Bond; objects to the Steigrend Reserve; can live with the Bukrys Levy provided the Thiskund Reserve is adopted and the Steigrend Reserve is rejected; can live with the Stotul Ordinance provided the Thiskund Reserve is adopted and the Steigrend Reserve is rejected.
+78. Vigund Fudype (Stetath, carters): wants the Stotul Ordinance and the Pyvek Ordinance; objects to the Steigrend Reserve and the Brounork Bond.
+79. Zytroum Fatabroux (Drouhen, carters): wants the Gyzeix Reserve and the Bukrys Levy; can live with the Pyvek Ordinance provided the Steigrend Reserve is adopted; can live with the Steigrend Reserve provided the Gyzeix Reserve is adopted and the Bukrys Levy is adopted.
+80. Gydrir Moproukrouth (Stetath, carters): wants the Thiskund Reserve and the Pyvek Ordinance; can live with the Gyzeix Reserve provided the Stotul Ordinance is adopted and the Steigrend Reserve is adopted.
+81. Taetaesk Traenydim (Stetath, masons): wants the Steigrend Reserve; objects to the Bukrys Levy, the Stotul Ordinance and the Pyvek Ordinance; can live with the Gyzeix Reserve provided the Pyvek Ordinance is rejected and the Steigrend Reserve is adopted; can live with the Brounork Bond provided the Thiskund Reserve is rejected and the Pyvek Ordinance is rejected.
+82. Ritir Stigaeveind (Krogei, tanners): wants the Stotul Ordinance; objects to the Steigrend Reserve; can live with the Thiskund Reserve provided the Pyvek Ordinance is adopted and the Steigrend Reserve is rejected; can live with the Bukrys Levy provided the Thiskund Reserve is rejected and the Steigrend Reserve is rejected.
+83. Gygark Susturous (Fudrin, carters): wants the Gyzeix Reserve; objects to the Thiskund Reserve and the Stotul Ordinance; can live with the Steigrend Reserve provided the Thiskund Reserve is rejected.
+84. Mihurk Thaeprukrouth (Fudrin, carters): wants the Stotul Ordinance; can live with the Brounork Bond provided the Gyzeix Reserve is adopted and the Thiskund Reserve is adopted; can live with the Bukrys Levy provided the Gyzeix Reserve is adopted.
+85. Thikael Sitrokruth (Stetath, ferrymen): wants the Gyzeix Reserve and the Brounork Bond; objects to the Bukrys Levy; can live with the Stotul Ordinance provided the Thiskund Reserve is adopted and the Steigrend Reserve is adopted.
+86. Saekrax Zaepreiges (Fudrin, tanners): wants the Thiskund Reserve and the Pyvek Ordinance; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted and the Steigrend Reserve is adopted; can live with the Steigrend Reserve provided the Thiskund Reserve is adopted.
+87. Skaero Tatraprousk (Fudrin, ferrymen): wants the Gyzeix Reserve.
+88. Houdork Prypebrou (Goustam, carters): wants the Bukrys Levy; can live with the Pyvek Ordinance provided the Thiskund Reserve is adopted; can live with the Thiskund Reserve provided the Bukrys Levy is adopted and the Steigrend Reserve is adopted.
+89. Kozeisk Putrykourk (Fudrin, ferrymen): objects to the Bukrys Levy and the Pyvek Ordinance.
+90. Daeprus Skonigeim (Fudrin, ferrymen): wants the Bukrys Levy and the Stotul Ordinance; objects to the Pyvek Ordinance and the Steigrend Reserve.
+91. Brouprek Kreineityk (Drouhen, carters): wants the Gyzeix Reserve and the Brounork Bond; objects to the Stotul Ordinance.
+92. Rybeth Praevemae (Drouhen, carters): wants the Pyvek Ordinance; objects to the Bukrys Levy, the Stotul Ordinance and the Steigrend Reserve; can live with the Thiskund Reserve provided the Steigrend Reserve is rejected.
+93. Dabeix Zebunik (Drouhen, carters): objects to the Bukrys Levy; can live with the Pyvek Ordinance provided the Steigrend Reserve is adopted.
+94. Brezound Brouleidril (Drouhen, ferrymen): wants the Steigrend Reserve and the Brounork Bond; objects to the Stotul Ordinance and the Pyvek Ordinance; can live with the Thiskund Reserve provided the Gyzeix Reserve is adopted; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted.
+95. Bimaeth Teikrote (Drouhen, masons): objects to the Stotul Ordinance; can live with the Gyzeix Reserve provided the Pyvek Ordinance is adopted.
+96. Nogrux Sekerosk (Krogei, masons): wants the Thiskund Reserve and the Brounork Bond; objects to the Pyvek Ordinance; can live with the Bukrys Levy provided the Thiskund Reserve is adopted and the Brounork Bond is adopted; can live with the Stotul Ordinance provided the Thiskund Reserve is adopted.
+97. Skodou Pelaezur (Stetath, tanners): wants the Stotul Ordinance; objects to the Pyvek Ordinance; can live with the Brounork Bond provided the Steigrend Reserve is rejected.
+98. Zyprox Soubrokys (Goustam, tanners): wants the Stotul Ordinance; can live with the Steigrend Reserve provided the Stotul Ordinance is adopted and the Brounork Bond is adopted.
+99. Hydaend Dopizum (Drouhen, ferrymen): wants the Bukrys Levy; can live with the Stotul Ordinance provided the Pyvek Ordinance is adopted; can live with the Gyzeix Reserve provided the Thiskund Reserve is rejected and the Pyvek Ordinance is adopted.
+100. Vebael Fulathouk (Drouhen, ferrymen): objects to the Bukrys Levy.
+101. Tosim Treifoudraek (Goustam, masons): wants the Steigrend Reserve; can live with the Bukrys Levy provided the Gyzeix Reserve is adopted; can live with the Pyvek Ordinance provided the Bukrys Levy is adopted.
+102. Gokork Prourobry (Goustam, tanners): wants the Bukrys Levy; can live with the Thiskund Reserve provided the Gyzeix Reserve is rejected and the Bukrys Levy is adopted.
+103. Likask Drougyvynd (Drouhen, carters): wants the Stotul Ordinance and the Pyvek Ordinance; can live with the Thiskund Reserve provided the Steigrend Reserve is adopted and the Brounork Bond is adopted.
+104. Dines Stubreskouth (Goustam, masons): objects to the Steigrend Reserve; can live with the Pyvek Ordinance provided the Thiskund Reserve is rejected and the Brounork Bond is rejected; can live with the Brounork Bond provided the Steigrend Reserve is rejected.
+105. Theta Braeleseind (Stetath, tanners): wants the Bukrys Levy and the Thiskund Reserve; objects to the Gyzeix Reserve and the Brounork Bond.
+106. Daetam Naelothik (Stetath, carters): wants the Steigrend Reserve; objects to the Thiskund Reserve and the Pyvek Ordinance; can live with the Bukrys Levy provided the Stotul Ordinance is rejected.
+107. Vavusk Maedroudind (Fudrin, masons): wants the Bukrys Levy, the Thiskund Reserve, the Pyvek Ordinance and the Brounork Bond; can live with the Steigrend Reserve provided the Gyzeix Reserve is rejected and the Pyvek Ordinance is adopted.
+108. Fukrar Dopregon (Drouhen, masons): wants the Pyvek Ordinance and the Steigrend Reserve; objects to the Bukrys Levy; can live with the Gyzeix Reserve provided the Thiskund Reserve is adopted; can live with the Brounork Bond provided the Gyzeix Reserve is adopted and the Pyvek Ordinance is adopted.
+109. Dounoth Houteibrand (Krogei, ferrymen): wants the Gyzeix Reserve and the Brounork Bond; objects to the Stotul Ordinance and the Steigrend Reserve; can live with the Pyvek Ordinance provided the Bukrys Levy is adopted and the Stotul Ordinance is rejected.
+110. Hifouth Drotraetheth (Fudrin, ferrymen): wants the Bukrys Levy.
+111. Bebryl Rihabesk (Stetath, ferrymen): wants the Brounork Bond; objects to the Thiskund Reserve; can live with the Stotul Ordinance provided the Gyzeix Reserve is rejected and the Pyvek Ordinance is adopted; can live with the Steigrend Reserve provided the Gyzeix Reserve is adopted and the Pyvek Ordinance is adopted.
+112. Fethaek Leludeth (Drouhen, ferrymen): wants the Pyvek Ordinance and the Steigrend Reserve; objects to the Stotul Ordinance; can live with the Thiskund Reserve provided the Brounork Bond is rejected.
+113. Beithik Nikrusi (Drouhen, tanners): wants the Stotul Ordinance and the Steigrend Reserve; objects to the Thiskund Reserve and the Pyvek Ordinance; can live with the Brounork Bond provided the Stotul Ordinance is adopted; can live with the Bukrys Levy provided the Steigrend Reserve is adopted.
+114. Maenei Zygryril (Stetath, masons): wants the Thiskund Reserve, the Stotul Ordinance and the Brounork Bond; can live with the Steigrend Reserve provided the Bukrys Levy is adopted.
+115. Vaefun Digrureind (Drouhen, tanners): objects to the Stotul Ordinance, the Pyvek Ordinance and the Brounork Bond; can live with the Thiskund Reserve provided the Bukrys Levy is rejected and the Brounork Bond is rejected.
+116. Praeskein Gretovaeth (Drouhen, carters): wants the Thiskund Reserve and the Pyvek Ordinance; objects to the Stotul Ordinance and the Brounork Bond.
+117. Teprei Drouskegrae (Krogei, carters): wants the Steigrend Reserve; can live with the Stotul Ordinance provided the Thiskund Reserve is rejected.
+118. Gritrax Thofena (Fudrin, carters): wants the Thiskund Reserve and the Brounork Bond; objects to the Gyzeix Reserve and the Pyvek Ordinance.
+119. Zytresk Krazupox (Fudrin, ferrymen): wants the Pyvek Ordinance; can live with the Thiskund Reserve provided the Stotul Ordinance is rejected; can live with the Brounork Bond provided the Bukrys Levy is adopted and the Pyvek Ordinance is adopted.
+120. Zulyr Doloskis (Stetath, tanners): wants the Thiskund Reserve, the Stotul Ordinance and the Steigrend Reserve; can live with the Bukrys Levy provided the Steigrend Reserve is adopted; can live with the Gyzeix Reserve provided the Bukrys Levy is adopted and the Thiskund Reserve is adopted.
 ```
 
 ## Question 1
 
 ```
-Question. (a) For how many stakeholders from the Krogei district does the record say that the stakeholder wants the Steigrend Reserve? (b) For how many stakeholders in all does the record say that the stakeholder wants the Steigrend Reserve and objects to the Stotul Ordinance? (c) How many stakeholders endorse the platform that adopts exactly the Thiskund Reserve, the Stotul Ordinance, the Steigrend Reserve and the Brounork Bond and rejects every other measure?
-For (a) and (b) count only positions stated outright.
-End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>, "c": <integer>}
+Question. (a) For which stakeholders from the Goustam district does the record say that the stakeholder wants the Brounork Bond? (b) For which stakeholders, from any district, does the record say that the stakeholder wants the Brounork Bond and objects to the Thiskund Reserve? (c) Which stakeholders endorse the platform that adopts exactly the Gyzeix Reserve and rejects every other measure?
+For (a) and (b) count only positions stated outright. Give each answer as a list of stakeholder numbers (the numbers that start the lines above), or an empty list if there is nobody.
+End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...], "c": [...]}
 ```
 
-Computed answer: `FINAL: {"a": 3, "b": 2, "c": 8}`
+Computed answer: `FINAL: {"a": [4, 27, 75], "b": [111], "c": [5, 14, 21, 29, 32, 33, 34, 45, 47, 54, 62, 68, 71, 83, 87, 89, 93, 100, 104, 115]}`
 
 ## Question 2
 
 ```
-Question. (a) What is the largest number of stakeholders who endorse one and the same platform, over all possible platforms? (b) What is that largest number if the platform must adopt the Pyvek Ordinance and must reject the Thiskund Reserve?
-End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}
+Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest such group if the platform must adopt the Gyzeix Reserve and must reject the Brounork Bond?
+In each case exactly one group is the largest. Give each answer as a list of stakeholder numbers (the numbers that start the lines above).
+End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}
 ```
 
-Computed answer: `FINAL: {"a": 19, "b": 12}`
+Computed answer: `FINAL: {"a": [4, 6, 10, 13, 14, 16, 18, 20, 22, 23, 26, 28, 34, 36, 38, 40, 41, 43, 44, 46, 48, 57, 58, 66, 67, 74, 75, 79, 80, 84, 86, 87, 88, 98, 101, 103, 110, 114, 120], "b": [3, 6, 12, 13, 14, 16, 17, 20, 23, 26, 28, 36, 38, 39, 40, 41, 42, 43, 46, 56, 57, 59, 62, 66, 72, 74, 79, 80, 84, 86, 87, 88, 101, 110, 120]}`

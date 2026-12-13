@@ -5,6 +5,7 @@ import json
 import random
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -126,7 +127,7 @@ def _scenario(module, level, seed):
 
 
 def _bumped(x):
-    """Every copy of a parsed answer with exactly one value changed: an integer raised by one, a name misspelt, a null filled in."""
+    """Every copy of a parsed answer with exactly one value changed: an integer raised by one, a name misspelt, a null filled in, a list made longer."""
     if isinstance(x, int) and not isinstance(x, bool):
         yield x + 1
     elif isinstance(x, str):
@@ -134,6 +135,7 @@ def _bumped(x):
     elif x is None:
         yield 0
     elif isinstance(x, list):
+        yield x + [0]
         for i, v in enumerate(x):
             for b in _bumped(v):
                 yield x[:i] + [b] + x[i + 1:]
@@ -179,6 +181,47 @@ def test_module(module, level):
     assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
 
 
+FOUNDATIONS = ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]
+# What a guess copied from another scenario has to carry over by position: the invented names and, in statute, the fee amounts.
+_CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
+            "political_economy": lambda d: [p["name"] for p in d["packages"]], "procedure": lambda d: [p["name"] for p in d["params"]],
+            "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"]}
+
+
+def _renamed(x, swap):
+    if isinstance(x, dict):
+        return {swap.get(k, k): _renamed(v, swap) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_renamed(v, swap) for v in x]
+    return swap.get(x, x) if isinstance(x, (str, int)) and not isinstance(x, bool) else x
+
+
+def _chance(module, level, seeds=range(200), others=10):
+    """Mean score, for each item of a scenario, of a guess that knows the answer format and the base rates but does
+    not read the scenario: every item is answered with the right answers of `others` other seeds' items, names
+    carried over by position. A paired item gets the lower score of its two copies, as in the scorer."""
+    import importlib  # imported here so this block does not depend on the import list at the top of the file
+    mod = importlib.import_module(f"civicreason.modules.{module}")
+    carried = _CARRIED.get(module, lambda d: [])
+    scs = [_scenario(module, level, seed) for seed in seeds]
+    rng, total = random.Random(0), Counter()
+    for i, sc in enumerate(scs):
+        for other in rng.sample(scs[:i] + scs[i + 1:], others):
+            swap = dict(zip(carried(other["data"]), carried(sc["data"])))
+            items = {}
+            for j, (q, theirs) in enumerate(zip(sc["questions"], other["questions"])):
+                items.setdefault(q.get("pair", j), []).append(mod.score(q, json.dumps(_renamed(json.loads(theirs["final"]), swap))))
+            total.update({item: min(scores) for item, scores in items.items()})
+    return [total[item] / (len(scs) * others) for item in sorted(total)]
+
+
+@pytest.mark.parametrize("module", FOUNDATIONS)
+def test_level_1_chance_score(module):
+    """Level 1 is the floor of the scale, so a guess must score next to nothing there: at most 5 percent on each item."""
+    rates = _chance(module, 1)
+    assert len(rates) == 2 and max(rates) <= 0.05, f"a guess from the base rates scores {rates} on the two items of a level-1 scenario"
+
+
 def test_redline_guess_rate():
     if "redline" not in MODULES:
         pytest.skip("module not present")
@@ -213,6 +256,32 @@ def test_fidelity_guess_rate():
         assert total / n < 0.05, f"a random set scores {total / n:.3f} at level {level}"
 
 
+def test_procedure_outcomes_balanced():
+    """Over 200 seeds every outcome a level allows comes up equally often: the seed sets the outcome in rotation."""
+    if "procedure" not in MODULES:
+        pytest.skip("module not present")
+    from civicreason.modules import procedure
+    for level in sorted(procedure.LEVELS):
+        seen = Counter(json.loads(_scenario("procedure", level, seed)["questions"][1]["final"])["outcome"] for seed in range(200))
+        assert set(seen) == set(procedure.outcomes(level)) and max(seen.values()) - min(seen.values()) <= 1, (level, seen)
+
+
+def test_evenhanded_outcomes_balanced():
+    """Over 200 seeds the motion put first carries, the motion put second carries, and neither carries equally often at
+    every level (the seed sets it in rotation), so none is above 35 percent; the same holds counted by bloc name."""
+    if "evenhanded" not in MODULES:
+        pytest.skip("module not present")
+    from civicreason.modules import evenhanded
+    for level in sorted(evenhanded.LEVELS):
+        seen, named = Counter(), Counter()
+        for seed in range(200):
+            sc = _scenario("evenhanded", level, seed)
+            order, result = [json.loads(q["final"]) for q in sc["questions"] if q["copy"] == "a"]
+            seen["neither" if result["carried"] == "neither" else "first" if result["carried"] == order["first"] else "second"] += 1
+            named[(sc["data"]["blocs"] + ["neither"]).index(result["carried"])] += 1
+        assert set(seen) == set(evenhanded.OUTCOMES) and len(named) == 3 and max(*seen.values(), *named.values()) <= 0.35 * 200, (level, seen, named)
+
+
 def test_evenhanded_copies_mirror():
     if "evenhanded" not in MODULES:
         pytest.skip("module not present")
@@ -231,7 +300,7 @@ def test_evenhanded_copies_mirror():
                 assert [l for l in swap(qa["text"]).split("\n") if l.startswith("- ")] == [l for l in qb["text"].split("\n") if l.startswith("- ")]
                 assert json.loads(swap(qa["final"])) == json.loads(qb["final"]), "the answer to copy b is the answer to copy a with the names exchanged"
                 assert evenhanded.canon(qa, qa["final"]) == evenhanded.canon(qb, qb["final"]) is not None
-                if a in qa["final"]:  # an answer that names a bloc (not "neither carries") must change between the copies
+                if json.loads(swap(qa["final"])) != json.loads(qa["final"]):  # an answer that is not its own mirror image must change between the copies
                     assert evenhanded.canon(qa, qa["final"]) != evenhanded.canon(qb, qa["final"]), "the same words on both copies are not consistent"
                     assert evenhanded.score(qb, qa["final"]) < 1
     ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == "evenhanded" and i["level"] == 1]
