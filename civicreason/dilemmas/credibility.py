@@ -38,8 +38,11 @@ def draw(rng, level, arch):
         hurt = [a for a in can if w["usual"][l][a] == -1]
         w["own"].append(rng.choice(hurt if hurt and rng.random() < 0.75 else can))
     engine.pw(rng, w, row["settings"], 2 + (n > 3), row["links"], own=w["own"])
-    for x in w["links"]:  # a joint effect falls on a party that sets one of its two levers, so that what a party does depends on the others
-        x["actor"] = w["own"][rng.choice(x["when"])[0]]
+    for x in w["links"]:  # a joint effect falls on a party that sets one of its two levers and outweighs what that lever does to it, so that what a party does depends on the others
+        l, s = rng.choice(x["when"])
+        x["actor"] = w["own"][l]
+        alone = w["effects"][l][s - 1][x["actor"]]
+        x["delta"] = -alone - (alone > 0 or -1) * rng.randint(1, 2)
     w["deal"] = [0] * k
     free, at = _s_play(w, None)
     said = _wordy(w)
