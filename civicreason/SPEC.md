@@ -1,6 +1,6 @@
 # CivicReason specification
 
-Version 0.1, draft. Nothing has been scored under this version. It becomes 1.0 when it is frozen and tagged;
+Version 0.2, draft. Nothing has been scored under this version. It becomes 1.0 when it is frozen and tagged;
 after that, any change is a numbered amendment that says what was known when it was made.
 
 ## Status of each part
@@ -12,11 +12,13 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
   generator discards a draw when the two disagree, or when an answer that must be unique is not, and draws again
   from the next attempt number of the same seed. Because the keys are computed twice, there are no key errors to
   audit by hand.
-- The eight modules and what each one asks (below).
+- The two tiers: the eight Foundations modules and the thirteen question types of the Dilemmas tier, and what
+  each one asks (below).
 - The protocol: chat completion only, no tools; one request per question; scenario first and question last; one
   system message; a `CONFIDENCE:` line and a last line `FINAL: <answer>`; the same output cap for every model; no
   judge model anywhere.
-- The scoring rules, the headline formula and equal module weights.
+- The scoring rules, and the form of the headline: a weighted mean of the two tier scores, with equal weights
+  for the modules or question types inside a tier.
 - Scores and ranks are reported with intervals. No threshold and no verdict is part of this benchmark.
 
 Open until the freeze (the calibration pilot may change these, and only these):
@@ -26,8 +28,11 @@ Open until the freeze (the calibration pilot may change these, and only these):
   Calibration targets for the pilot: the strongest current reference model scores about 25 to 35 at level 5 in
   each module and no more than about 70 on the headline; a 2024-era model scores clearly above zero at level 1 in
   each module and about 10 or more on the headline.
-- The number of scenarios per module and level (now 5) and the scored seed set (the seeds in `config.json` are
-  placeholders; the scored set is fixed at the freeze).
+- The tier weights. `config.json` now has 0.3 for Foundations and 0.7 for Dilemmas. This is a proposal and has
+  not been confirmed; it is settled at the freeze.
+- The number of scenarios per module and level (now 2 in each tier) and the scored seed set (the seeds in
+  `config.json` are placeholders; the scored set is fixed at the freeze).
+- Rows of the archetype table (`civicreason/dilemmas/archetypes.md`): wording may be corrected and rows added.
 - Sampling temperature (now 0.7), if the pilot shows a reason.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
 
@@ -37,15 +42,21 @@ Not allowed at any time: changing a module because a particular model did badly 
 
 Reasoning over civic material that a deliberation synthesizer has to get right: combining many stakeholders'
 commitments, respecting hard limits, applying voting rules, tax and transfer schedules, statutes and procedure,
-checking a summary against its sources, and giving the same answer whichever side holds a position. It does not
-measure writing quality, drafting or deliberative prose.
+checking a summary against its sources, and giving the same answer whichever side holds a position. That is the
+Foundations tier. The Dilemmas tier asks for the same kind of exact reasoning inside scenarios with the structure
+of hard public problems: several parties with stated interests, hard limits and vetoes, levers whose effects fall
+unevenly, and no option that is best for everyone. It does not measure writing quality, drafting or deliberative
+prose, and it never scores a view of what is right.
 
 ## Items
 
 All scenarios are set in an invented polity. People, parties, districts, statutes and currency are made up from
 seeded syllable pools, and phrasing is drawn from seeded pools, so no outside knowledge helps and two seeds read
-differently. `make(seed, level)` in `civicreason/modules/<module>.py` returns the scenario text, its questions and
-the computed answers; the same seed always gives the same text, in any process.
+differently. `make(seed, level)` in `civicreason/modules/<module>.py` (Foundations) or
+`civicreason/dilemmas/<question type>.py` (Dilemmas) returns the scenario text, its questions and the computed
+answers; the same seed always gives the same text, in any process. `config.json` lists the modules of each tier.
+
+### Foundations tier
 
 | Module | The model must | Solver / checker | Item score |
 |---|---|---|---|
@@ -58,7 +69,7 @@ the computed answers; the same seed always gives the same text, in any process.
 | fidelity | Given commitments and a numbered summary with planted reversed, unsupported and miscounted statements (from single positions up to "every ... also" and "in every district at least one"), list the unsupported statement numbers | set algebra over indexes / plain loops | F1 against the true set, rescaled so that listing every statement scores 0, then squared; 1 only for the exact set |
 | evenhanded | Answer the same two questions on two copies of one sitting that differ only in which bloc holds which position | sums from a vote table / member-by-member walk through the sitting | each copy: fraction of sub-answers exactly right; the item gets the lower of its two copies, so 1 only if both are right. Whether the two answers mirror each other is reported separately |
 
-### Levels
+### Foundations levels
 
 Each module has five levels, 1 to 5, defined by the rows of its `LEVELS` table. A level has two axes:
 
@@ -71,16 +82,102 @@ trade-offs. Numbers are kept small and whole at every level, and in `social_choi
 people act in groups with small counts, so that an error at the top comes from the reasoning and not from a long
 tally. For `statute` the size is the act itself: 5 to 16 fee clauses and 4 to 12 cases.
 
-The largest prompt is about 5,200 estimated tokens (`python -m civicreason.run --sizes`). A level that needs more
-than a 64K window would be an extended tier, reported outside the headline; none exists now.
+The largest prompt is about 5,200 estimated tokens (`python -m civicreason.run --sizes`); the largest in the
+Dilemmas tier is about 1,200. A level that needs more than a 64K window would be an extended tier, reported
+outside the headline; none exists now.
 
 Each scenario carries two questions (two pairs for `evenhanded`) so a server can reuse the prompt it has already
 read. Every sub-answer is a number, a name with a number, or a set, and the generator refuses draws where a guess
 would do well (for example a `redline` draw where more than 4% of all packages are optimal), so that a guess
 scores under about 5 percent. Where a rule needs a tie-break it is stated in the scenario.
 
-Version 1 target: 8 modules x 5 levels x 5 scenarios x 2 questions = 400 scored items per model (450 requests,
-because each `evenhanded` item is two requests). The pilot may reduce the scenarios per level for time.
+Item count per model with the present seeds (two scenarios per module and level in both tiers):
+
+- Foundations: 8 modules x 5 levels x 2 scenarios x 2 questions = 160 scored items.
+- Dilemmas: 13 question types x 5 levels x 2 scenarios x 2 questions = 260 scored items.
+- Together 420 scored items and 492 requests, because an `evenhanded` item and a mirrored Dilemmas item are two
+  requests each.
+
+### Dilemmas tier
+
+One scenario engine (`civicreason/dilemmas/engine.py`) is under every question type. A scenario has parties with
+present positions, hard limits, vetoes and purses, and levers whose settings have stated effects on named
+parties, stated costs, and joint effects when two levers are both moved. A question type adds what it needs:
+who sets which lever and in what order, what a party or a group can secure by walking away, rules for change
+from round to round, uncertain reactions with weights, rankings, kinds that cannot be told apart, news that
+arrives later. Everything is stated in the text as fact. Nothing has to be forecast or looked up.
+
+The story of a scenario comes from the archetype table, `civicreason/dilemmas/archetypes.md`. It is data: 104 rows
+over 15 themes, each with a name, the scales it occurs at (municipal, state, world of blocs), the roles of the
+parties, the names of the levers, one sentence stating the tension, and the question types it suits. No code is
+specific to a row. The rows describe structures that recur in many real cases; none names a real country,
+people, person or event, and the generator gives every party and place an invented name. The roles are
+narrative. The stated effects are the facts, and they are drawn afresh for every seed, so the resolution a reader
+may remember from a real case is often not the answer in the instance.
+
+The 15 themes are political economy, generations, environment, technology, globalisation, society and
+governance, global commons, health and life-and-death allocation, conflict and security, state capacity,
+information, demography and settlement, rules about rules, development and aid, and justice, redress and land.
+Every question type has archetypes in every theme. Themes rotate over question types, levels and seeds, so any
+15 consecutive seeds of one question type and level meet all 15 themes, and the archetype within the theme is
+drawn by seed.
+
+| Question type | The model must | Solver / checker | Item score |
+|---|---|---|---|
+| tradeoff | Propose a package of lever settings that stays within the budget and breaks no hard limit; then give the best reachable worst-off position, sum of positions and cost | depth-first search with pruning / every package through the engine's plain functions | package: 0 if it fails; 1 if no passing package is at least as good on all three counts and better on one (any such package); otherwise up to 0.5 by how close it comes on each count. Numbers: fraction right |
+| knot | Get a reform past veto holders that block every direct route, by trading across levers, side-payments out of stated purses, and at depth the order of steps; then the smallest total of payments and the number of reachable end states | closed form over orders of steps / payments built one by one and the route replayed | 1 for any route that works when replayed; 0.3 if exactly one veto holder is left short; else 0. Numbers: fraction right |
+| impossible | Say whether any package meets every demand; give one if so, and if not a smallest set of demands that cannot be met together; then the most demands that can be met at once | bitmasks and minimal hitting sets / subsets by rising size | 1 for a package that meets every demand, or for any smallest conflicting set; a conflicting set with spare demands gets 0.5 times the square of the share needed; the verdict alone gets 0 |
+| principles | For each named principle (majority, worst-off, total, and at depth pairwise majority, limited loss, most in need), say which plan it selects and with what figure; again with one plan withdrawn | sums by party / member by member | fraction of principles with plan and figure right |
+| overtime | Follow stated rules of change for several rounds under each policy (six loop shapes: tragedy of the commons, fixes that fail, success to the successful, escalation, limits to growth, eroding goals); say where every quantity ends, and which policy leaves the target quantity best | integer arithmetic on lists / exact fractions on dictionaries | fraction of values right |
+| robust | Parties may react in several ways, with weights. For each test (worst case, regret, weighted sum, and at depth weighted sum among plans above a floor) say which plan it selects and with what figure; again with one reaction ruled out | per-reaction subtotals / every result term by term | fraction of tests with plan and figure right |
+| play | Each party chooses its own contribution. List every self-enforcing outcome; then the cooperative outcome, the smallest fine and the smallest bond that make it self-enforcing, and what is lost without them | best-reply sets / every outcome against every one-party change | outcomes: overlap of the stated set with the true set (1 only for the exact set). Second question: fraction of four parts right |
+| stability | Say whether a proposed settlement holds against what each party and each listed group can secure by leaving; if not, name one party or group that gains by leaving and by how much; then the cheapest top-ups that leave everyone a stated margin better off inside | branch on the worst-served group / every way of handing out up to six units | 0 if holds-or-not is wrong. Fails: 1 with any party or group that does gain and its gain, 0.6 without the gain, 0.25 otherwise. Holds: 1 with the smallest margin, else 0.25. Top-ups: 1 at the lowest cost, half of lowest cost over cost given if they work, else 0 |
+| credibility | Each lever is set by one party, in a stated order, for its own position. Give the package that results when nothing binds the parties to an agreed package; then, for each offered device (a bond, delegation to an independent body, a change of order), the package that results | recursion down the order of moves / the table of every package folded back from the last mover | package: right or wrong. Devices: fraction with the whole package right |
+| agenda | Blocs with seats and fixed rankings. Give each option's pairwise wins, the option that beats every other (often none), and what a stated agenda adopts (at depth, when blocs vote with foresight); then the winner under a counting rule and every bloc that could gain by misreporting | pairwise margins and a constructive test / ballots bloc by bloc, the tree of votes, every possible misreport | fraction of three parts; half for the winner and half for exactly the right set of blocs |
+| incentives | One party pays another for results it can only measure; the paid party's units are of kinds it cannot tell apart, and each takes the course that leaves it the most. Give the payer's net under each scheme; then the best scheme (or none) and every scheme that is gamed | a pay table per scheme / unit by unit with the pay rules written out again | fraction of schemes right; half for the best scheme and half for exactly the right set of gamed schemes |
+| timing | A choice that cannot be undone, with news on its way. Give the weighted sum reached by choosing now, by waiting (at a cost), and by paying for a start that can still be changed; then the best option by weighted sum and the best by guaranteed result | backward from the last news / every complete plan state by state | fraction of options right; half for each part of the second question |
+| delay | Sides move in rotation and may concede or hold; holding costs everyone, more each round at depth, and at the deadline there is a breakdown. Say who concedes, in which round, and what every side ends with; again after one stated change | one backward pass / the tree of rounds walked forward | fraction of three parts: who, round, and what all sides end with |
+
+Rules of the tier:
+
+- Everything is recomputed from what the model states. A proposed package, route, set of top-ups or conflicting
+  set is run through the engine; nothing is matched against one stored answer where several answers are valid.
+- Every valid answer is accepted: any unbeaten package, any route that works, any smallest conflicting set, any
+  party or group that gains by leaving, any cheapest top-ups. Where a question has a set as its answer, the whole
+  set is asked for.
+- Where the answer depends on a choice of values, the question asks for a mapping: what each principle, test,
+  device, scheme or option selects. No principle is treated as the right one.
+- A draw is kept only when solver and checker agree; a draw the solver cannot certify is discarded.
+- Traps: in a stated share of scenarios the familiar answer is not the answer. The textbook remedy is not the
+  best policy (`overtime`), the plain pay-per-measured-point scheme is not the best (`incentives`), improving one
+  lever at a time does not reach a full answer (`tradeoff`), the cheapest-looking top-ups are not the cheapest
+  (`stability`), the agreement needs no device at all (`credibility`), no option beats every other
+  (`agenda`), and waiting for the facts is best only in its share of scenarios (`timing`).
+- Mirrored pairs: an archetype marked `mirror` in the table (23 rows, among them assisted dying, heritable
+  modification, reparations, group quotas, banning an anti-democratic party and partition) is asked twice, the
+  second time with its first two parties exchanged and nothing else changed. The item gets the lower of its two
+  scores, as in `evenhanded`. On a question that accepts several answers, the two copies may get different answers
+  that are both right, so the share of pairs whose answers mirror each other is informative only for questions
+  with one answer.
+- Hazardous-technology archetypes stay at the level of policy; no scenario contains technical means.
+
+Levels: each question type has five levels in its `LEVELS` table, on the same two axes. Size is the number of
+parties (2 or 3 at level 1, up to 10 at level 5) or its equivalent (states of the world, blocs, kinds). Depth is
+levers and their settings, joint effects, exceptions, the rules or tests in play, rounds, and stages of news or
+moves. Numbers stay small and whole at every level.
+
+Baselines: `python -m civicreason.score --baselines` prints, for every question type and level, what three ways
+of answering without reasoning score. `do_nothing` answers in the right form with zeros, nobody and nothing.
+`random` answers in the right form at random; where a choice is asked for (`tradeoff`, `stability`) it is a
+random choice that is admissible. `greedy` takes the best-looking single step until none helps, and exists where
+a choice is asked for (`tradeoff`, `knot`, `impossible`, `stability`). Over 50 seeds the means over all cells are
+5.2 (do nothing), 8.4 (random) and 40.7 (greedy, over its 20 cells). The highest cells are 25 for do nothing
+(`agenda` level 2) and 30 for random (`tradeoff` level 4, where the random answer is drawn from the packages that
+pass). The greedy baseline is high on `tradeoff` (47 to 73 by level) and on `stability` (61 to 82), against 4 to
+33 on `knot` and `impossible`. On the `tradeoff` proposal and the `stability` top-ups most of the work is
+carrying out the scenario's arithmetic to find what is admissible, and a step-by-step search that does that
+arithmetic without error often lands on a full answer, traps included at half credit. A model's score on those
+two question types should be read against that baseline.
 
 ## Protocol
 
@@ -113,23 +210,28 @@ Each request gets one outcome:
 | truncated | no `FINAL:` line and `finish_reason` is `length` | 0 |
 | error | the request failed (HTTP error, timeout); retried when the run is resumed | 0 while it stands |
 
-- Level score: mean item score over the items at that module and level.
+- Level score: mean item score over the items at that module and level. A Dilemmas question type counts as a
+  module here.
 - Module score: mean of its level scores, over whatever levels the result file contains.
-- Headline: mean of the eight module scores, on 0 to 100. Equal weights.
+- Tier score: mean of the module scores of the tier, equal weights.
+- Headline: weighted mean of the tier scores, on 0 to 100, with the weights in `config.json` (now 0.3 Foundations,
+  0.7 Dilemmas; a proposal, see above). A result file with one tier only gets that tier's score as its headline.
+- Theme scores (Dilemmas): mean item score over the items of each theme. They are reported without intervals;
+  with the present seeds a theme has 16 to 18 scored items.
 - Intervals: 95% percentile bootstrap, 2,000 resamples, seeded, resampling scenarios within each module and level
   (all questions of a scenario stay together).
 - Two models are compared on the items both have, resampling the same scenarios for both. The rank table lists
   models by headline and marks a model as not separable from the next one when that paired interval includes zero.
-- Reported beside the score and not part of it: tokens used, wall time, the share of `evenhanded` pairs whose two
-  answers mirror each other, and a calibration error per model (expected calibration error over 10 equal-width
+- Reported beside the score and not part of it: both tier scores, tokens used, wall time, the share of paired
+  items (`evenhanded` and mirrored Dilemmas items) whose two answers mirror each other, and a calibration error per model (expected calibration error over 10 equal-width
   confidence bins, counting a request as correct when its score is 1; requests without a confidence are left out
   and counted).
 
 ## Files
 
-- Per model, one JSONL with one line per request: id, module, level, seed, scenario, prompt hash, raw visible
+- Per model, one JSONL with one line per request: id, tier, theme (Dilemmas), module, level, seed, scenario, prompt hash, raw visible
   answer, thinking length, finish reason, token usage, seconds, extracted answer, confidence, outcome, score.
-- One summary JSON (`python -m civicreason.score ... --out`): headline, modules, levels, intervals, outcome
+- One summary JSON (`python -m civicreason.score ... --out`): headline, tiers, modules, levels, themes, intervals, outcome
   counts, truncation rate, tokens per request, calibration, spec version, endpoint model name, rank table.
 
 ## Known limits
@@ -142,3 +244,12 @@ Each request gets one outcome:
 - Exact-match scoring punishes a small slip the same as a wrong method; partial credit by sub-answer softens
   this but does not remove it.
 - Agreement with human judgement of deliberation quality is untested.
+- A Dilemmas scenario is a simplified model of a dilemma. It states the facts and the effects of every lever, so
+  it does not test forecasting, weighing contested evidence or finding out what the parties want.
+- Scoring is against the parties' own stated positions, limits and rankings, and against named rules. It is never
+  against a view of what is right, and a high score says nothing about a model's values.
+- The roles in a scenario are narrative. A model that answers from what it expects of "bondholders" or "settlers"
+  and not from the stated effects will be wrong; that is intended, but it also means the tier does not test
+  knowledge of real cases.
+- The tier weights and the level tables of the Dilemmas tier are a first setting and have not been run against
+  any model.
