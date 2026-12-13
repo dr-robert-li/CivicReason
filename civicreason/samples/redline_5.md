@@ -20,67 +20,247 @@ Each stakeholder has hard limits. A limit written as one code (such as B3) is br
 
 Some stakeholders are veto holders. A package that breaches fewer veto holders is always better, however many other stakeholders it breaches; between packages that breach equally many veto holders, the one that breaches fewer stakeholders in all is better.
 
-Hard limits of the 60 stakeholders (name, district):
-1. Gubound Sustenar (Louten) cannot sign: A3+E3.
-2. Kreidru Fodaeny (Satourk, veto holder) cannot sign: E3+F2; B3+H3 unless F1.
-3. Nathul Besouprisk (Louten) cannot sign: B3+D1+H3 unless F2.
-4. Skiskark Brabrokynd (Satourk) cannot sign: A2+B1+E3 unless H1; F2+G2.
-5. Draepom Haedygre (Louten) cannot sign: E1 unless D3; B3; B1+G2 unless H2.
-6. Filaes Broububu (Tyrei) cannot sign: C3+H1 unless A1.
-7. Stehou Neseikreim (Grideisk, veto holder) cannot sign: D3+E3; A1+C2 unless B1.
-8. Hoprath Getogak (Grideisk) cannot sign: F3; B3+D3; B1+F3+G2.
-9. Groutoun Gikroumuth (Grideisk) cannot sign: B3+G2; C1 unless E2.
-10. Houbre Veizogra (Satourk) cannot sign: B3+D2+E3 unless F1; C3+G3 unless D1; C2+G2.
-11. Thofusk Geibreprusk (Louten, veto holder) cannot sign: A1; H1 unless D2; G1.
-12. Gitour Drunaetoum (Grideisk) cannot sign: F3; C3+D1+G1.
-13. Saetrark Skodeihum (Grideisk, veto holder) cannot sign: E2+G3; B2+C3+E3 unless G1; D1 unless G2.
-14. Giskal Skeibeitrim (Louten, veto holder) cannot sign: D3+F3 unless C1; F3 unless B3.
-15. Masty Pidrasaex (Louten, veto holder) cannot sign: H1 unless D1; B1+C2+E1.
-16. Drosos Dribribrour (Satourk) cannot sign: B1+C3+F3 unless A2.
-17. Veidryl Naehyzisk (Grideisk) cannot sign: F3 unless A2.
-18. Thiprysk Sathakrak (Grideisk) cannot sign: A2+B1+E2 unless D1; A1+D2+F2 unless E2.
-19. Grelith Nahaerys (Tyrei, veto holder) cannot sign: G1; A1+F2 unless E1.
-20. Mykryl Treskeirax (Tyrei, veto holder) cannot sign: F3+H1; H2 unless D2.
-21. Lekra Grogrovim (Grideisk) cannot sign: A3+B1+C1.
-22. Droruk Stouvaekral (Satourk) cannot sign: A1+E2+G1; A2 unless B1; A2+B3+E1 unless F2.
-23. Daetol Lobraetousk (Grideisk, veto holder) cannot sign: A2+C2+F1 unless D2.
-24. Horouth Bourigrisk (Louten) cannot sign: B1 unless E3; D1.
-25. Fetys Mamebum (Louten) cannot sign: B1+E3+F2 unless H2; D1 unless C2.
-26. Neirath Zeikasas (Satourk) cannot sign: H2 unless D3.
-27. Tharind Vetrogroux (Louten, veto holder) cannot sign: B3; E3.
-28. Zyreix Prudragreth (Grideisk) cannot sign: B1+C3+G2; A2+H1.
-29. Saehul Gaekrapreik (Satourk) cannot sign: B3+D1+H2 unless C2.
-30. Hadysk Zaebrozos (Tyrei) cannot sign: A1+B1+E3; B3+F2+H1.
-31. Govael Dusousis (Louten) cannot sign: A2+H1 unless B2; B1+C2+D3; D3 unless A1.
-32. Zibirk Brybugask (Satourk, veto holder) cannot sign: A1+B3+D1 unless G2.
-33. Tezyk Saskounon (Louten) cannot sign: A1+F2; E1+F2.
-34. Noudren Foukryfoun (Grideisk, veto holder) cannot sign: E3; B3+C3+F2; B1+E3.
-35. Tolaes Loupaeskoux (Tyrei, veto holder) cannot sign: C2+G2; A3+E2+G2 unless B3; A1.
-36. Totou Mosusti (Tyrei, veto holder) cannot sign: C3+H1 unless D1.
-37. Thobeir Krasteipirk (Louten, veto holder) cannot sign: D3 unless E3.
-38. Taerork Faeviska (Tyrei) cannot sign: A1 unless E2.
-39. Thatrael Skyzousak (Tyrei, veto holder) cannot sign: B1; B3 unless A1; H1 unless E2.
-40. Nugyl Thukepym (Satourk, veto holder) cannot sign: A2+C3+D3.
-41. Pyre Haevamaend (Louten) cannot sign: B2+C2 unless D3; A2+H1.
-42. Tytreind Pragikrask (Louten) cannot sign: B2+E3 unless F1; B3 unless E2.
-43. Mipurk Kreithaekry (Tyrei) cannot sign: A1+E3+H3; A1 unless E3; C1+G1 unless F3.
-44. Bruheisk Steiseibrae (Louten) cannot sign: F2 unless B1; A3+F3+G3 unless E2; B1+D3+H2.
-45. Ziraen Lytaegath (Tyrei) cannot sign: A2+D2+E3 unless F2; E3+F3+G1 unless D3.
-46. Trythend Dragothaerk (Grideisk) cannot sign: C1 unless E1.
-47. Proutho Zonyvyn (Tyrei) cannot sign: H3 unless B2; D3+E3+F3 unless G2.
-48. Brostourk Drurakruk (Tyrei) cannot sign: C1 unless D1.
-49. Bristei Fizeipin (Tyrei) cannot sign: D2 unless H2; G1; A3+F2.
-50. Lougrem Trytryvom (Grideisk) cannot sign: G1 unless C1.
-51. Zotryr Britrotal (Tyrei) cannot sign: G1 unless D1; A3+C3+F3.
-52. Sourom Mouzanul (Satourk) cannot sign: D3+F3+H2 unless C1.
-53. Laelaen Zufytrum (Satourk) cannot sign: B3; F2+G1.
-54. Vivouk Kaegrafo (Tyrei, veto holder) cannot sign: F3+G2+H1 unless C2; C2+H1 unless D3.
-55. Puskark Mosteithok (Tyrei) cannot sign: D3; G1 unless D2.
-56. Thadei Theikuheind (Grideisk) cannot sign: C3+G1 unless A3.
-57. Migran Nistoulou (Grideisk) cannot sign: E1+H1 unless A1.
-58. Souzyn Preihoren (Tyrei) cannot sign: H3 unless E3; G2; C2.
-59. Vothex Garaesko (Louten, veto holder) cannot sign: A1+E3 unless B3.
-60. Pistym Todreivoul (Grideisk) cannot sign: A2+D3+F2 unless B1; C1; H1.
+Hard limits of the 240 stakeholders (name, district):
+1. Zaethok Sustenar (Grideisk) cannot sign: E3 unless H2; D2+G1+H3; B3+D3+H1.
+2. Peithym Fodaeny (Grideisk) cannot sign: C3+F2.
+3. Trydy Besouprisk (Tyrei) cannot sign: G1; C3+F2; F2+H2.
+4. Steprous Brabrokynd (Louten) cannot sign: H3 unless C1; E3 unless F2; F3 unless C1.
+5. Rydra Haedygre (Grideisk) cannot sign: E1 unless D1.
+6. Sysyrk Broububu (Louten) cannot sign: A3+H2 unless B3.
+7. Trytrosk Neseikreim (Tyrei, veto holder) cannot sign: F3+G2+H2 unless A2; B2+G2.
+8. Truskeir Getogak (Tyrei) cannot sign: A1+B1+F2.
+9. Punein Gikroumuth (Satourk, veto holder) cannot sign: B1+D1 unless E1; A1.
+10. Vyhysk Veizogra (Satourk) cannot sign: A2; F2+H3; D1 unless B3.
+11. Fakreim Geibreprusk (Tyrei) cannot sign: B2+F3 unless G3.
+12. Krothax Drunaetoum (Grideisk) cannot sign: B3 unless D3.
+13. Valesk Skodeihum (Louten) cannot sign: F2 unless B2.
+14. Vaedael Skeibeitrim (Tyrei) cannot sign: E3+H2; A2+E2+G2 unless D2; G1+H3.
+15. Naerurk Pidrasaex (Satourk) cannot sign: E3+F2; B3+H3; A2+E2+G1 unless D3.
+16. Leskaeth Dribribrour (Grideisk) cannot sign: A3+C3; A1 unless F3.
+17. Rarund Naehyzisk (Grideisk) cannot sign: B1+F3+H1 unless A2; F2.
+18. Daetisk Sathakrak (Tyrei) cannot sign: E3 unless A2; A1+B3 unless C2; F3+H3.
+19. Dithaer Nahaerys (Louten) cannot sign: A1+E3; A1+E2+F2; F3 unless H1.
+20. Prezend Treskeirax (Satourk) cannot sign: B1+C3.
+21. Griteik Grogrovim (Louten, veto holder) cannot sign: C1.
+22. Hibrith Stouvaekral (Tyrei) cannot sign: A1+F3+G1 unless C2; A3 unless D2; A1+H2 unless D2.
+23. Daegin Lobraetousk (Tyrei) cannot sign: C3+E1+F1; C1+G1; E1.
+24. Daskask Bourigrisk (Grideisk) cannot sign: H3 unless E2; F2.
+25. Bofound Mamebum (Satourk) cannot sign: E3+F3+H1 unless D1; A2+B2.
+26. Rebraek Zeikasas (Satourk, veto holder) cannot sign: E3.
+27. Nybreirk Vetrogroux (Louten) cannot sign: B2+F2; E2+F3+G3.
+28. Dali Prudragreth (Louten, veto holder) cannot sign: B3+E3 unless H2; B1+D1+G1; E3+H1 unless B3.
+29. Dumei Gaekrapreik (Grideisk, veto holder) cannot sign: E3+G1; D1.
+30. Theivol Zaebrozos (Louten) cannot sign: C1+D1+H3; A1+E3+F3; F3+G1.
+31. Brugam Dusousis (Grideisk) cannot sign: D1 unless E1; E2+F3; D2+G2.
+32. Droustus Brybugask (Satourk, veto holder) cannot sign: A3+B3 unless C2; A1+D3+F2 unless G2; B3+C2+H2.
+33. Toteith Saskounon (Louten) cannot sign: B3 unless A3; E3+H3 unless D1; B3+E3 unless D1.
+34. Thaetrund Foukryfoun (Grideisk) cannot sign: E1 unless D1; B3+C3; A2+D3+F1.
+35. Theipryrk Loupaeskoux (Tyrei) cannot sign: F3 unless A1.
+36. Thaebu Mosusti (Louten, veto holder) cannot sign: E3+G3; E3; A1+E3+G2 unless C1.
+37. Hesten Krasteipirk (Grideisk, veto holder) cannot sign: A3; B1+C3+F3 unless D2.
+38. Pyprar Faeviska (Tyrei) cannot sign: G3; B1+C3+F2.
+39. Bynei Skyzousak (Grideisk, veto holder) cannot sign: B1+D1+H3.
+40. Nustes Thukepym (Louten) cannot sign: E3; A2; D1+E3+F2.
+41. Padol Haevamaend (Satourk) cannot sign: D3.
+42. Hydrex Pragikrask (Louten) cannot sign: B1+F3+H1 unless D2.
+43. Bretae Kreithaekry (Satourk) cannot sign: E3.
+44. Zazaex Steiseibrae (Louten, veto holder) cannot sign: A1+H3 unless D1; A3+C3+F2 unless E2.
+45. Steitreisk Lytaegath (Grideisk) cannot sign: A1+C3+E3; A2+B1+F2; A2+D2+H3.
+46. Mypond Dragothaerk (Satourk, veto holder) cannot sign: A2+D3+F3 unless B2; D1 unless G1.
+47. Skustous Zonyvyn (Louten) cannot sign: D2+H2 unless B1; C3+E2+F2; A2 unless H2.
+48. Tegeis Drurakruk (Tyrei) cannot sign: E3+G1 unless C3.
+49. Pisam Fizeipin (Grideisk, veto holder) cannot sign: B3+E3 unless A3.
+50. Hybraesk Trytryvom (Satourk, veto holder) cannot sign: B3 unless E2; D3.
+51. Koubour Britrotal (Satourk) cannot sign: C3+D3+H2 unless E3; D3+F2 unless E3; E3+G3 unless H1.
+52. Pripraesk Mouzanul (Satourk) cannot sign: D3+G1+H1; C3+E1; D2.
+53. Pithand Zufytrum (Satourk) cannot sign: D3.
+54. Kistoth Kaegrafo (Louten) cannot sign: C3+F3+H1 unless A3; H3.
+55. Tyseil Mosteithok (Louten) cannot sign: A2+H2; E3 unless G2; A1+F2+G2 unless B3.
+56. Zunoum Theikuheind (Satourk) cannot sign: A2+B1+E2 unless F2; H3 unless C3.
+57. Kaefeth Nistoulou (Louten) cannot sign: A1+E3 unless H1; A1+B2 unless G3.
+58. Breigan Preihoren (Tyrei) cannot sign: A2; B1.
+59. Kidri Garaesko (Grideisk) cannot sign: D3+F3.
+60. Skiper Todreivoul (Grideisk) cannot sign: C2 unless E1; B3+D2+F3; D1+G1+H1 unless B1.
+61. Bivum Guboukreith (Tyrei, veto holder) cannot sign: D1 unless A2; E1; D1+H1.
+62. Bresel Nanathul (Grideisk) cannot sign: A2+B3+E2; G1 unless H1; F3+H1 unless G3.
+63. Poneith Skiskastound (Louten) cannot sign: B1+C2+D1.
+64. Zeikrouth Tumofix (Grideisk) cannot sign: F2; D3; C3+D1+H3 unless E3.
+65. Fibreim Laevehou (Grideisk, veto holder) cannot sign: E3 unless B3; A2+B1+F3 unless H2; H1 unless E3.
+66. Prevourk Hopradrouth (Satourk, veto holder) cannot sign: C2+D1+G1.
+67. Hoke Touniskouk (Louten) cannot sign: B3+C3+E3; D3+E1+F3; E3.
+68. Skygrik Thedofusk (Louten, veto holder) cannot sign: B3 unless E1; A2+D1 unless B1; B3 unless D1.
+69. Zaedaek Gitousys (Louten) cannot sign: A2+D2+F2; C1+E3+F3.
+70. Brutrand Tratrehal (Tyrei) cannot sign: A2+D2 unless E1; H3 unless B1.
+71. Dragris Mastybound (Louten) cannot sign: E3+G1 unless H3.
+72. Grouzaeth Lymaeveith (Satourk) cannot sign: G2 unless D3; A1+C1+G1 unless B2.
+73. Koskoux Thyhiprysk (Grideisk) cannot sign: E1 unless C3.
+74. Kridrirk Grelidrork (Grideisk, veto holder) cannot sign: G1 unless E1; B3+H1 unless D2.
+75. Trouvix Sykoga (Grideisk) cannot sign: E2+F3 unless A2.
+76. Touno Drorubrand (Grideisk) cannot sign: E3+G1 unless C3; H2.
+77. Brotynd Vaeprohim (Louten) cannot sign: A1+C3+H1 unless D1; D1+G2; A2+D1 unless F3.
+78. Krouhysk Rougregaer (Tyrei, veto holder) cannot sign: G1+H1 unless C2; E1.
+79. Nousen Vuzyboux (Satourk) cannot sign: B2 unless G2; F3; A1+G1+H1 unless B3.
+80. Nefyx Tharipreisk (Grideisk) cannot sign: F3+G3; A2+C2+H3; D3+F2.
+81. Musu Rybrytrael (Satourk) cannot sign: D3; A2+F2.
+82. Bretraesk Skuhibar (Satourk) cannot sign: F3 unless G2; A1+D1+F3.
+83. Lathul Skemaethael (Louten) cannot sign: C1+F3+H1; C3; H3.
+84. Drobra Zibitrae (Louten, veto holder) cannot sign: C3+F2+H1; H2.
+85. Ravum Zyzukrouth (Tyrei, veto holder) cannot sign: B1; E1+H3 unless F3; B3+D1+F2.
+86. Zofyrk Futolaes (Tyrei) cannot sign: E3+F3 unless A2; B1+D2+E2 unless G3.
+87. Britark Totoudo (Grideisk) cannot sign: D1+F1 unless C2; A2+B3; A1+D1+G3 unless E1.
+88. Gaemas Steiraetym (Louten) cannot sign: D1+F3+G2; A2+F2.
+89. Migix Tratraehun (Tyrei, veto holder) cannot sign: C3+H1 unless D3; F1+G2; F3+G1 unless C3.
+90. Neithu Gyhuryx (Satourk) cannot sign: A2+D2; C1 unless F2.
+91. Gike Gatytreind (Louten, veto holder) cannot sign: C1+D3+G2; A1+E3.
+92. Prevyrk Miputrein (Satourk) cannot sign: D1 unless C3.
+93. Gaheil Heitheikys (Satourk) cannot sign: C2+E3; D3+F2 unless H1; C2+E3 unless D3.
+94. Geidruk Nytheprousk (Satourk) cannot sign: C2.
+95. Bidar Labrostourk (Grideisk) cannot sign: B1+C3+F2 unless D2; E3+G2 unless B3.
+96. Deikraeth Bristeifoth (Louten) cannot sign: D2 unless C3.
+97. Theidym Greleimyr (Louten, veto holder) cannot sign: A2+F3 unless G3; D1; B1 unless D2.
+98. Puthol Souromos (Satourk, veto holder) cannot sign: A1 unless G2.
+99. Braefum Laenaeskis (Tyrei, veto holder) cannot sign: D3 unless H3.
+100. Keprark Dreipuskark (Grideisk) cannot sign: G1.
+101. Greistith Thadeidol (Tyrei) cannot sign: B1+D3+F2; D3.
+102. Bouski Granydreir (Louten) cannot sign: D2+E3 unless B2; H1 unless B2.
+103. Faethurk Paelepirk (Louten) cannot sign: F1+G1.
+104. Beitha Rokeikru (Tyrei) cannot sign: C1+H1; B1+F3+G2 unless C2; E2+G2+H3.
+105. Gryprusk Dretokur (Satourk) cannot sign: E3; D2+G2+H1 unless E2.
+106. Prodreir Skutraestous (Grideisk, veto holder) cannot sign: D2 unless F1; A1.
+107. Stoukrux Gopropox (Tyrei, veto holder) cannot sign: B1+H1 unless C1; A3+E1.
+108. Zefol Griskykask (Satourk, veto holder) cannot sign: A1+E1 unless B2; G2 unless F3.
+109. Tezuk Zaemaefisk (Grideisk) cannot sign: F2 unless G1; D2 unless H1.
+110. Mepun Dreifeisok (Satourk) cannot sign: B3+E2+H3 unless F1.
+111. Skekrok Tumafend (Satourk) cannot sign: B3+C1+H2 unless A1; H2 unless D1; F3.
+112. Skimyth Theisotroul (Grideisk) cannot sign: E1+G3; B1+D3; D3+F3 unless B3.
+113. Gaenourk Symeitrusk (Satourk) cannot sign: C3+G1+H3 unless E1; A2+B3+H1 unless E1.
+114. Kreigreix Stepimath (Grideisk) cannot sign: F2+H1.
+115. Skouvyr Vathoufas (Grideisk, veto holder) cannot sign: B1+E3+G2; E3+G1 unless B3.
+116. Duprein Renugael (Grideisk) cannot sign: A3+B1 unless D2; C3+H3 unless G2; C3+D2+F3 unless B3.
+117. Vytreth Tholeizyth (Grideisk, veto holder) cannot sign: A1+D2+H3; B3+C2; B2+C3+H3 unless A2.
+118. Dravyk Heifadrax (Grideisk) cannot sign: B2+C3; B3+G1+H2 unless A3; C2+G1.
+119. Drizol Seitruzo (Louten) cannot sign: A1+D1 unless C2; C2+F1+G1.
+120. Loubirk Kraeprasir (Satourk, veto holder) cannot sign: B1 unless F2; C3+G1.
+121. Trogil Vaepelae (Satourk, veto holder) cannot sign: B3+F2+G1 unless C3; A1; H1 unless A2.
+122. Kalo Houdygrei (Louten) cannot sign: E3 unless B3.
+123. Neiskor Breiskethuth (Grideisk) cannot sign: C3+H2 unless F3; B1+G3 unless A2; F2.
+124. Bygath Kreigreiskak (Satourk) cannot sign: A2+D3 unless H3; G1 unless F1; D1 unless F3.
+125. Lyvou Retreikral (Tyrei, veto holder) cannot sign: F2+G2+H2.
+126. Meigrei Hodonaen (Louten, veto holder) cannot sign: C3+D1+H3 unless E1; C3+D3+G1 unless B2; B3+E1+G3 unless H1.
+127. Briste Brepreisith (Louten) cannot sign: C3+G2 unless H1.
+128. Nysteix Sabrouku (Tyrei, veto holder) cannot sign: B2+H1; D3+G3 unless H1; A1+B3 unless C3.
+129. Nukun Drugeivuk (Satourk) cannot sign: C3+G3 unless D2; F2 unless A1.
+130. Timi Poutyneth (Satourk) cannot sign: D2 unless G1; E2.
+131. Fokem Dazeimei (Tyrei, veto holder) cannot sign: A1+D3+H2 unless G3; D3; B1+F3 unless G1.
+132. Fezark Stafaebrex (Grideisk) cannot sign: D3+E2; B3+C1+F2.
+133. Stalom Taedihur (Satourk, veto holder) cannot sign: G1+H1.
+134. Grostil Bydraepaeth (Louten) cannot sign: H3.
+135. Hafeind Pesogrand (Louten) cannot sign: F2+G2; C2 unless G3.
+136. Skotuk Brouthaepei (Tyrei) cannot sign: E1; A2+F1+G1 unless E2.
+137. Skamem Thepouzourk (Tyrei, veto holder) cannot sign: F3+G2.
+138. Pritrosk Thyvafon (Louten) cannot sign: E3+G2 unless A2; E1+F3 unless D3.
+139. Noupraem Sobeiprei (Louten) cannot sign: A2+F1+G2 unless H2; B1+C3+E2.
+140. Tiskas Paepyteix (Tyrei) cannot sign: G2 unless A3.
+141. Houstyrk Seipebym (Louten) cannot sign: B2+D3+H1.
+142. Bebrus Nulouhand (Grideisk) cannot sign: F3+H3 unless D2.
+143. Sypraend Zozaegan (Tyrei, veto holder) cannot sign: A2+D1; A2+E2+H1 unless C3; B3+D1+E3 unless H1.
+144. Seikym Zithuhym (Grideisk) cannot sign: A1; B3+C1 unless H3; A2+E2+H2 unless G2.
+145. Stypark Skaehadri (Satourk) cannot sign: A1+D3; D1; E2.
+146. Trobrix Bridrenan (Louten) cannot sign: A2+C2+F3 unless H2.
+147. Broty Pasutras (Tyrei) cannot sign: B1+D2+E2 unless F2; A2+D3+E3 unless H3.
+148. Grigyrk Nomogrysk (Tyrei) cannot sign: A2+D3 unless C1; B1+E2 unless F3.
+149. Stutor Fabeizoul (Louten) cannot sign: A1+F1+G1; D1+F3+H1 unless B1; B1.
+150. Kizaeth Vougekrae (Louten) cannot sign: A3+G2 unless D1; B3+F1+G3 unless C3; C2.
+151. Fuvyn Tabryhex (Tyrei) cannot sign: G3 unless B1.
+152. Skeiham Prourezi (Grideisk) cannot sign: E3+F3+G1; F1 unless G3; D2+G2 unless F3.
+153. Greifeith Britybreik (Tyrei) cannot sign: H2 unless E2; B1+D2+H3 unless G3; C3+H1.
+154. Koubo Reimaevin (Louten, veto holder) cannot sign: A1+B1 unless C3.
+155. Treiskein Zybobraend (Louten) cannot sign: D1+E3; B2 unless F3.
+156. Troubem Brifabruk (Louten) cannot sign: F2; B3+E2+F2 unless G3.
+157. Huskun Staenifeis (Satourk) cannot sign: D3+E2 unless G2; H3.
+158. Krero Kizytha (Louten) cannot sign: F3+G1+H2 unless C3; B3; D2+G2.
+159. Misaes Lougasos (Satourk, veto holder) cannot sign: A1+B3+D2.
+160. Dougok Prazaestosk (Grideisk) cannot sign: E3+F2+G1 unless B2; A2+E3 unless B3; E3.
+161. Daepou Draedoubir (Grideisk) cannot sign: D3 unless A3; D1+G1; A3+D2.
+162. Sekaend Fozyfark (Tyrei, veto holder) cannot sign: B3+F2+H3; D3 unless A3; A2+F2+H1.
+163. Nivoth Mybokru (Grideisk) cannot sign: E3+F2+H3 unless B2.
+164. Krydir Mumumoun (Louten) cannot sign: D2+E1+F2.
+165. Miskou Zukreprark (Louten) cannot sign: D1+F2 unless G1.
+166. Thirynd Nozyfok (Tyrei) cannot sign: B3+E3+G2.
+167. Rousind Kugrougrae (Grideisk, veto holder) cannot sign: C2+D3+G1; E3+F2+G1 unless D2; C2+D3+F3 unless E2.
+168. Pasith Skaeletis (Louten) cannot sign: C3 unless D1.
+169. Feiprerk Veitraskom (Louten, veto holder) cannot sign: A2+D3+H1; F2 unless H1.
+170. Megum Postyvyth (Grideisk) cannot sign: C3+H2 unless E3; A3; C3+D1+F2 unless E2.
+171. Rites Megriprein (Satourk) cannot sign: D3; A1+H3 unless E1; H1 unless E3.
+172. Fedi Draefodar (Louten) cannot sign: A1+G2 unless E3.
+173. Hadaerk Briniheik (Tyrei, veto holder) cannot sign: D3+G3+H1; H1; B3+E1.
+174. Skodrith Kaevousy (Grideisk) cannot sign: B1+D2+G1; A2+F3+H1 unless E3.
+175. Heinis Vatrougisk (Grideisk) cannot sign: A3+C2+F2 unless H2; B1+F2+H1 unless A1.
+176. Putrour Kuprousko (Louten) cannot sign: D1 unless G3; D1+E1; A2.
+177. Thaepraesk Breigrouhin (Tyrei, veto holder) cannot sign: B1+G2 unless F1; E1+F1+G2.
+178. Prithoth Soudrezei (Grideisk) cannot sign: E3; C3+D3+G2.
+179. Lunei Thosteifirk (Louten) cannot sign: C2+G1; C3+D3.
+180. Bybri Dretotysk (Satourk) cannot sign: A2 unless D2.
+181. Boupam Grevehaen (Tyrei) cannot sign: C3 unless H2; B1+C3+E2.
+182. Krythous Baedrumel (Tyrei) cannot sign: A3+G2 unless H3.
+183. Veirund Zygremerk (Satourk) cannot sign: D3+G1; A3+F1+G1 unless H3; B3 unless A2.
+184. Bistyr Hohyteisk (Louten) cannot sign: D3+E3; C2+G1+H3 unless D1.
+185. Maskouth Dreprostuk (Grideisk) cannot sign: B3+H2 unless C2; B1+G2; A3+D3+G2.
+186. Krubraeth Faselan (Satourk) cannot sign: B3 unless H3; F2.
+187. Brukaes Grimaepeix (Louten) cannot sign: C3 unless G3.
+188. Pukryl Stomutae (Tyrei, veto holder) cannot sign: C1+E2+H3.
+189. Bigysk Boskeprom (Satourk, veto holder) cannot sign: A2+C3; A1+G1 unless E1.
+190. Lapurk Fotrebraek (Grideisk) cannot sign: E3+G2 unless H3; B1+C3+H2; D2.
+191. Matrour Sikreitask (Grideisk) cannot sign: A3 unless C2; C1+D1+H3; B1+C1.
+192. Braeskousk Daekraesusk (Tyrei) cannot sign: A3+F2 unless D1; A1+E3; E3 unless C1.
+193. Toutor Dodinurk (Louten) cannot sign: E1 unless D2; E3.
+194. Greveisk Lupreitrand (Satourk, veto holder) cannot sign: G2 unless H3; F3; A2+F3+H2 unless D2.
+195. Ketram Dreskuthi (Louten, veto holder) cannot sign: G2; E3+H1 unless B2.
+196. Tobreisk Zaenirirk (Tyrei) cannot sign: E3; C3+G1.
+197. Trelar Raehaepryl (Tyrei) cannot sign: B3 unless A1; G1 unless E2; A1 unless E2.
+198. Lypu Vokraprein (Tyrei) cannot sign: G1 unless D2; D3.
+199. Zuthael Noukrilesk (Tyrei) cannot sign: B3; A1+C3+E1.
+200. Stoudryrk Mamadek (Louten) cannot sign: D1 unless F1; A3+D1; A1+B2+F2.
+201. Skokound Kyskamur (Grideisk) cannot sign: A2+H2 unless E2; E3 unless G3; A1+E3+G1 unless D1.
+202. Vabix Mehimom (Tyrei, veto holder) cannot sign: G1 unless D3; C3.
+203. Gristei Temaestil (Grideisk) cannot sign: B3+E1 unless H1.
+204. Grathei Skadagyl (Satourk) cannot sign: A2+C3+D3.
+205. Briskysk Praebredra (Satourk) cannot sign: A1+E1 unless G2.
+206. Guteth Geskigour (Tyrei) cannot sign: A1+D3 unless F2.
+207. Brisysk Rafazand (Satourk) cannot sign: A3+B3+H3; D1; A1+B2 unless H3.
+208. Bolil Gupraboth (Louten) cannot sign: A1+E3; C3+D1+E1 unless A3; D1+F2+G1 unless B2.
+209. Misuk Marouprein (Louten) cannot sign: A2+E2 unless H1.
+210. Zasaes Gipeifyth (Louten, veto holder) cannot sign: A1 unless H2; A1+F1+G3 unless C1; A1+E1.
+211. Krikreil Bystuskond (Grideisk, veto holder) cannot sign: H1.
+212. Figaesk Brougragoth (Tyrei) cannot sign: C3+F3+H1; E3 unless B2.
+213. Tougrok Kipunok (Louten) cannot sign: G3 unless A1.
+214. Braebryl Bruleiho (Satourk, veto holder) cannot sign: G1; B3+C3+F3; A2+C1+G1 unless E2.
+215. Kourek Hipaetin (Grideisk) cannot sign: D1+F2+H1.
+216. Fudeil Krouprugram (Satourk) cannot sign: F2+G1.
+217. Beinourk Zouthatro (Louten) cannot sign: A2+B2+D2 unless F3; B2.
+218. Trupyn Katreidreisk (Tyrei) cannot sign: C1+F3; F3+G2; B2+E2+G2.
+219. Laegrael Tuleipeith (Satourk) cannot sign: E2+G2; C3+F1; D3 unless C2.
+220. Skifar Gragrisei (Louten) cannot sign: B2 unless C3.
+221. Naefis Sohaethex (Louten, veto holder) cannot sign: F1.
+222. Dograe Vuhavyrk (Satourk, veto holder) cannot sign: B1+E2+G2; E2 unless G1; A2+F3+G1.
+223. Bipron Krevireth (Tyrei) cannot sign: A2+C3+H1; G1+H3; C3+G1+H3 unless D1.
+224. Heton Meleikroun (Grideisk, veto holder) cannot sign: A1+C3+E3; G1+H2 unless D1.
+225. Gravik Vamaezun (Grideisk) cannot sign: A2+G2; F2 unless H2.
+226. Deskas Thaethupen (Louten) cannot sign: D2+E3 unless H1.
+227. Diherk Skaeprapreil (Satourk) cannot sign: H1; G1.
+228. Debrouth Hihezoth (Satourk) cannot sign: A1 unless H3.
+229. Thuseith Zinibryl (Grideisk) cannot sign: B3+G2.
+230. Hiproth Hobroumousk (Louten) cannot sign: D3+E2+G1 unless A2; C3+H2; B3.
+231. Dreizaek Trikreipax (Tyrei) cannot sign: A2+D3+G2; D2+F1+G2 unless C2; A1+E3+G2 unless B3.
+232. Dagae Dadrike (Grideisk) cannot sign: F2.
+233. Feibroth Trumoudaex (Grideisk) cannot sign: B3+C1 unless D3.
+234. Zeitroth Skaleipum (Grideisk) cannot sign: H1 unless A3.
+235. Suhath Vipreiburk (Tyrei, veto holder) cannot sign: D1+G2; B3+F3; C3+G2 unless E1.
+236. Poutheil Skufutham (Louten, veto holder) cannot sign: E3.
+237. Bretork Draetistu (Satourk) cannot sign: B1 unless E3.
+238. Lipa Vaezetaes (Tyrei) cannot sign: C3+E1 unless B3; A2+D3.
+239. Thiskend Gizaskask (Tyrei) cannot sign: B3+C2+D1 unless F1.
+240. Thedek Ridytrork (Louten) cannot sign: B2+C2+F3 unless E1; A2+E1+H2 unless G1.
 ```
 
 ## Question 1
@@ -90,13 +270,13 @@ Question. Choose the best package. If several packages are equally good, any one
 End with a last line in exactly this form: FINAL: {"A": <option number>, "B": <option number>, "C": <option number>, "D": <option number>, "E": <option number>, "F": <option number>, "G": <option number>, "H": <option number>}
 ```
 
-Computed answer: `FINAL: {"A": 2, "B": 2, "C": 3, "D": 2, "E": 2, "F": 1, "G": 2, "H": 2}`
+Computed answer: `FINAL: {"A": 2, "B": 2, "C": 2, "D": 2, "E": 2, "F": 1, "G": 3, "H": 3}`
 
 ## Question 2
 
 ```
-Question. Suppose every stakeholder from the Louten district leaves the talks, so their limits no longer count. Choose the best package for the stakeholders who remain. If several packages are equally good, any one of them is a full answer.
+Question. Suppose every stakeholder from the Satourk district leaves the talks, so their limits no longer count. Choose the best package for the stakeholders who remain. If several packages are equally good, any one of them is a full answer.
 End with a last line in exactly this form: FINAL: {"A": <option number>, "B": <option number>, "C": <option number>, "D": <option number>, "E": <option number>, "F": <option number>, "G": <option number>, "H": <option number>}
 ```
 
-Computed answer: `FINAL: {"A": 3, "B": 2, "C": 3, "D": 1, "E": 1, "F": 1, "G": 2, "H": 3}`
+Computed answer: `FINAL: {"A": 2, "B": 2, "C": 2, "D": 2, "E": 2, "F": 1, "G": 3, "H": 3}`
