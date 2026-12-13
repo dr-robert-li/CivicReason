@@ -1,0 +1,22 @@
+# keys and local settings: never commit
+.env
+.env.*
+!.env.example
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# local result runs and logs (publish chosen results on purpose)
+/runs/
+*.log
+
+# assistant and editor files
+CLAUDE.md
+.claude/
+.gsd/
+.vscode/
+.idea/
