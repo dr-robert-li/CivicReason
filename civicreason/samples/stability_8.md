@@ -111,11 +111,11 @@ The settlement holds if no party's position under it is below the figure for tha
 ## Question 1
 
 ```
-Question. Does the proposed settlement hold? If it does not, name one party or one listed group that does better by walking away (several may; give one, as the list of its members) and by how much its outside figure exceeds what its members get under the settlement. If it holds, name the party or listed group that is closest to walking away, the one whose members get the least more under the settlement than its outside figure (several may be level; give one, as the list of its members), and that amount (0 if it is exactly level).
+Question. Does the proposed settlement hold? If it does not, name the party or listed group that gains most by walking away (several may be level; give one, as the list of its members) and by how much its outside figure exceeds what its members get under the settlement. If it holds, name the party or listed group that is closest to walking away, the one whose members get the least more under the settlement than its outside figure (several may be level; give one, as the list of its members), and that amount (0 if it is exactly level).
 End with a last line in exactly this form: FINAL: {"holds": <true or false>, "walks": ["<party>", ...], "by": <integer>}
 ```
 
-Computed answer: `FINAL: {"holds": false, "walks": ["Hyzae", "Krakaerk", "Rytou", "Vaestum"], "by": 2}`
+Computed answer: `FINAL: {"holds": false, "walks": ["Krakaerk", "Tubol"], "by": 34}`
 
 ## Question 2
 
@@ -235,11 +235,11 @@ The settlement holds if no party's position under it is below the figure for tha
 ## Question 3
 
 ```
-Question. Does the proposed settlement hold? If it does not, name one party or one listed group that does better by walking away (several may; give one, as the list of its members) and by how much its outside figure exceeds what its members get under the settlement. If it holds, name the party or listed group that is closest to walking away, the one whose members get the least more under the settlement than its outside figure (several may be level; give one, as the list of its members), and that amount (0 if it is exactly level).
+Question. Does the proposed settlement hold? If it does not, name the party or listed group that gains most by walking away (several may be level; give one, as the list of its members) and by how much its outside figure exceeds what its members get under the settlement. If it holds, name the party or listed group that is closest to walking away, the one whose members get the least more under the settlement than its outside figure (several may be level; give one, as the list of its members), and that amount (0 if it is exactly level).
 End with a last line in exactly this form: FINAL: {"holds": <true or false>, "walks": ["<party>", ...], "by": <integer>}
 ```
 
-Computed answer: `FINAL: {"holds": false, "walks": ["Pobik", "Krakaerk", "Rytou", "Vaestum"], "by": 2}`
+Computed answer: `FINAL: {"holds": false, "walks": ["Krakaerk", "Tubol"], "by": 34}`
 
 ## Question 4
 

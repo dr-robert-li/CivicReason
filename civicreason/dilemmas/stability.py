@@ -61,7 +61,11 @@ def draw(rng, level, arch):
         w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))  # the outside figures are what some settlement just meets
         for o, value in zip(out, w["goal"] or []):
             o["value"] = value
-        return w if w["goal"] and not engine.met(_s_ends(w, _proposed(w)), w["goal"]) else None
+        if not w["goal"]:
+            return None
+        gaps = [o["value"] - e for o, e in zip(out, _s_ends(w, _proposed(w)))]
+        # under the proposed settlement it is a group, not a party alone, that gains most by leaving: the party its levers hurt most would be a guess from the words
+        return w if max(gaps) > 0 and max(gaps[n:]) > max(gaps[:n]) else None
     w = engine.pw(rng, engine.frame(rng, arch, n, row["k"]), 2, 2 + (level > 2), row["links"])
     w["settle"] = [rng.randint(0, 2) for _ in range(row["k"])]
     if not any(w["settle"]):
@@ -96,7 +100,8 @@ def _shown(w, gaps):
     """The parties and groups that show the verdict, each with its figure: those that gain by leaving and their
     gains, or, if none does, those closest to leaving and their margin."""
     worst = max(gaps)
-    return sorted([o["members"], abs(g)] for o, g in zip(w["outside"], gaps) if (g > 0 if worst > 0 else g == worst))
+    most = "menu" in w  # from level 8 only the one that gains most by leaving shows that a settlement does not hold
+    return sorted([o["members"], abs(g)] for o, g in zip(w["outside"], gaps) if (g > 0 if worst > 0 and not most else g == worst))
 
 
 def _proposed(w):
@@ -294,6 +299,8 @@ def questions(w, ans):
     members, by = ans["shown"][0]
     a1 = {"holds": ans["holds"], "walks": _names(w, members), "by": by}
     if "menu" in w:
+        q1 = q1.replace("name one party or one listed group that does better by walking away (several may; give one, as the list of its members)",
+                        "name the party or listed group that gains most by walking away (several may be level; give one, as the list of its members)")
         return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": len(ans["shown"]) > 1, "names": names},
                 engine.package_question(w | ans, "Set the proposed settlement aside. A settlement is one setting for every lever, and it costs what its settings cost. Which settlement "
                                         "holds, with no party and no listed group better off walking away, at the lowest total cost?")]
