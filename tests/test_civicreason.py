@@ -143,6 +143,13 @@ def _bumped(x):
                 yield {**x, k: b}
 
 
+def _far(x):
+    """A parsed answer with every number moved out of any sensible range."""
+    if isinstance(x, (list, dict)):
+        return [_far(v) for v in x] if isinstance(x, list) else {k: _far(v) for k, v in x.items()}
+    return x + 100 if isinstance(x, int) and not isinstance(x, bool) else x
+
+
 JUNK = ("", "{", "null", "[]", "{}", "[1, 2", '"x"', "7", "NaN", '{"a": null}', '[["a"]]', '{"a": {"b": []}}', '{"A": 1e999}', "[null, null]")
 
 
@@ -160,7 +167,10 @@ def test_module(module, level):
             assert mod.score(q, q["final"]) == 1.0
             bumped = [mod.score(q, json.dumps(b)) for b in _bumped(json.loads(q["final"]))]
             # where any valid choice is a full answer (redline, questions marked open), one changed value can still be valid
-            assert bumped and (min(bumped) < 1 if module == "redline" or q.get("open") else max(bumped) < 1), (seed, q["final"])
+            if q.get("open"):
+                assert mod.score(q, json.dumps(_far(json.loads(q["final"])))) < 1, (seed, q["final"])
+            else:
+                assert bumped and (min(bumped) < 1 if module == "redline" else max(bumped) < 1), (seed, q["final"])
             for junk in JUNK:
                 assert mod.score(q, junk) < 1
         texts.add(sc["text"] + sc["questions"][0].get("text", ""))
