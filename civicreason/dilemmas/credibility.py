@@ -42,7 +42,8 @@ def draw(rng, level, arch):
         x["actor"] = w["own"][rng.choice(x["when"])[0]]
     w["deal"] = [0] * k
     free, at = _s_play(w, None)
-    if free == _wordy(w) and rng.random() < 0.98:
+    said = _wordy(w)
+    if free == said and rng.random() < 0.995:
         return None  # what the words alone point to may be what results, but hardly ever: sizes and joint effects decide
     movers = sorted(set(w["own"]))
     easy = arch["lot"] < 0.12  # the agreement that needs no device: what the parties would do anyway
@@ -56,20 +57,20 @@ def draw(rng, level, arch):
         if not better or (not any(free) and rng.random() < 0.98):
             return None  # "nobody moves a lever" may be what results, but hardly ever: it is what answering with nothing says
         w["deal"] = rng.choice(better)
-        if w["deal"] == _wordy(w) and rng.random() < 0.9:
+        if w["deal"] == said and rng.random() < 0.9:
             return None  # nor is the agreed package often the one the words point to
     offers = [{"kind": "bond", "actors": [a], "size": rng.randint(1, 6)} for a in movers] + [{"kind": "bond", "actors": movers, "size": rng.randint(1, 6)}]
     offers += [{"kind": "delegate", "lever": l} for l in range(k)]
     offers += [{"kind": "move", "lever": l, "to": to} for l in range(k) for to in ("first", "last") if l != (0 if to == "first" else k - 1)]
     rng.shuffle(offers)
-    keeps = [d for d in offers if _s_play(w, d)[0] == w["deal"]]
+    ends = [(d, _s_play(w, d)[0]) for d in offers]
+    offers = [d for d, end in ends if end != said or rng.random() < 0.03]  # nor is a device often offered that brings it about
+    keeps = [d for d, end in ends if end == w["deal"] and d in offers]
     breaks = [d for d in offers if d not in keeps]
-    if not keeps or not (breaks or easy):
+    if not keeps or not (breaks or easy) or len(offers) < row["devices"]:
         return None  # some device must deliver the agreed package and, where one is needed, some must not
     first = keeps[:1] + breaks[:1]
     w["devices"] = rng.sample((first + [d for d in offers if d not in first])[:row["devices"]], row["devices"])
-    if any(_s_play(w, d)[0] == _wordy(w) for d in w["devices"]) and rng.random() < 0.9:
-        return None  # nor does a device often bring it about
     return w
 
 

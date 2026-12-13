@@ -59,7 +59,16 @@ def draw(rng, level, arch):
         return None
     if s["top"] is None and row["foresight"] and s["adopted"] == _s_adopted(w, _margins(w), False):
         return None  # where foresight is asked for, it changes what is adopted
+    if s["gainers"] == _wordy(ranks)[1] and rng.random() < 0.5:
+        return None  # who could gain by misreporting is a matter of the seats: half the draws where the first choices alone give it away are not used
     return w
+
+
+def _wordy(ranks):
+    """What a reader of the words alone expects: the option most blocs put first wins, and every bloc that put another one first could gain."""
+    firsts = [r[0] for r in ranks]
+    top = max(sorted(set(firsts)), key=firsts.count)
+    return top, [b for b, f in enumerate(firsts) if f != top]
 
 
 def _margins(w):
@@ -213,10 +222,9 @@ def baseline(q, kind, rng):
     a = q["answer"]
     if "wins" in a or kind == "greedy":
         return None
-    if kind == "words":  # the option most blocs put first wins; every bloc that put another one first could gain. No count can be read off the words.
-        firsts = [r[0] for r in a["ranks"]]
-        top = max(sorted(set(firsts)), key=firsts.count)
-        return {"winner": [a["letters"][top], 0], "gainers": [x for x, f in zip(q["names"], firsts) if f != top]}
+    if kind == "words":  # no count can be read off the words
+        top, gainers = _wordy(a["ranks"])
+        return {"winner": [a["letters"][top], 0], "gainers": [q["names"][b] for b in gainers]}
     if kind == "random":
         return {"winner": [rng.choice(a["letters"]), rng.randint(0, 2 * a["winner"][1] + 2)], "gainers": rng.sample(q["names"], rng.randint(0, len(q["names"])))}
     return {"winner": ["A", 0], "gainers": []}
