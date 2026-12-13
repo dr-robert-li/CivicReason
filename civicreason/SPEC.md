@@ -267,8 +267,14 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - `--provider-only`, `--no-fallbacks`, `--deny-data-collection` set `provider.only`, `provider.allow_fallbacks:
   false` and `provider.data_collection: "deny"`; `--reasoning-effort` sets `reasoning.effort`. Results name the
   provider and model the endpoint reported for each request.
-- The only headers sent are the content type and the key. No header or field names the user or the project. The
-  key is read from the environment (or a `.env` file in the working directory) and is never printed or stored.
+- The only headers sent are the content type and the key. No header or field names the user or the project.
+- Key: read from the environment variable `OPENROUTER_API_KEY` (or the one named with `--key-env`), then
+  `CIVICREASON_API_KEY`, then the same names in a `.env` file in the working directory. A key from the
+  environment is sent to the URL of the run, whatever it is. A key that was only found in the `.env` file was
+  loaded without being asked for, so it is sent only when the URL is `https` and its host is `openrouter.ai` or a
+  subdomain; for any other URL the runner does not use it, sends no key, and says on stderr to pass the key
+  through the environment variable. The key is never printed, logged or stored, and is cut out of error text
+  that echoes it.
 - Cost is read from `usage.cost`. `--max-cost` ends a run once the reported total for the result file reaches it;
   HTTP 402 ends it too. Both leave the files ready for the same command to carry on.
 - Batch path (`--batch`): items are submitted in chunks to `{base}/batches`, one batch at a time; the batch ids are

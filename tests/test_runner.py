@@ -209,18 +209,46 @@ def test_key_from_environment_or_file(stub, tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)  # no .env here
     keyfile = tmp_path / "keyfile"
     keyfile.write_text(f"# a comment\nexport OTHER = 1\nCIVICREASON_API_KEY='sk-second'\nFAKE_KEY=\"{KEY}\"\n")
-    assert run.api_key("FAKE_KEY") is None and run.api_key("FAKE_KEY", tmp_path / "missing") is None
-    assert run.api_key("FAKE_KEY", keyfile) == KEY and run.api_key("ABSENT", keyfile) == "sk-second"
+    home = "https://openrouter.ai/api/v1"
+    assert run.api_key("FAKE_KEY", url=home) is None and run.api_key("FAKE_KEY", tmp_path / "missing", home) is None
+    assert run.api_key("FAKE_KEY", keyfile, home) == KEY and run.api_key("ABSENT", keyfile, home) == "sk-second"
     monkeypatch.setenv("CIVICREASON_API_KEY", "sk-env-second")
-    assert run.api_key("FAKE_KEY", keyfile) == "sk-env-second", "the environment comes before the file"
+    assert run.api_key("FAKE_KEY", keyfile, home) == "sk-env-second", "the environment comes before the file"
     monkeypatch.setenv("FAKE_KEY", KEY)
-    assert run.api_key("FAKE_KEY", keyfile) == KEY
+    assert run.api_key("FAKE_KEY", keyfile, home) == KEY
     monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right", "flaky"]))
     run.main(["--url", stub.url, "--model", "m", "--out", "runs/m.jsonl", "--key-env", "FAKE_KEY", "--provider-only", "a,b", "--no-fallbacks",
               "--reasoning-effort", "low", "--max-cost", "9", "--timeout", "10"])
     io = capsys.readouterr()
     assert stub.headers[0]["authorization"] == f"Bearer {KEY}" and KEY not in io.out + io.err + _stored(tmp_path / "runs" / "m.jsonl")
     assert stub.seen[0]["provider"] == {"only": ["a", "b"], "allow_fallbacks": False} and stub.seen[0]["reasoning"] == {"effort": "low"}
+
+
+def test_key_from_a_file_goes_to_openrouter_only(stub, tmp_path, monkeypatch, capsys):
+    """A key the runner found by itself in a .env file is sent to https://openrouter.ai and its subdomains and nowhere
+    else. A key in the environment was put there for the run and is sent wherever the run points."""
+    for name in ("OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".env").write_text(f"OPENROUTER_API_KEY={KEY}\n")  # a made-up key in a made-up file
+    for url in ("https://openrouter.ai/api/v1", "https://OpenRouter.ai/api/v1/chat/completions", "https://eu.openrouter.ai/api/v1", "https://openrouter.ai:443/api/v1"):
+        assert run.api_key(url=url) == KEY and capsys.readouterr().err == ""
+    for url in (stub.url, "http://openrouter.ai/api/v1", "https://openrouter.ai.example.com/v1", "https://notopenrouter.ai/v1", "https://example.com/openrouter.ai",
+                "https://openrouter.ai@example.com/v1", "https://example.com/v1?host=openrouter.ai", "https://openrouter.ai.:443/v1", "openrouter.ai/api/v1", ""):
+        assert run.api_key(url=url) is None, url
+        err = capsys.readouterr().err
+        assert "OPENROUTER_API_KEY" in err and "environment variable" in err and KEY not in err
+    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right"]))
+    args = ["--url", stub.url, "--model", "m", "--timeout", "10", "--out"]
+    run.main(args + ["runs/file.jsonl"])
+    io = capsys.readouterr()
+    assert "authorization" not in stub.headers[-1] and "no key is sent" in io.err and KEY not in io.out + io.err + _stored(tmp_path / "runs" / "file.jsonl")
+    run.main(args + ["runs/batch.jsonl", "--batch", "--batch-poll", "0"])  # the batch path takes its key the same way
+    assert not any("authorization" in h for h in stub.headers) and len(stub.batches) == 1 and "no key is sent" in capsys.readouterr().err
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-from-the-environment")
+    run.main(args + ["runs/env.jsonl"])
+    io = capsys.readouterr()
+    assert stub.headers[-1]["authorization"] == "Bearer sk-from-the-environment" and "no key is sent" not in io.err and "sk-from" not in io.out + io.err
 
 
 def test_trace_command(stub, tmp_path, capsys):

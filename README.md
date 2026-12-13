@@ -79,9 +79,12 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
 - The server's context window should be at least 64,000 tokens: the reply (thinking and answer together) may
   use up to 32,000.
 - If the endpoint needs a key, put it in the environment variable `OPENROUTER_API_KEY` or `CIVICREASON_API_KEY`
-  (or name another with `--key-env`), or in a `.env` file in the directory you run from (see `.env.example`).
-  The key is sent to the `--url` you give and nowhere else; it is never printed or written to any file. No
-  header names you or your project.
+  (or name another with `--key-env`). A key in the environment is sent to the `--url` you give and nowhere else.
+- For OpenRouter you can keep the key in a `.env` file in the directory you run from instead (see
+  `.env.example`). A key found there is sent only to `https://openrouter.ai` or a subdomain of it. For any other
+  `--url` the runner does not use it, sends no key and says so; to send a key to that endpoint, set it in the
+  environment for the run.
+- The key is never printed or written to any file. No header names you or your project.
 - Stopping and starting is safe: run the same command again and it carries on where it stopped. Requests that
   failed (server down, timeout) are tried again; answered ones are not. After three failures in a row the run
   stops, so a dead server does not fill the file with errors.

@@ -11,7 +11,8 @@
 One request per question. Every request writes one JSON row to the result file and one trace record (prompt, full
 reply, reasoning text) to NAME.traces.jsonl.gz beside it, both flushed and fsynced. Resumable: request ids already
 in the result file are skipped, except ones that ended in `api_error`, which are tried again. Replies are read as
-a stream. The only headers sent are the content type and the key; the key is never printed or stored.
+a stream. The only headers sent are the content type and the key; the key is never printed or stored. A key found
+in a .env file is sent to openrouter.ai only; for any other endpoint, set the key in the environment.
 Standard library only.
 """
 import argparse
@@ -22,12 +23,14 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 from civicreason import score, trace
 
 CONFIG = score.CONFIG
+KEY_HOST = "openrouter.ai"  # the only host a key found in a .env file is sent to
 OPTIONAL = ("temperature", "seed", "stream_options")  # left out, and recorded, when an endpoint rejects them by name
 CONFIDENCE = ("Just before that last line, write one line of the form CONFIDENCE: <0-100>, the chance in percent that your "
               "answer is fully correct.")
@@ -66,20 +69,35 @@ class Stop(Exception):
     """The run has to end here, cleanly; the same command resumes it."""
 
 
-def api_key(name="OPENROUTER_API_KEY", env_file=".env"):
-    """The key from the environment variable `name`, else CIVICREASON_API_KEY, else the same names in a .env file in the
-    current directory (lines of NAME=value). None when there is none. The key is never printed, logged or stored."""
-    names, found = (name, "CIVICREASON_API_KEY"), dict(os.environ)
-    if not any(found.get(n) for n in names):
-        try:
-            lines = Path(env_file).read_text().splitlines()
-        except OSError:
-            lines = []
-        for line in lines:
-            k, eq, v = line.strip().removeprefix("export ").partition("=")
-            if eq and not k.startswith("#"):
-                found[k.strip()] = v.strip().strip("'\"")
-    return next((found[n] for n in names if found.get(n)), None)
+def api_key(name="OPENROUTER_API_KEY", env_file=".env", url=""):
+    """The key to send to `url`: the environment variable `name`, else CIVICREASON_API_KEY, else the same names in a
+    .env file in the current directory (lines of NAME=value). None when there is none.
+
+    A key from the environment was put there for this run and is sent wherever the run points. A key found in the
+    file was loaded without being asked for, so it is sent only to https://openrouter.ai and its subdomains: for any
+    other URL it is not used, and a note on stderr says how to pass a key on purpose.
+    The key is never printed, logged or stored."""
+    names = (name, "CIVICREASON_API_KEY")
+    key = next((os.environ[n] for n in names if os.environ.get(n)), None)
+    if key:
+        return key
+    try:
+        lines = Path(env_file).read_text().splitlines()
+    except OSError:
+        return None
+    found = {}
+    for line in lines:
+        k, eq, v = line.strip().removeprefix("export ").partition("=")
+        if eq and not k.startswith("#"):
+            found[k.strip()] = v.strip().strip("'\"")
+    key = next((found[n] for n in names if found.get(n)), None)
+    to = urllib.parse.urlsplit(url)
+    host = to.hostname or ""
+    if key and not (to.scheme == "https" and (host == KEY_HOST or host.endswith("." + KEY_HOST))):
+        print(f"note: the key found in {env_file} is only ever sent to https://{KEY_HOST}, and this run goes to {to.scheme}://{host}, so no key is sent. "
+              f"To send one there, set the environment variable {name} for this run.", file=sys.stderr)
+        return None
+    return key
 
 
 def call(url, api_key=None, body=None, timeout=300):
@@ -412,7 +430,7 @@ def main(argv=None):
     ap.add_argument("--seeds", help="comma-separated scenario seeds instead of the ones in config.json")
     ap.add_argument("--timeout", type=float, help=f"longest wait in seconds for the next piece of a reply (default {CONFIG['timeout_seconds']})")
     ap.add_argument("--extra", help="JSON object merged into every request body")
-    ap.add_argument("--key-env", default="OPENROUTER_API_KEY", help="environment variable holding the API key, if any (then CIVICREASON_API_KEY, then a .env file here)")
+    ap.add_argument("--key-env", default="OPENROUTER_API_KEY", help="environment variable holding the API key, if any (then CIVICREASON_API_KEY, then a .env file here, whose key is sent to openrouter.ai only)")
     ap.add_argument("--provider-only", help="comma-separated provider slugs the request may be served by (provider.only)")
     ap.add_argument("--no-fallbacks", action="store_true", help="never route to another provider (provider.allow_fallbacks false)")
     ap.add_argument("--deny-data-collection", action="store_true", help="only providers that do not keep or train on prompts (provider.data_collection deny)")
@@ -443,12 +461,13 @@ def main(argv=None):
     its = build_items(CONFIG, seeds)
     extra = options(args.provider_only.split(",") if args.provider_only else None, args.no_fallbacks, args.deny_data_collection,
                     args.reasoning_effort, json.loads(args.extra) if args.extra else None)
+    key = api_key(args.key_env, url=args.url)
     if args.batch:
         from civicreason import batch
-        n = batch.run_batch(its, args.url, args.model, args.out, extra=extra, api_key=api_key(args.key_env), chunk=args.batch_chunk,
+        n = batch.run_batch(its, args.url, args.model, args.out, extra=extra, api_key=key, chunk=args.batch_chunk,
                             max_cost=args.max_cost, poll=args.batch_poll)
     else:
-        n = run(its, args.url, args.model, args.out, extra=extra, api_key=api_key(args.key_env), timeout=args.timeout, max_cost=args.max_cost)
+        n = run(its, args.url, args.model, args.out, extra=extra, api_key=key, timeout=args.timeout, max_cost=args.max_cost)
     rows = score.load(args.out)
     print(f"{n} rows written in this run; {len(rows)} of {len(its)} requests on record in {args.out}")
     print(score.render(*score.rank({Path(args.out).stem: rows})))
