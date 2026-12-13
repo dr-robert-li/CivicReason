@@ -1,0 +1,141 @@
+"""CivicReason batch path: the same items through an asynchronous batch endpoint (OpenRouter's POST {base}/batches).
+
+    python -m civicreason.run --url https://openrouter.ai/api/v1 --model AUTHOR/NAME --out results/NAME.jsonl \
+        --batch --batch-chunk 20 --max-cost 5
+
+Items go out in chunks, one batch at a time: submit a chunk, wait for it, fetch its results, write the same rows and
+traces as the direct path, check the cost cap, submit the next chunk. Each batch id is appended to
+NAME.batches.jsonl beside the result file as soon as the endpoint returns it, so a dropped session resumes by
+polling: run the same command again. A request that failed inside a batch is an `api_error` row and is sent again
+by the next run. Run again with the same flags: the parameters recorded for a row are rebuilt from them.
+
+Written from the documentation alone, before any batch had been submitted. What the documentation read did not
+settle is marked `guess:` below and has to be checked against the first real batch. Standard library only.
+"""
+import json
+import sys
+import time
+import urllib.parse
+
+from civicreason import run
+
+ENDED = ("completed", "failed", "expired", "cancelled")
+
+
+def _json(url, api_key, body=None):
+    with run.call(url, api_key, body) as resp:
+        return json.loads(resp.read())
+
+
+def submit(base, model, bodies, provider=None, api_key=None):
+    """Submit one batch -> its id. The endpoint wants the fields in this order, `requests` last."""
+    payload = {"endpoint": "/v1/chat/completions", "model": model, "completion_window": "24h"}
+    if provider:
+        payload["provider"] = provider
+    payload["requests"] = [{"custom_id": item_id, "body": body} for item_id, body in bodies]
+    return _json(f"{base}/batches", api_key, payload)["id"]  # guess: the id is in the field `id`
+
+
+def results(base, batch_id, api_key=None):
+    """Every result row of a batch, in whatever order the endpoint gives them."""
+    rows, query = [], ""
+    while True:
+        # guess: pages are {"data": [...]} followed either by `next_cursor` (sent back as ?cursor=) or by `has_more`
+        # with `last_id` (sent back as ?after=). The documentation says "paginated" and no more.
+        page = _json(f"{base}/batches/{batch_id}/results{query}", api_key)
+        data = page if isinstance(page, list) else page.get("data") or []
+        rows += data
+        cursor = isinstance(page, dict) and (page.get("next_cursor") or (page.get("has_more") and page.get("last_id")))
+        if not cursor or not data:
+            return rows
+        query = "?" + urllib.parse.urlencode({"cursor" if page.get("next_cursor") else "after": cursor})
+
+
+def _reply(result):
+    """One result row -> (reply, error text), as the direct path would have had them."""
+    resp = result.get("response") or {}
+    try:
+        if result.get("error") or resp.get("status_code", 200) != 200:
+            raise run.ApiError(resp.get("status_code"), json.dumps(result.get("error") or resp.get("body")))
+        return run.parse([resp.get("body") or {}]), None
+    except run.ApiError as e:
+        return run.failure(e)
+
+
+def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, chunk=20, max_cost=None, poll=60, sleep=time.sleep):
+    """Run every item not yet in `out` through the batch endpoint. Returns the number of rows written.
+
+    max_cost (USD) is checked before each submission against the cost reported so far, so one chunk can overshoot it by
+    its own cost: size the chunks against the worst case. HTTP 402 on submission ends the run cleanly.
+    """
+    # ponytail: one batch in flight at a time, so the cap can act on reported cost. Several in flight would be faster
+    # and would spend up to that many chunks past the cap; add when turnaround, not spend, is the limit.
+    out = run.prepare(out)
+    state = out.with_suffix(".batches.jsonl")
+    base = url.rstrip("/").removesuffix("/chat/completions")
+    extra = dict(extra or {})
+    wanted = extra.pop("provider", None) or {}
+    provider = {k: wanted[k] for k in ("only", "allow_fallbacks") if k in wanted}  # the only provider fields a batch takes
+    if set(wanted) - set(provider):
+        print(f"note: {sorted(set(wanted) - set(provider))} cannot be set for a batch; the data policy has to be set on the account", file=sys.stderr)
+    by_id = {it["id"]: it for it in items}
+    sent, closed = {}, {}
+    for line in state.read_text().splitlines() if state.exists() else []:
+        try:
+            r = json.loads(line)
+            (sent if "items" in r else closed)[r["batch"]] = r["items"] if "items" in r else r.get("cost")
+        except (ValueError, KeyError, TypeError):
+            pass  # a line torn by a crash
+
+    written = 0
+
+    def collect(batch_id):
+        """Wait for one batch, write its rows and traces, and close it in the state file."""
+        nonlocal written
+        fails = 0
+        while True:
+            try:
+                info, fails = _json(f"{base}/batches/{batch_id}", api_key), 0
+            except (run.ApiError, OSError) as e:
+                info, fails = {}, fails + 1
+                if fails >= cfg["max_consecutive_errors"]:
+                    raise run.Stop(f"batch {batch_id} could not be checked ({e})") from None
+            if info.get("status") in ENDED:
+                break
+            sleep(poll)
+        try:
+            got = {r.get("custom_id"): r for r in results(base, batch_id, api_key)}
+        except run.ApiError:
+            if info["status"] == "completed":
+                raise
+            got = {}  # a batch that failed may have no results to fetch
+        have = run.done_ids(out)
+        for item_id in sent[batch_id]:
+            if item_id in got and item_id in by_id and item_id not in have:  # without a result it is sent again by a later run
+                it = by_id[item_id]
+                run.record(out, it, model, cfg, run.request_body(it, model, cfg, extra), (), *_reply(got[item_id]), batch=batch_id)
+                written += 1
+        closed[batch_id] = (info.get("usage") or {}).get("cost")  # guess: the cost of the whole batch is reported here
+        run.append(state, {"batch": batch_id, "status": info["status"], "cost": closed[batch_id]})
+        if info["status"] != "completed":
+            raise run.Stop(f"batch {batch_id} ended as {info['status']}")
+
+    try:
+        for batch_id in [b for b in sent if b not in closed]:  # a dropped session picks up here
+            collect(batch_id)
+        skip = run.done_ids(out)
+        todo = [it for it in items if it["id"] not in skip]
+        for i in range(0, len(todo), chunk):
+            total = run.spent(out, closed)
+            if max_cost is not None and total >= max_cost:
+                raise run.Stop(f"reported cost {total:.4f} USD has reached the cap of {max_cost} USD")
+            part = todo[i:i + chunk]
+            # guess: each request body is a whole chat completion body, `model` included
+            batch_id = submit(base, model, [(it["id"], run.request_body(it, model, cfg, extra)) for it in part], provider, api_key)
+            sent[batch_id] = [it["id"] for it in part]
+            run.append(state, {"batch": batch_id, "items": sent[batch_id]})
+            collect(batch_id)
+    except (run.Stop, run.ApiError) as e:
+        print(f"stopping: {e}; run again to resume", file=sys.stderr)
+    print(f"{len(closed)} of {len(sent)} batches collected; reported cost so far {run.spent(out, closed):.4f} USD", file=sys.stderr)
+    return written

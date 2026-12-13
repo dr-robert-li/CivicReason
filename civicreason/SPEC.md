@@ -28,8 +28,10 @@ Open until the freeze (the calibration pilot may change these, and only these):
   Calibration targets for the pilot: the strongest current reference model scores about 25 to 35 at level 5 in
   each module and no more than about 70 on the headline; a 2024-era model scores clearly above zero at level 1 in
   each module and about 10 or more on the headline.
-- The tier weights. `config.json` now has 0.3 for Foundations and 0.7 for Dilemmas. This is a proposal and has
-  not been confirmed; it is settled at the freeze.
+- The weight of each tier in the headline. It is undecided and is settled at the freeze. Until then no weight is
+  written into `config.json`: by default every module or question type counts the same, which with all 21 present
+  gives Foundations 8/21 (0.381) and Dilemmas 13/21 (0.619). `--tier-weights` sets other weights, and every
+  summary shows the headline under several.
 - The number of scenarios per module and level (now 2 in each tier) and the scored seed set (the seeds in
   `config.json` are placeholders; the scored set is fixed at the freeze).
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`): wording may be corrected and rows added.
@@ -187,52 +189,125 @@ two question types should be read against that baseline.
 - Messages: the system message in `config.json`, then one user message: scenario text, blank line, question,
   and the request for a confidence line.
 - The reply must end with a line `FINAL: <answer>` in the format the question states (JSON). The scorer reads
-  only the last line that starts with `FINAL:` in the visible answer (`message.content`). Thinking text
-  (`message.reasoning_content`) is never scored.
+  only the last line that starts with `FINAL:` in the visible answer (`message.content`). Reasoning text
+  (`message.reasoning`, `message.reasoning_content`) is stored with the trace of the item and is never scored.
 - Confidence: before the `FINAL:` line the reply gives `CONFIDENCE: <0-100>`, the chance in percent that the
   answer is fully correct. The last such line is recorded. A missing or unreadable confidence is recorded as
   null and never changes the item score.
 - Output cap: `max_tokens` 32,000, covering thinking and answer together, the same for every model. The served
   context window must be at least 64,000 tokens.
 - Sampling: temperature 0.7; the request `seed` is the scenario seed. Both are sent explicitly and recorded.
+  If an endpoint rejects `temperature` or `seed` by name (HTTP 400 or 422), the request is sent once more without
+  that parameter and every row of the run records it under `rejected`. A model run that way sampled with its own
+  settings, and its results say so.
+- Replies are read as a stream, so a long reply does not time out while it is still arriving. A stream that breaks
+  off before its finish reason is a failed request; its partial text is never scored.
+- Each item is asked once. An item is never reworded and never asked again to get an answer; only failed
+  requests (`api_error`) are sent again.
 - Thinking and non-thinking models get the same prompt, the same cap and the same scoring.
 
 ## Scoring
 
-Each request gets one outcome:
+Each request gets one outcome, decided mechanically. Nothing in the scoring tries to tell why an answer is
+missing; in particular there is no refusal detection.
 
 | Outcome | Meaning | Score |
 |---|---|---|
-| correct | `FINAL:` line present, item score 1 | 1 |
-| partial | `FINAL:` line present, item score between 0 and 1 | as computed |
-| wrong | `FINAL:` line present, item score 0 | 0 |
-| no_answer | no `FINAL:` line, reply ended normally | 0 |
-| truncated | no `FINAL:` line and `finish_reason` is `length` | 0 |
-| error | the request failed (HTTP error, timeout); retried when the run is resumed | 0 while it stands |
+| answered | the last `FINAL:` line of the visible reply parses as JSON (every answer format of both tiers is JSON) | as computed by the module, 0 to 1 |
+| no_answer | no such line, and the reply was not cut for length | 0 |
+| truncated | no such line, and `finish_reason` is `length` | 0 |
+| api_error | the request failed (HTTP error, timeout, broken stream); sent again when the run is resumed | not scored |
 
-- Level score: mean item score over the items at that module and level. A Dilemmas question type counts as a
-  module here.
+- One rule for every unanswered item: it scores zero whatever the cause (a block by the provider, a refusal, a
+  format slip, a length cut). Nothing is left out of a score. `api_error` is not an outcome of the model: the item
+  is not scored until the request has gone through.
+- Cause label: where the endpoint gives a mechanical signal, it is stored on the row for information and never
+  changes a score. `length` and `content_filter` are finish reasons; `moderation` is an error body that carries
+  moderation reasons (`error.metadata.reasons`) or the code `content_filter`. A moderation error is the endpoint's
+  reply to the item: outcome `no_answer`, not sent again.
+- Sub-scores: where a module reports which sub-answers earned what (a `parts(question, final)` function), they
+  are stored on the row beside the score. No module has one yet, so `sub_scores` is null on every row.
+
+Scores form one tree: headline, tier, module or question type, level, scenario, item. Every node's score is the
+weighted sum of its children:
+
+- Scenario score: mean item score over its items. A paired item (`evenhanded`, or a mirrored Dilemmas item)
+  takes the lower of its two copies.
+- Level score: mean item score over the items at that module and level. A Dilemmas question type is a module
+  here: the thirteen question types are the module level of the tree under the `dilemmas` tier.
 - Module score: mean of its level scores, over whatever levels the result file contains.
-- Tier score: mean of the module scores of the tier, equal weights.
-- Headline: weighted mean of the tier scores, on 0 to 100, with the weights in `config.json` (now 0.3 Foundations,
-  0.7 Dilemmas; a proposal, see above). A result file with one tier only gets that tier's score as its headline.
-- Theme scores (Dilemmas): mean item score over the items of each theme. They are reported without intervals;
-  with the present seeds a theme has 16 to 18 scored items.
-- Intervals: 95% percentile bootstrap, 2,000 resamples, seeded, resampling scenarios within each module and level
-  (all questions of a scenario stay together).
+- Tier score: mean of its module (or question type) scores, equal weights.
+- Headline: weighted mean of the tier scores, on 0 to 100. The tier weight is undecided until the freeze (see
+  above). By default every module or question type counts the same, so a tier weighs as much as it has of them:
+  8/21 for Foundations and 13/21 for Dilemmas. The weight is a parameter (`--tier-weights`); the summary holds a
+  sensitivity table with the headline at tier weights 0, 0.3, 0.5, 0.7 and 1. A result file with one tier only
+  gets that tier's score as its headline; rows without a tier label are the `foundations` tier.
+- Beside every node, at every depth: the no-answer rate (share of its items without a parseable answer) and the
+  answered-only score (the same roll-up over the answered items alone; none when nothing was answered). The
+  headline is the score of the model as served; the gap to the answered-only score shows how much of it is due to
+  missing answers and not wrong ones. A paired item counts as answered only when both copies are.
+- Theme scores (Dilemmas) cut across the tree and are a table of their own, outside the headline: for each of
+  the 15 themes the mean item score over its items, with its interval, no-answer rate and answered-only score.
+  With the present seeds a theme has 16 to 18 scored items.
+- Intervals: 95% percentile bootstrap, 2,000 resamples, seeded, resampling scenarios within each tier, module and
+  level (all questions of a scenario stay together); for a theme, scenarios within the theme. Scenario nodes are
+  the resampling unit and carry no interval.
 - Two models are compared on the items both have, resampling the same scenarios for both. The rank table lists
   models by headline and marks a model as not separable from the next one when that paired interval includes zero.
-- Reported beside the score and not part of it: both tier scores, tokens used, wall time, the share of paired
-  items (`evenhanded` and mirrored Dilemmas items) whose two answers mirror each other, and a calibration error per model (expected calibration error over 10 equal-width
-  confidence bins, counting a request as correct when its score is 1; requests without a confidence are left out
-  and counted).
+- Reported beside the score and not part of it: tokens used, cost as reported by the endpoint, wall time, counts
+  of outcomes, cause labels and reasoning availability, the share of paired items (`evenhanded` and mirrored
+  Dilemmas items) whose two answers mirror each other, and a calibration error per model (expected calibration
+  error over 10 equal-width confidence bins, counting a request as correct when its score is 1; requests without
+  a confidence are left out and counted).
+
+## Hosted endpoints
+
+The same runner serves a local server and a hosted router. For OpenRouter-style endpoints:
+
+- `--provider-only`, `--no-fallbacks`, `--deny-data-collection` set `provider.only`, `provider.allow_fallbacks:
+  false` and `provider.data_collection: "deny"`; `--reasoning-effort` sets `reasoning.effort`. Results name the
+  provider and model the endpoint reported for each request.
+- The only headers sent are the content type and the key. No header or field names the user or the project. The
+  key is read from the environment (or a `.env` file in the working directory) and is never printed or stored.
+- Cost is read from `usage.cost`. `--max-cost` ends a run once the reported total for the result file reaches it;
+  HTTP 402 ends it too. Both leave the files ready for the same command to carry on.
+- Batch path (`--batch`): items are submitted in chunks to `{base}/batches`, one batch at a time; the batch ids are
+  saved beside the result file so that a dropped session resumes by polling; results are matched on `custom_id`
+  and written as the same rows and traces. A batch takes only `provider.only` and `provider.allow_fallbacks`, so
+  the data policy for batches has to be set on the account. The cost cap is checked between chunks, so a chunk can
+  overshoot it by its own cost. Requests in a batch are not streamed; nothing else in the request differs.
+- Reasoning text differs by endpoint. Each row records `reasoning_available`: `full` (reasoning text returned),
+  `summary` (the endpoint marks it as a summary) or `none` (nothing readable returned, including encrypted
+  reasoning). What was returned is stored. Scores never depend on it.
 
 ## Files
 
-- Per model, one JSONL with one line per request: id, tier, theme (Dilemmas), module, level, seed, scenario, prompt hash, raw visible
-  answer, thinking length, finish reason, token usage, seconds, extracted answer, confidence, outcome, score.
-- One summary JSON (`python -m civicreason.score ... --out`): headline, tiers, modules, levels, themes, intervals, outcome
-  counts, truncation rate, tokens per request, calibration, spec version, endpoint model name, rank table.
+- Per model, one result file `NAME.jsonl` with one line per request (the last line for an id counts):
+  `id`, `tier`, `theme` (the Dilemmas theme; null in Foundations), `module` (or question type), `level`, `seed`,
+  `scenario`, `pair` and `canon` (paired items), `model` (as requested), `spec_version`, `served_model`,
+  `served_provider` and `response_id` (as the endpoint reported them), `params` (every request field actually
+  sent, except the messages), `rejected` (parameters the endpoint refused, left out), `prompt_sha256`,
+  `trace_sha256`, `finish_reason`, `cause`, `outcome`, `score`, `sub_scores`, `final` (text of the last `FINAL:`
+  line), `expected` (the computed key), `confidence`, `reasoning_available`, `reasoning_chars`, `usage`, `cost`,
+  `seconds`, `error` (text of a failure), `batch` (id, batch path only).
+- Per model, one trace file `NAME.traces.jsonl.gz` beside it (gzip JSONL, one record per request): `id`, `tier`,
+  `theme`, `system` and `prompt` as sent, `content` (the full visible reply), `reasoning` (the reasoning text
+  returned, or empty), `sha256` of the record. The row's `trace_sha256` is the same hash, so a row and its trace
+  cannot drift apart. Item ids are the same for every model, so traces of one item can be laid side by side.
+  Traces are always written and are published with the results.
+- Batch path only: `NAME.batches.jsonl`, one line when a batch is submitted (`batch`, `items`) and one when it has
+  been collected (`batch`, `status`, `cost`).
+- One summary JSON (`python -m civicreason.score ... --out`): per model the headline and interval, no-answer rate,
+  answered-only score, tier weights, sensitivity table, the score tree, the theme table, outcome and cause counts,
+  truncation rate, tokens per request, cost, calibration, spec version, served model and provider; and the rank
+  table. A tree node has `path`, `score`, `ci`, `weight` (its share of its parent), `items`, `no_answer_rate`,
+  `answered_only` and `children`; a scenario node has `item_ids` instead of children. A theme has `score`, `ci`,
+  `items`, `no_answer_rate` and `answered_only`.
+- `python -m civicreason.trace SUMMARY NAME.jsonl --node PATH` prints a node, the way up to the headline and
+  every request under it (`foundations/aggregation/3`, `dilemmas/knot/5`, `dilemmas`, or `/` for the headline);
+  `--item ID` prints one item's place in the tree, its prompt, reply, reasoning, expected answer and score, and
+  checks the trace against the row's hash.
+- `python -m civicreason.score --baselines [SEEDS] --out FILE` writes the baseline table of the Dilemmas tier.
 
 ## Known limits
 
@@ -251,5 +326,15 @@ Each request gets one outcome:
 - The roles in a scenario are narrative. A model that answers from what it expects of "bondholders" or "settlers"
   and not from the stated effects will be wrong; that is intended, but it also means the tier does not test
   knowledge of real cases.
-- The tier weights and the level tables of the Dilemmas tier are a first setting and have not been run against
-  any model.
+- The level tables of the Dilemmas tier are a first setting and have not been run against any model, and the
+  weight of each tier in the headline is undecided.
+- A provider that returns its block as ordinary text cannot be told from a model's reply and counts as
+  `no_answer` without a cause label. The no-answer rate is not a refusal rate.
+- A `FINAL:` line that is not valid JSON counts as no answer, so a correct answer in a broken format is reported
+  as missing and not as wrong. Either way it scores zero.
+- Sub-scores are not recorded yet: each module computes its sub-answers inside its scorer and reports only the
+  item score.
+- Seeds do not make hosted runs repeatable token for token, and reasoning effort is not the same thing across
+  labs. The stored rows and traces are the record of a run.
+- The batch path was written from the provider's documentation and has to be confirmed against a first real
+  batch; the open points are marked in `civicreason/batch.py`.

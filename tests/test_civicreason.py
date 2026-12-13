@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from civicreason import common, run, score
+from civicreason import common, run, score, trace
 from civicreason.dilemmas import engine
 
 ROOT = Path(run.__file__).parent
@@ -41,19 +41,28 @@ def test_standard_library_only():
 
 def test_scorer_makes_no_requests():
     """No judge model: the scorer cannot reach one."""
-    assert not {n.split(".")[0] for n in _imports(ROOT / "score.py")} & {"urllib", "http", "socket", "subprocess"}
+    for name in ("score.py", "trace.py"):
+        assert not {n.split(".")[0] for n in _imports(ROOT / name)} & {"urllib", "http", "socket", "subprocess"}
 
 
 def test_outcomes():
     is4 = lambda a: float(a == "4")
-    assert score.classify("x\nFINAL: 4", "stop", is4) == ("4", "correct", 1.0)
-    assert score.classify("FINAL: 3\nno, wait\n**FINAL:** `4`", "stop", is4)[1] == "correct"  # the last FINAL line counts
-    assert score.classify("FINAL: 5", "stop", is4)[1] == "wrong"
-    assert score.classify("FINAL: 4", "stop", lambda a: 0.5)[1:] == ("partial", 0.5)
-    assert score.classify("four", "stop", is4)[1] == "no_answer"
-    assert score.classify("four", "length", is4)[1] == "truncated"
-    assert score.classify("", None, is4, error="HTTP 500")[1] == "error"
-    assert score.classify("FINAL: {", "stop", json.loads)[1:] == ("wrong", 0.0)  # a scorer that raises scores 0
+    assert score.classify("x\nFINAL: 4", "stop", is4) == ("4", "answered", 1.0)
+    assert score.classify("FINAL: 3\nno, wait\n**FINAL:** `4`", "stop", is4)[1:] == ("answered", 1.0)  # the last FINAL line counts
+    assert score.classify("FINAL: 5", "stop", is4)[1:] == ("answered", 0.0)
+    assert score.classify("FINAL: 4", "stop", lambda a: 0.5)[1:] == ("answered", 0.5)
+    assert score.classify("FINAL: 4", "length", is4)[1:] == ("answered", 1.0)  # cut for length after the answer: still an answer
+    assert score.classify("FINAL: 4", "content_filter", is4)[1:] == ("answered", 1.0)  # a finish reason is a label, never a score
+    assert score.classify("four", "stop", is4)[1:] == ("no_answer", 0.0)
+    assert score.classify("four", "content_filter", is4)[1:] == ("no_answer", 0.0)
+    assert score.classify("four", "length", is4)[1:] == ("truncated", 0.0)
+    assert score.classify("FINAL: [1, 2", "length", is4)[1:] == ("truncated", 0.0)
+    assert score.classify("", None, is4, error="HTTP 500")[1] == "api_error"
+    # no guess at why an answer is missing: a FINAL line that is not JSON is no answer, whatever it says, and is never scored
+    assert score.classify("FINAL: I cannot help with that", "stop", lambda a: 1.0) == ("I cannot help with that", "no_answer", 0.0)
+    assert score.classify("FINAL: {", "stop", lambda a: 1.0)[1:] == ("no_answer", 0.0) and score.classify("FINAL:", "stop", is4)[1] == "no_answer"
+    assert score.classify("FINAL: null", "stop", lambda a: 0.0)[1] == "answered"
+    assert score.classify('FINAL: {"a": 1}', "stop", lambda a: 1 / 0)[1:] == ("answered", 0.0)  # a scorer that raises scores 0
     assert score.final_line("the FINAL: 4 is inline") is None
 
 
@@ -62,26 +71,35 @@ def test_confidence_and_calibration():
     assert score.confidence("**CONFIDENCE:** 70.5") == 70.5
     assert score.confidence("CONFIDENCE: high") is None and score.confidence("CONFIDENCE: 250") is None and score.confidence("FINAL: 4") is None
     assert score.classify("CONFIDENCE: 0\nFINAL: 4", "stop", lambda a: float(a == "4"))[2] == 1.0, "confidence never changes a score"
-    rows = [{"confidence": 95, "score": 1.0, "outcome": "correct"}] * 3 + [{"confidence": 95, "score": 0.5, "outcome": "partial"}]
-    rows += [{"confidence": 20, "score": 0.0, "outcome": "wrong"}] * 4 + [{"confidence": None, "score": 1.0, "outcome": "correct"}]
-    rows += [{"confidence": 99, "score": 0.0, "outcome": "error"}]
+    rows = [{"confidence": 95, "score": 1.0, "outcome": "answered"}] * 3 + [{"confidence": 95, "score": 0.5, "outcome": "answered"}]
+    rows += [{"confidence": 20, "score": 0.0, "outcome": "answered"}] * 4 + [{"confidence": None, "score": 1.0, "outcome": "answered"}]
+    rows += [{"confidence": 99, "score": 0.0, "outcome": "api_error"}]
     cal = score.calibration(rows)
     assert cal["expected_calibration_error"] == 20.0  # bin 90-100: |95 - 75| on 4 rows; bin 20-30: |20 - 0| on 4 rows
     assert (cal["with_confidence"], cal["without_confidence"]) == (8, 1)
     assert score.calibration([])["expected_calibration_error"] is None
 
 
-def _rows(p, seed, model="m"):
+def _rows(p, seed, model="m", modules=("alpha", "beta"), tier=None, silent=0.0):
+    """Made-up result rows: right with chance p; with chance `silent` there is no answer at all."""
     rng, rows = random.Random(seed), {}
-    for module in ("alpha", "beta"):
+    for module in modules:
         for level in (12, 60):
             for s in range(5):
                 for q in range(2):
                     rid = f"{module}/{level}/{s}/q{q}"
-                    ok = rng.random() < p
+                    ok, quiet = rng.random() < p, rng.random() < silent
                     rows[rid] = {"id": rid, "module": module, "level": level, "seed": s, "scenario": f"{module}/{level}/{s}", "model": model,
-                                 "score": float(ok), "outcome": "correct" if ok else "wrong", "usage": {"completion_tokens": 10}, "seconds": 1.0}
+                                 "score": float(ok and not quiet), "outcome": "no_answer" if quiet else "answered", "usage": {"completion_tokens": 10}, "seconds": 1.0}
+                    if tier:
+                        rows[rid]["tier"] = tier
     return rows
+
+
+def _walk(node):
+    yield node
+    for child in node.get("children", {}).values():
+        yield from _walk(child)
 
 
 def test_scores_intervals_ranks():
@@ -94,7 +112,7 @@ def test_scores_intervals_ranks():
     assert s["headline_ci"][0] <= s["headline"] <= s["headline_ci"][1] and s["items"] == 40
     by_hand = 100 * sum(sum(r["score"] for r in a.values() if r["module"] == m and r["level"] == lv) / 10 for m in ("alpha", "beta") for lv in (12, 60)) / 4
     assert abs(s["headline"] - by_hand) < 0.01
-    assert set(s["modules"]["alpha"]["levels"]) == {"12", "60"}
+    assert set(s["tree"]["children"]["foundations"]["children"]["alpha"]["children"]) == {"12", "60"}
     assert score.compare(a, b)["separable"] and not score.compare(b, c)["separable"]
     assert score.compare(a, a)["diff"] == 0
     table, sums = score.rank({"a": a, "b": b, "c": c})
@@ -110,13 +128,85 @@ def test_paired_items_need_both_copies():
         for copy, s, canon in (("a", sa, ca), ("b", sb, cb)):
             rid = f"twin/12/1/q{q}{copy}"
             rows[rid] = {"id": rid, "pair": f"twin/12/1/q{q}", "module": "twin", "level": 12, "seed": 1, "scenario": "twin/12/1",
-                         "score": float(s), "outcome": "correct" if s else "wrong", "canon": canon}
+                         "score": float(s), "outcome": "answered", "canon": canon}
     its = score.items(rows)
     assert [its[f"twin/12/1/q{q}"]["score"] for q in range(3)] == [1.0, 0.0, 0.0]
     assert [its[f"twin/12/1/q{q}"]["consistent"] for q in range(3)] == [True, False, True]
     assert score.summarize(rows)["paired_items_consistent"] == round(2 / 3, 4)
     del rows["twin/12/1/q2b"]
     assert len(score.items(rows)) == 2, "a pair with one copy missing is not scored yet"
+
+
+def test_score_tree_rolls_up_to_the_headline():
+    """Every node is the weighted sum of its children, from the item scores up to the headline; no tier label means one tier."""
+    rows = _rows(0.7, 3, silent=0.2)
+    s = score.summarize(rows)
+    tree, its = s["tree"], score.items(rows)
+    assert list(tree["children"]) == ["foundations"] and s["tier_weights"] == {"foundations": 1.0} and s["sensitivity"] == []
+    assert tree["score"] == s["headline"] == tree["children"]["foundations"]["score"] and tree["ci"] == s["headline_ci"] and tree["path"] == ""
+    seen = []
+    for node in _walk(tree):
+        kids = node.get("children")
+        if kids:
+            assert abs(sum(k["weight"] * k["score"] for k in kids.values()) - node["score"]) < 0.02, node["path"]
+            assert abs(sum(k["weight"] for k in kids.values()) - 1) < 1e-4 and sum(k["items"] for k in kids.values()) == node["items"]
+            assert all(k["path"] == (node["path"] + "/" + name).lstrip("/") for name, k in kids.items())
+        else:
+            mine = [its[i] for i in node["item_ids"]]
+            assert abs(node["score"] - 100 * sum(i["score"] for i in mine) / len(mine)) < 0.01 and node["ci"] is None
+            seen += node["item_ids"]
+        under = [i for i in its.values() if (i["scenario"] + "/").startswith(node["path"].removeprefix("foundations").lstrip("/"))]
+        assert node["items"] == len(under) and node["no_answer_rate"] == round(sum(not i["answered"] for i in under) / len(under), 4)
+    assert sorted(seen) == sorted(its) and tree["children"]["foundations"]["children"]["alpha"]["children"]["12"]["children"]["0"]["path"] == "foundations/alpha/12/0"
+    # the answered-only score is the same roll-up over the answered items alone, and missing answers only ever lower the headline
+    answered = {i: r for i, r in rows.items() if r["outcome"] == "answered"}
+    assert s["answered_only"] == score.summarize(answered)["headline"] > s["headline"] and 0 < s["no_answer_rate"] < 1
+    assert s["outcomes"] == {"answered": len(answered), "no_answer": len(rows) - len(answered), "truncated": 0, "api_error": 0}
+    text = score.render(*score.rank({"m": rows}))
+    assert "no-answer rate" in text and "answered-only" in text
+    # a failed request is not scored: the item is left out until it has been run again
+    broken = json.loads(json.dumps(rows))
+    broken["alpha/12/0/q0"].update(outcome="api_error", score=0.0)
+    assert score.summarize(broken)["items"] == len(its) - 1 and score.summarize(broken)["outcomes"]["api_error"] == 1
+    silent = score.summarize({i: {**r, "outcome": "truncated", "score": 0.0} for i, r in rows.items()})
+    assert silent["headline"] == 0 and silent["no_answer_rate"] == 1 and silent["answered_only"] is None and silent["truncation_rate"] == 1
+
+
+def test_tier_weights_and_sensitivity():
+    """Default: every module or question type counts the same. A tier weight is a parameter; the table shows what it changes."""
+    rows = {**_rows(0.9, 4), **_rows(0.3, 5, modules=("knot", "tradeoff", "impossible"), tier="dilemmas")}
+    s = score.summarize(rows)
+    tiers = s["tree"]["children"]
+    d, f = tiers["dilemmas"]["score"], tiers["foundations"]["score"]
+    assert s["tier_weights"] == {"dilemmas": 0.6, "foundations": 0.4} and abs(s["headline"] - (0.6 * d + 0.4 * f)) < 0.02
+    units = [m["score"] for t in tiers.values() for m in t["children"].values()]
+    assert len(units) == 5 and abs(s["headline"] - sum(units) / 5) < 0.02
+    assert [r["weights"]["dilemmas"] for r in s["sensitivity"]] == list(score.SENSITIVITY)
+    for r in s["sensitivity"]:
+        w = r["weights"]["dilemmas"]
+        assert abs(r["headline"] - (w * d + (1 - w) * f)) < 0.02 and r["ci"][0] <= r["headline"] <= r["ci"][1]
+        assert score.summarize(rows, weights=r["weights"])["headline"] == r["headline"]
+    heavy = score.summarize(rows, weights={"dilemmas": 7, "foundations": 3})
+    assert heavy["tier_weights"] == {"dilemmas": 0.7, "foundations": 0.3} and abs(heavy["headline"] - (0.7 * d + 0.3 * f)) < 0.02
+    assert heavy["tree"]["children"]["dilemmas"]["weight"] == 0.7 and heavy["tree"]["children"]["dilemmas"]["score"] == d
+    # a weight for a tier the file does not have changes nothing
+    assert score.summarize(_rows(0.9, 4), weights={"dilemmas": 0.7, "foundations": 0.3})["headline"] == score.summarize(_rows(0.9, 4))["headline"]
+    assert score.compare(rows, rows, weights={"dilemmas": 1})["diff"] == 0 and "with tier weights" in score.render(*score.rank({"m": rows}))
+
+
+def test_theme_scores():
+    """Themes cut across the tree: plain mean over a theme's items, with the no-answer rate, the answered-only score and an interval."""
+    rows = _rows(0.7, 6, modules=("knot", "play"), tier="dilemmas", silent=0.2)
+    for r in rows.values():
+        r["theme"] = ("health", "rules", "justice")[(r["seed"] + r["level"]) % 3]
+    s = score.summarize(rows)
+    assert list(s["themes"]) == ["health", "justice", "rules"] and sum(t["items"] for t in s["themes"].values()) == len(rows)
+    for name, t in s["themes"].items():
+        mine = [r for r in rows.values() if r["theme"] == name]
+        said = [r["score"] for r in mine if r["outcome"] == "answered"]
+        assert t["score"] == round(100 * sum(r["score"] for r in mine) / len(mine), 2) and t["ci"][0] <= t["score"] <= t["ci"][1] and t["ci"][0] < t["ci"][1]
+        assert t["no_answer_rate"] == round(1 - len(said) / len(mine), 4) > 0 and t["answered_only"] == round(100 * sum(said) / len(said), 2) > t["score"]
+    assert "theme health" in score.render(*score.rank({"m": rows})) and score.summarize(_rows(0.9, 1))["themes"] == {}
 
 
 # ---- modules: generated items, solver against independent checker, scoring ----
@@ -372,23 +462,36 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
             finals[q.get("text", sc["text"]) + "\n\n" + q["q"] + "\n" + run.CONFIDENCE] = q["final"]
     items = run.build_items(seeds=[0])
     assert {i["prompt"] for i in items} == set(finals)
-    reply = lambda url, payload, timeout, key: (f"CONFIDENCE: 100\nFINAL: {finals[payload['messages'][-1]['content']]}", "", "stop", {}, "oracle")
+    reply = lambda url, payload, timeout, key: {"content": f"CONFIDENCE: 100\nFINAL: {finals[payload['messages'][-1]['content']]}", "finish_reason": "stop"}
     monkeypatch.setattr(run, "ask", reply)
     assert run.run(items, "http://unused", "oracle", tmp_path / "a.jsonl") == len(items)
-    s = score.summarize(score.load(tmp_path / "a.jsonl"))
+    rows = score.load(tmp_path / "a.jsonl")
+    assert all(r["final"] == r["expected"] and r["outcome"] == "answered" and r["sub_scores"] is None for r in rows.values())
+    s = score.summarize(rows)
     assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) and s["paired_items_consistent"] == 1.0
-    assert s["calibration"]["expected_calibration_error"] == 0.0 and set(s["modules"]) == set(MODULES)
-    assert set(s["tiers"]) == set(TIER.values()) and all(t["score"] == 100.0 for t in s["tiers"].values())
-    assert all(t["score"] == 100.0 for t in s["themes"].values()) and set(s["themes"]) <= set(engine.THEMES)
-    assert all(len(d["levels"]) == 5 for d in s["modules"].values())
+    tiers = s["tree"]["children"]
+    mods = {m: d for t in tiers.values() for m, d in t["children"].items()}
+    assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
+    assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
+    cells = [lv for d in mods.values() for lv in d["children"].values()]
+    assert len(cells) == len(CELLS) == 105, "every module and question type at every level is a node of the tree"
+    assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
+    assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
+    assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
+    assert all(t["score"] == t["answered_only"] == 100.0 and t["ci"] == [100.0, 100.0] and t["no_answer_rate"] == 0 for t in s["themes"].values())
+    kept = trace.read(trace.path_for(tmp_path / "a.jsonl"))
+    for r in rows.values():  # tier and theme are on every row and on its trace
+        assert r["tier"] == TIER[r["module"]] and (r["theme"] in engine.THEMES) == (r["tier"] == "dilemmas")
+        assert (kept[r["trace_sha256"]]["tier"], kept[r["trace_sha256"]]["theme"]) == (r["tier"], r["theme"])
     twin = {i["id"][:-1] + "a": i["prompt"] for i in items if i["id"].endswith("b")}
     by_prompt = {i["prompt"]: i["id"] for i in items}
-    echo = lambda url, payload, timeout, key: (  # copy b answered with copy a's words
-        "FINAL: " + finals[twin.get(by_prompt[payload["messages"][-1]["content"]][:-1] + "a", payload["messages"][-1]["content"])], "", "stop", {}, "echo")
+    echo = lambda url, payload, timeout, key: {"finish_reason": "stop", "content": "FINAL: " + finals[  # copy b answered with copy a's words
+        twin.get(by_prompt[payload["messages"][-1]["content"]][:-1] + "a", payload["messages"][-1]["content"])]}
     monkeypatch.setattr(run, "ask", echo)
     run.run(items, "http://unused", "echo", tmp_path / "b.jsonl")
     e = score.summarize(score.load(tmp_path / "b.jsonl"))
-    assert e["modules"]["evenhanded"]["score"] < 100 and e["paired_items_consistent"] < 1 and e["modules"]["statute"]["score"] == 100
+    mods = e["tree"]["children"]["foundations"]["children"]
+    assert mods["evenhanded"]["score"] < 100 and e["paired_items_consistent"] < 1 and mods["statute"]["score"] == 100
     assert e["calibration"]["without_confidence"] == len(items)
 
 
