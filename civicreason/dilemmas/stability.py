@@ -15,6 +15,7 @@ with the money left.
 import functools
 import itertools
 import json
+import math
 import sys
 
 from civicreason.common import get, num, obj, same_num
@@ -50,8 +51,15 @@ def draw(rng, level, arch):
     hold, slack = arch["lot"] < 0.35, rng.randint(0, 3)  # a settlement meant to hold is drawn with every outside figure `slack` or more below
     single = lambda: -rng.randint(slack, 5) if hold or rng.random() < 0.9 else rng.randint(1, 2)
     out = [{"members": [a], "value": pos[a] + single(), "bonus": None} for a in range(n)]
-    pool = [list(c) for size in range(2, row["size"] + 1) for c in itertools.combinations(range(n), size)]
-    for members in rng.sample(pool, row["groups"]):
+    sizes = range(2, row["size"] + 1)
+    if "walk" in row:  # too many possible groups to list (138,000 at level 7): drawn one at a time, each as likely as any other
+        picked = {}
+        while len(picked) < row["groups"]:
+            picked[tuple(sorted(rng.sample(range(n), rng.choices(sizes, [math.comb(n, size) for size in sizes])[0])))] = None
+        picked = [list(members) for members in picked]
+    else:
+        picked = rng.sample([list(c) for size in sizes for c in itertools.combinations(range(n), size)], row["groups"])
+    for members in picked:
         near = hold or ("walk" in row and rng.random() >= row["walk"])
         out.append({"members": members, "value": sum(pos[a] for a in members) + (-rng.randint(slack * hold, 4 + slack * hold + row.get("spread", 0)) if near else rng.randint(-4, 3)), "bonus": None})
     for o in rng.sample(out[n:], row["cond"]):

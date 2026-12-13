@@ -84,34 +84,34 @@ Walking away. A party that leaves the settlement gets, instead of its position u
 - Heisom alone: 8.
 - Kykerk alone: 7.
 - Trukurk alone: 7.
-- Gradak and Sketesk and Nalar and Tisesk and Presaeth and Heisom together: 46 (49 if the settlement has C at setting 1 or higher).
-- Moupe and Neveisk and Loukro and Fylark and Heisom and Trukurk together: 52.
-- Goulu and Neveisk and Nalar and Tisesk and Kykerk and Trukurk together: 53.
-- Moupe and Neveisk and Fylark and Kykerk and Trukurk together: 39 (41 if the settlement has C at setting 2 or higher).
-- Sketesk and Neveisk and Tisesk and Heisom and Trukurk together: 39 (42 if the settlement has F at setting 2 or higher).
-- Tisesk and Loukro and Stysteik and Heisom and Kykerk and Trukurk together: 52.
-- Moupe and Sketesk and Nalar and Presaeth together: 40.
-- Gradak and Goulu and Neveisk and Loukro and Heisom together: 42 (47 if the settlement has D at setting 1 or higher).
-- Neveisk and Loukro and Stysteik and Presaeth and Heisom and Kykerk together: 62 (65 if the settlement has A at setting 2 or higher).
-- Moupe and Loukro and Stysteik and Presaeth and Trukurk together: 49.
-- Gradak and Moupe and Sketesk and Neveisk and Tisesk and Heisom together: 41 (46 if the settlement has H at setting 1 or higher).
-- Neveisk and Loukro and Presaeth and Trukurk together: 38 (43 if the settlement has H at setting 2 or higher).
-- Gradak and Goulu and Nalar and Tisesk and Presaeth and Droustu together: 56.
-- Goulu and Loukro and Fylark and Kykerk and Trukurk together: 44 (48 if the settlement has B at setting 2 or higher).
-- Neveisk and Nalar and Kryvand and Presaeth and Heisom and Trukurk together: 53 (56 if the settlement has C at setting 1 or higher).
-- Goulu and Sketesk and Neveisk and Fylark and Droustu and Kykerk together: 55.
-- Goulu and Sketesk and Nalar and Presaeth and Kykerk and Trukurk together: 56.
-- Goulu and Neveisk and Presaeth and Heisom and Kykerk and Trukurk together: 65.
-- Moupe and Goulu and Neveisk and Nalar and Loukro and Fylark together: 57 (61 if the settlement has B at setting 2 or higher).
-- Sketesk and Fylark and Kryvand and Stysteik and Droustu together: 35.
-- Gradak and Sketesk and Neveisk and Tisesk and Loukro and Stysteik together: 39 (41 if the settlement has E at setting 1 or higher).
-- Moupe and Stysteik and Heisom and Trukurk together: 34.
-- Moupe and Nalar and Loukro and Droustu and Trukurk together: 49 (54 if the settlement has G at setting 2 or higher).
-- Gradak and Moupe and Tisesk and Kryvand and Kykerk and Trukurk together: 44.
-- Goulu and Tisesk and Stysteik and Presaeth and Droustu and Trukurk together: 56.
-- Neveisk and Nalar and Stysteik and Kykerk and Trukurk together: 40.
-- Gradak and Sketesk and Neveisk and Nalar and Heisom and Kykerk together: 49.
-- Loukro and Kryvand and Stysteik and Presaeth and Droustu and Kykerk together: 53.
+- Moupe and Goulu and Neveisk and Nalar and Loukro and Fylark together: 53 (55 if the settlement has F at setting 1 or higher).
+- Stysteik and Presaeth and Heisom and Kykerk together: 41 (44 if the settlement has C at setting 1 or higher).
+- Moupe and Neveisk and Tisesk and Loukro and Fylark and Presaeth together: 56.
+- Sketesk and Nalar and Fylark and Stysteik and Droustu and Heisom together: 45 (48 if the settlement has E at setting 2 or higher).
+- Gradak and Moupe and Goulu and Fylark and Presaeth and Droustu together: 58 (61 if the settlement has E at setting 1 or higher).
+- Gradak and Sketesk and Stysteik and Droustu and Heisom and Kykerk together: 49 (51 if the settlement has C at setting 1 or higher).
+- Moupe and Goulu and Tisesk and Loukro and Kryvand and Presaeth together: 58.
+- Neveisk and Tisesk and Fylark and Kryvand and Stysteik and Heisom together: 43.
+- Goulu and Neveisk and Nalar and Tisesk and Droustu and Kykerk together: 56.
+- Gradak and Tisesk and Presaeth and Heisom and Trukurk together: 43 (46 if the settlement has F at setting 1 or higher).
+- Goulu and Nalar and Tisesk together: 23.
+- Gradak and Neveisk and Nalar and Stysteik and Heisom and Kykerk together: 45.
+- Moupe and Goulu and Nalar and Loukro and Kykerk together: 53.
+- Sketesk and Neveisk and Stysteik and Droustu and Kykerk together: 40 (44 if the settlement has C at setting 2 or higher).
+- Gradak and Goulu and Neveisk and Heisom together: 36 (39 if the settlement has C at setting 1 or higher).
+- Moupe and Nalar and Loukro and Fylark and Presaeth and Heisom together: 59.
+- Moupe and Sketesk and Tisesk and Loukro and Heisom and Kykerk together: 56.
+- Goulu and Sketesk and Loukro and Kryvand and Droustu and Trukurk together: 52.
+- Tisesk and Stysteik and Kykerk and Trukurk together: 26.
+- Sketesk and Tisesk and Loukro and Kryvand together: 29 (33 if the settlement has C at setting 2 or higher).
+- Moupe and Nalar and Fylark and Heisom and Trukurk together: 46 (48 if the settlement has G at setting 2 or higher).
+- Gradak and Loukro and Fylark and Stysteik and Presaeth and Heisom together: 55.
+- Tisesk and Loukro and Fylark and Stysteik and Kykerk and Trukurk together: 46.
+- Gradak and Moupe and Sketesk and Droustu and Kykerk and Trukurk together: 49.
+- Moupe and Nalar and Tisesk and Fylark and Presaeth and Kykerk together: 60.
+- Moupe and Goulu and Loukro and Stysteik and Trukurk together: 47 (52 if the settlement has E at setting 2 or higher).
+- Neveisk and Nalar and Loukro and Fylark and Kryvand together: 36.
+- Neveisk and Fylark and Presaeth and Kykerk and Trukurk together: 48 (50 if the settlement has B at setting 1 or higher).
 
 The settlement holds if no party's position under it is below the figure for that party alone, and no listed group's members have positions under it that add up to less than the figure for that group.
 ```
@@ -123,13 +123,13 @@ Question. Does the proposed settlement hold? If it does not, name one party or o
 End with a last line in exactly this form: FINAL: {"holds": <true or false>, "walks": ["<party>", ...], "by": <integer>}
 ```
 
-Computed answer: `FINAL: {"holds": false, "walks": ["Moupe", "Nalar", "Loukro", "Droustu", "Trukurk"], "by": 2}`
+Computed answer: `FINAL: {"holds": false, "walks": ["Neveisk", "Fylark", "Presaeth", "Kykerk", "Trukurk"], "by": 1}`
 
 ## Question 2
 
 ```
-Question. Keep the proposed settlement and add top-ups: whole units added to the positions of the parties you choose. A unit added to a party costs that party's rate: Gradak 3, Moupe 1, Goulu 3, Sketesk 2, Neveisk 2, Nalar 3, Tisesk 3, Loukro 2, Fylark 2, Kryvand 1, Stysteik 1, Presaeth 1, Droustu 1, Heisom 1, Kykerk 3, Trukurk 3. Find top-ups of the lowest total cost such that every party ends at least 2 above its figure alone, and every listed group's members end, in total, at least 2 above the figure for the group. Several answers may qualify; give one, leaving out parties that get nothing.
+Question. Keep the proposed settlement and add top-ups: whole units added to the positions of the parties you choose. A unit added to a party costs that party's rate: Gradak 1, Moupe 1, Goulu 2, Sketesk 3, Neveisk 1, Nalar 2, Tisesk 1, Loukro 1, Fylark 2, Kryvand 2, Stysteik 1, Presaeth 2, Droustu 2, Heisom 3, Kykerk 3, Trukurk 3. Find top-ups of the lowest total cost such that every party ends at least 1 above its figure alone, and every listed group's members end, in total, at least 1 above the figure for the group. Several answers may qualify; give one, leaving out parties that get nothing.
 End with a last line in exactly this form: FINAL: {"topups": {"<party>": <units>, ...}}
 ```
 
-Computed answer: `FINAL: {"topups": {"Moupe": 1, "Fylark": 1, "Stysteik": 1, "Droustu": 1, "Heisom": 1, "Trukurk": 2}}`
+Computed answer: `FINAL: {"topups": {"Neveisk": 1, "Tisesk": 1, "Stysteik": 1, "Trukurk": 1}}`
