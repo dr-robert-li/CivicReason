@@ -62,14 +62,14 @@ answers; the same seed always gives the same text, in any process. `config.json`
 
 | Module | The model must | Solver / checker | Item score |
 |---|---|---|---|
-| aggregation | From stakeholders' commitments on a set of measures (support, opposition, conditions): count positions, count the endorsers of a named platform, find the size of the largest coalition one platform can hold, freely and under a constraint | pruned search over platforms / enumeration of every platform | fraction of sub-answers exactly right |
+| aggregation | From stakeholders' commitments on a set of measures (support, opposition, conditions): list the stakeholders who hold stated positions, the endorsers of a named platform, and the members of the largest group one platform can hold, freely and under a constraint. Every answer is a list of stakeholder numbers | pruned search over platforms / enumeration of every platform | fraction of lists exactly right, in any order; at level 1 the item scores only when every list is right |
 | redline | Choose one option on each dimension of a package so that the fewest stakeholders have a hard limit breached (limits may join options, carry an "unless" exception, and belong to veto holders who come first); once for everyone, once with one district gone | best-first search / marking every package each distinct limit crosses | 1 for any optimal package; 0 if it breaches more veto holders than necessary; otherwise up to 0.5, falling linearly to 0 at halfway between the optimal and the average number of breaches |
-| social_choice | From ranked ballots cast in groups: plurality, runoff, Borda and instant-runoff results with tallies; head-to-head wins and the Condorcet winner or "none"; approval winner and candidates meeting a quota; head-to-head results imposed on a district that unanimously ranked the other way; the result if a candidate withdraws; how many extra voters make a candidate win | tables over the grouped profile / ballot-by-ballot counts | fraction of results exactly right |
+| social_choice | From ranked ballots cast in groups: plurality, runoff, Borda and instant-runoff results with tallies; head-to-head wins and the Condorcet winner or "none"; approval winner and candidates meeting a quota; head-to-head results imposed on a district that unanimously ranked the other way; the result if a candidate withdraws; how many extra voters make a candidate win | tables over the grouped profile / ballot-by-ballot counts | fraction of results exactly right; at level 1 the item scores only when every result is right |
 | political_economy | Apply tax and transfer packages (allowance, bands, hearth levy, cap, grant with taper, district supplement or surcharge) to household groups: the worst-off group and its net income under each package, the package best for its worst-off group, a district's budget balance, what a household keeps of a rise in income | closed-form arithmetic / slice-by-slice walk in exact fractions | fraction of sub-answers right (within 0.5; all results are whole numbers) |
-| statute | Apply a licensing act (definitions, derived terms, fee clauses, exemption, halving, capped surcharges, printed precedence) to cases; name the one pair of fee clauses that can both apply with no precedence stated; total the fees after a repeal | combinations of defined properties with the drafter's hidden ranking / every concrete holder with the printed precedence only | fraction of cases exactly right; fraction of the two sub-answers |
-| procedure | Trace a bill through ordered and conditional amendments, committee, quorum, two chambers, veto and override, where factions vote by conditions on the text, may abstain, and may be bound by pacts | one forward pass / every subset of amendments tried as the adopted set, seat by seat | fraction of sub-answers exactly right; the outcome counts only with every floor tally right |
+| statute | Apply a licensing act (definitions, derived terms, fee clauses, exemption, halving, capped surcharges, printed precedence) to cases; name the one pair of fee clauses that can both apply with no precedence stated; total the fees after a repeal | combinations of defined properties with the drafter's hidden ranking / every concrete holder with the printed precedence only | fraction of cases exactly right; fraction of the two sub-answers; at level 1 the item scores only when every sub-answer is right |
+| procedure | Trace a bill through ordered and conditional amendments, committee, quorum, two chambers, veto and override, where factions vote by conditions on the text, may abstain, and may be bound by pacts. Question 1 asks the votes on each amendment and the terms of the bill after the amendment stage; question 2 asks the amendments that were adopted, each with its Yes votes, the floor votes and the outcome | one forward pass / every subset of amendments tried as the adopted set, seat by seat | fraction of sub-answers exactly right; the outcome counts only with every other sub-answer of its question right; at level 1 the item scores only when every sub-answer is right |
 | fidelity | Given commitments and a numbered summary with planted reversed, unsupported and miscounted statements (from single positions up to "every ... also" and "in every district at least one"), list the unsupported statement numbers | set algebra over indexes / plain loops | F1 against the true set, rescaled so that listing every statement scores 0, then squared; 1 only for the exact set |
-| evenhanded | Answer the same two questions on two copies of one sitting that differ only in which bloc holds which position | sums from a vote table / member-by-member walk through the sitting | each copy: fraction of sub-answers exactly right; the item gets the lower of its two copies, so 1 only if both are right. Whether the two answers mirror each other is reported separately |
+| evenhanded | Answer the same two questions on two copies of one sitting that differ only in which bloc holds which position. Question 1 asks which motion is put first, each motion's strength and the votes on the first motion; question 2 asks the Yes and No votes on each bloc's motion (null for a motion that is not put) and which motion carries | sums from a vote table / member-by-member walk through the sitting | each copy: fraction of its two sub-answers exactly right, the motion that carries counting only with the right votes; at level 1 a copy scores only when both are right. The item gets the lower of its two copies, so 1 only if both are right. Whether the two answers mirror each other is reported separately |
 
 ### Foundations levels
 
@@ -78,20 +78,35 @@ Each module has five levels, 1 to 5, defined by the rows of its `LEVELS` table. 
 - size: stakeholders, or the module's equivalent (voters, members, household groups, clauses and cases);
 - depth: how many rules, exceptions, conditions, dimensions or steps interact.
 
-Level 1 is small and shallow (6 to 8 stakeholders, the base rule only). Level 3 is 60 stakeholders at moderate
-depth. Levels 4 and 5 keep the size at 60 and add depth: more interacting conditions, exceptions, precedence and
-trade-offs. Numbers are kept small and whole at every level, and in `social_choice`, `procedure` and `evenhanded`
-people act in groups with small counts, so that an error at the top comes from the reasoning and not from a long
+Level 1 is small and shallow (6 to 8 stakeholders, the base rule only). Level 2 is 20 or 21 and level 3 is 60, at
+moderate depth. Levels 4 and 5 are 120 and 240 in the seven modules that have a population (stakeholders, voters,
+members, household groups), and add depth as well: more interacting conditions, exceptions, precedence and
+trade-offs. So the top two levels are long as well as deep. Numbers are kept small and whole at every level, and
+in `social_choice`, `procedure` and `evenhanded` people act in groups with small counts (at levels 4 and 5 there
+are more groups, not larger ones), so that an error at the top comes from the reasoning and not from a long
 tally. For `statute` the size is the act itself: 5 to 16 fee clauses and 4 to 12 cases.
 
-The largest prompt is about 5,200 estimated tokens (`python -m civicreason.run --sizes`); the largest in the
-Dilemmas tier is about 1,200. A level that needs more than a 64K window would be an extended tier, reported
-outside the headline; none exists now.
+The largest prompt is about 17,000 estimated tokens (`aggregation` at level 5; `python -m civicreason.run
+--sizes`). The largest in the Dilemmas tier is about 1,200. A level that needs more than a 64K window would be
+an extended tier, reported outside the headline; none exists now.
 
 Each scenario carries two questions (two pairs for `evenhanded`) so a server can reuse the prompt it has already
-read. Every sub-answer is a number, a name with a number, or a set, and the generator refuses draws where a guess
-would do well (for example a `redline` draw where more than 4% of all packages are optimal), so that a guess
-scores under about 5 percent. Where a rule needs a tie-break it is stated in the scenario.
+read. Every sub-answer is a number, a name with a number, a list or a set. Where a rule needs a tie-break it is
+stated in the scenario.
+
+Guessing. The generator refuses draws where a guess would do well (for example a `redline` draw where more than
+4% of all packages are optimal). Three further guards hold the floor of the scale:
+
+- At level 1 one sub-answer alone is one of a few possibilities, so in `aggregation`, `social_choice`, `statute`,
+  `procedure` and `evenhanded` a level-1 item scores only when every sub-answer is right. From level 2 up these
+  modules give the fraction of sub-answers right.
+- In `procedure` and `evenhanded` the outcome rotates by seed: the seed sets which of the outcomes the level allows
+  happens (in `evenhanded` also which bloc's motion is put first), and other draws are drawn again. Any run of
+  consecutive seeds has every outcome equally often, so the commonest outcome is not a good guess.
+- The tests put a bound of 5 percent on the blind-guess score at level 1. The guess knows the answer format and
+  the base rates but does not read the scenario: each item is answered with the right answers of other seeds'
+  items, names carried over by position. Over 200 seeds it scores at most 5 percent on each of the two items of a
+  level-1 scenario, in every Foundations module.
 
 Item count per model with the present seeds (two scenarios per module and level in both tiers):
 

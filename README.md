@@ -25,9 +25,10 @@ no answer key to audit. The full rules are in [SPEC.md](civicreason/SPEC.md) (dr
 later, no packages.
 
 Foundations has eight modules and Dilemmas has thirteen question types, each at five levels of difficulty.
-Level 1 is small and simple. Level 5 is hard because many rules, exceptions and trade-offs interact, not because
-the text is long: the longest prompt is about 5,000 tokens, and no Dilemmas prompt is over about 1,200. With the
-present settings a model answers 420 scored questions in 492 requests.
+Level 1 is small and simple. Level 5 is hard because many rules, exceptions and trade-offs interact. In
+Foundations the top two levels are also long (120 and 240 stakeholders): the longest prompt is about 17,000
+tokens. No Dilemmas prompt is over about 1,200. With the present settings a model answers 420 scored questions
+in 492 requests.
 
 ## The Dilemmas tier
 
@@ -173,6 +174,8 @@ model's Dilemmas scores against these. The step-by-step baseline is high on `tra
   moderation error), it is kept as a label on the row and never changes a score.
 - No-answer rate and answered-only score: how many items had no answer, and the score over the answered items
   alone. A large gap between the headline and the answered-only score means missing answers, not wrong ones.
+- At level 1 of `aggregation`, `social_choice`, `statute`, `procedure` and `evenhanded` an item scores only when
+  every part of the answer is right. A blind guess scores at most 5 percent there; the tests check it.
 - Calibration error: each reply also states how confident the model is. The calibration error says how far that
   confidence is from how often the model was right (0 is perfect). It is reported beside the score and is not
   part of it.
