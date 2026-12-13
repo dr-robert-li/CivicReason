@@ -249,7 +249,8 @@ JUNK = ("", "{", "null", "[]", "{}", "[1, 2", '"x"', "7", "NaN", '{"a": null}', 
 def test_module(module, level):
     mod = MODS[module]
     texts = set()
-    for seed in SEEDS:
+    seeds = SEEDS if level < 8 else range(10)  # the search levels take longer to generate
+    for seed in seeds:
         sc = _scenario(module, level, seed)
         answer = mod.solve(sc["data"])
         assert answer is not None and answer == mod.check(sc["data"]), f"solver and checker differ at seed {seed}"
@@ -267,7 +268,7 @@ def test_module(module, level):
             for junk in JUNK:
                 assert mod.score(q, junk) < 1
         texts.add(sc["text"] + sc["questions"][0].get("text", ""))
-    assert len(texts) == len(SEEDS), "two seeds gave the same text"
+    assert len(texts) == len(seeds), "two seeds gave the same text"
     again = mod.make(0, level)
     assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
 
@@ -313,10 +314,10 @@ def test_level_1_chance_score(module):
     assert len(rates) == 2 and max(rates) <= 0.05, f"a guess from the base rates scores {rates} on the two items of a level-1 scenario"
 
 
-@pytest.mark.parametrize("module,level", [(m, lv) for m in FOUNDATIONS for lv in (6, 7) if lv in MODS[m].LEVELS])
+@pytest.mark.parametrize("module,level", [(m, lv) for m in FOUNDATIONS for lv in sorted(MODS[m].LEVELS) if lv > 5])
 def test_top_levels_chance_score(module, level):
-    """The same bound at the two hardest levels of each module, over the 50 seeds the module check generates anyway."""
-    rates = _chance(module, level, seeds=SEEDS)
+    """The same bound at the levels above 5 of each module, over the seeds the module check generates anyway (50, or 10 from level 8)."""
+    rates = _chance(module, level, seeds=SEEDS) if level < 8 else _chance(module, level, seeds=range(10), others=9)
     assert len(rates) == 2 and max(rates) <= 0.05, f"a guess from the base rates scores {rates} on the two items of a level-{level} scenario"
 
 
@@ -325,16 +326,32 @@ def test_redline_guess_rate():
         pytest.skip("module not present")
     from civicreason.modules import redline
     import itertools
-    for level in (1, 2, 3, 6, 7):
+    for level in (1, 2, 3, 6, 7, 8, 9, 10):
         total = n = 0
         for seed in range(10):
             for q in _scenario("redline", level, seed)["questions"]:
                 pkgs = itertools.product(*[range(1, s + 1) for s in q["answer"]["sizes"]])
-                # at the top levels there are too many packages to score them all: a fixed random sample of 300
-                for pkg in pkgs if level < 6 else random.Random(seed).sample(list(pkgs), 300):
+                rng = random.Random(seed)
+                # at the top levels there are too many packages to score them all: a fixed random sample of 300 (from level 8, too many to list)
+                for pkg in pkgs if level < 6 else rng.sample(list(pkgs), 300) if level < 8 else [[rng.randint(1, s) for s in q["answer"]["sizes"]] for _ in range(300)]:
                     total += redline.score(q, json.dumps({chr(65 + d): o for d, o in enumerate(pkg)}))
                     n += 1
         assert total / n < 0.05, f"a random package scores {total / n:.3f} at level {level}"
+
+
+def test_redline_search_on_reduced_copies():
+    """Levels 8 to 10 have too many packages to list. On copies cut down to the first 8 dimensions (and the stakeholders
+    whose limits name only those), the solver's search and the checker's pass both give what listing every package gives."""
+    from civicreason.modules import redline
+    for level in (8, 9, 10):
+        for seed in range(5):
+            data = _scenario("redline", level, seed)["data"]
+            inside = lambda p: all(code[0] < 8 for l in p["limits"] for code in l["all"] + [l["unless"], l.get("save")] if code)
+            small = dict(data, dims=data["dims"][:8], people=[p for p in data["people"] if inside(p)])
+            for skip in (None, data["skip"]):
+                listed = min(redline._pool(small, redline._marks(small), skip))
+                assert listed == redline._search(small, skip)[0] == redline._window(small, skip)[0], (level, seed, skip)
+                assert listed[1] > 0
 
 
 def test_fidelity_guess_rate():
@@ -485,7 +502,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 147, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 150, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]

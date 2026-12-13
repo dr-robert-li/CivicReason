@@ -3,6 +3,7 @@
 Solver: best-first depth-first search over dimensions, pruned by the breaches already certain. Checker: for
 every distinct limit, list every package that crosses it and mark its holders on that package; then count the
 marked stakeholders of every package. Any package the checker counts as optimal is a full answer.
+From level 8 there are too many packages to list, and the checker is a different exact method (`_window`).
 """
 import itertools
 import json
@@ -18,6 +19,10 @@ from civicreason.common import build, get, num, obj, people, words
 # their own, "except with"), and `trap`: a draw is used only if the obvious method ends short of an optimal package
 # in both questions (start from the option of each dimension that the fewest limits name, veto holders' limits
 # first, then change one dimension at a time while that gives a better package).
+# Levels 8 to 10 grow the number of packages past what can be listed (3^12, 3^16, 3^22) and make the limits dense
+# enough that every package breaches dozens of stakeholders. `span`: every stakeholder's limits name only
+# dimensions within that many neighbouring ones, which is what lets the checker count without listing. Only a
+# best package scores there.
 LEVELS = {
     1: dict(n=8, dims=4, options=3, limits=2, arity=1, unless=0.0, veto=0.0),
     2: dict(n=20, dims=4, options=3, limits=2, arity=2, unless=0.0, veto=0.0),
@@ -26,10 +31,15 @@ LEVELS = {
     5: dict(n=240, dims=8, options=3, limits=3, arity=3, unless=0.5, veto=0.25),
     6: dict(n=240, dims=9, options=3, limits=3, arity=3, unless=0.5, veto=0.3, min_arity=1, save=0.3, trap=True),
     7: dict(n=240, dims=10, options=3, limits=3, arity=3, unless=0.6, veto=0.35, min_arity=2, save=0.5, trap=True),
+    8: dict(n=240, dims=12, options=3, limits=3, arity=2, unless=0.6, veto=0.35, min_arity=1, save=0.5, trap=True, span=4),
+    9: dict(n=240, dims=16, options=3, limits=3, arity=2, unless=0.6, veto=0.35, min_arity=1, save=0.5, trap=True, span=4),
+    10: dict(n=240, dims=22, options=3, limits=3, arity=2, unless=0.6, veto=0.35, min_arity=1, save=0.5, trap=True, span=5),
 }
 MAX_OPTIMAL_SHARE = 0.04  # a draw is not used when more than this share of all packages is optimal (a guess would score)
 _DIMS = ["bridge toll", "market hours", "grain reserve", "watch levy", "school tithe", "canal dredging", "militia term", "salt duty",
          "fishing quota", "mill licence"]
+_MORE = ["well rights", "ferry charter", "tannery rule", "night watch", "granary tax", "forest dues", "road corvee", "market stalls",
+         "guild seats", "harbour fee", "seed loans", "wool staple"]  # only drawn on where ten dimensions are not enough
 _OPTS = ["abolished", "kept as it is", "doubled", "halved", "set by each district", "frozen for five years", "phased out over a decade",
          "tied to the harvest", "decided by lot each year"]
 _REFUSE = ["will not accept", "rules out", "refuses", "cannot sign"]
@@ -93,24 +103,30 @@ def _draw(rng, level):
     row = LEVELS[level]
     nd, no = row["dims"], row["options"]
     data = {"level": level, "polity": words(rng, 1, 3)[0], "body": rng.choice(_BODY), "refuse": rng.choice(_REFUSE), "districts": words(rng, 4),
-            "dims": [{"name": n, "options": rng.sample(_OPTS, no)} for n in rng.sample(_DIMS, nd)], "people": []}
+            "dims": [{"name": n, "options": rng.sample(_OPTS, no)} for n in rng.sample(_DIMS + _MORE if nd > len(_DIMS) else _DIMS, nd)], "people": []}
     dislike = [[rng.choice([1, 2, 4]) for _ in range(no)] for _ in range(nd)]  # some options draw more limits than others
+    near = range(nd)
     for name in people(rng, row["n"]):
         limits = []
+        if "span" in row:  # this stakeholder's limits name only these neighbouring dimensions
+            near = range(rng.randrange(nd - row["span"] + 1), nd)[:row["span"]]
         for _ in range(rng.randint(1, row["limits"])):
-            ds = rng.sample(range(nd), rng.randint(row.get("min_arity", 1), row["arity"]))
+            ds = rng.sample(near, rng.randint(row.get("min_arity", 1), row["arity"]))
             limit = {"all": [[d, rng.choices(range(no), dislike[d])[0]] for d in sorted(ds)], "unless": None}
             if rng.random() < row["unless"]:
-                d = rng.choice([d for d in range(nd) if d not in ds])
+                d = rng.choice([d for d in near if d not in ds])
                 limit["unless"] = [d, rng.randrange(no)]
                 if row.get("save") and rng.random() < row["save"]:
-                    limit["save"] = [rng.choice([x for x in range(nd) if x not in ds + [d]]), rng.randrange(no)]
+                    limit["save"] = [rng.choice([x for x in near if x not in ds + [d]]), rng.randrange(no)]
             if limit not in limits:
                 limits.append(limit)
         data["people"].append({"name": name, "district": rng.randrange(4), "veto": rng.random() < row["veto"], "limits": limits})
     data["skip"] = rng.randrange(4)  # the second question drops this district's stakeholders
     if row.get("trap") and any(_shortcut(data, skip) == _search(data, skip)[0] for skip in (None, data["skip"])):
         return None
+    if "span" in row:
+        data["mean"] = [_window(data, skip)[0][1] + 2 for skip in (None, data["skip"])]  # puts the zero point of the score one breach above the best
+        return data
     marks, data["mean"] = _marks(data), []
     for skip in (None, data["skip"]):
         pool = _pool(data, marks, skip)
@@ -172,7 +188,47 @@ def solve(data):
     return [_search(data)[0], _search(data, data["skip"])[0]]
 
 
+def _window(data, skip=None):
+    """Checker where there are too many packages to list and every stakeholder's limits lie within `span` neighbouring
+    dimensions: one pass over the dimensions, keeping for every setting of the last span-1 of them the fewest breaches
+    among the stakeholders whose limits end there or earlier, and how many packages reach it.
+    -> [[veto holders breached, stakeholders breached], number of best packages]."""
+    span, nd = LEVELS[data["level"]]["span"], len(data["dims"])
+    ends = [[] for _ in range(nd)]
+    for p in data["people"]:
+        if p["district"] != skip:
+            ends[max(code[0] for limit in p["limits"] for code in limit["all"] + [limit["unless"], limit.get("save")] if code)].append(p)
+
+    def breached(p, pkg):  # written apart from _crossed
+        for limit in p["limits"]:
+            if all(pkg[d] == o for d, o in limit["all"]):
+                if limit["unless"] is None or pkg[limit["unless"][0]] != limit["unless"][1]:
+                    return True
+                if limit.get("save") is not None and pkg[limit["save"][0]] == limit["save"][1]:
+                    return True
+        return False
+
+    states = {(): (0, 0, 1)}
+    for d in range(nd):
+        new = {}
+        for tail, (vetoes, total, ways) in states.items():
+            for o in range(len(data["dims"][d]["options"])):
+                recent = tail + (o,)
+                pkg = dict(zip(range(d + 1 - len(recent), d + 1), recent))
+                hit = [p["veto"] for p in ends[d] if breached(p, pkg)]
+                key, cost = recent[1 - span:], (vetoes + sum(hit), total + len(hit))
+                if key not in new or cost < new[key][:2]:
+                    new[key] = cost + (ways,)
+                elif cost == new[key][:2]:
+                    new[key] = cost + (new[key][2] + ways,)
+        states = new
+    best = min(v[:2] for v in states.values())
+    return [list(best), sum(v[2] for v in states.values() if v[:2] == best)]
+
+
 def check(data):
+    if "span" in LEVELS[data["level"]]:
+        return [_window(data)[0], _window(data, data["skip"])[0]]
     marks = _marks(data)
     return [min(_pool(data, marks)), min(_pool(data, marks, data["skip"]))]  # lists compare veto holders first
 
@@ -230,7 +286,8 @@ def make(seed, level):
 
 def score(question, final):
     """1 for any optimal package. A package that breaches more veto holders than necessary scores 0. Otherwise up
-    to 0.5, falling to 0 at halfway between the optimal and the average number of breaches."""
+    to 0.5, falling to 0 at halfway between the optimal and the average number of breaches (from level 8: at one
+    breach more than the optimal, so only an optimal package scores)."""
     a, o, pkg = question["answer"], obj(final), []
     for d, size in enumerate(a["sizes"]):
         v = num(get(o, chr(65 + d)))
