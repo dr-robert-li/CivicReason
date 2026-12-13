@@ -38,7 +38,7 @@ def draw(rng, level, arch):
         return None  # no bloc decides alone
     w.update(seats=seats, ranks=[rng.sample(range(m), m) for _ in range(n)], order=rng.sample(range(m), m), foresight=row["foresight"], rule=row["rule"])
     s = solve(w)
-    if (s["top"] is None) != (arch["lot"] < row["cycle"]) or (not s["gainers"] and rng.random() < 0.9) or len(s["gainers"]) == n:
+    if (s["top"] is None) != (arch["lot"] < row["cycle"]) or (not s["gainers"] and rng.random() < 0.97) or len(s["gainers"]) == n:
         return None
     if s["top"] is None and row["foresight"] and s["adopted"] == _s_adopted(w, _margins(w), False):
         return None  # where foresight is asked for, it changes what is adopted
