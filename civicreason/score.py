@@ -15,12 +15,32 @@ from pathlib import Path
 CONFIG = json.loads((Path(__file__).parent / "config.json").read_text())
 OUTCOMES = ("correct", "partial", "wrong", "no_answer", "truncated", "error")
 _FINAL = re.compile(r"^[\s*`>#]*FINAL:(.*)$", re.M)
+_CONFIDENCE = re.compile(r"^[\s*`>#]*CONFIDENCE:[\s*`]*(\d+(?:\.\d+)?)\s*%?[\s*`.]*$", re.M)
 
 
 def final_line(content):
     """The answer on the last `FINAL:` line of the visible reply, or None when there is no such line."""
     found = _FINAL.findall(content or "")
     return found[-1].strip("*` \t\r") if found else None
+
+
+def confidence(content):
+    """The number on the last `CONFIDENCE:` line of the visible reply (0 to 100), or None. It never changes a score."""
+    found = [float(x) for x in _CONFIDENCE.findall(content or "")]
+    return found[-1] if found and 0 <= found[-1] <= 100 else None
+
+
+def calibration(rows):
+    """Expected calibration error over 10 equal-width confidence bins, in points (0 to 100). Correct means score 1."""
+    rs = [r for r in rows if r.get("outcome") != "error"]
+    known = [(r["confidence"], r["score"] >= 1) for r in rs if r.get("confidence") is not None]
+    bins = {}
+    for c, ok in known:
+        bins.setdefault(min(int(c // 10), 9), []).append((c, ok))
+    ece = sum(abs(sum(c for c, _ in b) / len(b) - 100 * sum(ok for _, ok in b) / len(b)) * len(b) for b in bins.values()) / len(known) if known else None
+    return {"expected_calibration_error": round(ece, 2) if known else None, "with_confidence": len(known), "without_confidence": len(rs) - len(known),
+            "mean_confidence": round(sum(c for c, _ in known) / len(known), 2) if known else None,
+            "share_correct": round(100 * sum(ok for _, ok in known) / len(known), 2) if known else None}
 
 
 def classify(content, finish_reason, score_fn, error=None):
@@ -146,6 +166,7 @@ def summarize(rows, resamples=None, seed=None):
         "truncation_rate": round(sum(r["outcome"] == "truncated" for r in rs) / len(rs), 4) if rs else None,
         "tokens_per_request": {"prompt": mean("prompt_tokens"), "completion": mean("completion_tokens")},
         "seconds_total": round(sum(r.get("seconds") or 0 for r in rs), 1),
+        "calibration": calibration(rs),
         "paired_items_consistent": round(sum(i["consistent"] for i in paired) / len(paired), 4) if paired else None,
         "bootstrap": {"resamples": resamples, "seed": seed, "unit": "scenario within module and level", "interval": "95% percentile"},
     }
@@ -185,7 +206,8 @@ def render(table, sums):
         out.append(f"{row['rank']:>4}  {row['headline']:>8.2f}  {str(row['ci']):<16}  {row['model']}{note}")
     for name, s in sums.items():
         out.append(f"\n{name}: headline {s['headline']} {s['headline_ci']}; items {s['items']}; outcomes {s['outcomes']}; "
-                   f"completion tokens per request {s['tokens_per_request']['completion']}; seconds {s['seconds_total']}")
+                   f"completion tokens per request {s['tokens_per_request']['completion']}; seconds {s['seconds_total']}; "
+                   f"calibration error {s['calibration']['expected_calibration_error']} (not part of the headline)")
         for m, d in s["modules"].items():
             lv = "  ".join(f"{k}: {x['score']} {x['ci']}" for k, x in d["levels"].items())
             out.append(f"  {m:<18} {d['score']:>6.2f} {str(d['ci']):<16} | {lv}")

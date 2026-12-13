@@ -1,12 +1,11 @@
 {
   "spec_version": "0.1",
   "modules": ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"],
-  "levels": [12, 60, 240],
   "seeds": [101, 102, 103, 104, 105],
   "temperature": 0.7,
   "max_tokens": 32000,
   "timeout_seconds": 21600,
   "max_consecutive_errors": 3,
   "bootstrap": {"resamples": 2000, "seed": 0},
-  "system": "You are answering a question about an invented polity. Everything you need is in the text; no outside knowledge applies. Work carefully. End your reply with one last line of the form `FINAL: <answer>`, in exactly the format the question asks for. Only that last line is scored."
+  "system": "You are answering a question about an invented polity. Everything you need is in the text; no outside knowledge applies. Work carefully. You have no tools: reason it out yourself. End your reply with two lines: `CONFIDENCE: <0-100>`, the chance in percent that your answer is fully correct, then `FINAL: <answer>` in exactly the format the question asks for. Only the FINAL line is scored."
 }
