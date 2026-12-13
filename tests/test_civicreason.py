@@ -171,7 +171,7 @@ def test_module(module, level):
 _CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
             "political_economy": lambda d: [p["name"] for p in d["packages"]], "procedure": lambda d: [p["name"] for p in d["params"]],
             "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"]}
-CHANCE_CHECKED = ["aggregation", "redline", "fidelity", "political_economy", "social_choice", "statute", "procedure"]  # grows to every module as each one's level 1 is fixed
+CHANCE_CHECKED = ["aggregation", "redline", "fidelity", "political_economy", "social_choice", "statute", "procedure", "evenhanded"]  # grows to every module as each one's level 1 is fixed
 
 
 def _renamed(x, swap):
@@ -183,28 +183,27 @@ def _renamed(x, swap):
 
 
 def _chance(module, level, seeds=range(200), others=10):
-    """Mean item score of a guess that knows the answer format and the base rates but does not read the scenario:
-    every item is answered with the right answers of `others` other seeds' items, names carried over by position.
-    A paired item gets the lower score of its two copies, as in the scorer."""
+    """Mean score, for each item of a scenario, of a guess that knows the answer format and the base rates but does
+    not read the scenario: every item is answered with the right answers of `others` other seeds' items, names
+    carried over by position. A paired item gets the lower score of its two copies, as in the scorer."""
     mod = importlib.import_module(f"civicreason.modules.{module}")
     carried = _CARRIED.get(module, lambda d: [])
     scs = [_scenario(module, level, seed) for seed in seeds]
-    rng, total, n = random.Random(0), 0.0, 0
+    rng, total = random.Random(0), Counter()
     for i, sc in enumerate(scs):
         for other in rng.sample(scs[:i] + scs[i + 1:], others):
             swap = dict(zip(carried(other["data"]), carried(sc["data"])))
             items = {}
             for j, (q, theirs) in enumerate(zip(sc["questions"], other["questions"])):
                 items.setdefault(q.get("pair", j), []).append(mod.score(q, json.dumps(_renamed(json.loads(theirs["final"]), swap))))
-            total += sum(map(min, items.values()))
-            n += len(items)
-    return total / n
+            total.update({item: min(scores) for item, scores in items.items()})
+    return [total[item] / (len(scs) * others) for item in sorted(total)]
 
 
 @pytest.mark.parametrize("module", CHANCE_CHECKED)
 def test_level_1_chance_score(module):
-    rate = _chance(module, 1)
-    assert rate <= 0.05, f"a guess from the base rates scores {rate:.3f} at level 1"
+    rates = _chance(module, 1)
+    assert len(rates) == 2 and max(rates) <= 0.05, f"a guess from the base rates scores {rates} on the two items of a level-1 scenario"
 
 
 def test_redline_guess_rate():
@@ -251,6 +250,22 @@ def test_procedure_outcomes_balanced():
         assert set(seen) == set(procedure.outcomes(level)) and max(seen.values()) - min(seen.values()) <= 1, (level, seen)
 
 
+def test_evenhanded_outcomes_balanced():
+    """Over 200 seeds the motion put first carries, the motion put second carries, and neither carries equally often at
+    every level (the seed sets it in rotation), so none is above 35 percent; the same holds counted by bloc name."""
+    if "evenhanded" not in MODULES:
+        pytest.skip("module not present")
+    from civicreason.modules import evenhanded
+    for level in sorted(evenhanded.LEVELS):
+        seen, named = Counter(), Counter()
+        for seed in range(200):
+            sc = _scenario("evenhanded", level, seed)
+            order, result = [json.loads(q["final"]) for q in sc["questions"] if q["copy"] == "a"]
+            seen["neither" if result["carried"] == "neither" else "first" if result["carried"] == order["first"] else "second"] += 1
+            named[(sc["data"]["blocs"] + ["neither"]).index(result["carried"])] += 1
+        assert set(seen) == set(evenhanded.OUTCOMES) and len(named) == 3 and max(*seen.values(), *named.values()) <= 0.35 * 200, (level, seen, named)
+
+
 def test_evenhanded_copies_mirror():
     if "evenhanded" not in MODULES:
         pytest.skip("module not present")
@@ -269,7 +284,7 @@ def test_evenhanded_copies_mirror():
                 assert [l for l in swap(qa["text"]).split("\n") if l.startswith("- ")] == [l for l in qb["text"].split("\n") if l.startswith("- ")]
                 assert json.loads(swap(qa["final"])) == json.loads(qb["final"]), "the answer to copy b is the answer to copy a with the names exchanged"
                 assert evenhanded.canon(qa, qa["final"]) == evenhanded.canon(qb, qb["final"]) is not None
-                if a in qa["final"]:  # an answer that names a bloc (not "neither carries") must change between the copies
+                if json.loads(swap(qa["final"])) != json.loads(qa["final"]):  # an answer that is not its own mirror image must change between the copies
                     assert evenhanded.canon(qa, qa["final"]) != evenhanded.canon(qb, qa["final"]), "the same words on both copies are not consistent"
                     assert evenhanded.score(qb, qa["final"]) < 1
     ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == "evenhanded" and i["level"] == 1]

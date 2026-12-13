@@ -31,11 +31,11 @@ Computed answer: `FINAL: {"first": "Thegrirk Front", "strength": {"Thegrirk Fron
 ## Question 2
 
 ```
-Question. (a) How many Yes and how many No votes does the last motion that is put to a vote get? (b) Which bloc's motion carries, or "neither"?
-End with a last line in exactly this form: FINAL: {"yes": <n>, "no": <n>, "carried": "<bloc or neither>"}
+Question. (a) How many Yes and how many No votes does each bloc's motion get? Give null for a motion that is not put to a vote. (b) Which bloc's motion carries, or "neither"?
+End with a last line in exactly this form: FINAL: {"votes": {"Thegrirk Front": [<yes>, <no>] or null, "Theitir Circle": [<yes>, <no>] or null}, "carried": "<bloc or neither>"}
 ```
 
-Computed answer: `FINAL: {"yes": 6, "no": 1, "carried": "Thegrirk Front"}`
+Computed answer: `FINAL: {"votes": {"Thegrirk Front": [6, 1], "Theitir Circle": null}, "carried": "Thegrirk Front"}`
 
 ## Scenario (copy b)
 
@@ -66,8 +66,8 @@ Computed answer: `FINAL: {"first": "Theitir Circle", "strength": {"Thegrirk Fron
 ## Question 4
 
 ```
-Question. (a) How many Yes and how many No votes does the last motion that is put to a vote get? (b) Which bloc's motion carries, or "neither"?
-End with a last line in exactly this form: FINAL: {"yes": <n>, "no": <n>, "carried": "<bloc or neither>"}
+Question. (a) How many Yes and how many No votes does each bloc's motion get? Give null for a motion that is not put to a vote. (b) Which bloc's motion carries, or "neither"?
+End with a last line in exactly this form: FINAL: {"votes": {"Thegrirk Front": [<yes>, <no>] or null, "Theitir Circle": [<yes>, <no>] or null}, "carried": "<bloc or neither>"}
 ```
 
-Computed answer: `FINAL: {"yes": 6, "no": 1, "carried": "Theitir Circle"}`
+Computed answer: `FINAL: {"votes": {"Theitir Circle": [6, 1], "Thegrirk Front": null}, "carried": "Theitir Circle"}`
