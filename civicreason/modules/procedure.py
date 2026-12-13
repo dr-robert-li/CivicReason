@@ -3,9 +3,15 @@
 Members sit in factions that vote as one, so tallies are sums of a few small numbers and the work is in the
 order of events. Solver: one forward pass with faction arithmetic. Checker: expands every seat into a member,
 tries every subset of amendments as the adopted set and keeps the one consistent with the votes it implies.
+From level 8 the question is in which order the chair should put the amendments for the bill to leave the committee
+with a stated text. Solver: from the full agenda down, the number of ways to finish from a given set of amendments
+already put and a given text, with faction arithmetic. Checker: from the bill as introduced up, the number of ways to
+reach every set and text, member by member.
 """
 import itertools
 import json
+import math
+from collections import Counter
 
 from civicreason.common import MISSING, OUTLOOKS, build, fraction, get, listing, obj, plain, same, words
 
@@ -27,6 +33,11 @@ from civicreason.common import MISSING, OUTLOOKS, build, fraction, get, listing,
 # its own, "unless D").
 # `fold`: the override count is part of each chamber's sub-answer, where at lower levels it is a sub-answer of its
 # own that is null without a veto, which a blind guess gets right.
+# Levels 8 to 10 (`order`) leave the order of the amendments to the committee's chair and ask for an order after
+# which the bill reads as stated: 9, 11 and 13 amendments, so 362,880, about 4 * 10^7 and about 6 * 10^9 orders.
+# Conditional amendments and walk-outs are left out there, since both would refer to the order asked for. A stated
+# text is one of the six that the fewest orders lead to, each at most one order in 200, and a draw is used only if the obvious method does not reach
+# it (start from the order listed and swap two amendments for as long as that brings more terms to the stated values).
 LEVELS = {
     1: dict(members=7, factions=3, amendments=3, params=1, chambers=1, committee=True, absences=False, veto=False, conditional=False, abstain=False, pact=False, whole=True),
     2: dict(members=20, factions=4, amendments=4, params=2, chambers=1, committee=True, absences=True, veto=False, conditional=False, abstain=False, pact=False),
@@ -38,6 +49,8 @@ LEVELS = {
     7: dict(members=400, factions=64, amendments=24, params=5, chambers=2, committee=True, absences=True, veto=True, conditional=True, abstain=True, pact=True,
             relative=0.6, both=0.6, only_if=0.3, chain=True, walk=0.3, waiver=0.5, fold=True),
 }
+for _level, _amendments in ((8, 9), (9, 11), (10, 13)):
+    LEVELS[_level] = dict(LEVELS[7], amendments=_amendments, conditional=False, walk=0, order=True)
 _PARAMS = [(["levy rate", "toll rate", "tithe rate"], list(range(3, 16))),
            (["exemption threshold", "relief threshold"], list(range(10, 100, 10))),
            (["term in years", "sunset period in years"], list(range(2, 11))),
@@ -129,6 +142,14 @@ def _draw(rng, level, want):
             if 2 * sum(n - f["away"].get(f"floor{sitting}", 0) for n, f in zip(seats, data["factions"])) <= sum(seats):
                 break
             data["factions"][i]["away"][f"floor{sitting}"] = seats[i]
+    if row.get("order"):
+        _, _, present, seats = _s_tally(data, [p["value"] for p in data["params"]], "committee", "amend")
+        ends = _c_ends(data) if 2 * present > seats else {}
+        rare = sorted(ends, key=lambda text: (ends[text], text))[:6]  # the texts that the fewest orders lead to
+        if len(rare) < 6 or 200 * ends[rare[-1]] > math.factorial(row["amendments"]) or any(not domain[0] <= v <= domain[-1] for text in ends for v, (_, domain) in zip(text, _PARAMS)):
+            return None
+        data["targets"] = [list(text) for text in rng.sample(rare, 2)]
+        return None if any(_swapped(data, target) for target in data["targets"]) else data
     (votes, _), (_, _, outcome) = solve(data)
     if not any(v and v[0] > v[1] for v in votes) or not any(v and v[0] <= v[1] for v in votes):
         return None  # an amendment stage where everything carries, or nothing does, is not used
@@ -168,7 +189,60 @@ def _s_tally(data, text, body, sitting, gone=()):
     return yes, no, present, seats
 
 
+def _s_end(data, order):
+    """The bill after the committee has dealt with the amendments in the given order (no conditions, no walk-outs)."""
+    text = [p["value"] for p in data["params"]]
+    for i in order:
+        yes, no, _, _ = _s_tally(data, _apply(text, data["amendments"][i]), "committee", "amend")
+        if yes > no:
+            text = _apply(text, data["amendments"][i])
+    return text
+
+
+def _swapped(data, target):
+    """Does the obvious method reach the target? From the order listed, the swap of two amendments that brings most
+    terms to their target values, for as long as a swap brings more."""
+    order = list(range(len(data["amendments"])))
+    hits = lambda o: sum(a == b for a, b in zip(_s_end(data, o), target))
+    while hits(order) < len(target):
+        swaps = [order[:i] + [order[j]] + order[i + 1:j] + [order[i]] + order[j + 1:] for i, j in itertools.combinations(range(len(order)), 2)]
+        best = max(swaps, key=hits)
+        if hits(best) <= hits(order):
+            return False
+        order = best
+    return True
+
+
+def _s_orders(data, target):
+    """-> [the number of orders after which the bill reads as the target, one of them]. ways(done, text): the number of
+    ways to finish from the amendments already put (a bit each) and the text reached."""
+    n, memo, after = len(data["amendments"]), {}, {}
+
+    def step(text, i):
+        if (text, i) not in after:
+            trial = _apply(text, data["amendments"][i])
+            yes, no, _, _ = _s_tally(data, trial, "committee", "amend")
+            after[text, i] = tuple(trial) if yes > no else text
+        return after[text, i]
+
+    def ways(done, text):
+        if done == 2 ** n - 1:
+            return int(list(text) == target)
+        if (done, text) not in memo:
+            memo[done, text] = sum(ways(done | 1 << i, step(text, i)) for i in range(n) if not done >> i & 1)
+        return memo[done, text]
+
+    done, text, order = 0, tuple(p["value"] for p in data["params"]), []
+    total = ways(done, text)
+    while total and len(order) < n:
+        i = next(i for i in range(n) if not done >> i & 1 and ways(done | 1 << i, step(text, i)))
+        done, text, order = done | 1 << i, step(text, i), order + [i]
+    return [total, order]
+
+
 def solve(data):
+    if "targets" in data:
+        return [_s_orders(data, target)[0] for target in data["targets"]]
     text, votes, adopted, gone = [p["value"] for p in data["params"]], [], set(), set()
     body = "committee" if data["committee"] else 0
     for i, a in enumerate(data["amendments"]):
@@ -285,7 +359,32 @@ def _c_tree(data, members, start):
     return found
 
 
+def _c_ends(data):
+    """-> {text of the bill after the committee stage: number of orders of the amendments that lead to it}. Layer by
+    layer: after k amendments, the number of orders that reach each pair of (amendments put, text)."""
+    amenders, carried = [m for m in _members(data) if m["amends"] and "amend" not in m["away"]], {}
+    layer = {(frozenset(), tuple(p["value"] for p in data["params"])): 1}
+    for _ in data["amendments"]:
+        new = Counter()
+        for (put, text), ways in layer.items():
+            for i, a in enumerate(data["amendments"]):
+                if i not in put:
+                    trial = tuple(_apply(text, a))
+                    if trial not in carried:
+                        yes = sum(_c_yes(m, trial) for m in amenders)
+                        carried[trial] = yes > sum(m["else"] == "no" and not _c_yes(m, trial) for m in amenders)
+                    new[put | {i}, trial if carried[trial] else text] += ways
+        layer = new
+    ends = Counter()
+    for (_, text), ways in layer.items():
+        ends[text] += ways
+    return dict(ends)
+
+
 def check(data):
+    if "targets" in data:
+        ends = _c_ends(data)
+        return [ends.get(tuple(target), 0) for target in data["targets"]]
     members, start, n = _members(data), [p["value"] for p in data["params"]], len(data["amendments"])
     _, _, present, seats = _c_count(members, start, "amend")
     quorate, found = present * 2 > seats, []
@@ -349,7 +448,8 @@ def render(data):
                                          else f"one chamber, the {data['lower']} ({seats[0]} seats).")
              + (f" The {data['lower']} has a committee of {sum(f['committee'] for f in fs)} seats." if com else ""),
              "A bill is introduced with these terms: " + "; ".join(f"{p['name']} {p['value']}" for p in data["params"]) + ".", "", "Procedure."]
-    steps = [f"The amendments are put to {body}, one at a time, in the order listed. An amendment is adopted when it gets more Yes than No votes; "
+    how = "in an order that the chair of the committee decides, each of them once" if "targets" in data else "in the order listed"
+    steps = [f"The amendments are put to {body}, one at a time, {how}. An amendment is adopted when it gets more Yes than No votes; "
              "an adopted amendment changes the bill for everything that comes after."
              + (" An amendment marked \"only if\" is put only when its condition holds; otherwise it is not put and is not adopted." if any(a["needs"] for a in data["amendments"]) else "")
              + (" An amendment that raises or lowers a term changes the term as the bill then stands." if any("delta" in a for a in data["amendments"]) else ""),
@@ -419,7 +519,16 @@ def render(data):
 
 def make(seed, level):
     want = outcomes(level)[seed % len(outcomes(level))]
-    data, ((votes, text), (floors, override, outcome)), rejected = build("procedure", seed, level, lambda rng, lv: _draw(rng, lv, want), solve, check, tries=5000)
+    data, answer, rejected = build("procedure", seed, level, lambda rng, lv: _draw(rng, lv, want), solve, check, tries=5000)
+    if "targets" in data:
+        questions = []
+        for target in data["targets"]:
+            q = ("Question. The chair wants the bill to leave the committee with these terms: " + "; ".join(f"{p['name']} {v}" for p, v in zip(data["params"], target))
+                 + ". In which order should the chair put the amendments? If several orders lead to that text, any one of them is a full answer.\n"
+                 "End with a last line in exactly this form: FINAL: [<amendment number>, <amendment number>, ...]")
+            questions.append({"q": q, "answer": {"target": target, "bill": data}, "whole": False, "final": json.dumps([i + 1 for i in _s_orders(data, target)[1]])})
+        return {"text": render(data), "rejected": rejected, "data": data, "questions": questions}
+    (votes, text), (floors, override, outcome) = answer
     two = data["chambers"] == 2
     a1 = {"amendments": {str(i): v for i, v in enumerate(votes, 1)}, "text": {p["name"]: v for p, v in zip(data["params"], text)}}
     q1 = ("Question. (a) For each amendment, the Yes and No votes it received, or null if it was not put. (b) The terms of the bill after the amendment stage.\n"
@@ -456,6 +565,9 @@ def score(question, final):
     """Fraction of the sub-answers that are exactly right. The outcome counts only when every tally is right.
     Where the level's row says `whole`, 1 only when all of them are."""
     o, a = obj(final), question["answer"]
+    if "target" in a:  # from level 8: 1 for any order of all the amendments that leads to the stated text, 0 for any other
+        n = len(a["bill"]["amendments"])
+        return float(isinstance(o, list) and all(type(i) is int for i in o) and sorted(o) == list(range(1, n + 1)) and _s_end(a["bill"], [i - 1 for i in o]) == a["target"])
     if "amendments" in a:
         units = [same(get(get(o, "amendments"), k, MISSING), v) for k, v in a["amendments"].items()] + [same(get(o, "text"), a["text"])]
     else:

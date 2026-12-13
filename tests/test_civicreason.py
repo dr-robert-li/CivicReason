@@ -425,6 +425,27 @@ def test_statute_search_on_reduced_copies():
                 assert max(fees) == st._s_most(data, fixed)[0] == st._c_most(data, fixed), (level, seed)
 
 
+def test_procedure_search_on_reduced_copies():
+    """Levels 8 to 10 have too many orders of the amendments to list. On copies cut down to the first six amendments,
+    the solver's count from the end and the checker's count from the start both give what running every one of the 720
+    orders through the forward pass of the lower levels gives."""
+    import itertools
+    from civicreason.modules import procedure as pr
+    several = 0  # copies on which the order matters
+    for level in (8, 9, 10):
+        for seed in range(3):
+            data = {k: v for k, v in _scenario("procedure", level, seed)["data"].items() if k != "targets"}
+            small = dict(data, amendments=data["amendments"][:6])
+            listed = Counter(tuple(pr.solve(dict(small, amendments=list(order)))[0][1]) for order in itertools.permutations(small["amendments"]))
+            several += len(listed) > 1
+            assert listed == pr._c_ends(small), (level, seed)
+            for text, ways in listed.items():
+                found, order = pr._s_orders(small, list(text))
+                assert found == ways and pr._s_end(small, order) == list(text), (level, seed, text)
+            assert pr._s_orders(small, [-1] * len(data["params"])) == [0, []]
+    assert several >= 5
+
+
 def test_fidelity_guess_rate():
     """Listing everything scores 0, and a random set of statement numbers scores under 5 percent on average."""
     if "fidelity" not in MODULES:
@@ -450,7 +471,7 @@ def test_procedure_outcomes_balanced():
     if "procedure" not in MODULES:
         pytest.skip("module not present")
     from civicreason.modules import procedure
-    for level in sorted(procedure.LEVELS):
+    for level in sorted(level for level in procedure.LEVELS if level < 8):  # from level 8 the questions are about the committee stage alone
         seen = Counter(json.loads(_scenario("procedure", level, seed)["questions"][1]["final"])["outcome"] for seed in range(200))
         assert set(seen) == set(procedure.outcomes(level)) and max(seen.values()) - min(seen.values()) <= 1, (level, seen)
 
@@ -573,7 +594,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 162, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 165, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
