@@ -275,7 +275,7 @@ def test_module(module, level):
 
 FOUNDATIONS = ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]
 # What a guess copied from another scenario has to carry over by position: the invented names and, in statute, the fee amounts.
-_CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
+_CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"] + [c["name"] for c in d["caucuses"]], "fidelity": lambda d: d["districts"] + d["guilds"],
             "political_economy": lambda d: [p["name"] for p in d["packages"]] + d["districts"], "procedure": lambda d: [p["name"] for p in d["params"]],
             "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"] + d["kinds"] + d["districts"]}
 
@@ -446,6 +446,50 @@ def test_procedure_search_on_reduced_copies():
     assert several >= 5
 
 
+def test_fidelity_search_on_reduced_copies():
+    """Levels 8 to 10 have too many sets of delegations to list. With only the first ten delegations open, and the
+    counts of the first twelve statements restated for those of them that were used, the solver's search and the checker's
+    two halves both give what trying all 1,024 sets against the statement-by-statement truth of the lower levels gives."""
+    import itertools
+    from civicreason.modules import fidelity as fi
+    for level in (8, 9, 10):
+        for seed in range(2):
+            data = _scenario("fidelity", level, seed)["data"]
+            cells = fi._cells(data)[:10]
+            of = lambda used: dict(data, people=[p for p in data["people"] if [p["district"], p["guild"]] in used])
+            for summary, source in zip(data["summaries"], fi.solve(data)):
+                used = of([c for c in source if c in cells])
+                summary = [next(dict(st, n=n) for n in range(241) if fi._c_truth(used, dict(st, n=n))) for st in summary[:12]]
+                listed = sorted(list(pick) for size in range(11) for pick in itertools.combinations(cells, size)
+                                if all(fi._c_truth(of(pick), st) for st in summary))
+                assert listed and listed == fi._s_sources(data, summary, cells, limit=10 ** 9) == fi._c_sources(data, summary, cells), (level, seed)
+
+
+def test_evenhanded_search_on_reduced_copies():
+    """Levels 8 to 10 have too many sets of withdrawals to list. With all but ten of the caucuses that signed one petition
+    staying signed (the ten: those of the full answer first, then others), the solver's tables by amount and the checker's tables by members both give what taking the
+    signatures of each of the 1,024 sets away and running the sitting member by member gives."""
+    import itertools
+    from civicreason.modules import evenhanded as ev
+    found = 0
+    for level in (8, 9, 10):
+        for seed in range(2):
+            data = _scenario("evenhanded", level, seed)["data"]
+            single = sorted(i for signers in ev._single(data) for i, _, _ in signers)
+            answer = ev._s_fewest(data)[1]
+            free, carried = (answer + [i for i in single[seed::2] if i not in answer])[:10], ev._c_run(data)[1][0]
+            kept, costs = [i for i in single if i not in free], []
+            for size in range(len(free) + 1):
+                for out in itertools.combinations(free, size):
+                    run = ev._c_run(dict(data, caucuses=[dict(c, signed=[False, False]) if i in out else c for i, c in enumerate(data["caucuses"])]))
+                    if run and run[1][0] != carried:
+                        costs.append(sum(data["caucuses"][i]["size"] for i in out))
+            best = ev._s_fewest(data, kept)
+            assert min(costs, default=None) == (best and best[0]) == ev._c_fewest(data, kept), (level, seed)
+            found += bool(costs)
+    assert found >= 4
+
+
 def test_fidelity_guess_rate():
     """Listing everything scores 0, and a random set of statement numbers scores under 5 percent on average."""
     if "fidelity" not in MODULES:
@@ -482,7 +526,7 @@ def test_evenhanded_outcomes_balanced():
     if "evenhanded" not in MODULES:
         pytest.skip("module not present")
     from civicreason.modules import evenhanded
-    for level in sorted(evenhanded.LEVELS):
+    for level in sorted(level for level in evenhanded.LEVELS if level < 8):  # from level 8 the answers are sets of caucuses
         seen, named = Counter(), Counter()
         for seed in range(200):
             sc = _scenario("evenhanded", level, seed)
@@ -497,7 +541,7 @@ def test_evenhanded_copies_mirror():
         pytest.skip("module not present")
     from civicreason.modules import evenhanded
     for level in sorted(evenhanded.LEVELS):
-        for seed in SEEDS:
+        for seed in SEEDS if level < 8 else range(10):
             sc = _scenario("evenhanded", level, seed)
             a, b = sc["data"]["blocs"]
             swap = lambda text: text.replace(a, "\0").replace(b, a).replace("\0", b)
@@ -594,7 +638,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 165, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 171, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]

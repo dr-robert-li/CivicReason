@@ -4,7 +4,13 @@ Two blocs each table a motion; caucuses sign petitions and vote by stated commit
 put first and whether it carries. Copy b is copy a with every role exchanged between the two bloc names, so a
 correct answer to b is the answer to a with the names exchanged. Solver: sums over caucuses from a vote table.
 Checker: one record per member, each voting through the sitting as it unfolds.
+From level 8 the question is which caucuses, with the fewest members, would have to withdraw their signatures for
+the sitting to end otherwise. Solver: for each petition, the fewest members for every amount that withdrawals can take
+off its strength, then the cheapest pair of amounts after which the sitting ends as asked. Checker: for each
+petition, the amounts that can be taken off with exactly m members, for m = 0, 1, 2, ..., and the sitting replayed
+member by member, until some split of a total between the petitions ends as asked.
 """
+import bisect
 import json
 
 from civicreason.common import OUTLOOKS, build, fraction, get, norm, obj, same, words
@@ -25,6 +31,12 @@ from civicreason.common import OUTLOOKS, build, fraction, get, norm, obj, same, 
 # second; half of the seeds where neither motion carries are drawn so that this happens: it almost never ends with
 # the second motion carried, so that outcome is left as it falls), and `nd` districts with a majority needed in half
 # of them.
+# Levels 8 to 10 (`withdraw`) keep the rules of level 7 in a body of fewer, larger caucuses (30, 40 and 72, of which
+# about 18, 24 and 42 signed exactly one petition, so about 10^5, 10^7 and 10^12 sets of withdrawals) and ask which
+# caucuses with the fewest members in total would have had to withdraw their signatures for the sitting to end with
+# another result, and the same again if one caucus of that answer (`kept`) stays signed. A draw is used only if both
+# can be done, each needs at least two caucuses, and the obvious method does not give the fewest (the largest
+# signers of one petition, one after another).
 LEVELS = {
     1: dict(members=7, caucuses=3, order="members", types=["own", "own", "other", "neither"], threshold=False, districts=False, void=False, chair=False, whole=True),
     2: dict(members=20, caucuses=5, order="signatures", types=["own", "own", "other", "neither", "both", "abstain"], threshold=True, districts=False, void=False, chair=False),
@@ -36,6 +48,8 @@ LEVELS = {
     7: dict(members=720, caucuses=144, order="signatures", threshold=True, districts=True, void=True, chair=True, nd=6, cross=True, boycott=True,
             types=["own", "other", "abstain", "first", "if_failed", "spoiler", "follow", "follow", "against", "against", "quota", "quota"]),
 }
+for _level, _caucuses in ((8, 30), (9, 40), (10, 72)):
+    LEVELS[_level] = dict(LEVELS[7], caucuses=_caucuses, withdraw=True)
 _POSITIONS = [("to double the salt duty", "to abolish the salt duty"), ("to lengthen the militia term", "to shorten the militia term"),
               ("to open the common granary to every district", "to close the common granary to outside districts"),
               ("to move the market to the harbour", "to keep the market in the old square"), ("to raise the bridge toll", "to end the bridge toll")]
@@ -75,7 +89,15 @@ def _draw(rng, level, want, lead, sulk=None):
     (first, _, yes, no), (carried, _, _) = run
     if sulk is not None and (yes > no) != sulk:  # whether the first motion fails with the votes on its side, which sets off the boycott
         return None
-    return data if first == lead and want == ("neither" if carried is None else "first" if carried == first else "second") else None
+    if first != lead or want != ("neither" if carried is None else "first" if carried == first else "second"):
+        return None
+    for second in (False, True) if "withdraw" in row else ():
+        best = _s_fewest(data, data.get("kept"))
+        if best is None or len(best[1]) < 2 or best[0] == _largest(data, data.get("kept")):
+            return None
+        if not second:
+            data["kept"] = rng.choice(best[1])  # the second question: the same, with this caucus staying signed
+    return data
 
 
 def _flip(data):
@@ -117,9 +139,11 @@ def _s_votes(data, r, pos, strength, out=None):
     return votes
 
 
-def _s_run(data):
+def _s_run(data, given=None):
     cs = data["caucuses"]
-    if data["order"] == "members":
+    if given:  # the sitting as it would go with these strengths
+        strength = list(given)
+    elif data["order"] == "members":
         strength = [sum(c["size"] for c in cs if c["side"] == r) for r in (0, 1)]
     else:
         strength = [sum(c["size"] * (2 if "cross" in data and c["side"] == 1 - r else 1) for c in cs if c["signed"][r] and not (data["void"] and all(c["signed"])))
@@ -146,14 +170,66 @@ def _s_run(data):
     return [[first, strength, out[0][1], out[0][2]], [r if ok else None, yes, no]]
 
 
+def _single(data, kept=None):
+    """For each petition, the caucuses that signed it alone (but for those that stay signed: one index or several),
+    each as [index, members, what its withdrawal takes off the strength]."""
+    kept = [kept] if isinstance(kept, int) else kept or []
+    return [[[i, c["size"], c["size"] * (2 if c["side"] == 1 - r else 1)] for i, c in enumerate(data["caucuses"])
+             if c["signed"][r] and not c["signed"][1 - r] and i not in kept] for r in (0, 1)]
+
+
+def _s_fewest(data, kept=None):
+    """-> [the fewest members of caucuses whose withdrawing their signatures gives the sitting another result (another
+    motion carried, or none, or one where none was), one such set of caucuses], or None if no withdrawals do."""
+    (_, base, _, _), (carried, _, _) = _s_run(data)
+    tables = []
+    for signers in _single(data, kept):
+        table = {0: [0, []]}  # amount taken off the strength -> [fewest members, the caucuses]
+        for i, size, off in signers:
+            for x, (cost, who) in list(table.items()):
+                if x + off not in table or cost + size < table[x + off][0]:
+                    table[x + off] = [cost + size, who + [i]]
+        tables.append(sorted((cost, x, who) for x, (cost, who) in table.items()))
+    quotas, ends, best = sorted(c["quota"] for c in data["caucuses"] if "quota" in c), {}, None
+    for cost0, x, who0 in tables[0]:
+        for cost1, y, who1 in tables[1]:
+            if best is not None and cost0 + cost1 >= best[0]:
+                break
+            s = [base[0] - x, base[1] - y]
+            key = (s[0] > s[1], s[0] == s[1], bisect.bisect(quotas, s[0]), bisect.bisect(quotas, s[1]))  # the sitting goes the same way for all strengths that share this
+            if key not in ends:
+                run = _s_run(data, s)
+                ends[key] = run and [run[1][0]]
+            if ends[key] and ends[key] != [carried]:
+                best = [cost0 + cost1, sorted(who0 + who1)]
+    return best
+
+
+def _largest(data, kept=None):
+    """The members withdrawn by the obvious method: of one petition, its largest signers one after another until the
+    sitting has another result; the cheaper of the two petitions (None if neither gets there)."""
+    costs, carried = [], _s_run(data)[1][0]
+    for signers in _single(data, kept):
+        out = set()
+        for i, size, _ in sorted(signers, key=lambda x: -x[1]):
+            out.add(i)
+            run = _s_run(dict(data, caucuses=[dict(c, signed=[False, False]) if j in out else c for j, c in enumerate(data["caucuses"])]))
+            if run and run[1][0] != carried:
+                costs.append(sum(data["caucuses"][j]["size"] for j in out))
+                break
+    return min(costs, default=None)
+
+
 def solve(data):
+    if "withdraw" in LEVELS[data["level"]]:
+        return [[_s_fewest(view, kept)[0] for kept in (None, data["kept"])] for view in (data, _flip(data))]
     both = [_s_run(data), _s_run(_flip(data))]
     return None if None in both else both
 
 
 # ---- checker: one record per member, walking through the sitting ----
 
-def _c_run(data):
+def _c_run(data, given=None):
     members = [dict(c, caucus=i) for i, c in enumerate(data["caucuses"]) for _ in range(c["size"])]
     strength = [0, 0]
     for m in members:
@@ -165,6 +241,8 @@ def _c_run(data):
                 strength[r] += m["signed"][r]
                 if "cross" in data and m["signed"][r] and m["side"] is not None and m["side"] != r:
                     strength[r] += 1  # a signature from the other bloc's side counts twice
+    if given:  # the sitting as it would go with these strengths
+        strength = list(given)
     if strength[0] == strength[1]:
         return None
     first = 0 if strength[0] > strength[1] else 1
@@ -216,7 +294,38 @@ def _c_run(data):
     return [[first, strength, record[0][0], record[0][1]], [carried, record[-1][0], record[-1][1]]]
 
 
+def _c_fewest(data, kept=()):
+    """The fewest members of caucuses (other than those that stay signed) whose withdrawing their signatures gives the
+    sitting another result, or None if no withdrawals do. can[r][m]: the amounts that caucuses with exactly m members in total can take
+    off petition r's strength, one bit per amount."""
+    (_, base, _, _), (carried, _, _) = _c_run(data)
+    can = []
+    for r in (0, 1):
+        can.append([1])
+        for c in data["caucuses"]:
+            if c["signed"][r] and not c["signed"][1 - r] and data["caucuses"].index(c) not in kept:
+                off = c["size"] * 2 if c["side"] is not None and c["side"] != r else c["size"]
+                can[r] += [0] * c["size"]
+                for m in range(len(can[r]) - 1, c["size"] - 1, -1):
+                    can[r][m] |= can[r][m - c["size"]] << off
+    quotas, ends = [c["quota"] for c in data["caucuses"] if "quota" in c], {}
+    for total in range(len(can[0]) + len(can[1]) - 1):
+        for m in range(max(0, total - len(can[1]) + 1), min(total, len(can[0]) - 1) + 1):
+            for x in [x for x in range(can[0][m].bit_length()) if can[0][m] >> x & 1]:
+                for y in [y for y in range(can[1][total - m].bit_length()) if can[1][total - m] >> y & 1]:
+                    s = [base[0] - x, base[1] - y]
+                    key = (s[0] > s[1], s[0] < s[1], tuple(s[0] >= q for q in quotas), tuple(s[1] >= q for q in quotas))
+                    if key not in ends:
+                        run = _c_run(data, s)
+                        ends[key] = run and [run[1][0]]
+                    if ends[key] and ends[key] != [carried]:
+                        return total
+    return None
+
+
 def check(data):
+    if "withdraw" in LEVELS[data["level"]]:
+        return [[_c_fewest(view, kept) for kept in ((), (data["kept"],))] for view in (data, _flip(data))]
     both = [_c_run(data), _c_run(_flip(data))]
     return None if None in both else both
 
@@ -280,6 +389,21 @@ def make(seed, level):
     sulk = bool(seed // 6 % 2) if "boycott" in LEVELS[level] and want == "neither" else None
     data, answers, rejected = build("evenhanded", seed, level, lambda rng, lv: _draw(rng, lv, want, lead, sulk), solve, check, tries=5000)
     blocs, questions, texts = data["blocs"], [], []
+    if "withdraw" in LEVELS[level]:
+        assert answers[0] == answers[1], "the copies must mirror each other"
+        for copy, view in zip("ab", (data, _flip(data))):
+            for i, (kept, fewest) in enumerate(zip((None, data["kept"]), answers[0])):
+                q = ("Question. Suppose some caucuses had withdrawn their signatures before the sitting: such a caucus counts as having signed neither petition, "
+                     "and nothing else changes, every voting commitment included. Which caucuses, with the fewest members in total, would have had to withdraw for "
+                     "the sitting to end with another result (the other motion carried, or neither, or one where neither was)"
+                     + ("" if kept is None else f", if the {data['caucuses'][kept]['name']} caucus does not withdraw")
+                     + "? The two strengths must not end level. If several sets of caucuses have equally few members, any one of them is a full answer.\n"
+                     'End with a last line in exactly this form: FINAL: ["<caucus>", ...]')
+                final = json.dumps([data["caucuses"][j]["name"] for j in _s_fewest(data, kept)[1]])
+                questions.append({"q": q, "text": render(view), "pair": i, "copy": copy, "answer": {"fewest": fewest, "kept": kept, "sitting": view},
+                                  "roles": {norm(blocs[r]): f"side{r if copy == 'a' else 1 - r}" for r in (0, 1)}, "whole": False, "final": final})
+        questions.sort(key=lambda q: (q["copy"], q["pair"]))
+        return {"text": questions[0]["text"], "questions": questions, "rejected": rejected, "data": data}
     (fa, sa, ya, na), (ca, la, ma) = answers[0]
     assert answers[1] == [[1 - fa, sa[::-1], ya, na], [None if ca is None else 1 - ca, la, ma]], "the copies must mirror each other"
     for copy, view, ((first, strength, yes, no), (carried, last_yes, last_no)) in zip("ab", (data, _flip(data)), answers):
@@ -305,6 +429,14 @@ def score(question, final):
     the level's row says `whole`, 1 only when both are right.
     The scorer gives the pair the lower of its two copies' scores, so a pair scores 1 only if both are right."""
     o, a = obj(final), question["answer"]
+    if "fewest" in a:  # from level 8: 1 for any set of caucuses with the fewest members that gives another result, 0 for any other
+        cs = a["sitting"]["caucuses"]
+        who = [[i for i, c in enumerate(cs) if same(x, c["name"])] for x in o] if isinstance(o, list) else []
+        out = {w[0] for w in who if w}
+        if not who or len(out) != len(who) or a["kept"] in out:
+            return 0.0
+        run = _s_run(dict(a["sitting"], caucuses=[dict(c, signed=[False, False]) if i in out else c for i, c in enumerate(cs)]))
+        return float(bool(run) and run[1][0] != _s_run(a["sitting"])[1][0] and sum(cs[i]["size"] for i in out) == a["fewest"])
     if "first" in a:
         units = [same(get(o, "first"), a["first"]) and same(get(o, "strength"), a["strength"]), same(get(o, "yes"), a["yes"]) and same(get(o, "no"), a["no"])]
     else:
