@@ -4,9 +4,7 @@
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Status: in development](https://img.shields.io/badge/status-in%20development-orange.svg)](#civicreason)
 [![Release: none yet](https://img.shields.io/badge/release-none%20yet-inactive.svg)](https://github.com/dr-robert-li/CivicReason/releases)
-[![Dependencies: none](https://img.shields.io/badge/dependencies-standard%20library%20only-brightgreen.svg)](#design-points)
 [![API: OpenAI-compatible](https://img.shields.io/badge/API-OpenAI--compatible-informational.svg)](#design-points)
-[![Scoring: computed answer keys](https://img.shields.io/badge/scoring-computed%20keys%2C%20no%20judge-informational.svg)](#how-it-avoids-memorised-answers)
 
 An open benchmark of how well language models reason about governance, legislation and decisions that involve many stakeholders.
 
