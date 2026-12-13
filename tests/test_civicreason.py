@@ -276,8 +276,8 @@ def test_module(module, level):
 FOUNDATIONS = ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]
 # What a guess copied from another scenario has to carry over by position: the invented names and, in statute, the fee amounts.
 _CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
-            "political_economy": lambda d: [p["name"] for p in d["packages"]], "procedure": lambda d: [p["name"] for p in d["params"]],
-            "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"]}
+            "political_economy": lambda d: [p["name"] for p in d["packages"]] + d["districts"], "procedure": lambda d: [p["name"] for p in d["params"]],
+            "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"] + d["kinds"] + d["districts"]}
 
 
 def _renamed(x, swap):
@@ -405,6 +405,24 @@ def test_social_choice_search_on_reduced_copies():
                 seats = [[win[a][b] for a, b in zip((0,) + cuts, cuts + (12,))] for cuts in itertools.combinations(range(1, 12), 3)]
                 seats = [sum(s) for s in seats if None not in s]
                 assert seats and [max(seats), seats.count(max(seats))] == sc._s_seats(small, x)[:2] == sc._c_seats(small, x), (level, seed, x)
+
+
+def test_statute_search_on_reduced_copies():
+    """Levels 8 to 10 have too many holders to list. With all but seven of the particulars fixed there are 1,536 left,
+    and the solver's search and the checker's outcomes both give what the fee of every one of them, worked out by the
+    case-by-case rules of the lower levels, gives."""
+    import itertools
+    from civicreason.modules import statute as st
+    for level in (8, 9, 10):
+        for seed in range(3):
+            data = _scenario("statute", level, seed)["data"]
+            free = data["facts"][seed:seed + 7]
+            for fixed in ({name: False for name in data["facts"] if name not in free}, {name: i % 3 == 0 for i, name in enumerate(data["facts"]) if name not in free}):
+                fees = []
+                for kind, district, *flags in itertools.product(range(st.KINDS), range(st.DISTRICTS), *[(False, True)] * 7):
+                    e = {**fixed, **dict(zip(free, flags)), "kind": kind, "district": district}
+                    fees.append(st._c_fee(data, dict(e, size=data["large"] - 1 + e["large"], years=data["est"] - 1 + e["est"])))
+                assert max(fees) == st._s_most(data, fixed)[0] == st._c_most(data, fixed), (level, seed)
 
 
 def test_fidelity_guess_rate():
@@ -555,7 +573,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 159, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 162, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
