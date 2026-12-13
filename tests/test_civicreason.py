@@ -643,3 +643,31 @@ def test_words_match_numbers():
             if module == "play":
                 for j, a, d in w["spill"]:
                     assert f"- For every unit {names[j]} puts in, {names[a]} {'gets a further' if d > 0 else 'loses'} {abs(d)}." in lines
+
+# ---- Dilemmas tier: what answering without reasoning scores ----
+
+@pytest.mark.parametrize("module", DILEMMAS)
+def test_baseline_bounds(module):
+    """Over 50 seeds per cell: answering with nothing scores at most about 10 on any cell, answering at random
+    (admissibly, where a choice is asked for) at most about 10 on any question, and the greedy package at most
+    about 20 on the two types where a package is proposed and judged by how good it is. A random answer is drawn
+    20 times per question, so that the mean measures the question and not the draw."""
+    mod = MODS[module]
+    for level in sorted(mod.LEVELS):
+        marks = {}
+        for seed in SEEDS:
+            rng = random.Random(f"civicreason/bounds/{module}/{level}/{seed}")
+            copies = {}  # (question, baseline) -> the scores of each of its one or two copies
+            for i, q in enumerate(_scenario(module, level, seed)["questions"]):
+                for kind, draws in (("do_nothing", 1), ("random", 20), ("greedy", 1)):
+                    finals = [engine.baseline(mod, q, kind, rng) for _ in range(draws)]
+                    if finals[0] is not None:
+                        copies.setdefault((q.get("pair", i), kind), []).append([mod.score(q, f) for f in finals])
+            for key, rows in copies.items():  # a paired item counts the lower of its two copies
+                marks.setdefault(key, []).append(sum(map(min, zip(*rows))) / len(rows[0]))
+        mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
+        nothing = [v for (_, kind), v in mean.items() if kind == "do_nothing"]
+        assert sum(nothing) / len(nothing) <= 11, (module, level, "do_nothing", mean)
+        assert all(v <= 11 for (_, kind), v in mean.items() if kind == "random"), (module, level, "random", mean)
+        if module in ("tradeoff", "stability"):
+            assert all(v <= 20 for (_, kind), v in mean.items() if kind == "greedy"), (module, level, "greedy", mean)
