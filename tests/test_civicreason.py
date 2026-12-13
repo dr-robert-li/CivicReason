@@ -171,7 +171,6 @@ def test_module(module, level):
 _CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
             "political_economy": lambda d: [p["name"] for p in d["packages"]], "procedure": lambda d: [p["name"] for p in d["params"]],
             "statute": lambda d: [d["standard"]] + [c["value"] for c in d["clauses"] if c["type"] == "fee"]}
-CHANCE_CHECKED = ["aggregation", "redline", "fidelity", "political_economy", "social_choice", "statute", "procedure", "evenhanded"]  # grows to every module as each one's level 1 is fixed
 
 
 def _renamed(x, swap):
@@ -200,8 +199,9 @@ def _chance(module, level, seeds=range(200), others=10):
     return [total[item] / (len(scs) * others) for item in sorted(total)]
 
 
-@pytest.mark.parametrize("module", CHANCE_CHECKED)
+@pytest.mark.parametrize("module", MODULES)
 def test_level_1_chance_score(module):
+    """Level 1 is the floor of the scale, so a guess must score next to nothing there: at most 5 percent on each item."""
     rates = _chance(module, 1)
     assert len(rates) == 2 and max(rates) <= 0.05, f"a guess from the base rates scores {rates} on the two items of a level-1 scenario"
 
