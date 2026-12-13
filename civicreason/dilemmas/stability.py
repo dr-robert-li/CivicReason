@@ -20,9 +20,9 @@ NAME = "stability"
 # the largest group, how many outside figures depend on a lever of the settlement, and the share of scenarios
 # in which topping up whoever closes most of the gap per unit of cost is not the cheapest way (trap).
 LEVELS = {
-    1: dict(n=3, k=2, links=0, groups=1, size=2, cond=0, trap=0),
-    2: dict(n=4, k=3, links=1, groups=2, size=2, cond=0, trap=0),
-    3: dict(n=6, k=3, links=2, groups=4, size=3, cond=1, trap=0),
+    1: dict(n=3, k=2, links=0, groups=1, size=2, cond=0, trap=0.3),
+    2: dict(n=4, k=3, links=1, groups=2, size=2, cond=0, trap=0.4),
+    3: dict(n=6, k=3, links=2, groups=4, size=3, cond=1, trap=0.4),
     4: dict(n=8, k=4, links=3, groups=6, size=3, cond=2, trap=0.4),
     5: dict(n=10, k=4, links=4, groups=8, size=4, cond=3, trap=0.5),
 }
