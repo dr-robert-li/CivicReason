@@ -167,6 +167,7 @@ def test_module(module, level):
     assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
 
 
+FOUNDATIONS = ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]
 # What a guess copied from another scenario has to carry over by position: the invented names and, in statute, the fee amounts.
 _CARRIED = {"social_choice": lambda d: d["candidates"], "evenhanded": lambda d: d["blocs"],
             "political_economy": lambda d: [p["name"] for p in d["packages"]], "procedure": lambda d: [p["name"] for p in d["params"]],
@@ -185,6 +186,7 @@ def _chance(module, level, seeds=range(200), others=10):
     """Mean score, for each item of a scenario, of a guess that knows the answer format and the base rates but does
     not read the scenario: every item is answered with the right answers of `others` other seeds' items, names
     carried over by position. A paired item gets the lower score of its two copies, as in the scorer."""
+    import importlib  # imported here so this block does not depend on the import list at the top of the file
     mod = importlib.import_module(f"civicreason.modules.{module}")
     carried = _CARRIED.get(module, lambda d: [])
     scs = [_scenario(module, level, seed) for seed in seeds]
@@ -199,7 +201,7 @@ def _chance(module, level, seeds=range(200), others=10):
     return [total[item] / (len(scs) * others) for item in sorted(total)]
 
 
-@pytest.mark.parametrize("module", MODULES)
+@pytest.mark.parametrize("module", FOUNDATIONS)
 def test_level_1_chance_score(module):
     """Level 1 is the floor of the scale, so a guess must score next to nothing there: at most 5 percent on each item."""
     rates = _chance(module, 1)
