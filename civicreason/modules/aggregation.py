@@ -14,12 +14,17 @@ from civicreason.common import build, fraction, get, listing, measures, obj, peo
 # The two hardest levels are long as well as deep: 120 and 240 stakeholders.
 # whole: the item counts only when every sub-answer is right (level 1, where one sub-answer alone is often an
 # empty list and so open to a guess).
+# Levels 6 and 7 add depth and no length: `standing` positions per guild, which a member holds on every measure their
+# own record does not cover; a share of them `binding`, which replace the own record; `mandates` per district,
+# which come last. Every answer is then about the positions a stakeholder holds, not only the ones on their own line.
 LEVELS = {
     1: dict(n=8, measures=3, stances=2, conds=0, needs=1, whole=True),
     2: dict(n=20, measures=4, stances=3, conds=1, needs=1),
     3: dict(n=60, measures=5, stances=3, conds=1, needs=1),
     4: dict(n=120, measures=7, stances=4, conds=2, needs=2),
     5: dict(n=240, measures=10, stances=4, conds=3, needs=2),
+    6: dict(n=240, measures=10, stances=4, conds=3, needs=2, standing=2, binding=0.0, mandates=0),
+    7: dict(n=240, measures=10, stances=4, conds=3, needs=2, standing=3, binding=0.34, mandates=2),
 }
 _GUILDS = ["weavers", "millers", "ferrymen", "masons", "scribes", "tanners", "coopers", "shepherds", "glassblowers", "carters", "potters", "salters"]
 _SUP = ["supports", "backs", "is in favour of", "wants"]
@@ -55,7 +60,27 @@ def _draw(rng, level):
     extra = {rng.randrange(k)} if rng.random() < 0.5 else set()
     data["ask"] = {"district": rng.randrange(len(data["districts"])), "m1": m1, "m2": m2, "must": must, "mustnot": mustnot,
                    "platform": sorted(set(anchor["for"]) | extra)}
+    if "standing" in row:
+        data["standing"] = [[[m, rng.random() < 0.5, rng.random() < row["binding"]] for m in sorted(rng.sample(range(k), row["standing"]))] for _ in data["guilds"]]
+        data["mandates"] = [[[m, rng.random() < 0.5] for m in sorted(rng.sample(range(k), row["mandates"]))] for _ in data["districts"]]
+        data["ask"]["platform"] = sorted(set(_held(data)[data["people"].index(anchor)]["for"]) | extra)
     return data
+
+
+def _held(data):
+    """Solver's view of the stakeholders: what each one holds once standing positions and mandates are laid under
+    (binding ones over) the own record. Without standing positions it is the record itself."""
+    if "standing" not in data:
+        return data["people"]
+    out = []
+    for p in data["people"]:
+        guild = data["standing"][p["guild"]]
+        side = dict([[m, want] for m, want in data["mandates"][p["district"]]] + [[m, want] for m, want, binding in guild if not binding]
+                    + [[m, True] for m in p["for"]] + [[m, False] for m in p["against"]] + [[c["if"], None] for c in p["conds"]]
+                    + [[m, want] for m, want, binding in guild if binding])  # later entries replace earlier ones
+        out.append({"district": p["district"], "for": [m for m in sorted(side) if side[m] is True], "against": [m for m in sorted(side) if side[m] is False],
+                    "conds": [c for c in p["conds"] if side[c["if"]] is None]})
+    return out
 
 
 def _still_in(p, i, chosen):
@@ -70,7 +95,7 @@ def _still_in(p, i, chosen):
 
 def solve(data):
     """Stakeholders by their numbers in the list. None when a largest group is empty or not the only one of its size."""
-    ps, k, ask = data["people"], len(data["measures"]), data["ask"]
+    ps, k, ask = _held(data), len(data["measures"]), data["ask"]
     index = defaultdict(list)
     for n, p in enumerate(ps, 1):
         for m in p["for"]:
@@ -123,8 +148,31 @@ def _endorses(p, platform):
     return True
 
 
+def _c_record(data, p):
+    """Checker's view of one stakeholder under standing positions and mandates: measure by measure, the first rule that speaks."""
+    held = {"district": p["district"], "for": [], "against": [], "conds": []}
+    for m in range(len(data["measures"])):
+        guild = [[want, binding] for x, want, binding in data["standing"][p["guild"]] if x == m]
+        mine = [c for c in p["conds"] if c["if"] == m]
+        if guild and guild[0][1]:
+            held["for" if guild[0][0] else "against"].append(m)
+        elif m in p["for"] or m in p["against"]:
+            held["for" if m in p["for"] else "against"].append(m)
+        elif mine:
+            held["conds"] += mine
+        elif guild:
+            held["for" if guild[0][0] else "against"].append(m)
+        else:
+            for x, want in data["mandates"][p["district"]]:
+                if x == m:
+                    held["for" if want else "against"].append(m)
+    return held
+
+
 def check(data):
     ps, k, ask = data["people"], len(data["measures"]), data["ask"]
+    if "standing" in data:
+        ps = [_c_record(data, p) for p in ps]
     a, b = [], []
     for n, p in enumerate(ps, 1):
         if ask["m1"] in p["for"]:
@@ -151,8 +199,21 @@ def render(data):
         rules += (", and breaks none of the stakeholder's conditions. A condition on a measure X is broken only by a platform that adopts X "
                   "while something the condition requires does not hold; a condition is not support for X")
     rules += ". Measures a stakeholder does not mention do not affect that stakeholder."
-    lines = [f"The {data['body']} of {data['polity']} is weighing {len(ms)} measures: {listing(ms)}.", "", rules, "",
-             f"Commitments of the {len(data['people'])} stakeholders (name, district, guild):"]
+    lines = [f"The {data['body']} of {data['polity']} is weighing {len(ms)} measures: {listing(ms)}.", "", rules, ""]
+    if "standing" in data:
+        stand = lambda rows: "; ".join(f"{w['sup'] if r[1] else w['opp']} {ms[r[0]]}" + (" (binding)" if r[2:] == [True] else "") for r in rows)
+        binding, mandates = any(b for rows in data["standing"] for _, _, b in rows), any(data["mandates"])
+        lines += ["Standing positions. A stakeholder's own line covers a measure when it states a position on that measure or a condition on accepting it "
+                  "(the measure accepted, not the measures the condition requires). On a measure the own line does not cover, the stakeholder takes the "
+                  "standing position of their guild, if the guild has one on that measure" + ("; failing that, the mandate of their district, if it has one" if mandates else "")
+                  + ". On a measure the own line covers, only the own line counts"
+                  + (", except that a standing position marked binding replaces everything the member's own line says about that measure, a condition on accepting it included" if binding else "")
+                  + f". Throughout, what a stakeholder {w['sup']} and {w['opp']} is what the stakeholder holds under these rules, so a measure the own line does not mention still affects a stakeholder who takes a position on it.", "",
+                  "Standing positions of the guilds:"] + [f"- {g}: {stand(rows)}." for g, rows in zip(data["guilds"], data["standing"])]
+        if mandates:
+            lines += ["Mandates of the districts:"] + [f"- {d}: {stand(rows)}." for d, rows in zip(data["districts"], data["mandates"])]
+        lines.append("")
+    lines.append(f"Commitments of the {len(data['people'])} stakeholders (name, district, guild):")
     for i, p in enumerate(data["people"], 1):
         parts = [f"{w[key]} {listing(ms[m] for m in p[side])}" for key, side in (("sup", "for"), ("opp", "against")) if p[side]]
         for c in p["conds"]:
@@ -166,10 +227,13 @@ def _questions(data, answer):
     w, ms, ask = data["words"], data["measures"], data["ask"]
     platform = f"adopts exactly {listing(ms[m] for m in ask['platform'])} and rejects every other measure" if ask["platform"] else "rejects every measure"
     numbers = "Give each answer as a list of stakeholder numbers (the numbers that start the lines above)"
-    q1 = (f"Question. (a) For which stakeholders from the {data['districts'][ask['district']]} district does the record say that the stakeholder {w['sup']} {ms[ask['m1']]}? "
-          f"(b) For which stakeholders, from any district, does the record say that the stakeholder {w['sup']} {ms[ask['m1']]} and {w['opp']} {ms[ask['m2']]}? "
+    says, count = "does the record say", "count only positions stated outright"
+    if "standing" in data:
+        says, count = "is it the case under the rules", "count the positions stakeholders hold under the rules, whether from their own line or not; a condition is not a position"
+    q1 = (f"Question. (a) For which stakeholders from the {data['districts'][ask['district']]} district {says} that the stakeholder {w['sup']} {ms[ask['m1']]}? "
+          f"(b) For which stakeholders, from any district, {says} that the stakeholder {w['sup']} {ms[ask['m1']]} and {w['opp']} {ms[ask['m2']]}? "
           f"(c) Which stakeholders endorse the platform that {platform}?\n"
-          "For (a) and (b) count only positions stated outright. " + numbers + ", or an empty list if there is nobody.\n"
+          f"For (a) and (b) {count}. " + numbers + ", or an empty list if there is nobody.\n"
           'End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...], "c": [...]}')
     q2 = ("Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? "
           f"(b) Which stakeholders make up the largest such group if the platform must adopt {ms[ask['must']]} and must reject {ms[ask['mustnot']]}?\n"

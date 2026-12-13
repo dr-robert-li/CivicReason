@@ -313,6 +313,13 @@ def test_level_1_chance_score(module):
     assert len(rates) == 2 and max(rates) <= 0.05, f"a guess from the base rates scores {rates} on the two items of a level-1 scenario"
 
 
+@pytest.mark.parametrize("module,level", [(m, lv) for m in FOUNDATIONS for lv in (6, 7) if lv in MODS[m].LEVELS])
+def test_top_levels_chance_score(module, level):
+    """The same bound at the two hardest levels of each module, over the 50 seeds the module check generates anyway."""
+    rates = _chance(module, level, seeds=SEEDS)
+    assert len(rates) == 2 and max(rates) <= 0.05, f"a guess from the base rates scores {rates} on the two items of a level-{level} scenario"
+
+
 def test_redline_guess_rate():
     if "redline" not in MODULES:
         pytest.skip("module not present")
@@ -475,7 +482,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 105, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 107, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
