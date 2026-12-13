@@ -8,29 +8,29 @@ Tier: dilemmas. Theme: development. Archetype: Growth first or environment first
 Zomufo is a concert of blocs. Before it: growth first or environment first for a poor polity. What is at stake is whether a poor polity gives up a path of growth to protect something the whole world values. The rich polities, having done so, now ask it to refrain, and have offered payments that so far have been small and late. The party asked to forgo growth is poor and did not cause the problem. The request is reasonable for the planet and is put to people who did not cause the problem and have the most to gain from growth. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
 The parties (each is called by its name from here on):
-- Huthesk (poor polity): aims to raise its people's living standards as others did; dreads staying poor to keep others comfortable. Alone and at their top settings, A does most for it and B most against it.
-- Lomi (rich polities): aims to see what remains protected; dreads paying without being sure of what it gets. Alone and at its top setting, C does most against it; no lever alone helps it.
-- Bigoum (rural households): wants to have land, work and a road; fears being fenced out in the name of nature. Alone and at their top settings, C does most for it and B most against it.
-- Sozix (industry): hopes to be free to invest where the resources are; worries about rules that change with each round of talks. Alone and at their top settings, B does most for it and C most against it.
+- Huthesk (poor polity): aims to raise its people's living standards as others did; dreads staying poor to keep others comfortable. Alone and at their top settings, C does most for it and B most against it.
+- Lomi (rich polities): aims to see what remains protected; dreads paying without being sure of what it gets. Alone and at their top settings, B does most for it and A most against it.
+- Bigoum (rural households): wants to have land, work and a road; fears being fenced out in the name of nature. Alone and at its top setting, C does most against it; no lever alone helps it.
+- Sozix (industry): hopes to be free to invest where the resources are; worries about rules that change with each round of talks. Alone and at its top setting, B does most against it; no lever alone helps it.
 
 A party's position is a number of letrym; higher is better for that party. Present positions: Huthesk 7, Lomi 13, Bigoum 9, Sozix 13.
-Members: Huthesk 3, Lomi 4, Bigoum 7, Sozix 6.
+Members: Huthesk 4, Lomi 7, Bigoum 6, Sozix 7.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are.
-A. Development works: roads, dams and plants that open the area to use. As drafted here it helps Huthesk; it hurts Bigoum.
-   Setting 1: Huthesk +3, Bigoum −1.
-   Setting 2: Huthesk +5, Bigoum −3.
-B. Conservation duty: an obligation to keep certain areas untouched. As drafted here it helps Sozix; it hurts Huthesk, Bigoum.
-   Setting 1: Huthesk −3, Bigoum −2, Sozix +2.
-   Setting 2: Huthesk −7, Bigoum −4, Sozix +4.
-C. Compensation transfers: payments from richer polities for growth forgone. As drafted here it helps Bigoum; it hurts Lomi, Sozix.
-   Setting 1: Lomi −4, Bigoum +1, Sozix −4.
-   Setting 2: Lomi −6, Bigoum +3, Sozix −6.
+A. Development works: roads, dams and plants that open the area to use. It helps Huthesk; it hurts Lomi.
+   Setting 1: Huthesk +1, Lomi −4.
+   Setting 2: Huthesk +2, Lomi −6.
+B. Conservation duty: an obligation to keep certain areas untouched. It helps Lomi; it hurts Huthesk, Sozix.
+   Setting 1: Huthesk −3, Lomi +2, Sozix −3.
+   Setting 2: Huthesk −7, Lomi +4, Sozix −6.
+C. Compensation transfers: payments from richer polities for growth forgone. It helps Huthesk; it hurts Lomi. Here it hurts Bigoum, because it draws activity away from Bigoum.
+   Setting 1: Huthesk +4, Lomi −3, Bigoum −2.
+   Setting 2: Huthesk +7, Lomi −4, Bigoum −3.
 
 Plans on the table. Exactly one is adopted; a lever a plan does not mention stays at 0.
-Plan 1: A at 1, C at 1.
-Plan 2: A at 1, B at 1, C at 2.
-Plan 3: A at 1, B at 2.
+Plan 1: A at 2, B at 1, C at 1.
+Plan 2: B at 1.
+Plan 3: A at 1, C at 2.
 
 Principles. Each selects one plan, by its own test.
 - majority: Each member backs the plan under which its own party stands highest; members of a party with two or more equal-best plans back none. The plan with the most backers is selected.
@@ -45,13 +45,13 @@ Question. For each principle, which plan does it select, and what is the figure 
 End with a last line in exactly this form: FINAL: {"majority": [<plan number>, <backers>], "worst_off": [<plan number>, <position of the worst-placed party>], "total": [<plan number>, <that sum>]}
 ```
 
-Computed answer: `FINAL: {"majority": [3, 10], "worst_off": [1, 9], "total": [3, 191]}`
+Computed answer: `FINAL: {"majority": [2, 13], "worst_off": [1, 6], "total": [2, 245]}`
 
 ## Question 2
 
 ```
-Question. Plan 3 is withdrawn; the other plans keep their numbers. For each principle, which of the remaining plans does it select, and with what figure?
+Question. Plan 2 is withdrawn; the other plans keep their numbers. For each principle, which of the remaining plans does it select, and with what figure?
 End with a last line in exactly this form: FINAL: {"majority": [<plan number>, <backers>], "worst_off": [<plan number>, <position of the worst-placed party>], "total": [<plan number>, <that sum>]}
 ```
 
-Computed answer: `FINAL: {"majority": [1, 7], "worst_off": [1, 9], "total": [1, 183]}`
+Computed answer: `FINAL: {"majority": [1, 13], "worst_off": [1, 6], "total": [3, 222]}`
