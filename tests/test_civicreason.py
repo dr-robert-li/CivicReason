@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from civicreason import common, run, score, trace
-from civicreason.dilemmas import engine
+from civicreason.dilemmas import cover, engine, exact
 
 ROOT = Path(run.__file__).parent
 MODS = {name: mod for _, name, mod in score.modules()}
@@ -261,7 +261,6 @@ def test_module(module, level):
         assert answer is not None and answer == mod.check(sc["data"]), f"solver and checker differ at seed {seed}"
         assert sc["rejected"]["disagree"] == 0, f"seed {seed}: a rejected draw had solver and checker computing different answers"
         if "cover" in sc["data"]:  # Dilemmas from level 8: the search item has one cheapest set, and its solver and its checker find the same one
-            from civicreason.dilemmas import exact
             c = sc["data"]["cover"]
             a, b = exact.solve(c["inst"]), exact.check(c["inst"])
             assert [a["best"], a["cost"], a["ties"]] == [b["best"], b["cost"], b["ties"]] == [c["best"], c["cost"], 1], f"search item of seed {seed}"
@@ -965,7 +964,6 @@ def test_search_item_leaves_the_scenario_alone(module, monkeypatch):
     for each figure of its item: parties of the scenario, and where the scenario has too few, further names that occur
     nowhere else. With the item drawn from another stream (tried at level 8, the engine being the same at every
     level) the scenario, its text and its first question are the same, and the item is another one."""
-    from civicreason.dilemmas import cover
     mod, drawn = MODS[module], engine.covering
     for level in (8, 9, 10):
         for seed in _seeds(level)[:3]:

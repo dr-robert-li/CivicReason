@@ -29,7 +29,7 @@ from pathlib import Path
 
 from civicreason import common
 from civicreason.common import get, words
-from civicreason.dilemmas import covertext
+from civicreason.dilemmas import cover, covertext
 from civicreason.modules.evenhanded import canon  # noqa: F401  mirrored pairs are relabelled the same way
 
 QTYPES = ["tradeoff", "knot", "impossible", "principles", "overtime", "robust", "play", "stability", "credibility", "agenda",
@@ -417,7 +417,6 @@ def _drawn(name, level, seed, band):
     """The first item cover.draw keeps for a scenario ({"inst", "best", "cost", "record"}; solver and checker have
     agreed on it there) and the count of the draws turned down before it, by reason. Kept for the life of the
     process: an item of the higher levels takes seconds or more to draw, and a scenario is made more than once."""
-    from civicreason.dilemmas import cover  # here and not at the top until cover.py and exact.py are merged in
     rejected = {}
     for attempt in range(_TRIES):
         item = cover.draw(random.Random(f"civicreason/cover/{name}/{level}/{seed}/{attempt}"), level, band, rejected=rejected)
