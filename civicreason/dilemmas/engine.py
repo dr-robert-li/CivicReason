@@ -384,7 +384,7 @@ def final_form(w):
     return "{" + ", ".join(f'"{LETTERS[l]}": <setting>' for l in range(len(w["levers"]))) + "}"
 
 
-# ---- levels 8 and up of the types whose scenario has a red line for every party (tradeoff, knot, stability) ----
+# ---- levels 8 and up of the type whose outside figures are red lines that some settlement just meets (stability) ----
 
 def lever_menu(rng, w):
     """Every setting of every lever gets a price, dearer the higher the setting, and is one item of w["menu"]."""

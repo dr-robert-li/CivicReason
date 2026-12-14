@@ -11,7 +11,7 @@ import json
 import math
 import sys
 
-from civicreason.common import get, num, obj, same_num, same_set
+from civicreason.common import get, num, obj, same_num
 from civicreason.dilemmas import covertext, engine
 
 NAME = "knot"
@@ -26,46 +26,16 @@ LEVELS = {
     5: dict(n=12, k=5, settings=2, touch=4, links=5, blocks=6, seq=True),
     6: dict(n=14, k=8, settings=2, touch=5, links=8, blocks=11, seq=True, steps=4, purse=2),
     7: dict(n=16, k=8, settings=3, touch=6, links=12, blocks=13, seq=True, steps=4, purse=2),
-    # from level 8 every party holds a veto with a red line of its own, and the routes of the lower levels are too many to
-    # list: the first question is about one stated package, and the second is the search (engine.cover_question).
-    # Parties, parties touched and joint effects are those of level 7 or more.
-    8: dict(n=16, k=8, settings=4, touch=6, links=12, red_lines=True),
-    9: dict(n=16, k=8, settings=6, touch=7, links=16, red_lines=True),
-    10: dict(n=20, k=8, settings=9, touch=8, links=20, red_lines=True),
 }
+# from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
+LEVELS.update({level: LEVELS[7] for level in (8, 9, 10)})
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("To get the reform past the vetoes, a broker can add the side measures below to whatever package is put forward; they touch no lever and no "
-        "red line. Each adds to the positions of the parties it names, and a party withholds its veto only if it gains what it has said it needs.")
-
-
-def _s_ends(w, chosen):
-    """Every party's position under the package the chosen settings make up, then three times the setting the reform lever ends
-    at (so that a red line up to 2 lower still asks for the same setting); None if two settings are of the same lever."""
-    pos, at = list(w["base"]), {}
-    for i in chosen:
-        l, s = w["menu"][i]["set"]
-        if l in at:
-            return None
-        at[l] = s
-        pos = [p + d for p, d in zip(pos, w["effects"][l][s - 1])]
-    for link in w["links"]:
-        if all(at.get(l, 0) >= s for l, s in link["when"]):
-            pos[link["actor"]] += link["delta"]
-    return pos + [3 * at.get(0, 0)]
-
-
-def _short(w, pos):
-    return [a for a, line in enumerate(w["goal"][:-1]) if pos[a] < line]
+        "purse. Each adds to the positions of the parties it names, and a party lets the reform pass only if it gains what it has said it needs.")
 
 
 def draw(rng, level, arch):
     row = LEVELS[level]
-    if "red_lines" in row:
-        w = engine.pw(rng, engine.frame(rng, arch, row["n"], row["k"]), row["settings"], row["touch"], row["links"])
-        engine.lever_menu(rng, w)
-        moved = rng.sample(range(row["k"]), 4)
-        w.update(shown=[rng.randint(1, row["settings"]) * (l in moved) for l in range(row["k"])], goal=engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen)))
-        return w if w["goal"] and w["goal"][-1] > 0 and _short(w, engine.position(w, w["shown"])) else None  # the reform lever is moved, and the stated package is vetoed
     w = engine.pw(rng, engine.frame(rng, arch, row["n"], row["k"]), row["settings"], row["touch"], row["links"])
     engine.limits(rng, w, blocks=row["blocks"])
     w.update(seq=row["seq"], goal=rng.randint(1, row["settings"]), purse=[rng.randint(0, row.get("purse", 4)) for _ in range(row["n"])], steps=row.get("steps", row["k"]))
@@ -107,9 +77,6 @@ def _vetoes(w):
 
 
 def solve(w):
-    if "menu" in w:
-        shown = [i for i, m in enumerate(w["menu"]) if w["shown"][m["set"][0]] == m["set"][1]]
-        return {"short": _short(w, _s_ends(w, shown)), "cost": sum(w["menu"][i]["cost"] for i in shown)}
     k, base, purse, vetoes, seq = len(w["levers"]), w["base"], w["purse"], _vetoes(w), w["seq"]
     free = sum(p for a, p in enumerate(purse) if a not in vetoes)
     held = [base[b] for b in vetoes]  # only the veto holders' positions are followed
@@ -215,8 +182,6 @@ def replay(w, o):
 
 
 def check(w):
-    if "menu" in w:
-        return {"short": _short(w, engine.position(w, w["shown"])), "cost": engine.cost(w, w["shown"])}
     k, best, found, any_order = len(w["levers"]), None, [], 0
     table = {pkg: engine.position(w, pkg) for pkg in itertools.product(*[range(len(e) + 1) for e in w["effects"]]) if k - pkg.count(0) <= w["steps"]}
     for pkg in table:
@@ -242,10 +207,6 @@ def check(w):
 
 
 def render(w):
-    if "menu" in w:
-        return "\n".join(engine.intro(w) + engine.lever_text(w) + [
-            "", f"The reform at stake is lever A: it must end at setting {(w['goal'][-1] + 2) // 3} or higher.",
-            "", "Vetoes. Every party holds a veto and uses it against any package that leaves it below its red line: " + ", ".join(f"{a['name']} {v}" for a, v in zip(w["actors"], w["goal"])) + "."])
     lines = engine.intro(w) + engine.lever_text(w, costs=False)
     lines += ["", f"The reform at stake is lever A: it must end at setting {w['goal']} or higher."]
     lines += engine.limits_text(w, "Vetoes.")
@@ -262,12 +223,6 @@ def render(w):
 
 
 def questions(w, ans):
-    if "menu" in w:
-        L, names = engine.LETTERS, [a["name"] for a in w["actors"]]
-        a2 = {"below": [names[a] for a in ans["short"]], "cost": ans["cost"]}
-        shown = ", ".join(f"{L[l]} at setting {s}" for l, s in enumerate(w["shown"]))
-        return [{"q": f"Question. Take this package: {shown}. Which parties veto it, and what do its settings cost in total?\n"
-                      'End with a last line in exactly this form: FINAL: {"below": ["<party>", ...], "cost": <integer>}', "answer": a2, "final": json.dumps(a2), "names": names}]
     order = " in the order they are taken" if w["seq"] else ""
     q1 = (f"Question. Find a route that gets A to setting {w['goal']} or higher without being stopped. Give the steps{order}, each as [lever, setting], "
           "and the side-payments, each as [payer, receiver, amount] (an empty list if there are none). Any route that works is a full answer.\n"
@@ -277,7 +232,7 @@ def questions(w, ans):
           'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}')
     values = [ans["min"], ans["ends"]]
     return [{"q": q1, "answer": {"world": w, "states": ans["states"]}, "final": json.dumps(_answer(ans["route"], _settle(w, ans["route"]))), "open": True},
-            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}]
+            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}][:1 if "cover" in w else 2]
 
 
 def score(question, final):
@@ -287,8 +242,6 @@ def score(question, final):
     if "inst" in question:
         return covertext.score(question, final)
     o, a = obj(final), question["answer"]
-    if "below" in a:
-        return (same_set(get(o, "below"), a["below"]) + same_num(get(o, "cost"), a["cost"])) / 2
     if "values" in a:
         return float(all(same_num(get(o, k), v) for k, v in zip("ab", a["values"])))
     ok, end = replay(a["world"], o)

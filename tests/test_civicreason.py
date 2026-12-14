@@ -934,8 +934,8 @@ def test_words_alone_score_no_better_than_random(module):
     (`credibility`); the party the settlement's levers hurt most walks away, and every party they hurt gets one
     unit (`stability`); the option most blocs put first wins, and every other bloc could gain (`agenda`). The
     other types have no such baseline: `principles` names the directions too, but each of its answers needs a
-    figure, and the rest name none. From level 8 only `tradeoff`, `stability` and `credibility` still ask a question
-    the rule answers; the search question of those levels is a table of figures, with no direction to read."""
+    figure, and the rest name none. From level 8 only `tradeoff`, `knot`, `stability` and `credibility` still ask a
+    question the rule answers; the search question of those levels is a table of figures, with no direction to read."""
     mod = MODS[module]
     for level in sorted(mod.LEVELS):
         marks = {}
@@ -948,7 +948,7 @@ def test_words_alone_score_no_better_than_random(module):
             for key, scores in copies.items():  # a paired item counts the lower of its two copies
                 marks.setdefault(key, []).append(min(scores))
         mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
-        assert bool(mean) == (module in (("tradeoff", "stability", "credibility") if level >= 8 else ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda"))), (module, level)
+        assert bool(mean) == (module in (("tradeoff", "knot", "stability", "credibility") if level >= 8 else ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda"))), (module, level)
         assert all(v <= 11 for v in mean.values()), (module, level, mean)
 
 
