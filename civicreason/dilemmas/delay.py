@@ -24,10 +24,10 @@ LEVELS = {
     5: dict(n=6, rounds=24, rise=True, late=5),
     6: dict(n=9, rounds=90, rise=True, late=8),
     7: dict(n=12, rounds=360, rise=True, late=11),
-    # from level 8 only the first question is asked, and the second question is the search (engine.cover_question)
-    8: dict(n=5, rounds=20, rise=True, late=3),
-    9: dict(n=6, rounds=30, rise=True, late=4),
-    10: dict(n=8, rounds=48, rise=True, late=6),
+    # from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
+    8: dict(n=12, rounds=360, rise=True, late=11),
+    9: dict(n=12, rounds=360, rise=True, late=11),
+    10: dict(n=12, rounds=360, rise=True, late=11),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("A mediator is asked to find terms that every side can live with and has the offers below to make, apart from everything above. Each adds to "
