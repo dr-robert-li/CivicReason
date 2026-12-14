@@ -37,10 +37,10 @@ LEVELS = {
     6: dict(n=16, k=8, links=10, groups=28, size=6, cond=12, most=14, walk=0.08, spread=2),
     7: dict(n=20, k=8, links=14, groups=48, size=7, cond=20, most=14, walk=0.05, spread=6),
     # from level 8 the outside figures are red lines that some settlement just meets, only the first question is asked, and
-    # the second question is the search (engine.cover_question)
-    8: dict(n=12, k=8, settings=4, touch=5, links=8, groups=14, size=4, cond=4, red_lines=True),
-    9: dict(n=16, k=8, settings=6, touch=6, links=12, groups=20, size=5, cond=6, red_lines=True),
-    10: dict(n=20, k=8, settings=9, touch=7, links=16, groups=28, size=6, cond=8, red_lines=True),
+    # the second question is the search (engine.cover_question). Parties, joint effects and groups are those of level 7 or more.
+    8: dict(n=20, k=8, settings=4, touch=5, links=14, groups=48, size=7, cond=20, red_lines=True),
+    9: dict(n=20, k=8, settings=6, touch=6, links=14, groups=48, size=7, cond=20, red_lines=True),
+    10: dict(n=20, k=8, settings=9, touch=7, links=16, groups=48, size=7, cond=20, red_lines=True),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("To hold the settlement together, a mediator can add the sweeteners below to it; they change no lever and no outside figure. Each adds to what "
