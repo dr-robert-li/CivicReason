@@ -37,8 +37,8 @@ LEVELS = {
     6: dict(n=16, k=8, links=10, groups=28, size=6, cond=12, most=14, walk=0.08, spread=2),
     7: dict(n=20, k=8, links=14, groups=48, size=7, cond=20, most=14, walk=0.05, spread=6),
 }
-# from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
-LEVELS.update({level: LEVELS[7] for level in (8, 9, 10)})
+# from level 8 only the first question is asked, with more groups listed at each level, and the second question is the search (engine.cover_question)
+LEVELS.update({8: dict(LEVELS[7], groups=60, cond=26), 9: dict(LEVELS[7], groups=72, cond=32), 10: dict(LEVELS[7], groups=78, cond=35)})
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("To hold the settlement together, a mediator can add the sweeteners below to it; they change no lever and no outside figure. Each adds to what "
         "the parties it names get inside the settlement, and a party stays only if it gains what it has said it needs.")
