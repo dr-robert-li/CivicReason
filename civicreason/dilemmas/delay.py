@@ -11,7 +11,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, obj, same, same_name, same_num
-from civicreason.dilemmas import engine
+from civicreason.dilemmas import covertext, engine
 
 NAME = "delay"
 # One row per level. size: sides. depth: rounds to the deadline, whether delay costs rise from round to round,
@@ -24,11 +24,14 @@ LEVELS = {
     5: dict(n=6, rounds=24, rise=True, late=5),
     6: dict(n=9, rounds=90, rise=True, late=8),
     7: dict(n=12, rounds=360, rise=True, late=11),
-    # from level 8 the second question is a search: the cheapest set of priced measures that meets the least that every side says it must end with
-    8: dict(n=5, rounds=20, rise=True, late=3, menu=18),
-    9: dict(n=6, rounds=30, rise=True, late=4, menu=24),
-    10: dict(n=8, rounds=48, rise=True, late=6, menu=32),
+    # from level 8 only the first question is asked, and the second question is the search (engine.cover_question)
+    8: dict(n=5, rounds=20, rise=True, late=3),
+    9: dict(n=6, rounds=30, rise=True, late=4),
+    10: dict(n=8, rounds=48, rise=True, late=6),
 }
+# who offers the measures of the search question, and why every party must gain
+LEAD = ("A mediator is asked to find terms that every side can live with and has the offers below to make, apart from everything above. Each adds to "
+        "what the sides it names end with, and a side accepts the mediator's terms only if it gains what it has said it needs.")
 
 
 def draw(rng, level, arch):
@@ -51,15 +54,8 @@ def draw(rng, level, arch):
     lot = arch["lot"]  # fixed per scenario: nobody concedes, a concession only after every side has held once, or one in the first turn
     want = "nobody" if lot < 0.06 and not row["rise"] else "late" if lot > 0.6 and row["late"] else "early"
     kind = "nobody" if first[0] is None else "late" if first[1] > n else "early"
-    if kind != want or "menu" not in row and ((first[:2] == second[:2] and rng.random() < 0.85) or (second[0] is None and rng.random() < 0.9)):
-        return None  # "nobody concedes" is what answering with nothing says: it is the answer in few scenarios, before the change or after it
-    if "menu" in row:
-        some = [big, 2 * big, -big, -2 * big]
-        spots = [([("delay", i)], [1, 2]) for i in range(n)] + [([("default", i)], some) for i in range(n)] + [([("concede", i)], some) for i in range(n)]
-        w["menu"] = engine.menu(rng, row["menu"], spots + [([("gain", j, i) for j in range(n) if j != i], some) for i in range(n)])
-        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))
-        if not w["goal"]:
-            return None
+    if kind != want or level < engine.SEARCH and ((first[:2] == second[:2] and rng.random() < 0.85) or (second[0] is None and rng.random() < 0.9)):
+        return None  # "nobody concedes" is what answering with nothing says: it is the answer in few scenarios, before the change or after it (where that is asked)
     return w
 
 
@@ -86,16 +82,8 @@ def _s_play(w):
     return [who, when, ahead]
 
 
-def _s_ends(w, chosen):
-    """What each side ends with when the chosen measures are taken."""
-    return _s_play(engine.amended(w, chosen))[2]
-
-
 def solve(w):
-    if "menu" not in w:
-        return [_s_play(w), _s_play(_after(w))]
-    found = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
-    return found and [_s_play(w), found]
+    return [_s_play(w), _s_play(_after(w))]
 
 
 def _c_play(w, t, paid):
@@ -112,16 +100,8 @@ def _c_play(w, t, paid):
     return [m, t, give] if give[m] > held[2][m] else held
 
 
-def _c_ends(w, chosen):
-    return _c_play(engine.amended(w, chosen), 1, [0] * len(w["actors"]))[2]
-
-
 def check(w):
-    start = [0] * len(w["actors"])
-    if "menu" not in w:
-        return [_c_play(w, 1, start), _c_play(_after(w), 1, start)]
-    found = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
-    return found and [_c_play(w, 1, start), found]
+    return [_c_play(w, 1, [0] * len(w["actors"])), _c_play(_after(w), 1, [0] * len(w["actors"]))]
 
 
 def render(w):
@@ -151,7 +131,7 @@ def _final(w, play):
 
 
 def questions(w, ans):
-    names, c, n = [a["name"] for a in w["actors"]], w["change"], len(w["actors"])
+    names, c = [a["name"] for a in w["actors"]], w["change"]
     form = ('FINAL: {"concedes": "<side, or nobody>", "round": <round of the concession, or 0>, "ends_with": {'
             + ", ".join(f'"{x}": <integer>' for x in names) + "}}")
     q1 = f"Question. Who concedes, in which round, and what does each side end with?\nEnd with a last line in exactly this form: {form}"
@@ -163,32 +143,21 @@ def questions(w, ans):
         change = f"breakdown leaves {names[c['side']]} with {c['to']} instead of {w['default'][c['side']]}"
     q2 = (f"Question. Suppose that {change}, and everything else is as stated. Who concedes then, in which round, and what does each side end with?\n"
           f"End with a last line in exactly this form: {form}")
-    if "menu" in w:
-        say = {"delay": ("charges {0} a further {1} for every round lost", ""), "default": ("guarantees {0} a further {1} if the standoff breaks down", "takes {1} from {0} if the standoff breaks down"),
-               "concede": ("adds {1} to the price {0} bears if it concedes{2}", "covers {1} of the price {0} bears if it concedes{2}"),
-               "gain": ("pays {0} a further {1} if another side concedes", "takes {1} from what {0} gains if another side concedes")}
-        part = lambda kind, i, by: say[kind][by < 0].format(names[i], abs(by), f" before round {w['late'][i][0]}" if w["late"][i] else "")
-        tell = lambda m: "The mediator " + " and ".join(part(kind, i, by) for kind, *_, i, by in m["moves"] if kind != "gain" or _ == [(i + 1) % n])
-        lines = ", ".join(f"{x} {v}" for x, v in zip(names, w["goal"]))
-        return [{"q": q1, "answer": _final(w, ans[0]), "final": json.dumps(_final(w, ans[0])), "names": names + ["nobody"]},
-                engine.search_question(dict(w, found=ans[1]), "A mediator is asked to find terms that every side can live with, and can change the terms before round 1 with the offers and penalties below.", tell,
-                                       f"Each side has told the mediator the least it must end with: {lines}. Which of the offers and penalties should the mediator take so that every side ends with "
-                                       "at least that, at the lowest total cost to the mediator?")]
-    return [{"q": q, "answer": a, "final": json.dumps(a), "names": names + ["nobody"]} for q, a in ((q1, _final(w, ans[0])), (q2, _final(w, ans[1])))]
+    return [{"q": q, "answer": a, "final": json.dumps(a), "names": names + ["nobody"]} for q, a in ((q1, _final(w, ans[0])), (q2, _final(w, ans[1])))][:1 if "cover" in w else 2]
 
 
 def score(question, final):
     """Fraction of three parts right: who concedes, the round, and what every side ends with (all of them). Who
     and the round count only together: each alone is one of a few names or a small number."""
+    if "inst" in question:
+        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
-    if "measures" in a:
-        return engine.search_score(question, final)
     met = same_name(get(o, "concedes"), a["concedes"]) and same_num(get(o, "round"), a["round"])
     return fraction([met, met, same(get(o, "ends_with"), a["ends_with"])])
 
 
 def baseline(q, kind, rng):
-    return {"concedes": "nobody", "round": 0, "ends_with": {k: 0 for k in q["answer"]["ends_with"]}} if kind == "do_nothing" and "ends_with" in q["answer"] else None
+    return {"concedes": "nobody", "round": 0, "ends_with": {k: 0 for k in q["answer"]["ends_with"]}} if kind == "do_nothing" else None
 
 
 def make(seed, level, archetype=None):
