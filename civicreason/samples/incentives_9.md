@@ -11,25 +11,35 @@ The parties (each is called by its name from here on):
 - Krethoun (provider): aims to run its business on commercial terms; dreads being bound by duties that no payment covers.
 - Drupran (dependent households): wants to have the service every day whatever happens; fears being a bargaining chip in a dispute it has no part in.
 
-Krethoun wants results from Drupran and offers to pay for them. Drupran is made up of 17 units of 5 kinds: 4 of kind K1, 3 of kind K2, 6 of kind K3, 2 of kind K4, 2 of kind K5. Krethoun cannot tell the kinds apart, so the same scheme applies to every unit.
+Krethoun wants results from Drupran and offers to pay for them. Drupran is made up of 96 units of 22 kinds: 6 of kind K1, 2 of kind K2, 5 of kind K3, 3 of kind K4, 6 of kind K5, 6 of kind K6, 4 of kind K7, 2 of kind K8, 5 of kind K9, 6 of kind K10, 4 of kind K11, 6 of kind K12, 5 of kind K13, 5 of kind K14, 6 of kind K15, 6 of kind K16, 4 of kind K17, 3 of kind K18, 3 of kind K19, 2 of kind K20, 5 of kind K21, 2 of kind K22. Krethoun cannot tell the kinds apart, so the same scheme applies to every unit.
 
 Each unit takes exactly one course. Krethoun sees only a course's measured result; what Krethoun gains from it is its real benefit. A course costs a unit an amount that depends on the unit's kind.
 P. Do nothing: measured result 0, real benefit 0, no cost, room for every unit.
-Q. Measured result 7, real benefit 16; cost to a unit: K1 14, K2 4, K3 1, K4 1, K5 13; room for 2 units.
-R. Measured result 9, real benefit 2; cost to a unit: K1 4, K2 4, K3 1, K4 2, K5 1; room for 2 units.
-S. Measured result 7, real benefit 14; cost to a unit: K1 3, K2 4, K3 7, K4 13, K5 13; room for 2 units.
-T. Measured result 5, real benefit 1; cost to a unit: K1 2, K2 2, K3 3, K4 3, K5 1; room for 2 units.
-U. Measured result 5, real benefit 1; cost to a unit: K1 3, K2 2, K3 3, K4 3, K5 4; room for 2 units.
-V. Measured result 7, real benefit 16; cost to a unit: K1 1, K2 11, K3 13, K4 9, K5 2; room for 3 units.
+Q. Measured result 8, real benefit 0; cost to a unit: K1 2, K2 1, K3 1, K4 2, K5 2, K6 4, K7 2, K8 2, K9 2, K10 2, K11 3, K12 3, K13 1, K14 2, K15 2, K16 3, K17 2, K18 3, K19 3, K20 4, K21 3, K22 1; room for 11 units.
+R. Measured result 7, real benefit 18; cost to a unit: K1 2, K2 2, K3 4, K4 7, K5 4, K6 15, K7 3, K8 3, K9 7, K10 13, K11 6, K12 4, K13 5, K14 13, K15 11, K16 8, K17 8, K18 4, K19 8, K20 3, K21 1, K22 7; room for 24 units.
+S. Measured result 6, real benefit 16; cost to a unit: K1 11, K2 2, K3 13, K4 5, K5 2, K6 5, K7 7, K8 6, K9 1, K10 10, K11 4, K12 6, K13 11, K14 4, K15 5, K16 4, K17 10, K18 1, K19 1, K20 2, K21 1, K22 4; room for 7 units.
+T. Measured result 2, real benefit 5; cost to a unit: K1 4, K2 5, K3 1, K4 2, K5 1, K6 2, K7 4, K8 5, K9 2, K10 1, K11 1, K12 5, K13 1, K14 2, K15 4, K16 1, K17 1, K18 5, K19 4, K20 2, K21 5, K22 5; room for 10 units.
+U. Measured result 6, real benefit 14; cost to a unit: K1 10, K2 12, K3 7, K4 9, K5 6, K6 12, K7 10, K8 5, K9 3, K10 5, K11 8, K12 9, K13 9, K14 7, K15 4, K16 9, K17 10, K18 5, K19 11, K20 8, K21 3, K22 4; room for 21 units.
+V. Measured result 4, real benefit 2; cost to a unit: K1 4, K2 1, K3 3, K4 2, K5 1, K6 3, K7 2, K8 3, K9 2, K10 1, K11 4, K12 1, K13 2, K14 2, K15 2, K16 4, K17 3, K18 3, K19 2, K20 4, K21 2, K22 1; room for 3 units.
+W. Measured result 2, real benefit 8; cost to a unit: K1 4, K2 3, K3 3, K4 5, K5 2, K6 3, K7 2, K8 3, K9 3, K10 5, K11 3, K12 4, K13 4, K14 5, K15 1, K16 5, K17 4, K18 4, K19 2, K20 1, K21 1, K22 5; room for 13 units.
+X. Measured result 2, real benefit 8; cost to a unit: K1 1, K2 3, K3 2, K4 3, K5 4, K6 4, K7 5, K8 5, K9 1, K10 4, K11 4, K12 4, K13 5, K14 4, K15 1, K16 4, K17 5, K18 4, K19 3, K20 4, K21 4, K22 3; room for 9 units.
+Y. Measured result 9, real benefit 1; cost to a unit: K1 3, K2 3, K3 4, K4 3, K5 3, K6 1, K7 3, K8 1, K9 3, K10 1, K11 1, K12 4, K13 1, K14 4, K15 2, K16 2, K17 2, K18 2, K19 2, K20 2, K21 3, K22 1; room for 2 units.
+Z. Measured result 4, real benefit 3; cost to a unit: K1 1, K2 1, K3 3, K4 1, K5 3, K6 1, K7 1, K8 1, K9 3, K10 2, K11 3, K12 2, K13 2, K14 1, K15 2, K16 1, K17 4, K18 2, K19 2, K20 4, K21 2, K22 4; room for 12 units.
+J. Measured result 8, real benefit 1; cost to a unit: K1 1, K2 3, K3 4, K4 1, K5 2, K6 3, K7 4, K8 4, K9 2, K10 3, K11 3, K12 3, K13 1, K14 2, K15 1, K16 3, K17 4, K18 4, K19 1, K20 3, K21 3, K22 2; room for 15 units.
+K. Measured result 2, real benefit 6; cost to a unit: K1 5, K2 5, K3 4, K4 5, K5 4, K6 5, K7 4, K8 4, K9 1, K10 3, K11 4, K12 3, K13 2, K14 4, K15 3, K16 3, K17 3, K18 4, K19 1, K20 1, K21 1, K22 2; room for 19 units.
+L. Measured result 6, real benefit 1; cost to a unit: K1 4, K2 3, K3 1, K4 4, K5 1, K6 4, K7 1, K8 2, K9 1, K10 1, K11 2, K12 4, K13 4, K14 2, K15 3, K16 1, K17 1, K18 1, K19 1, K20 4, K21 2, K22 3; room for 20 units.
+M. Measured result 6, real benefit 3; cost to a unit: K1 2, K2 4, K3 3, K4 2, K5 4, K6 4, K7 1, K8 1, K9 2, K10 1, K11 1, K12 4, K13 1, K14 2, K15 2, K16 1, K17 1, K18 3, K19 1, K20 1, K21 2, K22 1; room for 24 units.
+N. Measured result 7, real benefit 16; cost to a unit: K1 1, K2 14, K3 4, K4 10, K5 12, K6 6, K7 11, K8 8, K9 3, K10 14, K11 11, K12 14, K13 13, K14 14, K15 13, K16 3, K17 5, K18 1, K19 3, K20 14, K21 8, K22 8; room for 20 units.
 
 Schemes. Exactly one is offered.
-1. Continuity duty (obliges the provider to keep the service running). As drafted here, Krethoun pays each unit 2 for every point of its measured result.
-2. Public stake (a share of the provider held by the public). As drafted here, Krethoun pays each unit 11 if its measured result is 8 or more, and nothing otherwise.
-3. Step-in right (lets the authorities take over operation in a crisis). As drafted here, Krethoun pays each unit 2 for every point of its measured result, counting no more than 4 points.
-4. Price rule (sets how the provider's charges are fixed). As drafted here, Krethoun pays each unit 10 if its measured result is 3 or more, and nothing otherwise.
-5. Second provider (brings in another supplier alongside the first). As drafted here, Krethoun pays each unit 1 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Krethoun 2 for every unit, whatever course it takes.
-6. Independent review (an outside body that examines how the arrangement is working). As drafted here, Krethoun pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Krethoun 1 for every unit, whatever course it takes.
-7. Transition fund (money that eases the change for those it hits). As drafted here, Krethoun pays each unit 2 for every point of its measured result, counting no more than 8 points.
+1. Continuity duty (obliges the provider to keep the service running). As drafted here, Krethoun pays each unit 1 for every point of its measured result.
+2. Public stake (a share of the provider held by the public). As drafted here, Krethoun pays each unit 2 for every point of its measured result, counting no more than 6 points.
+3. Step-in right (lets the authorities take over operation in a crisis). As drafted here, Krethoun pays each unit 4 if its measured result is 7 or more, and nothing otherwise.
+4. Price rule (sets how the provider's charges are fixed). As drafted here, Krethoun pays each unit 1 for every point of its measured result, counting no more than 7 points.
+5. Second provider (brings in another supplier alongside the first). As drafted here, Krethoun pays each unit 11 if its measured result is 4 or more, and nothing otherwise.
+6. Independent review (an outside body that examines how the arrangement is working). As drafted here, Krethoun pays each unit 6 if its measured result is 5 or more, and nothing otherwise.
+7. Transition fund (money that eases the change for those it hits). As drafted here, Krethoun pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Krethoun 2 for every unit, whatever course it takes.
+8. Sunset review (a date on which the arrangement must be looked at again). As drafted here, Krethoun pays each unit 1 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Krethoun 2 for every unit, whatever course it takes.
 
 The units choose one after another: every unit of kind K1 first, then every unit of K2, and so on. Each unit takes, among the courses that still have room, the one that leaves it the most: its pay minus its cost. If courses tie for a unit, it takes the one listed first.
 Krethoun's net under a scheme is the real benefit of every unit's course, added up, minus everything Krethoun pays out under the scheme.
@@ -42,7 +52,7 @@ Question. (a) Which scheme gives Krethoun the highest net, and what is that net?
 End with a last line in exactly this form: FINAL: {"best": [<scheme number>, <its net>], "gamed": [<scheme number>, ...]}
 ```
 
-Computed answer: `FINAL: {"best": [5, 25], "gamed": [1, 2, 3, 4, 7]}`
+Computed answer: `FINAL: {"best": [8, 504], "gamed": [1, 2, 3, 4, 5, 6]}`
 
 ## Question 2
 

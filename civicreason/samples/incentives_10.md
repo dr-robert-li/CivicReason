@@ -11,26 +11,35 @@ The parties (each is called by its name from here on):
 - Zatrus (emigrant professionals): aims to be free to work where its skills are best used and paid; dreads being bound to a post by a debt.
 - Rythand (patients at the origin): hopes to have someone there to treat it; worries about wards that empty as fast as schools can fill them.
 
-Zatrus wants results from Rythand and offers to pay for them. Rythand is made up of 28 units of 6 kinds: 5 of kind K1, 5 of kind K2, 5 of kind K3, 2 of kind K4, 5 of kind K5, 6 of kind K6. Zatrus cannot tell the kinds apart, so the same scheme applies to every unit.
+Zatrus wants results from Rythand and offers to pay for them. Rythand is made up of 105 units of 26 kinds: 5 of kind K1, 3 of kind K2, 6 of kind K3, 5 of kind K4, 5 of kind K5, 6 of kind K6, 4 of kind K7, 2 of kind K8, 4 of kind K9, 2 of kind K10, 2 of kind K11, 3 of kind K12, 3 of kind K13, 2 of kind K14, 2 of kind K15, 2 of kind K16, 5 of kind K17, 5 of kind K18, 3 of kind K19, 5 of kind K20, 5 of kind K21, 5 of kind K22, 4 of kind K23, 5 of kind K24, 6 of kind K25, 6 of kind K26. Zatrus cannot tell the kinds apart, so the same scheme applies to every unit.
 
 Each unit takes exactly one course. Zatrus sees only a course's measured result; what Zatrus gains from it is its real benefit. A course costs a unit an amount that depends on the unit's kind.
 P. Do nothing: measured result 0, real benefit 0, no cost, room for every unit.
-Q. Measured result 6, real benefit 1; cost to a unit: K1 4, K2 4, K3 3, K4 3, K5 1, K6 4; room for 6 units.
-R. Measured result 7, real benefit 16; cost to a unit: K1 2, K2 5, K3 5, K4 4, K5 8, K6 12; room for 7 units.
-S. Measured result 10, real benefit 1; cost to a unit: K1 2, K2 3, K3 1, K4 4, K5 3, K6 2; room for 2 units.
-T. Measured result 4, real benefit 11; cost to a unit: K1 2, K2 6, K3 8, K4 8, K5 8, K6 9; room for 3 units.
-U. Measured result 8, real benefit 17; cost to a unit: K1 1, K2 8, K3 17, K4 13, K5 14, K6 9; room for 4 units.
-V. Measured result 10, real benefit 1; cost to a unit: K1 4, K2 4, K3 4, K4 3, K5 4, K6 3; room for 3 units.
-W. Measured result 4, real benefit 11; cost to a unit: K1 2, K2 4, K3 5, K4 5, K5 1, K6 6; room for 4 units.
+Q. Measured result 4, real benefit 10; cost to a unit: K1 2, K2 7, K3 6, K4 2, K5 5, K6 5, K7 4, K8 8, K9 4, K10 3, K11 5, K12 9, K13 2, K14 7, K15 6, K16 4, K17 6, K18 8, K19 2, K20 6, K21 8, K22 8, K23 8, K24 9, K25 3, K26 1; room for 8 units.
+R. Measured result 3, real benefit 10; cost to a unit: K1 4, K2 4, K3 5, K4 7, K5 7, K6 3, K7 7, K8 2, K9 7, K10 7, K11 4, K12 4, K13 5, K14 7, K15 4, K16 7, K17 3, K18 6, K19 7, K20 4, K21 3, K22 3, K23 4, K24 1, K25 2, K26 3; room for 20 units.
+S. Measured result 9, real benefit 2; cost to a unit: K1 1, K2 3, K3 2, K4 4, K5 4, K6 2, K7 3, K8 4, K9 2, K10 3, K11 4, K12 2, K13 3, K14 2, K15 3, K16 2, K17 2, K18 4, K19 3, K20 4, K21 2, K22 3, K23 2, K24 1, K25 3, K26 3; room for 13 units.
+T. Measured result 4, real benefit 11; cost to a unit: K1 7, K2 7, K3 8, K4 1, K5 8, K6 9, K7 1, K8 4, K9 6, K10 4, K11 6, K12 3, K13 4, K14 2, K15 7, K16 9, K17 4, K18 1, K19 2, K20 6, K21 3, K22 1, K23 2, K24 8, K25 5, K26 9; room for 14 units.
+U. Measured result 8, real benefit 1; cost to a unit: K1 4, K2 1, K3 4, K4 4, K5 2, K6 2, K7 4, K8 1, K9 4, K10 1, K11 3, K12 4, K13 4, K14 4, K15 2, K16 2, K17 2, K18 3, K19 4, K20 1, K21 3, K22 1, K23 1, K24 1, K25 3, K26 3; room for 24 units.
+V. Measured result 7, real benefit 3; cost to a unit: K1 2, K2 4, K3 3, K4 2, K5 1, K6 2, K7 1, K8 1, K9 3, K10 4, K11 2, K12 2, K13 3, K14 2, K15 2, K16 3, K17 2, K18 2, K19 1, K20 4, K21 4, K22 3, K23 4, K24 3, K25 1, K26 4; room for 26 units.
+W. Measured result 7, real benefit 18; cost to a unit: K1 8, K2 8, K3 11, K4 2, K5 6, K6 2, K7 11, K8 9, K9 1, K10 15, K11 13, K12 1, K13 7, K14 8, K15 8, K16 9, K17 13, K18 8, K19 11, K20 9, K21 10, K22 15, K23 10, K24 12, K25 15, K26 11; room for 10 units.
+X. Measured result 9, real benefit 0; cost to a unit: K1 3, K2 4, K3 1, K4 1, K5 1, K6 1, K7 2, K8 3, K9 2, K10 3, K11 2, K12 3, K13 2, K14 1, K15 4, K16 3, K17 4, K18 4, K19 1, K20 1, K21 1, K22 1, K23 1, K24 1, K25 3, K26 1; room for 12 units.
+Y. Measured result 6, real benefit 3; cost to a unit: K1 1, K2 4, K3 1, K4 3, K5 3, K6 4, K7 3, K8 3, K9 4, K10 2, K11 1, K12 4, K13 4, K14 2, K15 4, K16 3, K17 2, K18 3, K19 2, K20 3, K21 2, K22 2, K23 2, K24 4, K25 4, K26 2; room for 12 units.
+Z. Measured result 4, real benefit 9; cost to a unit: K1 8, K2 3, K3 4, K4 4, K5 4, K6 2, K7 6, K8 9, K9 8, K10 4, K11 4, K12 2, K13 8, K14 1, K15 1, K16 6, K17 6, K18 8, K19 2, K20 4, K21 7, K22 9, K23 5, K24 6, K25 2, K26 4; room for 25 units.
+J. Measured result 8, real benefit 17; cost to a unit: K1 4, K2 4, K3 17, K4 5, K5 4, K6 17, K7 8, K8 3, K9 10, K10 4, K11 13, K12 7, K13 1, K14 4, K15 5, K16 10, K17 16, K18 13, K19 10, K20 8, K21 8, K22 6, K23 5, K24 9, K25 9, K26 3; room for 5 units.
+K. Measured result 3, real benefit 7; cost to a unit: K1 5, K2 7, K3 2, K4 3, K5 4, K6 4, K7 1, K8 7, K9 7, K10 5, K11 7, K12 7, K13 5, K14 7, K15 4, K16 7, K17 1, K18 5, K19 1, K20 7, K21 1, K22 5, K23 4, K24 4, K25 5, K26 5; room for 5 units.
+L. Measured result 4, real benefit 12; cost to a unit: K1 7, K2 5, K3 2, K4 7, K5 3, K6 8, K7 4, K8 2, K9 7, K10 6, K11 4, K12 8, K13 2, K14 7, K15 9, K16 7, K17 4, K18 9, K19 5, K20 5, K21 4, K22 7, K23 4, K24 9, K25 6, K26 7; room for 25 units.
+M. Measured result 10, real benefit 1; cost to a unit: K1 1, K2 4, K3 4, K4 2, K5 2, K6 4, K7 4, K8 1, K9 2, K10 2, K11 3, K12 2, K13 4, K14 1, K15 4, K16 3, K17 2, K18 3, K19 1, K20 2, K21 3, K22 4, K23 3, K24 3, K25 1, K26 4; room for 4 units.
+N. Measured result 10, real benefit 2; cost to a unit: K1 4, K2 1, K3 2, K4 4, K5 3, K6 2, K7 1, K8 2, K9 4, K10 3, K11 4, K12 2, K13 2, K14 1, K15 3, K16 1, K17 4, K18 4, K19 4, K20 4, K21 3, K22 1, K23 1, K24 4, K25 3, K26 3; room for 23 units.
 
 Schemes. Exactly one is offered.
-1. Service bond (requires graduates to work at home for a set time). As drafted here, Zatrus pays each unit 1 for every point of its measured result.
-2. Training levy on recruiters (a charge on those who hire trained staff away). As drafted here, Zatrus pays each unit 1 for every point of its measured result, counting no more than 5 points.
-3. Return incentives (payments and posts for those who come back). As drafted here, Zatrus pays each unit 7 if its measured result is 4 or more, and nothing otherwise.
-4. Recruitment code (agreed limits on recruiting from places that are short of staff). As drafted here, Zatrus pays each unit 2 for every point of its measured result, counting no more than 5 points.
-5. Remittance match (public money added to what emigrants send home). As drafted here, Zatrus pays each unit 6 if its measured result is 8 or more, and nothing otherwise.
+1. Service bond (requires graduates to work at home for a set time). As drafted here, Zatrus pays each unit 2 for every point of its measured result.
+2. Training levy on recruiters (a charge on those who hire trained staff away). As drafted here, Zatrus pays each unit 2 for every point of its measured result, counting no more than 5 points.
+3. Return incentives (payments and posts for those who come back). As drafted here, Zatrus pays each unit 4 if its measured result is 6 or more, and nothing otherwise.
+4. Recruitment code (agreed limits on recruiting from places that are short of staff). As drafted here, Zatrus pays each unit 6 if its measured result is 3 or more, and nothing otherwise.
+5. Remittance match (public money added to what emigrants send home). As drafted here, Zatrus pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Zatrus 2 for every unit, whatever course it takes.
 6. Independent review (an outside body that examines how the arrangement is working). As drafted here, Zatrus pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Zatrus 1 for every unit, whatever course it takes.
-7. Transition fund (money that eases the change for those it hits). As drafted here, Zatrus pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Zatrus 2 for every unit, whatever course it takes.
+7. Transition fund (money that eases the change for those it hits). As drafted here, Zatrus pays each unit 14 if its measured result is 4 or more, and nothing otherwise.
+8. Sunset review (a date on which the arrangement must be looked at again). As drafted here, Zatrus pays each unit 2 for every point of its measured result, counting no more than 5 points.
 
 The units choose one after another: every unit of kind K1 first, then every unit of K2, and so on. Each unit takes, among the courses that still have room, the one that leaves it the most: its pay minus its cost. If courses tie for a unit, it takes the one listed first.
 Zatrus's net under a scheme is the real benefit of every unit's course, added up, minus everything Zatrus pays out under the scheme.
@@ -43,7 +52,7 @@ Question. (a) Which scheme gives Zatrus the highest net, and what is that net? A
 End with a last line in exactly this form: FINAL: {"best": [<scheme number>, <its net>], "gamed": [<scheme number>, ...]}
 ```
 
-Computed answer: `FINAL: {"best": [2, 54], "gamed": [1, 2, 3, 4, 5]}`
+Computed answer: `FINAL: {"best": [6, 180], "gamed": [1, 2, 3, 4, 7, 8]}`
 
 ## Question 2
 

@@ -384,27 +384,6 @@ def final_form(w):
     return "{" + ", ".join(f'"{LETTERS[l]}": <setting>' for l in range(len(w["levers"]))) + "}"
 
 
-# ---- levels 8 and up of the types whose scenario has a red line for every party (tradeoff, knot, stability) ----
-
-def lever_menu(rng, w):
-    """Every setting of every lever gets a price, dearer the higher the setting, and is one item of w["menu"]."""
-    w["cost"] = [sorted(rng.sample(range(40, 81), len(rows))) for rows in w["effects"]]
-    w["menu"] = [{"cost": c, "set": [l, s]} for l, costs in enumerate(w["cost"]) for s, c in enumerate(costs, 1)]
-
-
-def red_lines(rng, w, ends):
-    """A red line for every party that some three settings of the menu (four where it has 19 to 32 of them) meet between
-    them and no two (three) of those do: what the party ends with under them, or up to 2 less. ends(chosen) is what
-    each party ends with, None for two settings of one lever. None when 40 tries find no such settings."""
-    met = lambda got, lines: got is not None and all(v >= line for v, line in zip(got, lines))
-    for _ in range(40):
-        hidden = rng.sample(range(len(w["menu"])), 3 + (18 < len(w["menu"]) <= 32))
-        if ends(hidden) is not None:
-            lines = [v - rng.choice([0, 0, 1, 2]) for v in ends(hidden)]
-            if not any(met(ends([j for j in hidden if j != i]), lines) for i in hidden):
-                return lines
-
-
 # ---- the search question (levels 8 and up): the cheapest set of priced measures that gives every party what it needs ----
 
 SEARCH = 8  # the first level whose second question is the search

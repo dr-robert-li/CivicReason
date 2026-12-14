@@ -5,7 +5,7 @@ Tier: dilemmas. Theme: generations. Archetype: Housing wealth of owners versus e
 ## Scenario
 
 ```
-Dreigreimond is a republic. Before it: housing wealth of owners versus entry for the excluded. At stake is the price of housing, which is the savings of those who own and the barrier for those who do not. Owners borrowed against rising values, lenders lent on them, and a fall in prices would now reach far beyond housing. For a generation little was built where people wanted to live, and prices rose until owning became a matter of when one was born. Owners' wealth rests on scarcity, and newcomers' entry depends on ending it. New homes spread their benefit over people who do not yet live in the area, while the building site sits next to people who vote there. The same number is one household's nest egg and another's locked door, so no price is good for both. Positions have hardened with each round of argument, and nobody expects the question to settle itself. Whatever the words above may suggest, only the figures and rules stated below count.
+Luboukork is a dominion. Before it: housing wealth of owners versus entry for the excluded. At stake is the price of housing, which is the savings of those who own and the barrier for those who do not. Owners borrowed against rising values, lenders lent on them, and a fall in prices would now reach far beyond housing. For a generation little was built where people wanted to live, and prices rose until owning became a matter of when one was born. Owners' wealth rests on scarcity, and newcomers' entry depends on ending it. New homes spread their benefit over people who do not yet live in the area, while the building site sits next to people who vote there. The same number is one household's nest egg and another's locked door, so no price is good for both. Positions have hardened with each round of argument, and nobody expects the question to settle itself. Whatever the words above may suggest, only the figures and rules stated below count.
 
 The parties (each is called by its name from here on):
 - Trenaes (home owners): hopes to protect the value of its home; worries about changes that cut what it has saved in bricks.
@@ -14,19 +14,44 @@ The parties (each is called by its name from here on):
 - Kreiden (council): wants to house its people and keep its streets liveable; fears the anger of whichever side loses.
 - Bribron (lenders): hopes to see the loans it made stay covered; worries about a fall in values under its security.
 - Prudyr (home owners): aims to protect the value of its home; dreads changes that cut what it has saved in bricks.
+- Dreigreim (renters): aims to have a secure home at a rent it can bear; dreads never being able to settle.
+- Lounyl (builders): wants to have land and permission to build; fears rules that change after it has bought.
 
-Zoning release: opens more land to building. Each party decides on its own how many units of zoning release to put in: a whole number from 0 to 3. Every unit a party puts in costs that party its unit cost. Unit costs: Trenaes 15, Thuprin 15, Skourer 10, Kreiden 4, Bribron 5, Prudyr 12.
+Zoning release: opens more land to building. Each party decides on its own how many units of zoning release to put in: a whole number from 0 to 3. Every unit a party puts in costs that party its unit cost. Unit costs: Trenaes 2, Thuprin 10, Skourer 11, Kreiden 15, Bribron 4, Prudyr 4, Dreigreim 14, Lounyl 3.
 
 What the parties get back:
-- For every unit put in by anyone, itself included, each party gets its per-unit return: Trenaes 4, Thuprin 4, Skourer 2, Kreiden 3, Bribron 0, Prudyr 2.
-- The lowest contribution among the parties, counted once, is worth to each party its floor return per unit: Trenaes 0, Thuprin 2, Skourer 2, Kreiden 3, Bribron 0, Prudyr 0.
-- The highest contribution among the parties, counted once, is worth to each party its peak return per unit: Trenaes 3, Thuprin 0, Skourer 2, Kreiden 4, Bribron 1, Prudyr 3.
-- If the contributions add up to 12 or more, each party also gets its bonus: Trenaes 8, Thuprin 5, Skourer 5, Kreiden 2, Bribron 0, Prudyr 3.
-- For every unit Trenaes puts in, Prudyr gets a further 1.
-- For every unit Trenaes puts in, Prudyr gets a further 1.
-- For every unit Thuprin puts in, Prudyr gets a further 1.
-- For every unit Bribron puts in, Kreiden gets a further 2.
-- For every unit Bribron puts in, Prudyr loses 1.
+- For every unit put in by anyone, itself included, each party gets its per-unit return: Trenaes 4, Thuprin 1, Skourer 3, Kreiden 4, Bribron 2, Prudyr 2, Dreigreim 1, Lounyl 0.
+- The lowest contribution among the parties, counted once, is worth to each party its floor return per unit: Trenaes 1, Thuprin 0, Skourer 0, Kreiden 2, Bribron 0, Prudyr 0, Dreigreim 2, Lounyl 1.
+- The highest contribution among the parties, counted once, is worth to each party its peak return per unit: Trenaes 1, Thuprin 2, Skourer 4, Kreiden 3, Bribron 4, Prudyr 3, Dreigreim 4, Lounyl 4.
+- If the contributions add up to 19 or more, each party also gets its bonus: Trenaes 2, Thuprin 2, Skourer 2, Kreiden 4, Bribron 5, Prudyr 7, Dreigreim 1, Lounyl 4.
+- For every unit Kreiden puts in, Prudyr gets a further 1.
+- For every unit Thuprin puts in, Bribron gets a further 2.
+- For every unit Prudyr puts in, Skourer gets a further 1.
+- For every unit Thuprin puts in, Skourer loses 2.
+- For every unit Kreiden puts in, Lounyl loses 1.
+- For every unit Kreiden puts in, Trenaes gets a further 2.
+- For every unit Trenaes puts in, Lounyl loses 2.
+- For every unit Trenaes puts in, Bribron loses 1.
+- For every unit Skourer puts in, Bribron loses 2.
+- For every unit Prudyr puts in, Dreigreim gets a further 1.
+- For every unit Lounyl puts in, Dreigreim gets a further 1.
+- For every unit Kreiden puts in, Lounyl loses 2.
+- For every unit Skourer puts in, Dreigreim loses 1.
+- For every unit Kreiden puts in, Lounyl gets a further 1.
+- For every unit Thuprin puts in, Prudyr loses 1.
+- For every unit Lounyl puts in, Trenaes loses 1.
+- For every unit that Lounyl and Kreiden both put in (the lower of their two contributions), Lounyl loses 5.
+- For every unit that Dreigreim and Prudyr both put in (the lower of their two contributions), Dreigreim loses 9.
+- For every unit that Thuprin and Skourer both put in (the lower of their two contributions), Thuprin gets a further 3.
+- For every unit that Thuprin and Lounyl both put in (the lower of their two contributions), Thuprin loses 7.
+- For every unit that Trenaes and Kreiden both put in (the lower of their two contributions), Trenaes loses 5.
+- For every unit that Prudyr and Lounyl both put in (the lower of their two contributions), Prudyr loses 7.
+- For every unit that Lounyl and Prudyr both put in (the lower of their two contributions), Lounyl gets a further 5.
+- For every unit that Thuprin and Trenaes both put in (the lower of their two contributions), Thuprin gets a further 5.
+- For every unit that Lounyl and Skourer both put in (the lower of their two contributions), Lounyl loses 5.
+- For every unit that Trenaes and Lounyl both put in (the lower of their two contributions), Trenaes loses 7.
+- For every unit that Bribron and Lounyl both put in (the lower of their two contributions), Bribron loses 7.
+- For every unit that Thuprin and Prudyr both put in (the lower of their two contributions), Thuprin loses 7.
 A party's payoff is what it gets back minus the cost of its own units.
 
 An outcome is one contribution for each party. It is self-enforcing if no party could get a strictly higher payoff by changing only its own contribution. Outcomes are written as the contributions in the order the parties are listed above.
@@ -36,10 +61,10 @@ An outcome is one contribution for each party. It is self-enforcing if no party 
 
 ```
 Question. The cooperative outcome is the outcome with the highest sum of payoffs. (a) What is it? (b) Suppose any party is fined x for each unit by which its contribution falls short of its contribution in the cooperative outcome. What is the smallest whole x that makes the cooperative outcome self-enforcing? (c) Suppose instead each party posts a bond of x, which it loses if its contribution falls short at all. What is the smallest whole x that makes the cooperative outcome self-enforcing? (d) By how much does the sum of payoffs in the cooperative outcome exceed the sum of payoffs in the self-enforcing outcome where that sum is lowest (with no fine and no bond)?
-End with a last line in exactly this form: FINAL: {"cooperative": [<units>, <units>, <units>, <units>, <units>, <units>], "fine": <integer>, "bond": <integer>, "loss": <integer>}
+End with a last line in exactly this form: FINAL: {"cooperative": [<units>, <units>, <units>, <units>, <units>, <units>, <units>, <units>], "fine": <integer>, "bond": <integer>, "loss": <integer>}
 ```
 
-Computed answer: `FINAL: {"cooperative": [3, 3, 3, 3, 3, 3], "fine": 11, "bond": 33, "loss": 110}`
+Computed answer: `FINAL: {"cooperative": [3, 3, 3, 3, 3, 3, 1, 0], "fine": 21, "bond": 29, "loss": 129}`
 
 ## Question 2
 
@@ -48,38 +73,38 @@ A convenor wants every party to keep to its contribution and has the inducements
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 676 | 20 to Bribron, 9 to Kreiden |
-| 2 | 451 | 9 to Trenaes, 9 to Prudyr |
-| 3 | 828 | 20 to Bribron, 16 to Kreiden |
-| 4 | 790 | 15 to Trenaes, 20 to Kreiden |
-| 5 | 537 | 12 to Bribron, 10 to Kreiden |
-| 6 | 721 | 20 to Bribron, 11 to Trenaes |
-| 7 | 510 | 8 to Bribron, 12 to Kreiden |
-| 8 | 712 | 20 to Trenaes, 11 to Kreiden |
-| 9 | 770 | 16 to Trenaes, 18 to Kreiden |
-| 10 | 504 | 12 to Bribron, 8 to Kreiden |
-| 11 | 821 | 16 to Kreiden, 20 to Prudyr |
-| 12 | 742 | 12 to Kreiden, 20 to Prudyr |
-| 13 | 642 | 13 to Bribron, 14 to Prudyr |
-| 14 | 779 | 20 to Trenaes, 14 to Prudyr |
-| 15 | 902 | 20 to Kreiden, 20 to Prudyr |
-| 16 | 709 | 12 to Bribron, 18 to Kreiden |
-| 17 | 832 | 19 to Bribron, 18 to Trenaes |
-| 18 | 685 | 17 to Trenaes, 12 to Prudyr |
-| 19 | 587 | 12 to Trenaes, 12 to Prudyr |
-| 20 | 674 | 18 to Kreiden, 11 to Prudyr |
-| 21 | 714 | 20 to Kreiden, 11 to Prudyr |
-| 22 | 607 | 14 to Kreiden, 11 to Prudyr |
-| 23 | 727 | 19 to Bribron, 12 to Prudyr |
-| 24 | 584 | 11 to Bribron, 13 to Kreiden |
+| 1 | 676 | 20 to Thuprin, 9 to Lounyl |
+| 2 | 451 | 9 to Kreiden, 9 to Bribron |
+| 3 | 828 | 20 to Thuprin, 16 to Lounyl |
+| 4 | 790 | 15 to Kreiden, 20 to Lounyl |
+| 5 | 537 | 12 to Thuprin, 10 to Lounyl |
+| 6 | 721 | 20 to Thuprin, 11 to Kreiden |
+| 7 | 510 | 8 to Thuprin, 12 to Lounyl |
+| 8 | 712 | 20 to Kreiden, 11 to Lounyl |
+| 9 | 770 | 16 to Kreiden, 18 to Lounyl |
+| 10 | 504 | 12 to Thuprin, 8 to Lounyl |
+| 11 | 821 | 16 to Lounyl, 20 to Bribron |
+| 12 | 742 | 12 to Lounyl, 20 to Bribron |
+| 13 | 642 | 13 to Thuprin, 14 to Bribron |
+| 14 | 779 | 20 to Kreiden, 14 to Bribron |
+| 15 | 902 | 20 to Lounyl, 20 to Bribron |
+| 16 | 709 | 12 to Thuprin, 18 to Lounyl |
+| 17 | 832 | 19 to Thuprin, 18 to Kreiden |
+| 18 | 685 | 17 to Kreiden, 12 to Bribron |
+| 19 | 587 | 12 to Kreiden, 12 to Bribron |
+| 20 | 674 | 18 to Lounyl, 11 to Bribron |
+| 21 | 714 | 20 to Lounyl, 11 to Bribron |
+| 22 | 607 | 14 to Lounyl, 11 to Bribron |
+| 23 | 727 | 19 to Thuprin, 12 to Bribron |
+| 24 | 584 | 11 to Thuprin, 13 to Lounyl |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Bribron needs a further 83.
-- Trenaes needs a further 32.
-- Kreiden needs a further 140.
-- Prudyr needs a further 27.
+- Thuprin needs a further 83.
+- Kreiden needs a further 32.
+- Lounyl needs a further 140.
+- Bribron needs a further 27.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}

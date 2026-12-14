@@ -1,6 +1,6 @@
 """overtime: trace stated feedback rules forward, and say which policy ends best.
 
-Each scenario is one of six named loop shapes (_SHAPES), written in one small rule language: every round a
+Each scenario is one of six named loop shapes (_SHAPES; five from level 8), written in one small rule language: every round a
 quantity rises or falls by a constant or by a fraction of a quantity, some rules apply only while a condition
 holds, and a policy adds rules or ceilings. The first measure of every shape is the remedy the textbook
 recommends for that shape; in a decoy the numbers make another policy end better. Solver: integer arithmetic over
@@ -29,10 +29,10 @@ LEVELS = {
     5: dict(u=6, rounds=10, policies=4, decoy=0.5),
     6: dict(u=8, rounds=30, policies=6, decoy=0.5, slow=3, scale=12),
     7: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
-    # from level 8 only the question about the best policy is asked, and the second question is the search (engine.cover_question)
-    8: dict(u=4, rounds=6, policies=4, decoy=0.5),
-    9: dict(u=5, rounds=8, policies=4, decoy=0.5),
-    10: dict(u=6, rounds=8, policies=4, decoy=0.5),
+    # from level 8 only the question about the best policy is asked, larger at each level, and the second question is the search (engine.cover_question)
+    8: dict(u=10, rounds=80, policies=8, decoy=0.5, slow=8, scale=56),
+    9: dict(u=12, rounds=100, policies=8, decoy=0.5, slow=10, scale=80),
+    10: dict(u=14, rounds=120, policies=8, decoy=0.5, slow=12, scale=108),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Apart from the policies, a council of the parties can fund the measures below, which lie outside the rules above. Each adds to what the "
@@ -127,8 +127,10 @@ _SHAPES = {"tragedy of the commons": _commons, "fixes that fail": _fixes, "succe
 def draw(rng, level, arch):
     row = LEVELS[level]
     w = engine.frame(rng, arch, row["u"], min(row["policies"], 4) - 1)
-    lot = arch["lot"] * len(_SHAPES)  # the shape and whether it is a decoy are fixed for the scenario, not redrawn with each attempt
-    shape = sorted(_SHAPES)[int(lot)]
+    # from level 8 without "fixes that fail": its course is linear and can be written down in closed form, so there is no chain to follow
+    shapes = [x for x in sorted(_SHAPES) if level < engine.SEARCH or x != "fixes that fail"]
+    lot = arch["lot"] * len(shapes)  # the shape and whether it is a decoy are fixed for the scenario, not redrawn with each attempt
+    shape = shapes[int(lot)]
     slow, scale = row.get("slow", 1), row.get("scale", 1)
     long = 1 + row["rounds"] // slow // 5
     names, init, rules, policies, target, high = _SHAPES[shape](rng, row["u"], long)

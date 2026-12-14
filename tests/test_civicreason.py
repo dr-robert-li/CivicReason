@@ -2,6 +2,7 @@
 import ast
 import functools
 import json
+import math
 import random
 import re
 import sys
@@ -934,8 +935,8 @@ def test_words_alone_score_no_better_than_random(module):
     (`credibility`); the party the settlement's levers hurt most walks away, and every party they hurt gets one
     unit (`stability`); the option most blocs put first wins, and every other bloc could gain (`agenda`). The
     other types have no such baseline: `principles` names the directions too, but each of its answers needs a
-    figure, and the rest name none. From level 8 only `stability` and `credibility` still ask a question the rule
-    answers; the search question of those levels is a table of figures, with no direction to read."""
+    figure, and the rest name none. From level 8 only `tradeoff`, `knot`, `stability` and `credibility` still ask a
+    question the rule answers; the search question of those levels is a table of figures, with no direction to read."""
     mod = MODS[module]
     for level in sorted(mod.LEVELS):
         marks = {}
@@ -948,8 +949,33 @@ def test_words_alone_score_no_better_than_random(module):
             for key, scores in copies.items():  # a paired item counts the lower of its two copies
                 marks.setdefault(key, []).append(min(scores))
         mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
-        assert bool(mean) == (module in (("stability", "credibility") if level >= 8 else ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda"))), (module, level)
+        assert bool(mean) == (module in (("tradeoff", "knot", "stability", "credibility") if level >= 8 else ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda"))), (module, level)
         assert all(v <= 11 for v in mean.values()), (module, level, mean)
+
+
+def test_stability_both_verdicts_occur():
+    """At every level some proposed settlements hold and some do not: a verdict that never changed would be a part of the answer given away."""
+    for level in sorted(MODS["stability"].LEVELS):
+        holds = Counter(json.loads(_scenario("stability", level, seed)["questions"][0]["final"])["holds"] for seed in _seeds(level))
+        assert set(holds) == {True, False}, (level, holds)
+
+
+# The fields of a row of LEVELS that say how large the type's own question is (a list counts as the product of its numbers).
+SIZES = {"tradeoff": "n k settings touch links floors blocks caps", "knot": "n k settings touch links blocks steps deep",
+         "impossible": "n k settings touch links demands", "principles": "n k settings touch links plans", "overtime": "u rounds policies slow scale",
+         "robust": "n k plans width reactions links cross", "play": "n top spill pair", "stability": "n k links groups size cond",
+         "credibility": "n k settings links devices touch movers", "agenda": "n m free", "incentives": "kinds courses",
+         "timing": "states k rounds groups switches", "delay": "n rounds late"}
+
+
+def test_own_question_grows_from_level_7():
+    """From level 7 to 8, 8 to 9 and 9 to 10 no size of a question type's own question goes down and at least one goes up."""
+    assert sorted(SIZES) == sorted(DILEMMAS)
+    for m, fields in SIZES.items():
+        sizes = lambda level: [math.prod(v) if isinstance(v, list) else v for v in (MODS[m].LEVELS[level].get(f, 0) for f in fields.split())]
+        for level in (8, 9, 10):
+            below, here = sizes(level - 1), sizes(level)
+            assert all(a <= b for a, b in zip(below, here)) and below != here, (m, level, fields, below, here)
 
 
 # ---- Dilemmas tier: the search question of levels 8 to 10 ----

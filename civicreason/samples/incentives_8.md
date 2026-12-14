@@ -11,24 +11,35 @@ The parties (each is called by its name from here on):
 - Stoso (makers): wants to go on selling a lawful product; fears a ban based on suspicion.
 - Dubul (farmers who use it): wants to keep a tool its yields depend on; fears being left with no substitute that works.
 
-Stoso wants results from Dubul and offers to pay for them. Dubul is made up of 12 units of 4 kinds: 2 of kind K1, 4 of kind K2, 4 of kind K3, 2 of kind K4. Stoso cannot tell the kinds apart, so the same scheme applies to every unit.
+Stoso wants results from Dubul and offers to pay for them. Dubul is made up of 75 units of 18 kinds: 6 of kind K1, 5 of kind K2, 3 of kind K3, 3 of kind K4, 5 of kind K5, 6 of kind K6, 6 of kind K7, 2 of kind K8, 6 of kind K9, 3 of kind K10, 3 of kind K11, 6 of kind K12, 2 of kind K13, 6 of kind K14, 2 of kind K15, 3 of kind K16, 6 of kind K17, 2 of kind K18. Stoso cannot tell the kinds apart, so the same scheme applies to every unit.
 
 Each unit takes exactly one course. Stoso sees only a course's measured result; what Stoso gains from it is its real benefit. A course costs a unit an amount that depends on the unit's kind.
 P. Do nothing: measured result 0, real benefit 0, no cost, room for every unit.
-Q. Measured result 5, real benefit 12; cost to a unit: K1 4, K2 7, K3 10, K4 8; room for 3 units.
-R. Measured result 2, real benefit 6; cost to a unit: K1 2, K2 2, K3 4, K4 1; room for 2 units.
-S. Measured result 4, real benefit 8; cost to a unit: K1 1, K2 1, K3 1, K4 3; room for 2 units.
-T. Measured result 7, real benefit 2; cost to a unit: K1 1, K2 2, K3 4, K4 4; room for 3 units.
-U. Measured result 7, real benefit 0; cost to a unit: K1 4, K2 4, K3 3, K4 4; room for 3 units.
+Q. Measured result 3, real benefit 7; cost to a unit: K1 4, K2 1, K3 3, K4 6, K5 1, K6 1, K7 1, K8 1, K9 5, K10 7, K11 6, K12 7, K13 6, K14 2, K15 4, K16 3, K17 6, K18 1; room for 15 units.
+R. Measured result 3, real benefit 10; cost to a unit: K1 4, K2 7, K3 7, K4 5, K5 4, K6 4, K7 6, K8 5, K9 1, K10 7, K11 7, K12 4, K13 4, K14 6, K15 3, K16 7, K17 4, K18 3; room for 12 units.
+S. Measured result 4, real benefit 8; cost to a unit: K1 9, K2 6, K3 7, K4 5, K5 4, K6 2, K7 6, K8 2, K9 5, K10 4, K11 8, K12 4, K13 3, K14 9, K15 7, K16 9, K17 8, K18 3; room for 13 units.
+T. Measured result 7, real benefit 0; cost to a unit: K1 2, K2 4, K3 1, K4 3, K5 3, K6 1, K7 3, K8 1, K9 2, K10 3, K11 3, K12 4, K13 1, K14 4, K15 2, K16 3, K17 2, K18 2; room for 8 units.
+U. Measured result 5, real benefit 0; cost to a unit: K1 3, K2 4, K3 4, K4 2, K5 2, K6 2, K7 4, K8 3, K9 4, K10 1, K11 3, K12 4, K13 2, K14 2, K15 4, K16 4, K17 3, K18 4; room for 7 units.
+V. Measured result 8, real benefit 19; cost to a unit: K1 12, K2 11, K3 9, K4 1, K5 14, K6 6, K7 10, K8 17, K9 17, K10 5, K11 11, K12 10, K13 12, K14 1, K15 13, K16 6, K17 8, K18 12; room for 7 units.
+W. Measured result 2, real benefit 6; cost to a unit: K1 3, K2 4, K3 1, K4 1, K5 1, K6 4, K7 2, K8 5, K9 2, K10 3, K11 4, K12 5, K13 1, K14 3, K15 4, K16 2, K17 3, K18 3; room for 3 units.
+X. Measured result 7, real benefit 0; cost to a unit: K1 1, K2 3, K3 2, K4 3, K5 4, K6 3, K7 2, K8 4, K9 1, K10 2, K11 3, K12 2, K13 4, K14 1, K15 1, K16 4, K17 2, K18 1; room for 16 units.
+Y. Measured result 8, real benefit 2; cost to a unit: K1 2, K2 3, K3 3, K4 1, K5 1, K6 2, K7 2, K8 4, K9 2, K10 3, K11 1, K12 4, K13 1, K14 4, K15 1, K16 1, K17 3, K18 2; room for 11 units.
+Z. Measured result 10, real benefit 0; cost to a unit: K1 4, K2 4, K3 1, K4 1, K5 2, K6 4, K7 1, K8 4, K9 3, K10 1, K11 2, K12 1, K13 1, K14 3, K15 1, K16 2, K17 1, K18 4; room for 14 units.
+J. Measured result 5, real benefit 13; cost to a unit: K1 10, K2 10, K3 8, K4 7, K5 3, K6 3, K7 11, K8 7, K9 11, K10 9, K11 3, K12 4, K13 5, K14 4, K15 3, K16 9, K17 1, K18 7; room for 3 units.
+K. Measured result 4, real benefit 0; cost to a unit: K1 3, K2 4, K3 4, K4 3, K5 3, K6 1, K7 4, K8 4, K9 2, K10 3, K11 2, K12 2, K13 1, K14 4, K15 2, K16 2, K17 3, K18 1; room for 15 units.
+L. Measured result 9, real benefit 3; cost to a unit: K1 1, K2 4, K3 2, K4 4, K5 2, K6 1, K7 3, K8 3, K9 3, K10 1, K11 2, K12 1, K13 3, K14 4, K15 2, K16 2, K17 2, K18 4; room for 16 units.
+M. Measured result 8, real benefit 18; cost to a unit: K1 3, K2 14, K3 15, K4 14, K5 5, K6 14, K7 7, K8 9, K9 16, K10 10, K11 17, K12 6, K13 11, K14 4, K15 14, K16 9, K17 11, K18 3; room for 3 units.
+N. Measured result 5, real benefit 13; cost to a unit: K1 9, K2 7, K3 1, K4 8, K5 3, K6 6, K7 3, K8 10, K9 2, K10 9, K11 9, K12 11, K13 6, K14 10, K15 8, K16 3, K17 4, K18 6; room for 2 units.
 
 Schemes. Exactly one is offered.
-1. Use restriction (sets where and how much of it may be applied). As drafted here, Stoso pays each unit 2 for every point of its measured result.
-2. Clean-up fund (money for removing what is already there). As drafted here, Stoso pays each unit 1 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Stoso 2 for every unit, whatever course it takes.
-3. Substitute trial (a funded test of alternatives). As drafted here, Stoso pays each unit 1 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Stoso 1 for every unit, whatever course it takes.
-4. Exposure limit (a ceiling on how much may be present). As drafted here, Stoso pays each unit 14 if its measured result is 7 or more, and nothing otherwise.
-5. Liability rule (sets who pays if harm is shown). As drafted here, Stoso pays each unit 2 for every point of its measured result, counting no more than 7 points.
-6. Independent review (an outside body that examines how the arrangement is working). As drafted here, Stoso pays each unit 1 for every point of its measured result, counting no more than 6 points.
-7. Transition fund (money that eases the change for those it hits). As drafted here, Stoso pays each unit 10 if its measured result is 7 or more, and nothing otherwise.
+1. Use restriction (sets where and how much of it may be applied). As drafted here, Stoso pays each unit 1 for every point of its measured result.
+2. Clean-up fund (money for removing what is already there). As drafted here, Stoso pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Stoso 1 for every unit, whatever course it takes.
+3. Substitute trial (a funded test of alternatives). As drafted here, Stoso pays each unit 1 for every point of its measured result, counting no more than 5 points.
+4. Exposure limit (a ceiling on how much may be present). As drafted here, Stoso pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Stoso 2 for every unit, whatever course it takes.
+5. Liability rule (sets who pays if harm is shown). As drafted here, Stoso pays each unit 1 for every point of its measured result, counting no more than 8 points.
+6. Independent review (an outside body that examines how the arrangement is working). As drafted here, Stoso pays each unit 4 if its measured result is 3 or more, and nothing otherwise.
+7. Transition fund (money that eases the change for those it hits). As drafted here, Stoso pays each unit 14 if its measured result is 8 or more, and nothing otherwise.
+8. Sunset review (a date on which the arrangement must be looked at again). As drafted here, Stoso pays each unit 12 if its measured result is 4 or more, and nothing otherwise.
 
 The units choose one after another: every unit of kind K1 first, then every unit of K2, and so on. Each unit takes, among the courses that still have room, the one that leaves it the most: its pay minus its cost. If courses tie for a unit, it takes the one listed first.
 Stoso's net under a scheme is the real benefit of every unit's course, added up, minus everything Stoso pays out under the scheme.
@@ -41,7 +52,7 @@ Question. (a) Which scheme gives Stoso the highest net, and what is that net? An
 End with a last line in exactly this form: FINAL: {"best": [<scheme number>, <its net>], "gamed": [<scheme number>, ...]}
 ```
 
-Computed answer: `FINAL: {"best": [3, 4], "gamed": [1, 4, 5, 6, 7]}`
+Computed answer: `FINAL: {"best": [6, 49], "gamed": [1, 3, 5, 6, 7, 8]}`
 
 ## Question 2
 

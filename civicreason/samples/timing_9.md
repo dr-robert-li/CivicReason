@@ -18,32 +18,55 @@ C. Reserve list: keeps the newest drugs back for cases where nothing else works.
 D. Development prize: a payment for a new drug that does not depend on its sales.
 E. Diagnostic rule: requires a test before the drug is given.
 F. Independent review: an outside body that examines how the arrangement is working.
+G. Transition fund: money that eases the change for those it hits.
+H. Sunset review: a date on which the arrangement must be looked at again.
 
-What a measure yields, in nitreil, depends on which state of the world is the true one. Each state has a weight; the weights add up to 64.
-- S1 (weight 2): A yields 20, B yields 8, C yields 18, D yields 5, E yields 14, F yields 16.
-- S2 (weight 1): A yields 18, B yields 5, C yields 0, D yields 8, E yields 13, F yields 14.
-- S3 (weight 2): A yields 4, B yields 3, C yields 14, D yields 14, E yields 10, F yields 7.
-- S4 (weight 9): A yields 4, B yields 5, C yields 5, D yields 9, E yields 0, F yields 10.
-- S5 (weight 3): A yields 1, B yields 18, C yields 20, D yields 2, E yields 11, F yields 17.
-- S6 (weight 2): A yields 11, B yields 9, C yields 5, D yields 11, E yields 12, F yields 11.
-- S7 (weight 11): A yields 5, B yields 10, C yields 13, D yields 7, E yields 0, F yields 15.
-- S8 (weight 2): A yields 11, B yields 9, C yields 10, D yields 5, E yields 9, F yields 20.
-- S9 (weight 3): A yields 15, B yields 15, C yields 4, D yields 9, E yields 15, F yields 19.
-- S10 (weight 1): A yields 18, B yields 18, C yields 7, D yields 4, E yields 0, F yields 8.
-- S11 (weight 5): A yields 6, B yields 8, C yields 9, D yields 10, E yields 0, F yields 19.
-- S12 (weight 4): A yields 6, B yields 20, C yields 13, D yields 4, E yields 5, F yields 5.
-- S13 (weight 2): A yields 7, B yields 16, C yields 20, D yields 13, E yields 18, F yields 17.
-- S14 (weight 1): A yields 2, B yields 11, C yields 5, D yields 14, E yields 3, F yields 8.
-- S15 (weight 15): A yields 1, B yields 0, C yields 11, D yields 6, E yields 19, F yields 6.
-- S16 (weight 1): A yields 19, B yields 2, C yields 3, D yields 9, E yields 2, F yields 10.
+What a measure yields, in nitreil, depends on which state of the world is the true one. Each state has a weight; the weights add up to 144.
+- S1 (weight 1): A yields 20, B yields 16, C yields 1, D yields 20, E yields 3, F yields 9, G yields 6, H yields 5.
+- S2 (weight 5): A yields 5, B yields 14, C yields 18, D yields 11, E yields 10, F yields 12, G yields 20, H yields 2.
+- S3 (weight 5): A yields 11, B yields 7, C yields 7, D yields 5, E yields 18, F yields 6, G yields 13, H yields 2.
+- S4 (weight 7): A yields 3, B yields 10, C yields 11, D yields 12, E yields 5, F yields 10, G yields 3, H yields 19.
+- S5 (weight 3): A yields 5, B yields 17, C yields 11, D yields 18, E yields 1, F yields 0, G yields 12, H yields 4.
+- S6 (weight 1): A yields 8, B yields 11, C yields 10, D yields 8, E yields 13, F yields 0, G yields 11, H yields 14.
+- S7 (weight 1): A yields 14, B yields 15, C yields 2, D yields 8, E yields 1, F yields 8, G yields 1, H yields 1.
+- S8 (weight 1): A yields 9, B yields 20, C yields 8, D yields 5, E yields 0, F yields 19, G yields 9, H yields 5.
+- S9 (weight 5): A yields 2, B yields 19, C yields 20, D yields 11, E yields 2, F yields 3, G yields 18, H yields 4.
+- S10 (weight 3): A yields 11, B yields 8, C yields 14, D yields 15, E yields 0, F yields 20, G yields 18, H yields 18.
+- S11 (weight 7): A yields 7, B yields 19, C yields 13, D yields 18, E yields 3, F yields 12, G yields 17, H yields 16.
+- S12 (weight 3): A yields 5, B yields 5, C yields 1, D yields 2, E yields 18, F yields 2, G yields 16, H yields 3.
+- S13 (weight 2): A yields 9, B yields 17, C yields 14, D yields 16, E yields 11, F yields 7, G yields 1, H yields 10.
+- S14 (weight 2): A yields 4, B yields 8, C yields 4, D yields 9, E yields 6, F yields 14, G yields 16, H yields 9.
+- S15 (weight 8): A yields 10, B yields 6, C yields 19, D yields 16, E yields 20, F yields 14, G yields 12, H yields 15.
+- S16 (weight 2): A yields 4, B yields 10, C yields 11, D yields 17, E yields 15, F yields 19, G yields 1, H yields 9.
+- S17 (weight 1): A yields 13, B yields 3, C yields 7, D yields 11, E yields 20, F yields 16, G yields 6, H yields 0.
+- S18 (weight 5): A yields 14, B yields 7, C yields 15, D yields 13, E yields 2, F yields 19, G yields 14, H yields 2.
+- S19 (weight 9): A yields 6, B yields 0, C yields 13, D yields 14, E yields 1, F yields 3, G yields 3, H yields 17.
+- S20 (weight 1): A yields 9, B yields 14, C yields 10, D yields 10, E yields 15, F yields 20, G yields 17, H yields 0.
+- S21 (weight 1): A yields 14, B yields 12, C yields 12, D yields 12, E yields 4, F yields 10, G yields 19, H yields 1.
+- S22 (weight 2): A yields 13, B yields 2, C yields 7, D yields 19, E yields 20, F yields 10, G yields 1, H yields 0.
+- S23 (weight 2): A yields 10, B yields 14, C yields 17, D yields 17, E yields 7, F yields 0, G yields 20, H yields 1.
+- S24 (weight 4): A yields 0, B yields 10, C yields 9, D yields 6, E yields 2, F yields 10, G yields 17, H yields 5.
+- S25 (weight 3): A yields 11, B yields 14, C yields 1, D yields 0, E yields 12, F yields 10, G yields 13, H yields 11.
+- S26 (weight 7): A yields 12, B yields 3, C yields 7, D yields 12, E yields 13, F yields 20, G yields 16, H yields 19.
+- S27 (weight 1): A yields 0, B yields 20, C yields 8, D yields 17, E yields 1, F yields 14, G yields 19, H yields 5.
+- S28 (weight 6): A yields 9, B yields 9, C yields 13, D yields 1, E yields 10, F yields 14, G yields 16, H yields 6.
+- S29 (weight 5): A yields 15, B yields 10, C yields 12, D yields 6, E yields 11, F yields 6, G yields 12, H yields 13.
+- S30 (weight 2): A yields 0, B yields 16, C yields 3, D yields 10, E yields 5, F yields 0, G yields 18, H yields 9.
+- S31 (weight 4): A yields 0, B yields 7, C yields 2, D yields 5, E yields 0, F yields 17, G yields 4, H yields 20.
+- S32 (weight 12): A yields 5, B yields 12, C yields 4, D yields 1, E yields 2, F yields 1, G yields 10, H yields 7.
+- S33 (weight 3): A yields 18, B yields 9, C yields 18, D yields 19, E yields 18, F yields 14, G yields 10, H yields 20.
+- S34 (weight 5): A yields 3, B yields 11, C yields 17, D yields 8, E yields 11, F yields 13, G yields 8, H yields 10.
+- S35 (weight 1): A yields 19, B yields 18, C yields 14, D yields 18, E yields 6, F yields 5, G yields 8, H yields 14.
+- S36 (weight 14): A yields 2, B yields 2, C yields 11, D yields 0, E yields 9, F yields 12, G yields 19, H yields 0.
 
-What will be learned. After one round it will be known which of these groups the true state is in: {S1}; {S2, S6, S10}; {S3, S4, S12, S14, S15}; {S5}; {S7, S9, S13, S16}; {S8, S11}. After two rounds the true state itself will be known.
+What will be learned. After one round it will be known which of these groups the true state is in: {S1, S12}; {S2, S4, S7, S13, S20, S33}; {S3, S10, S14}; {S5, S8, S11, S17, S19, S22, S23, S24, S27, S29, S30, S31, S36}; {S6, S21, S28, S32}; {S9, S15, S16, S18, S34, S35}; {S25}; {S26}. After two rounds it will be known which of these smaller groups it is in: {S1, S12}; {S4, S20, S33}; {S2}; {S7, S13}; {S3}; {S14}; {S10}; {S5, S11, S19, S23, S30}; {S8, S24, S36}; {S17, S22, S27, S29, S31}; {S32}; {S6, S21, S28}; {S15, S16, S34}; {S9, S18, S35}; {S25}; {S26}. After three rounds the true state itself will be known.
 
 Options. A measure chosen under any option but the last cannot be changed afterwards.
 - now: choose a measure at once, knowing only the weights.
 - wait_1: wait one round, then choose a measure, knowing the group. The wait takes 2 off the result, whatever is chosen.
-- wait_2: wait two rounds, then choose a measure, knowing the true state. The wait takes 4 off the result, whatever is chosen.
-- flexible: pay 1, which comes off the result, for a start that can still be changed. A measure is chosen at once; after one round, with the group known, the measure may be kept or changed, and a change takes 4 off the result; after two rounds, with the true state known, it may be kept or changed once more, and a change at that point takes 5 off the result.
+- wait_2: wait two rounds, then choose a measure, knowing the smaller group. The wait takes 6 off the result, whatever is chosen.
+- wait_3: wait three rounds, then choose a measure, knowing the true state. The wait takes 10 off the result, whatever is chosen.
+- flexible: pay 1, which comes off the result, for a start that can still be changed. A measure is chosen at once; after one round, with the group known, the measure may be kept or changed, and a change takes 2 off the result; after two rounds, with the smaller group known, it may be kept or changed once more, and a change at that point takes 3 off the result; after three rounds, with the true state known, it may be kept or changed a last time, and a change at that point takes 6 off the result.
 ```
 
 ## Question 1
@@ -53,7 +76,7 @@ Question. (a) Which option has the highest weighted sum, when every choice under
 End with a last line in exactly this form: FINAL: {"weighted": ["<option>", <integer>], "lowest": ["<option>", <integer>]}
 ```
 
-Computed answer: `FINAL: {"weighted": ["flexible", 860], "lowest": ["flexible", 8]}`
+Computed answer: `FINAL: {"weighted": ["flexible", 2059], "lowest": ["flexible", 9]}`
 
 ## Question 2
 

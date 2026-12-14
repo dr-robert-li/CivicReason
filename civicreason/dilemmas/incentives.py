@@ -26,8 +26,8 @@ LEVELS = {
     6: dict(kinds=8, courses=10, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], plain=0.15, places=True),
     7: dict(kinds=14, courses=16, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], plain=0.15, places=True),
 }
-# from level 8 only the second question is asked, and the other question is the search (engine.cover_question)
-LEVELS.update({8: dict(LEVELS[5], kinds=4, courses=6, places=True), 9: dict(LEVELS[5], kinds=5, courses=7, places=True), 10: dict(LEVELS[5], kinds=6, courses=8, places=True)})
+# from level 8 only the second question is asked, with more kinds of unit at each level, and the other question is the search (engine.cover_question)
+LEVELS.update({8: dict(LEVELS[7], kinds=18), 9: dict(LEVELS[7], kinds=22), 10: dict(LEVELS[7], kinds=26)})
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Whatever scheme is offered, the paying party can also fund the support measures below, which change nothing stated above. Each adds to what "
         "the parties it names come away with, and the arrangement lasts only if every party gains what it has said it needs.")

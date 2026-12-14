@@ -30,10 +30,10 @@ LEVELS = {
     5: dict(states=9, k=5, rounds=2, groups=4, switches=2),
     6: dict(states=16, k=7, rounds=2, groups=6, switches=2),
     7: dict(states=24, k=8, rounds=3, groups=5, switches=3),
-    # from level 8 only the second question is asked, and the other question is the search (engine.cover_question)
-    8: dict(states=12, k=5, rounds=2, groups=5, switches=2),
-    9: dict(states=16, k=6, rounds=2, groups=6, switches=2),
-    10: dict(states=20, k=7, rounds=2, groups=8, switches=2),
+    # from level 8 only the second question is asked, with more states and groups at each level, and the other question is the search (engine.cover_question)
+    8: dict(states=30, k=8, rounds=3, groups=6, switches=3),
+    9: dict(states=36, k=8, rounds=3, groups=8, switches=3),
+    10: dict(states=44, k=8, rounds=3, groups=10, switches=3),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("While it weighs its options, {polity} can also fund the preparations below, which change nothing stated above. Each adds to what the parties "

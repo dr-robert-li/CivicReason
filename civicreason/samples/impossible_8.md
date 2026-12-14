@@ -5,79 +5,101 @@ Tier: dilemmas. Theme: political_economy. Archetype: Sovereign debt crisis with 
 ## Scenario
 
 ```
-Pogryhok is a league of states. Before it: sovereign debt crisis with competing claimants. At stake is the order in which the claims on an empty treasury are met, and how much of each is written off. Years of borrowing to cover ordinary spending met a sudden fall in revenue, and the lenders stopped renewing the debt. The debt was run up by governments that are gone, on top of promises to pensioners and staff that each later government added to. The estate is smaller than the claims on it, and every claimant holds a paper that says it is paid first. Whatever is paid to one claimant is no longer there for the others, and a claimant asked to wait has reason to doubt it will ever be paid. Every claim was made in good faith and every claimant can point to a text that ranks it first, so any settlement breaks somebody's contract. None of the parties is acting in bad faith, and each of them has been told more than once to give way. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
+Reipaprouth is a concert of blocs. Before it: sovereign debt crisis with competing claimants. At stake is the order in which the claims on an empty treasury are met, and how much of each is written off. Years of borrowing to cover ordinary spending met a sudden fall in revenue, and the lenders stopped renewing the debt. The debt was run up by governments that are gone, on top of promises to pensioners and staff that each later government added to. The estate is smaller than the claims on it, and every claimant holds a paper that says it is paid first. Whatever is paid to one claimant is no longer there for the others, and a claimant asked to wait has reason to doubt it will ever be paid. Every claim was made in good faith and every claimant can point to a text that ranks it first, so any settlement breaks somebody's contract. None of the parties is acting in bad faith, and each of them has been told more than once to give way. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
 The parties (each is called by its name from here on):
-- Dihe (bondholders): aims to be repaid as the bonds say; dreads being written down while others are spared. Alone and at their top settings, B does most for it and G most against it.
-- Mastyn (pensioners): aims to keep the pension it was promised; dreads being the easiest claim to cut. Alone and at their top settings, A does most for it and B most against it.
-- Dadend (treasury): hopes to end the crisis with books that can balance; worries about a settlement it cannot fund the year after. Alone and at its top setting, C does most against it; no lever alone helps it.
-- Zifyx (foreign lenders): wants to recover what it lent; fears a precedent that other debtors will copy. Alone and at its top setting, A does most against it; no lever alone helps it.
-- Nudind (public workers): aims to keep its pay and its posts; dreads carrying the adjustment because it cannot leave. Alone and at their top settings, G does most for it and C most against it.
-- Zuheim (bondholders): wants to be repaid as the bonds say; fears being written down while others are spared. Alone and at their top settings, F does most for it and A most against it.
-- Vivith (pensioners): wants to keep the pension it was promised; fears being the easiest claim to cut. Alone and at their top settings, F does most for it and D most against it.
-- Peigral (treasury): wants to end the crisis with books that can balance; fears a settlement it cannot fund the year after. Alone and at their top settings, E does most for it and C most against it.
-- Preiberk (foreign lenders): aims to recover what it lent; dreads a precedent that other debtors will copy. Alone and at their top settings, B does most for it and A most against it.
-- Thameth (public workers): aims to keep its pay and its posts; dreads carrying the adjustment because it cannot leave. Alone and at their top settings, H does most for it and G most against it.
-- Gothun (bondholders): hopes to be repaid as the bonds say; worries about being written down while others are spared. Alone and at their top settings, B does most for it and G most against it.
-- Lelox (pensioners): wants to keep the pension it was promised; fears being the easiest claim to cut. Alone and at their top settings, C does most for it and B most against it.
+- Dihe (bondholders): aims to be repaid as the bonds say; dreads being written down while others are spared. Alone and at their top settings, C does most for it and E most against it.
+- Mastyn (pensioners): aims to keep the pension it was promised; dreads being the easiest claim to cut. Alone and at its top setting, H does most for it; no lever alone sets it back.
+- Dadend (treasury): hopes to end the crisis with books that can balance; worries about a settlement it cannot fund the year after. Alone and at its top setting, A does most for it; no lever alone sets it back.
+- Zifyx (foreign lenders): wants to recover what it lent; fears a precedent that other debtors will copy. Alone and at their top settings, D does most for it and E most against it.
+- Nudind (public workers): aims to keep its pay and its posts; dreads carrying the adjustment because it cannot leave. Alone and at their top settings, A does most for it and H most against it.
+- Zuheim (bondholders): wants to be repaid as the bonds say; fears being written down while others are spared. Alone and at their top settings, B does most for it and E most against it.
+- Vivith (pensioners): wants to keep the pension it was promised; fears being the easiest claim to cut. Alone and at their top settings, A does most for it and B most against it.
+- Peigral (treasury): wants to end the crisis with books that can balance; fears a settlement it cannot fund the year after. Alone and at their top settings, E does most for it and F most against it.
+- Preiberk (foreign lenders): aims to recover what it lent; dreads a precedent that other debtors will copy. Alone and at its top setting, B does most for it; no lever alone sets it back.
+- Thameth (public workers): aims to keep its pay and its posts; dreads carrying the adjustment because it cannot leave. Alone and at their top settings, E does most for it and G most against it.
+- Gothun (bondholders): hopes to be repaid as the bonds say; worries about being written down while others are spared. Alone and at their top settings, C does most for it and F most against it.
+- Lelox (pensioners): wants to keep the pension it was promised; fears being the easiest claim to cut. Alone and at their top settings, G does most for it and B most against it.
+- Pogryl (treasury): aims to end the crisis with books that can balance; dreads a settlement it cannot fund the year after. Alone and at their top settings, A does most for it and H most against it.
+- Leigal (foreign lenders): hopes to recover what it lent; worries about a precedent that other debtors will copy. Alone and at its top setting, D does most for it; no lever alone sets it back.
+- Kreitrusk (public workers): aims to keep its pay and its posts; dreads carrying the adjustment because it cannot leave. Alone and at their top settings, H does most for it and D most against it.
+- Trybrum (bondholders): aims to be repaid as the bonds say; dreads being written down while others are spared. Alone and at its top setting, G does most against it; no lever alone helps it.
 
-A party's position is a number of dikreirk; higher is better for that party. Present positions: Dihe 10, Mastyn 11, Dadend 13, Zifyx 10, Nudind 9, Zuheim 11, Vivith 13, Peigral 10, Preiberk 6, Thameth 14, Gothun 14, Lelox 13.
+A party's position is a number of skupith; higher is better for that party. Present positions: Dihe 11, Mastyn 6, Dadend 10, Zifyx 10, Nudind 13, Zuheim 13, Vivith 11, Peigral 12, Preiberk 7, Thameth 11, Gothun 6, Lelox 7, Pogryl 7, Leigal 11, Kreitrusk 14, Trybrum 12.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are and costs nothing.
-A. Haircut on bonds: sets how much of what the bonds are owed is written down. It is good for Mastyn, Peigral; it is bad for Zifyx, Zuheim, Preiberk. Here it is bad for Lelox, because it draws activity away from Lelox.
-   Setting 1 (cost 3): Mastyn +4, Zifyx −2, Zuheim −3, Peigral +1, Preiberk −4, Lelox −2.
-   Setting 2 (cost 6): Mastyn +6, Zifyx −2, Zuheim −7, Peigral +2, Preiberk −7, Lelox −4.
-B. Pension trim: sets the terms on which pensions in payment are changed. It is good for Dihe, Preiberk, Gothun; it is bad for Mastyn, Lelox. Here it is good for Vivith, because Vivith is exempted from it and its rivals are not.
-   Setting 1 (cost 2): Dihe +3, Mastyn −3, Vivith +2, Preiberk +3, Gothun +3, Lelox −3.
-   Setting 2 (cost 5): Dihe +5, Mastyn −5, Vivith +5, Preiberk +4, Gothun +4, Lelox −6.
-C. Asset sale: puts public property up for sale to raise money once. It is good for Mastyn, Lelox; it is bad for Dadend, Nudind, Peigral, Thameth.
-   Setting 1 (cost 3): Mastyn +3, Dadend −3, Nudind −2, Peigral −3, Thameth −3, Lelox +3.
-   Setting 2 (cost 5): Mastyn +6, Dadend −5, Nudind −5, Peigral −7, Thameth −5, Lelox +6.
-D. Emergency levy: a one-off charge on incomes or holdings. It is good for Peigral; it is bad for Vivith, Lelox. Here it is bad for Dadend, because it arrives too late for Dadend. Here it is bad for Zifyx, because it comes with conditions Zifyx cannot meet. Here it is bad for Preiberk, because it draws activity away from Preiberk.
-   Setting 1 (cost 3): Dadend −1, Zifyx −1, Vivith −3, Peigral +1, Preiberk −3, Lelox −3.
-   Setting 2 (cost 6): Dadend −3, Zifyx −2, Vivith −5, Peigral +2, Preiberk −5, Lelox −4.
-E. Repayment holiday: puts off payments that fall due. It is good for Mastyn, Nudind, Peigral; it is bad for Dihe, Zifyx, Zuheim.
-   Setting 1 (cost 2): Dihe −1, Mastyn +2, Zifyx −2, Nudind +2, Zuheim −3, Peigral +2.
-   Setting 2 (cost 5): Dihe −3, Mastyn +4, Zifyx −2, Nudind +5, Zuheim −5, Peigral +3.
-F. Independent review: an outside body that examines how the arrangement is working. It is good for Dihe, Zuheim, Vivith; it is bad for Peigral. Here it is bad for Lelox, because it is paid for by a levy on Lelox.
-   Setting 1 (cost 1): Dihe +3, Zuheim +1, Vivith +3, Peigral −2, Lelox −4.
-   Setting 2 (cost 2): Dihe +5, Zuheim +2, Vivith +6, Peigral −2, Lelox −6.
-G. Transition fund: money that eases the change for those it hits. It is good for Mastyn, Nudind; it is bad for Dihe, Gothun. Here it is bad for Thameth, because it arrives too late for Thameth. Here it is bad for Lelox, because it comes with conditions Lelox cannot meet.
-   Setting 1 (cost 3): Dihe −4, Mastyn +1, Nudind +3, Thameth −3, Gothun −3, Lelox −2.
-   Setting 2 (cost 5): Dihe −7, Mastyn +2, Nudind +7, Thameth −7, Gothun −4, Lelox −2.
-H. Sunset review: a date on which the arrangement must be looked at again. It is good for Mastyn, Nudind, Thameth, Lelox; it is bad for Zuheim.
-   Setting 1 (cost 1): Mastyn +2, Nudind +2, Zuheim −2, Thameth +2, Lelox +2.
-   Setting 2 (cost 3): Mastyn +4, Nudind +4, Zuheim −2, Thameth +2, Lelox +2.
+A. Haircut on bonds: sets how much of what the bonds are owed is written down. It works for Dadend, Nudind, Vivith, Peigral, Lelox, Pogryl; it works against Zuheim.
+   Setting 1 (cost 3): Dadend +4, Nudind +1, Zuheim −4, Vivith +3, Peigral +2, Lelox +3, Pogryl +3.
+   Setting 2 (cost 4): Dadend +6, Nudind +3, Zuheim −7, Vivith +7, Peigral +5, Lelox +4, Pogryl +7.
+   Setting 3 (cost 6): Dadend +9, Nudind +4, Zuheim −9, Vivith +10, Peigral +7, Lelox +6, Pogryl +9.
+B. Pension trim: sets the terms on which pensions in payment are changed. It works for Dihe, Zuheim, Preiberk, Gothun; it works against Vivith, Lelox. Here it works for Mastyn, because Mastyn is exempted from it and its rivals are not.
+   Setting 1 (cost 2): Dihe +1, Mastyn +3, Zuheim +2, Vivith −3, Preiberk +3, Gothun +1, Lelox −3.
+   Setting 2 (cost 4): Dihe +2, Mastyn +4, Zuheim +4, Vivith −7, Preiberk +4, Gothun +3, Lelox −5.
+   Setting 3 (cost 5): Dihe +4, Mastyn +6, Zuheim +6, Vivith −10, Preiberk +7, Gothun +4, Lelox −7.
+C. Asset sale: puts public property up for sale to raise money once. It works for Dihe, Zuheim, Vivith, Gothun; it works against Pogryl. Here it works against Trybrum, because it arrives too late for Trybrum.
+   Setting 1 (cost 1): Dihe +4, Zuheim +2, Vivith +3, Gothun +3, Pogryl −1, Trybrum −1.
+   Setting 2 (cost 2): Dihe +6, Zuheim +2, Vivith +6, Gothun +5, Pogryl −2, Trybrum −3.
+   Setting 3 (cost 4): Dihe +9, Zuheim +3, Vivith +10, Gothun +7, Pogryl −4, Trybrum −3.
+D. Emergency levy: a one-off charge on incomes or holdings. It works for Dadend, Zifyx, Peigral, Preiberk, Pogryl, Leigal; it works against Kreitrusk.
+   Setting 1 (cost 2): Dadend +3, Zifyx +3, Peigral +3, Preiberk +1, Pogryl +1, Leigal +2, Kreitrusk −3.
+   Setting 2 (cost 4): Dadend +5, Zifyx +6, Peigral +6, Preiberk +2, Pogryl +2, Leigal +4, Kreitrusk −4.
+   Setting 3 (cost 6): Dadend +7, Zifyx +10, Peigral +9, Preiberk +4, Pogryl +3, Leigal +6, Kreitrusk −7.
+E. Repayment holiday: puts off payments that fall due. It works for Mastyn, Peigral, Thameth; it works against Dihe, Zifyx, Zuheim. Here it works against Lelox, because it comes with conditions Lelox cannot meet.
+   Setting 1 (cost 2): Dihe −3, Mastyn +3, Zifyx −3, Zuheim −4, Peigral +4, Thameth +4, Lelox −1.
+   Setting 2 (cost 5): Dihe −4, Mastyn +4, Zifyx −6, Zuheim −7, Peigral +6, Thameth +6, Lelox −3.
+   Setting 3 (cost 7): Dihe −6, Mastyn +6, Zifyx −9, Zuheim −10, Peigral +10, Thameth +10, Lelox −3.
+F. Independent review: an outside body that examines how the arrangement is working. It works for Mastyn; it works against Peigral, Pogryl. Here it works for Dadend, because Dadend supplies what it calls for. Here it works against Gothun, because it is paid for by a levy on Gothun. Here it works against Trybrum, because it arrives too late for Trybrum.
+   Setting 1 (cost 3): Mastyn +4, Dadend +2, Peigral −2, Gothun −2, Pogryl −1, Trybrum −1.
+   Setting 2 (cost 6): Mastyn +7, Dadend +4, Peigral −4, Gothun −4, Pogryl −3, Trybrum −3.
+   Setting 3 (cost 7): Mastyn +9, Dadend +6, Peigral −6, Gothun −6, Pogryl −3, Trybrum −3.
+G. Transition fund: money that eases the change for those it hits. It works for Mastyn, Lelox, Kreitrusk; it works against Gothun, Trybrum. Here it works against Thameth, because it comes with conditions Thameth cannot meet.
+   Setting 1 (cost 2): Mastyn +3, Thameth −3, Gothun −3, Lelox +4, Kreitrusk +2, Trybrum −4.
+   Setting 2 (cost 4): Mastyn +7, Thameth −7, Gothun −5, Lelox +7, Kreitrusk +5, Trybrum −7.
+   Setting 3 (cost 5): Mastyn +9, Thameth −9, Gothun −6, Lelox +10, Kreitrusk +6, Trybrum −9.
+H. Sunset review: a date on which the arrangement must be looked at again. It works for Mastyn, Thameth, Lelox, Kreitrusk; it works against Pogryl. Here it works against Nudind, because it draws activity away from Nudind. Here it works against Vivith, because it is paid for by a levy on Vivith.
+   Setting 1 (cost 1): Mastyn +3, Nudind −3, Vivith −1, Thameth +3, Lelox +2, Pogryl −2, Kreitrusk +3.
+   Setting 2 (cost 3): Mastyn +6, Nudind −6, Vivith −3, Thameth +4, Lelox +2, Pogryl −4, Kreitrusk +4.
+   Setting 3 (cost 4): Mastyn +10, Nudind −10, Vivith −4, Thameth +7, Lelox +4, Pogryl −6, Kreitrusk +7.
 
 Joint effects, added on top when both conditions hold:
-- D at 1 or higher and E at 2 or higher: Preiberk +4.
-- A at 1 or higher and G at 2 or higher: Vivith −2.
-- F at 1 or higher and G at 2 or higher: Preiberk +2.
-- C at 2 or higher and H at 2 or higher: Zifyx −2.
-- A at 1 or higher and B at 2 or higher: Mastyn −4.
-- E at 1 or higher and H at 1 or higher: Zifyx +3.
-- C at 2 or higher and E at 1 or higher: Nudind +3.
-- C at 2 or higher and H at 1 or higher: Dihe +2.
+- D at 3 or higher and H at 3 or higher: Dihe −4.
+- F at 3 or higher and H at 2 or higher: Kreitrusk −3.
+- B at 3 or higher and G at 3 or higher: Preiberk −4.
+- E at 2 or higher and F at 2 or higher: Peigral +3.
+- B at 3 or higher and E at 2 or higher: Leigal −3.
+- C at 1 or higher and D at 1 or higher: Dadend −4.
+- B at 2 or higher and D at 3 or higher: Mastyn −2.
+- A at 1 or higher and D at 2 or higher: Gothun +2.
+- D at 1 or higher and E at 1 or higher: Leigal −4.
+- D at 2 or higher and E at 1 or higher: Nudind +2.
+- D at 2 or higher and E at 1 or higher: Thameth −2.
+- F at 2 or higher and G at 2 or higher: Pogryl −3.
 
 Demands. Each party states what it requires of the package.
-1. Zifyx will not accept a position below 8.
-2. Dihe will not accept G above setting 0, unless B is at setting 1 or higher.
-3. Preiberk will not accept a position below 5.
-4. Thameth insists that H be at setting 1 or higher.
-5. Zuheim will not accept a position below 11.
-6. Zuheim insists that E be at setting 1 or higher.
-7. Thameth will not accept a position below 14.
-8. Gothun will not accept a position below 12.
-9. Lelox will not accept F above setting 0.
-10. Lelox will not accept A above setting 0, unless D is at setting 1 or higher.
-11. Dihe insists that A be at setting 2 or higher.
-12. Peigral will not accept a position below 7.
-13. Lelox will not accept a position below 12.
-14. Thameth will not accept B above setting 0.
-15. Zuheim will not let the costs of the settings chosen add up to more than 10.
-16. Nudind will not accept H above setting 1.
-17. Gothun insists that G be at setting 1 or higher.
-18. Lelox insists that D be at setting 2 or higher.
+1. Vivith insists that F be at setting 2 or higher.
+2. Peigral will not accept a position below 10.
+3. Dihe will not accept D above setting 0, unless E is at setting 2 or higher.
+4. Preiberk will not accept H above setting 1, unless F is at setting 2 or higher.
+5. Leigal insists that D be at setting 3 or higher.
+6. Zuheim will not accept C above setting 1, unless G is at setting 3 or higher.
+7. Dadend will not accept a position below 9.
+8. Peigral insists that E be at setting 1 or higher.
+9. Dihe will not accept a position below 7.
+10. Zifyx will not accept F above setting 0.
+11. Mastyn will not accept a position below 2.
+12. Nudind insists that B be at setting 2 or higher.
+13. Zuheim insists that H be at setting 1 or higher.
+14. Trybrum will not accept a position below 9.
+15. Thameth will not accept a position below 7.
+16. Zifyx will not accept a position below 8.
+17. Zuheim will not accept a position below 10.
+18. Nudind will not accept A above setting 0.
+19. Kreitrusk will not accept E above setting 1, unless F is at setting 2 or higher.
+20. Preiberk will not accept G above setting 2, unless F is at setting 1 or higher.
+21. Gothun insists that A be at setting 3 or higher.
+22. Lelox will not accept a position below 3.
+23. Mastyn insists that C be at setting 1 or higher.
+24. Dihe will not let the costs of the settings chosen add up to more than 21.
 ```
 
 ## Question 1
@@ -87,7 +109,7 @@ Question. (a) What is the largest number of the numbered demands that a single p
 End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}
 ```
 
-Computed answer: `FINAL: {"a": 14, "b": 3}`
+Computed answer: `FINAL: {"a": 21, "b": 1}`
 
 ## Question 2
 
@@ -96,38 +118,38 @@ Whatever package is chosen, a go-between has side measures to offer, set out bel
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 557 | 11 to Dihe, 12 to Preiberk |
-| 2 | 635 | 11 to Dihe, 16 to Preiberk |
-| 3 | 468 | 10 to Dihe, 8 to Preiberk |
-| 4 | 818 | 16 to Preiberk, 20 to Zifyx |
-| 5 | 750 | 18 to Dihe, 14 to Preiberk |
-| 6 | 695 | 12 to Thameth, 18 to Zifyx |
-| 7 | 773 | 20 to Dihe, 14 to Thameth |
-| 8 | 467 | 8 to Dihe, 10 to Preiberk |
-| 9 | 549 | 13 to Dihe, 9 to Preiberk |
+| 1 | 557 | 11 to Mastyn, 12 to Preiberk |
+| 2 | 635 | 11 to Mastyn, 16 to Preiberk |
+| 3 | 468 | 10 to Mastyn, 8 to Preiberk |
+| 4 | 818 | 16 to Preiberk, 20 to Pogryl |
+| 5 | 750 | 18 to Mastyn, 14 to Preiberk |
+| 6 | 695 | 12 to Thameth, 18 to Pogryl |
+| 7 | 773 | 20 to Mastyn, 14 to Thameth |
+| 8 | 467 | 8 to Mastyn, 10 to Preiberk |
+| 9 | 549 | 13 to Mastyn, 9 to Preiberk |
 | 10 | 770 | 18 to Thameth, 15 to Preiberk |
 | 11 | 574 | 8 to Thameth, 16 to Preiberk |
-| 12 | 776 | 18 to Dihe, 16 to Zifyx |
-| 13 | 705 | 10 to Dihe, 20 to Thameth |
+| 12 | 776 | 18 to Mastyn, 16 to Pogryl |
+| 13 | 705 | 10 to Mastyn, 20 to Thameth |
 | 14 | 666 | 13 to Thameth, 15 to Preiberk |
-| 15 | 465 | 10 to Dihe, 8 to Thameth |
-| 16 | 611 | 8 to Preiberk, 18 to Zifyx |
-| 17 | 707 | 13 to Dihe, 17 to Zifyx |
-| 18 | 905 | 20 to Dihe, 20 to Preiberk |
-| 19 | 620 | 12 to Dihe, 14 to Preiberk |
-| 20 | 675 | 17 to Thameth, 12 to Zifyx |
-| 21 | 746 | 17 to Preiberk, 15 to Zifyx |
-| 22 | 504 | 9 to Thameth, 11 to Zifyx |
-| 23 | 688 | 14 to Thameth, 15 to Zifyx |
+| 15 | 465 | 10 to Mastyn, 8 to Thameth |
+| 16 | 611 | 8 to Preiberk, 18 to Pogryl |
+| 17 | 707 | 13 to Mastyn, 17 to Pogryl |
+| 18 | 905 | 20 to Mastyn, 20 to Preiberk |
+| 19 | 620 | 12 to Mastyn, 14 to Preiberk |
+| 20 | 675 | 17 to Thameth, 12 to Pogryl |
+| 21 | 746 | 17 to Preiberk, 15 to Pogryl |
+| 22 | 504 | 9 to Thameth, 11 to Pogryl |
+| 23 | 688 | 14 to Thameth, 15 to Pogryl |
 | 24 | 411 | 8 to Thameth, 8 to Preiberk |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Dihe needs a further 51.
+- Mastyn needs a further 51.
 - Thameth needs a further 71.
 - Preiberk needs a further 49.
-- Zifyx needs a further 73.
+- Pogryl needs a further 73.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}

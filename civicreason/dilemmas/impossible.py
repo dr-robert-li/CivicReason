@@ -29,9 +29,10 @@ LEVELS = {
     7: dict(n=16, k=8, demands=18, touch=6, links=12, unless=True, core=4, ease=4, settings=3, possible=0.2),
     # from level 8 no package meets every demand and only the second question is asked (`count`): the conflicting sets of
     # so many demands are not worked out. The other question is the search (engine.cover_question).
-    8: dict(n=12, k=8, demands=18, touch=5, links=8, unless=True, ease=3, count=True),
-    9: dict(n=14, k=8, demands=24, touch=5, links=10, unless=True, ease=3, count=True),
-    10: dict(n=18, k=8, demands=32, touch=6, links=12, unless=True, ease=4, count=True),
+    # Parties, settings of a lever, parties touched and joint effects are those of level 7 or more; the demands grow at each level.
+    8: dict(n=16, k=8, demands=24, touch=6, links=12, unless=True, ease=4, settings=3, count=True),
+    9: dict(n=16, k=8, demands=28, touch=6, links=12, unless=True, ease=3, settings=3, count=True),
+    10: dict(n=18, k=8, demands=32, touch=6, links=12, unless=True, ease=2, settings=4, count=True),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Whatever package is chosen, a go-between has side measures to offer, set out below; they touch no lever and no demand. Each adds to what the "

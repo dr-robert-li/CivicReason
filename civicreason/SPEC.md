@@ -268,9 +268,8 @@ parties gets, and each party needs a stated total; there are 4, 6 and 8 parties.
 set of measures that gives every party at least what it needs, and the cost of that set. The menu is a table of
 figures of its own and uses none of the figures of the scenario. The question type supplies the sentence that
 leads into it, which says who can take the measures and why every party must gain, and the parties' names.
-Where a scenario has fewer parties than the menu has (`timing` and `incentives` have two; `overtime` has five
-and six at levels 9 and 10), the question names further parties and says that they have no part in the
-scenario. In a mirrored pair both copies get the same menu.
+Where a scenario has fewer parties than the menu has (`timing` and `incentives` have two), the question names
+further parties and says that they have no part in the scenario. In a mirrored pair both copies get the same menu.
 
 - Item score: 1 for exactly the cheapest set, in any order, and 0 for anything else. A set that meets every need
   at a higher cost scores 0, however small the difference. The cost the model states is recorded and does not
@@ -289,6 +288,35 @@ scenario. In a mirrored pair both copies get the same menu.
   scenario and its first question are the same whatever the menu generator turns down.
 - The sizes and every other number of the generator are in `PARAMS` of `dilemmas/cover.py`. They are starting
   values. The pilot sets them, and until it has run no level of this question is calibrated.
+
+The question of the type at levels 8 to 10. The first question of a scenario does not stay at the size of
+level 7: it grows at each of the three levels. What is not named below is as at level 7.
+
+- `tradeoff`: 7, 8 and 9 floors, 7, 8 and 9 vetoes, 7, 8 and 9 caps, and 28, 32 and 36 joint effects. Levels 9 and
+  10 have 18 and 20 parties, 8 and 9 of them touched by a lever. Level 10 has five settings to a lever.
+- `knot`: every route that works moves at least 3, 4 and 4 levers. At levels 9 and 10 no purse holds more than 1,
+  and at level 10, 15 parties hold a veto.
+- `impossible`: 24, 28 and 32 demands; the demands about positions are set lower by 4, 3 and 2. Level 10 has 18
+  parties and four settings to a lever.
+- `principles`: 26, 28 and 30 parties, 32, 36 and 40 plans, 50, 56 and 62 joint effects, and 4, 6 and 9 settings
+  to a lever.
+- `overtime`: 80, 100 and 120 rounds. Levels 9 and 10 have 12 and 14 parties. The shape "fixes that fail" is not
+  drawn at these levels: its course is linear and can be written down without following it.
+- `robust`: 243 states of the world, 18, 22 and 26 plans of up to 6, 7 and 8 measures, and 22, 26 and 28 joint
+  effects, of which 16, 22 and 28 depend on two reactions at once.
+- `play`: 16, 20 and 26 spills and 12, 14 and 18 pairs.
+- `stability`: 60, 72 and 78 listed groups, 26, 32 and 35 of them with an outside figure that depends on a lever.
+- `credibility`: 20, 26 and 32 joint effects and 8, 9 and 10 devices. At level 10 six parties set the levers.
+- `agenda`: 31, 37 and 45 blocs.
+- `incentives`: 18, 22 and 26 kinds of unit.
+- `timing`: 30, 36 and 44 states of the world, in 6, 8 and 10 groups after the first round of news.
+- `delay`: 480, 700 and 900 rounds. Levels 9 and 10 have 14 and 15 sides.
+
+The steps were sized from measures taken on the generator's side: how much there is to work through (rounds,
+terms, contests, outcomes), how often a short cut gives the right answer, the size of the prompt and the time a
+scenario takes to make. No model has been run on these rows yet, so it is not known how much harder each step is
+for a model. A test holds the ladder in place: from level 7 to 8, 8 to 9 and 9 to 10 no size goes down and at
+least one goes up.
 
 Baselines: `python -m civicreason.score --baselines` prints, for every question type and level, what three ways
 of answering without reasoning score. `do_nothing` answers in the right form with zeros, nobody and nothing.
