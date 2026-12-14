@@ -76,24 +76,30 @@ Joint effects, added on top when both conditions hold:
 - F at 2 or higher and G at 2 or higher: Pogryl −3.
 
 Demands. Each party states what it requires of the package.
-1. Trybrum will not accept a position below 9.
-2. Preiberk will not accept A above setting 1, unless G is at setting 2 or higher.
-3. Pogryl will not accept a position below 4.
-4. Zuheim will not accept a position below 11.
-5. Mastyn insists that C be at setting 3 or higher.
-6. Peigral will not accept a position below 11.
-7. Dihe insists that E be at setting 3 or higher.
-8. Pogryl will not accept D above setting 2.
-9. Mastyn will not let the costs of the settings chosen add up to more than 16.
-10. Peigral insists that G be at setting 1 or higher.
-11. Zifyx will not accept G above setting 1.
-12. Thameth will not accept a position below 10.
-13. Lelox will not accept a position below 7.
-14. Leigal insists that A be at setting 1 or higher.
-15. Pogryl insists that H be at setting 2 or higher.
-16. Nudind will not accept C above setting 0.
-17. Dihe will not accept H above setting 0, unless D is at setting 2 or higher.
-18. Vivith will not accept a position below 11.
+1. Vivith insists that F be at setting 2 or higher.
+2. Peigral will not accept a position below 10.
+3. Dihe will not accept D above setting 0, unless E is at setting 2 or higher.
+4. Preiberk will not accept H above setting 1, unless F is at setting 2 or higher.
+5. Leigal insists that D be at setting 3 or higher.
+6. Zuheim will not accept C above setting 1, unless G is at setting 3 or higher.
+7. Dadend will not accept a position below 9.
+8. Peigral insists that E be at setting 1 or higher.
+9. Dihe will not accept a position below 7.
+10. Zifyx will not accept F above setting 0.
+11. Mastyn will not accept a position below 2.
+12. Nudind insists that B be at setting 2 or higher.
+13. Zuheim insists that H be at setting 1 or higher.
+14. Trybrum will not accept a position below 9.
+15. Thameth will not accept a position below 7.
+16. Zifyx will not accept a position below 8.
+17. Zuheim will not accept a position below 10.
+18. Nudind will not accept A above setting 0.
+19. Kreitrusk will not accept E above setting 1, unless F is at setting 2 or higher.
+20. Preiberk will not accept G above setting 2, unless F is at setting 1 or higher.
+21. Gothun insists that A be at setting 3 or higher.
+22. Lelox will not accept a position below 3.
+23. Mastyn insists that C be at setting 1 or higher.
+24. Dihe will not let the costs of the settings chosen add up to more than 21.
 ```
 
 ## Question 1
@@ -103,7 +109,7 @@ Question. (a) What is the largest number of the numbered demands that a single p
 End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}
 ```
 
-Computed answer: `FINAL: {"a": 15, "b": 3}`
+Computed answer: `FINAL: {"a": 21, "b": 1}`
 
 ## Question 2
 

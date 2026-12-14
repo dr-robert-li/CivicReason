@@ -5,41 +5,47 @@ Tier: dilemmas. Theme: rules. Archetype: Independent experts or elected control.
 ## Scenario
 
 ```
-Skaraedros is a harbour town. Before it: independent experts or elected control. What is at stake is which decisions are taken by an independent board of experts and which by elected ministers. After a period in which ministers bent decisions to the electoral calendar, a board was set up at arm's length and given a mandate. The board has now taken a decision that is correct by its mandate and deeply unpopular, and ministers want the power back. Insulation makes promises believable and takes decisions away from voters. A power to override that is used whenever a decision is unpopular leaves no independence worth the name. The board's promises are believed because it cannot be overruled, which also means that the voters cannot change what it does. None of the parties is acting in bad faith, and each of them has been told more than once to give way. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
+Pyvotind is a free city. Before it: independent experts or elected control. What is at stake is which decisions are taken by an independent board of experts and which by elected ministers. After a period in which ministers bent decisions to the electoral calendar, a board was set up at arm's length and given a mandate. The board has now taken a decision that is correct by its mandate and deeply unpopular, and ministers want the power back. Insulation makes promises believable and takes decisions away from voters. A power to override that is used whenever a decision is unpopular leaves no independence worth the name. The board's promises are believed because it cannot be overruled, which also means that the voters cannot change what it does. None of the parties is acting in bad faith, and each of them has been told more than once to give way. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
 The parties (each is called by its name from here on):
 - Rokin (elected ministers): aims to answer to voters for results it controls; dreads blame for decisions that it cannot change. A breakdown of the standoff would bring it a loss.
 - Heikruth (independent board): aims to decide on the evidence within its mandate; dreads being overruled when it matters most. A breakdown of the standoff would bring it a loss.
-- Thipoun (voters): hopes to have someone it can vote out when things go badly; worries about rule by people it never chose. A breakdown of the standoff would bring it a gain.
-- Rirae (regulated firms): aims to have rules that do not change with each election; dreads a board captured by its rivals or by fashion. A breakdown of the standoff would bring it a loss.
+- Thipoun (voters): hopes to have someone it can vote out when things go badly; worries about rule by people it never chose. A breakdown of the standoff would bring it a loss.
+- Rirae (regulated firms): aims to have rules that do not change with each election; dreads a board captured by its rivals or by fashion. A breakdown of the standoff would bring it a gain.
 - Zazark (assembly): wants to set the goals and check the results; fears a body that answers to nobody. A breakdown of the standoff would bring it a loss.
 - Pryrus (elected ministers): wants to answer to voters for results it controls; fears blame for decisions that it cannot change. A breakdown of the standoff would bring it a loss.
-- Peikael (independent board): aims to decide on the evidence within its mandate; dreads being overruled when it matters most. A breakdown of the standoff would bring it a gain.
+- Peikael (independent board): aims to decide on the evidence within its mandate; dreads being overruled when it matters most. A breakdown of the standoff would bring it a loss.
 - Goudrein (voters): aims to have someone it can vote out when things go badly; dreads rule by people it never chose. A breakdown of the standoff would bring it a loss.
 - Keiruth (regulated firms): wants to have rules that do not change with each election; fears a board captured by its rivals or by fashion. A breakdown of the standoff would bring it a loss.
-- Thouhand (assembly): wants to set the goals and check the results; fears a body that answers to nobody. A breakdown of the standoff would bring it a loss.
+- Thouhand (assembly): wants to set the goals and check the results; fears a body that answers to nobody. A breakdown of the standoff would bring it a gain.
 - Steigaesk (elected ministers): hopes to answer to voters for results it controls; worries about blame for decisions that it cannot change. A breakdown of the standoff would bring it a loss.
 - Rorerk (independent board): hopes to decide on the evidence within its mandate; worries about being overruled when it matters most. A breakdown of the standoff would bring it a loss.
+- Skaraeth (voters): aims to have someone it can vote out when things go badly; dreads rule by people it never chose. A breakdown of the standoff would bring it a loss.
+- Maetraer (regulated firms): wants to have rules that do not change with each election; fears a board captured by its rivals or by fashion. A breakdown of the standoff would bring it neither a gain nor a loss.
+- Moutran (assembly): aims to set the goals and check the results; dreads a body that answers to nobody. A breakdown of the standoff would bring it a loss.
 
-The sides are in a standoff over mandate (sets the goals that the board must pursue). It runs for at most 360 rounds. The sides take turns to move, in the order Rokin, Heikruth, Thipoun, Rirae, Zazark, Pryrus, Peikael, Goudrein, Keiruth, Thouhand, Steigaesk, Rorerk, and then round again: Rokin moves in rounds 1, 13, 25, 37, 49, 61, 73, 85, 97, 109, 121, 133, 145, 157, 169, 181, 193, 205, 217, 229, 241, 253, 265, 277, 289, 301, 313, 325, 337, 349; Heikruth moves in rounds 2, 14, 26, 38, 50, 62, 74, 86, 98, 110, 122, 134, 146, 158, 170, 182, 194, 206, 218, 230, 242, 254, 266, 278, 290, 302, 314, 326, 338, 350; Thipoun moves in rounds 3, 15, 27, 39, 51, 63, 75, 87, 99, 111, 123, 135, 147, 159, 171, 183, 195, 207, 219, 231, 243, 255, 267, 279, 291, 303, 315, 327, 339, 351; Rirae moves in rounds 4, 16, 28, 40, 52, 64, 76, 88, 100, 112, 124, 136, 148, 160, 172, 184, 196, 208, 220, 232, 244, 256, 268, 280, 292, 304, 316, 328, 340, 352; Zazark moves in rounds 5, 17, 29, 41, 53, 65, 77, 89, 101, 113, 125, 137, 149, 161, 173, 185, 197, 209, 221, 233, 245, 257, 269, 281, 293, 305, 317, 329, 341, 353; Pryrus moves in rounds 6, 18, 30, 42, 54, 66, 78, 90, 102, 114, 126, 138, 150, 162, 174, 186, 198, 210, 222, 234, 246, 258, 270, 282, 294, 306, 318, 330, 342, 354; Peikael moves in rounds 7, 19, 31, 43, 55, 67, 79, 91, 103, 115, 127, 139, 151, 163, 175, 187, 199, 211, 223, 235, 247, 259, 271, 283, 295, 307, 319, 331, 343, 355; Goudrein moves in rounds 8, 20, 32, 44, 56, 68, 80, 92, 104, 116, 128, 140, 152, 164, 176, 188, 200, 212, 224, 236, 248, 260, 272, 284, 296, 308, 320, 332, 344, 356; Keiruth moves in rounds 9, 21, 33, 45, 57, 69, 81, 93, 105, 117, 129, 141, 153, 165, 177, 189, 201, 213, 225, 237, 249, 261, 273, 285, 297, 309, 321, 333, 345, 357; Thouhand moves in rounds 10, 22, 34, 46, 58, 70, 82, 94, 106, 118, 130, 142, 154, 166, 178, 190, 202, 214, 226, 238, 250, 262, 274, 286, 298, 310, 322, 334, 346, 358; Steigaesk moves in rounds 11, 23, 35, 47, 59, 71, 83, 95, 107, 119, 131, 143, 155, 167, 179, 191, 203, 215, 227, 239, 251, 263, 275, 287, 299, 311, 323, 335, 347, 359; Rorerk moves in rounds 12, 24, 36, 48, 60, 72, 84, 96, 108, 120, 132, 144, 156, 168, 180, 192, 204, 216, 228, 240, 252, 264, 276, 288, 300, 312, 324, 336, 348, 360.
+The sides are in a standoff over mandate (sets the goals that the board must pursue). It runs for at most 900 rounds. The sides take turns to move, in the order Rokin, Heikruth, Thipoun, Rirae, Zazark, Pryrus, Peikael, Goudrein, Keiruth, Thouhand, Steigaesk, Rorerk, Skaraeth, Maetraer, Moutran, and then round again: Rokin moves in rounds 1, 16, 31, 46, 61, 76, 91, 106, 121, 136, 151, 166, 181, 196, 211, 226, 241, 256, 271, 286, 301, 316, 331, 346, 361, 376, 391, 406, 421, 436, 451, 466, 481, 496, 511, 526, 541, 556, 571, 586, 601, 616, 631, 646, 661, 676, 691, 706, 721, 736, 751, 766, 781, 796, 811, 826, 841, 856, 871, 886; Heikruth moves in rounds 2, 17, 32, 47, 62, 77, 92, 107, 122, 137, 152, 167, 182, 197, 212, 227, 242, 257, 272, 287, 302, 317, 332, 347, 362, 377, 392, 407, 422, 437, 452, 467, 482, 497, 512, 527, 542, 557, 572, 587, 602, 617, 632, 647, 662, 677, 692, 707, 722, 737, 752, 767, 782, 797, 812, 827, 842, 857, 872, 887; Thipoun moves in rounds 3, 18, 33, 48, 63, 78, 93, 108, 123, 138, 153, 168, 183, 198, 213, 228, 243, 258, 273, 288, 303, 318, 333, 348, 363, 378, 393, 408, 423, 438, 453, 468, 483, 498, 513, 528, 543, 558, 573, 588, 603, 618, 633, 648, 663, 678, 693, 708, 723, 738, 753, 768, 783, 798, 813, 828, 843, 858, 873, 888; Rirae moves in rounds 4, 19, 34, 49, 64, 79, 94, 109, 124, 139, 154, 169, 184, 199, 214, 229, 244, 259, 274, 289, 304, 319, 334, 349, 364, 379, 394, 409, 424, 439, 454, 469, 484, 499, 514, 529, 544, 559, 574, 589, 604, 619, 634, 649, 664, 679, 694, 709, 724, 739, 754, 769, 784, 799, 814, 829, 844, 859, 874, 889; Zazark moves in rounds 5, 20, 35, 50, 65, 80, 95, 110, 125, 140, 155, 170, 185, 200, 215, 230, 245, 260, 275, 290, 305, 320, 335, 350, 365, 380, 395, 410, 425, 440, 455, 470, 485, 500, 515, 530, 545, 560, 575, 590, 605, 620, 635, 650, 665, 680, 695, 710, 725, 740, 755, 770, 785, 800, 815, 830, 845, 860, 875, 890; Pryrus moves in rounds 6, 21, 36, 51, 66, 81, 96, 111, 126, 141, 156, 171, 186, 201, 216, 231, 246, 261, 276, 291, 306, 321, 336, 351, 366, 381, 396, 411, 426, 441, 456, 471, 486, 501, 516, 531, 546, 561, 576, 591, 606, 621, 636, 651, 666, 681, 696, 711, 726, 741, 756, 771, 786, 801, 816, 831, 846, 861, 876, 891; Peikael moves in rounds 7, 22, 37, 52, 67, 82, 97, 112, 127, 142, 157, 172, 187, 202, 217, 232, 247, 262, 277, 292, 307, 322, 337, 352, 367, 382, 397, 412, 427, 442, 457, 472, 487, 502, 517, 532, 547, 562, 577, 592, 607, 622, 637, 652, 667, 682, 697, 712, 727, 742, 757, 772, 787, 802, 817, 832, 847, 862, 877, 892; Goudrein moves in rounds 8, 23, 38, 53, 68, 83, 98, 113, 128, 143, 158, 173, 188, 203, 218, 233, 248, 263, 278, 293, 308, 323, 338, 353, 368, 383, 398, 413, 428, 443, 458, 473, 488, 503, 518, 533, 548, 563, 578, 593, 608, 623, 638, 653, 668, 683, 698, 713, 728, 743, 758, 773, 788, 803, 818, 833, 848, 863, 878, 893; Keiruth moves in rounds 9, 24, 39, 54, 69, 84, 99, 114, 129, 144, 159, 174, 189, 204, 219, 234, 249, 264, 279, 294, 309, 324, 339, 354, 369, 384, 399, 414, 429, 444, 459, 474, 489, 504, 519, 534, 549, 564, 579, 594, 609, 624, 639, 654, 669, 684, 699, 714, 729, 744, 759, 774, 789, 804, 819, 834, 849, 864, 879, 894; Thouhand moves in rounds 10, 25, 40, 55, 70, 85, 100, 115, 130, 145, 160, 175, 190, 205, 220, 235, 250, 265, 280, 295, 310, 325, 340, 355, 370, 385, 400, 415, 430, 445, 460, 475, 490, 505, 520, 535, 550, 565, 580, 595, 610, 625, 640, 655, 670, 685, 700, 715, 730, 745, 760, 775, 790, 805, 820, 835, 850, 865, 880, 895; Steigaesk moves in rounds 11, 26, 41, 56, 71, 86, 101, 116, 131, 146, 161, 176, 191, 206, 221, 236, 251, 266, 281, 296, 311, 326, 341, 356, 371, 386, 401, 416, 431, 446, 461, 476, 491, 506, 521, 536, 551, 566, 581, 596, 611, 626, 641, 656, 671, 686, 701, 716, 731, 746, 761, 776, 791, 806, 821, 836, 851, 866, 881, 896; Rorerk moves in rounds 12, 27, 42, 57, 72, 87, 102, 117, 132, 147, 162, 177, 192, 207, 222, 237, 252, 267, 282, 297, 312, 327, 342, 357, 372, 387, 402, 417, 432, 447, 462, 477, 492, 507, 522, 537, 552, 567, 582, 597, 612, 627, 642, 657, 672, 687, 702, 717, 732, 747, 762, 777, 792, 807, 822, 837, 852, 867, 882, 897; Skaraeth moves in rounds 13, 28, 43, 58, 73, 88, 103, 118, 133, 148, 163, 178, 193, 208, 223, 238, 253, 268, 283, 298, 313, 328, 343, 358, 373, 388, 403, 418, 433, 448, 463, 478, 493, 508, 523, 538, 553, 568, 583, 598, 613, 628, 643, 658, 673, 688, 703, 718, 733, 748, 763, 778, 793, 808, 823, 838, 853, 868, 883, 898; Maetraer moves in rounds 14, 29, 44, 59, 74, 89, 104, 119, 134, 149, 164, 179, 194, 209, 224, 239, 254, 269, 284, 299, 314, 329, 344, 359, 374, 389, 404, 419, 434, 449, 464, 479, 494, 509, 524, 539, 554, 569, 584, 599, 614, 629, 644, 659, 674, 689, 704, 719, 734, 749, 764, 779, 794, 809, 824, 839, 854, 869, 884, 899; Moutran moves in rounds 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345, 360, 375, 390, 405, 420, 435, 450, 465, 480, 495, 510, 525, 540, 555, 570, 585, 600, 615, 630, 645, 660, 675, 690, 705, 720, 735, 750, 765, 780, 795, 810, 825, 840, 855, 870, 885, 900.
 
 In its round, the side to move either concedes or holds.
 Conceding ends the standoff at once. The side that concedes bears its price of conceding, and every other side receives a gain:
-- If Rokin concedes: Rokin bears 14800 (925 if it concedes in round 309 or later); Heikruth gains 9250, Thipoun gains 6475, Rirae gains 5550, Zazark gains 8325, Pryrus gains 9250, Peikael gains 5550, Goudrein gains 3700, Keiruth gains 9250, Thouhand gains 5550, Steigaesk gains 925, Rorerk gains 5550.
-- If Heikruth concedes: Heikruth bears 12950 (1850 if it concedes in round 318 or later); Rokin gains 4625, Thipoun gains 2775, Rirae gains 7400, Zazark gains 3700, Pryrus gains 4625, Peikael gains 6475, Goudrein gains 9250, Keiruth gains 8325, Thouhand gains 3700, Steigaesk gains 7400, Rorerk gains 4625.
-- If Thipoun concedes: Thipoun bears 14800 (2775 if it concedes in round 313 or later); Rokin gains 4625, Heikruth gains 2775, Rirae gains 5550, Zazark gains 2775, Pryrus gains 2775, Peikael gains 1850, Goudrein gains 4625, Keiruth gains 5550, Thouhand gains 8325, Steigaesk gains 925, Rorerk gains 3700.
-- If Rirae concedes: Rirae bears 13875 (925 if it concedes in round 153 or later); Rokin gains 9250, Heikruth gains 4625, Thipoun gains 2775, Zazark gains 3700, Pryrus gains 4625, Peikael gains 2775, Goudrein gains 925, Keiruth gains 4625, Thouhand gains 7400, Steigaesk gains 9250, Rorerk gains 8325.
-- If Zazark concedes: Zazark bears 15725 (1850 if it concedes in round 230 or later); Rokin gains 5550, Heikruth gains 3700, Thipoun gains 6475, Rirae gains 4625, Pryrus gains 8325, Peikael gains 925, Goudrein gains 9250, Keiruth gains 4625, Thouhand gains 7400, Steigaesk gains 8325, Rorerk gains 6475.
-- If Pryrus concedes: Pryrus bears 12025 (925 if it concedes in round 263 or later); Rokin gains 925, Heikruth gains 9250, Thipoun gains 6475, Rirae gains 7400, Zazark gains 1850, Peikael gains 9250, Goudrein gains 1850, Keiruth gains 3700, Thouhand gains 925, Steigaesk gains 925, Rorerk gains 1850.
-- If Peikael concedes: Peikael bears 17575 (2775 if it concedes in round 242 or later); Rokin gains 4625, Heikruth gains 2775, Thipoun gains 2775, Rirae gains 8325, Zazark gains 925, Pryrus gains 9250, Goudrein gains 6475, Keiruth gains 5550, Thouhand gains 5550, Steigaesk gains 1850, Rorerk gains 7400.
-- If Goudrein concedes: Goudrein bears 12025 (925 if it concedes in round 203 or later); Rokin gains 8325, Heikruth gains 4625, Thipoun gains 7400, Rirae gains 4625, Zazark gains 3700, Pryrus gains 4625, Peikael gains 925, Keiruth gains 4625, Thouhand gains 5550, Steigaesk gains 3700, Rorerk gains 5550.
-- If Keiruth concedes: Keiruth bears 11100 (3700 if it concedes in round 106 or later); Rokin gains 6475, Heikruth gains 9250, Thipoun gains 7400, Rirae gains 2775, Zazark gains 8325, Pryrus gains 5550, Peikael gains 7400, Goudrein gains 6475, Thouhand gains 6475, Steigaesk gains 9250, Rorerk gains 4625.
-- If Thouhand concedes: Thouhand bears 5550; Rokin gains 3700, Heikruth gains 4625, Thipoun gains 4625, Rirae gains 5550, Zazark gains 8325, Pryrus gains 3700, Peikael gains 925, Goudrein gains 925, Keiruth gains 6475, Steigaesk gains 9250, Rorerk gains 8325.
-- If Steigaesk concedes: Steigaesk bears 14800 (1850 if it concedes in round 355 or later); Rokin gains 6475, Heikruth gains 1850, Thipoun gains 925, Rirae gains 925, Zazark gains 925, Pryrus gains 4625, Peikael gains 925, Goudrein gains 1850, Keiruth gains 6475, Thouhand gains 6475, Rorerk gains 7400.
-- If Rorerk concedes: Rorerk bears 11100 (925 if it concedes in round 175 or later); Rokin gains 9250, Heikruth gains 1850, Thipoun gains 2775, Rirae gains 1850, Zazark gains 5550, Pryrus gains 4625, Peikael gains 925, Goudrein gains 9250, Keiruth gains 3700, Thouhand gains 3700, Steigaesk gains 4625.
-Holding means the round is lost, and every side pays its cost of delay for that round. In round 1 these are: Rokin 3, Heikruth 2, Thipoun 1, Rirae 3, Zazark 3, Pryrus 2, Peikael 3, Goudrein 3, Keiruth 2, Thouhand 2, Steigaesk 2, Rorerk 3.
-Each later round costs a side more than the round before it, by: Rokin 0, Heikruth 1, Thipoun 1, Rirae 1, Zazark 1, Pryrus 1, Peikael 1, Goudrein 1, Keiruth 0, Thouhand 1, Steigaesk 1, Rorerk 1.
-If the side to move in round 360 holds as well, the standoff breaks down, and on top of the delay costs paid the sides get: Rokin -3700, Heikruth -7400, Thipoun 1850, Rirae -14800, Zazark -12950, Pryrus -11100, Peikael 1850, Goudrein -925, Keiruth -4625, Thouhand -11100, Steigaesk -12025, Rorerk -3700.
+- If Rokin concedes: Rokin bears 75205 (11570 if it concedes in round 642 or later); Heikruth gains 17355, Thipoun gains 17355, Rirae gains 46280, Zazark gains 23140, Pryrus gains 28925, Peikael gains 40495, Goudrein gains 57850, Keiruth gains 52065, Thouhand gains 23140, Steigaesk gains 46280, Rorerk gains 28925, Skaraeth gains 28925, Maetraer gains 17355, Moutran gains 46280.
+- If Heikruth concedes: Heikruth bears 75205 (5785 if it concedes in round 19 or later); Rokin gains 34710, Thipoun gains 17355, Rirae gains 11570, Zazark gains 28925, Pryrus gains 34710, Peikael gains 52065, Goudrein gains 5785, Keiruth gains 23140, Thouhand gains 57850, Steigaesk gains 28925, Rorerk gains 17355, Skaraeth gains 52065, Maetraer gains 23140, Moutran gains 28925.
+- If Thipoun concedes: Thipoun bears 104130 (17355 if it concedes in round 605 or later); Rokin gains 17355, Heikruth gains 5785, Rirae gains 46280, Zazark gains 57850, Pryrus gains 52065, Peikael gains 34710, Goudrein gains 23140, Keiruth gains 40495, Thouhand gains 28925, Steigaesk gains 17355, Rorerk gains 52065, Skaraeth gains 5785, Maetraer gains 57850, Moutran gains 28925.
+- If Rirae concedes: Rirae bears 127270 (5785 if it concedes in round 439 or later); Rokin gains 46280, Heikruth gains 52065, Thipoun gains 40495, Zazark gains 57850, Pryrus gains 40495, Peikael gains 46280, Goudrein gains 11570, Keiruth gains 23140, Thouhand gains 57850, Steigaesk gains 11570, Rorerk gains 23140, Skaraeth gains 5785, Maetraer gains 5785, Moutran gains 11570.
+- If Zazark concedes: Zazark bears 98345 (23140 if it concedes in round 95 or later); Rokin gains 28925, Heikruth gains 17355, Thipoun gains 17355, Rirae gains 52065, Pryrus gains 57850, Peikael gains 17355, Goudrein gains 40495, Keiruth gains 34710, Thouhand gains 34710, Steigaesk gains 11570, Rorerk gains 46280, Skaraeth gains 52065, Maetraer gains 28925, Moutran gains 46280.
+- If Pryrus concedes: Pryrus bears 92560 (17355 if it concedes in round 473 or later); Rokin gains 28925, Heikruth gains 23140, Thipoun gains 28925, Rirae gains 5785, Zazark gains 5785, Peikael gains 34710, Goudrein gains 23140, Keiruth gains 34710, Thouhand gains 40495, Steigaesk gains 57850, Rorerk gains 46280, Skaraeth gains 17355, Maetraer gains 52065, Moutran gains 34710.
+- If Peikael concedes: Peikael bears 115700 (17355 if it concedes in round 429 or later); Rokin gains 46280, Heikruth gains 40495, Thipoun gains 5785, Rirae gains 40495, Zazark gains 57850, Pryrus gains 28925, Goudrein gains 28925, Keiruth gains 28925, Thouhand gains 34710, Steigaesk gains 52065, Rorerk gains 23140, Skaraeth gains 5785, Maetraer gains 5785, Moutran gains 40495.
+- If Goudrein concedes: Goudrein bears 104130 (17355 if it concedes in round 344 or later); Rokin gains 34710, Heikruth gains 57850, Thipoun gains 52065, Rirae gains 40495, Zazark gains 11570, Pryrus gains 5785, Peikael gains 5785, Keiruth gains 28925, Thouhand gains 5785, Steigaesk gains 11570, Rorerk gains 40495, Skaraeth gains 40495, Maetraer gains 28925, Moutran gains 46280.
+- If Keiruth concedes: Keiruth bears 80990 (17355 if it concedes in round 826 or later); Rokin gains 57850, Heikruth gains 11570, Thipoun gains 17355, Rirae gains 11570, Zazark gains 34710, Pryrus gains 28925, Peikael gains 5785, Goudrein gains 57850, Thouhand gains 23140, Steigaesk gains 28925, Rorerk gains 5785, Skaraeth gains 52065, Maetraer gains 34710, Moutran gains 5785.
+- If Thouhand concedes: Thouhand bears 80990 (11570 if it concedes in round 618 or later); Rokin gains 46280, Heikruth gains 57850, Thipoun gains 40495, Rirae gains 34710, Zazark gains 40495, Pryrus gains 23140, Peikael gains 34710, Goudrein gains 52065, Keiruth gains 40495, Steigaesk gains 28925, Rorerk gains 34710, Skaraeth gains 28925, Maetraer gains 34710, Moutran gains 52065.
+- If Steigaesk concedes: Steigaesk bears 121485 (11570 if it concedes in round 661 or later); Rokin gains 11570, Heikruth gains 34710, Thipoun gains 28925, Rirae gains 40495, Zazark gains 40495, Pryrus gains 28925, Peikael gains 57850, Goudrein gains 5785, Keiruth gains 11570, Thouhand gains 17355, Rorerk gains 46280, Skaraeth gains 34710, Maetraer gains 17355, Moutran gains 11570.
+- If Rorerk concedes: Rorerk bears 75205 (5785 if it concedes in round 831 or later); Rokin gains 40495, Heikruth gains 23140, Thipoun gains 46280, Rirae gains 11570, Zazark gains 5785, Pryrus gains 17355, Peikael gains 34710, Goudrein gains 46280, Keiruth gains 5785, Thouhand gains 17355, Steigaesk gains 17355, Skaraeth gains 28925, Maetraer gains 11570, Moutran gains 40495.
+- If Skaraeth concedes: Skaraeth bears 80990; Rokin gains 34710, Heikruth gains 5785, Thipoun gains 17355, Rirae gains 57850, Zazark gains 23140, Pryrus gains 52065, Peikael gains 57850, Goudrein gains 11570, Keiruth gains 28925, Thouhand gains 57850, Steigaesk gains 34710, Rorerk gains 40495, Maetraer gains 5785, Moutran gains 23140.
+- If Maetraer concedes: Maetraer bears 46280 (23140 if it concedes in round 327 or later); Rokin gains 17355, Heikruth gains 40495, Thipoun gains 34710, Rirae gains 5785, Zazark gains 52065, Pryrus gains 17355, Peikael gains 46280, Goudrein gains 40495, Keiruth gains 40495, Thouhand gains 17355, Steigaesk gains 34710, Rorerk gains 46280, Skaraeth gains 28925, Moutran gains 17355.
+- If Moutran concedes: Moutran bears 75205 (23140 if it concedes in round 190 or later); Rokin gains 11570, Heikruth gains 28925, Thipoun gains 46280, Rirae gains 11570, Zazark gains 5785, Pryrus gains 23140, Peikael gains 5785, Goudrein gains 11570, Keiruth gains 57850, Thouhand gains 40495, Steigaesk gains 28925, Rorerk gains 46280, Skaraeth gains 28925, Maetraer gains 40495.
+Holding means the round is lost, and every side pays its cost of delay for that round. In round 1 these are: Rokin 1, Heikruth 1, Thipoun 3, Rirae 3, Zazark 2, Pryrus 3, Peikael 2, Goudrein 3, Keiruth 3, Thouhand 1, Steigaesk 2, Rorerk 3, Skaraeth 1, Maetraer 1, Moutran 3.
+Each later round costs a side more than the round before it, by: Rokin 0, Heikruth 0, Thipoun 0, Rirae 1, Zazark 0, Pryrus 1, Peikael 1, Goudrein 0, Keiruth 0, Thouhand 0, Steigaesk 0, Rorerk 1, Skaraeth 1, Maetraer 1, Moutran 1.
+If the side to move in round 900 holds as well, the standoff breaks down, and on top of the delay costs paid the sides get: Rokin -92560, Heikruth -57850, Thipoun -86775, Rirae 17355, Zazark -46280, Pryrus -23140, Peikael -28925, Goudrein -86775, Keiruth -23140, Thouhand 11570, Steigaesk -69420, Rorerk -23140, Skaraeth -23140, Maetraer 0, Moutran -17355.
 
 What a side ends with is what it gains or gets, minus what it bears, minus all the delay costs it has paid. Each side concedes in its round only if that leaves it strictly better off in the end than holding would, knowing that every side will decide in the same way in every later round.
 ```
@@ -48,10 +54,10 @@ What a side ends with is what it gains or gets, minus what it bears, minus all t
 
 ```
 Question. Who concedes, in which round, and what does each side end with?
-End with a last line in exactly this form: FINAL: {"concedes": "<side, or nobody>", "round": <round of the concession, or 0>, "ends_with": {"Rokin": <integer>, "Heikruth": <integer>, "Thipoun": <integer>, "Rirae": <integer>, "Zazark": <integer>, "Pryrus": <integer>, "Peikael": <integer>, "Goudrein": <integer>, "Keiruth": <integer>, "Thouhand": <integer>, "Steigaesk": <integer>, "Rorerk": <integer>}}
+End with a last line in exactly this form: FINAL: {"concedes": "<side, or nobody>", "round": <round of the concession, or 0>, "ends_with": {"Rokin": <integer>, "Heikruth": <integer>, "Thipoun": <integer>, "Rirae": <integer>, "Zazark": <integer>, "Pryrus": <integer>, "Peikael": <integer>, "Goudrein": <integer>, "Keiruth": <integer>, "Thouhand": <integer>, "Steigaesk": <integer>, "Rorerk": <integer>, "Skaraeth": <integer>, "Maetraer": <integer>, "Moutran": <integer>}}
 ```
 
-Computed answer: `FINAL: {"concedes": "Goudrein", "round": 8, "ends_with": {"Rokin": 8304, "Heikruth": 4590, "Thipoun": 7372, "Rirae": 4583, "Zazark": 3658, "Pryrus": 4590, "Peikael": 883, "Goudrein": -12067, "Keiruth": 4611, "Thouhand": 5515, "Steigaesk": 3665, "Rorerk": 5508}}`
+Computed answer: `FINAL: {"concedes": "Maetraer", "round": 14, "ends_with": {"Rokin": 17342, "Heikruth": 40482, "Thipoun": 34671, "Rirae": 5668, "Zazark": 52039, "Pryrus": 17238, "Peikael": 46176, "Goudrein": 40456, "Keiruth": 40456, "Thouhand": 17342, "Steigaesk": 34684, "Rorerk": 46163, "Skaraeth": 28834, "Maetraer": -46371, "Moutran": 17238}}`
 
 ## Question 2
 
@@ -60,66 +66,66 @@ A mediator is asked to find terms that every side can live with and has the offe
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 775 | 20 to Goudrein, 14 to Keiruth |
-| 2 | 658 | 12 to Goudrein, 16 to Rorerk |
-| 3 | 739 | 18 to Thipoun, 14 to Rokin |
-| 4 | 687 | 14 to Heikruth, 15 to Pryrus |
-| 5 | 655 | 20 to Heikruth, 8 to Rokin |
-| 6 | 524 | 8 to Goudrein, 13 to Keiruth |
-| 7 | 663 | 20 to Heikruth, 8 to Pryrus |
-| 8 | 591 | 14 to Steigaesk, 11 to Rokin |
-| 9 | 707 | 11 to Steigaesk, 19 to Keiruth |
-| 10 | 507 | 10 to Pryrus, 10 to Keiruth |
-| 11 | 727 | 15 to Thipoun, 16 to Keiruth |
-| 12 | 607 | 15 to Rorerk, 10 to Rokin |
-| 13 | 648 | 15 to Pryrus, 12 to Steigaesk |
-| 14 | 492 | 10 to Keiruth, 10 to Rorerk |
-| 15 | 654 | 18 to Steigaesk, 10 to Rokin |
-| 16 | 856 | 19 to Steigaesk, 19 to Keiruth |
-| 17 | 448 | 9 to Heikruth, 8 to Rorerk |
-| 18 | 543 | 11 to Thipoun, 11 to Keiruth |
-| 19 | 763 | 14 to Goudrein, 19 to Rorerk |
-| 20 | 526 | 12 to Thipoun, 9 to Steigaesk |
-| 21 | 621 | 16 to Thipoun, 10 to Steigaesk |
-| 22 | 530 | 14 to Pryrus, 8 to Rokin |
-| 23 | 667 | 20 to Thipoun, 8 to Keiruth |
+| 1 | 775 | 20 to Rorerk, 14 to Goudrein |
+| 2 | 658 | 12 to Rorerk, 16 to Thipoun |
+| 3 | 739 | 18 to Pryrus, 14 to Skaraeth |
+| 4 | 687 | 14 to Heikruth, 15 to Maetraer |
+| 5 | 655 | 20 to Heikruth, 8 to Skaraeth |
+| 6 | 524 | 8 to Rorerk, 13 to Goudrein |
+| 7 | 663 | 20 to Heikruth, 8 to Maetraer |
+| 8 | 591 | 14 to Steigaesk, 11 to Skaraeth |
+| 9 | 707 | 11 to Steigaesk, 19 to Goudrein |
+| 10 | 507 | 10 to Maetraer, 10 to Goudrein |
+| 11 | 727 | 15 to Pryrus, 16 to Goudrein |
+| 12 | 607 | 15 to Thipoun, 10 to Skaraeth |
+| 13 | 648 | 15 to Maetraer, 12 to Steigaesk |
+| 14 | 492 | 10 to Goudrein, 10 to Thipoun |
+| 15 | 654 | 18 to Steigaesk, 10 to Skaraeth |
+| 16 | 856 | 19 to Steigaesk, 19 to Goudrein |
+| 17 | 448 | 9 to Heikruth, 8 to Thipoun |
+| 18 | 543 | 11 to Pryrus, 11 to Goudrein |
+| 19 | 763 | 14 to Rorerk, 19 to Thipoun |
+| 20 | 526 | 12 to Pryrus, 9 to Steigaesk |
+| 21 | 621 | 16 to Pryrus, 10 to Steigaesk |
+| 22 | 530 | 14 to Maetraer, 8 to Skaraeth |
+| 23 | 667 | 20 to Pryrus, 8 to Goudrein |
 | 24 | 710 | 20 to Heikruth, 11 to Steigaesk |
-| 25 | 777 | 17 to Pryrus, 17 to Rokin |
-| 26 | 851 | 19 to Goudrein, 19 to Thipoun |
-| 27 | 660 | 17 to Pryrus, 11 to Thipoun |
-| 28 | 615 | 14 to Thipoun, 12 to Steigaesk |
-| 29 | 872 | 20 to Heikruth, 19 to Rorerk |
-| 30 | 649 | 17 to Pryrus, 10 to Steigaesk |
-| 31 | 656 | 14 to Rorerk, 14 to Rokin |
-| 32 | 608 | 17 to Thipoun, 8 to Rorerk |
-| 33 | 701 | 12 to Goudrein, 18 to Rorerk |
-| 34 | 549 | 11 to Heikruth, 11 to Rokin |
-| 35 | 863 | 18 to Heikruth, 20 to Rorerk |
-| 36 | 658 | 19 to Steigaesk, 9 to Keiruth |
-| 37 | 523 | 9 to Pryrus, 12 to Rokin |
-| 38 | 666 | 16 to Pryrus, 12 to Rorerk |
-| 39 | 522 | 9 to Steigaesk, 12 to Keiruth |
-| 40 | 754 | 13 to Thipoun, 20 to Keiruth |
-| 41 | 646 | 11 to Goudrein, 16 to Rorerk |
-| 42 | 878 | 19 to Keiruth, 20 to Rokin |
-| 43 | 665 | 17 to Rorerk, 11 to Rokin |
-| 44 | 437 | 9 to Goudrein, 8 to Thipoun |
-| 45 | 539 | 11 to Pryrus, 11 to Keiruth |
-| 46 | 608 | 9 to Steigaesk, 16 to Keiruth |
-| 47 | 630 | 15 to Goudrein, 12 to Steigaesk |
-| 48 | 557 | 15 to Keiruth, 8 to Rokin |
+| 25 | 777 | 17 to Maetraer, 17 to Skaraeth |
+| 26 | 851 | 19 to Rorerk, 19 to Pryrus |
+| 27 | 660 | 17 to Maetraer, 11 to Pryrus |
+| 28 | 615 | 14 to Pryrus, 12 to Steigaesk |
+| 29 | 872 | 20 to Heikruth, 19 to Thipoun |
+| 30 | 649 | 17 to Maetraer, 10 to Steigaesk |
+| 31 | 656 | 14 to Thipoun, 14 to Skaraeth |
+| 32 | 608 | 17 to Pryrus, 8 to Thipoun |
+| 33 | 701 | 12 to Rorerk, 18 to Thipoun |
+| 34 | 549 | 11 to Heikruth, 11 to Skaraeth |
+| 35 | 863 | 18 to Heikruth, 20 to Thipoun |
+| 36 | 658 | 19 to Steigaesk, 9 to Goudrein |
+| 37 | 523 | 9 to Maetraer, 12 to Skaraeth |
+| 38 | 666 | 16 to Maetraer, 12 to Thipoun |
+| 39 | 522 | 9 to Steigaesk, 12 to Goudrein |
+| 40 | 754 | 13 to Pryrus, 20 to Goudrein |
+| 41 | 646 | 11 to Rorerk, 16 to Thipoun |
+| 42 | 878 | 19 to Goudrein, 20 to Skaraeth |
+| 43 | 665 | 17 to Thipoun, 11 to Skaraeth |
+| 44 | 437 | 9 to Rorerk, 8 to Pryrus |
+| 45 | 539 | 11 to Maetraer, 11 to Goudrein |
+| 46 | 608 | 9 to Steigaesk, 16 to Goudrein |
+| 47 | 630 | 15 to Rorerk, 12 to Steigaesk |
+| 48 | 557 | 15 to Goudrein, 8 to Skaraeth |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
 - Heikruth needs a further 57.
-- Pryrus needs a further 65.
-- Goudrein needs a further 31.
-- Thipoun needs a further 28.
+- Maetraer needs a further 65.
+- Rorerk needs a further 31.
+- Pryrus needs a further 28.
 - Steigaesk needs a further 72.
-- Keiruth needs a further 46.
-- Rorerk needs a further 91.
-- Rokin needs a further 94.
+- Goudrein needs a further 46.
+- Thipoun needs a further 91.
+- Skaraeth needs a further 94.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}

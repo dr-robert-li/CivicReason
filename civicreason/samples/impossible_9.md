@@ -76,30 +76,34 @@ Joint effects, added on top when both conditions hold:
 - D at 3 or higher and F at 1 or higher: Droufi +4.
 
 Demands. Each party states what it requires of the package.
-1. Kougrus insists that F be at setting 3 or higher.
-2. Keikisk will not accept a position below 9.
-3. Keikisk will not accept D above setting 2, unless F is at setting 2 or higher.
-4. Hinas insists that D be at setting 2 or higher.
-5. Tounosk will not accept A above setting 0, unless H is at setting 1 or higher.
-6. Keikisk insists that G be at setting 1 or higher.
-7. Make will not accept B above setting 2.
-8. Paetro insists that E be at setting 1 or higher.
-9. Hinas will not accept a position below 6.
-10. Kougrus will not accept a position below 6.
-11. Paetro will not accept a position below 9.
-12. Zesom will not accept a position below 8.
-13. Paetro will not accept C above setting 0, unless B is at setting 1 or higher.
-14. Zesom insists that H be at setting 1 or higher.
-15. Drougor will not accept a position below 9.
-16. Droufi insists that B be at setting 1 or higher.
-17. Kougrus will not accept E above setting 1, unless A is at setting 1 or higher.
-18. Loroum will not accept H above setting 1, unless E is at setting 3 or higher.
-19. Gaegurk will not accept a position below 14.
-20. Nisel will not accept a position below 6.
-21. Trifynd insists that C be at setting 2 or higher.
-22. Droufi will not let the costs of the settings chosen add up to more than 12.
-23. Gopal will not accept a position below 7.
-24. Hinas will not accept G above setting 1.
+1. Gaegurk insists that D be at setting 2 or higher.
+2. Gopal insists that H be at setting 1 or higher.
+3. Paetro will not accept a position below 8.
+4. Brouprum will not let the costs of the settings chosen add up to more than 16.
+5. Keikisk insists that G be at setting 2 or higher.
+6. Brouprum insists that A be at setting 2 or higher.
+7. Loroum will not accept a position below 14.
+8. Keikisk will not accept C above setting 1, unless G is at setting 1 or higher.
+9. Sinal will not accept A above setting 2.
+10. Drougor will not accept a position below 10.
+11. Make will not accept a position below 11.
+12. Hinas will not accept a position below 5.
+13. Keikisk will not accept a position below 8.
+14. Droufi will not accept a position below 5.
+15. Sinal insists that F be at setting 1 or higher.
+16. Tounosk will not accept a position below 7.
+17. Zesom will not accept a position below 8.
+18. Loroum will not accept F above setting 1, unless E is at setting 3 or higher.
+19. Drougor will not accept D above setting 2, unless C is at setting 3 or higher.
+20. Sinal will not accept a position below 10.
+21. Kougrus will not accept a position below 5.
+22. Tounosk will not accept B above setting 0, unless H is at setting 1 or higher.
+23. Droufi insists that B be at setting 1 or higher.
+24. Trifynd insists that C be at setting 1 or higher.
+25. Paetro will not accept E above setting 0.
+26. Make will not accept H above setting 2.
+27. Zesom insists that E be at setting 2 or higher.
+28. Gopal will not accept G above setting 2.
 ```
 
 ## Question 1
@@ -109,7 +113,7 @@ Question. (a) What is the largest number of the numbered demands that a single p
 End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}
 ```
 
-Computed answer: `FINAL: {"a": 21, "b": 24}`
+Computed answer: `FINAL: {"a": 22, "b": 31}`
 
 ## Question 2
 

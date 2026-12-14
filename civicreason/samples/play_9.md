@@ -36,14 +36,28 @@ What the parties get back:
 - For every unit Groukrum puts in, Priskysk loses 1.
 - For every unit Groukrum puts in, Turath loses 1.
 - For every unit Nugry puts in, Groukrum loses 2.
-- For every unit that Groukrum and Lalund both put in (the lower of their two contributions), Groukrum loses 9.
-- For every unit that Nugry and Turath both put in (the lower of their two contributions), Nugry gets a further 3.
-- For every unit that Turath and Lalund both put in (the lower of their two contributions), Turath gets a further 5.
-- For every unit that Meigrux and Groukrum both put in (the lower of their two contributions), Meigrux gets a further 3.
-- For every unit that Groukrum and Meigrux both put in (the lower of their two contributions), Groukrum gets a further 3.
-- For every unit that Grarur and Galund both put in (the lower of their two contributions), Grarur gets a further 5.
-- For every unit that Groukrum and Nugry both put in (the lower of their two contributions), Groukrum loses 5.
-- For every unit that Groukrum and Lalund both put in (the lower of their two contributions), Groukrum loses 7.
+- For every unit Groukrum puts in, Lalund loses 2.
+- For every unit Nugry puts in, Turath gets a further 2.
+- For every unit Turath puts in, Lalund loses 1.
+- For every unit Grarur puts in, Galund gets a further 2.
+- For every unit Grarur puts in, Turath gets a further 2.
+- For every unit Turath puts in, Nugry gets a further 1.
+- For every unit Turath puts in, Nugry gets a further 1.
+- For every unit Lalund puts in, Priskysk loses 2.
+- For every unit that Priskysk and Nugry both put in (the lower of their two contributions), Priskysk gets a further 5.
+- For every unit that Meigrux and Groukrum both put in (the lower of their two contributions), Meigrux loses 7.
+- For every unit that Nugry and Lalund both put in (the lower of their two contributions), Nugry loses 9.
+- For every unit that Meigrux and Nugry both put in (the lower of their two contributions), Meigrux gets a further 5.
+- For every unit that Turath and Grarur both put in (the lower of their two contributions), Turath gets a further 3.
+- For every unit that Grarur and Meigrux both put in (the lower of their two contributions), Grarur gets a further 5.
+- For every unit that Grarur and Turath both put in (the lower of their two contributions), Grarur loses 7.
+- For every unit that Nugry and Priskysk both put in (the lower of their two contributions), Nugry loses 7.
+- For every unit that Turath and Nugry both put in (the lower of their two contributions), Turath loses 9.
+- For every unit that Grarur and Meigrux both put in (the lower of their two contributions), Grarur loses 5.
+- For every unit that Priskysk and Nugry both put in (the lower of their two contributions), Priskysk gets a further 3.
+- For every unit that Turath and Priskysk both put in (the lower of their two contributions), Turath loses 7.
+- For every unit that Priskysk and Grarur both put in (the lower of their two contributions), Priskysk loses 5.
+- For every unit that Lalund and Galund both put in (the lower of their two contributions), Lalund loses 9.
 A party's payoff is what it gets back minus the cost of its own units.
 
 An outcome is one contribution for each party. It is self-enforcing if no party could get a strictly higher payoff by changing only its own contribution. Outcomes are written as the contributions in the order the parties are listed above.
@@ -56,7 +70,7 @@ Question. The cooperative outcome is the outcome with the highest sum of payoffs
 End with a last line in exactly this form: FINAL: {"cooperative": [<units>, <units>, <units>, <units>, <units>, <units>, <units>, <units>], "fine": <integer>, "bond": <integer>, "loss": <integer>}
 ```
 
-Computed answer: `FINAL: {"cooperative": [3, 2, 3, 3, 2, 3, 3, 3], "fine": 17, "bond": 37, "loss": 75}`
+Computed answer: `FINAL: {"cooperative": [0, 0, 3, 3, 0, 0, 0, 3], "fine": 4, "bond": 12, "loss": 48}`
 
 ## Question 2
 
