@@ -27,10 +27,11 @@ LEVELS = {
     5: dict(n=8, k=5, settings=2, links=5, devices=5),
     6: dict(n=10, k=7, settings=2, links=10, devices=6, touch=4, movers=5),
     7: dict(n=12, k=8, settings=2, links=14, devices=7, touch=5, movers=5),
-    # from level 8 only the second question is asked, at the size of level 7, and the other question is the search (engine.cover_question)
-    8: dict(n=12, k=8, settings=2, links=14, devices=7, touch=5, movers=5),
-    9: dict(n=12, k=8, settings=2, links=14, devices=7, touch=5, movers=5),
-    10: dict(n=12, k=8, settings=2, links=14, devices=7, touch=5, movers=5),
+    # from level 8 only the second question is asked, with more joint effects and devices at each level, and the other question is the search
+    # (engine.cover_question). The settings stay at two: with three a scenario takes over a minute to make.
+    8: dict(n=12, k=8, settings=2, links=20, devices=8, touch=5, movers=5),
+    9: dict(n=12, k=8, settings=2, links=26, devices=9, touch=5, movers=5),
+    10: dict(n=12, k=8, settings=2, links=32, devices=10, touch=5, movers=6),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("A guarantor is ready to back the agreed package with the assurances below, which are no part of the devices above. Each adds to the final "
