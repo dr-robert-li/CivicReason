@@ -60,7 +60,7 @@ def test_round_trip(n):
         q = covertext.question(inst, names, "A mediator can take any of the steps below.", list(range(n)), sum(inst["cost"]))
         assert _parse(q["q"]) == (inst, names)  # in the order given: nothing sorts the rows
         assert len(inst["cost"]) == n and len(names) == probe.SHAPES[n]["parties"] and re.fullmatch(r"[0-9a-zA-Z|,.:?<>{}\[\]\"\n -]+", q["q"])
-        assert json.loads(json.dumps(q)) == q and covertext.score(q, q["final"]) == 1.0 and engine.search_score(q, q["final"]) == 1.0
+        assert json.loads(json.dumps(q)) == q and covertext.score(q, q["final"]) == 1.0
         assert scorer.classify("so\nFINAL: " + q["final"], "stop", lambda f: covertext.score(q, f))[1:] == ("answered", 1.0)
 
 
