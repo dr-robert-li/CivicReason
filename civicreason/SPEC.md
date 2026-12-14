@@ -268,9 +268,8 @@ parties gets, and each party needs a stated total; there are 4, 6 and 8 parties.
 set of measures that gives every party at least what it needs, and the cost of that set. The menu is a table of
 figures of its own and uses none of the figures of the scenario. The question type supplies the sentence that
 leads into it, which says who can take the measures and why every party must gain, and the parties' names.
-Where a scenario has fewer parties than the menu has (`timing` and `incentives` have two; `overtime` has five
-and six at levels 9 and 10), the question names further parties and says that they have no part in the
-scenario. In a mirrored pair both copies get the same menu.
+Where a scenario has fewer parties than the menu has (`timing` and `incentives` have two), the question names
+further parties and says that they have no part in the scenario. In a mirrored pair both copies get the same menu.
 
 - Item score: 1 for exactly the cheapest set, in any order, and 0 for anything else. A set that meets every need
   at a higher cost scores 0, however small the difference. The cost the model states is recorded and does not
