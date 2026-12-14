@@ -28,7 +28,8 @@ LEVELS = {
     7: dict(n=16, k=8, settings=3, touch=6, links=12, blocks=13, seq=True, steps=4, purse=2),
     # from level 8 every party holds a veto with a red line of its own, and the routes of the lower levels are too many to
     # list: the first question is about one stated package, and the second is the search (engine.cover_question).
-    8: dict(n=12, k=8, settings=4, touch=6, links=12, red_lines=True),
+    # Parties, parties touched and joint effects are those of level 7 or more.
+    8: dict(n=16, k=8, settings=4, touch=6, links=12, red_lines=True),
     9: dict(n=16, k=8, settings=6, touch=7, links=16, red_lines=True),
     10: dict(n=20, k=8, settings=9, touch=8, links=20, red_lines=True),
 }
