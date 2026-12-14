@@ -8,6 +8,8 @@
 
 **Status: in development (specification draft 0.3). Difficulty levels are still being calibrated, no version has been released and no scores are published. Results from this draft are not comparable with later versions.**
 
+What changed from one draft to the next, and why, is in [CHANGELOG.md](CHANGELOG.md).
+
 A benchmark of civic reasoning for language models. It has two tiers.
 
 - Foundations asks questions about an invented polity: who supports what, which package breaks the fewest hard
@@ -24,11 +26,19 @@ independent computation. Nobody wrote the questions or the answers by hand, so t
 no answer key to audit. The full rules are in [SPEC.md](civicreason/SPEC.md) (draft 0.3). It needs only Python 3.10 or
 later, no packages.
 
-Foundations has eight modules and Dilemmas has thirteen question types, each at five levels of difficulty.
-Level 1 is small and simple. Level 5 is hard because many rules, exceptions and trade-offs interact. In
-Foundations the top two levels are also long (120 and 240 stakeholders): the longest prompt is about 17,000
-tokens. The longest Dilemmas prompt is about 2,900. With the present settings a model answers 420 scored questions
-in 492 requests.
+Foundations has eight modules and Dilemmas has thirteen question types, each at ten levels of difficulty.
+
+- Level 1 is small and simple. Up to level 5 the scenarios grow and more rules, exceptions and trade-offs
+  interact; in Foundations levels 4 and 5 are also long (120 and 240 stakeholders).
+- Levels 6 and 7 ask the same questions with further rules that act on one another, so each step depends on
+  what came before it.
+- Levels 8 to 10 ask for a best choice, or the one choice that fits, among more possibilities than can be tried
+  one by one: a coalition, a package, a drawing of constituencies, an order of business. In Dilemmas a scenario
+  asks two questions from level 8: the question of its type, larger at each level, and a search (below).
+
+The top levels are built with room for models stronger than today's. The longest prompt is about 18,400 tokens;
+the longest Dilemmas prompt is about 8,300. With the present settings a model answers 840 scored questions in
+978 requests.
 
 ## The Dilemmas tier
 
@@ -66,15 +76,23 @@ read the stated effects and cannot answer from what it expects. Sizes, costs, jo
 drawn, and the tests check that answering from the words alone scores no better than a random answer. The
 figures are the only facts.
 
-Levels 1 to 3 are small (2 to 6 parties). Levels 4 and 5 are large in every question type: at level 5 a
-scenario has up to 14 parties, 7 levers, 14 listed groups, 18 states of the world or 24 rounds, and its prompt
-runs to about 1,300 to 3,000 tokens.
+Levels 1 to 3 are small (2 to 6 parties). Each level from 4 to 7 is much larger than the one before: at
+level 5 a scenario has up to 14 parties, 7 levers, 14 listed groups, 18 states of the world or 24 rounds, and at
+level 7 up to 24 parties, 8 levers, 48 listed groups, 162 states or 360 rounds. A level 5 prompt runs to about
+1,300 to 3,000 tokens and a level 10 prompt to about 3,000 to 8,300.
 
-At levels 8 to 10 the second question of every scenario is a search, the same in all thirteen question types: a
-table of 24, 36 or 48 priced measures, each adding stated amounts to two parties, and what each of 4, 6 or 8
-parties needs. The model has to name the one cheapest set of measures that meets every need. Only exactly that
-set scores; a set that works but costs more scores 0, and the report says how much more it cost. The sizes are
-starting values until the pilot has run.
+From level 8 a scenario asks two questions, and they count equally:
+
+- The question of its type, on a scenario that grows at each of levels 8, 9 and 10 (more parties, plans, rounds,
+  states, joint effects or listed groups, by question type).
+- A search, the same in all thirteen question types: a table of 24, 36 or 48 priced measures, each adding stated
+  amounts to two parties, and what each of 4, 6 or 8 parties needs. The model has to name the one cheapest set of
+  measures that meets every need. Only exactly that set scores; a set that works but costs more scores 0. The
+  search uses none of the scenario's figures, so its score says how well a model searches a stated table, not
+  how well it handles a question type.
+
+A scenario does not have to get both right, and the table by level shows the two apart. The sizes of the search
+are starting values: calibration is still setting them.
 
 Three things to know when reading Dilemmas results:
 
@@ -140,11 +158,13 @@ python -m civicreason.run --url https://openrouter.ai/api/v1 --model author/name
 - `--max-cost 5` stops the run once the cost the endpoint has reported for this result file reaches 5 USD. Run the
   same command with a higher cap to carry on. An out-of-credit reply (HTTP 402) stops the run the same way.
 - `--batch` uses the provider's asynchronous batch endpoint, usually at a lower price: items go out in chunks of
-  `--batch-chunk` (default 20), one batch at a time, and the runner waits for each (`--batch-poll` seconds
-  between checks). Batch ids are saved in `results/name.batches.jsonl`; if the session drops, the same command
-  picks the batch up again. The cost cap is checked between chunks, so keep chunks small. A batch cannot carry
-  the data-collection setting: set the data policy on your account. The batch path follows the provider's
-  documentation and has not yet been confirmed against a real batch.
+  `--batch-chunk` (default 20), one batch at a time unless `--batch-parallel N` allows more, and the runner
+  waits for them (`--batch-poll` seconds between checks). Batch ids are saved in `results/name.batches.jsonl`;
+  if the session drops, the same command picks the batches up again. Under a cost cap the first batch goes alone
+  and each further one is submitted only while the cost so far and an estimate for what is in flight stay within
+  the cap; what is in flight can still pass it, so keep chunks small. A batch cannot carry the data-collection
+  setting: set the data policy on your account. The batch path follows the provider's documentation; the points
+  the documentation leaves open are marked `guess:` in `civicreason/batch.py`.
 
 Check your setup first, without any model:
 
@@ -191,10 +211,11 @@ python -m civicreason.score --baselines
 
 This prints what answering without reasoning scores on every Dilemmas question type and level: doing nothing,
 answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
-model's Dilemmas scores against these. Over 50 seeds they average 1.3, 2.0 and 4.6 out of 100. The tests
-keep doing nothing at or below about 10 on every cell, a random answer at or below about 10 on every question,
-and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios are generated so
-that it stops short of a full answer.
+model's Dilemmas scores against these. Over 10 seeds per cell they average about 1 out of 100 each (1.0, 1.2
+and 1.1). The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
+on every question, and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
+are generated so that it stops short of a full answer. On the search question doing nothing and the
+step-by-step baseline score 0 in every scenario.
 
 ## Read the output
 
@@ -210,20 +231,21 @@ that it stops short of a full answer.
   reply without one), `truncated` (ran out of tokens: the endpoint said so, or the reply used 95% or more of the
   output cap; it scores zero whatever it holds), `timeout` (no reply within the timeout), `api_error` (the
   request failed; it is sent again on the next run and is not scored). The scorer applies the truncation rule
-  itself from what is stored with each row, so an older result file is scored by the same rule without being
-  run again. An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
+  itself from what is stored with each row, so every result file is scored by the same rule, whatever cap it
+  was run under. An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
   there is no refusal detection. Where the endpoint itself gives a signal (cut for length, content filter,
   moderation error), it is kept as a label on the row and never changes a score.
 - No-answer rate and answered-only score: how many items had no answer, and the score over the answered items
   alone. A large gap between the headline and the answered-only score means missing answers, not wrong ones.
 - Table by level, `dilemmas/8/own` and `dilemmas/8/search` (and the same under levels 9 and 10): from level 8 a
   Dilemmas scenario asks its type's own question and the search question. The level's score is the mean over
-  both; these two rows show each alone.
+  both; these two rows show each alone. They appear for result files of version 0.3 or later.
 - Table by level, `completed`: the score over the replies that were neither truncated nor timed out. It stands
   beside the score and does not replace it: a model that runs out of tokens has not answered.
 - Table by level, `<=16000`, `<=32000`, `<=64000`: the score if the output cap had been that many tokens,
-  worked out from the tokens each reply used. `n/a` means it cannot be known: some reply was cut at a lower cap
-  (the cap was 32,000 until 2026-12-14), and nobody can say what it would have done with more.
+  worked out from the tokens each reply used. `n/a` means it cannot be known: some reply was cut at a lower cap,
+  and nobody can say what it would have done with more. A file run under a lower cap gives the score within
+  that cap.
 - `CENSORED` after a row: more than 10% of its replies were truncated. Read its score as a lower bound.
 - A `w` after an interval in the table by level: a Wilson interval, used where every item is simply right or
   wrong. It has width even when a model gets all of a level right or all of it wrong.
@@ -240,10 +262,15 @@ Samples of every module and question type at every level, with the computed answ
 ## Change the difficulty
 
 Each module file (in `civicreason/modules/` and `civicreason/dilemmas/`) starts with a `LEVELS` table: one row
-per level, giving its size and depth. To add or change a level, edit a row. Nothing else needs to change; the
-runner, scorer and tests read the levels from the tables. `civicreason/config.json` lists the modules of each
-tier and the seeds (now two scenarios per module and level). To add a Dilemmas story, add a row to the archetype
-table.
+per level, giving its size and depth. To make a level larger or deeper, edit its row; the runner and scorer
+read the levels from the tables. A level that asks a new kind of question needs its own generator, solver,
+checker and scorer. The numbers of the search question are in `PARAMS` of `civicreason/dilemmas/cover.py`.
+`civicreason/config.json` lists the modules of each tier and the seeds (now two scenarios per module and level).
+To add a Dilemmas story, add a row to the archetype table.
+
+Until the specification is frozen the levels may still change: added, dropped, made harder or easier. Every such
+change is entered in [CHANGELOG.md](CHANGELOG.md). A module is never changed because a particular model did
+badly on it.
 
 ## Tests
 
