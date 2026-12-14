@@ -83,9 +83,14 @@ def test_search_gates_on_kept_items(monkeypatch):
     assert cover.gates(inst, 8, SMALL) == ["near_cap"]
     monkeypatch.undo()
     monkeypatch.setattr(exact, "check", lambda inst, node_budget=None: {"best": item["best"], "cost": item["cost"] + 1, "ties": 1})
+    attempt = next(k for k in range(99) if cover.menu(rng_for("dilemmas/cover/lead", 8, "test", k), row, "lead")[0] == inst)
+    again = lambda rejected: cover.draw(rng_for("dilemmas/cover/lead", 8, "test", attempt), 8, "lead", SMALL, rejected)
     rejected = {}
-    attempt = item["record"]["attempt"] = next(k for k in range(99) if cover.menu(rng_for("dilemmas/cover/lead", 8, "test", k), row, "lead")[0] == inst)
-    assert cover.draw(rng_for("dilemmas/cover/lead", 8, "test", attempt), 8, "lead", SMALL, rejected) is None and rejected == {"disagree": 1}
+    assert again(rejected) is None and rejected == {"disagree": 1}
+    monkeypatch.setattr(exact, "check", lambda inst, node_budget=None: (_ for _ in ()).throw(exact.Budget()))
+    assert again(rejected) is None and rejected == {"disagree": 1, "check_budget": 1}
+    monkeypatch.undo()
+    assert again(rejected) == item and rejected == {"disagree": 1, "check_budget": 1}
 
 
 def test_reasons_are_counted_once_and_named():

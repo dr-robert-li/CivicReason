@@ -42,7 +42,7 @@ PARAMS = {
 }
 # Reasons a draw is rejected, in the order they are tested; a draw is counted under the first one it meets.
 REASONS = ["infeasible", "dominated", "reach", "alone", "split", "lp_integral", "budget", "near_cap", "tied", "gap", "near", "hit",
-           "close", "menu", "lp_roundup", "disagree"]
+           "close", "menu", "lp_roundup", "check_budget", "disagree"]
 
 
 def option(name, params=PARAMS):
@@ -335,7 +335,7 @@ def draw(rng, level, band="lead", params=PARAMS, rejected=None, trace=None):
             if [other["best"], other["cost"], other["ties"]] != [facts["best"], facts["cost"], 1]:
                 reasons.append("disagree")
         except exact.Budget:
-            reasons.append("budget")
+            reasons.append("check_budget")
     if reasons:
         if rejected is not None:
             rejected[reasons[0]] = rejected.get(reasons[0], 0) + 1
