@@ -1,5 +1,5 @@
 {
-  "spec_version": "0.2",
+  "spec_version": "0.3",
   "tiers": {
     "foundations": {"package": "civicreason.modules", "seeds": [101, 102],
                     "modules": ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]},

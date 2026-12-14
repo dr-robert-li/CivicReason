@@ -33,6 +33,7 @@ CENSORED = 0.10  # a row of the table by level is marked censored when more than
 BUDGETS = (16000, 32000, 64000)  # output-token budgets the score is also reported within
 SENSITIVITY = (0.0, 0.3, 0.5, 0.7, 1.0)  # tier weights tried in the sensitivity table
 FIELDS = ("tier", "module", "level")  # what splits the tree below the headline, tier and module
+TWO_FROM, TWO_SINCE = 8, (0, 3)  # a Dilemmas scenario from this level up asks two questions, the type's own (q0) and the search (q1), since this version
 _FINAL = re.compile(r"^[\s*`>#]*FINAL:(.*)$", re.M)
 _CONFIDENCE = re.compile(r"^[\s*`>#]*CONFIDENCE:[\s*`]*(\d+(?:\.\d+)?)\s*%?[\s*`.]*$", re.M)
 
@@ -136,6 +137,15 @@ def load(path):
     return rows
 
 
+def part(r):
+    """Which of the two questions of a top-level Dilemmas scenario a result row is: "own", "search", or None elsewhere
+    (a file written before version 0.3 asked other questions there, in another order)."""
+    version = tuple(int(x) for x in re.findall(r"\d+", r.get("spec_version") or "0"))
+    if (r.get("tier") or "foundations") != "dilemmas" or r["level"] < TWO_FROM or version < TWO_SINCE:
+        return None
+    return "search" if r["id"].rsplit("/", 1)[-1].startswith("q1") else "own"
+
+
 def items(rows):
     """Scored items by id. A failed request (`api_error`) is not an item until it has been tried again. A paired item
     (two copies of one scenario) gets the lower of its two copies' scores, so it scores 1 only when both copies are
@@ -148,7 +158,7 @@ def items(rows):
         r = rs[0]
         if any(x["outcome"] == "api_error" for x in rs) or (r.get("pair") and len(rs) < 2):
             continue  # not run yet, or the other copy has not been
-        it = {"tier": r.get("tier") or "foundations", "theme": r.get("theme"), "module": r["module"], "level": r["level"], "scenario": r["scenario"],
+        it = {"tier": r.get("tier") or "foundations", "theme": r.get("theme"), "module": r["module"], "level": r["level"], "scenario": r["scenario"], "part": part(r),
               "score": min(x["score"] for x in rs), "answered": all(x["outcome"] == "answered" for x in rs),
               "complete": all(x["outcome"] in ("answered", "no_answer") for x in rs)}
         if r.get("pair"):
@@ -298,29 +308,36 @@ def _within(r, budget):
 
 
 def _keys(r):
-    """The rows of the table by level that a result row or an item counts in: all, its tier, its tier and level."""
-    tier = r.get("tier") or "foundations"
-    return (), (tier,), (tier, r["level"])
+    """The rows of the table by level that a result row or an item counts in: all, its tier, its tier and level, and
+    for a top-level Dilemmas scenario also its question (own or search)."""
+    tier, p = r.get("tier") or "foundations", r["part"] if "part" in r else part(r)
+    return ((), (tier,), (tier, r["level"])) + (((tier, r["level"], p),) if p else ())
+
+
+def _parts(its):
+    return {i: it for i, it in its.items() if it["part"]}
 
 
 def _scores(its, weights=None):
     """Scores on 0 to 100 by row of the table by level: () and (tier,) rolled up as in the tree, (tier, level) the
-    mean item score over that tier's items at that level."""
+    mean item score over that tier's items at that level, (tier, level, part) the same over one of its two questions."""
     if not its:
         return {}
     roll = _roll(_means(_clusters([its])), 0, weights)
-    flat = _means(_clusters([its], ("tier", "level")))
+    flat = {**_means(_clusters([its], ("tier", "level"))), **_means(_clusters([_parts(its)], ("tier", "level", "part")))}
     return {**{k: v for k, v in roll.items() if len(k) < 2}, **{k: 100 * v[0] for k, v in flat.items()}}
 
 
 def _levels(rows, tree, resamples, seed, weights=None):
-    """The table by level: one row for the file, one per tier, one per tier and level. Each has the score as in the
+    """The table by level: one row for the file, one per tier, one per tier and level, and under a Dilemmas level
+    that asks two questions one row for each of them (own, search), whose mean is the level's score. Each has the score as in the
     headline and its interval (Wilson where every item is right or wrong, otherwise the scenario bootstrap; file and
     tier rows keep the tree's), the score over completed responses alone, the shares of responses truncated, complete
     without a usable answer and timed out, completion tokens, and the score within each of BUDGETS."""
     rs, its = [r for r in rows.values() if r["outcome"] != "api_error"], items(rows)
     full, done = _scores(its, weights), _scores({i: it for i, it in its.items() if it["complete"]}, weights)
     reps = _boot(_clusters([its], ("tier", "level")), resamples, seed) if its else []
+    part_reps = _boot(_clusters([_parts(its)], ("tier", "level", "part")), resamples, seed) if _parts(its) else []
     within, unknown = {}, {}
     for b in BUDGETS:
         got = {i: _within(r, b) for i, r in rows.items()}
@@ -328,8 +345,8 @@ def _levels(rows, tree, resamples, seed, weights=None):
         unknown[b] = {k for i, r in rows.items() if got[i] is None for k in _keys(r)}
     out = []
     for key in sorted(full):
-        mine = [r for r in rs if _keys(r)[len(key)] == key]
-        marks = [it["score"] for it in its.values() if _keys(it)[len(key)] == key]
+        mine = [r for r in rs if key in _keys(r)]
+        marks = [it["score"] for it in its.values() if key in _keys(it)]
         used = sorted(t for t in map(tokens, mine) if t is not None)
         think = [(a, tokens(r)) for r in mine if tokens(r) and (a := (r["usage"].get("completion_tokens_details") or {}).get("reasoning_tokens")) is not None]
         share = lambda outcome: round(sum(r["outcome"] == outcome for r in mine) / len(mine), 4)
@@ -339,7 +356,7 @@ def _levels(rows, tree, resamples, seed, weights=None):
         elif all(m in (0, 1) for m in marks):
             ci, kind = wilson(sum(marks), len(marks)), "wilson"
         else:
-            ci, kind = _ci([100 * r[key][0] for r in reps]), "bootstrap"
+            ci, kind = _ci([100 * r[key][0] for r in (reps if len(key) == 2 else part_reps)]), "bootstrap"
         out.append({"row": "/".join(str(k) for k in key) or "all", "responses": len(mine), "items": len(marks),
                     "score": round(full[key], 2), "ci": ci, "interval": kind, "completed_only": round(done[key], 2) if key in done else None,
                     "truncation_rate": share("truncated"), "censored": share("truncated") > CENSORED,
@@ -443,16 +460,16 @@ def render(table, sums):
                 lv = "  ".join(f"{k}: {x['score']} {x['ci']}" for k, x in d["children"].items())
                 out.append(f"    {m:<16} {d['score']:>6.2f} {str(d['ci']):<16} {d['no_answer_rate']:>9} {str(d['answered_only']):>13} | {lv}")
         pct, na = lambda x: f"{100 * x:.1f}", lambda x: "n/a" if x is None else x
-        out.append(f"  {'by level':<16} {'n':>4} {'score':>6} {'95% interval':<18} {'completed':>9} {'trunc %':>7} {'no ans %':>8} {'t/o %':>5} "
+        out.append(f"  {'by level':<18} {'n':>4} {'score':>6} {'95% interval':<18} {'completed':>9} {'trunc %':>7} {'no ans %':>8} {'t/o %':>5} "
                    f"{'tok p50':>7} {'p90':>6} {'max':>6} {'reas %':>6} " + " ".join(f"{'<=' + str(b):>8}" for b in BUDGETS))
         for r in s["levels"]:
             k = r["tokens"]
-            out.append(f"  {r['row']:<16} {r['responses']:>4} {r['score']:>6.2f} {str(r['ci']) + (' w' if r['interval'] == 'wilson' else ''):<18} {na(r['completed_only']):>9} "
+            out.append(f"  {r['row']:<18} {r['responses']:>4} {r['score']:>6.2f} {str(r['ci']) + (' w' if r['interval'] == 'wilson' else ''):<18} {na(r['completed_only']):>9} "
                        f"{pct(r['truncation_rate']):>7} {pct(r['complete_no_answer_rate']):>8} {pct(r['timeout_rate']):>5} {na(k['median']):>7} {na(k['p90']):>6} {na(k['max']):>6} "
                        f"{na(k['reasoning_share'] and pct(k['reasoning_share'])):>6} " + " ".join(f"{na(r['within'][str(b)]):>8}" for b in BUDGETS)
                        + ("  CENSORED" if r["censored"] else ""))
         if s["levels"]:
-            out.append(f"  (n responses; w: Wilson interval, every item right or wrong; completed: score over responses neither truncated nor timed out; trunc: stopped for length or used "
+            out.append(f"  (n responses; own, search: the two questions of a Dilemmas scenario at that level, each alone, the level's score being their mean; w: Wilson interval, every item right or wrong; completed: score over responses neither truncated nor timed out; trunc: stopped for length or used "
                        f"{TRUNCATED_AT:.0%} of the cap; no ans: complete without a usable answer; <=N: score had the cap been N tokens, n/a when a response was truncated at a lower cap; "
                        f"CENSORED: over {CENSORED:.0%} truncated)")
         for t, d in s["themes"].items():

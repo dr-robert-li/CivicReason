@@ -291,6 +291,22 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     assert line["foundations/2"].endswith("CENSORED") and line["foundations/3"].split()[-4:] == ["25.0", "25.0", "50.0", "CENSORED"]
 
 
+def test_top_dilemmas_levels_show_their_two_questions_apart():
+    """From level 8 a Dilemmas scenario asks its own question (q0) and the search (q1): the table by level has a row
+    for each beside the level's row, which stays their mean. Files written before version 0.3 are not split."""
+    def row(level, seed, q, s, version="0.3"):
+        return {"id": f"knot/{level}/{seed}/q{q}", "tier": "dilemmas", "module": "knot", "level": level, "seed": seed, "scenario": f"knot/{level}/{seed}",
+                "outcome": "answered", "score": s, "spec_version": version}
+    made = [row(7, n, q, 1.0) for n in range(4) for q in (0, 1)] + [row(8, n, 0, 1.0) for n in range(4)] + [row(8, n, 1, float(n == 0)) for n in range(4)]
+    table = {r["row"]: r for r in score.summarize({r["id"]: r for r in made}, resamples=20)["levels"]}
+    assert list(table) == ["all", "dilemmas", "dilemmas/7", "dilemmas/8", "dilemmas/8/own", "dilemmas/8/search"]
+    assert [table[k]["score"] for k in ("dilemmas/8", "dilemmas/8/own", "dilemmas/8/search")] == [62.5, 100.0, 25.0]
+    assert table["dilemmas/8/search"]["responses"] == 4 and table["dilemmas/8/search"]["ci"] == score.wilson(1, 4)
+    old = {r["id"]: {**r, "spec_version": "0.2"} for r in made}
+    assert [r["row"] for r in score.summarize(old, resamples=20)["levels"]] == ["all", "dilemmas", "dilemmas/7", "dilemmas/8"]
+    assert "dilemmas/8/search" in score.render(*score.rank({"m": {r["id"]: r for r in made}}, resamples=20))
+
+
 def test_cost_cap_stops_and_resumes(stub, tmp_path, capsys):
     out, its = tmp_path / "m.jsonl", _items(["right"] * 5 + ["broke", "right"])
     assert run.run(its, stub.url, "m", out, timeout=10, max_cost=0.6) == 3 and run.spent(out) == 0.75

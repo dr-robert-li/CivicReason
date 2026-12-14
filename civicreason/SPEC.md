@@ -1,6 +1,6 @@
 # CivicReason specification
 
-Version 0.2, draft. Nothing has been scored under this version. It becomes 1.0 when it is frozen and tagged;
+Version 0.3, draft. Nothing has been scored under this version. It becomes 1.0 when it is frozen and tagged;
 after that, any change is a numbered amendment that says what was known when it was made.
 
 ## Status of each part
@@ -399,6 +399,11 @@ weighted sum of its children:
   of completion tokens, and the share of them spent on reasoning where the endpoint reports it
   (`usage.completion_tokens_details.reasoning_tokens`); and the score within 16,000, within 32,000 and within
   64,000 output tokens.
+- From level 8 a Dilemmas scenario asks two questions, its type's own and the search. They count equally: the
+  level's score is the mean over both, and a scenario is not required to have both right. Under each such
+  level the table by level has two more rows, `own` and `search`, each the score over that question alone, so
+  that a level's score can always be read as its two parts. A file written before version 0.3 is not split,
+  because it asked other questions at those levels.
 - Score within a budget: the same score with every reply that used more tokens than the budget counted as
   truncated, computed from the stored token counts. The cap is a ceiling the model does not see, so a reply that
   finished within a budget would have finished under that cap as well. The reverse does not hold: what a reply
