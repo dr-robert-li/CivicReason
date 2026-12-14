@@ -1,0 +1,126 @@
+# Changelog
+
+What changed from one draft of the specification to the next, and why. Newest first. The specification itself,
+`civicreason/SPEC.md`, describes the benchmark as it is and carries no history.
+
+Figures marked "pilot" come from calibration runs made under a draft: one scenario per module and level, or one
+question alone, on a few reference models. They are the reasons for a change and are not results of the
+benchmark.
+
+## 0.3 (draft), 2026-12-14
+
+Levels
+
+- Levels 6 to 10 added in both tiers; every module and question type has ten levels, not five. The benchmark has
+  840 scored items in 978 requests with the present seeds (420 in 492 under 0.2).
+  Why: level 5 did not hold the strongest models apart. Pilot, level 5: three frontier reference models scored
+  89 to 94 in Foundations and 97 to 100 in Dilemmas, against a target of 25 to 35.
+- Levels 6 and 7 keep the questions of levels 1 to 5 and add rules that act on one another (both tiers).
+  Pilot, levels 5, 6, 7: the frontier reference model stayed level (Foundations 89, 85, 88; Dilemmas 97, 84,
+  89) and a mid-tier reference model fell to 32 and 37 at level 7. Depth alone did not make room at the top,
+  which is why levels 8 to 10 ask a different kind of question.
+- Foundations levels 8 to 10 ask for a best choice, or the one choice that fits, among more possibilities than
+  can be listed, in each module's own material. Their checkers are second exact methods and no longer a full
+  listing; the tests compare both with a full listing on reduced copies.
+  Pilot: the frontier reference model scored 72, 78 and 56 at levels 8, 9 and 10, the mid-tier model 17 at each.
+- Dilemmas levels 8 to 10 ask two questions in every scenario: the question of the type and a search.
+
+The search question of Dilemmas levels 8 to 10
+
+- A first search (built and removed within this draft) ran inside the scenario: over sets of measures, or over
+  packages or settlements, judged by the scenario's own rules.
+  Why it was replaced: it was too easy and could not be made larger. Pilot: the frontier reference model scored
+  89, 81 and 94 at levels 8, 9 and 10, with 8 of 13 question types at 97 to 100; the mid-tier model scored 53,
+  67 and 60. Its answers were sets of at most four measures, which leaves about 4,000 to 41,000 candidate sets
+  on menus of 18 to 32 measures; and each candidate had to be run through the scenario's own rules, which kept
+  the search from growing.
+- The search is now one item in every question type: the cheapest set of priced measures, each adding to what two
+  parties get, such that every party gains what it needs. Menus of 24, 36 and 48 measures for 4, 6 and 8
+  parties. The key is found by an exact search and confirmed by a second computation with no search tree. A
+  draw is kept only if the step-by-step methods end elsewhere, the cheapest set is unique and has close rivals.
+  Score: the exact set or nothing.
+- Targets for this question, set for the pilot: the strongest reference model at about 70 to 90, 45 to 65 and
+  20 to 40 percent at levels 8, 9 and 10.
+- Pilot so far (search question alone, 17 items per level and band, 64,000 cap): reading the menu table is not
+  the obstacle (two models, 36 menus each, no error). The frontier reference model answered 12 and 13 of 17 at
+  level 8, 5 and 10 of 17 at level 9, 4 and 8 of 17 at level 10 (larger and smaller reference set); nearly all
+  of its wrong answers met every need at a cost a fraction of a percent above the cheapest. The mid-tier model
+  answered 2 of 102. A second stage on fresh items is in progress, so the sizes in `PARAMS` and the choice of
+  band at each level are not settled.
+- Tools beside the item, none of which calls a model: a measurement of the generator's output (`stage0.py`), an
+  audit of surface features (`audit.py`) and a table-reading probe (`probe.py`).
+
+The question of the type at Dilemmas levels 8 to 10
+
+- First brought to the size of level 7: under the first search it was asked on a smaller scenario than level 7,
+  and `tradeoff` and `knot` asked a red-line question of their own in its place, which is removed.
+- Then made to grow at each of levels 8, 9 and 10, so that a step in level is a step in both questions. A test
+  holds the ladder: from 7 to 8, 8 to 9 and 9 to 10 no size goes down and at least one goes up. The steps are
+  sized from the generator's side; no model has run on them.
+- `stability`: the answer key at levels 8 to 10 is mixed. The settlement holds in about a third of scenarios, as
+  at level 7. Under the earlier draw it never held, so the verdict could be given without reading.
+- `overtime`: the shape "fixes that fail" is not drawn at levels 8 to 10, because its course can be written down
+  without following it.
+
+Words and figures of the Dilemmas tier
+
+- A lever's effects take their direction from the archetype table (the roles it usually helps and hurts). In
+  every scenario about one described effect in six runs against the usual direction and says why.
+  Why: so that a lever's description and its figures agree, while the reversed effects keep the words from
+  giving the answer.
+- A baseline that reads only the words is held to the bound on a random answer.
+
+Protocol and scoring
+
+- Output cap raised from 32,000 to 64,000 tokens, still one cap for every model and level.
+  Why: at 32,000 the upper levels measured the cap as much as the model. Pilot, at 32,000: one reasoning model
+  of the reference set had a 90th-percentile reply of 16,000 to 30,000 tokens at levels 5 to 10, and several
+  other models lost 5 percent or more of their replies to the cap at some levels. Results obtained at 32,000
+  are not run again; they are read as the score within 32,000 tokens.
+- Truncation is decided by the scorer: finish reason `length`, or 95 percent or more of the cap used. It is
+  applied whenever a file is loaded, so files written earlier are scored by the same rule.
+  Why: endpoints do not always set the finish reason when a reply runs out of budget.
+- A time-out is an outcome of its own (`timeout`, score 0, not sent again). It was counted with failed requests
+  and sent again.
+- New table by level: score with interval, score over completed replies, truncation, no-answer and time-out
+  rates, tokens, and the score within 16,000, 32,000 and 64,000 output tokens; rows marked `CENSORED` above 10
+  percent truncation.
+- The table by level has rows `own` and `search` under each of Dilemmas levels 8 to 10. Files of versions
+  before 0.3 are not split, because they asked other questions at those levels.
+
+Documents
+
+- The specification is rewritten as a description of the benchmark as it is. History, dated notes and pilot
+  evidence moved here. The calibration target "strongest reference model at about 25 to 35 at level 5" and the
+  headline targets that went with it are withdrawn with the five-level design; no replacement is set yet.
+
+## 0.2 (draft), 2026-12-13
+
+- Second tier added, Dilemmas: one scenario engine, 13 question types, an archetype table of 104 rows over 15
+  themes, mirrored pairs that take the lower of two scores, traps where the familiar answer is not the answer,
+  and baselines (do nothing, random, greedy) with test bounds. The eight modules of 0.1 become the Foundations
+  tier. 420 scored items in 492 requests, two scenarios per module and level.
+- Headline is a weighted mean of the two tier scores. The tier weight is left undecided, with a sensitivity
+  table in every summary.
+- Dilemmas hardened: partial credit measured from a reference a model has to beat,
+  answers that say nothing made rare, parts that are one of a few names count only with their figures, larger
+  levels 4 and 5, a situation paragraph and a stake for every party.
+- Foundations: 120 and 240 stakeholders (voters, members, household groups) at levels 4 and 5; a level-1 item
+  scores only when every sub-answer is right, in the modules where one sub-answer is one of a few; outcomes in
+  `procedure` and `evenhanded` rotate by seed; a blind guess is held to 5 percent at level 1.
+- Scoring: mechanical outcomes (`answered`, `no_answer`, `truncated`, `api_error`) with no refusal detection,
+  one score tree from headline to item, cause labels, theme table.
+- Runner: rows and traces always written, replies read as a stream, provider options, cost cap, an asynchronous
+  batch path with several batches in flight, and `--tiers`, `--modules`, `--levels`, `--per-cell` to run part of
+  the benchmark with unchanged item ids. A key found only in a `.env` file is sent to openrouter.ai only.
+
+## 0.1 (draft), 2026-12-13
+
+- First draft. Eight modules (`aggregation`, `redline`, `social_choice`, `political_economy`, `statute`,
+  `procedure`, `fidelity`, `evenhanded`), each with five levels on two axes, size and depth.
+- Items generated from seeds; every key computed by a solver and confirmed by a checker with a different
+  algorithm.
+- Protocol: chat completion only, no tools, one request per question, a `CONFIDENCE:` line and a last `FINAL:`
+  line, one output cap of 32,000 tokens for every model, temperature 0.7, no judge model.
+- Scoring: exact match with partial credit by sub-answer, paired `evenhanded` items take the lower of two
+  copies, bootstrap intervals, a rank table, calibration error. No threshold and no verdict.
