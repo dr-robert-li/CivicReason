@@ -19,7 +19,7 @@ import math
 import sys
 
 from civicreason.common import get, num, obj, same_num
-from civicreason.dilemmas import engine
+from civicreason.dilemmas import covertext, engine
 
 NAME = "stability"
 # One row per level. size: n parties and listed groups. depth: k levers behind the settlement, joint effects,
@@ -36,18 +36,22 @@ LEVELS = {
     5: dict(n=12, k=6, links=6, groups=14, size=5, cond=6, most=10),
     6: dict(n=16, k=8, links=10, groups=28, size=6, cond=12, most=14, walk=0.08, spread=2),
     7: dict(n=20, k=8, links=14, groups=48, size=7, cond=20, most=14, walk=0.05, spread=6),
-    # from level 8 the second question is a search over all settlements: the cheapest one that holds
-    8: dict(n=12, k=8, settings=4, touch=5, links=8, groups=14, size=4, cond=4, search=True),
-    9: dict(n=16, k=8, settings=6, touch=6, links=12, groups=20, size=5, cond=6, search=True),
-    10: dict(n=20, k=8, settings=9, touch=7, links=16, groups=28, size=6, cond=8, search=True),
+    # from level 8 the outside figures are red lines that some settlement just meets, only the first question is asked, and
+    # the second question is the search (engine.cover_question)
+    8: dict(n=12, k=8, settings=4, touch=5, links=8, groups=14, size=4, cond=4, red_lines=True),
+    9: dict(n=16, k=8, settings=6, touch=6, links=12, groups=20, size=5, cond=6, red_lines=True),
+    10: dict(n=20, k=8, settings=9, touch=7, links=16, groups=28, size=6, cond=8, red_lines=True),
 }
+# who offers the measures of the search question, and why every party must gain
+LEAD = ("To hold the settlement together, a mediator can add the sweeteners below to it; they change no lever and no outside figure. Each adds to what "
+        "the parties it names get inside the settlement, and a party stays only if it gains what it has said it needs.")
 _LEAST = 5  # scenarios whose cheapest top-ups cost less than this are not used: a few units handed out at random would do
 
 
 def draw(rng, level, arch):
     row = LEVELS[level]
     n = row["n"]
-    if "search" in row:
+    if "red_lines" in row:
         w = engine.pw(rng, engine.frame(rng, arch, n, row["k"]), row["settings"], row["touch"], row["links"])
         engine.lever_menu(rng, w)
         moved, sizes = rng.sample(range(row["k"]), 4), range(2, row["size"] + 1)
@@ -125,25 +129,10 @@ def _s_ends(w, chosen):
     return [sum(pos[a] for a in o["members"]) - (o["bonus"][2] if o["bonus"] and at.get(o["bonus"][0], 0) >= o["bonus"][1] else 0) for o in w["outside"]]
 
 
-def _c_ends(w, chosen):
-    pkg = engine.packed(w, chosen)
-    if pkg is None:
-        return None
-    ends, pos = [], engine.position(w, pkg)
-    for o in w["outside"]:
-        inside = sum(pos[a] for a in o["members"])
-        if o["bonus"]:
-            lever, setting, more = o["bonus"]
-            inside -= more * (pkg[lever] >= setting)
-        ends.append(inside)
-    return ends
-
-
 def solve(w):
     if "menu" in w:
-        found = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
         gaps = [o["value"] - e for o, e in zip(w["outside"], _s_ends(w, _proposed(w)))]
-        return found and {"holds": max(gaps) <= 0, "shown": _shown(w, gaps), "found": found}
+        return {"holds": max(gaps) <= 0, "shown": _shown(w, gaps)}
     pkg, pos = w["settle"], list(w["base"])
     for l, s in enumerate(pkg):
         if s:
@@ -258,8 +247,7 @@ def check(w):
     pos = engine.position(w, w["settle"])
     gaps = [_gap(w, o, pos) for o in w["outside"]]
     if "menu" in w:
-        found = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
-        return found and {"holds": not any(g > 0 for g in gaps), "shown": _shown(w, gaps), "found": found}
+        return {"holds": not any(g > 0 for g in gaps), "shown": _shown(w, gaps)}
     extra = _cheapest(w)
     if extra is None or not any(extra):
         return None
@@ -271,7 +259,7 @@ def _names(w, members):
 
 
 def render(w):
-    lines = engine.intro(w) + engine.lever_text(w, costs="menu" in w)
+    lines = engine.intro(w) + engine.lever_text(w, costs=False)
     lines += ["", "The proposed settlement: " + ", ".join(f"{engine.LETTERS[l]} at setting {s}" for l, s in enumerate(w["settle"])) + "."]
     lines += ["", "Walking away. A party that leaves the settlement gets, instead of its position under the settlement, the figure stated for it alone. "
               "A listed group that leaves together gets the figure stated for the group, as a total for its members to share as they like."]
@@ -301,9 +289,7 @@ def questions(w, ans):
     if "menu" in w:
         q1 = q1.replace("name one party or one listed group that does better by walking away (several may; give one, as the list of its members)",
                         "name the party or listed group that gains most by walking away (several may be level; give one, as the list of its members)")
-        return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": len(ans["shown"]) > 1, "names": names},
-                engine.package_question(w | ans, "Set the proposed settlement aside. A settlement is one setting for every lever, and it costs what its settings cost. Which settlement "
-                                        "holds, with no party and no listed group better off walking away, at the lowest total cost?")]
+        return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": len(ans["shown"]) > 1, "names": names}]
     a2 = {"topups": {names[a]: e for a, e in enumerate(_cheapest(w)) if e}}
     return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": len(ans["shown"]) > 1, "names": names},
             {"q": q2, "answer": dict(ans, world=w, ask="topups", step=_bill(w, _greedy(w))), "final": json.dumps(a2), "open": True, "names": names}]
@@ -325,9 +311,9 @@ def score(question, final):
     gains by leaving, or one closest to leaving where the settlement holds): 0.6, and 1 with its figure as well.
     Top-ups: 0 unless they give every party and group the margin; 1 at the lowest cost; above it, up to 0.5 for the
     share saved of what the step-by-step method spends over the lowest cost (nothing at or above that method's cost)."""
+    if "inst" in question:
+        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
-    if "package" in a:
-        return engine.search_score(question, final)
     w = a["world"]
     if a["ask"] == "topups":
         extra = _topups(w, get(o, "topups"))
@@ -356,8 +342,6 @@ def _greedy(w):
 
 def baseline(q, kind, rng):
     a = q["answer"]
-    if "package" in a:
-        return None
     w = a["world"]
     if kind == "words":  # whoever the settlement's levers are said to hurt most walks away, or gets a unit
         hurt = [sum(signs[p] < 0 for signs, s in zip(engine.said(w), w["settle"]) if s) for p in range(len(w["actors"]))]
