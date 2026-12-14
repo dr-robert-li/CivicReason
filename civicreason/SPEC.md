@@ -438,7 +438,7 @@ mirrored pair both copies get the same menu.
 |---|---|---|---|
 | Measures on the menu | 24 | 36 | 48 |
 | Parties | 4 | 6 | 8 |
-| Measures in the reference set that the needs are taken from | 9 or 10 | 13 to 15 | 17 to 20 |
+| Measures in the reference set that the needs are taken from | 5 or 6 | 8 to 10 | 17 to 20 |
 | Fewest measures by which the best step-by-step answer differs from the cheapest set | 2 | 3 | 3 |
 | Fewest measures left once those in every near-cheapest set or in none are set aside | 12 | 18 | 24 |
 | Node budget of the solver and of the checker | 2 million | 10 million | 50 million |
@@ -474,9 +474,11 @@ mirrored pair both copies get the same menu.
   `unusable` has no list of measures that can be read.
 - The menu of one scenario is drawn from a stream of its own, after the scenario has been accepted, so the
   scenario and its first question are the same whatever the menu generator turns down.
-- Every number of the generator is in `PARAMS` of `civicreason/dilemmas/cover.py` and nowhere else. The scored
-  items are drawn from its band `lead`. A second band, `contrast`, with smaller reference sets (5 or 6, 8 to 10,
-  11 to 14 measures), exists for calibration.
+- Every number of the generator is in `PARAMS` of `civicreason/dilemmas/cover.py` and nowhere else. It holds
+  two bands of reference-set size for each level: `contrast` (5 or 6, 8 to 10 and 11 to 14 measures at levels 8,
+  9 and 10) and `lead` (9 or 10, 13 to 15 and 17 to 20). The scored items of levels 8 and 9 are drawn from
+  `contrast` and those of level 10 from `lead` (`BAND` in `civicreason/dilemmas/engine.py`); the other band of
+  each level exists for calibration.
 - Three tools stand beside the items and are run on batches, without any model: `stage0.py` measures what the
   generator makes; `audit.py` asks whether anything on the surface of a kept item (cost, row position, last
   digit and the like) gives away which measures are in the answer, and how often the answer is the reference
@@ -707,10 +709,12 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - No level is calibrated. Reference models have run in pilots only, on one scenario per module and level or on
   the search question alone. Whether level 1 is easy enough for 2024-era models and whether the top levels
   leave the room they are built for is not settled.
-- The search question has run on reference models only in a pilot whose second stage is in progress. Its sizes
-  and every other number in `PARAMS` are starting values, and whether the scored items come from the band `lead`
-  or the band `contrast` at each level is still to be settled by that pilot. Whether its three levels meet their
-  targets is not known.
+- The search question has run on two reference models only, in a pilot that asked it alone, outside a scenario
+  and without the question of the type before it. The band of each level is that pilot's choice. On the stronger
+  of the two the score falls at each level and sits inside the targets at levels 8 and 9 and just under the
+  target at level 10. The other answers every item it finishes at levels 8 and 9 and reaches its own output
+  limit, which is close to the cap, on most items of level 9 and nearly all of level 10: for such a model the
+  upper levels measure how much reasoning fits under the cap. The sizes and the bands stay open until the freeze.
 - The question of the type at Dilemmas levels 8 to 10 grows by rows that are sized from the generator's side
   only. No model has run on those rows, so how much harder each step is for a model is not known.
 - The search question is one item for all thirteen question types. The words that lead into it differ; the

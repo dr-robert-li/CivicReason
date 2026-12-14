@@ -159,18 +159,18 @@ Whichever option is adopted, the chair of the assembly can attach the concession
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Busaerk needs a further 35.
-- Fetus needs a further 88.
-- Sepeim needs a further 63.
-- Zokor needs a further 119.
-- Theikeil needs a further 87.
+- Busaerk needs a further 24.
+- Fetus needs a further 61.
+- Sepeim needs a further 43.
+- Zokor needs a further 54.
+- Theikeil needs a further 56.
 - Gromu needs a further 48.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [2, 5, 6, 8, 11, 15, 18, 21, 22, 23, 26, 27, 29, 31, 33], "cost": 10389}`
+Computed answer: `FINAL: {"measures": [6, 11, 17, 18, 21, 22, 23, 27, 28, 36], "cost": 6810}`
 
 ## Scenario (copy b)
 
@@ -329,15 +329,15 @@ Whichever option is adopted, the chair of the assembly can attach the concession
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Busaerk needs a further 35.
-- Fetus needs a further 88.
-- Sepeim needs a further 63.
-- Zokor needs a further 119.
-- Theikeil needs a further 87.
+- Busaerk needs a further 24.
+- Fetus needs a further 61.
+- Sepeim needs a further 43.
+- Zokor needs a further 54.
+- Theikeil needs a further 56.
 - Gromu needs a further 48.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [2, 5, 6, 8, 11, 15, 18, 21, 22, 23, 26, 27, 29, 31, 33], "cost": 10389}`
+Computed answer: `FINAL: {"measures": [6, 11, 17, 18, 21, 22, 23, 27, 28, 36], "cost": 6810}`

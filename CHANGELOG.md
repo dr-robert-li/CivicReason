@@ -45,8 +45,19 @@ The search question of Dilemmas levels 8 to 10
   the obstacle (two models, 36 menus each, no error). The frontier reference model answered 12 and 13 of 17 at
   level 8, 5 and 10 of 17 at level 9, 4 and 8 of 17 at level 10 (larger and smaller reference set); nearly all
   of its wrong answers met every need at a cost a fraction of a percent above the cheapest. The mid-tier model
-  answered 2 of 102. A second stage on fresh items is in progress, so the sizes in `PARAMS` and the choice of
-  band at each level are not settled.
+  answered 2 of 102. A rule written before the second stage chose, from these, the smaller reference set at
+  levels 8 and 9 and the larger at level 10.
+- Second stage of the pilot (fresh items on that ladder, search question alone). The frontier reference model,
+  67 items per level: 54, 31 and 12 right (81, 46 and 18 percent) at levels 8, 9 and 10, no reply near the cap
+  (longest about 15,000 tokens), wrong answers again a fraction of a percent above the cheapest. The fall passes
+  the rule set beforehand (trend test, each step, steps of at least 10 points). A second reference model, 20
+  items per level: 20, 8 and 0 right; it was right on all 28 items it finished at levels 8 and 9 and was cut off
+  at the cap on 12 of 20 at level 9 and 19 of 20 at level 10.
+- The scored items now come from the band the pilot chose at each level (`BAND` in the engine): `contrast` at
+  levels 8 and 9, `lead` at level 10. The search items of levels 8 and 9 change; nothing at levels 1 to 7 does.
+- The cap stays at 64,000. Six of the second model's cut-off items were sent again with a cap of 128,000: all
+  six stopped at 65,536 tokens of reasoning without an answer, which is that model's own limit, so a higher cap
+  would not have let it finish.
 - Tools beside the item, none of which calls a model: a measurement of the generator's output (`stage0.py`), an
   audit of surface features (`audit.py`) and a table-reading probe (`probe.py`).
 

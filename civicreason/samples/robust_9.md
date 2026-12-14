@@ -158,15 +158,15 @@ Before any party reacts, the planners of Faevyteim can also buy the assurances b
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Kedyx needs a further 80.
-- Skeiprosk needs a further 81.
-- Kaheik needs a further 53.
-- Broubaen needs a further 76.
+- Kedyx needs a further 48.
+- Skeiprosk needs a further 35.
+- Kaheik needs a further 45.
+- Broubaen needs a further 58.
 - Maprusk needs a further 21.
-- Belaek needs a further 66.
+- Belaek needs a further 34.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [1, 3, 7, 10, 12, 13, 16, 22, 28, 29, 30, 31, 33, 36], "cost": 8935}`
+Computed answer: `FINAL: {"measures": [3, 6, 8, 9, 11, 12, 13, 21, 28], "cost": 5834}`

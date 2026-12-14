@@ -387,7 +387,7 @@ def final_form(w):
 # ---- the search question (levels 8 and up): the cheapest set of priced measures that gives every party what it needs ----
 
 SEARCH = 8  # the first level whose second question is the search
-BAND = "lead"  # the band of cover.PARAMS that the items are drawn from
+BAND = {8: "contrast", 9: "contrast", 10: "lead"}  # the band of cover.PARAMS a level's items are drawn from: the ladder the calibration pilot chose
 _TRIES = 5000  # draws of the generator for one item; it turns most of them down
 
 
@@ -446,7 +446,7 @@ def make(mod, seed, level, archetype=None):
     arch = dict(pick(mod.NAME, level, seed, archetype), lot=random.Random(f"civicreason/lot/{mod.NAME}/{level}/{seed}").random(), level=level)
     data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check, tries=20000)
     if level >= SEARCH:
-        data["cover"], rejected["search"] = covering(mod.NAME, level, seed, data, BAND)
+        data["cover"], rejected["search"] = covering(mod.NAME, level, seed, data, BAND[level])
     views = [("a", data), ("b", mirror(data))] if data["mirror"] else [("", data)]
     questions, texts = [], []
     for copy_, view in views:

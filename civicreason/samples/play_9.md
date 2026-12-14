@@ -119,15 +119,15 @@ A convenor wants every party to keep to its contribution and has the inducements
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Turath needs a further 50.
-- Grarur needs a further 73.
-- Meigrux needs a further 84.
-- Groukrum needs a further 77.
-- Lalund needs a further 106.
-- Priskysk needs a further 37.
+- Turath needs a further 34.
+- Grarur needs a further 61.
+- Meigrux needs a further 33.
+- Groukrum needs a further 60.
+- Lalund needs a further 70.
+- Priskysk needs a further 27.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [12, 14, 15, 17, 21, 22, 25, 26, 27, 28, 29, 30, 34, 35], "cost": 10009}`
+Computed answer: `FINAL: {"measures": [2, 4, 9, 11, 12, 14, 19, 24, 29, 32], "cost": 6798}`
