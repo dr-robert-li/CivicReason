@@ -31,10 +31,10 @@ LEVELS = {
     5: dict(n=13, m=7, foresight=True, rule="points", cycle=0.7),
     6: dict(n=19, m=8, foresight=True, rule="points", cycle=0.8, free=4),
     7: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, free=8),
-    # from level 8 only the first question is asked, and the second question is the search (engine.cover_question)
-    8: dict(n=13, m=7, foresight=True, rule="points", cycle=0.7),
-    9: dict(n=17, m=8, foresight=True, rule="points", cycle=0.8),
-    10: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8),
+    # from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
+    8: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, free=8),
+    9: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, free=8),
+    10: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, free=8),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Whichever option is adopted, the chair of the assembly can attach the concessions below to it. Each adds to what the blocs it names get, and "
