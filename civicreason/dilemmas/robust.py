@@ -28,8 +28,8 @@ LEVELS = {
     6: dict(n=12, k=8, plans=12, width=5, reactions=[3, 3, 3, 2], links=12, cross=6, rules=_BASE + ["safe"], differ=3),
     7: dict(n=14, k=8, plans=16, width=6, reactions=[3, 3, 3, 3, 2], links=20, cross=12, rules=_BASE + ["safe"], differ=3),
 }
-# from level 8 only the first question is asked, and the second question is the search (engine.cover_question)
-LEVELS.update({8: LEVELS[4], 9: LEVELS[5], 10: dict(LEVELS[5], reactions=[3, 3, 3])})
+# from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
+LEVELS.update({level: LEVELS[7] for level in (8, 9, 10)})
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Before any party reacts, the planners of {polity} can also buy the assurances below, which change no plan and no result stated above. Each "
         "adds to what the parties it names are sure of, and the planners go ahead only if every party gains what it has said it needs.")
