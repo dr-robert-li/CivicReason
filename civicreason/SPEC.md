@@ -261,6 +261,35 @@ grow with the size, into the hundreds in `overtime` and to five digits for a wei
 the question type, and 1.6 seconds at worst over 50 seeds, with every answer still confirmed by the independent
 checker.
 
+The search question (levels 8 to 10). From level 8 a scenario asks one question of its type and then, as its
+second question, a search that is the same in every question type. A menu of priced measures is offered: 24, 36
+and 48 of them at levels 8, 9 and 10. Each measure has a cost and adds a stated amount to what each of two
+parties gets, and each party needs a stated total; there are 4, 6 and 8 parties. The model names the cheapest
+set of measures that gives every party at least what it needs, and the cost of that set. The menu is a table of
+figures of its own and uses none of the figures of the scenario. The question type supplies the sentence that
+leads into it, which says who can take the measures and why every party must gain, and the parties' names.
+Where a scenario has fewer parties than the menu has (`timing` and `incentives` have two; `overtime` has five
+and six at levels 9 and 10), the question names further parties and says that they have no part in the
+scenario. In a mirrored pair both copies get the same menu.
+
+- Item score: 1 for exactly the cheapest set, in any order, and 0 for anything else. A set that meets every need
+  at a higher cost scores 0, however small the difference. The cost the model states is recorded and does not
+  count.
+- A draw of the menu is kept only if exactly one set is cheapest. An exact search finds it, and a second
+  computation that uses no search tree confirms the set, its cost and that no other set costs the same.
+- A draw is kept only if the step-by-step methods end somewhere else: taking the measure that is cheapest per
+  unit added until every need is met, taking the cheapest measures first, and dropping the dearest per unit
+  from the whole menu, each tidied afterwards. At least 20 sets that meet every need, the cheapest among them,
+  must cost within 2 percent of it. So `do_nothing` and `greedy` score 0 on this question in every scenario.
+- Every complete answer is put in one of four classes for the report; the class never changes a score.
+  `optimal` is the cheapest set. `dearer` meets every need at a higher cost, and the difference is recorded.
+  `infeasible` leaves a need unmet, and what each party still lacks is recorded. `unusable` has no list of
+  measures that can be read.
+- The menu of one scenario is drawn from a stream of its own, after the scenario has been accepted, so the
+  scenario and its first question are the same whatever the menu generator turns down.
+- The sizes and every other number of the generator are in `PARAMS` of `dilemmas/cover.py`. They are starting
+  values. The pilot sets them, and until it has run no level of this question is calibrated.
+
 Baselines: `python -m civicreason.score --baselines` prints, for every question type and level, what three ways
 of answering without reasoning score. `do_nothing` answers in the right form with zeros, nobody and nothing.
 `random` answers in the right form at random; where a choice is asked for (`tradeoff`, `stability`) it is a

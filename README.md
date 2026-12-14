@@ -70,6 +70,12 @@ Levels 1 to 3 are small (2 to 6 parties). Levels 4 and 5 are large in every ques
 scenario has up to 14 parties, 7 levers, 14 listed groups, 18 states of the world or 24 rounds, and its prompt
 runs to about 1,300 to 3,000 tokens.
 
+At levels 8 to 10 the second question of every scenario is a search, the same in all thirteen question types: a
+table of 24, 36 or 48 priced measures, each adding stated amounts to two parties, and what each of 4, 6 or 8
+parties needs. The model has to name the one cheapest set of measures that meets every need. Only exactly that
+set scores; a set that works but costs more scores 0, and the report says how much more it cost. The sizes are
+starting values until the pilot has run.
+
 Three things to know when reading Dilemmas results:
 
 - Any valid answer scores in full. A proposed package, route or set of top-ups is run through the scenario's own
