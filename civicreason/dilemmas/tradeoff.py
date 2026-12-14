@@ -26,9 +26,10 @@ LEVELS = {
     7: dict(n=16, k=8, settings=4, touch=7, links=24, floors=6, blocks=6, caps=6, unless=True),
     # from level 8 every party has a red line, and there are too many packages to list for the questions of the lower
     # levels: the first question is about one stated package, and the second is the search (engine.cover_question).
-    8: dict(n=14, k=8, settings=4, touch=6, links=12, red_lines=True),
-    9: dict(n=18, k=8, settings=6, touch=7, links=16, red_lines=True),
-    10: dict(n=24, k=8, settings=9, touch=8, links=20, red_lines=True),
+    # Parties, parties touched and joint effects are those of level 7 or more.
+    8: dict(n=16, k=8, settings=4, touch=7, links=24, red_lines=True),
+    9: dict(n=18, k=8, settings=6, touch=7, links=24, red_lines=True),
+    10: dict(n=24, k=8, settings=9, touch=8, links=24, red_lines=True),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Whatever package is adopted, the treasury of {polity} has side measures to offer, set out below; they touch no lever and no red line. Each "
