@@ -4,8 +4,8 @@ The sides move in rotation; the side to move concedes or holds. Conceding has a 
 stated round, holding costs everyone (more each round, at depth), and at the deadline there is a breakdown.
 First answer: who concedes, in which round, and what every side ends with. Second answer: the same after one
 stated change (the deadline, a side's cost of delay, or what breakdown means for a side), which usually moves
-the outcome. Solver: one backward pass over the rounds on what is still to come. Checker: the tree of rounds
-walked forward, carrying what each side has already paid.
+the outcome. Solver: one backward pass over the rounds on what is still to come. Checker: the rounds walked
+forward, carrying what each side has already paid, and the final outcomes compared from the last round back.
 """
 import json
 import sys
@@ -24,10 +24,10 @@ LEVELS = {
     5: dict(n=6, rounds=24, rise=True, late=5),
     6: dict(n=9, rounds=90, rise=True, late=8),
     7: dict(n=12, rounds=360, rise=True, late=11),
-    # from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
-    8: dict(n=12, rounds=360, rise=True, late=11),
-    9: dict(n=12, rounds=360, rise=True, late=11),
-    10: dict(n=12, rounds=360, rise=True, late=11),
+    # from level 8 only the first question is asked, larger at each level, and the second question is the search (engine.cover_question)
+    8: dict(n=12, rounds=480, rise=True, late=11),
+    9: dict(n=14, rounds=700, rise=True, late=13),
+    10: dict(n=15, rounds=900, rise=True, late=14),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("A mediator is asked to find terms that every side can live with and has the offers below to make, apart from everything above. Each adds to "
@@ -86,22 +86,28 @@ def solve(w):
     return [_s_play(w), _s_play(_after(w))]
 
 
-def _c_play(w, t, paid):
-    """[who concedes, in which round, what each side ends with], from round t on with `paid` already spent on delay."""
-    n = len(paid)
-    if t > w["rounds"]:
-        return [None, 0, [d - p for d, p in zip(w["default"], paid)]]
-    m = (t - 1) % n
-    price = w["concede"][m]
-    if w["late"][m] is not None and w["late"][m][0] <= t:
-        price = w["late"][m][1]
-    give = [(-price if i == m else w["gain"][m][i]) - paid[i] for i in range(n)]
-    held = _c_play(w, t + 1, [p + w["delay"][i] + w["rise"][i] * (t - 1) for i, p in enumerate(paid)])
-    return [m, t, give] if give[m] > held[2][m] else held
+def _c_play(w):
+    """[who concedes, in which round, what each side ends with]. The rounds are walked forward once for what a
+    concession in each would leave every side with, delay costs paid so far taken off; then each round's mover,
+    from the last round back, concedes if that beats what follows. No call inside a call: a standoff has up to 900 rounds."""
+    n = len(w["actors"])
+    paid, gives = [0] * n, []
+    for t in range(1, w["rounds"] + 1):
+        m = (t - 1) % n
+        price = w["concede"][m]
+        if w["late"][m] is not None and w["late"][m][0] <= t:
+            price = w["late"][m][1]
+        gives.append([m, t, [(-price if i == m else w["gain"][m][i]) - paid[i] for i in range(n)]])
+        paid = [p + w["delay"][i] + w["rise"][i] * (t - 1) for i, p in enumerate(paid)]
+    held = [None, 0, [d - p for d, p in zip(w["default"], paid)]]
+    for give in reversed(gives):
+        if give[2][give[0]] > held[2][give[0]]:
+            held = give
+    return held
 
 
 def check(w):
-    return [_c_play(w, 1, [0] * len(w["actors"])), _c_play(_after(w), 1, [0] * len(w["actors"]))]
+    return [_c_play(w), _c_play(_after(w))]
 
 
 def render(w):
