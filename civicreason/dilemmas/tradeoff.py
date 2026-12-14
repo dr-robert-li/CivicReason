@@ -10,7 +10,7 @@ import itertools
 import json
 import sys
 
-from civicreason.common import fraction, get, obj, same_num, same_set
+from civicreason.common import fraction, get, obj, same_num
 from civicreason.dilemmas import covertext, engine
 
 NAME = "tradeoff"
@@ -24,15 +24,11 @@ LEVELS = {
     5: dict(n=12, k=7, settings=3, touch=5, links=10, floors=4, blocks=4, caps=4, unless=True),
     6: dict(n=14, k=8, settings=3, touch=6, links=16, floors=5, blocks=5, caps=5, unless=True),
     7: dict(n=16, k=8, settings=4, touch=7, links=24, floors=6, blocks=6, caps=6, unless=True),
-    # from level 8 every party has a red line, and there are too many packages to list for the questions of the lower
-    # levels: the first question is about one stated package, and the second is the search (engine.cover_question).
-    # Parties, parties touched and joint effects are those of level 7 or more.
-    8: dict(n=16, k=8, settings=4, touch=7, links=24, red_lines=True),
-    9: dict(n=18, k=8, settings=6, touch=7, links=24, red_lines=True),
-    10: dict(n=24, k=8, settings=9, touch=8, links=24, red_lines=True),
 }
+# from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
+LEVELS.update({level: LEVELS[7] for level in (8, 9, 10)})
 # who offers the measures of the search question, and why every party must gain
-LEAD = ("Whatever package is adopted, the treasury of {polity} has side measures to offer, set out below; they touch no lever and no red line. Each "
+LEAD = ("Whatever package is adopted, the treasury of {polity} has side measures to offer, set out below; they touch no lever and no hard limit. Each "
         "adds to the positions of the parties it names, and a party signs only if it gains what it has said it needs.")
 _FULL = 0.06  # at most this share of the passing packages may be full answers, so a random passing package is rarely one
 _STEP = 0.2  # the most the step-by-step baseline (engine.greedy) may score on a scenario that is used
@@ -42,11 +38,6 @@ _LAST = [None, None]  # the scenario the random baseline was last asked about an
 def draw(rng, level, arch):
     row = LEVELS[level]
     w = engine.pw(rng, engine.frame(rng, arch, row["n"], row["k"]), row["settings"], row["touch"], row["links"])
-    if "red_lines" in row:
-        engine.lever_menu(rng, w)
-        moved = rng.sample(range(row["k"]), 4)  # the package the question is about moves four levers
-        w.update(limits=[], goal=engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen)), shown=[rng.randint(1, row["settings"]) * (l in moved) for l in range(row["k"])])
-        return w if w["goal"] and _short(w, engine.position(w, w["shown"])) else None
     engine.limits(rng, w, row["floors"], row["blocks"], row["caps"], unless=row["unless"])
     total = sum(c[-1] for c in w["cost"])
     w["budget"] = rng.randint(total // 3, total // 2)
@@ -79,29 +70,7 @@ def _result(found):
             "pick": next(list(f[3]) for f in found if f[:2] in front)}
 
 
-def _s_ends(w, chosen):
-    """Every party's position under the package the chosen settings make up; None if two of them set the same lever."""
-    pos, at = list(w["base"]), {}
-    for i in chosen:
-        l, s = w["menu"][i]["set"]
-        if l in at:
-            return None
-        at[l] = s
-        pos = [p + d for p, d in zip(pos, w["effects"][l][s - 1])]
-    for link in w["links"]:
-        if all(at.get(l, 0) >= s for l, s in link["when"]):
-            pos[link["actor"]] += link["delta"]
-    return pos
-
-
-def _short(w, pos):
-    return [a for a, (p, line) in enumerate(zip(pos, w["goal"])) if p < line]
-
-
 def solve(w):
-    if "menu" in w:
-        shown = [i for i, m in enumerate(w["menu"]) if w["shown"][m["set"][0]] == m["set"][1]]
-        return {"short": _short(w, _s_ends(w, shown)), "cost": sum(w["menu"][i]["cost"] for i in shown)}
     k, budget, lims, base = len(w["levers"]), w["budget"], w["limits"], w["base"]
     found = []
     # A branch is cut when a party with a floor or a veto can no longer be brought up to it: reach[l][a] is the most
@@ -150,8 +119,6 @@ def _passing(w):
 
 
 def check(w):
-    if "menu" in w:
-        return {"short": _short(w, engine.position(w, w["shown"])), "cost": engine.cost(w, w["shown"])}
     rows = [(*_counts(w, pkg), engine.cost(w, pkg), pkg) for pkg in _passing(w)]
     if not rows:
         return None
@@ -174,19 +141,10 @@ def _credit(mine, a):
 
 
 def render(w):
-    if "menu" in w:
-        return "\n".join(engine.intro(w) + engine.lever_text(w) + ["", "Red lines. A party accepts a package only if it leaves that party's position at or above its red line: "
-                                                                    + ", ".join(f"{a['name']} {v}" for a, v in zip(w["actors"], w["goal"])) + "."])
     return "\n".join(engine.intro(w) + engine.lever_text(w) + engine.limits_text(w, "Hard limits. A package that breaks any of them fails."))
 
 
 def questions(w, ans):
-    if "menu" in w:
-        names = [a["name"] for a in w["actors"]]
-        a2 = {"below": [names[a] for a in ans["short"]], "cost": ans["cost"]}
-        shown = ", ".join(f"{engine.LETTERS[l]} at setting {s}" for l, s in enumerate(w["shown"]))
-        return [{"q": f"Question. Take this package: {shown}. Which parties does it leave below their red lines, and what do its settings cost in total?\n"
-                      'End with a last line in exactly this form: FINAL: {"below": ["<party>", ...], "cost": <integer>}', "answer": a2, "final": json.dumps(a2), "names": names}]
     q1 = ("Question. Propose a package: one setting for every lever. It must stay within the budget and break no hard limit. A package that passes "
           "is judged, from its settings alone, on two counts: the position of the worst-placed party and the sum of all parties' positions (higher is "
           "better on both). It is a full answer if no other passing package is at least as good on both counts and better on one. Several packages "
@@ -198,7 +156,7 @@ def questions(w, ans):
           'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>, "c": <integer>}')
     values = ans["best"]
     return [{"q": q1, "answer": dict(ans, world=w), "final": json.dumps(engine.lettered(ans["pick"])), "open": True},
-            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("abc", values)))}]
+            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("abc", values)))}][:1 if "cover" in w else 2]
 
 
 def score(question, final):
@@ -209,8 +167,6 @@ def score(question, final):
     if "inst" in question:
         return covertext.score(question, final)
     o, a = obj(final), question["answer"]
-    if "below" in a:
-        return fraction([same_set(get(o, "below"), a["below"]), same_num(get(o, "cost"), a["cost"])])
     if "values" in a:
         return fraction(same_num(get(o, k), v) for k, v in zip("abc", a["values"]))
     w = a["world"]
