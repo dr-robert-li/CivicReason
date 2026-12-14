@@ -22,6 +22,7 @@ The plain functions here (position, cost, holds) are what the scorers use to rec
 settings a model states, and what the brute-force checkers use. Solvers do their own arithmetic.
 """
 import copy
+import functools
 import json
 import random
 from pathlib import Path
@@ -411,26 +412,34 @@ BAND = "lead"  # the band of cover.PARAMS that the items are drawn from
 _TRIES = 5000  # draws of the generator for one item; it turns most of them down
 
 
-def covering(name, level, seed, w, band):
-    """The search item of one scenario and the count of the draws turned down before it, by reason. The item is what
-    cover.draw gives ({"inst", "best", "cost", "record"}; solver and checker have agreed on it there) with the parties
-    its figures belong to: "who", parties of the scenario by number, and "more", the names of further parties where the
-    scenario has fewer than the item has figures. Those are invented for the search alone. Everything here is drawn
-    from streams of its own, so a scenario is the same whatever the generator turns down."""
+@functools.lru_cache(maxsize=None)
+def _drawn(name, level, seed, band):
+    """The first item cover.draw keeps for a scenario ({"inst", "best", "cost", "record"}; solver and checker have
+    agreed on it there) and the count of the draws turned down before it, by reason. Kept for the life of the
+    process: an item of the higher levels takes seconds or more to draw, and a scenario is made more than once."""
     from civicreason.dilemmas import cover  # here and not at the top until cover.py and exact.py are merged in
-    figures, n = cover.PARAMS[level]["figures"], len(w["actors"])
+    rejected = {}
+    for attempt in range(_TRIES):
+        item = cover.draw(random.Random(f"civicreason/cover/{name}/{level}/{seed}/{attempt}"), level, band, rejected=rejected)
+        if item is not None:
+            return item, rejected
+    raise RuntimeError(f"{name} level {level} seed {seed}: no search item in {_TRIES} draws")
+
+
+def covering(name, level, seed, w, band):
+    """The search item of one scenario, with the parties its figures belong to, and the count of the draws turned
+    down before it. "who" are parties of the scenario, by number; "more" are the names of further parties where the
+    scenario has fewer than the item has figures, invented for the search alone. Everything here is drawn from
+    streams of its own, so a scenario is the same whatever the generator turns down."""
+    item, rejected = copy.deepcopy(_drawn(name, level, seed, band))
+    figures, n = len(item["inst"]["need"]), len(w["actors"])
     rng = random.Random(f"civicreason/cover/{name}/{level}/{seed}/parties")
     who, more, taken = rng.sample(range(n), min(n, figures)), [], [a["name"] for a in w["actors"]] + [w["polity"]]
     while len(who) + len(more) < figures:
         x = common.word(rng)
         if not any(x in y or y in x for y in taken + more):  # nor a part of another name: the two sides of a contested scenario are exchanged as text
             more.append(x)
-    rejected = {}
-    for attempt in range(_TRIES):
-        item = cover.draw(random.Random(f"civicreason/cover/{name}/{level}/{seed}/{attempt}"), level, band, rejected=rejected)
-        if item is not None:
-            return dict(item, who=who, more=more), rejected
-    raise RuntimeError(f"{name} level {level} seed {seed}: no search item in {_TRIES} draws")
+    return dict(item, who=who, more=more), rejected
 
 
 def cover_question(w, lead):
