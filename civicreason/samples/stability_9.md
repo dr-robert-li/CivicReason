@@ -5,139 +5,177 @@ Tier: dilemmas. Theme: commons. Archetype: Emissions cuts with each bloc waiting
 ## Scenario
 
 ```
-Baetrougrix is a compact of realms. Before it: emissions cuts with each bloc waiting for others. At stake is who cuts first, how much, and who pays for the rest. The industrial bloc emitted most in the past, the developing bloc emits most of the growth, and each quotes the figure that favours it. Earlier pledges were made without any means of holding anyone to them, and most were missed. Each bloc gains most if the others cut first. A bloc that cuts alone bears the full cost and gets a small share of the benefit, which it would have got anyway had others cut. Past and present emitters disagree about what is fair, and both have a point. None of the parties is acting in bad faith, and each of them has been told more than once to give way. Whatever the words above may suggest, only the figures and rules stated below count.
+Krybraestei is a concert of blocs. Before it: emissions cuts with each bloc waiting for others. At stake is who cuts first, how much, and who pays for the rest. The industrial bloc emitted most in the past, the developing bloc emits most of the growth, and each quotes the figure that favours it. Earlier pledges were made without any means of holding anyone to them, and most were missed. Each bloc gains most if the others cut first. A bloc that cuts alone bears the full cost and gets a small share of the benefit, which it would have got anyway had others cut. Past and present emitters disagree about what is fair, and both have a point. None of the parties is acting in bad faith, and each of them has been told more than once to give way. Whatever the words above may suggest, only the figures and rules stated below count.
 
 The parties (each is called by its name from here on):
-- Zeidaem (industrial bloc): aims to see all large emitters bound together; dreads cutting alone while its industry moves away. Alone and at their top settings, C does most for it and D most against it.
-- Maehu (developing bloc): aims to have room to grow as others once did; dreads being asked to stay poor to repair a harm it did not cause. Alone and at their top settings, C does most for it and F most against it.
-- Thoneil (fuel exporters): hopes to keep selling what it lives from; worries about a world that stops buying before it has anything else. Alone and at their top settings, G does most for it and C most against it.
-- Kukrend (low-lying states): wants to see deep cuts soon; fears being the cost that others decide to accept. Alone and at their top settings, F does most for it and H most against it.
-- Haesaesk (secretariat): aims to get commitments that can be checked; dreads another round of promises without teeth. Alone and at their top settings, E does most for it and A most against it.
-- Laesar (industrial bloc): aims to see all large emitters bound together; dreads cutting alone while its industry moves away. Alone and at their top settings, D does most for it and A most against it.
-- Kretrae (developing bloc): aims to have room to grow as others once did; dreads being asked to stay poor to repair a harm it did not cause. Alone and at their top settings, E does most for it and F most against it.
-- Tudrek (fuel exporters): aims to keep selling what it lives from; dreads a world that stops buying before it has anything else. Alone and at its top setting, E does most against it; no lever alone helps it.
-- Truke (low-lying states): aims to see deep cuts soon; dreads being the cost that others decide to accept. Alone and at their top settings, E does most for it and H most against it.
-- Lytrysk (secretariat): aims to get commitments that can be checked; dreads another round of promises without teeth. Alone and at its top setting, A does most for it; no lever alone sets it back.
-- Hodrouth (industrial bloc): aims to see all large emitters bound together; dreads cutting alone while its industry moves away. Alone and at their top settings, B does most for it and C most against it.
-- Houdal (developing bloc): hopes to have room to grow as others once did; worries about being asked to stay poor to repair a harm it did not cause. Alone and at its top setting, F does most against it; no lever alone helps it.
-- Krythei (fuel exporters): hopes to keep selling what it lives from; worries about a world that stops buying before it has anything else. Alone and at their top settings, E does most for it and H most against it.
-- Kepris (low-lying states): wants to see deep cuts soon; fears being the cost that others decide to accept. Alone and at their top settings, E does most for it and H most against it.
-- Steifoux (secretariat): hopes to get commitments that can be checked; worries about another round of promises without teeth. Alone and at its top setting, G does most against it; no lever alone helps it.
-- Lakren (industrial bloc): aims to see all large emitters bound together; dreads cutting alone while its industry moves away. Alone and at their top settings, B does most for it and C most against it.
+- Zeidaem (industrial bloc): aims to see all large emitters bound together; dreads cutting alone while its industry moves away. Alone and at their top settings, B does most for it and A most against it.
+- Maehu (developing bloc): aims to have room to grow as others once did; dreads being asked to stay poor to repair a harm it did not cause. Alone and at their top settings, D does most for it and F most against it.
+- Thoneil (fuel exporters): hopes to keep selling what it lives from; worries about a world that stops buying before it has anything else. Alone and at their top settings, A does most for it and E most against it.
+- Kukrend (low-lying states): wants to see deep cuts soon; fears being the cost that others decide to accept. Alone and at its top setting, D does most for it; no lever alone sets it back.
+- Haesaesk (secretariat): aims to get commitments that can be checked; dreads another round of promises without teeth. Alone and at its top setting, C does most for it; no lever alone sets it back.
+- Laesar (industrial bloc): aims to see all large emitters bound together; dreads cutting alone while its industry moves away. Alone and at their top settings, H does most for it and D most against it.
+- Kretrae (developing bloc): aims to have room to grow as others once did; dreads being asked to stay poor to repair a harm it did not cause. Alone and at their top settings, D does most for it and H most against it.
+- Tudrek (fuel exporters): aims to keep selling what it lives from; dreads a world that stops buying before it has anything else. Alone and at their top settings, G does most for it and E most against it.
+- Truke (low-lying states): aims to see deep cuts soon; dreads being the cost that others decide to accept. Alone and at their top settings, C does most for it and H most against it.
+- Lytrysk (secretariat): aims to get commitments that can be checked; dreads another round of promises without teeth. No lever alone moves it.
+- Hodrouth (industrial bloc): aims to see all large emitters bound together; dreads cutting alone while its industry moves away. Alone and at their top settings, F does most for it and C most against it.
+- Houdal (developing bloc): hopes to have room to grow as others once did; worries about being asked to stay poor to repair a harm it did not cause. Alone and at their top settings, D does most for it and E most against it.
+- Krythei (fuel exporters): hopes to keep selling what it lives from; worries about a world that stops buying before it has anything else. Alone and at their top settings, G does most for it and B most against it.
+- Kepris (low-lying states): wants to see deep cuts soon; fears being the cost that others decide to accept. Alone and at its top setting, C does most against it; no lever alone helps it.
+- Steifoux (secretariat): hopes to get commitments that can be checked; worries about another round of promises without teeth. Alone and at its top setting, A does most against it; no lever alone helps it.
+- Lakren (industrial bloc): aims to see all large emitters bound together; dreads cutting alone while its industry moves away. Alone and at their top settings, F does most for it and A most against it.
+- Baetrouth (developing bloc): aims to have room to grow as others once did; dreads being asked to stay poor to repair a harm it did not cause. Alone and at their top settings, G does most for it and H most against it.
+- Skithith (fuel exporters): hopes to keep selling what it lives from; worries about a world that stops buying before it has anything else. Alone and at its top setting, D does most against it; no lever alone helps it.
+- Preiskaem (low-lying states): hopes to see deep cuts soon; worries about being the cost that others decide to accept. Alone and at their top settings, E does most for it and H most against it.
+- Traprein (secretariat): hopes to get commitments that can be checked; worries about another round of promises without teeth. Alone and at its top setting, G does most for it; no lever alone sets it back.
 
-A party's position is a number of houpreisk; higher is better for that party. Present positions: Zeidaem 12, Maehu 9, Thoneil 6, Kukrend 13, Haesaesk 10, Laesar 11, Kretrae 13, Tudrek 12, Truke 13, Lytrysk 7, Hodrouth 13, Houdal 13, Krythei 6, Kepris 11, Steifoux 10, Lakren 8.
+A party's position is a number of theidyn; higher is better for that party. Present positions: Zeidaem 8, Maehu 8, Thoneil 7, Kukrend 13, Haesaesk 10, Laesar 9, Kretrae 8, Tudrek 11, Truke 11, Lytrysk 7, Hodrouth 12, Houdal 6, Krythei 8, Kepris 8, Steifoux 13, Lakren 7, Baetrouth 14, Skithith 6, Preiskaem 12, Traprein 7.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are.
-A. Emission cap: a limit on how much each bloc may emit. It works for Kretrae, Lytrysk; it works against Zeidaem, Laesar, Tudrek. Here it works for Thoneil, because Thoneil is paid in full for what it gives up, and more. Here it works against Haesaesk, because it comes with conditions Haesaesk cannot meet.
-   Setting 1: Zeidaem −2, Thoneil +3, Haesaesk −4, Laesar −2, Kretrae +1, Tudrek −1, Lytrysk +3.
-   Setting 2: Zeidaem −2, Thoneil +5, Haesaesk −6, Laesar −2, Kretrae +3, Tudrek −2, Lytrysk +6.
-   Setting 3: Zeidaem −3, Thoneil +6, Haesaesk −9, Laesar −4, Kretrae +3, Tudrek −4, Lytrysk +10.
-   Setting 4: Zeidaem −4, Thoneil +8, Haesaesk −13, Laesar −5, Kretrae +5, Tudrek −4, Lytrysk +12.
-   Setting 5: Zeidaem −5, Thoneil +10, Haesaesk −16, Laesar −5, Kretrae +5, Tudrek −6, Lytrysk +15.
-   Setting 6: Zeidaem −6, Thoneil +12, Haesaesk −19, Laesar −7, Kretrae +6, Tudrek −6, Lytrysk +19.
-B. Border charge: a levy on imports from places without comparable limits. It works for Zeidaem, Laesar, Hodrouth, Lakren; it works against Maehu, Houdal.
-   Setting 1: Zeidaem +1, Maehu −1, Laesar +2, Hodrouth +2, Houdal −1, Lakren +3.
-   Setting 2: Zeidaem +2, Maehu −3, Laesar +3, Hodrouth +3, Houdal −2, Lakren +5.
-   Setting 3: Zeidaem +3, Maehu −4, Laesar +4, Hodrouth +4, Houdal −4, Lakren +6.
-   Setting 4: Zeidaem +5, Maehu −4, Laesar +5, Hodrouth +4, Houdal −5, Lakren +8.
-   Setting 5: Zeidaem +6, Maehu −5, Laesar +5, Hodrouth +6, Houdal −5, Lakren +10.
-   Setting 6: Zeidaem +7, Maehu −7, Laesar +7, Hodrouth +6, Houdal −7, Lakren +12.
-C. Clean fund: common money for cutting emissions where it is cheapest. It works for Maehu, Truke; it works against Thoneil, Hodrouth, Lakren. Here it works for Zeidaem, because Zeidaem supplies what it calls for.
-   Setting 1: Zeidaem +3, Maehu +3, Thoneil −3, Truke +2, Hodrouth −1, Lakren −2.
-   Setting 2: Zeidaem +5, Maehu +6, Thoneil −7, Truke +2, Hodrouth −3, Lakren −3.
-   Setting 3: Zeidaem +7, Maehu +10, Thoneil −10, Truke +3, Hodrouth −4, Lakren −3.
-   Setting 4: Zeidaem +8, Maehu +12, Thoneil −13, Truke +5, Hodrouth −4, Lakren −4.
-   Setting 5: Zeidaem +11, Maehu +15, Thoneil −16, Truke +5, Hodrouth −6, Lakren −5.
-   Setting 6: Zeidaem +13, Maehu +18, Thoneil −18, Truke +6, Hodrouth −6, Lakren −6.
-D. Technology sharing: makes cleaner methods available across blocs. It works for Maehu, Truke; it works against Zeidaem, Thoneil, Krythei. Here it works for Laesar, because Laesar is exempted from it and its rivals are not.
-   Setting 1: Zeidaem −3, Maehu +3, Thoneil −1, Laesar +3, Truke +1, Krythei −2.
-   Setting 2: Zeidaem −5, Maehu +5, Thoneil −2, Laesar +4, Truke +2, Krythei −3.
-   Setting 3: Zeidaem −6, Maehu +7, Thoneil −3, Laesar +6, Truke +4, Krythei −3.
-   Setting 4: Zeidaem −8, Maehu +8, Thoneil −4, Laesar +9, Truke +5, Krythei −5.
-   Setting 5: Zeidaem −10, Maehu +10, Thoneil −5, Laesar +11, Truke +6, Krythei −6.
-   Setting 6: Zeidaem −12, Maehu +12, Thoneil −6, Laesar +12, Truke +6, Krythei −6.
-E. Review cycle: sets how often commitments are checked and renewed. It works for Haesaesk, Truke, Kepris; it works against Tudrek. Here it works for Kretrae, because Kretrae is paid in full for what it gives up, and more. Here it works for Krythei, because it lifts a heavier burden that Krythei carried before.
-   Setting 1: Haesaesk +3, Kretrae +2, Tudrek −4, Truke +3, Krythei +2, Kepris +2.
-   Setting 2: Haesaesk +6, Kretrae +4, Tudrek −6, Truke +5, Krythei +2, Kepris +5.
-   Setting 3: Haesaesk +10, Kretrae +6, Tudrek −10, Truke +7, Krythei +4, Kepris +6.
-   Setting 4: Haesaesk +12, Kretrae +8, Tudrek −13, Truke +9, Krythei +5, Kepris +8.
-   Setting 5: Haesaesk +15, Kretrae +11, Tudrek −15, Truke +11, Krythei +6, Kepris +10.
-   Setting 6: Haesaesk +18, Kretrae +13, Tudrek −19, Truke +13, Krythei +6, Kepris +13.
-F. Independent review: an outside body that examines how the arrangement is working. It works for Zeidaem, Kukrend, Truke; it works against Maehu, Kretrae, Houdal. Here it works against Laesar, because it draws activity away from Laesar.
-   Setting 1: Zeidaem +2, Maehu −3, Kukrend +1, Laesar −2, Kretrae −3, Truke +1, Houdal −3.
-   Setting 2: Zeidaem +3, Maehu −7, Kukrend +2, Laesar −2, Kretrae −7, Truke +2, Houdal −5.
-   Setting 3: Zeidaem +4, Maehu −10, Kukrend +4, Laesar −4, Kretrae −10, Truke +3, Houdal −6.
-   Setting 4: Zeidaem +5, Maehu −12, Kukrend +5, Laesar −5, Kretrae −13, Truke +5, Houdal −9.
-   Setting 5: Zeidaem +5, Maehu −15, Kukrend +6, Laesar −6, Kretrae −15, Truke +5, Houdal −10.
-   Setting 6: Zeidaem +7, Maehu −18, Kukrend +7, Laesar −6, Kretrae −19, Truke +7, Houdal −12.
-G. Transition fund: money that eases the change for those it hits. It works for Thoneil, Kretrae, Krythei; it works against Haesaesk, Steifoux. Here it works for Lytrysk, because Lytrysk is exempted from it and its rivals are not.
-   Setting 1: Thoneil +4, Haesaesk −3, Kretrae +3, Lytrysk +2, Krythei +1, Steifoux −3.
-   Setting 2: Thoneil +6, Haesaesk −7, Kretrae +4, Lytrysk +3, Krythei +2, Steifoux −4.
-   Setting 3: Thoneil +10, Haesaesk −10, Kretrae +7, Lytrysk +4, Krythei +4, Steifoux −6.
-   Setting 4: Thoneil +12, Haesaesk −12, Kretrae +9, Lytrysk +4, Krythei +4, Steifoux −9.
-   Setting 5: Thoneil +15, Haesaesk −16, Kretrae +10, Lytrysk +6, Krythei +6, Steifoux −11.
-   Setting 6: Thoneil +18, Haesaesk −18, Kretrae +13, Lytrysk +7, Krythei +6, Steifoux −13.
-H. Sunset review: a date on which the arrangement must be looked at again. It works for Zeidaem; it works against Kukrend, Tudrek, Truke, Krythei, Kepris.
-   Setting 1: Zeidaem +1, Kukrend −3, Tudrek −3, Truke −2, Krythei −3, Kepris −3.
-   Setting 2: Zeidaem +2, Kukrend −5, Tudrek −7, Truke −4, Krythei −6, Kepris −5.
-   Setting 3: Zeidaem +3, Kukrend −6, Tudrek −10, Truke −6, Krythei −10, Kepris −7.
-   Setting 4: Zeidaem +4, Kukrend −8, Tudrek −13, Truke −8, Krythei −12, Kepris −8.
-   Setting 5: Zeidaem +6, Kukrend −11, Tudrek −16, Truke −10, Krythei −15, Kepris −11.
-   Setting 6: Zeidaem +7, Kukrend −13, Tudrek −18, Truke −12, Krythei −19, Kepris −13.
+A. Emission cap: a limit on how much each bloc may emit. It helps Kukrend; it hurts Zeidaem, Hodrouth, Lakren. Here it hurts Maehu, because it is paid for by a levy on Maehu. Here it helps Thoneil, because Thoneil is paid in full for what it gives up, and more. Here it hurts Steifoux, because it comes with conditions Steifoux cannot meet.
+   Setting 1: Zeidaem −3, Maehu −1, Thoneil +2, Kukrend +2, Hodrouth −1, Steifoux −3, Lakren −4.
+   Setting 2: Zeidaem −6, Maehu −2, Thoneil +5, Kukrend +3, Hodrouth −3, Steifoux −4, Lakren −6.
+   Setting 3: Zeidaem −9, Maehu −3, Thoneil +7, Kukrend +3, Hodrouth −3, Steifoux −7, Lakren −9.
+   Setting 4: Zeidaem −12, Maehu −4, Thoneil +9, Kukrend +5, Hodrouth −4, Steifoux −8, Lakren −13.
+   Setting 5: Zeidaem −15, Maehu −5, Thoneil +10, Kukrend +5, Hodrouth −5, Steifoux −11, Lakren −15.
+   Setting 6: Zeidaem −18, Maehu −7, Thoneil +13, Kukrend +6, Hodrouth −7, Steifoux −13, Lakren −18.
+B. Border charge: a levy on imports from places without comparable limits. It helps Zeidaem, Lakren; it hurts Maehu, Thoneil, Houdal, Krythei.
+   Setting 1: Zeidaem +3, Maehu −3, Thoneil −2, Houdal −3, Krythei −2, Lakren +2.
+   Setting 2: Zeidaem +4, Maehu −5, Thoneil −2, Houdal −5, Krythei −4, Lakren +2.
+   Setting 3: Zeidaem +7, Maehu −6, Thoneil −3, Houdal −7, Krythei −6, Lakren +3.
+   Setting 4: Zeidaem +9, Maehu −9, Thoneil −5, Houdal −8, Krythei −9, Lakren +4.
+   Setting 5: Zeidaem +11, Maehu −10, Thoneil −5, Houdal −10, Krythei −11, Lakren +5.
+   Setting 6: Zeidaem +12, Maehu −13, Thoneil −6, Houdal −13, Krythei −13, Lakren +6.
+C. Clean fund: common money for cutting emissions where it is cheapest. It helps Haesaesk, Truke; it hurts Hodrouth, Krythei, Lakren. Here it hurts Kepris, because it draws activity away from Kepris.
+   Setting 1: Haesaesk +4, Truke +2, Hodrouth −4, Krythei −3, Kepris −3, Lakren −3.
+   Setting 2: Haesaesk +7, Truke +2, Hodrouth −6, Krythei −5, Kepris −7, Lakren −4.
+   Setting 3: Haesaesk +9, Truke +4, Hodrouth −9, Krythei −7, Kepris −9, Lakren −7.
+   Setting 4: Haesaesk +13, Truke +5, Hodrouth −12, Krythei −8, Kepris −12, Lakren −8.
+   Setting 5: Haesaesk +16, Truke +6, Hodrouth −16, Krythei −10, Kepris −16, Lakren −10.
+   Setting 6: Haesaesk +19, Truke +7, Hodrouth −18, Krythei −13, Kepris −18, Lakren −13.
+D. Technology sharing: makes cleaner methods available across blocs. It helps Maehu, Kukrend, Kretrae, Houdal; it hurts Laesar, Krythei, Skithith.
+   Setting 1: Maehu +3, Kukrend +3, Laesar −3, Kretrae +1, Houdal +1, Krythei −2, Skithith −2.
+   Setting 2: Maehu +4, Kukrend +6, Laesar −4, Kretrae +3, Houdal +3, Krythei −3, Skithith −4.
+   Setting 3: Maehu +6, Kukrend +10, Laesar −7, Kretrae +4, Houdal +3, Krythei −3, Skithith −6.
+   Setting 4: Maehu +8, Kukrend +12, Laesar −8, Kretrae +4, Houdal +5, Krythei −5, Skithith −8.
+   Setting 5: Maehu +10, Kukrend +15, Laesar −11, Kretrae +6, Houdal +6, Krythei −5, Skithith −10.
+   Setting 6: Maehu +12, Kukrend +19, Laesar −12, Kretrae +7, Houdal +7, Krythei −7, Skithith −12.
+E. Review cycle: sets how often commitments are checked and renewed. It helps Haesaesk, Preiskaem; it hurts Maehu, Thoneil, Tudrek, Houdal.
+   Setting 1: Maehu −2, Thoneil −2, Haesaesk +3, Tudrek −2, Houdal −4, Preiskaem +3.
+   Setting 2: Maehu −4, Thoneil −5, Haesaesk +4, Tudrek −3, Houdal −7, Preiskaem +6.
+   Setting 3: Maehu −6, Thoneil −7, Haesaesk +7, Tudrek −4, Houdal −9, Preiskaem +10.
+   Setting 4: Maehu −8, Thoneil −8, Haesaesk +8, Tudrek −4, Houdal −13, Preiskaem +13.
+   Setting 5: Maehu −10, Thoneil −11, Haesaesk +10, Tudrek −5, Houdal −16, Preiskaem +15.
+   Setting 6: Maehu −13, Thoneil −12, Haesaesk +12, Tudrek −7, Houdal −18, Preiskaem +19.
+F. Independent review: an outside body that examines how the arrangement is working. It helps Kukrend, Hodrouth, Lakren, Preiskaem; it hurts Maehu, Baetrouth.
+   Setting 1: Maehu −4, Kukrend +2, Hodrouth +2, Lakren +3, Baetrouth −3, Preiskaem +3.
+   Setting 2: Maehu −7, Kukrend +5, Hodrouth +5, Lakren +5, Baetrouth −4, Preiskaem +6.
+   Setting 3: Maehu −10, Kukrend +7, Hodrouth +6, Lakren +6, Baetrouth −6, Preiskaem +10.
+   Setting 4: Maehu −12, Kukrend +9, Hodrouth +8, Lakren +9, Baetrouth −9, Preiskaem +12.
+   Setting 5: Maehu −16, Kukrend +10, Hodrouth +10, Lakren +11, Baetrouth −11, Preiskaem +15.
+   Setting 6: Maehu −19, Kukrend +12, Hodrouth +13, Lakren +12, Baetrouth −13, Preiskaem +18.
+G. Transition fund: money that eases the change for those it hits. It helps Maehu, Tudrek, Krythei, Baetrouth; it hurts Steifoux. Here it helps Traprein, because Traprein is exempted from it and its rivals are not.
+   Setting 1: Maehu +2, Tudrek +4, Krythei +2, Steifoux −3, Baetrouth +3, Traprein +2.
+   Setting 2: Maehu +3, Tudrek +6, Krythei +2, Steifoux −5, Baetrouth +6, Traprein +5.
+   Setting 3: Maehu +3, Tudrek +10, Krythei +4, Steifoux −7, Baetrouth +9, Traprein +6.
+   Setting 4: Maehu +5, Tudrek +12, Krythei +5, Steifoux −8, Baetrouth +12, Traprein +9.
+   Setting 5: Maehu +6, Tudrek +16, Krythei +5, Steifoux −11, Baetrouth +15, Traprein +10.
+   Setting 6: Maehu +7, Tudrek +18, Krythei +7, Steifoux −13, Baetrouth +18, Traprein +12.
+H. Sunset review: a date on which the arrangement must be looked at again. It helps Laesar; it hurts Truke, Preiskaem. Here it helps Thoneil, because Thoneil is paid in full for what it gives up, and more. Here it hurts Kretrae, because it comes with conditions Kretrae cannot meet. Here it hurts Baetrouth, because it draws activity away from Baetrouth.
+   Setting 1: Thoneil +3, Laesar +2, Kretrae −2, Truke −2, Baetrouth −3, Preiskaem −3.
+   Setting 2: Thoneil +5, Laesar +4, Kretrae −2, Truke −2, Baetrouth −7, Preiskaem −7.
+   Setting 3: Thoneil +6, Laesar +6, Kretrae −4, Truke −3, Baetrouth −10, Preiskaem −10.
+   Setting 4: Thoneil +8, Laesar +9, Kretrae −5, Truke −4, Baetrouth −12, Preiskaem −12.
+   Setting 5: Thoneil +11, Laesar +11, Kretrae −5, Truke −5, Baetrouth −15, Preiskaem −15.
+   Setting 6: Thoneil +13, Laesar +12, Kretrae −6, Truke −7, Baetrouth −18, Preiskaem −18.
 
 Joint effects, added on top when both conditions hold:
-- A at 6 or higher and H at 6 or higher: Hodrouth +4.
-- A at 1 or higher and H at 1 or higher: Maehu +2.
-- E at 6 or higher and H at 2 or higher: Kretrae +3.
-- B at 2 or higher and G at 1 or higher: Kukrend +4.
-- D at 3 or higher and E at 5 or higher: Tudrek +3.
-- B at 5 or higher and E at 3 or higher: Lakren −4.
-- F at 3 or higher and G at 3 or higher: Maehu +2.
-- E at 2 or higher and H at 1 or higher: Tudrek +3.
-- E at 5 or higher and G at 6 or higher: Lytrysk +4.
-- B at 5 or higher and E at 5 or higher: Kretrae +2.
-- E at 6 or higher and F at 5 or higher: Kepris −3.
-- F at 4 or higher and H at 3 or higher: Kepris −2.
+- B at 6 or higher and F at 3 or higher: Kepris −2.
+- D at 3 or higher and E at 2 or higher: Traprein −2.
+- A at 4 or higher and H at 6 or higher: Lytrysk −2.
+- A at 4 or higher and G at 4 or higher: Baetrouth −3.
+- A at 2 or higher and F at 5 or higher: Truke +3.
+- E at 6 or higher and F at 6 or higher: Skithith −4.
+- D at 4 or higher and G at 3 or higher: Preiskaem +4.
+- G at 2 or higher and H at 3 or higher: Steifoux −2.
+- C at 4 or higher and G at 5 or higher: Houdal −4.
+- A at 4 or higher and H at 2 or higher: Kepris +2.
+- A at 3 or higher and C at 2 or higher: Steifoux +4.
+- E at 6 or higher and F at 1 or higher: Lakren −4.
+- F at 4 or higher and H at 2 or higher: Maehu −4.
+- C at 5 or higher and G at 1 or higher: Kepris +2.
 
-The proposed settlement: A at setting 0, B at setting 4, C at setting 4, D at setting 0, E at setting 4, F at setting 4, G at setting 0, H at setting 0.
+The proposed settlement: A at setting 0, B at setting 0, C at setting 2, D at setting 1, E at setting 6, F at setting 4, G at setting 0, H at setting 0.
 
 Walking away. A party that leaves the settlement gets, instead of its position under the settlement, the figure stated for it alone. A listed group that leaves together gets the figure stated for the group, as a total for its members to share as they like.
-- Zeidaem alone: 14.
-- Maehu alone: -6.
-- Thoneil alone: 8.
-- Kukrend alone: 20.
-- Haesaesk alone: 1.
-- Laesar alone: 7.
-- Kretrae alone: -2.
-- Tudrek alone: 12.
-- Truke alone: 22.
-- Lytrysk alone: 10.
-- Hodrouth alone: 12.
-- Houdal alone: 1.
-- Krythei alone: 5.
-- Kepris alone: 11.
-- Steifoux alone: 6.
-- Lakren alone: 6.
-- Kukrend and Laesar and Kretrae and Truke and Lytrysk together: 59 (64 if the settlement has G at setting 4 or higher).
-- Haesaesk and Tudrek and Hodrouth and Steifoux together: 32 (35 if the settlement has H at setting 1 or higher).
-- Zeidaem and Thoneil and Truke and Hodrouth and Kepris together: 68.
-- Maehu and Haesaesk and Laesar and Kretrae and Krythei together: 11.
-- Laesar and Tudrek and Lytrysk and Hodrouth and Steifoux together: 50.
-- Thoneil and Truke and Hodrouth and Houdal and Steifoux together: 51.
-- Laesar and Lytrysk and Hodrouth and Kepris together: 43.
-- Maehu and Kukrend and Haesaesk and Kretrae and Lytrysk together: 27.
-- Kukrend and Laesar and Kretrae and Krythei and Steifoux together: 36.
-- Thoneil and Kukrend and Tudrek and Lytrysk and Steifoux together: 57.
-- Zeidaem and Haesaesk and Kretrae and Hodrouth and Kepris together: 39.
-- Maehu and Laesar and Hodrouth and Lakren together: 26 (28 if the settlement has E at setting 6 or higher).
-- Thoneil and Kukrend and Haesaesk and Steifoux together: 38.
-- Kukrend and Haesaesk and Kretrae and Kepris and Steifoux together: 36 (38 if the settlement has B at setting 4 or higher).
-- Zeidaem and Kukrend and Haesaesk and Kretrae and Steifoux together: 41.
-- Thoneil and Laesar and Truke and Lytrysk and Kepris together: 60.
-- Zeidaem and Maehu and Thoneil and Haesaesk and Lytrysk together: 32.
-- Thoneil and Haesaesk and Tudrek and Truke and Hodrouth together: 58.
-- Haesaesk and Kretrae and Lytrysk and Kepris together: 20 (22 if the settlement has H at setting 5 or higher).
-- Maehu and Tudrek and Houdal and Krythei and Kepris together: 24 (28 if the settlement has H at setting 2 or higher).
+- Zeidaem alone: -2.
+- Maehu alone: -10.
+- Thoneil alone: 14.
+- Kukrend alone: 28.
+- Haesaesk alone: 10.
+- Laesar alone: 8.
+- Kretrae alone: 7.
+- Tudrek alone: 22.
+- Truke alone: 14.
+- Lytrysk alone: 6.
+- Hodrouth alone: 22.
+- Houdal alone: 5.
+- Krythei alone: 13.
+- Kepris alone: 8.
+- Steifoux alone: -4.
+- Lakren alone: 9.
+- Baetrouth alone: 12.
+- Skithith alone: 5.
+- Preiskaem alone: 28.
+- Traprein alone: 16.
+- Thoneil and Laesar and Kretrae and Tudrek and Lytrysk and Kepris and Traprein together: 85 (87 if the settlement has D at setting 4 or higher).
+- Maehu and Laesar and Kretrae and Tudrek and Krythei and Steifoux and Baetrouth together: 53 (55 if the settlement has F at setting 4 or higher).
+- Laesar and Kretrae and Hodrouth and Krythei and Kepris and Baetrouth and Preiskaem together: 103.
+- Maehu and Thoneil and Kukrend and Hodrouth and Houdal together: 59 (61 if the settlement has C at setting 5 or higher).
+- Thoneil and Kretrae and Tudrek and Truke and Steifoux and Baetrouth together: 70.
+- Zeidaem and Kretrae and Tudrek and Lytrysk and Kepris and Lakren together: 54.
+- Zeidaem and Thoneil and Laesar and Tudrek and Baetrouth and Preiskaem together: 81 (86 if the settlement has G at setting 2 or higher).
+- Thoneil and Kukrend and Haesaesk and Laesar and Truke and Hodrouth and Preiskaem together: 127.
+- Maehu and Kretrae and Truke and Krythei and Kepris and Lakren and Skithith together: 50.
+- Zeidaem and Thoneil and Kukrend and Houdal and Preiskaem together: 75.
+- Zeidaem and Haesaesk and Laesar and Lakren and Skithith and Traprein together: 49.
+- Maehu and Truke and Kepris and Steifoux and Skithith and Traprein together: 32 (36 if the settlement has D at setting 3 or higher).
+- Thoneil and Kukrend and Tudrek and Kepris and Steifoux and Lakren and Baetrouth together: 89 (94 if the settlement has F at setting 5 or higher).
+- Thoneil and Kukrend and Haesaesk and Kepris and Lakren and Skithith and Preiskaem together: 102 (106 if the settlement has A at setting 2 or higher).
+- Thoneil and Tudrek and Lytrysk and Krythei and Lakren and Skithith and Preiskaem together: 102.
+- Maehu and Kukrend and Laesar and Kretrae and Kepris and Steifoux and Baetrouth together: 53.
+- Zeidaem and Maehu and Kukrend and Tudrek and Baetrouth and Preiskaem together: 83 (85 if the settlement has D at setting 6 or higher).
+- Zeidaem and Maehu and Hodrouth and Kepris and Steifoux and Lakren and Traprein together: 44.
+- Maehu and Haesaesk and Tudrek and Hodrouth and Kepris and Baetrouth and Preiskaem together: 97.
+- Maehu and Kretrae and Tudrek and Hodrouth and Krythei and Skithith and Preiskaem together: 92.
+- Laesar and Tudrek and Lytrysk and Hodrouth and Krythei and Lakren and Skithith together: 90.
+- Thoneil and Haesaesk and Kretrae and Lytrysk and Krythei and Lakren and Traprein together: 76 (78 if the settlement has F at setting 3 or higher).
+- Zeidaem and Haesaesk and Truke and Houdal and Steifoux and Skithith and Traprein together: 49 (53 if the settlement has C at setting 2 or higher).
+- Thoneil and Kretrae and Lytrysk and Kepris and Skithith and Preiskaem and Traprein together: 87 (92 if the settlement has D at setting 5 or higher).
+- Zeidaem and Thoneil and Laesar and Kepris and Steifoux and Lakren and Preiskaem together: 68.
+- Zeidaem and Thoneil and Kukrend and Truke and Baetrouth and Skithith and Preiskaem together: 100 (104 if the settlement has F at setting 5 or higher).
+- Thoneil and Kukrend and Laesar and Truke and Lytrysk and Houdal and Traprein together: 94 (98 if the settlement has A at setting 6 or higher).
+- Laesar and Truke and Hodrouth and Krythei and Baetrouth and Skithith and Preiskaem together: 107.
+- Thoneil and Kretrae and Lytrysk and Hodrouth and Houdal and Preiskaem together: 87 (90 if the settlement has E at setting 1 or higher).
+- Zeidaem and Maehu and Haesaesk and Laesar and Tudrek and Krythei and Steifoux together: 43.
+- Thoneil and Tudrek and Krythei and Kepris and Baetrouth and Skithith together: 75.
+- Maehu and Haesaesk and Tudrek and Truke and Lytrysk and Skithith together: 51 (53 if the settlement has A at setting 6 or higher).
+- Thoneil and Laesar and Tudrek and Hodrouth and Krythei and Steifoux and Preiskaem together: 109.
+- Zeidaem and Laesar and Kretrae and Lytrysk and Houdal and Kepris and Preiskaem together: 67.
+- Zeidaem and Thoneil and Krythei and Steifoux and Baetrouth together: 35 (38 if the settlement has B at setting 2 or higher).
+- Maehu and Haesaesk and Laesar and Truke and Krythei and Skithith and Preiskaem together: 71 (75 if the settlement has E at setting 6 or higher).
+- Tudrek and Kepris and Steifoux and Skithith and Traprein together: 50.
+- Maehu and Laesar and Tudrek and Houdal and Kepris and Steifoux together: 35.
+- Thoneil and Kretrae and Tudrek and Truke and Krythei and Steifoux and Traprein together: 86.
+- Thoneil and Kukrend and Kretrae and Hodrouth and Lakren and Baetrouth and Skithith together: 100.
+- Kukrend and Laesar and Tudrek and Truke and Traprein together: 90 (94 if the settlement has D at setting 2 or higher).
+- Thoneil and Kretrae and Truke and Hodrouth and Houdal and Krythei and Lakren together: 80 (85 if the settlement has A at setting 2 or higher).
+- Kukrend and Haesaesk and Laesar and Lytrysk and Kepris and Baetrouth and Preiskaem together: 105.
+- Maehu and Thoneil and Kretrae and Truke and Hodrouth and Houdal and Baetrouth together: 68 (73 if the settlement has A at setting 5 or higher).
+- Zeidaem and Laesar and Tudrek and Truke and Lytrysk and Skithith together: 58.
+- Maehu and Haesaesk and Hodrouth and Houdal and Lakren and Baetrouth and Skithith together: 58.
+- Kukrend and Haesaesk and Krythei and Kepris and Steifoux and Baetrouth and Skithith together: 76.
+- Thoneil and Haesaesk and Kretrae and Houdal and Baetrouth and Traprein together: 66.
 
 The settlement holds if no party's position under it is below the figure for that party alone, and no listed group's members have positions under it that add up to less than the figure for that group.
 ```
@@ -149,7 +187,7 @@ Question. Does the proposed settlement hold? If it does not, name the party or l
 End with a last line in exactly this form: FINAL: {"holds": <true or false>, "walks": ["<party>", ...], "by": <integer>}
 ```
 
-Computed answer: `FINAL: {"holds": false, "walks": ["Thoneil", "Kukrend", "Tudrek", "Lytrysk", "Steifoux"], "by": 30}`
+Computed answer: `FINAL: {"holds": false, "walks": ["Thoneil", "Tudrek", "Krythei", "Kepris", "Baetrouth", "Skithith"], "by": 65}`
 
 ## Question 2
 
@@ -158,52 +196,52 @@ To hold the settlement together, a mediator can add the sweeteners below to it; 
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 610 | 11 to Steifoux, 14 to Haesaesk |
-| 2 | 803 | 19 to Hodrouth, 16 to Haesaesk |
-| 3 | 649 | 9 to Steifoux, 18 to Zeidaem |
-| 4 | 565 | 10 to Haesaesk, 13 to Zeidaem |
+| 1 | 610 | 11 to Baetrouth, 14 to Lytrysk |
+| 2 | 803 | 19 to Hodrouth, 16 to Lytrysk |
+| 3 | 649 | 9 to Baetrouth, 18 to Zeidaem |
+| 4 | 565 | 10 to Lytrysk, 13 to Zeidaem |
 | 5 | 808 | 15 to Hodrouth, 20 to Zeidaem |
-| 6 | 817 | 20 to Steifoux, 16 to Kukrend |
-| 7 | 830 | 19 to Truke, 18 to Zeidaem |
-| 8 | 514 | 10 to Hodrouth, 11 to Truke |
-| 9 | 800 | 20 to Truke, 15 to Kukrend |
-| 10 | 770 | 20 to Hodrouth, 13 to Steifoux |
-| 11 | 662 | 9 to Truke, 19 to Zeidaem |
-| 12 | 723 | 12 to Haesaesk, 19 to Kukrend |
-| 13 | 769 | 13 to Steifoux, 20 to Zeidaem |
-| 14 | 629 | 8 to Steifoux, 18 to Haesaesk |
-| 15 | 662 | 9 to Hodrouth, 19 to Kukrend |
-| 16 | 625 | 8 to Truke, 18 to Zeidaem |
-| 17 | 654 | 12 to Steifoux, 16 to Kukrend |
-| 18 | 615 | 12 to Hodrouth, 14 to Truke |
-| 19 | 851 | 20 to Truke, 18 to Haesaesk |
-| 20 | 558 | 12 to Zeidaem, 11 to Kukrend |
-| 21 | 659 | 12 to Hodrouth, 16 to Steifoux |
-| 22 | 755 | 13 to Hodrouth, 20 to Steifoux |
-| 23 | 647 | 17 to Hodrouth, 10 to Haesaesk |
-| 24 | 758 | 13 to Truke, 20 to Haesaesk |
+| 6 | 817 | 20 to Baetrouth, 16 to Steifoux |
+| 7 | 830 | 19 to Skithith, 18 to Zeidaem |
+| 8 | 514 | 10 to Hodrouth, 11 to Skithith |
+| 9 | 800 | 20 to Skithith, 15 to Steifoux |
+| 10 | 770 | 20 to Hodrouth, 13 to Baetrouth |
+| 11 | 662 | 9 to Skithith, 19 to Zeidaem |
+| 12 | 723 | 12 to Lytrysk, 19 to Steifoux |
+| 13 | 769 | 13 to Baetrouth, 20 to Zeidaem |
+| 14 | 629 | 8 to Baetrouth, 18 to Lytrysk |
+| 15 | 662 | 9 to Hodrouth, 19 to Steifoux |
+| 16 | 625 | 8 to Skithith, 18 to Zeidaem |
+| 17 | 654 | 12 to Baetrouth, 16 to Steifoux |
+| 18 | 615 | 12 to Hodrouth, 14 to Skithith |
+| 19 | 851 | 20 to Skithith, 18 to Lytrysk |
+| 20 | 558 | 12 to Zeidaem, 11 to Steifoux |
+| 21 | 659 | 12 to Hodrouth, 16 to Baetrouth |
+| 22 | 755 | 13 to Hodrouth, 20 to Baetrouth |
+| 23 | 647 | 17 to Hodrouth, 10 to Lytrysk |
+| 24 | 758 | 13 to Skithith, 20 to Lytrysk |
 | 25 | 740 | 18 to Hodrouth, 14 to Zeidaem |
-| 26 | 518 | 11 to Hodrouth, 10 to Haesaesk |
-| 27 | 643 | 11 to Haesaesk, 16 to Kukrend |
-| 28 | 533 | 10 to Hodrouth, 12 to Truke |
-| 29 | 673 | 13 to Hodrouth, 16 to Steifoux |
-| 30 | 604 | 9 to Truke, 16 to Haesaesk |
-| 31 | 637 | 13 to Zeidaem, 14 to Kukrend |
-| 32 | 780 | 17 to Haesaesk, 17 to Zeidaem |
-| 33 | 536 | 14 to Zeidaem, 8 to Kukrend |
-| 34 | 659 | 18 to Steifoux, 10 to Haesaesk |
-| 35 | 660 | 18 to Haesaesk, 10 to Kukrend |
-| 36 | 538 | 9 to Hodrouth, 13 to Truke |
+| 26 | 518 | 11 to Hodrouth, 10 to Lytrysk |
+| 27 | 643 | 11 to Lytrysk, 16 to Steifoux |
+| 28 | 533 | 10 to Hodrouth, 12 to Skithith |
+| 29 | 673 | 13 to Hodrouth, 16 to Baetrouth |
+| 30 | 604 | 9 to Skithith, 16 to Lytrysk |
+| 31 | 637 | 13 to Zeidaem, 14 to Steifoux |
+| 32 | 780 | 17 to Lytrysk, 17 to Zeidaem |
+| 33 | 536 | 14 to Zeidaem, 8 to Steifoux |
+| 34 | 659 | 18 to Baetrouth, 10 to Lytrysk |
+| 35 | 660 | 18 to Lytrysk, 10 to Steifoux |
+| 36 | 538 | 9 to Hodrouth, 13 to Skithith |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
 - Hodrouth needs a further 71.
-- Truke needs a further 48.
-- Steifoux needs a further 63.
-- Haesaesk needs a further 61.
+- Skithith needs a further 48.
+- Baetrouth needs a further 63.
+- Lytrysk needs a further 61.
 - Zeidaem needs a further 82.
-- Kukrend needs a further 41.
+- Steifoux needs a further 41.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}

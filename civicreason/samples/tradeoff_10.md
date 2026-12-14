@@ -37,85 +37,85 @@ A party's position is a number of saethousk; higher is better for that party. Pr
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are and costs nothing.
 A. Merit hiring: fills public posts by examination and record. It works for Raekound, Stepo, Pramex; it works against Lyskesk, Nygi, Fykrur, Bounand. Here it works for Mynei, because Mynei is exempted from it and its rivals are not. Here it works for Zosik, because Zosik is paid in full for what it gives up, and more.
-   Setting 1 (cost 45): Raekound +1, Lyskesk −1, Nygi −4, Mynei +3, Stepo +3, Fykrur −4, Pramex +3, Zosik +3, Bounand −2.
-   Setting 2 (cost 48): Raekound +2, Lyskesk −3, Nygi −6, Mynei +6, Stepo +7, Fykrur −6, Pramex +4, Zosik +6, Bounand −3.
-   Setting 3 (cost 56): Raekound +3, Lyskesk −4, Nygi −10, Mynei +10, Stepo +9, Fykrur −10, Pramex +7, Zosik +9, Bounand −3.
-   Setting 4 (cost 58): Raekound +5, Lyskesk −5, Nygi −12, Mynei +12, Stepo +12, Fykrur −12, Pramex +9, Zosik +13, Bounand −5.
-   Setting 5 (cost 62): Raekound +6, Lyskesk −5, Nygi −15, Mynei +15, Stepo +15, Fykrur −15, Pramex +10, Zosik +16, Bounand −5.
-   Setting 6 (cost 64): Raekound +7, Lyskesk −7, Nygi −19, Mynei +19, Stepo +18, Fykrur −19, Pramex +12, Zosik +19, Bounand −6.
-   Setting 7 (cost 67): Raekound +7, Lyskesk −7, Nygi −21, Mynei +21, Stepo +22, Fykrur −21, Pramex +14, Zosik +21, Bounand −8.
-   Setting 8 (cost 68): Raekound +9, Lyskesk −9, Nygi −25, Mynei +25, Stepo +25, Fykrur −25, Pramex +16, Zosik +25, Bounand −8.
-   Setting 9 (cost 78): Raekound +9, Lyskesk −10, Nygi −27, Mynei +27, Stepo +28, Fykrur −28, Pramex +18, Zosik +28, Bounand −9.
+   Setting 1 (cost 40): Raekound +1, Lyskesk −1, Nygi −4, Mynei +3, Stepo +3, Fykrur −4, Pramex +3, Zosik +3, Bounand −2.
+   Setting 2 (cost 41): Raekound +2, Lyskesk −3, Nygi −6, Mynei +6, Stepo +7, Fykrur −6, Pramex +4, Zosik +6, Bounand −3.
+   Setting 3 (cost 44): Raekound +3, Lyskesk −4, Nygi −10, Mynei +10, Stepo +9, Fykrur −10, Pramex +7, Zosik +9, Bounand −3.
+   Setting 4 (cost 52): Raekound +5, Lyskesk −5, Nygi −12, Mynei +12, Stepo +12, Fykrur −12, Pramex +9, Zosik +13, Bounand −5.
+   Setting 5 (cost 54): Raekound +6, Lyskesk −5, Nygi −15, Mynei +15, Stepo +15, Fykrur −15, Pramex +10, Zosik +16, Bounand −5.
+   Setting 6 (cost 58): Raekound +7, Lyskesk −7, Nygi −19, Mynei +19, Stepo +18, Fykrur −19, Pramex +12, Zosik +19, Bounand −6.
+   Setting 7 (cost 63): Raekound +7, Lyskesk −7, Nygi −21, Mynei +21, Stepo +22, Fykrur −21, Pramex +14, Zosik +21, Bounand −8.
+   Setting 8 (cost 67): Raekound +9, Lyskesk −9, Nygi −25, Mynei +25, Stepo +25, Fykrur −25, Pramex +16, Zosik +25, Bounand −8.
+   Setting 9 (cost 79): Raekound +9, Lyskesk −10, Nygi −27, Mynei +27, Stepo +28, Fykrur −28, Pramex +18, Zosik +28, Bounand −9.
 B. Direct transfers: pays help straight to households. It works for Lyskesk, Todreim, Bounand, Kreipaem; it works against Thizus, Skoudend, Steisti. Here it works for Neitaex, because it lifts a heavier burden that Neitaex carried before.
-   Setting 1 (cost 52): Lyskesk +3, Todreim +4, Thizus −1, Skoudend −3, Steisti −3, Neitaex +2, Bounand +2, Kreipaem +4.
-   Setting 2 (cost 55): Lyskesk +5, Todreim +7, Thizus −2, Skoudend −4, Steisti −4, Neitaex +3, Bounand +2, Kreipaem +7.
-   Setting 3 (cost 62): Lyskesk +7, Todreim +10, Thizus −3, Skoudend −7, Steisti −7, Neitaex +4, Bounand +3, Kreipaem +10.
-   Setting 4 (cost 67): Lyskesk +8, Todreim +13, Thizus −5, Skoudend −9, Steisti −8, Neitaex +4, Bounand +5, Kreipaem +13.
-   Setting 5 (cost 69): Lyskesk +10, Todreim +16, Thizus −6, Skoudend −11, Steisti −11, Neitaex +5, Bounand +5, Kreipaem +15.
-   Setting 6 (cost 71): Lyskesk +12, Todreim +18, Thizus −6, Skoudend −12, Steisti −12, Neitaex +6, Bounand +6, Kreipaem +18.
-   Setting 7 (cost 73): Lyskesk +15, Todreim +22, Thizus −8, Skoudend −14, Steisti −14, Neitaex +8, Bounand +8, Kreipaem +22.
+   Setting 1 (cost 40): Lyskesk +3, Todreim +4, Thizus −1, Skoudend −3, Steisti −3, Neitaex +2, Bounand +2, Kreipaem +4.
+   Setting 2 (cost 45): Lyskesk +5, Todreim +7, Thizus −2, Skoudend −4, Steisti −4, Neitaex +3, Bounand +2, Kreipaem +7.
+   Setting 3 (cost 47): Lyskesk +7, Todreim +10, Thizus −3, Skoudend −7, Steisti −7, Neitaex +4, Bounand +3, Kreipaem +10.
+   Setting 4 (cost 62): Lyskesk +8, Todreim +13, Thizus −5, Skoudend −9, Steisti −8, Neitaex +4, Bounand +5, Kreipaem +13.
+   Setting 5 (cost 63): Lyskesk +10, Todreim +16, Thizus −6, Skoudend −11, Steisti −11, Neitaex +5, Bounand +5, Kreipaem +15.
+   Setting 6 (cost 70): Lyskesk +12, Todreim +18, Thizus −6, Skoudend −12, Steisti −12, Neitaex +6, Bounand +6, Kreipaem +18.
+   Setting 7 (cost 76): Lyskesk +15, Todreim +22, Thizus −8, Skoudend −14, Steisti −14, Neitaex +8, Bounand +8, Kreipaem +22.
    Setting 8 (cost 77): Lyskesk +17, Todreim +25, Thizus −9, Skoudend −16, Steisti −16, Neitaex +9, Bounand +9, Kreipaem +25.
    Setting 9 (cost 79): Lyskesk +19, Todreim +28, Thizus −10, Skoudend −19, Steisti −19, Neitaex +9, Bounand +10, Kreipaem +27.
 C. Audit: checks how public money was spent. It works for Bofouk, Todreim, Stepo, Pramex; it works against Nygi, Fykrur, Zosik. Here it works for Teidrark, because Teidrark supplies what it calls for.
    Setting 1 (cost 41): Bofouk +2, Todreim +2, Nygi −2, Stepo +3, Fykrur −3, Pramex +2, Zosik −2, Teidrark +2.
-   Setting 2 (cost 45): Bofouk +3, Todreim +3, Nygi −3, Stepo +4, Fykrur −6, Pramex +5, Zosik −4, Teidrark +5.
-   Setting 3 (cost 52): Bofouk +3, Todreim +4, Nygi −3, Stepo +6, Fykrur −9, Pramex +7, Zosik −7, Teidrark +6.
-   Setting 4 (cost 54): Bofouk +4, Todreim +4, Nygi −5, Stepo +9, Fykrur −12, Pramex +9, Zosik −8, Teidrark +9.
-   Setting 5 (cost 58): Bofouk +6, Todreim +6, Nygi −6, Stepo +10, Fykrur −15, Pramex +10, Zosik −10, Teidrark +11.
-   Setting 6 (cost 61): Bofouk +6, Todreim +7, Nygi −6, Stepo +13, Fykrur −19, Pramex +12, Zosik −12, Teidrark +12.
-   Setting 7 (cost 63): Bofouk +7, Todreim +7, Nygi −7, Stepo +15, Fykrur −21, Pramex +14, Zosik −15, Teidrark +14.
-   Setting 8 (cost 67): Bofouk +9, Todreim +9, Nygi −9, Stepo +17, Fykrur −25, Pramex +17, Zosik −16, Teidrark +17.
-   Setting 9 (cost 69): Bofouk +9, Todreim +9, Nygi −10, Stepo +19, Fykrur −28, Pramex +19, Zosik −19, Teidrark +19.
+   Setting 2 (cost 44): Bofouk +3, Todreim +3, Nygi −3, Stepo +4, Fykrur −6, Pramex +5, Zosik −4, Teidrark +5.
+   Setting 3 (cost 47): Bofouk +3, Todreim +4, Nygi −3, Stepo +6, Fykrur −9, Pramex +7, Zosik −7, Teidrark +6.
+   Setting 4 (cost 55): Bofouk +4, Todreim +4, Nygi −5, Stepo +9, Fykrur −12, Pramex +9, Zosik −8, Teidrark +9.
+   Setting 5 (cost 56): Bofouk +6, Todreim +6, Nygi −6, Stepo +10, Fykrur −15, Pramex +10, Zosik −10, Teidrark +11.
+   Setting 6 (cost 58): Bofouk +6, Todreim +7, Nygi −6, Stepo +13, Fykrur −19, Pramex +12, Zosik −12, Teidrark +12.
+   Setting 7 (cost 60): Bofouk +7, Todreim +7, Nygi −7, Stepo +15, Fykrur −21, Pramex +14, Zosik −15, Teidrark +14.
+   Setting 8 (cost 63): Bofouk +9, Todreim +9, Nygi −9, Stepo +17, Fykrur −25, Pramex +17, Zosik −16, Teidrark +17.
+   Setting 9 (cost 75): Bofouk +9, Todreim +9, Nygi −10, Stepo +19, Fykrur −28, Pramex +19, Zosik −19, Teidrark +19.
 D. Ward budgets: money that each ward decides how to spend. It works for Mouskik, Zatryx, Teidrark; it works against Raekound, Todreim, Stepo. Here it works against Thaekrys, because it is paid for by a levy on Thaekrys. Here it works against Steisti, because it arrives too late for Steisti.
-   Setting 1 (cost 40): Mouskik +1, Zatryx +3, Raekound −3, Thaekrys −4, Todreim −3, Stepo −4, Steisti −2, Teidrark +1.
-   Setting 2 (cost 44): Mouskik +2, Zatryx +4, Raekound −5, Thaekrys −7, Todreim −7, Stepo −6, Steisti −4, Teidrark +3.
-   Setting 3 (cost 45): Mouskik +4, Zatryx +7, Raekound −6, Thaekrys −10, Todreim −10, Stepo −10, Steisti −7, Teidrark +3.
+   Setting 1 (cost 44): Mouskik +1, Zatryx +3, Raekound −3, Thaekrys −4, Todreim −3, Stepo −4, Steisti −2, Teidrark +1.
+   Setting 2 (cost 49): Mouskik +2, Zatryx +4, Raekound −5, Thaekrys −7, Todreim −7, Stepo −6, Steisti −4, Teidrark +3.
+   Setting 3 (cost 55): Mouskik +4, Zatryx +7, Raekound −6, Thaekrys −10, Todreim −10, Stepo −10, Steisti −7, Teidrark +3.
    Setting 4 (cost 58): Mouskik +5, Zatryx +8, Raekound −9, Thaekrys −12, Todreim −12, Stepo −12, Steisti −8, Teidrark +4.
-   Setting 5 (cost 63): Mouskik +6, Zatryx +10, Raekound −10, Thaekrys −16, Todreim −15, Stepo −16, Steisti −10, Teidrark +6.
-   Setting 6 (cost 67): Mouskik +6, Zatryx +12, Raekound −13, Thaekrys −19, Todreim −19, Stepo −19, Steisti −13, Teidrark +6.
-   Setting 7 (cost 77): Mouskik +8, Zatryx +14, Raekound −14, Thaekrys −22, Todreim −22, Stepo −21, Steisti −15, Teidrark +7.
-   Setting 8 (cost 78): Mouskik +9, Zatryx +17, Raekound −17, Thaekrys −24, Todreim −25, Stepo −24, Steisti −16, Teidrark +9.
-   Setting 9 (cost 79): Mouskik +9, Zatryx +19, Raekound −18, Thaekrys −27, Todreim −27, Stepo −28, Steisti −18, Teidrark +10.
+   Setting 5 (cost 60): Mouskik +6, Zatryx +10, Raekound −10, Thaekrys −16, Todreim −15, Stepo −16, Steisti −10, Teidrark +6.
+   Setting 6 (cost 64): Mouskik +6, Zatryx +12, Raekound −13, Thaekrys −19, Todreim −19, Stepo −19, Steisti −13, Teidrark +6.
+   Setting 7 (cost 67): Mouskik +8, Zatryx +14, Raekound −14, Thaekrys −22, Todreim −22, Stepo −21, Steisti −15, Teidrark +7.
+   Setting 8 (cost 69): Mouskik +9, Zatryx +17, Raekound −17, Thaekrys −24, Todreim −25, Stepo −24, Steisti −16, Teidrark +9.
+   Setting 9 (cost 72): Mouskik +9, Zatryx +19, Raekound −18, Thaekrys −27, Todreim −27, Stepo −28, Steisti −18, Teidrark +10.
 E. Ombudsman: an office that hears complaints against officials. It works for Raekound, Lyskesk, Todreim, Stepo, Pramex, Kreipaem; it works against Steisti, Zosik. Here it works against Bounand, because it comes with conditions Bounand cannot meet.
-   Setting 1 (cost 45): Raekound +1, Lyskesk +3, Todreim +4, Stepo +4, Steisti −3, Pramex +2, Zosik −3, Bounand −3, Kreipaem +2.
-   Setting 2 (cost 47): Raekound +2, Lyskesk +7, Todreim +6, Stepo +7, Steisti −6, Pramex +2, Zosik −7, Bounand −6, Kreipaem +4.
-   Setting 3 (cost 56): Raekound +4, Lyskesk +10, Todreim +10, Stepo +10, Steisti −10, Pramex +3, Zosik −9, Bounand −10, Kreipaem +6.
-   Setting 4 (cost 60): Raekound +4, Lyskesk +13, Todreim +13, Stepo +13, Steisti −13, Pramex +4, Zosik −12, Bounand −12, Kreipaem +8.
-   Setting 5 (cost 62): Raekound +6, Lyskesk +15, Todreim +16, Stepo +15, Steisti −16, Pramex +5, Zosik −16, Bounand −15, Kreipaem +11.
-   Setting 6 (cost 63): Raekound +7, Lyskesk +19, Todreim +19, Stepo +19, Steisti −18, Pramex +6, Zosik −19, Bounand −18, Kreipaem +12.
+   Setting 1 (cost 40): Raekound +1, Lyskesk +3, Todreim +4, Stepo +4, Steisti −3, Pramex +2, Zosik −3, Bounand −3, Kreipaem +2.
+   Setting 2 (cost 49): Raekound +2, Lyskesk +7, Todreim +6, Stepo +7, Steisti −6, Pramex +2, Zosik −7, Bounand −6, Kreipaem +4.
+   Setting 3 (cost 50): Raekound +4, Lyskesk +10, Todreim +10, Stepo +10, Steisti −10, Pramex +3, Zosik −9, Bounand −10, Kreipaem +6.
+   Setting 4 (cost 52): Raekound +4, Lyskesk +13, Todreim +13, Stepo +13, Steisti −13, Pramex +4, Zosik −12, Bounand −12, Kreipaem +8.
+   Setting 5 (cost 59): Raekound +6, Lyskesk +15, Todreim +16, Stepo +15, Steisti −16, Pramex +5, Zosik −16, Bounand −15, Kreipaem +11.
+   Setting 6 (cost 66): Raekound +7, Lyskesk +19, Todreim +19, Stepo +19, Steisti −18, Pramex +6, Zosik −19, Bounand −18, Kreipaem +12.
    Setting 7 (cost 70): Raekound +8, Lyskesk +21, Todreim +21, Stepo +22, Steisti −22, Pramex +7, Zosik −22, Bounand −21, Kreipaem +15.
-   Setting 8 (cost 77): Raekound +8, Lyskesk +25, Todreim +25, Stepo +24, Steisti −25, Pramex +9, Zosik −25, Bounand −24, Kreipaem +17.
-   Setting 9 (cost 79): Raekound +10, Lyskesk +27, Todreim +28, Stepo +27, Steisti −28, Pramex +10, Zosik −28, Bounand −27, Kreipaem +19.
+   Setting 8 (cost 73): Raekound +8, Lyskesk +25, Todreim +25, Stepo +24, Steisti −25, Pramex +9, Zosik −25, Bounand −24, Kreipaem +17.
+   Setting 9 (cost 80): Raekound +10, Lyskesk +27, Todreim +28, Stepo +27, Steisti −28, Pramex +10, Zosik −28, Bounand −27, Kreipaem +19.
 F. Independent review: an outside body that examines how the arrangement is working. It works for Stepo, Pramex; it works against Mouskik, Thaekrys, Ligreis, Nygi, Fykrur. Here it works against Todreim, because it draws activity away from Todreim. Here it works against Kreipaem, because it is paid for by a levy on Kreipaem.
-   Setting 1 (cost 41): Mouskik −2, Thaekrys −2, Todreim −3, Ligreis −2, Nygi −4, Stepo +4, Fykrur −3, Pramex +3, Kreipaem −1.
+   Setting 1 (cost 43): Mouskik −2, Thaekrys −2, Todreim −3, Ligreis −2, Nygi −4, Stepo +4, Fykrur −3, Pramex +3, Kreipaem −1.
    Setting 2 (cost 44): Mouskik −3, Thaekrys −4, Todreim −7, Ligreis −5, Nygi −7, Stepo +7, Fykrur −4, Pramex +7, Kreipaem −3.
    Setting 3 (cost 47): Mouskik −4, Thaekrys −6, Todreim −10, Ligreis −7, Nygi −10, Stepo +10, Fykrur −7, Pramex +9, Kreipaem −3.
    Setting 4 (cost 49): Mouskik −5, Thaekrys −8, Todreim −13, Ligreis −9, Nygi −13, Stepo +12, Fykrur −9, Pramex +13, Kreipaem −4.
-   Setting 5 (cost 55): Mouskik −6, Thaekrys −11, Todreim −16, Ligreis −11, Nygi −15, Stepo +16, Fykrur −11, Pramex +15, Kreipaem −6.
-   Setting 6 (cost 58): Mouskik −7, Thaekrys −13, Todreim −18, Ligreis −13, Nygi −18, Stepo +19, Fykrur −13, Pramex +19, Kreipaem −7.
-   Setting 7 (cost 67): Mouskik −7, Thaekrys −15, Todreim −21, Ligreis −14, Nygi −22, Stepo +21, Fykrur −14, Pramex +22, Kreipaem −7.
-   Setting 8 (cost 77): Mouskik −8, Thaekrys −16, Todreim −24, Ligreis −16, Nygi −25, Stepo +25, Fykrur −17, Pramex +24, Kreipaem −9.
-   Setting 9 (cost 78): Mouskik −9, Thaekrys −18, Todreim −28, Ligreis −19, Nygi −27, Stepo +27, Fykrur −18, Pramex +28, Kreipaem −10.
+   Setting 5 (cost 63): Mouskik −6, Thaekrys −11, Todreim −16, Ligreis −11, Nygi −15, Stepo +16, Fykrur −11, Pramex +15, Kreipaem −6.
+   Setting 6 (cost 64): Mouskik −7, Thaekrys −13, Todreim −18, Ligreis −13, Nygi −18, Stepo +19, Fykrur −13, Pramex +19, Kreipaem −7.
+   Setting 7 (cost 66): Mouskik −7, Thaekrys −15, Todreim −21, Ligreis −14, Nygi −22, Stepo +21, Fykrur −14, Pramex +22, Kreipaem −7.
+   Setting 8 (cost 73): Mouskik −8, Thaekrys −16, Todreim −24, Ligreis −16, Nygi −25, Stepo +25, Fykrur −17, Pramex +24, Kreipaem −9.
+   Setting 9 (cost 79): Mouskik −9, Thaekrys −18, Todreim −28, Ligreis −19, Nygi −27, Stepo +27, Fykrur −18, Pramex +28, Kreipaem −10.
 G. Transition fund: money that eases the change for those it hits. It works for Zatryx, Lyskesk, Troudeix; it works against Thizus, Skoudend, Neitaex. Here it works for Bofouk, because Bofouk is paid in full for what it gives up, and more. Here it works against Bounand, because it comes with conditions Bounand cannot meet.
-   Setting 1 (cost 40): Zatryx +3, Bofouk +2, Lyskesk +3, Thizus −2, Skoudend −4, Troudeix +4, Neitaex −3, Bounand −1.
-   Setting 2 (cost 44): Zatryx +7, Bofouk +3, Lyskesk +4, Thizus −2, Skoudend −6, Troudeix +7, Neitaex −7, Bounand −2.
-   Setting 3 (cost 52): Zatryx +9, Bofouk +4, Lyskesk +7, Thizus −3, Skoudend −9, Troudeix +10, Neitaex −10, Bounand −3.
-   Setting 4 (cost 58): Zatryx +12, Bofouk +4, Lyskesk +9, Thizus −5, Skoudend −12, Troudeix +12, Neitaex −12, Bounand −5.
-   Setting 5 (cost 60): Zatryx +15, Bofouk +6, Lyskesk +10, Thizus −6, Skoudend −15, Troudeix +15, Neitaex −15, Bounand −6.
-   Setting 6 (cost 64): Zatryx +19, Bofouk +6, Lyskesk +12, Thizus −7, Skoudend −19, Troudeix +19, Neitaex −18, Bounand −7.
-   Setting 7 (cost 69): Zatryx +21, Bofouk +8, Lyskesk +15, Thizus −8, Skoudend −22, Troudeix +22, Neitaex −21, Bounand −8.
-   Setting 8 (cost 72): Zatryx +25, Bofouk +8, Lyskesk +17, Thizus −9, Skoudend −25, Troudeix +24, Neitaex −24, Bounand −9.
+   Setting 1 (cost 43): Zatryx +3, Bofouk +2, Lyskesk +3, Thizus −2, Skoudend −4, Troudeix +4, Neitaex −3, Bounand −1.
+   Setting 2 (cost 46): Zatryx +7, Bofouk +3, Lyskesk +4, Thizus −2, Skoudend −6, Troudeix +7, Neitaex −7, Bounand −2.
+   Setting 3 (cost 47): Zatryx +9, Bofouk +4, Lyskesk +7, Thizus −3, Skoudend −9, Troudeix +10, Neitaex −10, Bounand −3.
+   Setting 4 (cost 48): Zatryx +12, Bofouk +4, Lyskesk +9, Thizus −5, Skoudend −12, Troudeix +12, Neitaex −12, Bounand −5.
+   Setting 5 (cost 51): Zatryx +15, Bofouk +6, Lyskesk +10, Thizus −6, Skoudend −15, Troudeix +15, Neitaex −15, Bounand −6.
+   Setting 6 (cost 57): Zatryx +19, Bofouk +6, Lyskesk +12, Thizus −7, Skoudend −19, Troudeix +19, Neitaex −18, Bounand −7.
+   Setting 7 (cost 76): Zatryx +21, Bofouk +8, Lyskesk +15, Thizus −8, Skoudend −22, Troudeix +22, Neitaex −21, Bounand −8.
+   Setting 8 (cost 78): Zatryx +25, Bofouk +8, Lyskesk +17, Thizus −9, Skoudend −25, Troudeix +24, Neitaex −24, Bounand −9.
    Setting 9 (cost 80): Zatryx +28, Bofouk +10, Lyskesk +18, Thizus −10, Skoudend −28, Troudeix +27, Neitaex −28, Bounand −9.
 H. Sunset review: a date on which the arrangement must be looked at again. It works for Thizus, Neitaex, Teidrark; it works against Raekound, Todreim, Stepo, Pramex, Kreipaem.
-   Setting 1 (cost 40): Raekound −3, Todreim −2, Thizus +4, Stepo −4, Pramex −4, Neitaex +2, Teidrark +2, Kreipaem −2.
+   Setting 1 (cost 41): Raekound −3, Todreim −2, Thizus +4, Stepo −4, Pramex −4, Neitaex +2, Teidrark +2, Kreipaem −2.
    Setting 2 (cost 44): Raekound −4, Todreim −3, Thizus +7, Stepo −6, Pramex −7, Neitaex +4, Teidrark +3, Kreipaem −2.
-   Setting 3 (cost 49): Raekound −6, Todreim −3, Thizus +10, Stepo −10, Pramex −9, Neitaex +7, Teidrark +3, Kreipaem −4.
-   Setting 4 (cost 50): Raekound −9, Todreim −5, Thizus +12, Stepo −13, Pramex −12, Neitaex +8, Teidrark +5, Kreipaem −5.
-   Setting 5 (cost 59): Raekound −10, Todreim −6, Thizus +15, Stepo −16, Pramex −16, Neitaex +11, Teidrark +5, Kreipaem −5.
-   Setting 6 (cost 66): Raekound −12, Todreim −6, Thizus +18, Stepo −19, Pramex −19, Neitaex +12, Teidrark +7, Kreipaem −6.
-   Setting 7 (cost 70): Raekound −15, Todreim −7, Thizus +22, Stepo −21, Pramex −22, Neitaex +14, Teidrark +7, Kreipaem −8.
-   Setting 8 (cost 74): Raekound −16, Todreim −8, Thizus +25, Stepo −25, Pramex −24, Neitaex +16, Teidrark +9, Kreipaem −9.
-   Setting 9 (cost 75): Raekound −18, Todreim −9, Thizus +27, Stepo −28, Pramex −28, Neitaex +18, Teidrark +10, Kreipaem −9.
+   Setting 3 (cost 45): Raekound −6, Todreim −3, Thizus +10, Stepo −10, Pramex −9, Neitaex +7, Teidrark +3, Kreipaem −4.
+   Setting 4 (cost 49): Raekound −9, Todreim −5, Thizus +12, Stepo −13, Pramex −12, Neitaex +8, Teidrark +5, Kreipaem −5.
+   Setting 5 (cost 51): Raekound −10, Todreim −6, Thizus +15, Stepo −16, Pramex −16, Neitaex +11, Teidrark +5, Kreipaem −5.
+   Setting 6 (cost 61): Raekound −12, Todreim −6, Thizus +18, Stepo −19, Pramex −19, Neitaex +12, Teidrark +7, Kreipaem −6.
+   Setting 7 (cost 65): Raekound −15, Todreim −7, Thizus +22, Stepo −21, Pramex −22, Neitaex +14, Teidrark +7, Kreipaem −8.
+   Setting 8 (cost 76): Raekound −16, Todreim −8, Thizus +25, Stepo −25, Pramex −24, Neitaex +16, Teidrark +9, Kreipaem −9.
+   Setting 9 (cost 80): Raekound −18, Todreim −9, Thizus +27, Stepo −28, Pramex −28, Neitaex +18, Teidrark +10, Kreipaem −9.
 
 Joint effects, added on top when both conditions hold:
 - C at 1 or higher and F at 2 or higher: Steisti −3.
@@ -138,18 +138,22 @@ Joint effects, added on top when both conditions hold:
 - B at 9 or higher and E at 8 or higher: Raekound +4.
 - E at 9 or higher and G at 3 or higher: Stepo −4.
 - E at 1 or higher and F at 4 or higher: Thaekrys +3.
+- E at 5 or higher and G at 7 or higher: Mynei +4.
+- C at 5 or higher and G at 2 or higher: Bounand +3.
+- D at 4 or higher and H at 4 or higher: Mynei −3.
+- D at 8 or higher and H at 2 or higher: Thizus −2.
 
-Red lines. A party accepts a package only if it leaves that party's position at or above its red line: Mouskik 18, Zatryx 24, Raekound 4, Staevor 5, Bofouk 11, Thaekrys -13, Lyskesk 14, Todreim 3, Ligreis 6, Thizus 0, Nygi -9, Mynei 33, Stepo 4, Fykrur -14, Skoudend -7, Steisti -20, Troudeix 8, Pramex 22, Zosik 28, Neitaex 20, Teidrark 20, Bounand 6, Kreipaem 33, Faesask 8.
+Red lines. A party accepts a package only if it leaves that party's position at or above its red line: Mouskik 14, Zatryx 17, Raekound 1, Staevor 6, Bofouk 9, Thaekrys -5, Lyskesk -4, Todreim -16, Ligreis 6, Thizus 25, Nygi -15, Mynei 36, Stepo 0, Fykrur -19, Skoudend 7, Steisti 0, Troudeix 8, Pramex 8, Zosik 35, Neitaex 24, Teidrark 23, Bounand 1, Kreipaem 5, Faesask 6.
 ```
 
 ## Question 1
 
 ```
-Question. Take this package: A at setting 5, B at setting 7, C at setting 6, D at setting 0, E at setting 0, F at setting 0, G at setting 2, H at setting 0. Which parties does it leave below their red lines, and what do its settings cost in total?
+Question. Take this package: A at setting 0, B at setting 2, C at setting 0, D at setting 0, E at setting 2, F at setting 4, G at setting 0, H at setting 6. Which parties does it leave below their red lines, and what do its settings cost in total?
 End with a last line in exactly this form: FINAL: {"below": ["<party>", ...], "cost": <integer>}
 ```
 
-Computed answer: `FINAL: {"below": ["Mouskik", "Zatryx", "Thizus", "Mynei", "Fykrur", "Skoudend", "Zosik", "Neitaex"], "cost": 240}`
+Computed answer: `FINAL: {"below": ["Mouskik", "Zatryx", "Ligreis", "Thizus", "Mynei", "Skoudend", "Pramex", "Zosik", "Teidrark"], "cost": 204}`
 
 ## Question 2
 

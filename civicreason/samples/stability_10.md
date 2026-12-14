@@ -131,57 +131,77 @@ Joint effects, added on top when both conditions hold:
 - D at 9 or higher and E at 2 or higher: Dethyk +2.
 - F at 2 or higher and G at 7 or higher: Skygoum +2.
 
-The proposed settlement: A at setting 0, B at setting 3, C at setting 0, D at setting 1, E at setting 1, F at setting 0, G at setting 0, H at setting 6.
+The proposed settlement: A at setting 0, B at setting 5, C at setting 0, D at setting 6, E at setting 8, F at setting 0, G at setting 0, H at setting 7.
 
 Walking away. A party that leaves the settlement gets, instead of its position under the settlement, the figure stated for it alone. A listed group that leaves together gets the figure stated for the group, as a total for its members to share as they like.
 - Skygoum alone: 11.
-- Puzousk alone: 4.
+- Puzousk alone: 18.
 - Pryveith alone: 10.
-- Bigosk alone: 9.
-- Propryth alone: 14.
-- Dreifaerk alone: 1.
-- Pysar alone: 15.
-- Sehen alone: 14.
-- Gokrer alone: 6.
-- Maethim alone: 12.
-- Drydax alone: 12.
-- Dratruth alone: 2.
-- Syraek alone: 19.
-- Triskem alone: 11.
-- Stystem alone: 10.
-- Trory alone: 8.
-- Houkyth alone: 7.
-- Thaemuk alone: 16.
-- Dethyk alone: 9.
-- Lekraex alone: 6.
-- Pysar and Gokrer and Drydax and Syraek and Triskem and Thaemuk together: 83.
-- Puzousk and Sehen and Gokrer and Dratruth and Thaemuk together: 46 (51 if the settlement has H at setting 1 or higher).
-- Skygoum and Propryth and Sehen and Maethim and Dethyk and Lekraex together: 68.
-- Skygoum and Bigosk and Dreifaerk and Triskem and Houkyth together: 44.
-- Puzousk and Bigosk and Dratruth and Syraek and Triskem and Thaemuk together: 62.
-- Puzousk and Pysar and Dratruth and Syraek and Houkyth together: 48.
-- Puzousk and Bigosk and Maethim and Dratruth and Houkyth together: 36 (38 if the settlement has H at setting 6 or higher).
-- Skygoum and Pryveith and Propryth and Drydax and Dratruth together: 51.
-- Propryth and Dreifaerk and Dratruth and Stystem and Trory and Houkyth together: 44.
-- Bigosk and Pysar and Gokrer and Trory and Lekraex together: 46.
-- Bigosk and Dreifaerk and Gokrer and Syraek and Houkyth and Lekraex together: 52 (57 if the settlement has E at setting 6 or higher).
-- Dreifaerk and Sehen and Gokrer and Stystem together: 34.
-- Puzousk and Propryth and Dreifaerk and Pysar and Sehen and Drydax together: 65.
-- Propryth and Maethim and Syraek and Trory and Houkyth and Lekraex together: 67.
-- Gokrer and Maethim and Drydax and Triskem and Stystem and Trory together: 63 (65 if the settlement has F at setting 7 or higher).
-- Puzousk and Dreifaerk and Stystem and Trory and Thaemuk and Dethyk together: 53 (57 if the settlement has A at setting 8 or higher).
-- Pryveith and Sehen and Syraek and Stystem and Lekraex together: 61.
-- Propryth and Syraek and Trory and Houkyth and Thaemuk together: 64.
-- Puzousk and Propryth and Dreifaerk and Sehen together: 37 (39 if the settlement has D at setting 7 or higher).
-- Bigosk and Pysar and Sehen and Syraek and Stystem and Lekraex together: 75.
-- Propryth and Dreifaerk and Maethim and Drydax and Triskem together: 53.
-- Pysar and Sehen and Drydax and Syraek and Thaemuk and Dethyk together: 85.
-- Puzousk and Propryth and Dratruth and Triskem and Thaemuk and Dethyk together: 60 (62 if the settlement has G at setting 1 or higher).
-- Skygoum and Pryveith and Gokrer and Drydax and Stystem and Lekraex together: 61.
-- Bigosk and Pysar and Drydax and Stystem and Trory and Thaemuk together: 72.
-- Pryveith and Bigosk and Pysar and Gokrer and Drydax and Syraek together: 75.
-- Skygoum and Pryveith and Maethim and Drydax and Thaemuk and Dethyk together: 73 (75 if the settlement has C at setting 8 or higher).
-- Skygoum and Pryveith and Maethim and Drydax and Syraek and Stystem together: 77.
+- Bigosk alone: 38.
+- Propryth alone: 13.
+- Dreifaerk alone: 16.
+- Pysar alone: 24.
+- Sehen alone: 10.
+- Gokrer alone: 7.
+- Maethim alone: 11.
+- Drydax alone: 24.
+- Dratruth alone: 7.
+- Syraek alone: 23.
+- Triskem alone: -9.
+- Stystem alone: 9.
+- Trory alone: 12.
+- Houkyth alone: 4.
+- Thaemuk alone: 7.
+- Dethyk alone: 4.
+- Lekraex alone: 23.
+- Pryveith and Pysar and Gokrer and Drydax and Syraek and Triskem and Thaemuk together: 89.
+- Puzousk and Dreifaerk and Sehen and Gokrer and Stystem and Thaemuk together: 71.
+- Skygoum and Propryth and Sehen and Maethim and Thaemuk and Dethyk and Lekraex together: 83.
+- Skygoum and Bigosk and Dreifaerk and Pysar and Maethim and Syraek and Thaemuk together: 134 (137 if the settlement has A at setting 1 or higher).
+- Puzousk and Bigosk and Dreifaerk and Gokrer and Maethim and Dethyk and Lekraex together: 122.
+- Puzousk and Sehen and Maethim and Dratruth and Syraek and Stystem and Lekraex together: 102 (107 if the settlement has H at setting 1 or higher).
+- Puzousk and Pryveith and Bigosk and Pysar and Houkyth and Thaemuk and Dethyk together: 105.
+- Skygoum and Dratruth and Stystem and Trory and Houkyth together: 45.
+- Puzousk and Bigosk and Propryth and Sehen and Drydax and Dratruth and Lekraex together: 134.
+- Puzousk and Pysar and Gokrer and Maethim and Syraek and Trory and Houkyth together: 100.
+- Pryveith and Dreifaerk and Sehen and Gokrer and Drydax and Dratruth and Houkyth together: 82 (85 if the settlement has D at setting 6 or higher).
+- Propryth and Dreifaerk and Pysar and Sehen and Gokrer and Drydax and Lekraex together: 122.
+- Propryth and Gokrer and Maethim and Syraek and Trory and Houkyth and Thaemuk together: 75 (78 if the settlement has G at setting 7 or higher).
+- Maethim and Dratruth and Triskem and Stystem and Trory and Thaemuk together: 38 (41 if the settlement has D at setting 6 or higher).
+- Puzousk and Bigosk and Dratruth and Stystem and Trory and Houkyth and Lekraex together: 111 (113 if the settlement has F at setting 2 or higher).
+- Sehen and Stystem and Trory and Houkyth and Dethyk and Lekraex together: 64.
+- Puzousk and Pryveith and Bigosk and Propryth and Pysar and Syraek and Lekraex together: 149 (154 if the settlement has A at setting 1 or higher).
+- Puzousk and Propryth and Pysar and Sehen and Syraek and Thaemuk and Lekraex together: 120.
+- Bigosk and Dreifaerk and Sehen and Maethim and Thaemuk and Lekraex together: 108.
+- Propryth and Dreifaerk and Pysar and Sehen and Maethim and Lekraex together: 101 (105 if the settlement has F at setting 2 or higher).
+- Puzousk and Propryth and Dreifaerk and Pysar and Triskem and Houkyth and Thaemuk together: 77 (79 if the settlement has A at setting 5 or higher).
+- Skygoum and Pryveith and Gokrer and Drydax and Syraek and Stystem and Lekraex together: 110 (112 if the settlement has G at setting 5 or higher).
+- Bigosk and Pysar and Drydax and Dratruth and Stystem and Trory and Thaemuk together: 122.
+- Pryveith and Bigosk and Pysar and Gokrer and Drydax and Thaemuk together: 112.
+- Skygoum and Pryveith and Gokrer and Maethim and Drydax and Thaemuk and Dethyk together: 78 (82 if the settlement has A at setting 9 or higher).
+- Skygoum and Pryveith and Bigosk and Maethim and Drydax and Syraek and Stystem together: 124 (127 if the settlement has G at setting 5 or higher).
+- Gokrer and Drydax and Stystem and Trory and Houkyth and Thaemuk and Dethyk together: 68.
+- Thaemuk and Dethyk together: 12.
+- Skygoum and Gokrer and Syraek and Stystem and Thaemuk and Dethyk together: 65 (69 if the settlement has E at setting 5 or higher).
+- Skygoum and Dratruth and Syraek and Trory together: 54.
+- Skygoum and Puzousk and Propryth and Pysar and Gokrer and Syraek and Stystem together: 106 (110 if the settlement has F at setting 9 or higher).
+- Bigosk and Propryth and Drydax and Syraek and Dethyk and Lekraex together: 127.
+- Skygoum and Puzousk and Bigosk and Dreifaerk and Triskem and Trory and Thaemuk together: 99 (101 if the settlement has E at setting 6 or higher).
+- Dreifaerk and Maethim and Drydax and Dratruth and Syraek and Houkyth and Thaemuk together: 94.
+- Puzousk and Pysar and Drydax and Triskem and Trory together: 70 (75 if the settlement has A at setting 1 or higher).
+- Puzousk and Pryveith and Propryth and Pysar and Drydax and Thaemuk together: 92 (97 if the settlement has G at setting 2 or higher).
+- Puzousk and Pryveith and Bigosk and Dreifaerk and Pysar and Sehen and Houkyth together: 124.
+- Puzousk and Bigosk and Gokrer and Maethim and Stystem and Trory and Lekraex together: 119.
+- Maethim and Dratruth and Trory and Houkyth and Thaemuk and Dethyk and Lekraex together: 71.
+- Pryveith and Propryth and Dreifaerk and Maethim and Drydax together: 75.
+- Pryveith and Bigosk and Propryth and Sehen and Drydax and Thaemuk together: 104.
+- Skygoum and Bigosk and Gokrer and Trory and Houkyth and Thaemuk and Lekraex together: 107 (111 if the settlement has H at setting 9 or higher).
+- Bigosk and Dreifaerk and Sehen and Maethim and Syraek and Houkyth and Thaemuk together: 112.
+- Pryveith and Bigosk and Sehen and Drydax and Dratruth and Stystem and Houkyth together: 104 (107 if the settlement has E at setting 4 or higher).
+- Skygoum and Dreifaerk and Pysar and Maethim and Trory together: 77.
+- Dreifaerk and Pysar and Sehen and Gokrer and Trory and Lekraex together: 97.
+- Propryth and Pysar and Gokrer and Maethim and Dratruth and Triskem and Thaemuk together: 61 (63 if the settlement has H at setting 4 or higher).
+- Drydax and Dratruth and Stystem and Trory and Thaemuk and Dethyk and Lekraex together: 87.
 
 The settlement holds if no party's position under it is below the figure for that party alone, and no listed group's members have positions under it that add up to less than the figure for that group.
 ```
@@ -193,7 +213,7 @@ Question. Does the proposed settlement hold? If it does not, name the party or l
 End with a last line in exactly this form: FINAL: {"holds": <true or false>, "walks": ["<party>", ...], "by": <integer>}
 ```
 
-Computed answer: `FINAL: {"holds": false, "walks": ["Propryth", "Maethim", "Syraek", "Trory", "Houkyth", "Lekraex"], "by": 34}`
+Computed answer: `FINAL: {"holds": false, "walks": ["Maethim", "Dratruth", "Trory", "Houkyth", "Thaemuk", "Dethyk", "Lekraex"], "by": 121}`
 
 ## Question 2
 

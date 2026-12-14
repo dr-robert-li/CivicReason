@@ -82,11 +82,11 @@ In every vote each bloc backs whichever of the two leads, through the votes stil
 ## Question 1
 
 ```
-Question. (a) For each option, how many of the other options does it beat in a pairwise vote in which each bloc backs the one it ranks higher? (b) Which option beats every other option in such votes, if any? (c) Which option is adopted under the agenda?
-End with a last line in exactly this form: FINAL: {"wins": {"A": <number>, "B": <number>, "C": <number>, "D": <number>, "E": <number>, "F": <number>, "G": <number>, "H": <number>}, "beats_all": "<option letter, or none>", "adopted": "<option letter>"}
+Question. (a) For each option, how many of the other options does it beat in a pairwise vote in which each bloc backs the one it ranks higher? (b) Which option beats every other option in such votes, if any? (c) Which option is adopted under the agenda? (d) The chair could put the options on the agenda in any other order. With the blocs voting in the same way whatever the order, which options would be adopted under at least one order open to the chair? Give every such option, the one adopted under the agenda as it stands among them.
+End with a last line in exactly this form: FINAL: {"wins": {"A": <number>, "B": <number>, "C": <number>, "D": <number>, "E": <number>, "F": <number>, "G": <number>, "H": <number>}, "beats_all": "<option letter, or none>", "adopted": "<option letter>", "possible": ["<option letter>", ...]}
 ```
 
-Computed answer: `FINAL: {"wins": {"A": 6, "B": 0, "C": 6, "D": 3, "E": 4, "F": 4, "G": 4, "H": 1}, "beats_all": "none", "adopted": "E"}`
+Computed answer: `FINAL: {"wins": {"A": 6, "B": 0, "C": 6, "D": 3, "E": 4, "F": 4, "G": 4, "H": 1}, "beats_all": "none", "adopted": "E", "possible": ["A", "C", "E"]}`
 
 ## Question 2
 

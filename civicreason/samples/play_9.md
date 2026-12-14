@@ -5,7 +5,7 @@ Tier: dilemmas. Theme: environment. Archetype: Overdrawn fishery or aquifer. Gen
 ## Scenario
 
 ```
-Nugrydeith is a realm. Before it: overdrawn fishery or aquifer. At stake is how a shrinking common resource is shared among those who live from it, and whether it survives. Better gear and more users raised the take year after year, and the stock, which nobody owns, fell below what it can replace. Each user answered a falling yield by working harder, and that pushed the yield down faster. Each user gains from taking more, and the stock all of them depend on shrinks with every take. Restraint by one user is simply a gift to the others unless all are held to it, and nobody can watch every user. Each user gains the whole of what it takes and bears only a small part of the harm that taking does to the stock. None of the parties is acting in bad faith, and each of them has been told more than once to give way. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
+Zoufeimour is a realm. Before it: overdrawn fishery or aquifer. At stake is how a shrinking common resource is shared among those who live from it, and whether it survives. Better gear and more users raised the take year after year, and the stock, which nobody owns, fell below what it can replace. Each user answered a falling yield by working harder, and that pushed the yield down faster. Each user gains from taking more, and the stock all of them depend on shrinks with every take. Restraint by one user is simply a gift to the others unless all are held to it, and nobody can watch every user. Each user gains the whole of what it takes and bears only a small part of the harm that taking does to the stock. None of the parties is acting in bad faith, and each of them has been told more than once to give way. The account above sets the scene; every answer below follows from the stated figures and rules and from nothing else.
 
 The parties (each is called by its name from here on):
 - Lalund (large fleets): hopes to keep the volumes its investment needs; worries about a quota that leaves its capital idle.
@@ -15,26 +15,35 @@ The parties (each is called by its name from here on):
 - Groukrum (wardens): wants to bring the take back within what the stock can bear; fears rules it has no means to enforce.
 - Turath (large fleets): wants to keep the volumes its investment needs; fears a quota that leaves its capital idle.
 - Grarur (small boats): aims to go on living from the resource as it always has; dreads being squeezed out by rules made for the big.
+- Nugry (processors): wants to have steady supply to keep its plants running; fears a closure that empties its lines.
 
-Catch quota: a limit on how much each user may take. Each party decides on its own how many units of catch quota to put in: a whole number from 0 to 3. Every unit a party puts in costs that party its unit cost. Unit costs: Lalund 4, Priskysk 2, Galund 12, Meigrux 10, Groukrum 15, Turath 11, Grarur 8.
+Catch quota: a limit on how much each user may take. Each party decides on its own how many units of catch quota to put in: a whole number from 0 to 3. Every unit a party puts in costs that party its unit cost. Unit costs: Lalund 8, Priskysk 20, Galund 4, Meigrux 9, Groukrum 3, Turath 19, Grarur 18, Nugry 3.
 
 What the parties get back:
-- For every unit put in by anyone, itself included, each party gets its per-unit return: Lalund 0, Priskysk 1, Galund 0, Meigrux 4, Groukrum 4, Turath 0, Grarur 3.
-- The lowest contribution among the parties, counted once, is worth to each party its floor return per unit: Lalund 0, Priskysk 1, Galund 0, Meigrux 4, Groukrum 1, Turath 3, Grarur 0.
-- The highest contribution among the parties, counted once, is worth to each party its peak return per unit: Lalund 3, Priskysk 4, Galund 1, Meigrux 0, Groukrum 3, Turath 3, Grarur 1.
-- If the contributions add up to 16 or more, each party also gets its bonus: Lalund 3, Priskysk 3, Galund 1, Meigrux 0, Groukrum 8, Turath 0, Grarur 7.
-- For every unit Turath puts in, Lalund gets a further 2.
-- For every unit Galund puts in, Priskysk gets a further 1.
-- For every unit Meigrux puts in, Priskysk loses 1.
-- For every unit Turath puts in, Lalund loses 1.
-- For every unit Groukrum puts in, Galund gets a further 2.
-- For every unit Galund puts in, Priskysk loses 2.
-- For every unit Meigrux puts in, Grarur gets a further 1.
-- For every unit Groukrum puts in, Priskysk loses 2.
-- For every unit that Priskysk and Turath both put in (the lower of their two contributions), Priskysk gets a further 3.
-- For every unit that Meigrux and Grarur both put in (the lower of their two contributions), Meigrux loses 9.
-- For every unit that Priskysk and Turath both put in (the lower of their two contributions), Priskysk loses 9.
-- For every unit that Grarur and Galund both put in (the lower of their two contributions), Grarur gets a further 3.
+- For every unit put in by anyone, itself included, each party gets its per-unit return: Lalund 0, Priskysk 1, Galund 0, Meigrux 4, Groukrum 1, Turath 3, Grarur 0, Nugry 3.
+- The lowest contribution among the parties, counted once, is worth to each party its floor return per unit: Lalund 4, Priskysk 1, Galund 0, Meigrux 3, Groukrum 3, Turath 1, Grarur 1, Nugry 1.
+- The highest contribution among the parties, counted once, is worth to each party its peak return per unit: Lalund 0, Priskysk 4, Galund 0, Meigrux 4, Groukrum 0, Turath 3, Grarur 0, Nugry 3.
+- If the contributions add up to 22 or more, each party also gets its bonus: Lalund 5, Priskysk 2, Galund 5, Meigrux 7, Groukrum 2, Turath 3, Grarur 0, Nugry 3.
+- For every unit Groukrum puts in, Meigrux gets a further 1.
+- For every unit Meigrux puts in, Lalund gets a further 2.
+- For every unit Grarur puts in, Galund loses 1.
+- For every unit Lalund puts in, Priskysk gets a further 2.
+- For every unit Nugry puts in, Meigrux loses 2.
+- For every unit Galund puts in, Turath loses 2.
+- For every unit Turath puts in, Meigrux gets a further 1.
+- For every unit Lalund puts in, Turath gets a further 1.
+- For every unit Groukrum puts in, Lalund loses 2.
+- For every unit Groukrum puts in, Priskysk loses 1.
+- For every unit Groukrum puts in, Turath loses 1.
+- For every unit Nugry puts in, Groukrum loses 2.
+- For every unit that Groukrum and Lalund both put in (the lower of their two contributions), Groukrum loses 9.
+- For every unit that Nugry and Turath both put in (the lower of their two contributions), Nugry gets a further 3.
+- For every unit that Turath and Lalund both put in (the lower of their two contributions), Turath gets a further 5.
+- For every unit that Meigrux and Groukrum both put in (the lower of their two contributions), Meigrux gets a further 3.
+- For every unit that Groukrum and Meigrux both put in (the lower of their two contributions), Groukrum gets a further 3.
+- For every unit that Grarur and Galund both put in (the lower of their two contributions), Grarur gets a further 5.
+- For every unit that Groukrum and Nugry both put in (the lower of their two contributions), Groukrum loses 5.
+- For every unit that Groukrum and Lalund both put in (the lower of their two contributions), Groukrum loses 7.
 A party's payoff is what it gets back minus the cost of its own units.
 
 An outcome is one contribution for each party. It is self-enforcing if no party could get a strictly higher payoff by changing only its own contribution. Outcomes are written as the contributions in the order the parties are listed above.
@@ -44,10 +53,10 @@ An outcome is one contribution for each party. It is self-enforcing if no party 
 
 ```
 Question. The cooperative outcome is the outcome with the highest sum of payoffs. (a) What is it? (b) Suppose any party is fined x for each unit by which its contribution falls short of its contribution in the cooperative outcome. What is the smallest whole x that makes the cooperative outcome self-enforcing? (c) Suppose instead each party posts a bond of x, which it loses if its contribution falls short at all. What is the smallest whole x that makes the cooperative outcome self-enforcing? (d) By how much does the sum of payoffs in the cooperative outcome exceed the sum of payoffs in the self-enforcing outcome where that sum is lowest (with no fine and no bond)?
-End with a last line in exactly this form: FINAL: {"cooperative": [<units>, <units>, <units>, <units>, <units>, <units>, <units>], "fine": <integer>, "bond": <integer>, "loss": <integer>}
+End with a last line in exactly this form: FINAL: {"cooperative": [<units>, <units>, <units>, <units>, <units>, <units>, <units>, <units>], "fine": <integer>, "bond": <integer>, "loss": <integer>}
 ```
 
-Computed answer: `FINAL: {"cooperative": [3, 3, 3, 1, 2, 1, 3], "fine": 12, "bond": 35, "loss": 56}`
+Computed answer: `FINAL: {"cooperative": [3, 2, 3, 3, 2, 3, 3, 3], "fine": 17, "bond": 37, "loss": 75}`
 
 ## Question 2
 
@@ -56,52 +65,52 @@ A convenor wants every party to keep to its contribution and has the inducements
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 607 | 12 to Galund, 13 to Lalund |
-| 2 | 684 | 20 to Galund, 9 to Lalund |
-| 3 | 690 | 12 to Groukrum, 18 to Lalund |
-| 4 | 766 | 14 to Groukrum, 19 to Priskysk |
-| 5 | 636 | 13 to Priskysk, 14 to Grarur |
-| 6 | 649 | 19 to Meigrux, 8 to Lalund |
-| 7 | 842 | 17 to Groukrum, 20 to Grarur |
-| 8 | 701 | 10 to Galund, 20 to Priskysk |
-| 9 | 629 | 10 to Meigrux, 16 to Priskysk |
-| 10 | 578 | 13 to Meigrux, 11 to Grarur |
-| 11 | 792 | 15 to Galund, 20 to Grarur |
-| 12 | 637 | 11 to Meigrux, 16 to Priskysk |
-| 13 | 492 | 9 to Meigrux, 11 to Grarur |
-| 14 | 843 | 19 to Groukrum, 18 to Lalund |
-| 15 | 844 | 17 to Meigrux, 20 to Priskysk |
-| 16 | 690 | 20 to Meigrux, 9 to Lalund |
-| 17 | 678 | 15 to Lalund, 14 to Priskysk |
-| 18 | 676 | 15 to Groukrum, 14 to Grarur |
-| 19 | 614 | 17 to Lalund, 9 to Grarur |
-| 20 | 566 | 15 to Groukrum, 8 to Lalund |
-| 21 | 704 | 10 to Meigrux, 20 to Grarur |
-| 22 | 638 | 14 to Groukrum, 13 to Priskysk |
-| 23 | 636 | 14 to Groukrum, 13 to Lalund |
-| 24 | 464 | 9 to Meigrux, 9 to Priskysk |
-| 25 | 610 | 14 to Lalund, 11 to Priskysk |
-| 26 | 733 | 14 to Galund, 18 to Groukrum |
-| 27 | 751 | 18 to Groukrum, 15 to Lalund |
-| 28 | 809 | 18 to Galund, 17 to Grarur |
-| 29 | 705 | 14 to Meigrux, 16 to Lalund |
-| 30 | 654 | 15 to Groukrum, 13 to Priskysk |
-| 31 | 540 | 11 to Priskysk, 11 to Grarur |
-| 32 | 664 | 18 to Meigrux, 10 to Priskysk |
-| 33 | 866 | 18 to Groukrum, 20 to Grarur |
-| 34 | 729 | 11 to Meigrux, 20 to Priskysk |
-| 35 | 674 | 19 to Galund, 10 to Meigrux |
-| 36 | 879 | 19 to Galund, 20 to Grarur |
+| 1 | 607 | 12 to Turath, 13 to Groukrum |
+| 2 | 684 | 20 to Turath, 9 to Groukrum |
+| 3 | 690 | 12 to Meigrux, 18 to Groukrum |
+| 4 | 766 | 14 to Meigrux, 19 to Lalund |
+| 5 | 636 | 13 to Lalund, 14 to Priskysk |
+| 6 | 649 | 19 to Grarur, 8 to Groukrum |
+| 7 | 842 | 17 to Meigrux, 20 to Priskysk |
+| 8 | 701 | 10 to Turath, 20 to Lalund |
+| 9 | 629 | 10 to Grarur, 16 to Lalund |
+| 10 | 578 | 13 to Grarur, 11 to Priskysk |
+| 11 | 792 | 15 to Turath, 20 to Priskysk |
+| 12 | 637 | 11 to Grarur, 16 to Lalund |
+| 13 | 492 | 9 to Grarur, 11 to Priskysk |
+| 14 | 843 | 19 to Meigrux, 18 to Groukrum |
+| 15 | 844 | 17 to Grarur, 20 to Lalund |
+| 16 | 690 | 20 to Grarur, 9 to Groukrum |
+| 17 | 678 | 15 to Groukrum, 14 to Lalund |
+| 18 | 676 | 15 to Meigrux, 14 to Priskysk |
+| 19 | 614 | 17 to Groukrum, 9 to Priskysk |
+| 20 | 566 | 15 to Meigrux, 8 to Groukrum |
+| 21 | 704 | 10 to Grarur, 20 to Priskysk |
+| 22 | 638 | 14 to Meigrux, 13 to Lalund |
+| 23 | 636 | 14 to Meigrux, 13 to Groukrum |
+| 24 | 464 | 9 to Grarur, 9 to Lalund |
+| 25 | 610 | 14 to Groukrum, 11 to Lalund |
+| 26 | 733 | 14 to Turath, 18 to Meigrux |
+| 27 | 751 | 18 to Meigrux, 15 to Groukrum |
+| 28 | 809 | 18 to Turath, 17 to Priskysk |
+| 29 | 705 | 14 to Grarur, 16 to Groukrum |
+| 30 | 654 | 15 to Meigrux, 13 to Lalund |
+| 31 | 540 | 11 to Lalund, 11 to Priskysk |
+| 32 | 664 | 18 to Grarur, 10 to Lalund |
+| 33 | 866 | 18 to Meigrux, 20 to Priskysk |
+| 34 | 729 | 11 to Grarur, 20 to Lalund |
+| 35 | 674 | 19 to Turath, 10 to Grarur |
+| 36 | 879 | 19 to Turath, 20 to Priskysk |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Galund needs a further 50.
-- Meigrux needs a further 73.
-- Groukrum needs a further 84.
-- Lalund needs a further 77.
-- Priskysk needs a further 106.
-- Grarur needs a further 37.
+- Turath needs a further 50.
+- Grarur needs a further 73.
+- Meigrux needs a further 84.
+- Groukrum needs a further 77.
+- Lalund needs a further 106.
+- Priskysk needs a further 37.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}

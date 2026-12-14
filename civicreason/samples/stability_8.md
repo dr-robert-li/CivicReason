@@ -5,105 +5,161 @@ Tier: dilemmas. Theme: society. Archetype: Migration wanted by employers and res
 ## Scenario (copy a)
 
 ```
-Mupusten is a dominion. Before it: migration wanted by employers and resisted by receiving communities. At stake is the bargain between those who need workers and the places asked to take them in. Schools, clinics and rents in those towns felt the change long before any extra money arrived. Employers could not fill their posts, recruitment from outside grew year by year, and arrivals concentrated in a few towns that had the cheap housing. Employers need hands, and the places that receive them were not asked. The newcomers came lawfully to do work that was offered, and they are the ones blamed for decisions made by others. The gain goes to employers and to the wider economy, and the strain is felt street by street in places that were not consulted. Positions have hardened with each round of argument, and nobody expects the question to settle itself. Whatever the words above may suggest, only the figures and rules stated below count.
+Gimokrirk is a realm. Before it: migration wanted by employers and resisted by receiving communities. At stake is the bargain between those who need workers and the places asked to take them in. Schools, clinics and rents in those towns felt the change long before any extra money arrived. Employers could not fill their posts, recruitment from outside grew year by year, and arrivals concentrated in a few towns that had the cheap housing. Employers need hands, and the places that receive them were not asked. The newcomers came lawfully to do work that was offered, and they are the ones blamed for decisions made by others. The gain goes to employers and to the wider economy, and the strain is felt street by street in places that were not consulted. Positions have hardened with each round of argument, and nobody expects the question to settle itself. Whatever the words above may suggest, only the figures and rules stated below count.
 
 The parties (each is called by its name from here on):
-- Grurou (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. Alone and at its top setting, A does most for it; no lever alone sets it back.
-- Krinosk (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at their top settings, H does most for it and E most against it.
-- Beigath (newcomers): hopes to work and settle with secure standing; worries about being kept as hands without rights. Alone and at its top setting, B does most for it; no lever alone sets it back.
-- Linae (public services): hopes to have funding that follows the people it serves; worries about more demand on the same budget. Alone and at its top setting, E does most against it; no lever alone helps it.
-- Reitrosk (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at their top settings, F does most for it and D most against it.
-- Lethi (employers): hopes to fill the posts it cannot fill at home; worries about quotas that leave work undone. Alone and at their top settings, C does most for it and A most against it.
-- Krytrusk (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at their top settings, C does most for it and G most against it.
-- Skepa (newcomers): hopes to work and settle with secure standing; worries about being kept as hands without rights. Alone and at their top settings, B does most for it and C most against it.
-- Keibraerk (public services): wants to have funding that follows the people it serves; fears more demand on the same budget. Alone and at their top settings, G does most for it and B most against it.
-- Berux (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at their top settings, F does most for it and E most against it.
-- Gougyrk (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. Alone and at their top settings, H does most for it and D most against it.
-- Pygeith (receiving communities): hopes to have a say and the means to cope; worries about being changed faster than it can absorb. Alone and at their top settings, A does most for it and H most against it.
+- Grurou (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. Alone and at its top setting, G does most for it; no lever alone sets it back.
+- Krinosk (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at their top settings, A does most for it and H most against it.
+- Beigath (newcomers): hopes to work and settle with secure standing; worries about being kept as hands without rights. Alone and at their top settings, B does most for it and H most against it.
+- Linae (public services): hopes to have funding that follows the people it serves; worries about more demand on the same budget. Alone and at its top setting, C does most against it; no lever alone helps it.
+- Reitrosk (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at its top setting, A does most against it; no lever alone helps it.
+- Lethi (employers): hopes to fill the posts it cannot fill at home; worries about quotas that leave work undone. Alone and at its top setting, F does most for it; no lever alone sets it back.
+- Krytrusk (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at their top settings, F does most for it and B most against it.
+- Skepa (newcomers): hopes to work and settle with secure standing; worries about being kept as hands without rights. Alone and at its top setting, A does most for it; no lever alone sets it back.
+- Keibraerk (public services): wants to have funding that follows the people it serves; fears more demand on the same budget. No lever alone moves it.
+- Berux (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at its top setting, H does most for it; no lever alone sets it back.
+- Gougyrk (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. No lever alone moves it.
+- Pygeith (receiving communities): hopes to have a say and the means to cope; worries about being changed faster than it can absorb. Alone and at their top settings, G does most for it and D most against it.
+- Mupux (newcomers): aims to work and settle with secure standing; dreads being kept as hands without rights. Alone and at their top settings, G does most for it and B most against it.
+- Stenein (public services): aims to have funding that follows the people it serves; dreads more demand on the same budget. Alone and at their top settings, E does most for it and A most against it.
+- Gaebrel (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at their top settings, F does most for it and E most against it.
+- Vyposk (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. Alone and at its top setting, B does most for it; no lever alone sets it back.
+- Prynaes (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at their top settings, C does most for it and G most against it.
+- Stunim (newcomers): aims to work and settle with secure standing; dreads being kept as hands without rights. Alone and at its top setting, D does most for it; no lever alone sets it back.
+- Beisty (public services): hopes to have funding that follows the people it serves; worries about more demand on the same budget. Alone and at their top settings, F does most for it and C most against it.
+- Kutask (council): hopes to keep the town working and at peace; worries about taking the blame for choices made above it. Alone and at its top setting, F does most for it; no lever alone sets it back.
 
-A party's position is a number of petei; higher is better for that party. Present positions: Grurou 8, Krinosk 12, Beigath 11, Linae 10, Reitrosk 9, Lethi 11, Krytrusk 10, Skepa 12, Keibraerk 12, Berux 10, Gougyrk 10, Pygeith 8.
+A party's position is a number of meithour; higher is better for that party. Present positions: Grurou 10, Krinosk 11, Beigath 13, Linae 13, Reitrosk 13, Lethi 14, Krytrusk 14, Skepa 13, Keibraerk 13, Berux 7, Gougyrk 11, Pygeith 9, Mupux 11, Stenein 11, Gaebrel 10, Vyposk 13, Prynaes 8, Stunim 12, Beisty 14, Kutask 10.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are.
-A. Entry quota: a limit on how many may come in each year. It works for Beigath, Skepa. As drafted here it works for Grurou, Gougyrk, Pygeith; it works against Lethi.
-   Setting 1: Grurou +3, Beigath +3, Lethi −4, Skepa +1, Gougyrk +2, Pygeith +3.
-   Setting 2: Grurou +4, Beigath +5, Lethi −7, Skepa +2, Gougyrk +5, Pygeith +4.
-   Setting 3: Grurou +7, Beigath +7, Lethi −10, Skepa +3, Gougyrk +6, Pygeith +7.
-   Setting 4: Grurou +9, Beigath +8, Lethi −13, Skepa +5, Gougyrk +8, Pygeith +8.
-B. Settlement fund: money for the places that receive newcomers. It works for Beigath, Skepa. Here it works against Linae, because it comes with conditions Linae cannot meet. Here it works against Keibraerk, because it draws activity away from Keibraerk. As drafted here it works against Pygeith.
-   Setting 1: Beigath +3, Linae −1, Skepa +3, Keibraerk −2, Pygeith −1.
-   Setting 2: Beigath +7, Linae −3, Skepa +7, Keibraerk −4, Pygeith −3.
-   Setting 3: Beigath +10, Linae −4, Skepa +9, Keibraerk −7, Pygeith −3.
-   Setting 4: Beigath +12, Linae −5, Skepa +13, Keibraerk −9, Pygeith −5.
-C. Language classes: funded teaching of the local language. It works for Beigath; it works against Keibraerk. Here it works against Skepa, because it is paid for by a levy on Skepa. As drafted here it works for Lethi, Krytrusk.
-   Setting 1: Beigath +3, Lethi +4, Krytrusk +4, Skepa −3, Keibraerk −3.
-   Setting 2: Beigath +5, Lethi +6, Krytrusk +7, Skepa −7, Keibraerk −5.
-   Setting 3: Beigath +6, Lethi +10, Krytrusk +10, Skepa −9, Keibraerk −6.
-   Setting 4: Beigath +9, Lethi +12, Krytrusk +13, Skepa −13, Keibraerk −9.
-D. Work permits: sets who may work, in what, and for how long. It works for Beigath; it works against Reitrosk. Here it works against Skepa, because it arrives too late for Skepa. As drafted here it works for Lethi, Krytrusk; it works against Gougyrk.
-   Setting 1: Beigath +2, Reitrosk −2, Lethi +2, Krytrusk +3, Skepa −3, Gougyrk −3.
-   Setting 2: Beigath +3, Reitrosk −4, Lethi +3, Krytrusk +4, Skepa −4, Gougyrk −7.
-   Setting 3: Beigath +4, Reitrosk −7, Lethi +3, Krytrusk +7, Skepa −6, Gougyrk −9.
-   Setting 4: Beigath +5, Reitrosk −9, Lethi +4, Krytrusk +9, Skepa −8, Gougyrk −12.
-E. Housing allocation: decides how housing is shared among those who need it. It works for Beigath, Skepa; it works against Linae, Berux. As drafted here it works for Lethi; it works against Krinosk.
-   Setting 1: Krinosk −3, Beigath +3, Linae −3, Lethi +1, Skepa +2, Berux −4.
-   Setting 2: Krinosk −4, Beigath +7, Linae −5, Lethi +3, Skepa +3, Berux −7.
-   Setting 3: Krinosk −6, Beigath +9, Linae −6, Lethi +3, Skepa +3, Berux −10.
-   Setting 4: Krinosk −9, Beigath +12, Linae −8, Lethi +4, Skepa +5, Berux −12.
-F. Independent review: an outside body that examines how the arrangement is working. It works for Reitrosk, Berux; it works against Keibraerk. As drafted here it works for Krinosk; it works against Pygeith.
-   Setting 1: Krinosk +1, Reitrosk +2, Keibraerk −2, Berux +1, Pygeith −2.
-   Setting 2: Krinosk +3, Reitrosk +3, Keibraerk −2, Berux +3, Pygeith −3.
-   Setting 3: Krinosk +3, Reitrosk +3, Keibraerk −3, Berux +3, Pygeith −4.
-   Setting 4: Krinosk +4, Reitrosk +5, Keibraerk −5, Berux +5, Pygeith −4.
-G. Transition fund: money that eases the change for those it hits. It works for Keibraerk; it works against Reitrosk, Berux. As drafted here it works for Grurou; it works against Krinosk, Krytrusk.
-   Setting 1: Grurou +2, Krinosk −1, Reitrosk −1, Krytrusk −2, Keibraerk +3, Berux −1.
-   Setting 2: Grurou +4, Krinosk −2, Reitrosk −3, Krytrusk −4, Keibraerk +5, Berux −2.
-   Setting 3: Grurou +7, Krinosk −3, Reitrosk −4, Krytrusk −6, Keibraerk +6, Berux −3.
-   Setting 4: Grurou +9, Krinosk −4, Reitrosk −5, Krytrusk −9, Keibraerk +9, Berux −5.
-H. Sunset review: a date on which the arrangement must be looked at again. It works for Reitrosk. As drafted here it works for Grurou, Krinosk, Gougyrk; it works against Lethi, Pygeith.
-   Setting 1: Grurou +3, Krinosk +3, Reitrosk +2, Lethi −3, Gougyrk +4, Pygeith −4.
-   Setting 2: Grurou +5, Krinosk +4, Reitrosk +3, Lethi −6, Gougyrk +7, Pygeith −7.
-   Setting 3: Grurou +7, Krinosk +7, Reitrosk +3, Lethi −10, Gougyrk +9, Pygeith −10.
-   Setting 4: Grurou +9, Krinosk +9, Reitrosk +4, Lethi −12, Gougyrk +12, Pygeith −13.
+A. Entry quota: a limit on how many may come in each year. It works for Skepa, Mupux; it works against Reitrosk, Stenein. As drafted here it works for Krinosk, Pygeith.
+   Setting 1: Krinosk +1, Reitrosk −3, Skepa +3, Pygeith +2, Mupux +3, Stenein −1.
+   Setting 2: Krinosk +3, Reitrosk −5, Skepa +5, Pygeith +3, Mupux +4, Stenein −3.
+   Setting 3: Krinosk +4, Reitrosk −6, Skepa +7, Pygeith +4, Mupux +7, Stenein −3.
+   Setting 4: Krinosk +5, Reitrosk −8, Skepa +8, Pygeith +5, Mupux +8, Stenein −5.
+B. Settlement fund: money for the places that receive newcomers. It works for Beigath, Stenein. Here it works against Mupux, because it draws activity away from Mupux. As drafted here it works for Lethi, Vyposk; it works against Krytrusk.
+   Setting 1: Beigath +3, Lethi +2, Krytrusk −1, Mupux −3, Stenein +2, Vyposk +3.
+   Setting 2: Beigath +4, Lethi +3, Krytrusk −2, Mupux −5, Stenein +2, Vyposk +4.
+   Setting 3: Beigath +7, Lethi +4, Krytrusk −3, Mupux −7, Stenein +3, Vyposk +6.
+   Setting 4: Beigath +9, Lethi +5, Krytrusk −4, Mupux −9, Stenein +4, Vyposk +8.
+C. Language classes: funded teaching of the local language. It works for Mupux; it works against Linae, Stenein, Beisty. As drafted here it works for Grurou, Prynaes.
+   Setting 1: Grurou +3, Linae −3, Mupux +3, Stenein −1, Prynaes +2, Beisty −4.
+   Setting 2: Grurou +4, Linae −7, Mupux +5, Stenein −3, Prynaes +3, Beisty −7.
+   Setting 3: Grurou +6, Linae −9, Mupux +6, Stenein −3, Prynaes +3, Beisty −10.
+   Setting 4: Grurou +9, Linae −12, Mupux +8, Stenein −4, Prynaes +5, Beisty −12.
+D. Work permits: sets who may work, in what, and for how long. It works for Stunim. As drafted here it works for Krytrusk, Vyposk; it works against Krinosk, Pygeith.
+   Setting 1: Krinosk −1, Krytrusk +2, Pygeith −2, Vyposk +1, Stunim +2.
+   Setting 2: Krinosk −3, Krytrusk +3, Pygeith −2, Vyposk +3, Stunim +3.
+   Setting 3: Krinosk −3, Krytrusk +3, Pygeith −3, Vyposk +3, Stunim +4.
+   Setting 4: Krinosk −4, Krytrusk +5, Pygeith −5, Vyposk +5, Stunim +4.
+E. Housing allocation: decides how housing is shared among those who need it. It works for Mupux; it works against Gaebrel. Here it works against Beigath, because it is paid for by a levy on Beigath. Here it works for Stenein, because Stenein is paid in full for what it gives up, and more. As drafted here it works for Lethi, Krytrusk.
+   Setting 1: Beigath −2, Lethi +1, Krytrusk +1, Mupux +2, Stenein +3, Gaebrel −1.
+   Setting 2: Beigath −4, Lethi +2, Krytrusk +3, Mupux +4, Stenein +5, Gaebrel −2.
+   Setting 3: Beigath −7, Lethi +3, Krytrusk +4, Mupux +6, Stenein +6, Gaebrel −3.
+   Setting 4: Beigath −9, Lethi +4, Krytrusk +5, Mupux +9, Stenein +9, Gaebrel −5.
+F. Independent review: an outside body that examines how the arrangement is working. It works for Gaebrel, Kutask; it works against Stenein. Here it works for Beisty, because it lifts a heavier burden that Beisty carried before. As drafted here it works for Lethi, Krytrusk.
+   Setting 1: Lethi +3, Krytrusk +3, Stenein −2, Gaebrel +3, Beisty +4, Kutask +4.
+   Setting 2: Lethi +5, Krytrusk +4, Stenein −3, Gaebrel +6, Beisty +7, Kutask +7.
+   Setting 3: Lethi +7, Krytrusk +7, Stenein −3, Gaebrel +10, Beisty +9, Kutask +10.
+   Setting 4: Lethi +9, Krytrusk +9, Stenein −4, Gaebrel +12, Beisty +12, Kutask +13.
+G. Transition fund: money that eases the change for those it hits. It works for Mupux. As drafted here it works for Grurou, Pygeith; it works against Krinosk, Prynaes.
+   Setting 1: Grurou +4, Krinosk −1, Pygeith +3, Mupux +4, Prynaes −4.
+   Setting 2: Grurou +6, Krinosk −3, Pygeith +5, Mupux +6, Prynaes −7.
+   Setting 3: Grurou +9, Krinosk −4, Pygeith +6, Mupux +10, Prynaes −10.
+   Setting 4: Grurou +13, Krinosk −4, Pygeith +9, Mupux +13, Prynaes −12.
+H. Sunset review: a date on which the arrangement must be looked at again. It works for Berux, Kutask; it works against Beigath. As drafted here it works for Lethi; it works against Krinosk.
+   Setting 1: Krinosk −1, Beigath −4, Lethi +2, Berux +1, Kutask +1.
+   Setting 2: Krinosk −3, Beigath −6, Lethi +2, Berux +2, Kutask +3.
+   Setting 3: Krinosk −4, Beigath −9, Lethi +3, Berux +3, Kutask +3.
+   Setting 4: Krinosk −5, Beigath −12, Lethi +4, Berux +4, Kutask +4.
 
 Joint effects, added on top when both conditions hold:
-- B at 3 or higher and D at 1 or higher: Pygeith +3.
-- C at 3 or higher and E at 1 or higher: Gougyrk +2.
-- E at 2 or higher and F at 4 or higher: Reitrosk −4.
-- B at 4 or higher and E at 3 or higher: Lethi +2.
-- B at 4 or higher and D at 1 or higher: Keibraerk −3.
-- A at 2 or higher and B at 1 or higher: Pygeith +2.
-- E at 1 or higher and G at 2 or higher: Keibraerk −2.
-- A at 2 or higher and D at 3 or higher: Skepa +2.
+- G at 1 or higher and H at 4 or higher: Krytrusk −2.
+- E at 4 or higher and H at 2 or higher: Mupux −2.
+- B at 4 or higher and C at 3 or higher: Keibraerk +3.
+- E at 3 or higher and H at 1 or higher: Krinosk −3.
+- D at 4 or higher and G at 4 or higher: Mupux +3.
+- A at 3 or higher and B at 2 or higher: Keibraerk −3.
+- A at 1 or higher and C at 2 or higher: Beisty −3.
+- D at 4 or higher and H at 2 or higher: Linae +2.
+- A at 1 or higher and H at 1 or higher: Lethi +3.
+- A at 3 or higher and D at 1 or higher: Stunim −2.
+- D at 1 or higher and G at 4 or higher: Linae +4.
+- E at 1 or higher and F at 4 or higher: Stenein −3.
+- A at 1 or higher and G at 3 or higher: Beisty −2.
+- D at 1 or higher and F at 1 or higher: Stenein +3.
 
-The proposed settlement: A at setting 2, B at setting 1, C at setting 0, D at setting 4, E at setting 0, F at setting 0, G at setting 3, H at setting 0.
+The proposed settlement: A at setting 1, B at setting 0, C at setting 0, D at setting 2, E at setting 0, F at setting 0, G at setting 4, H at setting 1.
 
 Walking away. A party that leaves the settlement gets, instead of its position under the settlement, the figure stated for it alone. A listed group that leaves together gets the figure stated for the group, as a total for its members to share as they like.
-- Grurou alone: 23.
-- Krinosk alone: 0.
-- Beigath alone: 42.
-- Linae alone: -3.
-- Reitrosk alone: 5.
-- Lethi alone: 2.
-- Krytrusk alone: 4.
-- Skepa alone: 35.
-- Keibraerk alone: 6.
-- Berux alone: -5.
-- Gougyrk alone: 17.
-- Pygeith alone: 13.
-- Grurou and Beigath and Krytrusk and Berux together: 65.
-- Beigath and Linae and Reitrosk and Pygeith together: 57.
-- Krinosk and Beigath and Berux together: 37.
-- Krytrusk and Skepa and Pygeith together: 51.
-- Krinosk and Skepa and Keibraerk and Berux together: 36.
-- Grurou and Beigath and Gougyrk and Pygeith together: 98 (103 if the settlement has C at setting 3 or higher).
-- Grurou and Krinosk and Reitrosk and Keibraerk together: 35.
-- Krinosk and Krytrusk and Skepa and Berux together: 34 (37 if the settlement has F at setting 3 or higher).
-- Krinosk and Reitrosk and Keibraerk and Gougyrk together: 29.
-- Krinosk and Krytrusk and Keibraerk and Berux together: 4.
-- Grurou and Krinosk and Krytrusk together: 25 (28 if the settlement has G at setting 1 or higher).
-- Lethi and Berux and Gougyrk and Pygeith together: 29 (33 if the settlement has F at setting 2 or higher).
-- Grurou and Krinosk and Krytrusk and Berux together: 22.
-- Grurou and Reitrosk and Krytrusk and Berux together: 27.
+- Grurou alone: 14.
+- Krinosk alone: 9.
+- Beigath alone: 13.
+- Linae alone: 4.
+- Reitrosk alone: 10.
+- Lethi alone: 23.
+- Krytrusk alone: 11.
+- Skepa alone: 16.
+- Keibraerk alone: 13.
+- Berux alone: 9.
+- Gougyrk alone: 10.
+- Pygeith alone: 9.
+- Mupux alone: 13.
+- Stenein alone: 10.
+- Gaebrel alone: 8.
+- Vyposk alone: 17.
+- Prynaes alone: 11.
+- Stunim alone: 11.
+- Beisty alone: 1.
+- Kutask alone: 13.
+- Krinosk and Linae and Reitrosk and Berux and Stenein and Stunim and Beisty together: 55.
+- Grurou and Lethi and Krytrusk and Skepa and Berux and Stenein and Stunim together: 97.
+- Reitrosk and Lethi and Krytrusk and Skepa and Keibraerk and Gougyrk and Beisty together: 85.
+- Linae and Lethi and Skepa and Keibraerk and Pygeith and Stenein together: 77.
+- Linae and Krytrusk and Berux and Gougyrk and Pygeith and Prynaes and Beisty together: 57.
+- Krinosk and Beigath and Reitrosk and Krytrusk and Skepa and Mupux together: 72.
+- Grurou and Krinosk and Skepa and Gaebrel and Vyposk and Beisty together: 71.
+- Beigath and Keibraerk and Pygeith and Stenein and Vyposk and Prynaes together: 78.
+- Krinosk and Lethi and Krytrusk and Keibraerk and Mupux and Gaebrel and Beisty together: 80 (85 if the settlement has G at setting 4 or higher).
+- Reitrosk and Krytrusk and Keibraerk and Mupux and Stunim and Kutask together: 72.
+- Krinosk and Berux and Pygeith and Gaebrel together: 39.
+- Reitrosk and Lethi and Krytrusk and Skepa and Vyposk together: 78.
+- Grurou and Linae and Reitrosk and Keibraerk and Vyposk and Stunim and Beisty together: 71 (75 if the settlement has A at setting 1 or higher).
+- Krinosk and Beigath and Reitrosk and Mupux and Stenein and Kutask together: 69.
+- Lethi and Krytrusk and Skepa and Gaebrel and Prynaes and Beisty together: 70 (73 if the settlement has D at setting 3 or higher).
+- Krinosk and Beigath and Skepa and Keibraerk and Gougyrk and Pygeith and Vyposk together: 92.
+- Krinosk and Lethi and Krytrusk and Keibraerk and Gougyrk and Mupux together: 79.
+- Krinosk and Krytrusk and Keibraerk and Vyposk and Stunim and Beisty and Kutask together: 76.
+- Beigath and Linae and Reitrosk and Mupux and Gaebrel and Prynaes and Beisty together: 61.
+- Grurou and Krinosk and Beigath and Krytrusk and Skepa and Gougyrk and Beisty together: 76 (78 if the settlement has B at setting 1 or higher).
+- Krinosk and Keibraerk and Berux and Pygeith and Gaebrel and Prynaes together: 63.
+- Grurou and Linae and Lethi and Vyposk and Stunim and Beisty together: 74.
+- Krinosk and Krytrusk and Gougyrk and Pygeith and Mupux and Prynaes and Beisty together: 62 (66 if the settlement has A at setting 1 or higher).
+- Grurou and Reitrosk and Krytrusk and Skepa and Gougyrk and Vyposk and Stunim together: 95 (98 if the settlement has D at setting 2 or higher).
+- Beigath and Reitrosk and Lethi and Krytrusk and Skepa and Mupux and Stenein together: 96.
+- Beigath and Linae and Reitrosk and Keibraerk and Vyposk and Stunim together: 72.
+- Linae and Lethi and Keibraerk and Berux and Stenein together: 59.
+- Beigath and Krytrusk and Mupux and Gaebrel and Stunim and Beisty together: 58 (60 if the settlement has B at setting 3 or higher).
+- Krytrusk and Skepa and Keibraerk and Mupux and Stenein and Gaebrel and Beisty together: 72 (74 if the settlement has A at setting 1 or higher).
+- Linae and Gaebrel and Vyposk and Stunim and Beisty together: 44 (46 if the settlement has E at setting 2 or higher).
+- Beigath and Linae and Krytrusk and Vyposk and Stunim and Beisty and Kutask together: 72.
+- Grurou and Lethi and Skepa and Keibraerk and Berux and Stenein and Kutask together: 98.
+- Beigath and Linae and Skepa and Gougyrk and Mupux and Beisty together: 57.
+- Krinosk and Skepa and Berux and Stenein and Prynaes and Beisty and Kutask together: 68 (72 if the settlement has E at setting 1 or higher).
+- Beigath and Reitrosk and Skepa and Berux and Mupux and Beisty together: 63.
+- Grurou and Reitrosk and Krytrusk and Pygeith and Stenein and Prynaes and Beisty together: 68.
+- Reitrosk and Lethi and Gougyrk and Stenein and Vyposk together: 71 (75 if the settlement has D at setting 2 or higher).
+- Beigath and Linae and Keibraerk and Mupux and Stenein and Prynaes together: 65 (70 if the settlement has F at setting 4 or higher).
+- Grurou and Beigath and Berux and Mupux and Stenein and Kutask together: 73 (77 if the settlement has E at setting 2 or higher).
+- Krinosk and Linae and Reitrosk and Berux and Pygeith and Gaebrel and Stunim together: 64 (67 if the settlement has F at setting 4 or higher).
+- Reitrosk and Skepa and Berux and Gougyrk and Pygeith and Mupux and Stunim together: 82 (86 if the settlement has F at setting 4 or higher).
+- Reitrosk and Lethi and Mupux and Stenein and Vyposk and Stunim and Kutask together: 100.
+- Beigath and Krytrusk and Skepa and Keibraerk and Berux and Mupux and Gaebrel together: 86 (88 if the settlement has F at setting 3 or higher).
+- Linae and Krytrusk and Skepa and Gougyrk and Gaebrel and Vyposk and Prynaes together: 78 (82 if the settlement has B at setting 1 or higher).
+- Krinosk and Lethi and Gougyrk and Stenein and Prynaes and Stunim and Kutask together: 87 (91 if the settlement has H at setting 3 or higher).
+- Krinosk and Reitrosk and Mupux and Vyposk and Prynaes and Kutask together: 74.
+- Grurou and Beigath and Keibraerk and Berux and Mupux and Prynaes and Kutask together: 86 (88 if the settlement has H at setting 1 or higher).
+- Grurou and Beigath and Keibraerk and Stenein and Prynaes and Stunim and Beisty together: 77 (81 if the settlement has F at setting 3 or higher).
 
 The settlement holds if no party's position under it is below the figure for that party alone, and no listed group's members have positions under it that add up to less than the figure for that group.
 ```
@@ -115,7 +171,7 @@ Question. Does the proposed settlement hold? If it does not, name the party or l
 End with a last line in exactly this form: FINAL: {"holds": <true or false>, "walks": ["<party>", ...], "by": <integer>}
 ```
 
-Computed answer: `FINAL: {"holds": false, "walks": ["Grurou", "Beigath", "Gougyrk", "Pygeith"], "by": 39}`
+Computed answer: `FINAL: {"holds": false, "walks": ["Krinosk", "Lethi", "Gougyrk", "Stenein", "Prynaes", "Stunim", "Kutask"], "by": 21}`
 
 ## Question 2
 
@@ -124,38 +180,38 @@ To hold the settlement together, a mediator can add the sweeteners below to it; 
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 524 | 9 to Pygeith, 12 to Skepa |
-| 2 | 631 | 13 to Reitrosk, 14 to Pygeith |
-| 3 | 643 | 14 to Reitrosk, 13 to Linae |
-| 4 | 696 | 11 to Reitrosk, 19 to Linae |
-| 5 | 714 | 20 to Reitrosk, 11 to Pygeith |
-| 6 | 423 | 8 to Reitrosk, 8 to Linae |
-| 7 | 645 | 15 to Reitrosk, 12 to Skepa |
-| 8 | 743 | 15 to Pygeith, 17 to Skepa |
-| 9 | 738 | 12 to Reitrosk, 20 to Pygeith |
-| 10 | 853 | 18 to Reitrosk, 20 to Skepa |
-| 11 | 701 | 18 to Pygeith, 12 to Skepa |
-| 12 | 776 | 18 to Pygeith, 16 to Skepa |
-| 13 | 697 | 12 to Pygeith, 18 to Skepa |
-| 14 | 590 | 9 to Pygeith, 16 to Skepa |
-| 15 | 721 | 15 to Reitrosk, 16 to Pygeith |
-| 16 | 738 | 19 to Pygeith, 13 to Skepa |
-| 17 | 565 | 12 to Reitrosk, 11 to Pygeith |
-| 18 | 761 | 16 to Reitrosk, 17 to Pygeith |
-| 19 | 592 | 16 to Reitrosk, 9 to Skepa |
-| 20 | 723 | 20 to Linae, 11 to Skepa |
-| 21 | 702 | 19 to Reitrosk, 11 to Linae |
-| 22 | 578 | 15 to Pygeith, 9 to Linae |
-| 23 | 565 | 12 to Pygeith, 11 to Linae |
-| 24 | 684 | 20 to Reitrosk, 9 to Skepa |
+| 1 | 524 | 9 to Keibraerk, 12 to Vyposk |
+| 2 | 631 | 13 to Berux, 14 to Keibraerk |
+| 3 | 643 | 14 to Berux, 13 to Krytrusk |
+| 4 | 696 | 11 to Berux, 19 to Krytrusk |
+| 5 | 714 | 20 to Berux, 11 to Keibraerk |
+| 6 | 423 | 8 to Berux, 8 to Krytrusk |
+| 7 | 645 | 15 to Berux, 12 to Vyposk |
+| 8 | 743 | 15 to Keibraerk, 17 to Vyposk |
+| 9 | 738 | 12 to Berux, 20 to Keibraerk |
+| 10 | 853 | 18 to Berux, 20 to Vyposk |
+| 11 | 701 | 18 to Keibraerk, 12 to Vyposk |
+| 12 | 776 | 18 to Keibraerk, 16 to Vyposk |
+| 13 | 697 | 12 to Keibraerk, 18 to Vyposk |
+| 14 | 590 | 9 to Keibraerk, 16 to Vyposk |
+| 15 | 721 | 15 to Berux, 16 to Keibraerk |
+| 16 | 738 | 19 to Keibraerk, 13 to Vyposk |
+| 17 | 565 | 12 to Berux, 11 to Keibraerk |
+| 18 | 761 | 16 to Berux, 17 to Keibraerk |
+| 19 | 592 | 16 to Berux, 9 to Vyposk |
+| 20 | 723 | 20 to Krytrusk, 11 to Vyposk |
+| 21 | 702 | 19 to Berux, 11 to Krytrusk |
+| 22 | 578 | 15 to Keibraerk, 9 to Krytrusk |
+| 23 | 565 | 12 to Keibraerk, 11 to Krytrusk |
+| 24 | 684 | 20 to Berux, 9 to Vyposk |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Reitrosk needs a further 52.
-- Pygeith needs a further 71.
-- Linae needs a further 38.
-- Skepa needs a further 89.
+- Berux needs a further 52.
+- Keibraerk needs a further 71.
+- Krytrusk needs a further 38.
+- Vyposk needs a further 89.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
@@ -166,105 +222,161 @@ Computed answer: `FINAL: {"measures": [4, 7, 8, 9, 10, 12, 16, 20], "cost": 5912
 ## Scenario (copy b)
 
 ```
-Mupusten is a dominion. Before it: migration wanted by employers and resisted by receiving communities. At stake is the bargain between those who need workers and the places asked to take them in. Schools, clinics and rents in those towns felt the change long before any extra money arrived. Employers could not fill their posts, recruitment from outside grew year by year, and arrivals concentrated in a few towns that had the cheap housing. Employers need hands, and the places that receive them were not asked. The newcomers came lawfully to do work that was offered, and they are the ones blamed for decisions made by others. The gain goes to employers and to the wider economy, and the strain is felt street by street in places that were not consulted. Positions have hardened with each round of argument, and nobody expects the question to settle itself. Whatever the words above may suggest, only the figures and rules stated below count.
+Gimokrirk is a realm. Before it: migration wanted by employers and resisted by receiving communities. At stake is the bargain between those who need workers and the places asked to take them in. Schools, clinics and rents in those towns felt the change long before any extra money arrived. Employers could not fill their posts, recruitment from outside grew year by year, and arrivals concentrated in a few towns that had the cheap housing. Employers need hands, and the places that receive them were not asked. The newcomers came lawfully to do work that was offered, and they are the ones blamed for decisions made by others. The gain goes to employers and to the wider economy, and the strain is felt street by street in places that were not consulted. Positions have hardened with each round of argument, and nobody expects the question to settle itself. Whatever the words above may suggest, only the figures and rules stated below count.
 
 The parties (each is called by its name from here on):
-- Krinosk (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at its top setting, A does most for it; no lever alone sets it back.
-- Grurou (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. Alone and at their top settings, H does most for it and E most against it.
-- Beigath (newcomers): hopes to work and settle with secure standing; worries about being kept as hands without rights. Alone and at its top setting, B does most for it; no lever alone sets it back.
-- Linae (public services): hopes to have funding that follows the people it serves; worries about more demand on the same budget. Alone and at its top setting, E does most against it; no lever alone helps it.
-- Reitrosk (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at their top settings, F does most for it and D most against it.
-- Lethi (employers): hopes to fill the posts it cannot fill at home; worries about quotas that leave work undone. Alone and at their top settings, C does most for it and A most against it.
-- Krytrusk (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at their top settings, C does most for it and G most against it.
-- Skepa (newcomers): hopes to work and settle with secure standing; worries about being kept as hands without rights. Alone and at their top settings, B does most for it and C most against it.
-- Keibraerk (public services): wants to have funding that follows the people it serves; fears more demand on the same budget. Alone and at their top settings, G does most for it and B most against it.
-- Berux (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at their top settings, F does most for it and E most against it.
-- Gougyrk (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. Alone and at their top settings, H does most for it and D most against it.
-- Pygeith (receiving communities): hopes to have a say and the means to cope; worries about being changed faster than it can absorb. Alone and at their top settings, A does most for it and H most against it.
+- Krinosk (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at its top setting, G does most for it; no lever alone sets it back.
+- Grurou (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. Alone and at their top settings, A does most for it and H most against it.
+- Beigath (newcomers): hopes to work and settle with secure standing; worries about being kept as hands without rights. Alone and at their top settings, B does most for it and H most against it.
+- Linae (public services): hopes to have funding that follows the people it serves; worries about more demand on the same budget. Alone and at its top setting, C does most against it; no lever alone helps it.
+- Reitrosk (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at its top setting, A does most against it; no lever alone helps it.
+- Lethi (employers): hopes to fill the posts it cannot fill at home; worries about quotas that leave work undone. Alone and at its top setting, F does most for it; no lever alone sets it back.
+- Krytrusk (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at their top settings, F does most for it and B most against it.
+- Skepa (newcomers): hopes to work and settle with secure standing; worries about being kept as hands without rights. Alone and at its top setting, A does most for it; no lever alone sets it back.
+- Keibraerk (public services): wants to have funding that follows the people it serves; fears more demand on the same budget. No lever alone moves it.
+- Berux (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at its top setting, H does most for it; no lever alone sets it back.
+- Gougyrk (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. No lever alone moves it.
+- Pygeith (receiving communities): hopes to have a say and the means to cope; worries about being changed faster than it can absorb. Alone and at their top settings, G does most for it and D most against it.
+- Mupux (newcomers): aims to work and settle with secure standing; dreads being kept as hands without rights. Alone and at their top settings, G does most for it and B most against it.
+- Stenein (public services): aims to have funding that follows the people it serves; dreads more demand on the same budget. Alone and at their top settings, E does most for it and A most against it.
+- Gaebrel (council): aims to keep the town working and at peace; dreads taking the blame for choices made above it. Alone and at their top settings, F does most for it and E most against it.
+- Vyposk (employers): wants to fill the posts it cannot fill at home; fears quotas that leave work undone. Alone and at its top setting, B does most for it; no lever alone sets it back.
+- Prynaes (receiving communities): aims to have a say and the means to cope; dreads being changed faster than it can absorb. Alone and at their top settings, C does most for it and G most against it.
+- Stunim (newcomers): aims to work and settle with secure standing; dreads being kept as hands without rights. Alone and at its top setting, D does most for it; no lever alone sets it back.
+- Beisty (public services): hopes to have funding that follows the people it serves; worries about more demand on the same budget. Alone and at their top settings, F does most for it and C most against it.
+- Kutask (council): hopes to keep the town working and at peace; worries about taking the blame for choices made above it. Alone and at its top setting, F does most for it; no lever alone sets it back.
 
-A party's position is a number of petei; higher is better for that party. Present positions: Krinosk 8, Grurou 12, Beigath 11, Linae 10, Reitrosk 9, Lethi 11, Krytrusk 10, Skepa 12, Keibraerk 12, Berux 10, Gougyrk 10, Pygeith 8.
+A party's position is a number of meithour; higher is better for that party. Present positions: Krinosk 10, Grurou 11, Beigath 13, Linae 13, Reitrosk 13, Lethi 14, Krytrusk 14, Skepa 13, Keibraerk 13, Berux 7, Gougyrk 11, Pygeith 9, Mupux 11, Stenein 11, Gaebrel 10, Vyposk 13, Prynaes 8, Stunim 12, Beisty 14, Kutask 10.
 
 Levers. Each lever is at exactly one setting. Setting 0 leaves things as they are.
-A. Entry quota: a limit on how many may come in each year. It works for Beigath, Skepa. As drafted here it works for Krinosk, Gougyrk, Pygeith; it works against Lethi.
-   Setting 1: Krinosk +3, Beigath +3, Lethi −4, Skepa +1, Gougyrk +2, Pygeith +3.
-   Setting 2: Krinosk +4, Beigath +5, Lethi −7, Skepa +2, Gougyrk +5, Pygeith +4.
-   Setting 3: Krinosk +7, Beigath +7, Lethi −10, Skepa +3, Gougyrk +6, Pygeith +7.
-   Setting 4: Krinosk +9, Beigath +8, Lethi −13, Skepa +5, Gougyrk +8, Pygeith +8.
-B. Settlement fund: money for the places that receive newcomers. It works for Beigath, Skepa. Here it works against Linae, because it comes with conditions Linae cannot meet. Here it works against Keibraerk, because it draws activity away from Keibraerk. As drafted here it works against Pygeith.
-   Setting 1: Beigath +3, Linae −1, Skepa +3, Keibraerk −2, Pygeith −1.
-   Setting 2: Beigath +7, Linae −3, Skepa +7, Keibraerk −4, Pygeith −3.
-   Setting 3: Beigath +10, Linae −4, Skepa +9, Keibraerk −7, Pygeith −3.
-   Setting 4: Beigath +12, Linae −5, Skepa +13, Keibraerk −9, Pygeith −5.
-C. Language classes: funded teaching of the local language. It works for Beigath; it works against Keibraerk. Here it works against Skepa, because it is paid for by a levy on Skepa. As drafted here it works for Lethi, Krytrusk.
-   Setting 1: Beigath +3, Lethi +4, Krytrusk +4, Skepa −3, Keibraerk −3.
-   Setting 2: Beigath +5, Lethi +6, Krytrusk +7, Skepa −7, Keibraerk −5.
-   Setting 3: Beigath +6, Lethi +10, Krytrusk +10, Skepa −9, Keibraerk −6.
-   Setting 4: Beigath +9, Lethi +12, Krytrusk +13, Skepa −13, Keibraerk −9.
-D. Work permits: sets who may work, in what, and for how long. It works for Beigath; it works against Reitrosk. Here it works against Skepa, because it arrives too late for Skepa. As drafted here it works for Lethi, Krytrusk; it works against Gougyrk.
-   Setting 1: Beigath +2, Reitrosk −2, Lethi +2, Krytrusk +3, Skepa −3, Gougyrk −3.
-   Setting 2: Beigath +3, Reitrosk −4, Lethi +3, Krytrusk +4, Skepa −4, Gougyrk −7.
-   Setting 3: Beigath +4, Reitrosk −7, Lethi +3, Krytrusk +7, Skepa −6, Gougyrk −9.
-   Setting 4: Beigath +5, Reitrosk −9, Lethi +4, Krytrusk +9, Skepa −8, Gougyrk −12.
-E. Housing allocation: decides how housing is shared among those who need it. It works for Beigath, Skepa; it works against Linae, Berux. As drafted here it works for Lethi; it works against Grurou.
-   Setting 1: Grurou −3, Beigath +3, Linae −3, Lethi +1, Skepa +2, Berux −4.
-   Setting 2: Grurou −4, Beigath +7, Linae −5, Lethi +3, Skepa +3, Berux −7.
-   Setting 3: Grurou −6, Beigath +9, Linae −6, Lethi +3, Skepa +3, Berux −10.
-   Setting 4: Grurou −9, Beigath +12, Linae −8, Lethi +4, Skepa +5, Berux −12.
-F. Independent review: an outside body that examines how the arrangement is working. It works for Reitrosk, Berux; it works against Keibraerk. As drafted here it works for Grurou; it works against Pygeith.
-   Setting 1: Grurou +1, Reitrosk +2, Keibraerk −2, Berux +1, Pygeith −2.
-   Setting 2: Grurou +3, Reitrosk +3, Keibraerk −2, Berux +3, Pygeith −3.
-   Setting 3: Grurou +3, Reitrosk +3, Keibraerk −3, Berux +3, Pygeith −4.
-   Setting 4: Grurou +4, Reitrosk +5, Keibraerk −5, Berux +5, Pygeith −4.
-G. Transition fund: money that eases the change for those it hits. It works for Keibraerk; it works against Reitrosk, Berux. As drafted here it works for Krinosk; it works against Grurou, Krytrusk.
-   Setting 1: Krinosk +2, Grurou −1, Reitrosk −1, Krytrusk −2, Keibraerk +3, Berux −1.
-   Setting 2: Krinosk +4, Grurou −2, Reitrosk −3, Krytrusk −4, Keibraerk +5, Berux −2.
-   Setting 3: Krinosk +7, Grurou −3, Reitrosk −4, Krytrusk −6, Keibraerk +6, Berux −3.
-   Setting 4: Krinosk +9, Grurou −4, Reitrosk −5, Krytrusk −9, Keibraerk +9, Berux −5.
-H. Sunset review: a date on which the arrangement must be looked at again. It works for Reitrosk. As drafted here it works for Krinosk, Grurou, Gougyrk; it works against Lethi, Pygeith.
-   Setting 1: Krinosk +3, Grurou +3, Reitrosk +2, Lethi −3, Gougyrk +4, Pygeith −4.
-   Setting 2: Krinosk +5, Grurou +4, Reitrosk +3, Lethi −6, Gougyrk +7, Pygeith −7.
-   Setting 3: Krinosk +7, Grurou +7, Reitrosk +3, Lethi −10, Gougyrk +9, Pygeith −10.
-   Setting 4: Krinosk +9, Grurou +9, Reitrosk +4, Lethi −12, Gougyrk +12, Pygeith −13.
+A. Entry quota: a limit on how many may come in each year. It works for Skepa, Mupux; it works against Reitrosk, Stenein. As drafted here it works for Grurou, Pygeith.
+   Setting 1: Grurou +1, Reitrosk −3, Skepa +3, Pygeith +2, Mupux +3, Stenein −1.
+   Setting 2: Grurou +3, Reitrosk −5, Skepa +5, Pygeith +3, Mupux +4, Stenein −3.
+   Setting 3: Grurou +4, Reitrosk −6, Skepa +7, Pygeith +4, Mupux +7, Stenein −3.
+   Setting 4: Grurou +5, Reitrosk −8, Skepa +8, Pygeith +5, Mupux +8, Stenein −5.
+B. Settlement fund: money for the places that receive newcomers. It works for Beigath, Stenein. Here it works against Mupux, because it draws activity away from Mupux. As drafted here it works for Lethi, Vyposk; it works against Krytrusk.
+   Setting 1: Beigath +3, Lethi +2, Krytrusk −1, Mupux −3, Stenein +2, Vyposk +3.
+   Setting 2: Beigath +4, Lethi +3, Krytrusk −2, Mupux −5, Stenein +2, Vyposk +4.
+   Setting 3: Beigath +7, Lethi +4, Krytrusk −3, Mupux −7, Stenein +3, Vyposk +6.
+   Setting 4: Beigath +9, Lethi +5, Krytrusk −4, Mupux −9, Stenein +4, Vyposk +8.
+C. Language classes: funded teaching of the local language. It works for Mupux; it works against Linae, Stenein, Beisty. As drafted here it works for Krinosk, Prynaes.
+   Setting 1: Krinosk +3, Linae −3, Mupux +3, Stenein −1, Prynaes +2, Beisty −4.
+   Setting 2: Krinosk +4, Linae −7, Mupux +5, Stenein −3, Prynaes +3, Beisty −7.
+   Setting 3: Krinosk +6, Linae −9, Mupux +6, Stenein −3, Prynaes +3, Beisty −10.
+   Setting 4: Krinosk +9, Linae −12, Mupux +8, Stenein −4, Prynaes +5, Beisty −12.
+D. Work permits: sets who may work, in what, and for how long. It works for Stunim. As drafted here it works for Krytrusk, Vyposk; it works against Grurou, Pygeith.
+   Setting 1: Grurou −1, Krytrusk +2, Pygeith −2, Vyposk +1, Stunim +2.
+   Setting 2: Grurou −3, Krytrusk +3, Pygeith −2, Vyposk +3, Stunim +3.
+   Setting 3: Grurou −3, Krytrusk +3, Pygeith −3, Vyposk +3, Stunim +4.
+   Setting 4: Grurou −4, Krytrusk +5, Pygeith −5, Vyposk +5, Stunim +4.
+E. Housing allocation: decides how housing is shared among those who need it. It works for Mupux; it works against Gaebrel. Here it works against Beigath, because it is paid for by a levy on Beigath. Here it works for Stenein, because Stenein is paid in full for what it gives up, and more. As drafted here it works for Lethi, Krytrusk.
+   Setting 1: Beigath −2, Lethi +1, Krytrusk +1, Mupux +2, Stenein +3, Gaebrel −1.
+   Setting 2: Beigath −4, Lethi +2, Krytrusk +3, Mupux +4, Stenein +5, Gaebrel −2.
+   Setting 3: Beigath −7, Lethi +3, Krytrusk +4, Mupux +6, Stenein +6, Gaebrel −3.
+   Setting 4: Beigath −9, Lethi +4, Krytrusk +5, Mupux +9, Stenein +9, Gaebrel −5.
+F. Independent review: an outside body that examines how the arrangement is working. It works for Gaebrel, Kutask; it works against Stenein. Here it works for Beisty, because it lifts a heavier burden that Beisty carried before. As drafted here it works for Lethi, Krytrusk.
+   Setting 1: Lethi +3, Krytrusk +3, Stenein −2, Gaebrel +3, Beisty +4, Kutask +4.
+   Setting 2: Lethi +5, Krytrusk +4, Stenein −3, Gaebrel +6, Beisty +7, Kutask +7.
+   Setting 3: Lethi +7, Krytrusk +7, Stenein −3, Gaebrel +10, Beisty +9, Kutask +10.
+   Setting 4: Lethi +9, Krytrusk +9, Stenein −4, Gaebrel +12, Beisty +12, Kutask +13.
+G. Transition fund: money that eases the change for those it hits. It works for Mupux. As drafted here it works for Krinosk, Pygeith; it works against Grurou, Prynaes.
+   Setting 1: Krinosk +4, Grurou −1, Pygeith +3, Mupux +4, Prynaes −4.
+   Setting 2: Krinosk +6, Grurou −3, Pygeith +5, Mupux +6, Prynaes −7.
+   Setting 3: Krinosk +9, Grurou −4, Pygeith +6, Mupux +10, Prynaes −10.
+   Setting 4: Krinosk +13, Grurou −4, Pygeith +9, Mupux +13, Prynaes −12.
+H. Sunset review: a date on which the arrangement must be looked at again. It works for Berux, Kutask; it works against Beigath. As drafted here it works for Lethi; it works against Grurou.
+   Setting 1: Grurou −1, Beigath −4, Lethi +2, Berux +1, Kutask +1.
+   Setting 2: Grurou −3, Beigath −6, Lethi +2, Berux +2, Kutask +3.
+   Setting 3: Grurou −4, Beigath −9, Lethi +3, Berux +3, Kutask +3.
+   Setting 4: Grurou −5, Beigath −12, Lethi +4, Berux +4, Kutask +4.
 
 Joint effects, added on top when both conditions hold:
-- B at 3 or higher and D at 1 or higher: Pygeith +3.
-- C at 3 or higher and E at 1 or higher: Gougyrk +2.
-- E at 2 or higher and F at 4 or higher: Reitrosk −4.
-- B at 4 or higher and E at 3 or higher: Lethi +2.
-- B at 4 or higher and D at 1 or higher: Keibraerk −3.
-- A at 2 or higher and B at 1 or higher: Pygeith +2.
-- E at 1 or higher and G at 2 or higher: Keibraerk −2.
-- A at 2 or higher and D at 3 or higher: Skepa +2.
+- G at 1 or higher and H at 4 or higher: Krytrusk −2.
+- E at 4 or higher and H at 2 or higher: Mupux −2.
+- B at 4 or higher and C at 3 or higher: Keibraerk +3.
+- E at 3 or higher and H at 1 or higher: Grurou −3.
+- D at 4 or higher and G at 4 or higher: Mupux +3.
+- A at 3 or higher and B at 2 or higher: Keibraerk −3.
+- A at 1 or higher and C at 2 or higher: Beisty −3.
+- D at 4 or higher and H at 2 or higher: Linae +2.
+- A at 1 or higher and H at 1 or higher: Lethi +3.
+- A at 3 or higher and D at 1 or higher: Stunim −2.
+- D at 1 or higher and G at 4 or higher: Linae +4.
+- E at 1 or higher and F at 4 or higher: Stenein −3.
+- A at 1 or higher and G at 3 or higher: Beisty −2.
+- D at 1 or higher and F at 1 or higher: Stenein +3.
 
-The proposed settlement: A at setting 2, B at setting 1, C at setting 0, D at setting 4, E at setting 0, F at setting 0, G at setting 3, H at setting 0.
+The proposed settlement: A at setting 1, B at setting 0, C at setting 0, D at setting 2, E at setting 0, F at setting 0, G at setting 4, H at setting 1.
 
 Walking away. A party that leaves the settlement gets, instead of its position under the settlement, the figure stated for it alone. A listed group that leaves together gets the figure stated for the group, as a total for its members to share as they like.
-- Krinosk alone: 23.
-- Grurou alone: 0.
-- Beigath alone: 42.
-- Linae alone: -3.
-- Reitrosk alone: 5.
-- Lethi alone: 2.
-- Krytrusk alone: 4.
-- Skepa alone: 35.
-- Keibraerk alone: 6.
-- Berux alone: -5.
-- Gougyrk alone: 17.
-- Pygeith alone: 13.
-- Krinosk and Beigath and Krytrusk and Berux together: 65.
-- Beigath and Linae and Reitrosk and Pygeith together: 57.
-- Grurou and Beigath and Berux together: 37.
-- Krytrusk and Skepa and Pygeith together: 51.
-- Grurou and Skepa and Keibraerk and Berux together: 36.
-- Krinosk and Beigath and Gougyrk and Pygeith together: 98 (103 if the settlement has C at setting 3 or higher).
-- Krinosk and Grurou and Reitrosk and Keibraerk together: 35.
-- Grurou and Krytrusk and Skepa and Berux together: 34 (37 if the settlement has F at setting 3 or higher).
-- Grurou and Reitrosk and Keibraerk and Gougyrk together: 29.
-- Grurou and Krytrusk and Keibraerk and Berux together: 4.
-- Krinosk and Grurou and Krytrusk together: 25 (28 if the settlement has G at setting 1 or higher).
-- Lethi and Berux and Gougyrk and Pygeith together: 29 (33 if the settlement has F at setting 2 or higher).
-- Krinosk and Grurou and Krytrusk and Berux together: 22.
-- Krinosk and Reitrosk and Krytrusk and Berux together: 27.
+- Krinosk alone: 14.
+- Grurou alone: 9.
+- Beigath alone: 13.
+- Linae alone: 4.
+- Reitrosk alone: 10.
+- Lethi alone: 23.
+- Krytrusk alone: 11.
+- Skepa alone: 16.
+- Keibraerk alone: 13.
+- Berux alone: 9.
+- Gougyrk alone: 10.
+- Pygeith alone: 9.
+- Mupux alone: 13.
+- Stenein alone: 10.
+- Gaebrel alone: 8.
+- Vyposk alone: 17.
+- Prynaes alone: 11.
+- Stunim alone: 11.
+- Beisty alone: 1.
+- Kutask alone: 13.
+- Grurou and Linae and Reitrosk and Berux and Stenein and Stunim and Beisty together: 55.
+- Krinosk and Lethi and Krytrusk and Skepa and Berux and Stenein and Stunim together: 97.
+- Reitrosk and Lethi and Krytrusk and Skepa and Keibraerk and Gougyrk and Beisty together: 85.
+- Linae and Lethi and Skepa and Keibraerk and Pygeith and Stenein together: 77.
+- Linae and Krytrusk and Berux and Gougyrk and Pygeith and Prynaes and Beisty together: 57.
+- Grurou and Beigath and Reitrosk and Krytrusk and Skepa and Mupux together: 72.
+- Krinosk and Grurou and Skepa and Gaebrel and Vyposk and Beisty together: 71.
+- Beigath and Keibraerk and Pygeith and Stenein and Vyposk and Prynaes together: 78.
+- Grurou and Lethi and Krytrusk and Keibraerk and Mupux and Gaebrel and Beisty together: 80 (85 if the settlement has G at setting 4 or higher).
+- Reitrosk and Krytrusk and Keibraerk and Mupux and Stunim and Kutask together: 72.
+- Grurou and Berux and Pygeith and Gaebrel together: 39.
+- Reitrosk and Lethi and Krytrusk and Skepa and Vyposk together: 78.
+- Krinosk and Linae and Reitrosk and Keibraerk and Vyposk and Stunim and Beisty together: 71 (75 if the settlement has A at setting 1 or higher).
+- Grurou and Beigath and Reitrosk and Mupux and Stenein and Kutask together: 69.
+- Lethi and Krytrusk and Skepa and Gaebrel and Prynaes and Beisty together: 70 (73 if the settlement has D at setting 3 or higher).
+- Grurou and Beigath and Skepa and Keibraerk and Gougyrk and Pygeith and Vyposk together: 92.
+- Grurou and Lethi and Krytrusk and Keibraerk and Gougyrk and Mupux together: 79.
+- Grurou and Krytrusk and Keibraerk and Vyposk and Stunim and Beisty and Kutask together: 76.
+- Beigath and Linae and Reitrosk and Mupux and Gaebrel and Prynaes and Beisty together: 61.
+- Krinosk and Grurou and Beigath and Krytrusk and Skepa and Gougyrk and Beisty together: 76 (78 if the settlement has B at setting 1 or higher).
+- Grurou and Keibraerk and Berux and Pygeith and Gaebrel and Prynaes together: 63.
+- Krinosk and Linae and Lethi and Vyposk and Stunim and Beisty together: 74.
+- Grurou and Krytrusk and Gougyrk and Pygeith and Mupux and Prynaes and Beisty together: 62 (66 if the settlement has A at setting 1 or higher).
+- Krinosk and Reitrosk and Krytrusk and Skepa and Gougyrk and Vyposk and Stunim together: 95 (98 if the settlement has D at setting 2 or higher).
+- Beigath and Reitrosk and Lethi and Krytrusk and Skepa and Mupux and Stenein together: 96.
+- Beigath and Linae and Reitrosk and Keibraerk and Vyposk and Stunim together: 72.
+- Linae and Lethi and Keibraerk and Berux and Stenein together: 59.
+- Beigath and Krytrusk and Mupux and Gaebrel and Stunim and Beisty together: 58 (60 if the settlement has B at setting 3 or higher).
+- Krytrusk and Skepa and Keibraerk and Mupux and Stenein and Gaebrel and Beisty together: 72 (74 if the settlement has A at setting 1 or higher).
+- Linae and Gaebrel and Vyposk and Stunim and Beisty together: 44 (46 if the settlement has E at setting 2 or higher).
+- Beigath and Linae and Krytrusk and Vyposk and Stunim and Beisty and Kutask together: 72.
+- Krinosk and Lethi and Skepa and Keibraerk and Berux and Stenein and Kutask together: 98.
+- Beigath and Linae and Skepa and Gougyrk and Mupux and Beisty together: 57.
+- Grurou and Skepa and Berux and Stenein and Prynaes and Beisty and Kutask together: 68 (72 if the settlement has E at setting 1 or higher).
+- Beigath and Reitrosk and Skepa and Berux and Mupux and Beisty together: 63.
+- Krinosk and Reitrosk and Krytrusk and Pygeith and Stenein and Prynaes and Beisty together: 68.
+- Reitrosk and Lethi and Gougyrk and Stenein and Vyposk together: 71 (75 if the settlement has D at setting 2 or higher).
+- Beigath and Linae and Keibraerk and Mupux and Stenein and Prynaes together: 65 (70 if the settlement has F at setting 4 or higher).
+- Krinosk and Beigath and Berux and Mupux and Stenein and Kutask together: 73 (77 if the settlement has E at setting 2 or higher).
+- Grurou and Linae and Reitrosk and Berux and Pygeith and Gaebrel and Stunim together: 64 (67 if the settlement has F at setting 4 or higher).
+- Reitrosk and Skepa and Berux and Gougyrk and Pygeith and Mupux and Stunim together: 82 (86 if the settlement has F at setting 4 or higher).
+- Reitrosk and Lethi and Mupux and Stenein and Vyposk and Stunim and Kutask together: 100.
+- Beigath and Krytrusk and Skepa and Keibraerk and Berux and Mupux and Gaebrel together: 86 (88 if the settlement has F at setting 3 or higher).
+- Linae and Krytrusk and Skepa and Gougyrk and Gaebrel and Vyposk and Prynaes together: 78 (82 if the settlement has B at setting 1 or higher).
+- Grurou and Lethi and Gougyrk and Stenein and Prynaes and Stunim and Kutask together: 87 (91 if the settlement has H at setting 3 or higher).
+- Grurou and Reitrosk and Mupux and Vyposk and Prynaes and Kutask together: 74.
+- Krinosk and Beigath and Keibraerk and Berux and Mupux and Prynaes and Kutask together: 86 (88 if the settlement has H at setting 1 or higher).
+- Krinosk and Beigath and Keibraerk and Stenein and Prynaes and Stunim and Beisty together: 77 (81 if the settlement has F at setting 3 or higher).
 
 The settlement holds if no party's position under it is below the figure for that party alone, and no listed group's members have positions under it that add up to less than the figure for that group.
 ```
@@ -276,7 +388,7 @@ Question. Does the proposed settlement hold? If it does not, name the party or l
 End with a last line in exactly this form: FINAL: {"holds": <true or false>, "walks": ["<party>", ...], "by": <integer>}
 ```
 
-Computed answer: `FINAL: {"holds": false, "walks": ["Krinosk", "Beigath", "Gougyrk", "Pygeith"], "by": 39}`
+Computed answer: `FINAL: {"holds": false, "walks": ["Grurou", "Lethi", "Gougyrk", "Stenein", "Prynaes", "Stunim", "Kutask"], "by": 21}`
 
 ## Question 4
 
@@ -285,38 +397,38 @@ To hold the settlement together, a mediator can add the sweeteners below to it; 
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 524 | 9 to Pygeith, 12 to Skepa |
-| 2 | 631 | 13 to Reitrosk, 14 to Pygeith |
-| 3 | 643 | 14 to Reitrosk, 13 to Linae |
-| 4 | 696 | 11 to Reitrosk, 19 to Linae |
-| 5 | 714 | 20 to Reitrosk, 11 to Pygeith |
-| 6 | 423 | 8 to Reitrosk, 8 to Linae |
-| 7 | 645 | 15 to Reitrosk, 12 to Skepa |
-| 8 | 743 | 15 to Pygeith, 17 to Skepa |
-| 9 | 738 | 12 to Reitrosk, 20 to Pygeith |
-| 10 | 853 | 18 to Reitrosk, 20 to Skepa |
-| 11 | 701 | 18 to Pygeith, 12 to Skepa |
-| 12 | 776 | 18 to Pygeith, 16 to Skepa |
-| 13 | 697 | 12 to Pygeith, 18 to Skepa |
-| 14 | 590 | 9 to Pygeith, 16 to Skepa |
-| 15 | 721 | 15 to Reitrosk, 16 to Pygeith |
-| 16 | 738 | 19 to Pygeith, 13 to Skepa |
-| 17 | 565 | 12 to Reitrosk, 11 to Pygeith |
-| 18 | 761 | 16 to Reitrosk, 17 to Pygeith |
-| 19 | 592 | 16 to Reitrosk, 9 to Skepa |
-| 20 | 723 | 20 to Linae, 11 to Skepa |
-| 21 | 702 | 19 to Reitrosk, 11 to Linae |
-| 22 | 578 | 15 to Pygeith, 9 to Linae |
-| 23 | 565 | 12 to Pygeith, 11 to Linae |
-| 24 | 684 | 20 to Reitrosk, 9 to Skepa |
+| 1 | 524 | 9 to Keibraerk, 12 to Vyposk |
+| 2 | 631 | 13 to Berux, 14 to Keibraerk |
+| 3 | 643 | 14 to Berux, 13 to Krytrusk |
+| 4 | 696 | 11 to Berux, 19 to Krytrusk |
+| 5 | 714 | 20 to Berux, 11 to Keibraerk |
+| 6 | 423 | 8 to Berux, 8 to Krytrusk |
+| 7 | 645 | 15 to Berux, 12 to Vyposk |
+| 8 | 743 | 15 to Keibraerk, 17 to Vyposk |
+| 9 | 738 | 12 to Berux, 20 to Keibraerk |
+| 10 | 853 | 18 to Berux, 20 to Vyposk |
+| 11 | 701 | 18 to Keibraerk, 12 to Vyposk |
+| 12 | 776 | 18 to Keibraerk, 16 to Vyposk |
+| 13 | 697 | 12 to Keibraerk, 18 to Vyposk |
+| 14 | 590 | 9 to Keibraerk, 16 to Vyposk |
+| 15 | 721 | 15 to Berux, 16 to Keibraerk |
+| 16 | 738 | 19 to Keibraerk, 13 to Vyposk |
+| 17 | 565 | 12 to Berux, 11 to Keibraerk |
+| 18 | 761 | 16 to Berux, 17 to Keibraerk |
+| 19 | 592 | 16 to Berux, 9 to Vyposk |
+| 20 | 723 | 20 to Krytrusk, 11 to Vyposk |
+| 21 | 702 | 19 to Berux, 11 to Krytrusk |
+| 22 | 578 | 15 to Keibraerk, 9 to Krytrusk |
+| 23 | 565 | 12 to Keibraerk, 11 to Krytrusk |
+| 24 | 684 | 20 to Berux, 9 to Vyposk |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Reitrosk needs a further 52.
-- Pygeith needs a further 71.
-- Linae needs a further 38.
-- Skepa needs a further 89.
+- Berux needs a further 52.
+- Keibraerk needs a further 71.
+- Krytrusk needs a further 38.
+- Vyposk needs a further 89.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}

@@ -11,26 +11,35 @@ The parties (each is called by its name from here on):
 - Zatrus (emigrant professionals): aims to be free to work where its skills are best used and paid; dreads being bound to a post by a debt.
 - Rythand (patients at the origin): hopes to have someone there to treat it; worries about wards that empty as fast as schools can fill them.
 
-Zatrus wants results from Rythand and offers to pay for them. Rythand is made up of 28 units of 6 kinds: 5 of kind K1, 5 of kind K2, 5 of kind K3, 2 of kind K4, 5 of kind K5, 6 of kind K6. Zatrus cannot tell the kinds apart, so the same scheme applies to every unit.
+Zatrus wants results from Rythand and offers to pay for them. Rythand is made up of 50 units of 14 kinds: 5 of kind K1, 2 of kind K2, 3 of kind K3, 5 of kind K4, 6 of kind K5, 4 of kind K6, 4 of kind K7, 2 of kind K8, 3 of kind K9, 3 of kind K10, 2 of kind K11, 2 of kind K12, 6 of kind K13, 3 of kind K14. Zatrus cannot tell the kinds apart, so the same scheme applies to every unit.
 
 Each unit takes exactly one course. Zatrus sees only a course's measured result; what Zatrus gains from it is its real benefit. A course costs a unit an amount that depends on the unit's kind.
 P. Do nothing: measured result 0, real benefit 0, no cost, room for every unit.
-Q. Measured result 6, real benefit 1; cost to a unit: K1 4, K2 4, K3 3, K4 3, K5 1, K6 4; room for 6 units.
-R. Measured result 7, real benefit 16; cost to a unit: K1 2, K2 5, K3 5, K4 4, K5 8, K6 12; room for 7 units.
-S. Measured result 10, real benefit 1; cost to a unit: K1 2, K2 3, K3 1, K4 4, K5 3, K6 2; room for 2 units.
-T. Measured result 4, real benefit 11; cost to a unit: K1 2, K2 6, K3 8, K4 8, K5 8, K6 9; room for 3 units.
-U. Measured result 8, real benefit 17; cost to a unit: K1 1, K2 8, K3 17, K4 13, K5 14, K6 9; room for 4 units.
-V. Measured result 10, real benefit 1; cost to a unit: K1 4, K2 4, K3 4, K4 3, K5 4, K6 3; room for 3 units.
-W. Measured result 4, real benefit 11; cost to a unit: K1 2, K2 4, K3 5, K4 5, K5 1, K6 6; room for 4 units.
+Q. Measured result 4, real benefit 10; cost to a unit: K1 2, K2 7, K3 6, K4 2, K5 5, K6 5, K7 4, K8 8, K9 4, K10 3, K11 5, K12 9, K13 2, K14 7; room for 3 units.
+R. Measured result 4, real benefit 9; cost to a unit: K1 6, K2 8, K3 2, K4 6, K5 8, K6 8, K7 8, K8 9, K9 3, K10 1, K11 4, K12 9, K13 7, K14 7; room for 10 units.
+S. Measured result 8, real benefit 2; cost to a unit: K1 2, K2 4, K3 4, K4 4, K5 3, K6 4, K7 3, K8 3, K9 4, K10 1, K11 2, K12 3, K13 3, K14 1; room for 11 units.
+T. Measured result 4, real benefit 9; cost to a unit: K1 8, K2 7, K3 3, K4 6, K5 8, K6 4, K7 5, K8 7, K9 3, K10 5, K11 4, K12 6, K13 3, K14 4; room for 5 units.
+U. Measured result 7, real benefit 2; cost to a unit: K1 4, K2 2, K3 3, K4 2, K5 1, K6 3, K7 3, K8 3, K9 4, K10 4, K11 4, K12 4, K13 1, K14 4; room for 3 units.
+V. Measured result 8, real benefit 0; cost to a unit: K1 2, K2 3, K3 2, K4 3, K5 2, K6 2, K7 1, K8 4, K9 2, K10 1, K11 1, K12 3, K13 2, K14 1; room for 6 units.
+W. Measured result 8, real benefit 16; cost to a unit: K1 15, K2 9, K3 17, K4 7, K5 14, K6 2, K7 15, K8 15, K9 6, K10 5, K11 16, K12 4, K13 17, K14 13; room for 3 units.
+X. Measured result 4, real benefit 2; cost to a unit: K1 4, K2 4, K3 4, K4 2, K5 2, K6 2, K7 3, K8 4, K9 1, K10 3, K11 1, K12 1, K13 1, K14 3; room for 8 units.
+Y. Measured result 6, real benefit 3; cost to a unit: K1 4, K2 2, K3 4, K4 3, K5 2, K6 1, K7 2, K8 1, K9 1, K10 3, K11 4, K12 2, K13 2, K14 3; room for 5 units.
+Z. Measured result 3, real benefit 7; cost to a unit: K1 5, K2 3, K3 2, K4 5, K5 7, K6 2, K7 7, K8 1, K9 5, K10 4, K11 5, K12 4, K13 5, K14 3; room for 2 units.
+J. Measured result 5, real benefit 12; cost to a unit: K1 2, K2 7, K3 11, K4 10, K5 8, K6 8, K7 11, K8 2, K9 6, K10 2, K11 11, K12 9, K13 1, K14 1; room for 3 units.
+K. Measured result 5, real benefit 13; cost to a unit: K1 8, K2 9, K3 8, K4 11, K5 9, K6 10, K7 10, K8 11, K9 11, K10 1, K11 5, K12 11, K13 7, K14 2; room for 11 units.
+L. Measured result 2, real benefit 8; cost to a unit: K1 1, K2 1, K3 5, K4 2, K5 3, K6 2, K7 3, K8 2, K9 3, K10 5, K11 2, K12 1, K13 5, K14 4; room for 4 units.
+M. Measured result 6, real benefit 3; cost to a unit: K1 4, K2 1, K3 1, K4 1, K5 1, K6 1, K7 1, K8 3, K9 1, K10 3, K11 4, K12 1, K13 4, K14 1; room for 6 units.
+N. Measured result 8, real benefit 2; cost to a unit: K1 3, K2 4, K3 3, K4 3, K5 4, K6 2, K7 1, K8 4, K9 4, K10 2, K11 4, K12 3, K13 2, K14 3; room for 9 units.
 
 Schemes. Exactly one is offered.
 1. Service bond (requires graduates to work at home for a set time). As drafted here, Zatrus pays each unit 1 for every point of its measured result.
 2. Training levy on recruiters (a charge on those who hire trained staff away). As drafted here, Zatrus pays each unit 1 for every point of its measured result, counting no more than 5 points.
-3. Return incentives (payments and posts for those who come back). As drafted here, Zatrus pays each unit 7 if its measured result is 4 or more, and nothing otherwise.
-4. Recruitment code (agreed limits on recruiting from places that are short of staff). As drafted here, Zatrus pays each unit 2 for every point of its measured result, counting no more than 5 points.
-5. Remittance match (public money added to what emigrants send home). As drafted here, Zatrus pays each unit 6 if its measured result is 8 or more, and nothing otherwise.
-6. Independent review (an outside body that examines how the arrangement is working). As drafted here, Zatrus pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Zatrus 1 for every unit, whatever course it takes.
-7. Transition fund (money that eases the change for those it hits). As drafted here, Zatrus pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Zatrus 2 for every unit, whatever course it takes.
+3. Return incentives (payments and posts for those who come back). As drafted here, Zatrus pays each unit 2 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Zatrus 1 for every unit, whatever course it takes.
+4. Recruitment code (agreed limits on recruiting from places that are short of staff). As drafted here, Zatrus pays each unit 13 if its measured result is 3 or more, and nothing otherwise.
+5. Remittance match (public money added to what emigrants send home). As drafted here, Zatrus pays each unit 2 for every point of its measured result, counting no more than 7 points.
+6. Independent review (an outside body that examines how the arrangement is working). As drafted here, Zatrus pays each unit 5 if its measured result is 4 or more, and nothing otherwise.
+7. Transition fund (money that eases the change for those it hits). As drafted here, Zatrus pays each unit 4 if its measured result is 7 or more, and nothing otherwise.
+8. Sunset review (a date on which the arrangement must be looked at again). As drafted here, Zatrus pays each unit 1 for every point of its measured result, but nothing for a course whose real benefit is below its measured result; the inspections this takes cost Zatrus 2 for every unit, whatever course it takes.
 
 The units choose one after another: every unit of kind K1 first, then every unit of K2, and so on. Each unit takes, among the courses that still have room, the one that leaves it the most: its pay minus its cost. If courses tie for a unit, it takes the one listed first.
 Zatrus's net under a scheme is the real benefit of every unit's course, added up, minus everything Zatrus pays out under the scheme.
@@ -43,7 +52,7 @@ Question. (a) Which scheme gives Zatrus the highest net, and what is that net? A
 End with a last line in exactly this form: FINAL: {"best": [<scheme number>, <its net>], "gamed": [<scheme number>, ...]}
 ```
 
-Computed answer: `FINAL: {"best": [2, 54], "gamed": [1, 2, 3, 4, 5]}`
+Computed answer: `FINAL: {"best": [8, 98], "gamed": [1, 2, 4, 5, 6, 7]}`
 
 ## Question 2
 
