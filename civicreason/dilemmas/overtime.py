@@ -29,10 +29,10 @@ LEVELS = {
     5: dict(u=6, rounds=10, policies=4, decoy=0.5),
     6: dict(u=8, rounds=30, policies=6, decoy=0.5, slow=3, scale=12),
     7: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
-    # from level 8 only the question about the best policy is asked, and the second question is the search (engine.cover_question)
-    8: dict(u=4, rounds=6, policies=4, decoy=0.5),
-    9: dict(u=5, rounds=8, policies=4, decoy=0.5),
-    10: dict(u=6, rounds=8, policies=4, decoy=0.5),
+    # from level 8 only the question about the best policy is asked, at the size of level 7, and the second question is the search (engine.cover_question)
+    8: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
+    9: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
+    10: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Apart from the policies, a council of the parties can fund the measures below, which lie outside the rules above. Each adds to what the "
