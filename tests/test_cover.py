@@ -1,7 +1,6 @@
 """The Dilemmas search item (cover.py, stage0.py): every gate, the heuristics' clean-up and swaps, the relaxation
 against brute force, determinism from the seed, and kept level 8 items re-checked from scratch."""
 import hashlib
-import importlib.util
 import itertools
 import json
 import os
@@ -11,17 +10,8 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-try:
-    from civicreason.dilemmas import exact
-except ImportError:  # DELETE AT MERGE: exact.py is built in another branch; until then a stand-in takes its name
-    import civicreason.dilemmas as _pkg
-    _spec = importlib.util.spec_from_file_location("civicreason.dilemmas.exact", Path(__file__).parent / "_exact_standin.py")
-    exact = importlib.util.module_from_spec(_spec)
-    _spec.loader.exec_module(exact)
-    sys.modules["civicreason.dilemmas.exact"] = _pkg.exact = exact
-
 from civicreason.common import rng_for
-from civicreason.dilemmas import cover, stage0
+from civicreason.dilemmas import cover, exact, stage0
 
 LOOSE = {8: {**cover.PARAMS[8], "reach": 1}}  # for hand-built instances of two or three figures
 SMALL = {8: {**cover.PARAMS[8], "measures": 12, "figures": 3, "size": {"lead": [4, 5], "contrast": [3, 3]}, "near_floor": 3,
@@ -226,7 +216,7 @@ def test_kept_level_8_items_pass_every_gate_again():
         sol = exact.solve(inst, margin=row["near_pct"] * cost // 100)
         assert sol["ties"] == 1 and sol["best"] == best and len(sol["near"]) >= row["near_floor"] == 20
         assert 1 <= sol["near"][1][0] - cost == rec["gap"] <= cost / 100
-        assert rec["near"]["2"] == len(sol["near"]) >= rec["near"]["1"] and rec["near"]["5"] >= rec["near"]["2"]
+        assert rec["near"]["2"] == len(sol["near"]) >= rec["near"]["1"] and "5" not in rec["near"]
         used = [sum(i in s for _, s in sol["near"]) for i in range(n)]
         assert (rec["forced"], rec["excluded"]) == (used.count(len(sol["near"])), used.count(0)) and rec["menu"] >= row["menu"]
         for h in cover.portfolio(inst):
@@ -263,3 +253,9 @@ def test_stage0_resumes_to_the_same_files(tmp_path):
         assert {"inst", "best", "reference", "seed", "attempt", "cost", "record"} <= set(item)
         fresh = cover.draw(rng_for("dilemmas/cover/lead", 8, item["seed"], item["attempt"]), 8, "lead", SMALL)
         assert fresh["inst"] == item["inst"] and fresh["best"] == item["best"]
+
+
+def test_wider_count_is_an_option():
+    """The 5% count costs a second search, so it is logged only under the option wide_log."""
+    rec = _kept(1, params=cover.option("wide_log"))[0]["record"]
+    assert rec["near"]["5"] >= rec["near"]["2"] >= 20 and rec["near_truncated"] is False

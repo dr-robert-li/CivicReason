@@ -26,11 +26,11 @@ _RECIPE = {
     "near_pct": 2, "near_floor": 20,  # at least this many minimal feasible sets within near_pct % of the cheapest
     "gap_min": 1, "gap_pct": 1,       # the runner-up is at least gap_min units and at most gap_pct % dearer
     "reach": 6,               # fewest measures that may add to a figure
-    "log_pct": [1, 2, 5],     # near-tie counts that are logged
+    "log_pct": [1, 2],        # near-tie counts that are logged; a wider one costs a second search (option wide_log)
     "ref_share": 0.2,         # cap on the share of kept items whose optimum is the reference subset (a batch audit, not a gate)
 }
 # Named changes to the recipe that stage 0 measures against it; option() applies one. The recipe above is the default.
-OPTIONS = {"wide_slack": {"slack": [0, 7]}, "wider_slack": {"slack": [0, 12]},
+OPTIONS = {"wide_log": {"log_pct": [1, 2, 5]}, "wide_slack": {"slack": [0, 7]}, "wider_slack": {"slack": [0, 12]},
            "two_refs": {"refs": 2, "blend": "between"}, "two_refs_max": {"refs": 2, "blend": "max"}}
 # size: how many measures the reference subset has, per band. distance: how many measures the best heuristic must be
 # from the optimum. menu: fewest measures left once those in every near-optimal set or in none are set aside.
@@ -293,11 +293,13 @@ def gates(inst, level, params=PARAMS, facts=None):
 def record(inst, refs, level, band, params, facts):
     """The log of one kept item (JSON-able, the same for the same draw: no times). facts is what gates left."""
     p, best, cost = params[level], facts["best"], facts["cost"]
-    try:  # a wider listing than the gates need, for the logged counts only
-        wide = exact.solve(inst, margin=max(p["log_pct"]) * cost // 100, node_budget=p["nodes"])
-        facts["seconds"]["wide"] = wide["seconds"]
-    except exact.Budget:
-        wide = None
+    wide = None
+    if max(p["log_pct"]) > max(p["near_pct"], p["gap_pct"]):  # a wider listing than the gates need, for the logged counts only
+        try:
+            wide = exact.solve(inst, margin=max(p["log_pct"]) * cost // 100, node_budget=p["nodes"])
+            facts["seconds"]["wide"] = wide["seconds"]
+        except exact.Budget:
+            pass
     listed = {pct: within((wide or facts["sol"])["near"], cost, pct) if wide or pct <= p["near_pct"] else None for pct in p["log_pct"]}
     full = bool(wide) and not wide["near_truncated"]
     sizes = lambda sets: {str(k): sum(len(s) == k for s in sets) for k in sorted({len(s) for s in sets})}
