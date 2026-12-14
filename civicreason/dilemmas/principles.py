@@ -25,9 +25,9 @@ LEVELS = {
     6: dict(n=18, k=8, settings=3, touch=6, links=20, plans=16, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4, loss=3),
     7: dict(n=24, k=8, settings=3, touch=8, links=44, plans=28, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4, loss=3),
 }
-# from level 8 only the first question is asked, and the second question is the search (engine.cover_question)
-LEVELS.update({8: dict(LEVELS[5], k=8, settings=4, loss=4), 9: dict(LEVELS[5], n=18, k=8, settings=6, links=12, loss=6),
-               10: dict(LEVELS[5], n=24, k=8, settings=9, touch=7, links=16, loss=9)})
+# from level 8 only the first question is asked, at the size of level 7 with more settings to a lever, and the second question is the search
+# (engine.cover_question)
+LEVELS.update({8: dict(LEVELS[7], settings=4, loss=4), 9: dict(LEVELS[7], settings=6, loss=6), 10: dict(LEVELS[7], settings=9, loss=9)})
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Whichever plan is adopted, the chair of the sitting can attach the riders below to it; they change no lever. Each adds to the positions of "
         "the parties it names, and the chair puts the plan to the members only when every party named here has gained what it has said it needs.")
