@@ -30,6 +30,11 @@ LEVELS = {
     5: dict(states=9, k=5, rounds=2, groups=4, switches=2),
     6: dict(states=16, k=7, rounds=2, groups=6, switches=2),
     7: dict(states=24, k=8, rounds=3, groups=5, switches=3),
+    # from level 8 the first question is a search: the cheapest set of priced preparations after which, whatever group
+    # the true state is in, some measure yields at least a stated figure in every state of that group
+    8: dict(states=12, k=5, rounds=2, groups=5, switches=2, menu=18),
+    9: dict(states=16, k=6, rounds=2, groups=6, switches=2, menu=24),
+    10: dict(states=20, k=7, rounds=2, groups=8, switches=2, menu=32),
 }
 
 
@@ -63,6 +68,11 @@ def draw(rng, level, arch):
     s = solve(w)
     if s is None or s["best"] != int(arch["lot"] * len(w["options"])):
         return None
+    if "menu" in row:  # a preparation moves what one measure yields in every state of one group, and each priced item is two of them
+        w["menu"] = engine.menu(rng, row["menu"], [([("value", m, s) for s in g], [-3, -2, -1, 1, 2, 3, 4]) for m in range(k) for g in w["groups"]])
+        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))
+        if not w["goal"]:
+            return None
     return w
 
 
@@ -99,8 +109,17 @@ def _summary(sums, lows):
     return {"sums": sums, "best": best[0], "safe": safe[0], "floor": max(lows)}
 
 
+def _s_ends(w, chosen):
+    """For each group, the most that some measure yields in every state of it, with the chosen preparations funded."""
+    value = engine.amended(w, chosen)["value"]
+    return [max(min(row[s] for s in g) for row in value) for g in w["groups"]]
+
+
 def solve(w):
-    return _summary([_s_value(w, o, False) for o in w["options"]], [_s_value(w, o, True) for o in w["options"]])
+    out = _summary([_s_value(w, o, False) for o in w["options"]], [_s_value(w, o, True) for o in w["options"]])
+    if out and "menu" in w:
+        out["found"] = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
+    return out if out is None or out.get("found", 1) else None
 
 
 def _c_results(w, opt):
@@ -147,7 +166,29 @@ def _c_walk(w, opt):
     return pick([go(0, range(len(weights)), start, w["premium"]) for start in measures])
 
 
+def _c_ends(w, chosen):
+    value = [list(row) for row in w["value"]]
+    for i in chosen:
+        for _, m, s, by in w["menu"][i]["moves"]:
+            value[m][s] += by
+    ends = []
+    for g in w["groups"]:
+        sure = None  # the measure that is surest for this group, by its worst state there
+        for row in value:
+            worst = sorted(row[s] for s in g)[0]
+            sure = worst if sure is None or worst > sure else sure
+        ends.append(sure)
+    return ends
+
+
 def check(w):
+    out = _check(w)
+    if out and "menu" in w:
+        out["found"] = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
+    return out if out is None or out.get("found", 1) else None
+
+
+def _check(w):
     sums, lows = [], []
     for opt in w["options"]:
         if len(w["weights"]) > 9:  # too many complete plans to list
@@ -206,12 +247,23 @@ def questions(w, ans):
           'End with a last line in exactly this form: FINAL: {"weighted": ["<option>", <integer>], "lowest": ["<option>", <integer>]}')
     a1 = dict(zip(names, ans["sums"]))
     a2 = {"weighted": [names[ans["best"]], ans["sums"][ans["best"]]], "lowest": [names[ans["safe"]], ans["floor"]]}
+    if "menu" in w:
+        L, group = engine.LETTERS, lambda g: "{" + ", ".join(f"S{s + 1}" for s in g) + "}"
+        part = lambda m, s, by: f"{'raises' if by > 0 else 'lowers'} by {abs(by)} what {L[m]} yields in every state of {group(next(g for g in w['groups'] if s in g))}"
+        tell = lambda m: "It " + " and ".join(part(*move[1:]) for move in m["moves"] if move[2] == min(s for g in w["groups"] if move[2] in g for s in g))
+        lines = ", ".join(f"{group(g)} {v}" for g, v in zip(w["groups"], w["goal"]))
+        return [engine.search_question(w | ans, f"Before it settles on anything, {w['polity']} can fund preparations. Each one below changes what a measure yields in the states of a group.", tell,
+                                       f"Whatever group the true state turns out to be in, {w['polity']} wants to have some measure that yields at least a stated figure in every state of that "
+                                       f"group (what waiting or a change takes off the result is left aside here): {lines}. Which preparations should be funded so that this holds for every "
+                                       "group, at the lowest total cost?"), {"q": q2, "answer": a2, "final": json.dumps(a2), "names": names}]
     return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": names}]
 
 
 def score(question, final):
     """Weighted sums: fraction of options exactly right. Second question: half for each part, an option with its figure."""
     o, a = obj(final), question["answer"]
+    if "measures" in a:
+        return engine.search_score(question, final)
     if "weighted" not in a:
         return fraction(same_num(get(o, k), v) for k, v in a.items())
     return fraction([named(get(o, "weighted"), *a["weighted"]), named(get(o, "lowest"), *a["lowest"])])

@@ -1,6 +1,7 @@
 """CivicReason: runner and scorer self-checks, standard-library-only rule, and per-module generator checks."""
 import ast
 import functools
+import itertools
 import json
 import random
 import re
@@ -20,6 +21,11 @@ MODULES = list(MODS)
 DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas"]
 CELLS = [(m, lv) for m in MODULES for lv in sorted(MODS[m].LEVELS)]
 SEEDS = range(50)
+
+
+def _seeds(level):
+    """Seeds per cell: 50, and 10 at levels 8 to 10, where a scenario holds a search and takes longer to make."""
+    return SEEDS if level < 8 else range(10)
 
 
 def _imports(path):
@@ -249,8 +255,7 @@ JUNK = ("", "{", "null", "[]", "{}", "[1, 2", '"x"', "7", "NaN", '{"a": null}', 
 def test_module(module, level):
     mod = MODS[module]
     texts = set()
-    seeds = SEEDS if level < 8 else range(10)  # the search levels take longer to generate
-    for seed in seeds:
+    for seed in _seeds(level):
         sc = _scenario(module, level, seed)
         answer = mod.solve(sc["data"])
         assert answer is not None and answer == mod.check(sc["data"]), f"solver and checker differ at seed {seed}"
@@ -268,7 +273,7 @@ def test_module(module, level):
             for junk in JUNK:
                 assert mod.score(q, junk) < 1
         texts.add(sc["text"] + sc["questions"][0].get("text", ""))
-    assert len(texts) == len(seeds), "two seeds gave the same text"
+    assert len(texts) == len(_seeds(level)), "two seeds gave the same text"
     again = mod.make(0, level)
     assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
 
@@ -581,7 +586,7 @@ def test_baselines(capsys):
     """Answering without reasoning scores little: the do-nothing and random baselines of every question type and
     level, and the greedy one where a choice is asked for. The table is printed with -s."""
     table = score.baselines(seeds=10)
-    assert list(table) == engine.QTYPES and all(sorted(levels) == [1, 2, 3, 4, 5, 6, 7] for levels in table.values())
+    assert list(table) == engine.QTYPES and all(sorted(levels) == list(range(1, 11)) for levels in table.values())
     with capsys.disabled():
         print("\nbaseline scores (do_nothing / random / greedy), 0 to 100, 10 seeds")
         for m, levels in table.items():
@@ -638,7 +643,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 171, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 210, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
     assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
     assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
@@ -681,7 +686,7 @@ def test_archetype_table():
         assert a["suits"] and set(a["suits"]) <= set(engine.QTYPES) and len(a["roles"]) >= 5 and len(a["levers"]) >= 5, a["name"]
         assert a["scales"] and set(a["scales"]) <= set("MSW") and a["tension"].endswith(".") and (a["mirror"] or a["name"] not in HELD), a["name"]
     for seed in range(15):  # the theme of a scenario turns with the seed in steps of 7 out of 15, so 15 seeds are every case
-        cells = [(q, lv, engine.pick(q, lv, seed)) for q in engine.QTYPES for lv in range(1, 8)]
+        cells = [(q, lv, engine.pick(q, lv, seed)) for q in engine.QTYPES for lv in range(1, 11)]
         assert {a["theme"] for _, _, a in cells} == set(engine.THEMES), f"seed {seed} misses a theme"
         assert all(q in a["suits"] for q, _, a in cells)
 
@@ -692,7 +697,7 @@ def test_every_archetype_renders(module):
     mod, rows = MODS[module], [a for a in engine.ARCHETYPES if module in a["suits"]]
     assert {a["theme"] for a in rows} == set(engine.THEMES), "a question type has archetypes in every theme"
     for i, a in enumerate(rows):
-        sc = mod.make(i, 1 + i % 7, archetype=a["name"])
+        sc = mod.make(i, 1 + i % 10, archetype=a["name"])
         assert sc["archetype"] == a["name"] and sc["theme"] == a["theme"] and a["tension"] in sc["text"]
         assert all(r in sc["text"] for r in a["roles"][:2]) and len(sc["questions"]) == (4 if a["mirror"] else 2)
         for q in sc["questions"]:
@@ -717,7 +722,7 @@ def test_mirrored_pairs(module):
     """A contested scenario is asked twice with its first two parties exchanged: same structure, same answer after relabelling."""
     mod = MODS[module]
     rows = [a for a in engine.ARCHETYPES if a["mirror"] and module in a["suits"]]
-    for i in range(7):  # every level once, the contested archetypes in turn
+    for i in range(10):  # every level once, the contested archetypes in turn
         a = rows[i % len(rows)]
         sc = mod.make(100 + i, 1 + i, archetype=a["name"])
         x, y = (p["name"] for p in sc["data"]["actors"][:2])
@@ -764,14 +769,14 @@ def _opening(text):
 
 def test_opening_paragraph():
     """A situation paragraph of about 80 to 200 words opens every scenario, longer at the higher levels up to level 5
-    (levels 6 and 7 are told at the length of level 5), and two scenarios of one archetype are not worded alike."""
+    (levels 6 to 10 are told at the length of level 5), and two scenarios of one archetype are not worded alike."""
     mean = {}
-    for level in range(1, 8):
+    for level in range(1, 11):
         counts = [len(_opening(_scenario(m, level, seed)["text"]).split()) for m in DILEMMAS for seed in range(10)]
         assert 70 <= min(counts) and max(counts) <= 240, (level, min(counts), max(counts))
         mean[level] = sum(counts) / len(counts)
     assert 80 <= mean[1] < mean[2] < mean[3] < mean[4] < mean[5] <= 210, mean
-    assert all(mean[4] < mean[level] <= 210 for level in (6, 7)), mean
+    assert all(mean[4] < mean[level] <= 210 for level in range(6, 11)), mean
     for a in engine.ARCHETYPES[::13]:
         mod = MODS[a["suits"][0]]
         told = {_opening(mod.make(seed, 3, archetype=a["name"])["text"]).split(". ", 2)[2] for seed in range(8)}
@@ -869,23 +874,55 @@ def test_words_match_numbers(capsys):
     with capsys.disabled():
         print("\nshare of described effects that run against the usual direction, by level")
         for positions, label in ((True, "levers on positions"), (False, "agenda, first and last choices")):
-            print(f"  {label:<32}" + "".join(f"{100 * rate[positions, lv]:>7.1f}%" for lv in range(1, 8)))
+            print(f"  {label:<32}" + "".join(f"{100 * rate[positions, lv]:>7.1f}%" for lv in range(1, 11)))
     # about one in six; in `agenda` at level 1 a scenario may have none, so its share is lower
     assert all(v <= 0.25 and (v >= 0.1 or key == (False, 1)) for key, v in rate.items()), rate
 
 
 # ---- Dilemmas tier: what answering without reasoning scores ----
 
+def _plain(w, ends):
+    """The answer of a search question by plain listing: every set of the menu, the ones that work, the cheapest of them."""
+    prices = [m["cost"] for m in w["menu"]]
+    works = [c for k in range(1, len(prices) + 1) for c in itertools.combinations(range(len(prices)), k) if engine.met(ends(c), w["goal"])]
+    low = min((sum(prices[i] for i in c) for c in works), default=None)
+    return engine._one([c for c in works if sum(prices[i] for i in c) == low])
+
+
+@pytest.mark.parametrize("module", DILEMMAS)
+def test_search_against_plain_listing(module):
+    """Levels 8 to 10, on a copy of the scenario cut down to nine items of its menu (the answer's and the first others): the
+    solver's search and the checker's search give what listing all 511 sets gives, and that is the answer of the full scenario.
+    `impossible` is cut down to nine of its demands instead, which changes the answer: there the three are compared with each other."""
+    mod = MODS[module]
+    for level in (8, 9, 10):
+        for seed in (0, 1):
+            w = _scenario(module, level, seed)["data"]
+            if module == "impossible":
+                keep = list(range(9))
+                small = dict(w, limits=[w["limits"][i] for i in keep], menu=[w["menu"][i] for i in keep])
+                fails = {frozenset(i for i, lim in enumerate(small["limits"]) if not engine.holds(small, lim, pkg, engine.position(small, pkg)))
+                         for pkg in itertools.product(*[range(len(e) + 1) for e in small["effects"]])}
+                plain = _plain(small, lambda c: [any(f <= set(c) for f in fails)])
+                assert (mod.solve(small) or {}).get("found") == (mod.check(small) or {}).get("found") == plain, (level, seed)
+                continue
+            found = engine.cheapest(w, lambda c: mod._s_ends(w, c))
+            keep = sorted(set(found) | set([i for i in range(len(w["menu"])) if i not in found][:9 - len(found)]))
+            small = dict(w, menu=[w["menu"][i] for i in keep])
+            mine, theirs = (lambda c: mod._s_ends(small, c)), (lambda c: mod._c_ends(small, c))
+            assert engine.cheapest(small, mine) == engine.cheapest_check(small, theirs) == _plain(small, mine) == _plain(small, theirs) == [keep.index(i) for i in found], (level, seed)
+
+
 @pytest.mark.parametrize("module", DILEMMAS)
 def test_baseline_bounds(module):
-    """Over 50 seeds per cell: answering with nothing scores at most about 10 on any cell, answering at random
+    """Over 50 seeds per cell (10 at levels 8 to 10): answering with nothing scores at most about 10 on any cell, answering at random
     (admissibly, where a choice is asked for) at most about 10 on any question, and the greedy package at most
     about 20 on the two types where a package is proposed and judged by how good it is. A random answer is drawn
     20 times per question, so that the mean measures the question and not the draw."""
     mod = MODS[module]
     for level in sorted(mod.LEVELS):
         marks = {}
-        for seed in SEEDS:
+        for seed in _seeds(level):
             rng = random.Random(f"civicreason/bounds/{module}/{level}/{seed}")
             copies = {}  # (question, baseline) -> the scores of each of its one or two copies
             for i, q in enumerate(_scenario(module, level, seed)["questions"]):
@@ -905,7 +942,7 @@ def test_baseline_bounds(module):
 
 @pytest.mark.parametrize("module", DILEMMAS)
 def test_words_alone_score_no_better_than_random(module):
-    """Over 50 seeds per cell: answering from the words alone scores no more, on any question, than the bound on a
+    """Over 50 seeds per cell (10 at levels 8 to 10): answering from the words alone scores no more, on any question, than the bound on a
     random answer. The baseline reads which party each lever is said to help or hurt (in `agenda`, each bloc's first
     choice) and no figure, and answers by the obvious rule: every lever that helps more parties than it hurts at
     its top setting (`tradeoff`, `impossible`); the reform with every lever that helps more veto holders than it
@@ -917,7 +954,7 @@ def test_words_alone_score_no_better_than_random(module):
     mod = MODS[module]
     for level in sorted(mod.LEVELS):
         marks = {}
-        for seed in SEEDS:
+        for seed in _seeds(level):
             copies = {}
             for i, q in enumerate(_scenario(module, level, seed)["questions"]):
                 final = engine.baseline(mod, q, "words", None)
@@ -926,5 +963,6 @@ def test_words_alone_score_no_better_than_random(module):
             for key, scores in copies.items():  # a paired item counts the lower of its two copies
                 marks.setdefault(key, []).append(min(scores))
         mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
-        assert bool(mean) == (module in ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda")), (module, level)
+        # from level 8 a search question is answered with a set of numbers or one exact package, which the words do not offer
+        assert level >= 8 or bool(mean) == (module in ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda")), (module, level)
         assert all(v <= 11 for v in mean.values()), (module, level, mean)

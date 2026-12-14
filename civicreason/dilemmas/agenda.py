@@ -31,6 +31,11 @@ LEVELS = {
     5: dict(n=13, m=7, foresight=True, rule="points", cycle=0.7),
     6: dict(n=19, m=8, foresight=True, rule="points", cycle=0.8, free=4),
     7: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, free=8),
+    # from level 8 the second question is a search: the cheapest set of priced deals with blocs over single contests that
+    # gets one option the seats its sponsors need in its contest with every other option
+    8: dict(n=13, m=7, foresight=True, rule="points", cycle=0.7, menu=18),
+    9: dict(n=17, m=8, foresight=True, rule="points", cycle=0.8, menu=24),
+    10: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, menu=32),
 }
 _RULE = {"plurality": "each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins",
          "points": "each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the "
@@ -72,6 +77,13 @@ def draw(rng, level, arch):
         return None  # where the chair's choice of order is asked about, it mostly has more than one result
     if s["gainers"] == _wordy(ranks)[1] and rng.random() < 0.5:
         return None  # who could gain by misreporting is a matter of the seats: half the draws where the first choices alone give it away are not used
+    if "menu" in row:  # a deal fixes how two blocs vote in one contest each of the sponsored option: [bloc, rival, for the option or against it]
+        w["sponsored"] = rng.randrange(m)
+        pairs = rng.sample([(b, y) for b in range(n) for y in range(m) if y != w["sponsored"]], 2 * row["menu"])
+        w["menu"] = [{"cost": rng.randint(40, 80), "deals": [[b, y, rng.random() < 0.6] for b, y in pairs[2 * i:2 * i + 2]]} for i in range(row["menu"])]
+        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))
+        if not w["goal"]:
+            return None
     return w
 
 
@@ -154,7 +166,24 @@ def _s_gains(w, b, winner):
     return False
 
 
+def _s_ends(w, chosen):
+    """The seats the sponsored option gets in its contest with each other option, with the chosen deals struck."""
+    x, place = w["sponsored"], [{o: i for i, o in enumerate(r)} for r in w["ranks"]]
+    seats = {y: sum(s for s, p in zip(w["seats"], place) if p[x] < p[y]) for y in range(len(w["levers"])) if y != x}
+    for i in chosen:
+        for b, y, backs in w["menu"][i]["deals"]:
+            seats[y] += w["seats"][b] * (backs - (place[b][x] < place[b][y]))
+    return list(seats.values())
+
+
 def solve(w):
+    out = _solve(w)
+    if "menu" in w:
+        out["found"] = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
+    return out if out.get("found", 1) else None
+
+
+def _solve(w):
     beats, m = _margins(w), len(w["levers"])
     wins = [sum(v > 0 for v in row) for row in beats]
     winner, pts = _tally(w, w["ranks"])
@@ -185,7 +214,23 @@ def _c_can(w, rest, s, x):
     return go(frozenset(range(m)), m - 1, None, [])
 
 
+def _c_ends(w, chosen):
+    x, ends = w["sponsored"], []
+    dealt = {(b, y): backs for i in chosen for b, y, backs in w["menu"][i]["deals"]}
+    for y in range(len(w["levers"])):
+        if y != x:  # the contest between the two, bloc by bloc: a deal over it decides a bloc's vote, otherwise its ranking does
+            ends.append(sum(seats for b, (seats, r) in enumerate(zip(w["seats"], w["ranks"])) if dealt.get((b, y), r.index(x) < r.index(y))))
+    return ends
+
+
 def check(w):
+    out = _check(w)
+    if "menu" in w:
+        out["found"] = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
+    return out if out.get("found", 1) else None
+
+
+def _check(w):
     m, n = len(w["levers"]), len(w["actors"])
     vote = functools.lru_cache(maxsize=None)(lambda x, y: _c_vote(w, x, y))
     wins = [sum(vote(x, y) == x for y in range(m) if y != x) for x in range(m)]
@@ -261,6 +306,16 @@ def questions(w, ans):
     if w["free"]:
         a1["possible"] = [L[o] for o in ans["possible"]]
     a2 = {"winner": [L[ans["winner"]], ans["count"]], "gainers": [names[b] for b in ans["gainers"]]}
+    if "menu" in w:
+        x = L[w["sponsored"]]
+        tell = lambda m: "It has " + " and ".join(f"{names[b]} back {x if backs else L[y]} against {L[y] if backs else x}" for b, y, backs in m["deals"])
+        lines = ", ".join(f"against {L[y]} {v}" for y, v in zip([y for y in range(len(letters)) if y != w["sponsored"]], w["goal"]))
+        return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]},
+                engine.search_question(w | ans, f"The sponsors of option {x} can strike deals with blocs over single pairwise votes. A deal settles how the blocs it names vote in the contests it "
+                                       f"names, whatever their rankings say; some deals give a vote away in one contest for a vote won in another. Where no deal is struck a bloc backs "
+                                       "the option it ranks higher.", tell,
+                                       f"The sponsors have set the seats {x} must get in its pairwise vote with each other option (all {sum(w['seats'])} seats vote): {lines}. Which deals "
+                                       f"should they strike so that {x} gets at least that many seats in every one of these votes, at the lowest total cost?")]
     return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]},
             {"q": q2, "answer": dict(a2, letters=letters, ranks=w["ranks"]), "final": json.dumps(a2), "names": names}]
 
@@ -270,6 +325,8 @@ def score(question, final):
     pairwise counts make one part; the others are letters and count only when the pairwise counts are right). Second: half for the winner with
     its count, half for exactly the right set of blocs."""
     o, a = obj(final), question["answer"]
+    if "measures" in a:
+        return engine.search_score(question, final)
     if "wins" in a:
         counts = same(get(o, "wins"), a["wins"])
         return fraction([counts] + [counts and same(get(o, k), a[k]) for k in ("beats_all", "adopted")]
@@ -279,7 +336,7 @@ def score(question, final):
 
 def baseline(q, kind, rng):
     a = q["answer"]
-    if "wins" in a or kind == "greedy":
+    if "wins" in a or "measures" in a or kind == "greedy":
         return None
     if kind == "words":  # no count can be read off the words
         top, gainers = _wordy(a["ranks"])

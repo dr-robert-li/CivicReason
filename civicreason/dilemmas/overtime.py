@@ -29,6 +29,11 @@ LEVELS = {
     5: dict(u=6, rounds=10, policies=4, decoy=0.5),
     6: dict(u=8, rounds=30, policies=6, decoy=0.5, slow=3, scale=12),
     7: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
+    # from level 8 the first question is a search: the cheapest set of priced measures (each two more rules) under which
+    # every party's own quantity ends where that party says it must
+    8: dict(u=4, rounds=6, policies=4, decoy=0.5, menu=18),
+    9: dict(u=5, rounds=8, policies=4, decoy=0.5, menu=24),
+    10: dict(u=6, rounds=8, policies=4, decoy=0.5, menu=32),
 }
 
 
@@ -148,6 +153,12 @@ def draw(rng, level, arch):
         return None
     if level > 1 and all(_switches(w, p) == 0 for p in w["policies"]):
         return None  # past level 1 some conditional rule must switch on or off along the way
+    if "menu" in row:
+        more = lambda v: rng.choice([R(v, 1, rng.randint(1, 3)), R(v, -1, rng.randint(1, 3)), R(v, -1, 1, rng.choice([4, 5, 6]), v)])
+        w["menu"] = [{"cost": rng.randint(40, 80), "rules": [more(v) for v in rng.sample(range(len(init)), 2)]} for _ in range(row["menu"])]
+        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))
+        if not w["goal"]:
+            return None
     return w
 
 
@@ -181,7 +192,27 @@ def _best(w, end):
     return marks.index(top) if marks.count(top) == 1 else None
 
 
+def _own_quantities(w):
+    return [i for i, v in enumerate(w["vars"]) if not isinstance(v, str)]
+
+
+def _s_ends(w, chosen):
+    """Where each party's own quantity stands after the rounds with things left as they are and the chosen measures
+    agreed (counted downwards where low is good, so that a red line is always a least figure)."""
+    x, rules = w["init"], dict(w, rules=w["rules"] + [r for i in chosen for r in w["menu"][i]["rules"]])
+    for _ in range(w["rounds"]):
+        x = _step(rules, w["policies"][0], x)
+    return [x[i] if w["high"] else -x[i] for i in _own_quantities(w)]
+
+
 def solve(w):
+    s = _solve(w)
+    if s and "menu" in w:
+        s["found"] = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
+    return s if s is None or s.get("found", 1) else None
+
+
+def _solve(w):
     end = []
     for policy in w["policies"]:
         x, (a, h, b) = w["init"], policy.get("first", [None, 0, None])
@@ -192,31 +223,46 @@ def solve(w):
     return None if best is None else {"end": end, "best": best}
 
 
+def _c_run(w, plan, rules):
+    """The quantities after one round under each policy of `plan` in turn, with `rules` in force throughout."""
+    state = dict(enumerate(w["init"]))
+    for policy in plan:
+        change = {v: 0 for v in state}
+        for rule in rules + policy["rules"]:
+            if rule["if"]:
+                v, op, bound, is_quantity = rule["if"]
+                bound = state[bound] if is_quantity else bound
+                if (op == ">=" and state[v] < bound) or (op == "<" and not state[v] < bound):
+                    continue
+            amount = rule["num"] if rule["of"] is None else math.floor(Fraction(rule["num"], rule["den"]) * state[rule["of"]])
+            change[rule["to"]] += amount if rule["sign"] > 0 else -amount
+        state = {v: max(0, state[v] + change[v]) for v in state}
+        for v, cap in policy["caps"]:
+            if state[v] > cap:
+                state[v] = cap
+    return [state[v] for v in sorted(state)]
+
+
+def _c_ends(w, chosen):
+    end = _c_run(w, [w["policies"][0]] * w["rounds"], w["rules"] + sum((w["menu"][i]["rules"] for i in chosen), []))
+    return [v if w["high"] else -v for v, name in zip(end, w["vars"]) if not isinstance(name, str)]
+
+
 def check(w):
     end = []
     for policy in w["policies"]:
-        state = dict(enumerate(w["init"]))
         plan = [policy] * w["rounds"]  # the policy in force in each round
         if "first" in policy:
             a, h, b = policy["first"]
             plan = [w["policies"][a]] * h + [w["policies"][b]] * (w["rounds"] - h)
-        for policy in plan:
-            change = {v: 0 for v in state}
-            for rule in w["rules"] + policy["rules"]:
-                if rule["if"]:
-                    v, op, bound, is_quantity = rule["if"]
-                    bound = state[bound] if is_quantity else bound
-                    if (op == ">=" and state[v] < bound) or (op == "<" and not state[v] < bound):
-                        continue
-                amount = rule["num"] if rule["of"] is None else math.floor(Fraction(rule["num"], rule["den"]) * state[rule["of"]])
-                change[rule["to"]] += amount if rule["sign"] > 0 else -amount
-            state = {v: max(0, state[v] + change[v]) for v in state}
-            for v, cap in policy["caps"]:
-                if state[v] > cap:
-                    state[v] = cap
-        end.append([state[v] for v in sorted(state)])
+        end.append(_c_run(w, plan, w["rules"]))
     best = _best(w, end)
-    return None if best is None else {"end": end, "best": best}
+    if best is None:
+        return None
+    if "menu" not in w:
+        return {"end": end, "best": best}
+    found = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
+    return found and {"end": end, "best": best, "found": found}
 
 
 def _q(i):
@@ -270,6 +316,13 @@ def questions(w, ans):
           "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{x}": <integer>' for x in letters) + ', "best": "<policy letter>"}')
     a1 = {_q(i): v for i, v in enumerate(ans["end"][w["ask"]])}
     a2 = dict({x: e[w["target"]] for x, e in zip(letters, ans["end"])}, best=letters[ans["best"]])
+    if "menu" in w:
+        tell = lambda m: "Each round, in addition, " + "; ".join(_rule_text(r)[:-1] for r in m["rules"])
+        lines = ", ".join(f"{_q(i)} at {'least' if w['high'] else 'most'} {abs(v)}" for i, v in zip(_own_quantities(w), w["goal"]))
+        return [engine.search_question(w | ans, "The parties can also agree on any of the measures below. They would be in force for all the rounds, on top of the rules above, with policy A "
+                                       "(things otherwise left as they are).", tell,
+                                       f"Each party has said where its own quantity must stand after {w['rounds']} rounds: {lines}. Which measures should be agreed so that every one of "
+                                       "these is met, at the lowest total cost?"), {"q": q2, "answer": a2, "final": json.dumps(a2), "names": list(letters)}]
     return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": list(letters)}]
 
 
@@ -277,6 +330,8 @@ def score(question, final):
     """Fraction of the stated values that are right; the best policy counts as one more value, and only when every
     value beside it is right (alone it is one of a few letters)."""
     o, a = obj(final), question["answer"]
+    if "measures" in a:
+        return engine.search_score(question, final)
     values = [same_num(get(o, k), v) for k, v in a.items() if k != "best"]
     return fraction(values + ([all(values) and same_name(get(o, "best"), a["best"])] if "best" in a else []))
 

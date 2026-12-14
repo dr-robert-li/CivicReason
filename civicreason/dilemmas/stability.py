@@ -36,6 +36,10 @@ LEVELS = {
     5: dict(n=12, k=6, links=6, groups=14, size=5, cond=6, most=10),
     6: dict(n=16, k=8, links=10, groups=28, size=6, cond=12, most=14, walk=0.08, spread=2),
     7: dict(n=20, k=8, links=14, groups=48, size=7, cond=20, most=14, walk=0.05, spread=6),
+    # from level 8 the second question is a search over all settlements: the cheapest one that holds
+    8: dict(n=12, k=8, settings=4, touch=5, links=8, groups=14, size=4, cond=4, search=True),
+    9: dict(n=16, k=8, settings=6, touch=6, links=12, groups=20, size=5, cond=6, search=True),
+    10: dict(n=20, k=8, settings=9, touch=7, links=16, groups=28, size=6, cond=8, search=True),
 }
 _LEAST = 5  # scenarios whose cheapest top-ups cost less than this are not used: a few units handed out at random would do
 
@@ -43,6 +47,25 @@ _LEAST = 5  # scenarios whose cheapest top-ups cost less than this are not used:
 def draw(rng, level, arch):
     row = LEVELS[level]
     n = row["n"]
+    if "search" in row:
+        w = engine.pw(rng, engine.frame(rng, arch, n, row["k"]), row["settings"], row["touch"], row["links"])
+        engine.lever_menu(rng, w)
+        moved, sizes = rng.sample(range(row["k"]), 4), range(2, row["size"] + 1)
+        picked = {}
+        while len(picked) < row["groups"]:
+            picked[tuple(sorted(rng.sample(range(n), rng.choices(sizes, [math.comb(n, size) for size in sizes])[0])))] = None
+        out = [{"members": list(members), "value": 0, "bonus": None} for members in [(a,) for a in range(n)] + list(picked)]
+        for o in rng.sample(out[n:], row["cond"]):
+            o["bonus"] = [rng.randrange(row["k"]), rng.randint(1, row["settings"]), rng.randint(2, 5)]
+        w.update(settle=[rng.randint(1, row["settings"]) * (l in moved) for l in range(row["k"])], outside=out, margin=0, price=[], most=0)
+        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))  # the outside figures are what some settlement just meets
+        for o, value in zip(out, w["goal"] or []):
+            o["value"] = value
+        if not w["goal"]:
+            return None
+        gaps = [o["value"] - e for o, e in zip(out, _s_ends(w, _proposed(w)))]
+        # under the proposed settlement it is a group, not a party alone, that gains most by leaving: the party its levers hurt most would be a guess from the words
+        return w if max(gaps) > 0 and max(gaps[n:]) > max(gaps[:n]) else None
     w = engine.pw(rng, engine.frame(rng, arch, n, row["k"]), 2, 2 + (level > 2), row["links"])
     w["settle"] = [rng.randint(0, 2) for _ in range(row["k"])]
     if not any(w["settle"]):
@@ -77,10 +100,50 @@ def _shown(w, gaps):
     """The parties and groups that show the verdict, each with its figure: those that gain by leaving and their
     gains, or, if none does, those closest to leaving and their margin."""
     worst = max(gaps)
-    return sorted([o["members"], abs(g)] for o, g in zip(w["outside"], gaps) if (g > 0 if worst > 0 else g == worst))
+    most = "menu" in w  # from level 8 only the one that gains most by leaving shows that a settlement does not hold
+    return sorted([o["members"], abs(g)] for o, g in zip(w["outside"], gaps) if (g > 0 if worst > 0 and not most else g == worst))
+
+
+def _proposed(w):
+    """The proposed settlement as items of the menu."""
+    return [i for i, m in enumerate(w["menu"]) if w["settle"][m["set"][0]] == m["set"][1]]
+
+
+def _s_ends(w, chosen):
+    """For every party and every listed group, what its members get between them under the settlement the chosen settings
+    make up, less what the group's outside figure gains from that settlement; None if two of them set the same lever."""
+    pos, at = list(w["base"]), {}
+    for i in chosen:
+        l, s = w["menu"][i]["set"]
+        if l in at:
+            return None
+        at[l] = s
+        pos = [p + d for p, d in zip(pos, w["effects"][l][s - 1])]
+    for link in w["links"]:
+        if all(at.get(l, 0) >= s for l, s in link["when"]):
+            pos[link["actor"]] += link["delta"]
+    return [sum(pos[a] for a in o["members"]) - (o["bonus"][2] if o["bonus"] and at.get(o["bonus"][0], 0) >= o["bonus"][1] else 0) for o in w["outside"]]
+
+
+def _c_ends(w, chosen):
+    pkg = engine.packed(w, chosen)
+    if pkg is None:
+        return None
+    ends, pos = [], engine.position(w, pkg)
+    for o in w["outside"]:
+        inside = sum(pos[a] for a in o["members"])
+        if o["bonus"]:
+            lever, setting, more = o["bonus"]
+            inside -= more * (pkg[lever] >= setting)
+        ends.append(inside)
+    return ends
 
 
 def solve(w):
+    if "menu" in w:
+        found = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
+        gaps = [o["value"] - e for o, e in zip(w["outside"], _s_ends(w, _proposed(w)))]
+        return found and {"holds": max(gaps) <= 0, "shown": _shown(w, gaps), "found": found}
     pkg, pos = w["settle"], list(w["base"])
     for l, s in enumerate(pkg):
         if s:
@@ -194,6 +257,9 @@ def _cheapest(w):
 def check(w):
     pos = engine.position(w, w["settle"])
     gaps = [_gap(w, o, pos) for o in w["outside"]]
+    if "menu" in w:
+        found = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
+        return found and {"holds": not any(g > 0 for g in gaps), "shown": _shown(w, gaps), "found": found}
     extra = _cheapest(w)
     if extra is None or not any(extra):
         return None
@@ -205,7 +271,7 @@ def _names(w, members):
 
 
 def render(w):
-    lines = engine.intro(w) + engine.lever_text(w, costs=False)
+    lines = engine.intro(w) + engine.lever_text(w, costs="menu" in w)
     lines += ["", "The proposed settlement: " + ", ".join(f"{engine.LETTERS[l]} at setting {s}" for l, s in enumerate(w["settle"])) + "."]
     lines += ["", "Walking away. A party that leaves the settlement gets, instead of its position under the settlement, the figure stated for it alone. "
               "A listed group that leaves together gets the figure stated for the group, as a total for its members to share as they like."]
@@ -232,6 +298,12 @@ def questions(w, ans):
           'End with a last line in exactly this form: FINAL: {"topups": {"<party>": <units>, ...}}')
     members, by = ans["shown"][0]
     a1 = {"holds": ans["holds"], "walks": _names(w, members), "by": by}
+    if "menu" in w:
+        q1 = q1.replace("name one party or one listed group that does better by walking away (several may; give one, as the list of its members)",
+                        "name the party or listed group that gains most by walking away (several may be level; give one, as the list of its members)")
+        return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": len(ans["shown"]) > 1, "names": names},
+                engine.package_question(w | ans, "Set the proposed settlement aside. A settlement is one setting for every lever, and it costs what its settings cost. Which settlement "
+                                        "holds, with no party and no listed group better off walking away, at the lowest total cost?")]
     a2 = {"topups": {names[a]: e for a, e in enumerate(_cheapest(w)) if e}}
     return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": len(ans["shown"]) > 1, "names": names},
             {"q": q2, "answer": dict(ans, world=w, ask="topups", step=_bill(w, _greedy(w))), "final": json.dumps(a2), "open": True, "names": names}]
@@ -254,6 +326,8 @@ def score(question, final):
     Top-ups: 0 unless they give every party and group the margin; 1 at the lowest cost; above it, up to 0.5 for the
     share saved of what the step-by-step method spends over the lowest cost (nothing at or above that method's cost)."""
     o, a = obj(final), question["answer"]
+    if "package" in a:
+        return engine.search_score(question, final)
     w = a["world"]
     if a["ask"] == "topups":
         extra = _topups(w, get(o, "topups"))
@@ -282,6 +356,8 @@ def _greedy(w):
 
 def baseline(q, kind, rng):
     a = q["answer"]
+    if "package" in a:
+        return None
     w = a["world"]
     if kind == "words":  # whoever the settlement's levers are said to hurt most walks away, or gets a unit
         hurt = [sum(signs[p] < 0 for signs, s in zip(engine.said(w), w["settle"]) if s) for p in range(len(w["actors"]))]

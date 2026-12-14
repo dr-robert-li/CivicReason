@@ -5,6 +5,7 @@ that never fall below a floor), and that test is a value choice, so the answer i
 with its figure. The second question rules one reaction out. Solver: per-reaction subtotals for each plan and
 column operations on the table of results. Checker: every result worked out on its own, term by term.
 """
+import copy
 import itertools
 import json
 import math
@@ -28,6 +29,9 @@ LEVELS = {
     6: dict(n=12, k=8, plans=12, width=5, reactions=[3, 3, 3, 2], links=12, cross=6, rules=_BASE + ["safe"], differ=3),
     7: dict(n=14, k=8, plans=16, width=6, reactions=[3, 3, 3, 3, 2], links=20, cross=12, rules=_BASE + ["safe"], differ=3),
 }
+# from level 8 the second question is a search: one plan is adopted, and the cheapest set of priced safeguards is asked for
+# that secures a stated least result under every reaction a party may show
+LEVELS.update({8: dict(LEVELS[4], menu=18), 9: dict(LEVELS[5], menu=24), 10: dict(LEVELS[5], reactions=[3, 3, 3], menu=32)})
 _REACT = [["goes along", "resists", "pulls out"], ["stays calm", "retaliates", "splits"], ["holds firm", "wavers", "walks away"],
           ["signs on", "stalls", "defects"], ["keeps quiet", "protests", "goes to court"]]
 _RULES = {
@@ -67,8 +71,18 @@ def draw(rng, level, arch):
         w["drop"] = [a, r]  # the reaction ruled out in the second question: the first one that changes some selection
         second = _s_map(w, w["drop"])
         if second and any(second[k][0] != first[k][0] for k in first):
-            return w
-    return None
+            break
+    else:
+        return None
+    if "menu" in row:  # a safeguard moves what one measure of the adopted plan brings: in any case, or under one reaction; each priced item is two of them
+        w["adopted"] = rng.randrange(row["plans"])
+        some, plan = [-3, -2, -1, 1, 2, 3], w["plans"][w["adopted"]]
+        spots = [([("gain", m)], some) for m in plan] + [([("val", m, a, r)], some) for m in plan for a, ax in enumerate(axes) for r in range(len(ax["weights"]))]
+        w["menu"] = engine.menu(rng, row["menu"], spots)
+        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))
+        if not w["goal"]:
+            return None
+    return w
 
 
 def _split(rng, total, parts):
@@ -112,8 +126,18 @@ def _s_map(w, drop):
     return None if None in out.values() else out
 
 
+def _s_ends(w, chosen):
+    """For every reaction of every reacting party, the lowest result of the adopted plan over the states in which it occurs, with the chosen safeguards bought."""
+    w = engine.amended(w, chosen)
+    results = _table(dict(w, plans=[w["plans"][w["adopted"]]]), None)[1][0]
+    states = list(itertools.product(*[range(len(ax["weights"])) for ax in w["axes"]]))
+    return [min(v for st, v in zip(states, results) if st[a] == r) for a, ax in enumerate(w["axes"]) for r in range(len(ax["weights"]))]
+
+
 def solve(w):
     both = [_s_map(w, None), _s_map(w, w["drop"])]
+    if None not in both and "menu" in w:
+        both[1] = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
     return None if None in both else both
 
 
@@ -152,8 +176,29 @@ def _c_map(w, drop):
     return out
 
 
+def _c_ends(w, chosen):
+    gain, val = list(w["gain"]), copy.deepcopy(w["val"])
+    for i in chosen:
+        for kind, m, *at, by in w["menu"][i]["moves"]:
+            if kind == "gain":
+                gain[m] += by
+            else:
+                val[m][at[0]][at[1]] += by
+    then, ends = dict(w, gain=gain, val=val), []
+    for a, ax in enumerate(w["axes"]):
+        for r in range(len(ax["weights"])):
+            states = [{a: r}]  # every state of the world in which this reaction occurs
+            for b, other in enumerate(w["axes"]):
+                if b != a:
+                    states = [{**st, b: x} for st in states for x in range(len(other["weights"]))]
+            ends.append(min(_result(then, w["plans"][w["adopted"]], st) for st in states))
+    return ends
+
+
 def check(w):
     both = [_c_map(w, None), _c_map(w, w["drop"])]
+    if None not in both and "menu" in w:
+        both[1] = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
     return None if None in both else both
 
 
@@ -190,12 +235,26 @@ def questions(w, ans):
     q2 = (f"Question. It becomes known that the reaction \"{_react(w, *w['drop'])}\" will not happen. States with that reaction are struck out; the "
           "weights of the remaining states stand as they are. For each test, which plan does it select now, and with what figure?\n"
           f"End with a last line in exactly this form: FINAL: {form}")
+    if "menu" in w:
+        L = engine.LETTERS
+        part = lambda kind, m, *at, by: (f"{'adds' if by > 0 else 'takes'} {abs(by)} {'to' if by > 0 else 'from'} what {L[m]} brings "
+                                         + ("in every state" if kind == "gain" else f"if {_react(w, *at)}"))
+        cases = [(a, r) for a, ax in enumerate(w["axes"]) for r in range(len(ax["weights"]))]
+        lines = "; ".join(f"if {_react(w, a, r)}, {v}" for (a, r), v in zip(cases, w["goal"]))
+        return [{"q": q1, "answer": ans[0], "final": json.dumps(ans[0])},
+                engine.search_question(dict(w, found=ans[1]), f"Plan {w['adopted'] + 1} is adopted. Before any party reacts, safeguards can be bought for it. Each one below changes what a "
+                                       "measure of the plan brings.", lambda m: "It " + " and ".join(part(*move[:-1], by=move[-1]) for move in m["moves"]),
+                                       f"Whatever a party does, the plan is to be worth a stated figure at the least. The figure for a reaction is the least the plan's result may be in any "
+                                       f"state of the world in which that reaction occurs: {lines}. Which safeguards should be bought so that every one of these figures is met, at the "
+                                       "lowest total cost?")]
     return [{"q": q, "answer": a, "final": json.dumps(a)} for q, a in ((q1, ans[0]), (q2, ans[1]))]
 
 
 def score(question, final):
     """Fraction of the tests for which both the plan and its figure are right."""
     o = obj(final)
+    if "measures" in question["answer"]:
+        return engine.search_score(question, final)
     return fraction(same(get(o, rule), key) for rule, key in question["answer"].items())
 
 

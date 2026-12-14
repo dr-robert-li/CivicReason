@@ -27,6 +27,11 @@ LEVELS = {
     5: dict(n=8, k=5, settings=2, links=5, devices=5),
     6: dict(n=10, k=7, settings=2, links=10, devices=6, touch=4, movers=5),
     7: dict(n=12, k=8, settings=2, links=14, devices=7, touch=5, movers=5),
+    # from level 8 the first question is a search: the cheapest set of priced devices, in force together, under which the
+    # package that results leaves every party at or above the least it will settle for
+    8: dict(n=8, k=5, settings=2, links=5, devices=5, menu=18),
+    9: dict(n=10, k=5, settings=2, links=6, devices=5, menu=24),
+    10: dict(n=12, k=5, settings=2, links=6, devices=5, menu=32),
 }
 
 
@@ -76,6 +81,12 @@ def draw(rng, level, arch):
         return None  # some device must deliver the agreed package and, where one is needed, some must not
     first = keeps[:1] + breaks[:1]
     w["devices"] = rng.sample((first + [d for d in offers if d not in first])[:row["devices"]], row["devices"])
+    if "menu" in row:  # a delegation for every lever, and for the rest bonds of one party each
+        devices = [{"kind": "delegate", "lever": l} for l in range(k)] + [{"kind": "bond", "actors": [rng.choice(movers)], "size": rng.randint(1, 3)} for _ in range(row["menu"] - k)]
+        w["menu"] = [{"cost": rng.randint(40, 80), "device": d} for d in rng.sample(devices, len(devices))]
+        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen), tries=120)  # few sets of devices need every one of their number
+        if not w["goal"]:
+            return None
     return w
 
 
@@ -110,12 +121,29 @@ def _setup(w, dev):
     if kind == "move":
         order.remove(dev["lever"])
         order.insert(0 if dev["to"] == "first" else len(order), dev["lever"])
+    if kind == "set":  # several bonds and delegations in force together: held is then a list of levers, and every party has a bond of its own size
+        bonds = [sum(d["size"] for d in dev["parts"] if d["kind"] == "bond" and a in d["actors"]) for a in range(len(w["actors"]))]
+        return order, [d["lever"] for d in dev["parts"] if d["kind"] == "delegate"], [a for a, size in enumerate(bonds) if size], bonds
     return order, dev["lever"] if kind == "delegate" else None, dev["actors"] if kind == "bond" else [], dev["size"] if kind == "bond" else 0
+
+
+def _together(w, chosen):
+    return {"kind": "set", "parts": [w["menu"][i]["device"] for i in chosen]}
+
+
+def _s_ends(w, chosen):
+    """Every party's final position in the play that results with the chosen devices in force together."""
+    return _s_play(w, _together(w, chosen))[1]
+
+
+def _c_ends(w, chosen):
+    ends = {pkg: engine.position(w, pkg) for pkg in itertools.product(range(len(w["effects"][0]) + 1), repeat=len(w["levers"]))}
+    return _c_end(w, _together(w, chosen), ends)[1]
 
 
 def _s_play(w, dev):
     order, held, bonded, size = _setup(w, dev)
-    deal, own, top = w["deal"], w["own"], len(w["effects"][0])
+    deal, own, top, many = w["deal"], w["own"], len(w["effects"][0]), isinstance(held, list)
 
     def leaf(pkg, pos):
         pos = list(pos)
@@ -125,14 +153,14 @@ def _s_play(w, dev):
                 pos[link["actor"]] += link["delta"]
         for a in bonded:
             if any(pkg[l] != deal[l] for l in order if own[l] == a):
-                pos[a] -= size
+                pos[a] -= size[a] if many else size
         return pos
 
     def go(i, pkg, pos):
         if i == len(order):
             return pkg, leaf(pkg, pos)
         l, best = order[i], None
-        for s in ([deal[l]] if l == held else range(top + 1)):
+        for s in ([deal[l]] if l == held or many and l in held else range(top + 1)):
             end = go(i + 1, pkg[:l] + [s] + pkg[l + 1:], [p + d for p, d in zip(pos, w["effects"][l][s - 1])] if s else pos)
             if best is None or end[1][own[l]] > best[1][own[l]]:  # strictly better only: a tie leaves the lower setting
                 best = end
@@ -142,33 +170,44 @@ def _s_play(w, dev):
 
 
 def solve(w):
-    return {"free": _s_play(w, None)[0], "devices": [_s_play(w, d)[0] for d in w["devices"]]}
+    out = {"free": _s_play(w, None)[0], "devices": [_s_play(w, d)[0] for d in w["devices"]]}
+    if "menu" in w:
+        out["found"] = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
+    return out if out.get("found", 1) else None
 
 
 def _c_play(w, dev, ends):
+    return _c_end(w, dev, ends)[0]
+
+
+def _c_end(w, dev, ends):
     """ends: the final positions under every package, with no device in force."""
     order, held, bonded, size = _setup(w, dev)
+    held, size = held if isinstance(held, list) else [held], size if isinstance(size, list) else [size] * len(w["actors"])
     table = {}  # settings in the order of moves -> (package, final positions)
     for pkg in ends:
         pos = list(ends[pkg])
         for a in bonded:
             if [pkg[l] for l in order if w["own"][l] == a] != [w["deal"][l] for l in order if w["own"][l] == a]:
-                pos[a] -= size
+                pos[a] -= size[a]
         table[tuple(pkg[l] for l in order)] = (list(pkg), pos)
     for l in reversed(order):  # fold the last remaining mover's choice into what the earlier movers face
         folded = {}
         for key in sorted(table):
-            if l == held and key[-1] != w["deal"][l]:
+            if l in held and key[-1] != w["deal"][l]:
                 continue
             if key[:-1] not in folded or table[key][1][w["own"][l]] > folded[key[:-1]][1][w["own"][l]]:
                 folded[key[:-1]] = table[key]
         table = folded
-    return table[()][0]
+    return table[()]
 
 
 def check(w):
     ends = {pkg: engine.position(w, pkg) for pkg in itertools.product(range(len(w["effects"][0]) + 1), repeat=len(w["levers"]))}
-    return {"free": _c_play(w, None, ends), "devices": [_c_play(w, d, ends) for d in w["devices"]]}
+    out = {"free": _c_play(w, None, ends), "devices": [_c_play(w, d, ends) for d in w["devices"]]}
+    if "menu" in w:
+        out["found"] = engine.cheapest_check(w, lambda chosen: _c_end(w, _together(w, chosen), ends)[1])
+    return out if out.get("found", 1) else None
 
 
 def _device(w, d):
@@ -200,18 +239,27 @@ def questions(w, ans):
           "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{i}": {form}' for i in range(1, len(w["devices"]) + 1)) + "}")
     a1 = engine.lettered(ans["free"])
     a2 = {str(i): engine.lettered(p) for i, p in enumerate(ans["devices"], 1)}
+    if "menu" in w:
+        lines = ", ".join(f"{a['name']} {v}" for a, v in zip(w["actors"], w["goal"]))
+        return [engine.search_question(w | ans, "Priced devices. Unlike the devices above, any number of these can be in force together; bonds posted by the same party add up.",
+                                       lambda m: _device(w, m["device"])[:-1],
+                                       f"Each party has said the least final position it will settle for, a forfeited bond counted: {lines}. Which of the priced devices should be put in "
+                                       "force together so that the package that results leaves every party at or above that, at the lowest total cost?"),
+                {"q": q2, "answer": {"devices": a2, "world": w}, "final": json.dumps(a2)}]
     return [{"q": q1, "answer": {"free": a1, "world": w}, "final": json.dumps(a1)}, {"q": q2, "answer": {"devices": a2, "world": w}, "final": json.dumps(a2)}]
 
 
 def score(question, final):
     """The package without a device: right or wrong. Devices: fraction whose whole package is right."""
     o, a = obj(final), question["answer"]
+    if "measures" in a:
+        return engine.search_score(question, final)
     return float(same(o, a["free"])) if "free" in a else fraction(same(get(o, k), v) for k, v in a["devices"].items())
 
 
 def baseline(q, kind, rng):
     """words: the package of _wordy, with or without a device (what a device changes is a matter of the figures)."""
-    if kind != "words":
+    if kind != "words" or "measures" in q["answer"]:
         return None
     said = engine.lettered(_wordy(q["answer"]["world"]))
     return said if "free" in q["answer"] else {k: said for k in q["answer"]["devices"]}

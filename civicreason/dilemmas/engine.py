@@ -18,6 +18,8 @@ The plain functions here (position, cost, holds) are what the scorers use to rec
 settings a model states, and what the brute-force checkers use. Solvers do their own arithmetic.
 """
 import copy
+import heapq
+import itertools
 import json
 import random
 from pathlib import Path
@@ -376,6 +378,151 @@ def limits_text(w, title="Hard limits."):
 
 def final_form(w):
     return "{" + ", ".join(f'"{LETTERS[l]}": <setting>' for l in range(len(w["levers"]))) + "}"
+
+
+# ---- search questions (levels 8 and up): the cheapest set of priced measures that meets every party's red line ----
+
+MOST = 60000  # sets cheaper than the answer that a scenario may have; a draw with more is not used
+
+
+def menu(rng, size, spots):
+    """`size` priced measures, each made of two of the things that can be done: spots lists (the numbers of the
+    scenario that one such thing moves together, amounts to draw from)."""
+    return [{"cost": rng.randint(40, 80), "moves": [list(at) + [by] for ats, some in rng.sample(spots, 2) for by in [rng.choice(some)] for at in ats]} for _ in range(size)]
+
+
+def amended(w, chosen):
+    """The scenario with the chosen measures taken."""
+    out = dict(w)
+    for i in chosen:
+        for *path, last, by in w["menu"][i]["moves"]:
+            node = out
+            for key in path:
+                node[key] = node = copy.copy(node[key])
+            node[last] += by
+    return out
+
+
+def red_lines(rng, w, ends, tries=40):
+    """A red line for every party that some three of the measures (four where there are 19 to 32 of them) meet between them: what
+    the party ends with under those, or up to 2 less. ends(chosen) is what each party ends with. None when the
+    tries find no three or four that need every one of their number."""
+    for _ in range(tries):
+        hidden = rng.sample(range(len(w["menu"])), 3 + (18 < len(w["menu"]) <= 32))
+        if ends(hidden) is not None:
+            lines = [v - rng.choice([0, 0, 1, 2]) for v in ends(hidden)]
+            if not any(met(ends([j for j in hidden if j != i]), lines) for i in hidden):
+                return lines
+
+
+def met(ends, lines):
+    """ends is None for a set that cannot be taken together (two settings of one lever)."""
+    return ends is not None and all(v >= line for v, line in zip(ends, lines))
+
+
+def lever_menu(rng, w):
+    """For a search over packages: every setting of every lever is one priced item, dearer the higher the setting."""
+    w["cost"] = [sorted(rng.sample(range(40, 81), len(rows))) for rows in w["effects"]]
+    w["menu"] = [{"cost": c, "set": [l, s]} for l, costs in enumerate(w["cost"]) for s, c in enumerate(costs, 1)]
+
+
+def packed(w, chosen):
+    """The package that the chosen items make up, or None when two of them set the same lever."""
+    pkg = [0] * len(w["levers"])
+    for i in chosen:
+        l, s = w["menu"][i]["set"]
+        if pkg[l]:
+            return None
+        pkg[l] = s
+    return pkg
+
+
+def _one(found):
+    """The answer of a search: the cheapest set that works, if it is the only one of its cost and takes three measures or more."""
+    return sorted(found[0]) if len(found) == 1 and len(found[0]) >= 3 else None
+
+
+def cheapest(w, ends):
+    """Solver side. Sets in order of total cost, from a heap in which every set is followed by the two sets that
+    add the next dearer measure or put it in place of the dearest one chosen; it stops after the first cost at which a set meets every red line."""
+    prices = [m["cost"] for m in w["menu"]]
+    order = sorted(range(len(prices)), key=prices.__getitem__)
+    heap, found, tried, level = [(prices[order[0]], 0, (order[0],))], [], 0, 0
+    while heap:
+        cost, j, chosen = heapq.heappop(heap)
+        if cost > level:
+            if found or tried > MOST:
+                break
+            level = cost
+        tried += 1
+        if met(ends(chosen), w["goal"]):
+            found.append(chosen)
+        if j + 1 < len(order):
+            nxt = order[j + 1]
+            heapq.heappush(heap, (cost + prices[nxt], j + 1, chosen + (nxt,)))
+            heapq.heappush(heap, (cost - prices[order[j]] + prices[nxt], j + 1, chosen[:-1] + (nxt,)))
+    return _one(found)
+
+
+def cheapest_check(w, ends):
+    """Checker side. One total cost after another, and for each cost every set that adds up to exactly it, built
+    measure by measure in the order listed; a branch is left when the measures still to come cannot make up the rest."""
+    prices = [m["cost"] for m in w["menu"]]
+    reach = [1]  # reach[i]: the totals the measures from i on can make up, one bit each
+    for p in reversed(prices):
+        reach.append(reach[-1] | reach[-1] << p)
+    reach.reverse()
+
+    def sets(i, left, chosen, out):
+        if not left:
+            out.append(tuple(chosen))
+        elif i < len(prices) and reach[i] >> left & 1:
+            if prices[i] <= left:
+                sets(i + 1, left - prices[i], chosen + [i], out)
+            sets(i + 1, left, chosen, out)
+        return out
+
+    tried = 0
+    for total in range(1, sum(prices) + 1):
+        if tried > MOST:
+            return None
+        level = sets(0, total, [], [])
+        tried += len(level)
+        found = [s for s in level if met(ends(s), w["goal"])]
+        if found:
+            return _one(found)
+    return None
+
+
+def search_question(w, lead, tell, ask):
+    """The search question: who can do what at which cost (lead, and tell(measure) for every line of the menu), and
+    what is to be brought about at the lowest cost (ask)."""
+    answer = {"measures": [i + 1 for i in w["found"]]}
+    text = (f"{lead} Any of these may be taken or left, each at its cost; the effects of those taken add up, and everything else stays as stated.\n"
+            + "\n".join(f"{i}. Cost {m['cost']}: {tell(m)}." for i, m in enumerate(w["menu"], 1))
+            + f"\n\nQuestion. {ask} Exactly one set does so at the lowest total cost."
+            '\nEnd with a last line in exactly this form: FINAL: {"measures": [<number>, ...]}')
+    return {"q": text, "answer": answer, "final": json.dumps(answer), "names": []}
+
+
+def package_question(w, ask):
+    """The search question of a type whose measures are the lever settings: the answer is a package."""
+    answer = lettered(packed(w, w["found"]))
+    return {"q": f"Question. {ask} Exactly one package does so at the lowest total cost. Give it: one setting for every lever, 0 for a lever left as it is.\n"
+                 f"End with a last line in exactly this form: FINAL: {final_form(w)}", "answer": {"package": answer}, "final": json.dumps(answer), "names": []}
+
+
+def search_score(question, final):
+    if "package" in question["answer"]:  # exactly the cheapest package, or nothing
+        o, a = common.obj(final), question["answer"]["package"]
+        return float(isinstance(o, dict) and len(o) == len(a) and all(common.num(get(o, k, common.MISSING)) == v for k, v in a.items()))
+    return _set_score(question, final)
+
+
+def _set_score(question, final):
+    """1 for exactly the cheapest set, in any order; 0 for anything else, a near-best set included."""
+    got = get(common.obj(final), "measures")
+    return float(isinstance(got, list) and len(got) == len(question["answer"]["measures"]) and {common.num(x) for x in got} == set(question["answer"]["measures"]))
 
 
 # ---- one scenario of a question type ----
