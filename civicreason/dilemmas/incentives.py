@@ -10,7 +10,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, obj, same, same_set
-from civicreason.dilemmas import engine
+from civicreason.dilemmas import covertext, engine
 
 NAME = "incentives"
 # One row per level. size: kinds of unit. depth: courses open to a unit (the first is always "do nothing") and
@@ -26,10 +26,11 @@ LEVELS = {
     6: dict(kinds=8, courses=10, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], plain=0.15, places=True),
     7: dict(kinds=14, courses=16, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], plain=0.15, places=True),
 }
-# from level 8 the first question is a search: the cheapest set of priced adjustments to scheme 1 that leaves every kind
-# of unit at least what it needs to stay in, and the payer at least a stated net
-LEVELS.update({8: dict(LEVELS[5], kinds=4, courses=6, places=True, menu=18), 9: dict(LEVELS[5], kinds=5, courses=7, places=True, menu=24),
-               10: dict(LEVELS[5], kinds=6, courses=8, places=True, menu=32)})
+# from level 8 only the second question is asked, and the other question is the search (engine.cover_question)
+LEVELS.update({8: dict(LEVELS[5], kinds=4, courses=6, places=True), 9: dict(LEVELS[5], kinds=5, courses=7, places=True), 10: dict(LEVELS[5], kinds=6, courses=8, places=True)})
+# who offers the measures of the search question, and why every party must gain
+LEAD = ("Whatever scheme is offered, the paying party can also fund the support measures below, which change nothing stated above. Each adds to what "
+        "the parties it names come away with, and the arrangement lasts only if every party gains what it has said it needs.")
 _COURSES = "PQRSTUVWXYZJKLMN"
 
 
@@ -59,13 +60,6 @@ def draw(rng, level, arch):
         return None  # "no scheme is gamed" and a scheme that nets exactly nothing may occur, but rarely: they are what answering with nothing says
     if len(s["gamed"]) == len(schemes) - 1 and s["best"] not in s["gamed"] and rng.random() < 0.8:
         return None  # "every scheme but the best is gamed" is not to be the usual answer
-    if "menu" in row:  # an adjustment changes what one course pays under scheme 1, or makes more room in it; each priced item is two of them
-        w["extra"] = [0] * len(courses)
-        spots = [([("extra", j)], [-3, -2, -1, 1, 2, 3]) for j in range(1, n + 1)] + [([("courses", j, "places")], [1, 2]) for j in range(1, n + 1)]
-        w["menu"] = engine.menu(rng, row["menu"], spots)
-        w["goal"] = engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen))
-        if not w["goal"]:
-            return None
     return w
 
 
@@ -78,29 +72,7 @@ def _pay(s, course):
     return s["rate"] * (min(m, s["at"]) if kind == "cap" else m)
 
 
-def _s_ends(w, chosen):
-    """Under scheme 1 with the chosen adjustments: what the units of each kind are left with between them, then the payer's net."""
-    w = engine.amended(w, chosen)
-    pays = [_pay(w["schemes"][0], c) + more for c, more in zip(w["courses"], w["extra"])]
-    room, left, net = [c.get("places", sum(w["counts"])) for c in w["courses"]], [], 0
-    for k, count in enumerate(w["counts"]):
-        left.append(0)
-        for pick in sorted(range(len(pays)), key=lambda c: (w["courses"][c]["cost"][k] - pays[c], c)):
-            take = min(count, room[pick])
-            room[pick], count = room[pick] - take, count - take
-            net += take * (w["courses"][pick]["benefit"] - pays[pick])
-            left[k] += take * (pays[pick] - w["courses"][pick]["cost"][k])
-    return left + [net]
-
-
 def solve(w):
-    out = _solve(w)
-    if out and "menu" in w:
-        out["found"] = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
-    return out if out is None or out.get("found", 1) else None
-
-
-def _solve(w):
     nets, gamed = [], []
     for i, s in enumerate(w["schemes"], 1):
         pays = [_pay(s, c) for c in w["courses"]]
@@ -132,33 +104,7 @@ def _c_pay(s, course):
     return sum(s["rate"] for _ in points) if course["benefit"] >= course["measured"] else 0
 
 
-def _c_ends(w, chosen):
-    pays, places = [_c_pay(w["schemes"][0], c) for c in w["courses"]], [c.get("places") for c in w["courses"]]
-    for i in chosen:
-        for kind, j, *_, by in w["menu"][i]["moves"]:
-            if kind == "extra":
-                pays[j] += by
-            else:
-                places[j] += by
-    left, net, taken = [0] * len(w["counts"]), 0, [0] * len(pays)
-    for k, count in enumerate(w["counts"]):
-        for _ in range(count):  # one unit at a time
-            open_ = [j for j in range(len(pays)) if taken[j] != places[j]]
-            best = max(open_, key=lambda j: (pays[j] - w["courses"][j]["cost"][k], -j))
-            taken[best] += 1
-            left[k] += pays[best] - w["courses"][best]["cost"][k]
-            net += w["courses"][best]["benefit"] - pays[best]
-    return left + [net]
-
-
 def check(w):
-    out = _check(w)
-    if out and "menu" in w:
-        out["found"] = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
-    return out if out is None or out.get("found", 1) else None
-
-
-def _check(w):
     nets, gamed = [], set()
     for i, s in enumerate(w["schemes"], 1):
         net, taken = 0, [0] * len(w["courses"])
@@ -226,25 +172,14 @@ def questions(w, ans):
           'End with a last line in exactly this form: FINAL: {"best": [<scheme number>, <its net>], "gamed": [<scheme number>, ...]}')
     a1 = dict(zip(ids, ans["net"]))
     a2 = {"best": [ans["best"], ans["net"][ans["best"] - 1] if ans["best"] else 0], "gamed": ans["gamed"]}
-    if "menu" in w:
-        def part(move):
-            kind, j, by = move[0], move[1], move[-1]
-            return (f"makes room for {by} more unit{'s' * (by > 1)} in course {_COURSES[j]}" if kind == "courses" else
-                    f"{'adds' if by > 0 else 'takes'} {abs(by)} {'to' if by > 0 else 'from'} what a unit is paid for course {_COURSES[j]}")
-        lines = ", ".join(f"K{k + 1} {v}" for k, v in enumerate(w["goal"][:-1]))
-        return [engine.search_question(w | ans, f"{payer} offers scheme 1 and can adjust it course by course. Each adjustment below has a cost of its own to {payer}, which is not counted in "
-                                       f"{payer}'s net.", lambda m: "It " + " and ".join(map(part, m["moves"])),
-                                       f"To stay in, the units of each kind must be left at least a stated amount between them (pay minus cost, added up over the units of the kind): {lines}. "
-                                       f"{payer} for its part will not accept a net below {w['goal'][-1]}. Which adjustments should {payer} make so that all of this holds, at the lowest total cost?"),
-                {"q": q2, "answer": dict(a2, schemes=len(ids)), "final": json.dumps(a2)}]
-    return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": dict(a2, schemes=len(ids)), "final": json.dumps(a2)}]
+    return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": dict(a2, schemes=len(ids)), "final": json.dumps(a2)}]["cover" in w:]
 
 
 def score(question, final):
     """Nets: fraction of schemes exactly right. Second question: half for the best scheme with its net, half for exactly the right set of gamed schemes."""
+    if "inst" in question:
+        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
-    if "measures" in a:
-        return engine.search_score(question, final)
     if "best" not in a:
         return fraction(same(get(o, k), v) for k, v in a.items())
     return fraction([same(get(o, "best"), a["best"]), same_set(get(o, "gamed"), a["gamed"])])
