@@ -2,6 +2,7 @@
 import gzip
 import json
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -12,7 +13,7 @@ from civicreason import run, score, trace
 KEY = "sk-fake-not-a-key"
 REPLIES = {"right": ("Two and two.\nCONFIDENCE: 90\nFINAL: 4", "stop"), "wrong": ("CONFIDENCE: 80\nFINAL: 5", "stop"), "silent": ("It is four.", "stop"),
            "cut": ("Let me count: one, tw", "length"), "filtered": ("", "content_filter"), "summary": ("FINAL: 4", "stop"), "quiet": ("FINAL: 4", "stop"),
-           "flaky": ("FINAL: 4", "stop"), "dropped": ("FINAL: 4", "stop"),
+           "flaky": ("FINAL: 4", "stop"), "dropped": ("FINAL: 4", "stop"), "slow": ("FINAL: 4", "stop"),
            "correct.": ("CONFIDENCE: 50\nFINAL: 0", "stop")}  # the last word of every generated prompt
 THOUGHT = "FINAL: 999 is what I thought first"
 
@@ -33,6 +34,8 @@ def answer(server, body, auth=""):
         return 500, {"error": {"message": f"server on fire while serving {auth}"}}
     if case == "inband":
         return 200, {"error": {"code": 502, "message": "upstream died"}}
+    if case == "slow":
+        time.sleep(0.6)  # longer than the timeout of the test that asks for it
     content, finish = REPLIES[case]
     msg = {"role": "assistant", "content": content}
     if case == "summary":
@@ -110,6 +113,7 @@ def stub():
     server.seen, server.headers, server.submitted, server.batches, server.reject = [], [], [], {}, []
     server.flaky, server.broke, server.batch_cost, server.ends, server.pages = True, False, 0.5, "completed", 0
     server.url = f"http://127.0.0.1:{server.server_address[1]}/v1"
+    server.handle_error = lambda *a: None  # a reply written after the client gave up waiting is not news
     threading.Thread(target=server.serve_forever, daemon=True).start()
     yield server
     server.shutdown()
@@ -177,7 +181,7 @@ def test_direct_path_streams_and_writes_rows_and_traces(stub, tmp_path):
     rows = score.load(out)
     assert by("outcome")[8:] == ["answered", "api_error", "api_error"] and len(trace.read(trace.path_for(out))) == len(its) + 1  # two failed again, with the same empty record
     s = score.summarize(rows)
-    assert s["outcomes"] == {"answered": 5, "no_answer": 3, "truncated": 1, "api_error": 2} and s["items"] == 9 and s["headline"] == round(400 / 9, 2)
+    assert s["outcomes"] == {"answered": 5, "no_answer": 3, "truncated": 1, "timeout": 0, "api_error": 2} and s["items"] == 9 and s["headline"] == round(400 / 9, 2)
     assert s["causes"] == {"content_filter": 1, "length": 1, "moderation": 1} and s["cost_usd"] == 2.0 and s["served_provider"] == "StubCo"
     # an endpoint that does not stream gives the same reply
     assert run.run(_items(["right"]), stub.url, "author/m", tmp_path / "whole.jsonl", extra={"stream": False}, timeout=10) == 1
@@ -193,6 +197,98 @@ def test_rejected_parameter_is_dropped_once_and_recorded(stub, tmp_path):
     rows = score.load(out)
     assert all(r["rejected"] == ["temperature", "seed"] and not {"temperature", "seed"} & set(r["params"]) and "max_tokens" in r["params"] for r in rows.values())
     assert [rows[i["id"]]["outcome"] for i in its] == ["answered", "answered", "api_error"], "a 400 that names no optional parameter is not sent again"
+
+
+def test_timeout_is_its_own_outcome(stub, tmp_path):
+    """A request the endpoint accepted and did not answer in time is `timeout`: scored 0, kept in the denominator and
+    not sent again, unlike a failed request. Time-outs in a row stop the run as failures do."""
+    out, its = tmp_path / "m.jsonl", _items(["right", "slow", "right"])
+    assert run.run(its, stub.url, "m", out, timeout=0.2) == 3
+    rows = score.load(out)
+    assert [rows[i["id"]]["outcome"] for i in its] == ["answered", "timeout", "answered"]
+    r = rows["stub/1/1/q0"]
+    assert (r["cause"], r["score"], r["final"], r["finish_reason"]) == ("timeout", 0.0, None, None) and "TimeoutError" in r["error"]
+    assert run.run(its, stub.url, "m", out, timeout=0.2) == 0 and len(stub.seen) == 3, "a time-out is not asked again"
+    s = score.summarize(rows, resamples=10)
+    assert s["outcomes"] == {"answered": 2, "no_answer": 0, "truncated": 0, "timeout": 1, "api_error": 0}
+    assert s["items"] == 3 and s["headline"] == round(200 / 3, 2) and s["causes"] == {"timeout": 1} and s["levels"][0]["timeout_rate"] == round(1 / 3, 4)
+    assert s["levels"][0]["truncation_rate"] == 0 and s["levels"][0]["completed_only"] == 100.0
+    assert run.run(_items(["slow"] * 5), stub.url, "m", tmp_path / "hung.jsonl", timeout=0.2) == run.CONFIG["max_consecutive_errors"]
+
+
+def test_output_cap_is_sent_stored_and_flagged(stub, tmp_path, monkeypatch, capsys):
+    """The cap is the benchmark's unless --max-tokens gives a lower one; what was sent is on every row and the summary
+    names it. The 95% rule is applied by the runner too: a reply at the cap is truncated though the endpoint says stop."""
+    for name in ("OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.chdir(tmp_path)  # no .env here
+    assert run.CONFIG["max_tokens"] == 64000 and run.options(max_tokens=32000, reasoning_effort="low") == {"reasoning": {"effort": "low"}, "max_tokens": 32000}
+    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right", "wrong"]))
+    run.main(["--url", stub.url, "--model", "m", "--out", "full.jsonl", "--timeout", "10", "--reasoning-effort", "low"])
+    text = capsys.readouterr().out
+    assert stub.seen[-1]["max_tokens"] == 64000 and 'settings: output cap 64000; reasoning {"effort": "low"}' in text and "BELOW" not in text
+    run.main(["--url", stub.url, "--model", "m", "--out", "low.jsonl", "--timeout", "10", "--max-tokens", "32000"])
+    rows = score.load("low.jsonl")
+    assert stub.seen[-1]["max_tokens"] == 32000 and all(r["params"]["max_tokens"] == 32000 and r["outcome"] == "answered" for r in rows.values())
+    assert "settings: output cap 32000 (BELOW the benchmark cap of 64000: scores are within the cap shown); reasoning not set" in capsys.readouterr().out
+    assert score.summarize(rows, resamples=10)["max_tokens"] == {"32000": 2}
+    # the stub reports 7 completion tokens for every reply, so under a cap of 7 the reply is at the cap
+    run.main(["--url", stub.url, "--model", "m", "--out", "tiny.jsonl", "--timeout", "10", "--max-tokens", "7"])
+    r = score.load("tiny.jsonl")["stub/1/0/q0"]
+    assert (r["outcome"], r["score"], r["final"], r["finish_reason"], r["cause"]) == ("truncated", 0.0, "4", "stop", None)
+
+
+def _stored_row(level, n, mark, used, cap=32000, finish="stop", outcome="answered"):
+    """One result row as a run leaves it, cut down to what the scorer reads; half of its tokens were reasoning."""
+    return {"id": f"stub/{level}/{n}/q0", "tier": "foundations", "module": "stub", "level": level, "seed": n, "scenario": f"stub/{level}/{n}",
+            "outcome": outcome, "score": mark, "finish_reason": finish, "params": {"max_tokens": cap, "reasoning": {"effort": "medium"}},
+            "usage": {"completion_tokens": used, "completion_tokens_details": {"reasoning_tokens": used // 2}}}
+
+
+def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
+    """A hand-built result file, scored without any request: the 95% rule from the stored fields, truncated rows at 0
+    in the denominator, the three budget columns with the not-available case, the censored mark, mixed settings."""
+    old = [_stored_row(1, n, 1.0, 1000) for n in range(6)] + [  # level 1: ten rows written under the 32,000 cap, all recorded as right or complete
+        _stored_row(1, 6, 1.0, 20000), _stored_row(1, 7, 1.0, 30399),
+        _stored_row(1, 8, 1.0, 30400),  # at 95% of the cap, no length flag: truncated by the rule
+        _stored_row(1, 9, 0.0, 500, outcome="no_answer")]
+    old += [_stored_row(2, n, 1.0, 1000) for n in range(4)] + [_stored_row(2, 4, 1.0, 5000, finish="length")]  # level 2: cut for length after a right answer
+    new = [_stored_row(3, 0, 1.0, 40000, cap=64000), _stored_row(3, 1, 1.0, 60800, cap=64000), _stored_row(3, 2, 1.0, 10000, cap=64000),  # level 3: under the 64,000 cap
+           {**_stored_row(3, 3, 0.0, 0, cap=64000, finish=None, outcome="timeout"), "usage": {}}]
+    bare = {"id": "stub/4/0/q0", "module": "stub", "level": 4, "seed": 0, "scenario": "stub/4/0", "outcome": "answered", "score": 1.0}  # a row with no cap and no usage
+    new[0]["params"]["reasoning"] = {"effort": "high"}
+    path = tmp_path / "old.jsonl"
+    path.write_text("".join(json.dumps(r) + "\n" for r in old + new + [bare]))
+    assert all(r["outcome"] in ("answered", "no_answer", "timeout") for r in old + new), "nothing in the file says truncated"
+    rows = score.load(path)
+    cut = [i for i, r in rows.items() if r["outcome"] == "truncated"]
+    assert cut == ["stub/1/8/q0", "stub/2/4/q0", "stub/3/1/q0"] and all(rows[i]["score"] == 0 for i in cut) and rows["stub/1/7/q0"]["score"] == 1.0
+    assert score.cut("stop", 30400, 32000) and score.cut("length") and not score.cut("stop", 30399, 32000) and not score.cut("stop", 30400) and not score.cut("stop", None, 32000)
+    s = score.summarize(rows, resamples=50)
+    assert s["items"] == 20 and s["outcomes"] == {"answered": 15, "no_answer": 1, "truncated": 3, "timeout": 1, "api_error": 0}
+    assert s["headline"] == round((80 + 80 + 50 + 100) / 4, 2), "a truncated reply scores 0 and stays in the denominator"
+    assert s["max_tokens"] == {"32000": 15, "64000": 4, "not set": 1} and s["reasoning"] == {"not set": 1, '{"effort": "high"}': 1, '{"effort": "medium"}': 18}
+    table = {r["row"]: r for r in s["levels"]}
+    assert list(table) == ["all", "foundations", "foundations/1", "foundations/2", "foundations/3", "foundations/4"]
+    one, two, three, four = (table[f"foundations/{lv}"] for lv in (1, 2, 3, 4))
+    # level 1: 8 of 10 right; one over 16,000 and one at 30,399 fall out of the 16,000 budget; 64,000 cannot be known for the truncated row
+    assert (one["responses"], one["score"], one["ci"], one["interval"]) == (10, 80.0, score.wilson(8, 10), "wilson") and one["ci"][0] < 80 < one["ci"][1]
+    assert (one["truncation_rate"], one["censored"], one["complete_no_answer_rate"], one["completed_only"]) == (0.1, False, 0.1, round(800 / 9, 2))
+    assert one["within"] == {"16000": 60.0, "32000": 80.0, "64000": None}
+    assert one["tokens"] == {"median": 1000, "p90": 30399, "max": 30400, "reasoning_share": 0.5}
+    # level 2: one of five truncated is over the 10% line
+    assert (two["score"], two["truncation_rate"], two["censored"], two["within"]) == (80.0, 0.2, True, {"16000": 80.0, "32000": 80.0, "64000": None})
+    # level 3, run at 64,000: every budget is known, and the time-out is neither truncated nor complete
+    assert (three["score"], three["truncation_rate"], three["timeout_rate"], three["completed_only"]) == (50.0, 0.25, 0.25, 100.0)
+    assert three["within"] == {"16000": 25.0, "32000": 25.0, "64000": 50.0} and three["censored"]
+    assert four["within"] == {"16000": None, "32000": None, "64000": None} and four["tokens"] == {"median": None, "p90": None, "max": None, "reasoning_share": None}
+    assert table["all"]["within"]["64000"] is None and table["all"]["score"] == s["headline"] and table["all"]["ci"] == s["headline_ci"] and table["all"]["interval"] == "bootstrap"
+    assert score.wilson(0, 18) == [0.0, 17.59] and score.wilson(18, 18) == [82.41, 100.0], "an interval with width where the bootstrap of a cell of all zeros has none"
+    text = score.render(*score.rank({"old": rows}, resamples=50))
+    assert "output cap MIXED" in text and "BELOW the benchmark cap of 64000" in text and "reasoning MIXED" in text
+    line = {ln.split()[0]: ln for ln in text.splitlines() if ln.startswith("  foundations/")}
+    assert line["foundations/1"].split()[-3:] == ["60.0", "80.0", "n/a"] and "CENSORED" not in line["foundations/1"] and " w " in line["foundations/1"]
+    assert line["foundations/2"].endswith("CENSORED") and line["foundations/3"].split()[-4:] == ["25.0", "25.0", "50.0", "CENSORED"]
 
 
 def test_cost_cap_stops_and_resumes(stub, tmp_path, capsys):

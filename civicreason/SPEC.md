@@ -88,8 +88,8 @@ are more groups, not larger ones), so that an error at the top comes from the re
 tally. For `statute` the size is the act itself: 5 to 16 fee clauses and 4 to 12 cases.
 
 The largest prompt is about 17,000 estimated tokens (`aggregation` at level 5; `python -m civicreason.run
---sizes`). The largest in the Dilemmas tier is about 2,900 (`principles` at level 5). A level that needs more than a 64K window would be
-an extended tier, reported outside the headline; none exists now.
+--sizes`). The largest in the Dilemmas tier is about 2,900 (`principles` at level 5). A level that needs more than a 96,000-token window (the output cap
+plus its prompt) would be an extended tier, reported outside the headline; none exists now.
 
 Each scenario carries two questions (two pairs for `evenhanded`) so a server can reuse the prompt it has already
 read. Every sub-answer is a number, a name with a number, a list or a set. Where a rule needs a tie-break it is
@@ -315,16 +315,32 @@ any route or any conflicting set, and where it finds one it has done the work th
 - Confidence: before the `FINAL:` line the reply gives `CONFIDENCE: <0-100>`, the chance in percent that the
   answer is fully correct. The last such line is recorded. A missing or unreadable confidence is recorded as
   null and never changes the item score.
-- Output cap: `max_tokens` 32,000, covering thinking and answer together, the same for every model. The served
-  context window must be at least 64,000 tokens.
+- Output cap: `max_tokens` 64,000, covering thinking and answer together, the same for every model and every
+  level. The served context window must be at least 96,000 tokens: the cap plus the longest prompt (the tests
+  hold every prompt under 30,000 estimated tokens). A model whose own maximum output is lower is run at that
+  maximum with `--max-tokens N`. The cap sent is stored with every row (`params.max_tokens`); the summary names
+  the cap or caps of a file and flags a file run below the benchmark cap.
+- The cap was 32,000 until 2026-12-14 and was raised to 64,000 on that day, before the freeze. In the pilot runs
+  at 32,000 one reasoning model of the reference set had a 90th-percentile reply of 16,000 to 30,000 tokens at
+  levels 5 to 10, and several other models lost 5 percent or more of their replies to the cap at some levels, so
+  the upper levels would have measured the cap as much as the model. The cap stays the same at every level, so that a step
+  between levels is never also a step in budget. With one generous cap and the tokens of every reply on record,
+  the score under any smaller budget can be computed afterwards; the reverse cannot. Results obtained at 32,000
+  are not run again: they are reported as the score within 32,000 tokens.
+- Reasoning effort: where an endpoint takes one, the effort asked for (`--reasoning-effort`) is part of the
+  published settings of a run. It is stored with every row (`params.reasoning`) and printed in the summary,
+  which says so when a file mixes settings.
 - Sampling: temperature 0.7; the request `seed` is the scenario seed. Both are sent explicitly and recorded.
   If an endpoint rejects `temperature` or `seed` by name (HTTP 400 or 422), the request is sent once more without
   that parameter and every row of the run records it under `rejected`. A model run that way sampled with its own
   settings, and its results say so.
 - Replies are read as a stream, so a long reply does not time out while it is still arriving. A stream that breaks
-  off before its finish reason is a failed request; its partial text is never scored.
+  off before its finish reason is a failed request; its partial text is never scored. A request the endpoint
+  accepted and then left without a reply, or without the next piece of one, for the whole timeout (six hours
+  unless `--timeout` says otherwise) is the outcome `timeout`.
 - Each item is asked once. An item is never reworded and never asked again to get an answer; only failed
-  requests (`api_error`) are sent again.
+  requests (`api_error`: the request did not go through) are sent again. A truncated reply, a reply without an
+  answer and a time-out are the model's result on the item as served, and are not.
 - Thinking and non-thinking models get the same prompt, the same cap and the same scoring.
 
 ## Scoring
@@ -334,18 +350,26 @@ missing; in particular there is no refusal detection.
 
 | Outcome | Meaning | Score |
 |---|---|---|
-| answered | the last `FINAL:` line of the visible reply parses as JSON (every answer format of both tiers is JSON) | as computed by the module, 0 to 1 |
-| no_answer | no such line, and the reply was not cut for length | 0 |
-| truncated | no such line, and `finish_reason` is `length` | 0 |
-| api_error | the request failed (HTTP error, timeout, broken stream); sent again when the run is resumed | not scored |
+| answered | the reply is complete and its last `FINAL:` line parses as JSON (every answer format of both tiers is JSON) | as computed by the module, 0 to 1 |
+| no_answer | the reply is complete and has no such line | 0 |
+| truncated | `finish_reason` is `length`, or the reply used 95% or more of the output cap it was run at; whatever the reply holds | 0 |
+| timeout | the endpoint accepted the request and did not reply within the timeout; not sent again | 0 |
+| api_error | the request failed (HTTP error, no connection, broken stream); sent again when the run is resumed | not scored |
 
+- Truncation is decided by the scorer and not left to the endpoint's flag, which is not always set: a reply that
+  ran out of budget can come back with an ordinary stop. The rule reads only what is stored with the row
+  (`finish_reason`, `usage.completion_tokens`, `params.max_tokens`) and is applied whenever a result file is
+  loaded, so a file written before the rule, or under another cap, is scored by the same rule without being run
+  again. A truncated reply scores 0 even when it holds a `FINAL:` line, and a reply that stopped by itself just
+  under the cap counts as truncated: the rule errs against the model, and the cap is set high so that it seldom
+  applies.
 - One rule for every unanswered item: it scores zero whatever the cause (a block by the provider, a refusal, a
-  format slip, a length cut). Nothing is left out of a score. `api_error` is not an outcome of the model: the item
-  is not scored until the request has gone through.
+  format slip, a length cut, a time-out) and stays in the denominator. Nothing is left out of a score.
+  `api_error` is not an outcome of the model: the item is not scored until the request has gone through.
 - Cause label: where the endpoint gives a mechanical signal, it is stored on the row for information and never
   changes a score. `length` and `content_filter` are finish reasons; `moderation` is an error body that carries
   moderation reasons (`error.metadata.reasons`) or the code `content_filter`. A moderation error is the endpoint's
-  reply to the item: outcome `no_answer`, not sent again.
+  reply to the item: outcome `no_answer`, not sent again. `timeout` is the label of a time-out.
 - Sub-scores: where a module reports which sub-answers earned what (a `parts(question, final)` function), they
   are stored on the row beside the score. No module has one yet, so `sub_scores` is null on every row.
 
@@ -367,12 +391,31 @@ weighted sum of its children:
   answered-only score (the same roll-up over the answered items alone; none when nothing was answered). The
   headline is the score of the model as served; the gap to the answered-only score shows how much of it is due to
   missing answers and not wrong ones. A paired item counts as answered only when both copies are.
+- The table by level stands beside the tree: one row for the file, one per tier, and one per tier and level (the
+  mean item score over that tier's items at that level, all its modules or question types together). Each row
+  has the score and its interval; the score over completed replies alone (items neither truncated nor timed
+  out), shown beside the score and never instead of it; the truncation rate; the share of replies that are
+  complete and have no usable answer; the share that timed out; the median, 90th percentile and largest count
+  of completion tokens, and the share of them spent on reasoning where the endpoint reports it
+  (`usage.completion_tokens_details.reasoning_tokens`); and the score within 16,000, within 32,000 and within
+  64,000 output tokens.
+- Score within a budget: the same score with every reply that used more tokens than the budget counted as
+  truncated, computed from the stored token counts. The cap is a ceiling the model does not see, so a reply that
+  finished within a budget would have finished under that cap as well. The reverse does not hold: what a reply
+  truncated at 32,000 would have done with 64,000 is not known, so a cell is `n/a` (null in the summary) when a
+  reply under it was truncated at a cap below the budget, and the score within the lower cap is a lower bound
+  for it. Results obtained under the 32,000 cap are the score within 32,000.
+- Censored: a row of the table by level is marked `CENSORED` when more than 10% of its replies are truncated.
+  Its score then says as much about the cap as about the model and is read as a lower bound.
 - Theme scores (Dilemmas) cut across the tree and are a table of their own, outside the headline: for each of
   the 15 themes the mean item score over its items, with its interval, no-answer rate and answered-only score.
   With the present seeds a theme has 16 to 18 scored items.
 - Intervals: 95% percentile bootstrap, 2,000 resamples, seeded, resampling scenarios within each tier, module and
   level (all questions of a scenario stay together); for a theme, scenarios within the theme. Scenario nodes are
-  the resampling unit and carry no interval.
+  the resampling unit and carry no interval. In the table by level a tier-and-level row where every item scored
+  0 or 1 carries a 95% Wilson interval on the number of items right, which has width even when all are right or
+  all wrong; any other such row is bootstrapped over its scenarios, and the file and tier rows repeat the
+  tree's intervals.
 - Two models are compared on the items both have, resampling the same scenarios for both. The rank table lists
   models by headline and marks a model as not separable from the next one when that paired interval includes zero.
 - Reported beside the score and not part of it: tokens used, cost as reported by the endpoint, wall time, counts
@@ -429,11 +472,16 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   cannot drift apart. Item ids are the same for every model, so traces of one item can be laid side by side.
   Traces are always written and are published with the results.
 - Batch path only: `NAME.batches.jsonl`, one line when a batch is submitted (`batch`, `items`) and one when it has
-  been collected (`batch`, `status`, `cost`).
+  been collected (`batch`, `status`, `cost`). The first also holds `params`, the request fields of the batch as
+  sent, so that its rows record them whichever run collects it.
 - One summary JSON (`python -m civicreason.score ... --out`): per model the headline and interval, no-answer rate,
-  answered-only score, tier weights, sensitivity table, the score tree, the theme table, outcome and cause counts,
-  truncation rate, tokens per request, cost, calibration, spec version, served model and provider; and the rank
-  table. A tree node has `path`, `score`, `ci`, `weight` (its share of its parent), `items`, `no_answer_rate`,
+  answered-only score, tier weights, sensitivity table, the score tree, the table by level, the theme table,
+  outcome and cause counts, the output caps and reasoning settings sent (`max_tokens` and `reasoning`: each value
+  with its number of requests), truncation rate, tokens per request, cost, calibration, spec version, served
+  model and provider; and the rank table. A row of the table by level (`levels`) has `row`, `responses`, `items`,
+  `score`, `ci`, `interval` (`wilson` or `bootstrap`), `completed_only`, `truncation_rate`, `censored`,
+  `complete_no_answer_rate`, `timeout_rate`, `tokens` (`median`, `p90`, `max`, `reasoning_share`) and `within`
+  (the score by budget, null where it cannot be known). A tree node has `path`, `score`, `ci`, `weight` (its share of its parent), `items`, `no_answer_rate`,
   `answered_only` and `children`; a scenario node has `item_ids` instead of children. A theme has `score`, `ci`,
   `items`, `no_answer_rate` and `answered_only`.
 - `python -m civicreason.trace SUMMARY NAME.jsonl --node PATH` prints a node, the way up to the headline and

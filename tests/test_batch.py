@@ -32,7 +32,8 @@ def test_batch_submit_poll_results(stub, tmp_path, capsys):
     assert b["params"] == {k: v for k, v in body.items() if k != "messages"}
     assert trace.read(trace.path_for(out))[b["trace_sha256"]]["reasoning"] == THOUGHT and KEY not in _stored(out)
     log = [json.loads(line) for line in out.with_suffix(".batches.jsonl").read_text().splitlines()]
-    assert log[0] == {"batch": "batch-0", "items": ["stub/1/0/q0", "stub/1/1/q0"]} and log[1] == {"batch": "batch-0", "status": "completed", "cost": 0.5}
+    assert log[0] == {"batch": "batch-0", "items": ["stub/1/0/q0", "stub/1/1/q0"], "params": {k: v for k, v in body.items() if k not in ("messages", "seed")}}
+    assert log[1] == {"batch": "batch-0", "status": "completed", "cost": 0.5}
     # the cost of a batch as a whole (3 x 0.5) counts, not the sum of its rows
     assert run.spent(out, {"batch-0": 0.5, "batch-1": 0.5, "batch-2": 0.5}) == 1.5 and run.spent(out) == 0.75
     # the next run sends only the request that failed
@@ -59,6 +60,32 @@ def test_batch_resumes_by_polling_and_respects_the_cap(stub, tmp_path, capsys):
     stub.broke, stub.batch_cost, stub.ends = False, None, "expired"
     assert go() == 2 and "ended as expired" in capsys.readouterr().err and len(score.load(out)) == 6  # what an expired batch did finish is kept
     assert run.spent(out, {"batch-0": 0.5, "batch-1": 0.5, "batch-2": None}) == 1.5, "a batch that reports no cost of its own counts by its rows"
+
+
+def test_batch_rows_record_the_cap_and_effort_sent(stub, tmp_path):
+    """A batch submitted under one output cap and collected by a later run with other flags records what was sent."""
+    out, its = tmp_path / "m.jsonl", _items(["right", "wrong"])
+
+    def dropped(seconds):
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        batch.run_batch(its, stub.url, "m", out, extra=run.options(reasoning_effort="high", max_tokens=32000), chunk=2, poll=0, sleep=dropped)
+    sent = json.loads(stub.submitted[0])["requests"]
+    assert [r["body"]["max_tokens"] for r in sent] == [32000, 32000]
+    assert batch.run_batch(its, stub.url, "m", out, chunk=2, poll=0, sleep=lambda s: None) == 2  # no flags this time
+    rows = score.load(out)
+    assert [rows[i["id"]]["params"] for i in its] == [{k: v for k, v in r["body"].items() if k != "messages"} for r in sent]
+    s = score.summarize(rows, resamples=10)
+    assert s["max_tokens"] == {"32000": 2} and s["reasoning"] == {'{"effort": "high"}': 2}
+    # a batch file written before the fields were kept still collects, with the fields rebuilt from the flags
+    old = tmp_path / "old.jsonl"
+    with pytest.raises(KeyboardInterrupt):
+        batch.run_batch(its, stub.url, "m", old, chunk=2, poll=0, sleep=dropped)
+    state = old.with_suffix(".batches.jsonl")
+    state.write_text(json.dumps({k: v for k, v in json.loads(state.read_text()).items() if k != "params"}) + "\n")
+    assert batch.run_batch(its, stub.url, "m", old, chunk=2, poll=0, sleep=lambda s: None) == 2
+    assert all(r["params"]["max_tokens"] == run.CONFIG["max_tokens"] for r in score.load(old).values())
 
 
 def test_batches_in_parallel(stub, tmp_path):
