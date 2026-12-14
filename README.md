@@ -93,8 +93,9 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
 
 - Chat completion only. The model gets no tools, no code execution and no retrieval. Results obtained with tools
   are not comparable with other results and must be labelled.
-- The server's context window should be at least 64,000 tokens: the reply (thinking and answer together) may
-  use up to 32,000.
+- The server's context window should be at least 96,000 tokens: the reply (thinking and answer together) may
+  use up to 64,000, the same for every model and every level. If a model cannot give that much, run it at its
+  own maximum with `--max-tokens N`; the summary then says it was run below the benchmark cap.
 - If the endpoint needs a key, put it in the environment variable `OPENROUTER_API_KEY` or `CIVICREASON_API_KEY`
   (or name another with `--key-env`). A key in the environment is sent to the `--url` you give and nowhere else.
 - For OpenRouter you can keep the key in a `.env` file in the directory you run from instead (see
@@ -103,10 +104,11 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   environment for the run.
 - The key is never printed or written to any file. No header names you or your project.
 - Stopping and starting is safe: run the same command again and it carries on where it stopped. Requests that
-  failed (server down, timeout) are tried again; answered ones are not. After three failures in a row the run
-  stops, so a dead server does not fill the file with errors.
+  failed (server down, broken connection) are tried again; answered ones are not. After three failures or
+  time-outs in a row the run stops, so a dead server does not fill the file with errors.
 - Slow models can take over an hour per question. Replies are read as a stream, so `--timeout` (default six
-  hours) is the longest wait for the next piece of a reply, not for the whole reply.
+  hours) is the longest wait for the next piece of a reply, not for the whole reply. A request the server took
+  and then left unanswered for that long is a `timeout`: it scores zero and is not asked again.
 - `--extra '{"top_k": 40}'` adds fields to every request. `--seeds 7,8,9` uses other scenarios.
 - To run part of the benchmark (a pilot, or a reference model on a budget): `--tiers dilemmas`, `--modules
   knot,tradeoff`, `--levels 4,5` and `--per-cell 1` (at most that many scenarios per module and level, taking the
@@ -127,7 +129,8 @@ python -m civicreason.run --url https://openrouter.ai/api/v1 --model author/name
 
 - `--provider-only a,b` and `--no-fallbacks` pin who serves the model; the provider and model that actually
   served each request are recorded. `--deny-data-collection` keeps to providers that do not keep or train on
-  prompts. `--reasoning-effort` asks for a reasoning effort.
+  prompts. `--reasoning-effort` asks for a reasoning effort; it is stored with every row and printed in the
+  summary, because a score belongs to the effort it was obtained at.
 - `--max-cost 5` stops the run once the cost the endpoint has reported for this result file reaches 5 USD. Run the
   same command with a higher cap to carry on. An out-of-credit reply (HTTP 402) stops the run the same way.
 - `--batch` uses the provider's asynchronous batch endpoint, usually at a lower price: items go out in chunks of
@@ -154,6 +157,12 @@ python -m civicreason.score results/*.jsonl --out results/summary.json
 This prints a rank table and, per model, the headline, both tiers, each module and question type by level, and
 the Dilemmas score by theme. Every score has its no-answer rate and its answered-only score beside it. The
 summary file holds the whole score tree: headline, tier, module or question type, level, scenario, item.
+
+Under that comes a table by level: one row for the whole file, one per tier, one per tier and level. It shows
+how many replies ran out of tokens, how many were complete but gave no usable answer, how many tokens the
+replies used, and what the score would be within 16,000, 32,000 and 64,000 output tokens. The line above the
+tables names the output cap and the reasoning setting the file was run with, and says so when they are mixed
+or the cap is below the benchmark's.
 
 How much each tier counts in the headline is not decided yet. By default every module and question type counts
 the same, which gives Foundations 8/21 and Dilemmas 13/21. `--tier-weights dilemmas=0.7,foundations=0.3` sets
@@ -191,13 +200,24 @@ that it stops short of a full answer.
   of scenarios.
 - "NOT SEPARABLE from next" means the difference between two neighbouring models could be chance on this set of
   items. Treat them as tied.
-- Outcomes per request: `answered` (a `FINAL:` line that parses), `no_answer` (none), `truncated` (ran out of
-  the 32,000 tokens before answering), `api_error` (the request failed; it is sent again on the next run and is
-  not scored). An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
+- Outcomes per request: `answered` (a complete reply with a `FINAL:` line that parses), `no_answer` (a complete
+  reply without one), `truncated` (ran out of tokens: the endpoint said so, or the reply used 95% or more of the
+  output cap; it scores zero whatever it holds), `timeout` (no reply within the timeout), `api_error` (the
+  request failed; it is sent again on the next run and is not scored). The scorer applies the truncation rule
+  itself from what is stored with each row, so an older result file is scored by the same rule without being
+  run again. An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
   there is no refusal detection. Where the endpoint itself gives a signal (cut for length, content filter,
   moderation error), it is kept as a label on the row and never changes a score.
 - No-answer rate and answered-only score: how many items had no answer, and the score over the answered items
   alone. A large gap between the headline and the answered-only score means missing answers, not wrong ones.
+- Table by level, `completed`: the score over the replies that were neither truncated nor timed out. It stands
+  beside the score and does not replace it: a model that runs out of tokens has not answered.
+- Table by level, `<=16000`, `<=32000`, `<=64000`: the score if the output cap had been that many tokens,
+  worked out from the tokens each reply used. `n/a` means it cannot be known: some reply was cut at a lower cap
+  (the cap was 32,000 until 2026-12-14), and nobody can say what it would have done with more.
+- `CENSORED` after a row: more than 10% of its replies were truncated. Read its score as a lower bound.
+- A `w` after an interval in the table by level: a Wilson interval, used where every item is simply right or
+  wrong. It has width even when a model gets all of a level right or all of it wrong.
 - At level 1 of `aggregation`, `social_choice`, `statute`, `procedure` and `evenhanded` an item scores only when
   every part of the answer is right. A blind guess scores at most 5 percent there; the tests check it.
 - Calibration error: each reply also states how confident the model is. The calibration error says how far that
