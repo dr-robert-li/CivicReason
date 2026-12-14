@@ -18,6 +18,7 @@ NAME = "knot"
 # One row per level. size: n parties, `blocks` of them holding a veto. depth: k levers with `settings` settings
 # above 0, joint effects, whether steps are taken one at a time (seq), and `steps`: the most levers a route may move.
 # Where `steps` is set, the reform never gets through on payments alone. `purse` is the largest purse (4 unless stated).
+# `deep`: the fewest levers any route that works may move.
 LEVELS = {
     1: dict(n=3, k=3, settings=2, touch=2, links=0, blocks=2, seq=False),
     2: dict(n=4, k=3, settings=2, touch=2, links=1, blocks=2, seq=False),
@@ -27,8 +28,8 @@ LEVELS = {
     6: dict(n=14, k=8, settings=2, touch=5, links=8, blocks=11, seq=True, steps=4, purse=2),
     7: dict(n=16, k=8, settings=3, touch=6, links=12, blocks=13, seq=True, steps=4, purse=2),
 }
-# from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
-LEVELS.update({level: LEVELS[7] for level in (8, 9, 10)})
+# from level 8 only the first question is asked, with longer routes at each level, and the second question is the search (engine.cover_question)
+LEVELS.update({8: dict(LEVELS[7], deep=3), 9: dict(LEVELS[7], deep=4, purse=1), 10: dict(LEVELS[7], deep=4, purse=1, blocks=15)})
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("To get the reform past the vetoes, a broker can add the side measures below to whatever package is put forward; they touch no lever and no "
         "purse. Each adds to the positions of the parties it names, and a party lets the reform pass only if it gains what it has said it needs.")
@@ -50,6 +51,8 @@ def draw(rng, level, arch):
         return None  # some payment must be needed, few end states may be reachable, and where steps are taken in turn the order must matter
     if "steps" in row and any(st.count(0) == row["k"] - 1 for st in s["states"]):
         return None  # at the top levels the reform alone does not get through whatever is paid: a trade across levers is needed
+    if min(row["k"] - st.count(0) for st in s["states"]) < row.get("deep", 0):
+        return None  # from level 8 no route that works is short: every one of them moves `deep` levers or more
     return w
 
 
