@@ -230,7 +230,7 @@ def test_output_cap_is_sent_stored_and_flagged(stub, tmp_path, monkeypatch, caps
     run.main(["--url", stub.url, "--model", "m", "--out", "low.jsonl", "--timeout", "10", "--max-tokens", "32000"])
     rows = score.load("low.jsonl")
     assert stub.seen[-1]["max_tokens"] == 32000 and all(r["params"]["max_tokens"] == 32000 and r["outcome"] == "answered" for r in rows.values())
-    assert "settings: output cap 32000 (BELOW the benchmark cap of 64000); reasoning not set" in capsys.readouterr().out
+    assert "settings: output cap 32000 (BELOW the benchmark cap of 64000: scores are within the cap shown); reasoning not set" in capsys.readouterr().out
     assert score.summarize(rows, resamples=10)["max_tokens"] == {"32000": 2}
     # the stub reports 7 completion tokens for every reply, so under a cap of 7 the reply is at the cap
     run.main(["--url", stub.url, "--model", "m", "--out", "tiny.jsonl", "--timeout", "10", "--max-tokens", "7"])

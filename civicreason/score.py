@@ -435,7 +435,7 @@ def render(table, sums):
                    f"cost {s['cost_usd']} USD; seconds {s['seconds_total']}; calibration error {s['calibration']['expected_calibration_error']} (not part of the headline)")
         caps, one = s["max_tokens"], lambda d: ", ".join(d) if len(d) < 2 else f"MIXED {d}"
         low = any(c.isdigit() and int(c) < CONFIG["max_tokens"] for c in caps)
-        out.append(f"  settings: output cap {one(caps)}{' (BELOW the benchmark cap of ' + str(CONFIG['max_tokens']) + ')' if low else ''}; reasoning {one(s['reasoning'])}")
+        out.append(f"  settings: output cap {one(caps)}{' (BELOW the benchmark cap of ' + str(CONFIG['max_tokens']) + ': scores are within the cap shown)' if low else ''}; reasoning {one(s['reasoning'])}")
         out.append(f"  {'score':>25} {'95% interval':<16} {'no answer':>9} {'answered only':>13} | by level")
         for t, tier in (s["tree"] or {"children": {}})["children"].items():
             out.append(f"  {t:<18} {tier['score']:>6.2f} {str(tier['ci']):<16} {tier['no_answer_rate']:>9} {str(tier['answered_only']):>13} | weight {s['tier_weights'][t]}")
