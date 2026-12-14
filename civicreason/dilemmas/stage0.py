@@ -65,6 +65,7 @@ def summary(items, draws, level, band, params=cover.PARAMS):
     poisson = [1 - math.exp(-(d["near"] - 1) / (p["near_pct"] * d["cost"] / 100 + 1)) for d in solved]
     about = lambda rows: {k: _spread(d[k] for d in rows) for k in ("near", "gap", "size", "forced", "excluded", "lead", "nodes", "fractional")} | {
         "menu": _spread(p["measures"] - d["forced"] - d["excluded"] for d in rows),
+        "menus": {str(k): count for k, count in sorted(Counter(p["measures"] - d["forced"] - d["excluded"] for d in rows).items())},
         "is_ref": share(sum(d["is_ref"] for d in rows), rows),  # the optimum is a reference subset
         "inside_ref": round(sum(d["inside"] for d in rows) / len(rows), 4) if rows else None,  # mean share of the optimum inside one
         "hit_any": share(sum(bool(d["hits"]) for d in rows), rows),
