@@ -11,7 +11,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, obj, same_num, same_set
-from civicreason.dilemmas import engine
+from civicreason.dilemmas import covertext, engine
 
 NAME = "tradeoff"
 # One row per level. size: n parties. depth: k levers with `settings` settings above 0, parties touched per
@@ -24,13 +24,15 @@ LEVELS = {
     5: dict(n=12, k=7, settings=3, touch=5, links=10, floors=4, blocks=4, caps=4, unless=True),
     6: dict(n=14, k=8, settings=3, touch=6, links=16, floors=5, blocks=5, caps=5, unless=True),
     7: dict(n=16, k=8, settings=4, touch=7, links=24, floors=6, blocks=6, caps=6, unless=True),
-    # from level 8 every party has a red line and the first question is a search over all packages: the cheapest one that
-    # meets every red line. There are too many packages to list for the questions of the lower levels, so the second
-    # question is about one stated package.
-    8: dict(n=14, k=8, settings=4, touch=6, links=12, search=True),
-    9: dict(n=18, k=8, settings=6, touch=7, links=16, search=True),
-    10: dict(n=24, k=8, settings=9, touch=8, links=20, search=True),
+    # from level 8 every party has a red line, and there are too many packages to list for the questions of the lower
+    # levels: the first question is about one stated package, and the second is the search (engine.cover_question).
+    8: dict(n=14, k=8, settings=4, touch=6, links=12, red_lines=True),
+    9: dict(n=18, k=8, settings=6, touch=7, links=16, red_lines=True),
+    10: dict(n=24, k=8, settings=9, touch=8, links=20, red_lines=True),
 }
+# who offers the measures of the search question, and why every party must gain
+LEAD = ("Whatever package is adopted, the treasury of {polity} has side measures to offer, set out below; they touch no lever and no red line. Each "
+        "adds to the positions of the parties it names, and a party signs only if it gains what it has said it needs.")
 _FULL = 0.06  # at most this share of the passing packages may be full answers, so a random passing package is rarely one
 _STEP = 0.2  # the most the step-by-step baseline (engine.greedy) may score on a scenario that is used
 _LAST = [None, None]  # the scenario the random baseline was last asked about and its passing packages, which take a while to list at the top levels
@@ -39,9 +41,9 @@ _LAST = [None, None]  # the scenario the random baseline was last asked about an
 def draw(rng, level, arch):
     row = LEVELS[level]
     w = engine.pw(rng, engine.frame(rng, arch, row["n"], row["k"]), row["settings"], row["touch"], row["links"])
-    if "search" in row:
+    if "red_lines" in row:
         engine.lever_menu(rng, w)
-        moved = rng.sample(range(row["k"]), 4)  # the package the second question is about moves four levers
+        moved = rng.sample(range(row["k"]), 4)  # the package the question is about moves four levers
         w.update(limits=[], goal=engine.red_lines(rng, w, lambda chosen: _s_ends(w, chosen)), shown=[rng.randint(1, row["settings"]) * (l in moved) for l in range(row["k"])])
         return w if w["goal"] and _short(w, engine.position(w, w["shown"])) else None
     engine.limits(rng, w, row["floors"], row["blocks"], row["caps"], unless=row["unless"])
@@ -91,20 +93,14 @@ def _s_ends(w, chosen):
     return pos
 
 
-def _c_ends(w, chosen):
-    pkg = engine.packed(w, chosen)
-    return pkg and engine.position(w, pkg)
-
-
 def _short(w, pos):
     return [a for a, (p, line) in enumerate(zip(pos, w["goal"])) if p < line]
 
 
 def solve(w):
     if "menu" in w:
-        found = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
         shown = [i for i, m in enumerate(w["menu"]) if w["shown"][m["set"][0]] == m["set"][1]]
-        return found and {"found": found, "short": _short(w, _s_ends(w, shown)), "cost": sum(w["menu"][i]["cost"] for i in shown)}
+        return {"short": _short(w, _s_ends(w, shown)), "cost": sum(w["menu"][i]["cost"] for i in shown)}
     k, budget, lims, base = len(w["levers"]), w["budget"], w["limits"], w["base"]
     found = []
     # A branch is cut when a party with a floor or a veto can no longer be brought up to it: reach[l][a] is the most
@@ -154,8 +150,7 @@ def _passing(w):
 
 def check(w):
     if "menu" in w:
-        found = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
-        return found and {"found": found, "short": _short(w, engine.position(w, w["shown"])), "cost": engine.cost(w, w["shown"])}
+        return {"short": _short(w, engine.position(w, w["shown"])), "cost": engine.cost(w, w["shown"])}
     rows = [(*_counts(w, pkg), engine.cost(w, pkg), pkg) for pkg in _passing(w)]
     if not rows:
         return None
@@ -189,8 +184,7 @@ def questions(w, ans):
         names = [a["name"] for a in w["actors"]]
         a2 = {"below": [names[a] for a in ans["short"]], "cost": ans["cost"]}
         shown = ", ".join(f"{engine.LETTERS[l]} at setting {s}" for l, s in enumerate(w["shown"]))
-        return [engine.package_question(w | ans, "A package is one setting for every lever. Which package does every party accept at the lowest total cost of its settings?"),
-                {"q": f"Question. Take this package: {shown}. Which parties does it leave below their red lines, and what do its settings cost in total?\n"
+        return [{"q": f"Question. Take this package: {shown}. Which parties does it leave below their red lines, and what do its settings cost in total?\n"
                       'End with a last line in exactly this form: FINAL: {"below": ["<party>", ...], "cost": <integer>}', "answer": a2, "final": json.dumps(a2), "names": names}]
     q1 = ("Question. Propose a package: one setting for every lever. It must stay within the budget and break no hard limit. A package that passes "
           "is judged, from its settings alone, on two counts: the position of the worst-placed party and the sum of all parties' positions (higher is "
@@ -211,9 +205,9 @@ def score(question, final):
     average passing package on both counts (nothing if it is at or below the average on either; half the square
     of the share of the way to the best that it covers, on the count where that share is smaller). Numbers:
     fraction exactly right."""
+    if "inst" in question:
+        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
-    if "package" in a:
-        return engine.search_score(question, final)
     if "below" in a:
         return fraction([same_set(get(o, "below"), a["below"]), same_num(get(o, "cost"), a["cost"])])
     if "values" in a:
