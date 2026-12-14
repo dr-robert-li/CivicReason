@@ -952,6 +952,13 @@ def test_words_alone_score_no_better_than_random(module):
         assert all(v <= 11 for v in mean.values()), (module, level, mean)
 
 
+def test_stability_both_verdicts_occur():
+    """At every level some proposed settlements hold and some do not: a verdict that never changed would be a part of the answer given away."""
+    for level in sorted(MODS["stability"].LEVELS):
+        holds = Counter(json.loads(_scenario("stability", level, seed)["questions"][0]["final"])["holds"] for seed in _seeds(level))
+        assert set(holds) == {True, False}, (level, holds)
+
+
 # ---- Dilemmas tier: the search question of levels 8 to 10 ----
 
 def test_search_leads():
