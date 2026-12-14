@@ -92,7 +92,11 @@ Documents
 
 - The specification is rewritten as a description of the benchmark as it is. History, dated notes and pilot
   evidence moved here. The calibration target "strongest reference model at about 25 to 35 at level 5" and the
-  headline targets that went with it are withdrawn with the five-level design; no replacement is set yet.
+  headline targets that went with it are withdrawn with the five-level design. In their place the specification
+  states an aim of shape for the levels without a number (scores fall from level to level; level 10 leaves room
+  above the strongest reference model), with numbers to be set at the freeze, and no target for the headline.
+- The value of the output cap is listed as open until calibration ends, with the test that would raise it. One
+  cap for every model and every level stays fixed.
 
 ## 0.2 (draft), 2026-12-13
 

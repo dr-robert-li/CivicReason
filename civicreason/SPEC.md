@@ -40,6 +40,10 @@ Open until the freeze (calibration may change these, and only these):
   `config.json` are placeholders; the scored set is fixed at the freeze).
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
   corrected and rows added.
+- The value of the output cap (now 64,000 tokens). That there is one cap for every model and every level is
+  fixed; the number is settled when calibration ends. It is raised only if a reference model reaches it on more
+  than a tenth of the items of a top level and, run again on some of those items with a higher cap, then
+  finishes and answers.
 - Sampling temperature (now 0.7), if calibration shows a reason.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
 
@@ -79,8 +83,11 @@ targets that are set:
   of the items at level 8, 45 to 65 percent at level 9 and 20 to 40 percent at level 10. These are the targets of
   the calibration pilot.
 
-No target is set in this draft for the other questions of the upper levels or for the headline. How far
-calibration has gone is said under "Known limits".
+For every other question and level the aim is one of shape and carries no number: in each module and question
+type the score of a reference model falls from level to level, and level 10 leaves clear room above the
+strongest reference model. Numbers for these levels are set at the freeze, from runs of the reference models.
+The headline has no target: it follows from the tier weights and from all ten levels. How far calibration has
+gone is said under "Known limits".
 
 ## Items
 
