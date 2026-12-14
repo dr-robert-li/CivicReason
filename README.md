@@ -8,7 +8,8 @@
 
 **Status: in development (specification draft 0.3). Difficulty levels are still being calibrated, no version has been released and no scores are published. Results from this draft are not comparable with later versions.**
 
-What changed from one draft to the next, and why, is in [CHANGELOG.md](CHANGELOG.md).
+What changed from one draft to the next, and why, is in [CHANGELOG.md](CHANGELOG.md). What is planned and not yet started is in
+[ROADMAP.md](ROADMAP.md).
 
 A benchmark of civic reasoning for language models. It has two tiers.
 
