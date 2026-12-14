@@ -80,6 +80,9 @@ def test_small_numbers_against_enumeration():
         inst = loose(rng, rng.randint(1, 11), rng.randint(2, 4))
         got = _agree(inst, rng.choice([0, 0, 1, 2, 5]))
         seen["tied"] += got["ties"] > 1
+        if got["ties"] > 1:  # a cap below the number of ties cuts the list, never the count
+            capped = exact.solve(inst, near_cap=1)
+            assert (capped["ties"], capped["near"], capped["near_truncated"]) == (got["ties"], [[got["cost"], got["best"]]], True)
         seen["none"] += got["best"] is None
         seen["near"] += len(got["near"]) > got["ties"]
     assert min(seen.values()) >= 20, seen  # the hard cases did come up
