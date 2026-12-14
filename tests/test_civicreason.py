@@ -2,6 +2,7 @@
 import ast
 import functools
 import json
+import math
 import random
 import re
 import sys
@@ -957,6 +958,24 @@ def test_stability_both_verdicts_occur():
     for level in sorted(MODS["stability"].LEVELS):
         holds = Counter(json.loads(_scenario("stability", level, seed)["questions"][0]["final"])["holds"] for seed in _seeds(level))
         assert set(holds) == {True, False}, (level, holds)
+
+
+# The fields of a row of LEVELS that say how large the type's own question is (a list counts as the product of its numbers).
+SIZES = {"tradeoff": "n k settings touch links floors blocks caps", "knot": "n k settings touch links blocks steps deep",
+         "impossible": "n k settings touch links demands", "principles": "n k settings touch links plans", "overtime": "u rounds policies slow scale",
+         "robust": "n k plans width reactions links cross", "play": "n top spill pair", "stability": "n k links groups size cond",
+         "credibility": "n k settings links devices touch movers", "agenda": "n m free", "incentives": "kinds courses",
+         "timing": "states k rounds groups switches", "delay": "n rounds late"}
+
+
+def test_own_question_grows_from_level_7():
+    """From level 7 to 8, 8 to 9 and 9 to 10 no size of a question type's own question goes down and at least one goes up."""
+    assert sorted(SIZES) == sorted(DILEMMAS)
+    for m, fields in SIZES.items():
+        sizes = lambda level: [math.prod(v) if isinstance(v, list) else v for v in (MODS[m].LEVELS[level].get(f, 0) for f in fields.split())]
+        for level in (8, 9, 10):
+            below, here = sizes(level - 1), sizes(level)
+            assert all(a <= b for a, b in zip(below, here)) and below != here, (m, level, fields, below, here)
 
 
 # ---- Dilemmas tier: the search question of levels 8 to 10 ----
