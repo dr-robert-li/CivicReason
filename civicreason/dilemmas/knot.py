@@ -12,7 +12,7 @@ import math
 import sys
 
 from civicreason.common import get, num, obj, same_num, same_set
-from civicreason.dilemmas import engine
+from civicreason.dilemmas import covertext, engine
 
 NAME = "knot"
 # One row per level. size: n parties, `blocks` of them holding a veto. depth: k levers with `settings` settings
@@ -26,13 +26,15 @@ LEVELS = {
     5: dict(n=12, k=5, settings=2, touch=4, links=5, blocks=6, seq=True),
     6: dict(n=14, k=8, settings=2, touch=5, links=8, blocks=11, seq=True, steps=4, purse=2),
     7: dict(n=16, k=8, settings=3, touch=6, links=12, blocks=13, seq=True, steps=4, purse=2),
-    # from level 8 every party holds a veto with a red line of its own, the levers are moved in a fixed order with the vetoes
-    # looked at after every step, and the first question is a search over all packages: the cheapest one that carries the
-    # reform through. The second question follows one stated package step by step.
-    8: dict(n=12, k=8, settings=4, touch=6, links=12, search=True),
-    9: dict(n=16, k=8, settings=6, touch=7, links=16, search=True),
-    10: dict(n=20, k=8, settings=9, touch=8, links=20, search=True),
+    # from level 8 every party holds a veto with a red line of its own, and the routes of the lower levels are too many to
+    # list: the first question is about one stated package, and the second is the search (engine.cover_question).
+    8: dict(n=12, k=8, settings=4, touch=6, links=12, red_lines=True),
+    9: dict(n=16, k=8, settings=6, touch=7, links=16, red_lines=True),
+    10: dict(n=20, k=8, settings=9, touch=8, links=20, red_lines=True),
 }
+# who offers the measures of the search question, and why every party must gain
+LEAD = ("To get the reform past the vetoes, a broker can add the side measures below to whatever package is put forward; they touch no lever and no "
+        "red line. Each adds to the positions of the parties it names, and a party withholds its veto only if it gains what it has said it needs.")
 
 
 def _s_ends(w, chosen):
@@ -51,18 +53,13 @@ def _s_ends(w, chosen):
     return pos + [3 * at.get(0, 0)]
 
 
-def _c_ends(w, chosen):
-    pkg = engine.packed(w, chosen)
-    return pkg and engine.position(w, pkg) + [3 * pkg[0]]
-
-
 def _short(w, pos):
     return [a for a, line in enumerate(w["goal"][:-1]) if pos[a] < line]
 
 
 def draw(rng, level, arch):
     row = LEVELS[level]
-    if "search" in row:
+    if "red_lines" in row:
         w = engine.pw(rng, engine.frame(rng, arch, row["n"], row["k"]), row["settings"], row["touch"], row["links"])
         engine.lever_menu(rng, w)
         moved = rng.sample(range(row["k"]), 4)
@@ -110,9 +107,8 @@ def _vetoes(w):
 
 def solve(w):
     if "menu" in w:
-        found = engine.cheapest(w, lambda chosen: _s_ends(w, chosen))
         shown = [i for i, m in enumerate(w["menu"]) if w["shown"][m["set"][0]] == m["set"][1]]
-        return found and {"found": found, "short": _short(w, _s_ends(w, shown)), "cost": sum(w["menu"][i]["cost"] for i in shown)}
+        return {"short": _short(w, _s_ends(w, shown)), "cost": sum(w["menu"][i]["cost"] for i in shown)}
     k, base, purse, vetoes, seq = len(w["levers"]), w["base"], w["purse"], _vetoes(w), w["seq"]
     free = sum(p for a, p in enumerate(purse) if a not in vetoes)
     held = [base[b] for b in vetoes]  # only the veto holders' positions are followed
@@ -219,8 +215,7 @@ def replay(w, o):
 
 def check(w):
     if "menu" in w:
-        found = engine.cheapest_check(w, lambda chosen: _c_ends(w, chosen))
-        return found and {"found": found, "short": _short(w, engine.position(w, w["shown"])), "cost": engine.cost(w, w["shown"])}
+        return {"short": _short(w, engine.position(w, w["shown"])), "cost": engine.cost(w, w["shown"])}
     k, best, found, any_order = len(w["levers"]), None, [], 0
     table = {pkg: engine.position(w, pkg) for pkg in itertools.product(*[range(len(e) + 1) for e in w["effects"]]) if k - pkg.count(0) <= w["steps"]}
     for pkg in table:
@@ -247,7 +242,6 @@ def check(w):
 
 def render(w):
     if "menu" in w:
-        L = engine.LETTERS
         return "\n".join(engine.intro(w) + engine.lever_text(w) + [
             "", f"The reform at stake is lever A: it must end at setting {(w['goal'][-1] + 2) // 3} or higher.",
             "", "Vetoes. Every party holds a veto and uses it against any package that leaves it below its red line: " + ", ".join(f"{a['name']} {v}" for a, v in zip(w["actors"], w["goal"])) + "."])
@@ -271,8 +265,7 @@ def questions(w, ans):
         L, names = engine.LETTERS, [a["name"] for a in w["actors"]]
         a2 = {"below": [names[a] for a in ans["short"]], "cost": ans["cost"]}
         shown = ", ".join(f"{L[l]} at setting {s}" for l, s in enumerate(w["shown"]))
-        return [engine.package_question(w | ans, "Which package carries the reform through, with lever A where it must be and no party using its veto, at the lowest total cost of its settings?"),
-                {"q": f"Question. Take this package: {shown}. Which parties veto it, and what do its settings cost in total?\n"
+        return [{"q": f"Question. Take this package: {shown}. Which parties veto it, and what do its settings cost in total?\n"
                       'End with a last line in exactly this form: FINAL: {"below": ["<party>", ...], "cost": <integer>}', "answer": a2, "final": json.dumps(a2), "names": names}]
     order = " in the order they are taken" if w["seq"] else ""
     q1 = (f"Question. Find a route that gets A to setting {w['goal']} or higher without being stopped. Give the steps{order}, each as [lever, setting], "
@@ -290,9 +283,9 @@ def score(question, final):
     """Route: 1 if it works when replayed; 0.3 if it is stopped but ends, within the purses, in an end state that
     some working route reaches (the right trade with the wrong payments or order); otherwise 0. Numbers: 1 only
     when both are right, since each alone is a small number that a guess could hit."""
+    if "inst" in question:
+        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
-    if "package" in a:
-        return engine.search_score(question, final)
     if "below" in a:
         return (same_set(get(o, "below"), a["below"]) + same_num(get(o, "cost"), a["cost"])) / 2
     if "values" in a:
@@ -302,8 +295,6 @@ def score(question, final):
 
 
 def baseline(q, kind, rng):
-    if "package" in q["answer"] or "below" in q["answer"]:
-        return None
     if "world" not in q["answer"]:
         return None
     w = q["answer"]["world"]
