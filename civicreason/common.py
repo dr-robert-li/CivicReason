@@ -68,7 +68,9 @@ def build(module, seed, level, draw, solve, check, tries=500):
             if a is not None and a == b:
                 return data, a, rejected
         rejected["unusable" if a is None and b is None else "disagree"] += 1
-    raise RuntimeError(f"{module} level {level} seed {seed}: no usable scenario in {tries} draws")
+    e = RuntimeError(f"{module} level {level} seed {seed}: no usable scenario in {tries} draws")
+    e.rejected = rejected  # for a caller that goes on to draw something else
+    raise e
 
 
 def obj(text):

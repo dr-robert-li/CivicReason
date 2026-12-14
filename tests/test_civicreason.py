@@ -1010,3 +1010,12 @@ def test_search_item_leaves_the_scenario_alone(module, monkeypatch):
     assert other["text"] == sc["text"] and rest(other) == rest(sc) and other["data"]["cover"]["inst"] != sc["data"]["cover"]["inst"]
     asked = lambda x: [(q["q"], q["final"], q.get("text")) for q in x["questions"] if "inst" not in q]
     assert asked(other) == asked(sc)
+
+
+def test_archetype_gives_way():
+    """Trade opening with concentrated losses cannot carry `tradeoff` at level 10 (three of its five roles lose under four of its five levers,
+    and nearly every party holds a veto or a floor). The scenario of a seed that draws it is made from the next archetype, and says so."""
+    from civicreason.dilemmas import tradeoff
+    sc = tradeoff.make(9100, 10)
+    assert sc["rejected"]["gave_way"] == ["Trade opening with concentrated losses"] and sc["archetype"] != "Trade opening with concentrated losses"
+    assert sc["rejected"]["disagree"] == 0 and sc["rejected"]["unusable"] >= 2000

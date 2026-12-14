@@ -389,6 +389,7 @@ def final_form(w):
 SEARCH = 8  # the first level whose second question is the search
 BAND = {8: "contrast", 9: "contrast", 10: "lead"}  # the band of cover.PARAMS a level's items are drawn from: the ladder the calibration pilot chose
 _TRIES = 5000  # draws of the generator for one item; it turns most of them down
+_GIVE = 2000  # from level SEARCH, the draws without a usable scenario after which an archetype gives way to the next (below: 20,000)
 
 
 @functools.lru_cache(maxsize=None)
@@ -443,8 +444,28 @@ def make(mod, seed, level, archetype=None):
     has one question of its type and the search question, whose item is drawn once the scenario stands. A contested
     archetype is printed twice (copies a and b); the scorer gives each question the lower of its two copies' scores."""
     # lot: one number per scenario that stays the same over the attempts, for choices that must not drift towards whatever is easy to draw
-    arch = dict(pick(mod.NAME, level, seed, archetype), lot=random.Random(f"civicreason/lot/{mod.NAME}/{level}/{seed}").random(), level=level)
-    data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check, tries=20000)
+    lot = random.Random(f"civicreason/lot/{mod.NAME}/{level}/{seed}").random()
+    # Some archetypes cannot carry some types at the top levels (roles that lose under nearly every lever, where nearly every party holds a
+    # veto). An archetype with no usable scenario in its draws gives way to the next that lists the type, in an order fixed by the seed.
+    line = [pick(mod.NAME, level, seed, archetype)]
+    if not archetype:
+        rest = [a for a in ARCHETYPES if mod.NAME in a["suits"] and a is not line[0]]
+        random.Random(f"civicreason/archetype/next/{mod.NAME}/{level}/{seed}").shuffle(rest)
+        line += rest
+    past = []
+    for chosen in line:
+        arch = dict(chosen, lot=lot, level=level)
+        try:
+            data, answer, rejected = common.build(mod.NAME, seed, level, lambda rng, lv: mod.draw(rng, lv, arch), mod.solve, mod.check,
+                                                  tries=_GIVE if level >= SEARCH and not archetype else 20000)
+            break
+        except RuntimeError as e:
+            if chosen is line[-1]:
+                raise
+            past.append((chosen["name"], e.rejected))
+    for name, counts in past:  # the draws of the archetypes that gave way are counted with the rest
+        rejected.update({k: rejected[k] + v for k, v in counts.items()})
+        rejected.setdefault("gave_way", []).append(name)
     if level >= SEARCH:
         data["cover"], rejected["search"] = covering(mod.NAME, level, seed, data, BAND[level])
     views = [("a", data), ("b", mirror(data))] if data["mirror"] else [("", data)]

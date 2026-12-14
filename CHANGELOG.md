@@ -55,6 +55,10 @@ The search question of Dilemmas levels 8 to 10
   at the cap on 12 of 20 at level 9 and 19 of 20 at level 10.
 - The scored items now come from the band the pilot chose at each level (`BAND` in the engine): `contrast` at
   levels 8 and 9, `lead` at level 10. The search items of levels 8 and 9 change; nothing at levels 1 to 7 does.
+- An archetype that gives no usable scenario gives way to the next that lists the question type, in an order
+  fixed by the seed (after 2,000 draws from level 8, after 20,000 below, where a seed used to fail outright).
+  Found on fresh seeds: `tradeoff` at level 10 could not be generated from one archetype at all, and `knot` at
+  level 10 took minutes from the same one. No scenario of the config seeds or the samples changes.
 - The cap stays at 64,000. Six of the second model's cut-off items were sent again with a cap of 128,000: all
   six stopped at 65,536 tokens of reasoning without an answer, which is that model's own limit, so a higher cap
   would not have let it finish.

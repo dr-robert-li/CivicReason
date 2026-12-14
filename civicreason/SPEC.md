@@ -243,6 +243,13 @@ people, person or event, and the generator gives every party and place an invent
 narrative. The stated effects are the facts, and they are drawn afresh for every seed, so the resolution a reader
 may remember from a real case is often not the answer in the instance.
 
+The archetype of a scenario follows from its question type, level and seed: themes rotate, and within the theme
+the archetype is drawn from the rows that list the type. An archetype cannot carry every type at every level:
+where the roles of a row lose under nearly all of its levers and nearly every party holds a veto or a floor, no
+package passes. An archetype that gives no usable scenario in its draws (2,000 from level 8, 20,000 below)
+gives way to the next row that lists the type, in an order fixed by the seed, and the scenario records the rows
+that gave way.
+
 The words of a scenario come from the same file, as story phrases under each archetype: two variants each of
 what is at stake, how it came about and why it is hard; what each role wants and what it fears; what each lever
 does. A scenario opens with a situation paragraph built from them (about 80 to 200 words, longer at each level
