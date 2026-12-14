@@ -2,15 +2,17 @@
 
 An instance is {"cost": [...], "moves": [[[figure, amount], [figure, amount]], ...], "need": [...]}: every measure
 adds a positive whole amount to two different figures, and a set of measures is feasible when every figure gains
-at least its need. `solve` is a depth-first search that takes the measures in order of cost per unit of effect and
-cuts a branch when what is spent plus a floor on what is still to be spent passes the limit. `check` shares nothing
-with it: it sweeps the measures figure by figure and keeps, for every vector of amounts still missing, the cheapest
-way to have reached it. Both are exact: they prove the cheapest cost and count the sets that reach it.
+at least its need. `solve` is a depth-first search that takes the measures figure by figure, each one in or out,
+and cuts a branch when what is spent plus a floor on what is still to be spent passes the limit; the floor is also
+what tells it that the measures still to come cannot close a figure. `check` shares no code with it: it keeps, for
+every vector of amounts still missing, the cheapest way to have reached it, measure after measure. Both are exact:
+they prove the cheapest cost and count the sets that reach it.
 """
 import time
 
 INF = float("inf")
-RISE = 400  # the first pass starts at the floor on the cost and raises its limit by 1/RISE of it until a set is found
+RISE = 100  # solve starts its limit at the floor on the cost and raises it by 1/RISE of the floor until a set is found
+CLIMB = 400  # the same for the ceiling of check
 
 
 class Budget(Exception):
@@ -31,18 +33,34 @@ def total(inst, chosen):
     return sum(inst["cost"][j] for j in set(chosen))
 
 
-def _floors(rows, need, share):
+def _figure_by_figure(cost, moves):
+    """The measures in the order the search takes them: all those on the figure that the fewest measures not yet
+    placed touch, cheapest per unit of effect first, then the same again among the measures that are left."""
+    todo, order = list(range(len(cost))), []
+    while todo:
+        touch = {}
+        for j in todo:
+            for figure, _ in moves[j]:
+                touch[figure] = touch.get(figure, 0) + 1
+        figure = min(touch, key=lambda f: (touch[f], f))
+        group = [j for j in todo if figure in (moves[j][0][0], moves[j][1][0])]
+        order += sorted(group, key=lambda j: (cost[j] / (moves[j][0][1] + moves[j][1][1]), j))
+        todo = [j for j in todo if j not in group]
+    return order
+
+
+def _floors(rows, need):
     """floor[p][i][r]: the least that rows p, p+1, ... can charge figure i to add r to it (INF if they cannot add r).
 
-    `rows` are (figure, amount, figure, amount, cost) and `share[p]` is the part of row p's cost charged to its
-    first figure; the rest is charged to its second. A set that closes every figure is charged its whole cost, so
-    the floors of the figures add up to a floor on the cost of any set that closes them all.
+    `rows` are (figure, amount, figure, amount, cost). A row charges its cost to its two figures in proportion to
+    the two amounts. A set that closes every figure is charged its whole cost, and its rows on figure i add at
+    least what i is missing, so the floors of the figures add up to a floor on the cost of any such set.
     """
     floor = [None] * len(rows) + [[[0] + [INF] * r for r in need]]
     for p in range(len(rows) - 1, -1, -1):
         a, x, b, y, c = rows[p]
         floor[p] = list(floor[p + 1])  # the figures row p does not touch keep their list
-        for i, amount, part in ((a, x, share[p]), (b, y, c - share[p])):
+        for i, amount, part in ((a, x, c * x // (x + y)), (b, y, c - c * x // (x + y))):
             old = floor[p + 1][i]
             floor[p][i] = [0] + [min(old[r], part + old[max(0, r - amount)]) for r in range(1, need[i] + 1)]
     return floor
@@ -72,9 +90,9 @@ def solve(inst, margin=0, node_budget=None, near_cap=100000):
     started = time.perf_counter()
     need = [max(0, r) for r in inst["need"]]
     n, m = len(inst["cost"]), len(need)
-    order = sorted(range(n), key=lambda j: (inst["cost"][j] / sum(amount for _, amount in inst["moves"][j]), j))
+    order = _figure_by_figure(inst["cost"], inst["moves"])
     rows = [(*inst["moves"][j][0], *inst["moves"][j][1], inst["cost"][j]) for j in order]
-    floor = _floors(rows, need, [c * x // (x + y) for _, x, _, y, c in rows])
+    floor = _floors(rows, need)
     budget = INF if node_budget is None else node_budget
     left, picked, found = list(need), [], []
     limit, shrink, nodes, cut, at_best = INF, True, 0, False, 0
@@ -87,7 +105,7 @@ def solve(inst, margin=0, node_budget=None, near_cap=100000):
         if top is None or spent < top[0]:
             top, ties = entry, 0
             if shrink:
-                limit, at_best = spent, nodes
+                limit, at_best, cut = spent, nodes, False
                 found.clear()
         top = min(top, entry)
         ties += spent == top[0]
@@ -142,7 +160,7 @@ def solve(inst, margin=0, node_budget=None, near_cap=100000):
     (cheapest, best), tied = top, ties
     if margin > 0 and sum(need):
         found.clear()
-        limit, shrink, top = cheapest + margin, False, None
+        limit, shrink, top, cut = cheapest + margin, False, None, False
         search(0, 0, sum(need))
         assert top == [cheapest, best] and ties == tied, "the two passes disagree on the cheapest sets"
     found.sort()
@@ -159,38 +177,53 @@ def check(inst, node_budget=None):
     Returns {"best", "cost", "ties"}, `best` being the first cheapest set in list order (None if no set is
     feasible). The measures are taken figure by figure: first all those on figure 0, then the others on figure 1,
     and so on. After each measure a table holds, for every reachable vector of amounts still missing, the least
-    cost that reaches it, how many sets do so at that cost, and one of them. A figure whose measures have all been
-    taken must be missing nothing. Raises Budget when more than `node_budget` table entries have been made.
+    cost that reaches it, how many sets do so at that cost, and one of them. An entry is dropped when its cost plus
+    the least the later measures must still cost is over a ceiling; for that least cost each figure is taken alone
+    and a measure charges its cost to its two figures in proportion to its two amounts. The ceiling starts at that
+    least cost for the whole instance and rises until the table comes out non-empty: every set within the ceiling
+    is then in it. Raises Budget when more than `node_budget` table entries have been made.
     """
     cost, moves, n = inst["cost"], inst["moves"], len(inst["cost"])
     need = tuple(max(0, r) for r in inst["need"])
     order = sorted(range(n), key=lambda j: (sorted(figure for figure, _ in moves[j]), j))
-    last = {figure: step for step, j in enumerate(order) for figure, _ in moves[j]}
+    # least[step][i][r]: the least that the measures from `step` on can charge figure i for an amount r
+    least = [None] * n + [[[0] + [INF] * r for r in need]]
+    for step in range(n - 1, -1, -1):
+        (a, x), (b, y) = moves[order[step]]
+        to_a = cost[order[step]] * x // (x + y)
+        least[step] = list(least[step + 1])
+        for i, amount, part in ((a, x, to_a), (b, y, cost[order[step]] - to_a)):
+            later = least[step + 1][i]
+            least[step][i] = [min(later[r], part + later[max(0, r - amount)]) for r in range(need[i] + 1)]
+    ceiling = sum(least[0][i][r] for i, r in enumerate(need))
     made = 0
-    table = {need: (0, 1, 0)}  # missing -> (cost, sets at that cost, one of them as bits, measure 0 the highest)
-    for step, j in enumerate(order):
-        (a, x), (b, y) = moves[j]
-        bit = 1 << (n - 1 - j)
-        after = dict(table)
-        for missing, (spent, ways, members) in table.items():
-            if not missing[a] and not missing[b]:
-                continue
-            new = list(missing)
-            new[a], new[b] = max(0, missing[a] - x), max(0, missing[b] - y)
-            new, entry = tuple(new), (spent + cost[j], ways, members | bit)
-            old = after.get(new)
-            if old is not None and old[0] == entry[0]:  # a tie: count both, keep the one first in list order
-                entry = (old[0], old[1] + ways, max(old[2], members | bit))
-            if old is None or entry[0] <= old[0]:
-                after[new] = entry
-        made += len(after)
-        if node_budget is not None and made > node_budget:
-            raise Budget(made)
-        closed = [figure for figure in (a, b) if last[figure] == step]
-        table = {missing: entry for missing, entry in after.items() if not any(missing[i] for i in closed)}
-    if any(need[i] for i in range(len(need)) if i not in last):
-        table = {}
-    if not table:
-        return {"best": None, "cost": None, "ties": 0}
-    (spent, ways, members), = table.values()
-    return {"best": [j for j in range(n) if members >> (n - 1 - j) & 1], "cost": spent, "ties": ways}
+    while ceiling < INF:
+        table = {need: (0, 1, 0)}  # missing -> (cost, sets at that cost, one of them as bits, measure 0 the highest)
+        for step, j in enumerate(order):
+            (a, x), (b, y) = moves[j]
+            bit, later = 1 << (n - 1 - j), least[step + 1]
+            after = {}
+            for missing, (spent, ways, members) in table.items():
+                for new, entry in ((missing, (spent, ways, members)), (None, (spent + cost[j], ways, members | bit))):
+                    if new is None:  # the measure is taken
+                        if not missing[a] and not missing[b]:
+                            continue
+                        new = list(missing)
+                        new[a], new[b] = max(0, missing[a] - x), max(0, missing[b] - y)
+                        new = tuple(new)
+                    if entry[0] + sum(later[i][r] for i, r in enumerate(new)) > ceiling:
+                        continue
+                    old = after.get(new)
+                    if old is not None and old[0] == entry[0]:  # a tie: count both, keep the first in list order
+                        entry = (old[0], old[1] + entry[1], max(old[2], entry[2]))
+                    if old is None or entry[0] <= old[0]:
+                        after[new] = entry
+            made += len(after)
+            if node_budget is not None and made > node_budget:
+                raise Budget(made)
+            table = after
+        if table:
+            (spent, ways, members), = table.values()
+            return {"best": [j for j in range(n) if members >> (n - 1 - j) & 1], "cost": spent, "ties": ways}
+        ceiling += max(1, ceiling // CLIMB)
+    return {"best": None, "cost": None, "ties": 0}

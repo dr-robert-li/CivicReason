@@ -1,8 +1,16 @@
-"""exact: the solver and the checker against plain enumeration of every subset, and a timing script."""
+"""exact: the solver and the checker against plain enumeration of every subset, and a timing script.
+
+`python tests/test_exact.py [instances per cell] [workers]` prints the tables of civicreason/dilemmas/exact_timings.md.
+"""
 import ast
 import itertools
+import multiprocessing
+import platform
 import random
+import statistics
 import sys
+import time
+import tracemalloc
 from pathlib import Path
 
 import pytest
@@ -143,13 +151,36 @@ def test_budget():
     assert exact.check(inst, node_budget=10 ** 9)["best"] == whole["best"]
 
 
-def test_solver_and_checker_agree_at_level_8_size():
+def test_solver_and_checker_agree_at_full_size():
     rng = random.Random(6)
-    for size in (5, 6, 9, 10):
-        inst = make(rng, 24, 4, size)
-        got, second = exact.solve(inst), exact.check(inst)
-        assert (got["best"], got["cost"], got["ties"]) == (second["best"], second["cost"], second["ties"])
-        assert exact.feasible(inst, got["best"]) and exact.total(inst, got["best"]) == got["cost"]
+    for n, m, size in [(24, 4, 5), (24, 4, 10), (36, 6, 9), (36, 6, 15), (48, 8, 13), (48, 8, 19)]:
+        inst = make(rng, n, m, size)
+        first, second = exact.solve(inst), exact.check(inst)
+        assert (first["best"], first["cost"], first["ties"]) == (second["best"], second["cost"], second["ties"])
+        assert exact.feasible(inst, first["best"]) and exact.total(inst, first["best"]) == first["cost"]
+        near = exact.solve(inst, first["cost"] // 100)["near"]
+        assert near[0] == [first["cost"], first["best"]] and near == sorted(near) and len(near) > 1
+        for spent, chosen in near:
+            assert spent == exact.total(inst, chosen) <= first["cost"] + first["cost"] // 100 and exact.feasible(inst, chosen)
+            assert not any(exact.feasible(inst, [k for k in chosen if k != j]) for j in chosen)
+
+
+def test_row_and_figure_order_change_nothing():
+    """The same instance with its rows shuffled and its figures renamed has the same near sets, row for row."""
+    rng = random.Random(7)
+    for n, m, size in [(24, 4, 9), (36, 6, 14), (36, 6, 9)]:
+        inst = make(rng, n, m, size)
+        whole = exact.solve(inst, 150)
+        for _ in range(3):
+            to_row, to_figure = rng.sample(range(n), n), rng.sample(range(m), m)  # new row k is old row to_row[k]
+            other = {"cost": [inst["cost"][j] for j in to_row], "need": [0] * m,
+                     "moves": [[[to_figure[f], amount] for f, amount in inst["moves"][j][::rng.choice([1, -1])]] for j in to_row]}
+            for f in range(m):
+                other["need"][to_figure[f]] = inst["need"][f]
+            got = exact.solve(other, 150)
+            assert sorted([spent, sorted(to_row[k] for k in chosen)] for spent, chosen in got["near"]) == whole["near"]
+            assert (got["cost"], got["ties"]) == (whole["cost"], whole["ties"]) and sorted(to_row[k] for k in got["best"]) == whole["best"]
+            assert sorted(to_row[k] for k in exact.check(other)["best"]) == whole["best"]
 
 
 def test_checker_shares_nothing_with_solver():
@@ -162,3 +193,51 @@ def test_checker_shares_nothing_with_solver():
     assert not calls("solve") & {"check"} and all("check" not in calls(h) for h in calls("solve"))
     names = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
     assert all(name.split(".")[0] in sys.stdlib_module_names for name in names)
+
+
+# ---- timings: not run by the tests ----
+
+CELLS = [(24, 4, "lead", 9, 10), (24, 4, "contrast", 5, 6), (36, 6, "lead", 13, 15), (36, 6, "contrast", 8, 10),
+         (48, 8, "lead", 17, 20), (48, 8, "contrast", 11, 14)]  # measures, figures, band, optimum sizes of the band
+
+
+def _time_one(job):
+    """One instance: the solver without and with a 2% margin, the checker timed, and the checker again for its memory."""
+    n, m, size, seed = job
+    inst = make(random.Random(seed), n, m, size)
+    first = exact.solve(inst)
+    listed = exact.solve(inst, first["cost"] // 50)
+    began = time.perf_counter()
+    second = exact.check(inst)
+    check_s = time.perf_counter() - began
+    tracemalloc.start()
+    exact.check(inst)
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    agree = (first["best"], first["cost"], first["ties"]) == (second["best"], second["cost"], second["ties"])
+    costs = [spent for spent, _ in listed["near"]]
+    return {"size": len(first["best"]), "agree": agree and listed["near"][0][1] == first["best"], "unique": first["ties"] == 1,
+            "find": first["nodes"]["find"], "prove": first["nodes"]["prove"], "list": listed["nodes"]["list"],
+            "prove_ms": 1000 * first["seconds"], "list_ms": 1000 * listed["seconds"], "check_ms": 1000 * check_s,
+            "check_mb": peak / 2 ** 20, "near": len(costs), "gap": costs[first["ties"]] - costs[0] if len(costs) > first["ties"] else None}
+
+
+def timings(count=30, workers=4, cells=CELLS):
+    """Print, per cell, medians and worst cases over `count` instances with reference sets from the band's sizes up to two more."""
+    print(f"{platform.machine()}, {platform.platform()}, Python {platform.python_version()}, {workers} worker processes, {count} instances per cell\n")
+    head = ["measures", "figures", "band", "optimum sizes (in band)", "unique", "nodes to find", "nodes to prove", "solve ms", "near sets within 2%",
+            "nodes to list", "solve with list ms", "check ms", "check MB"]
+    print("| " + " | ".join(head) + " |\n|" + "---|" * len(head))
+    both = lambda rows, key, digits=0: f"{statistics.median(r[key] for r in rows):,.{digits}f} / {max(r[key] for r in rows):,.{digits}f}"
+    with multiprocessing.Pool(workers, maxtasksperchild=1) as pool:
+        for n, m, band, low, high in cells:
+            rows = pool.map(_time_one, [(n, m, low + k % (high + 3 - low), 1000 * n + 100 * low + k) for k in range(count)], chunksize=1)
+            assert all(r["agree"] for r in rows), f"solve and check disagree at {n} measures, {band}"
+            sizes = [r["size"] for r in rows]
+            print(f"| {n} | {m} | {band} {low}-{high} | {min(sizes)}-{max(sizes)} ({sum(low <= k <= high for k in sizes)}/{count}) | "
+                  f"{sum(r['unique'] for r in rows)}/{count} | {both(rows, 'find')} | {both(rows, 'prove')} | {both(rows, 'prove_ms', 1)} | "
+                  f"{both(rows, 'near')} | {both(rows, 'list')} | {both(rows, 'list_ms', 1)} | {both(rows, 'check_ms', 1)} | {both(rows, 'check_mb', 1)} |", flush=True)
+
+
+if __name__ == "__main__":
+    timings(*map(int, sys.argv[1:3]))
