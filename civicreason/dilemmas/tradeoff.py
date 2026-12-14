@@ -25,8 +25,10 @@ LEVELS = {
     6: dict(n=14, k=8, settings=3, touch=6, links=16, floors=5, blocks=5, caps=5, unless=True),
     7: dict(n=16, k=8, settings=4, touch=7, links=24, floors=6, blocks=6, caps=6, unless=True),
 }
-# from level 8 only the first question is asked, at the size of level 7, and the second question is the search (engine.cover_question)
-LEVELS.update({level: LEVELS[7] for level in (8, 9, 10)})
+# from level 8 only the first question is asked, with more hard limits and joint effects at each level, and the second question is the search
+# (engine.cover_question)
+LEVELS.update({8: dict(LEVELS[7], floors=7, blocks=7, caps=7, links=28), 9: dict(LEVELS[7], n=18, touch=8, floors=8, blocks=8, caps=8, links=32),
+               10: dict(LEVELS[7], n=20, touch=9, floors=9, blocks=9, caps=9, links=36, settings=5)})
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Whatever package is adopted, the treasury of {polity} has side measures to offer, set out below; they touch no lever and no hard limit. Each "
         "adds to the positions of the parties it names, and a party signs only if it gains what it has said it needs.")
