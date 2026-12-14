@@ -28,10 +28,10 @@ LEVELS = {
     5: dict(n=6, top=3, parts=["sum", "weakest", "best", "threshold"], spill=5),
     6: dict(n=7, top=3, parts=["sum", "weakest", "best", "threshold"], spill=8, pair=4),
     7: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=12, pair=8),
-    # from level 8 only the second question is asked, and the other question is the search (engine.cover_question)
-    8: dict(n=6, top=3, parts=["sum", "weakest", "best", "threshold"], spill=5),
-    9: dict(n=7, top=3, parts=["sum", "weakest", "best", "threshold"], spill=8, pair=4),
-    10: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=10, pair=6),
+    # from level 8 only the second question is asked, at the size of level 7, and the other question is the search (engine.cover_question)
+    8: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=12, pair=8),
+    9: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=12, pair=8),
+    10: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=12, pair=8),
 }
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("A convenor wants every party to keep to its contribution and has the inducements below to offer, apart from everything above. Each adds to "
