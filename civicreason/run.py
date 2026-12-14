@@ -5,15 +5,17 @@
         --provider-only SLUG --no-fallbacks --deny-data-collection --reasoning-effort high --max-cost 5
     python -m civicreason.run ... --batch --batch-chunk 20   # asynchronous batch endpoint, see civicreason/batch.py
     python -m civicreason.run ... --tiers dilemmas --levels 4,5 --per-cell 1   # part of the benchmark, same item ids
+    python -m civicreason.run ... --max-tokens 32000   # a model whose own maximum is below the benchmark's output cap
     python -m civicreason.run --demo        # self-check against a fake local server
     python -m civicreason.run --sizes       # prompt size estimate per module and level
     python -m civicreason.run --samples DIR # one readable sample per module and level
 
 One request per question. Every request writes one JSON row to the result file and one trace record (prompt, full
 reply, reasoning text) to NAME.traces.jsonl.gz beside it, both flushed and fsynced. Resumable: request ids already
-in the result file are skipped, except ones that ended in `api_error`, which are tried again. Replies are read as
-a stream. The only headers sent are the content type and the key; the key is never printed or stored. A key found
-in a .env file is sent to openrouter.ai only; for any other endpoint, set the key in the environment.
+in the result file are skipped, except ones that ended in `api_error`, which are tried again. A request the endpoint
+accepted and then left unanswered past the timeout is the outcome `timeout`: scored 0 and not tried again. Replies
+are read as a stream. The only headers sent are the content type and the key; the key is never printed or stored.
+A key found in a .env file is sent to openrouter.ai only; for any other endpoint, set the key in the environment.
 Standard library only.
 """
 import argparse
@@ -134,8 +136,9 @@ def call(url, api_key=None, body=None, timeout=300):
         raise ApiError(e.code, text) from None
 
 
-def options(provider_only=None, no_fallbacks=False, deny_data_collection=False, reasoning_effort=None, extra=None):
-    """Request fields for the OpenRouter-style flags; `extra` is merged last and wins."""
+def options(provider_only=None, no_fallbacks=False, deny_data_collection=False, reasoning_effort=None, extra=None, max_tokens=None):
+    """Request fields for the OpenRouter-style flags and for an output cap other than the config's; `extra` is merged
+    last and wins."""
     provider = {}
     if provider_only:
         provider["only"] = list(provider_only)
@@ -146,6 +149,8 @@ def options(provider_only=None, no_fallbacks=False, deny_data_collection=False, 
     out = {"provider": provider} if provider else {}
     if reasoning_effort:
         out["reasoning"] = {"effort": reasoning_effort}
+    if max_tokens:
+        out["max_tokens"] = max_tokens
     return {**out, **(extra or {})}
 
 
@@ -217,7 +222,9 @@ def failure(e):
 
 def attempt(url, it, model, cfg, extra, rejected, timeout, api_key=None):
     """Send one item. When the endpoint rejects an OPTIONAL parameter by name (HTTP 400 or 422), the name is added to
-    `rejected` and the request is sent once more without it; later items leave it out from the start.
+    `rejected` and the request is sent once more without it; later items leave it out from the start. A request that
+    was accepted and then got no reply, or no next piece of one, within `timeout` is an empty reply with the cause
+    label `timeout`; failing to connect in that time is a failed request like any other.
     -> (body sent, reply or None, error text or None)."""
     while True:
         payload = request_body(it, model, cfg, extra, rejected)
@@ -230,7 +237,9 @@ def attempt(url, it, model, cfg, extra, rejected, timeout, api_key=None):
             if not named:
                 return (payload, *failure(e))
             rejected.extend(named)
-        except Exception as e:  # connection refused, timeout, malformed body
+        except TimeoutError as e:  # urllib wraps a failure to connect in URLError, so this is a wait for the reply itself
+            return payload, {"cause": "timeout"}, f"TimeoutError: {e}"[:300]
+        except Exception as e:  # connection refused, malformed body
             return payload, None, f"{type(e).__name__}: {e}"[:300]
 
 
@@ -274,10 +283,14 @@ def append(path, row):
 
 def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, seconds=None, batch=None):
     """Write one request's trace record, then its result row -> the row. `reply` None is a failed request (api_error).
-    The cause label says what the endpoint signalled (length, content_filter, moderation); it never changes a score."""
+    The cause label says what the endpoint signalled (length, content_filter, moderation) or that the request timed
+    out; truncation is decided by score.cut from the finish reason, the tokens used and the cap sent in `params`."""
     r = reply or {}
     content, reasoning, finish, usage = r.get("content") or "", r.get("reasoning") or "", r.get("finish_reason"), r.get("usage") or {}
-    final, outcome, s = score.classify(content, finish, it["score"], None if reply is not None else error or "no reply")
+    final, outcome, s = score.classify(content, finish, it["score"], None if reply is not None else error or "no reply",
+                                       usage.get("completion_tokens"), params.get("max_tokens"))
+    if r.get("cause") == "timeout":
+        outcome = "timeout"
     sub = None
     if outcome == "answered" and it.get("parts"):
         try:
@@ -336,7 +349,7 @@ def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=Non
         row = record(out, it, model, cfg, params, rejected, reply, error, round(time.time() - t0, 2))
         total += row["cost"] or 0
         sent += 1
-        errors = errors + 1 if row["outcome"] == "api_error" else 0
+        errors = errors + 1 if row["outcome"] in ("api_error", "timeout") else 0
         if errors >= cfg["max_consecutive_errors"]:
             print(f"stopping: {errors} requests in a row failed ({error}); run again to resume", file=sys.stderr)
             break
@@ -457,6 +470,7 @@ def main(argv=None):
     ap.add_argument("--no-fallbacks", action="store_true", help="never route to another provider (provider.allow_fallbacks false)")
     ap.add_argument("--deny-data-collection", action="store_true", help="only providers that do not keep or train on prompts (provider.data_collection deny)")
     ap.add_argument("--reasoning-effort", help="reasoning effort to request, for example low, medium or high (reasoning.effort)")
+    ap.add_argument("--max-tokens", type=int, metavar="N", help=f"output cap to send instead of the benchmark's {CONFIG['max_tokens']}, for a model whose own maximum is lower; recorded with every row, and the summary flags it")
     ap.add_argument("--max-cost", type=float, metavar="USD", help="stop, resumably, once the cost the endpoint reports for this file reaches this")
     ap.add_argument("--batch", action="store_true", help="use the asynchronous batch endpoint ({base}/batches) instead of one request at a time")
     ap.add_argument("--batch-chunk", type=int, default=20, metavar="N", help="items per batch; the cost cap is checked between batches (default 20)")
@@ -486,7 +500,7 @@ def main(argv=None):
     if not its:
         ap.error("--tiers, --modules, --levels and --per-cell leave no items to run")
     extra = options(args.provider_only.split(",") if args.provider_only else None, args.no_fallbacks, args.deny_data_collection,
-                    args.reasoning_effort, json.loads(args.extra) if args.extra else None)
+                    args.reasoning_effort, json.loads(args.extra) if args.extra else None, args.max_tokens)
     key = api_key(args.key_env, url=args.url)
     if args.batch:
         from civicreason import batch

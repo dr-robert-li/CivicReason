@@ -57,7 +57,9 @@ def test_outcomes():
     assert score.classify("FINAL: 3\nno, wait\n**FINAL:** `4`", "stop", is4)[1:] == ("answered", 1.0)  # the last FINAL line counts
     assert score.classify("FINAL: 5", "stop", is4)[1:] == ("answered", 0.0)
     assert score.classify("FINAL: 4", "stop", lambda a: 0.5)[1:] == ("answered", 0.5)
-    assert score.classify("FINAL: 4", "length", is4)[1:] == ("answered", 1.0)  # cut for length after the answer: still an answer
+    assert score.classify("FINAL: 4", "length", is4) == ("4", "truncated", 0.0)  # cut for length: truncated whatever it holds
+    assert score.classify("FINAL: 4", "stop", is4, used=30400, cap=32000)[1:] == ("truncated", 0.0)  # at 95% of the cap, flag or no flag
+    assert score.classify("FINAL: 4", "stop", is4, used=30399, cap=32000)[1:] == ("answered", 1.0)
     assert score.classify("FINAL: 4", "content_filter", is4)[1:] == ("answered", 1.0)  # a finish reason is a label, never a score
     assert score.classify("four", "stop", is4)[1:] == ("no_answer", 0.0)
     assert score.classify("four", "content_filter", is4)[1:] == ("no_answer", 0.0)
@@ -167,7 +169,7 @@ def test_score_tree_rolls_up_to_the_headline():
     # the answered-only score is the same roll-up over the answered items alone, and missing answers only ever lower the headline
     answered = {i: r for i, r in rows.items() if r["outcome"] == "answered"}
     assert s["answered_only"] == score.summarize(answered)["headline"] > s["headline"] and 0 < s["no_answer_rate"] < 1
-    assert s["outcomes"] == {"answered": len(answered), "no_answer": len(rows) - len(answered), "truncated": 0, "api_error": 0}
+    assert s["outcomes"] == {"answered": len(answered), "no_answer": len(rows) - len(answered), "truncated": 0, "timeout": 0, "api_error": 0}
     text = score.render(*score.rank({"m": rows}))
     assert "no-answer rate" in text and "answered-only" in text
     # a failed request is not scored: the item is left out until it has been run again
