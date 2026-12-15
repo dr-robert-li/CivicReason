@@ -1,10 +1,11 @@
 # CivicReason specification
 
 Version 0.3, draft. No result is published under a draft: a run made under one serves calibration and is not
-comparable with a run under another version. The specification becomes 1.0 when it is frozen and tagged; after
-that, any change is a numbered amendment that says what was known when it was made. What changed from one draft
-to the next is listed in `CHANGELOG.md` at the root of the repository; this document describes the benchmark as
-it is.
+comparable with a run under another version. A draft may be tagged as a pre-release (`v0.3.0` is this one), so
+that a run can name the code it used; a pre-release fixes nothing that is listed below as open. The
+specification becomes 1.0 when it is frozen and tagged; after that, any change is a numbered amendment that
+says what was known when it was made. What changed from one draft to the next is listed in `CHANGELOG.md` at
+the root of the repository; this document describes the benchmark as it is.
 
 ## Status of each part
 

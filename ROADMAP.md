@@ -3,6 +3,27 @@
 Work that is planned but not started. What has changed so far is in [CHANGELOG.md](CHANGELOG.md); what the
 benchmark is now is in [civicreason/SPEC.md](civicreason/SPEC.md).
 
+## The freeze at 1.0
+
+Aim: fix the specification and tag it 1.0, the first version under which results are published and compared.
+Until then drafts are tagged as pre-releases (`v0.3.0` is the first) and may still change.
+
+Status: not started. Calibration, which comes before it, is under way.
+
+What the freeze has to settle, which is the list the specification keeps open:
+
+- The levels: the level tables of every module and question type, the sizes and bands of the search question
+  of Dilemmas levels 8 to 10, and numbers for the aim of shape (scores fall from level to level; level 10
+  leaves room above the strongest reference model). No level is calibrated yet, and no model has run on the
+  whole benchmark as it now stands.
+- The weight of each tier in the headline.
+- The number of scenarios per module and level and the scored seed set. The seeds in `config.json` are
+  placeholders.
+- The value of the output cap, now 64,000 tokens.
+- Rows and wording of the archetype table. The usual direction of each lever for each role has had one reader.
+
+After the freeze a change is a numbered amendment.
+
 ## A demonstration on frontier models
 
 Aim: run the benchmark on a small set of current models, proprietary and open-weight, and show the result in

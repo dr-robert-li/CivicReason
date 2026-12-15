@@ -2,14 +2,21 @@
 
 [![Code licence: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-blue.svg)](LICENSE)
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
-[![Status: in development](https://img.shields.io/badge/status-in%20development-orange.svg)](#civicreason)
-[![Release: none yet](https://img.shields.io/badge/release-none%20yet-inactive.svg)](https://github.com/dr-robert-li/CivicReason/releases)
+[![Status: pre-release](https://img.shields.io/badge/status-pre--release-orange.svg)](#civicreason)
+[![Release](https://img.shields.io/github/v/release/dr-robert-li/CivicReason?include_prereleases&label=release)](https://github.com/dr-robert-li/CivicReason/releases)
 [![API: OpenAI-compatible](https://img.shields.io/badge/API-OpenAI--compatible-informational.svg)](#run-it)
 
-**Status: in development (specification draft 0.3). Difficulty levels are still being calibrated, no version has been released and no scores are published. Results from this draft are not comparable with later versions.**
+**Status: pre-release `v0.3.0` (specification draft 0.3). The benchmark runs from end to end, but its difficulty levels are still being calibrated, the specification is not frozen and no scores are published. Results from this draft are not comparable with later versions.**
 
-What changed from one draft to the next, and why, is in [CHANGELOG.md](CHANGELOG.md). What is planned and not yet started is in
-[ROADMAP.md](ROADMAP.md).
+A pre-release is a tagged draft: it is there so that a run can name the code it used, and it fixes nothing the
+specification lists as open. The first release proper is 1.0, the frozen specification. To get this one:
+
+```
+git clone --branch v0.3.0 https://github.com/dr-robert-li/CivicReason
+```
+
+What changed from one draft to the next, and why, is in [CHANGELOG.md](CHANGELOG.md). What is planned and not yet
+started, the freeze at 1.0 among it, is in [ROADMAP.md](ROADMAP.md).
 
 A benchmark of civic reasoning for language models. It has two tiers.
 

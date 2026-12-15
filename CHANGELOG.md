@@ -129,6 +129,10 @@ Documents
   above the strongest reference model), with numbers to be set at the freeze, and no target for the headline.
 - The value of the output cap is listed as open until calibration ends, with the test that would raise it. One
   cap for every model and every level stays fixed.
+- Draft 0.3 is tagged `v0.3.0` and published as a pre-release (2026-12-15), the first tag of this repository.
+  Why: so that a run can name the code it used. It fixes nothing the specification lists as open, and the rule
+  that no result is published under a draft stands. The roadmap gains the list of what the freeze at 1.0 has to
+  settle.
 
 ## 0.2 (draft), 2026-12-13
 
