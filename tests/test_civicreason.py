@@ -613,7 +613,7 @@ def test_baselines(capsys):
 
 
 def test_prompt_sizes(capsys):
-    """Every prompt leaves room for the 64,000-token reply cap in a 96K window; the table is printed with -s."""
+    """Every prompt leaves room for the 64,000-token reply cap in the 128,000-token window the benchmark asks for; the table is printed with -s."""
     table = run.sizes()
     with capsys.disabled():
         print("\nestimated prompt tokens (characters / 3.5), largest of the config seeds")

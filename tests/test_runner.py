@@ -267,6 +267,7 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     s = score.summarize(rows, resamples=50)
     assert s["items"] == 20 and s["outcomes"] == {"answered": 15, "no_answer": 1, "truncated": 3, "timeout": 1, "api_error": 0}
     assert s["headline"] == round((80 + 80 + 50 + 100) / 4, 2), "a truncated reply scores 0 and stays in the denominator"
+    assert s["cut_below_cap"] == 1 and score.cut_short(rows["stub/2/4/q0"]) and not score.cut_short(rows["stub/1/8/q0"]), "stopped for length at 5,000 of 32,000: not by the cap"
     assert s["max_tokens"] == {"32000": 15, "64000": 4, "not set": 1} and s["reasoning"] == {"not set": 1, '{"effort": "high"}': 1, '{"effort": "medium"}': 18}
     table = {r["row"]: r for r in s["levels"]}
     assert list(table) == ["all", "foundations", "foundations/1", "foundations/2", "foundations/3", "foundations/4"]
@@ -286,6 +287,7 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     assert score.wilson(0, 18) == [0.0, 17.59] and score.wilson(18, 18) == [82.41, 100.0], "an interval with width where the bootstrap of a cell of all zeros has none"
     text = score.render(*score.rank({"old": rows}, resamples=50))
     assert "output cap MIXED" in text and "BELOW the benchmark cap of 64000" in text and "reasoning MIXED" in text
+    assert "WARNING: 1 replies stopped for length BEFORE the output cap" in text
     line = {ln.split()[0]: ln for ln in text.splitlines() if ln.startswith("  foundations/")}
     assert line["foundations/1"].split()[-3:] == ["60.0", "80.0", "n/a"] and "CENSORED" not in line["foundations/1"] and " w " in line["foundations/1"]
     assert line["foundations/2"].endswith("CENSORED") and line["foundations/3"].split()[-4:] == ["25.0", "25.0", "50.0", "CENSORED"]

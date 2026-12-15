@@ -129,7 +129,7 @@ Item count per model with the present seeds (two scenarios per module and level 
 Prompt sizes (`python -m civicreason.run --sizes`, which counts 3.5 characters to a token). The largest prompt
 is about 18,400 estimated tokens (`aggregation` at level 8). The largest in the Dilemmas tier is about 8,300
 (`principles` at level 10). The tests hold every prompt under 30,000. A level that needs more than a
-96,000-token window (the output cap plus its prompt) would be an extended tier, reported outside the headline;
+128,000-token window (the output cap plus its prompt) would be an extended tier, reported outside the headline;
 none exists.
 
 ### Foundations tier
@@ -519,10 +519,14 @@ greedy (both `impossible` level 1).
   answer is fully correct. The last such line is recorded. A missing or unreadable confidence is recorded as
   null and never changes the item score.
 - Output cap: `max_tokens` 64,000, covering thinking and answer together, the same for every model and every
-  level. The served context window must be at least 96,000 tokens: the cap plus the longest prompt (the tests
-  hold every prompt under 30,000 estimated tokens). A model whose own maximum output is lower is run at that
-  maximum with `--max-tokens N`. The cap sent is stored with every row (`params.max_tokens`); the summary names
-  the cap or caps of a file and flags a file run below the benchmark cap.
+  level. The served context window must be at least 128,000 tokens: the cap and room for any prompt, with a
+  margin (the tests hold every prompt under 30,000 estimated tokens, and a tokenizer may count more). A model
+  whose own maximum output is lower is run at that maximum with `--max-tokens N`. The cap sent is stored with
+  every row (`params.max_tokens`); the summary names the cap or caps of a file and flags a file run below the
+  benchmark cap. The runner cannot see the window a server was started with. What it can see is a reply that
+  stopped for length before it reached the cap it was sent: the window or the model's own limit stopped it.
+  Such a reply is truncated like any other; the runner warns when it happens and the summary counts these
+  replies (`cut_below_cap`) and flags a file that has any.
 - Why one cap. The cap is the same at every level and for every model, so that a step between levels, or a
   difference between two models, is never also a difference in budget. It is set high because a cap that binds
   makes a level measure the cap as much as the model. With one generous cap and the tokens of every reply on
@@ -694,7 +698,7 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - One summary JSON (`python -m civicreason.score ... --out`): per model the headline and interval, no-answer rate,
   answered-only score, tier weights, sensitivity table, the score tree, the table by level, the theme table,
   outcome and cause counts, the output caps and reasoning settings sent (`max_tokens` and `reasoning`: each value
-  with its number of requests), truncation rate, tokens per request, cost, calibration, spec version, served
+  with its number of requests), truncation rate, the number of replies cut before the cap (`cut_below_cap`), tokens per request, cost, calibration, spec version, served
   model and provider; and the rank table. A row of the table by level (`levels`) has `row` (`all`, a tier,
   `<tier>/<level>`, or `dilemmas/<level>/own` and `dilemmas/<level>/search`), `responses`, `items`, `score`,
   `ci`, `interval` (`wilson` or `bootstrap`), `completed_only`, `truncation_rate`, `censored`,

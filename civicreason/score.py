@@ -85,6 +85,13 @@ def cut(finish_reason, used=None, cap=None):
     return finish_reason == "length" or bool(used and cap and used >= TRUNCATED_AT * cap)
 
 
+def cut_short(r):
+    """A stored row whose reply stopped for length before the truncation line of the cap it was sent: the cap did not
+    stop it, so the served context window or the model's own output limit did."""
+    used, c = tokens(r), cap(r)
+    return r.get("finish_reason") == "length" and bool(used and c and used < TRUNCATED_AT * c)
+
+
 def classify(content, finish_reason, score_fn, error=None, used=None, cap=None):
     """-> (text of the last FINAL line or None, outcome, score in [0, 1]).
 
@@ -405,6 +412,7 @@ def summarize(rows, resamples=None, seed=None, weights=None):
         "outcomes": {o: sum(r["outcome"] == o for r in rs) for o in OUTCOMES}, "causes": count("cause"),
         "reasoning_available": count("reasoning_available"),
         "truncation_rate": round(sum(r["outcome"] == "truncated" for r in rs) / len(rs), 4) if rs else None,
+        "cut_below_cap": sum(cut_short(r) for r in rs),
         "tokens_per_request": {"prompt": mean("prompt_tokens"), "completion": mean("completion_tokens")},
         "cost_usd": round(sum(r.get("cost") or 0 for r in rs), 6),
         "seconds_total": round(sum(r.get("seconds") or 0 for r in rs), 1),
@@ -453,6 +461,9 @@ def render(table, sums):
         caps, one = s["max_tokens"], lambda d: ", ".join(d) if len(d) < 2 else f"MIXED {d}"
         low = any(c.isdigit() and int(c) < CONFIG["max_tokens"] for c in caps)
         out.append(f"  settings: output cap {one(caps)}{' (BELOW the benchmark cap of ' + str(CONFIG['max_tokens']) + ': scores are within the cap shown)' if low else ''}; reasoning {one(s['reasoning'])}")
+        if s["cut_below_cap"]:
+            out.append(f"  WARNING: {s['cut_below_cap']} replies stopped for length BEFORE the output cap: the served context window, or the model's own "
+                       f"output limit, is smaller than the cap plus the prompt. They are scored as truncated; serve a larger window or run with --max-tokens.")
         out.append(f"  {'score':>25} {'95% interval':<16} {'no answer':>9} {'answered only':>13} | by level")
         for t, tier in (s["tree"] or {"children": {}})["children"].items():
             out.append(f"  {t:<18} {tier['score']:>6.2f} {str(tier['ci']):<16} {tier['no_answer_rate']:>9} {str(tier['answered_only']):>13} | weight {s['tier_weights'][t]}")

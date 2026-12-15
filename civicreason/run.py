@@ -291,6 +291,9 @@ def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, sec
                                        usage.get("completion_tokens"), params.get("max_tokens"))
     if r.get("cause") == "timeout":
         outcome = "timeout"
+    if score.cut_short({"finish_reason": finish, "usage": usage, "params": params}):
+        print(f"warning: {it['id']} stopped for length at {usage.get('completion_tokens')} tokens, before the output cap of {params.get('max_tokens')}: "
+              f"the served context window (or the model's own output limit) is smaller than the cap plus the prompt", file=sys.stderr)
     sub = None
     if outcome == "answered" and it.get("parts"):
         try:

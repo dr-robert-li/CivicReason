@@ -64,6 +64,13 @@ The search question of Dilemmas levels 8 to 10
   92, 46 and 31 of 100 against 81, 46 and 18 for the question alone, which thirteen scenarios a level cannot
   tell apart. Nineteen wrong answers were tested against the scenario: the key holds in each, eighteen are
   sets that serve every party at up to 2.6 percent more than the cheapest, one serves not every party.
+- A reply that stops for length before it reaches the cap it was sent is now reported: the runner warns, and the
+  summary counts such replies (`cut_below_cap`) and flags the file. The cap was raised to 64,000 with the rule
+  that the served window be at least 96,000 tokens, and nothing showed when a server was started with less: a
+  local run of this draft was first started at a 65,536 window, where twelve prompts of levels 1 to 5 leave
+  less room than the cap. Scores do not change; such a reply was and is truncated.
+- The served window asked for is 128,000 tokens, up from 96,000: the cap and any prompt with a margin, and a
+  size that servers and hosted models commonly offer.
 - The cap stays at 64,000. Six of the second model's cut-off items were sent again with a cap of 128,000: all
   six stopped at 65,536 tokens of reasoning without an answer, which is that model's own limit, so a higher cap
   would not have let it finish.

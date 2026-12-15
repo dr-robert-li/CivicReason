@@ -118,9 +118,11 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
 
 - Chat completion only. The model gets no tools, no code execution and no retrieval. Results obtained with tools
   are not comparable with other results and must be labelled.
-- The server's context window should be at least 96,000 tokens: the reply (thinking and answer together) may
+- The server's context window should be at least 128,000 tokens: the reply (thinking and answer together) may
   use up to 64,000, the same for every model and every level. If a model cannot give that much, run it at its
-  own maximum with `--max-tokens N`; the summary then says it was run below the benchmark cap.
+  own maximum with `--max-tokens N`; the summary then says it was run below the benchmark cap. The runner cannot
+  check the window. If a reply stops for length before it reaches the cap, the window was too small: the runner
+  warns, and the summary counts and flags such replies.
 - If the endpoint needs a key, put it in the environment variable `OPENROUTER_API_KEY` or `CIVICREASON_API_KEY`
   (or name another with `--key-env`). A key in the environment is sent to the `--url` you give and nowhere else.
 - For OpenRouter you can keep the key in a `.env` file in the directory you run from instead (see
