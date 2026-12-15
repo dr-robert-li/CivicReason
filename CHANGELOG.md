@@ -133,6 +133,9 @@ Documents
   Why: so that a run can name the code it used. It fixes nothing the specification lists as open, and the rule
   that no result is published under a draft stands. The roadmap gains the list of what the freeze at 1.0 has to
   settle.
+- The README is cut to what a reader needs first (what the benchmark is, its status, how to start, where to
+  read on). Its detail moved, unchanged, to `docs/`: running, scoring and reading the output, the Dilemmas tier,
+  changing the benchmark.
 
 ## 0.2 (draft), 2026-12-13
 

@@ -1,0 +1,88 @@
+# Scoring and reading the output
+
+Part of the [CivicReason](../README.md) documentation. The full rules are in [SPEC.md](../civicreason/SPEC.md).
+
+## Score it
+
+```
+python -m civicreason.score results/*.jsonl --out results/summary.json
+```
+
+This prints a rank table and, per model, the headline, both tiers, each module and question type by level, and
+the Dilemmas score by theme. Every score has its no-answer rate and its answered-only score beside it. The
+summary file holds the whole score tree: headline, tier, module or question type, level, scenario, item.
+
+Under that comes a table by level: one row for the whole file, one per tier, one per tier and level. It shows
+how many replies ran out of tokens, how many were complete but gave no usable answer, how many tokens the
+replies used, and what the score would be within 16,000, 32,000 and 64,000 output tokens. The line above the
+tables names the output cap and the reasoning setting the file was run with, and says so when they are mixed
+or the cap is below the benchmark's.
+
+How much each tier counts in the headline is not decided yet. By default every module and question type counts
+the same, which gives Foundations 8/21 and Dilemmas 13/21. `--tier-weights dilemmas=0.7,foundations=0.3` sets
+other weights, and the output always shows the headline under several weights.
+
+To see what is behind a score:
+
+```
+python -m civicreason.trace results/summary.json results/my-model.jsonl --node foundations/aggregation/3
+python -m civicreason.trace results/summary.json results/my-model.jsonl --node dilemmas/knot/5
+python -m civicreason.trace results/summary.json results/my-model.jsonl --item aggregation/3/101/q0
+```
+
+The first two list every request under a node of the tree with its outcome and score (`--node /` is the
+headline). The third prints one item: its prompt, the reply, the reasoning, the expected answer and the score.
+
+```
+python -m civicreason.score --baselines
+```
+
+This prints what answering without reasoning scores on every Dilemmas question type and level: doing nothing,
+answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
+model's Dilemmas scores against these. Over 10 seeds per cell they average about 1 out of 100 each (1.0, 1.2
+and 1.1). The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
+on every question, and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
+are generated so that it stops short of a full answer. On the search question doing nothing and the
+step-by-step baseline score 0 in every scenario.
+
+## Read the output
+
+- Headline: 0 to 100, a weighted average of the two tier scores (see above for the weights). A tier score is the
+  plain average of its module (or question type) scores, and a module score is the average of its levels.
+- Theme scores: the Dilemmas items grouped by theme instead of by question type. They are a second view of the
+  same items and are not added to the headline.
+- The bracket after each score is a 95% interval. It says how much the score would move with a different draw
+  of scenarios.
+- "NOT SEPARABLE from next" means the difference between two neighbouring models could be chance on this set of
+  items. Treat them as tied.
+- Outcomes per request: `answered` (a complete reply with a `FINAL:` line that parses), `no_answer` (a complete
+  reply without one), `truncated` (ran out of tokens: the endpoint said so, or the reply used 95% or more of the
+  output cap; it scores zero whatever it holds), `timeout` (no reply within the timeout), `api_error` (the
+  request failed; it is sent again on the next run and is not scored). The scorer applies the truncation rule
+  itself from what is stored with each row, so every result file is scored by the same rule, whatever cap it
+  was run under. An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
+  there is no refusal detection. Where the endpoint itself gives a signal (cut for length, content filter,
+  moderation error), it is kept as a label on the row and never changes a score.
+- No-answer rate and answered-only score: how many items had no answer, and the score over the answered items
+  alone. A large gap between the headline and the answered-only score means missing answers, not wrong ones.
+- Table by level, `dilemmas/8/own` and `dilemmas/8/search` (and the same under levels 9 and 10): from level 8 a
+  Dilemmas scenario asks its type's own question and the search question. The level's score is the mean over
+  both; these two rows show each alone. They appear for result files of version 0.3 or later.
+- Table by level, `completed`: the score over the replies that were neither truncated nor timed out. It stands
+  beside the score and does not replace it: a model that runs out of tokens has not answered.
+- Table by level, `<=16000`, `<=32000`, `<=64000`: the score if the output cap had been that many tokens,
+  worked out from the tokens each reply used. `n/a` means it cannot be known: some reply was cut at a lower cap,
+  and nobody can say what it would have done with more. A file run under a lower cap gives the score within
+  that cap.
+- `CENSORED` after a row: more than 10% of its replies were truncated. Read its score as a lower bound.
+- A `w` after an interval in the table by level: a Wilson interval, used where every item is simply right or
+  wrong. It has width even when a model gets all of a level right or all of it wrong.
+- At level 1 of `aggregation`, `social_choice`, `statute`, `procedure` and `evenhanded` an item scores only when
+  every part of the answer is right. A blind guess scores at most 5 percent there; the tests check it.
+- Calibration error: each reply also states how confident the model is. The calibration error says how far that
+  confidence is from how often the model was right (0 is perfect). It is reported beside the score and is not
+  part of it.
+- There is no pass mark. The benchmark ranks; where to draw a line is for whoever uses it.
+
+Samples of every module and question type at every level, with the computed answers, are in
+[civicreason/samples/](../civicreason/samples/).
