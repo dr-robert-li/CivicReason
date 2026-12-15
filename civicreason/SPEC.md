@@ -714,16 +714,21 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   generated items with computed answers, seeded names and wording, difficulty from structure, fresh seeds for
   anyone, and reference models run on the same items.
 - No level is calibrated. Reference models have run in pilots only, on one scenario per module and level or on
-  the search question alone. Whether level 1 is easy enough for 2024-era models and whether the top levels
-  leave the room they are built for is not settled.
+  one of the two questions of levels 8 to 10 alone. No model has run on the whole benchmark as it now stands.
+  Whether level 1 is easy enough for 2024-era models and whether the top levels leave the room they are built
+  for is not settled.
 - The search question has run on two reference models only, in a pilot that asked it alone, outside a scenario
   and without the question of the type before it. The band of each level is that pilot's choice. On the stronger
   of the two the score falls at each level and sits inside the targets at levels 8 and 9 and just under the
   target at level 10. The other answers every item it finishes at levels 8 and 9 and reaches its own output
   limit, which is close to the cap, on most items of level 9 and nearly all of level 10: for such a model the
   upper levels measure how much reasoning fits under the cap. The sizes and the bands stay open until the freeze.
-- The question of the type at Dilemmas levels 8 to 10 grows by rows that are sized from the generator's side
-  only. No model has run on those rows, so how much harder each step is for a model is not known.
+- The question of the type at Dilemmas levels 8 to 10 grows by rows that are sized from the generator's side.
+  One reference model has run on those rows, on five scenarios per question type and level, without the search
+  question after it. For that model the question of the type is as hard at levels 8 and 9 as at level 7 and
+  harder at level 10, and no reply is cut. So for a model of that strength the fall in the score from level 7
+  to level 9 comes from the search question alone. Five scenarios do not show which question types carry the
+  fall at level 10. The rows stay open until the freeze.
 - The search question is one item for all thirteen question types. The words that lead into it differ; the
   problem does not. A score on it says nothing about a question type, and nothing about civic material beyond
   the requirement that every party be served.

@@ -71,7 +71,12 @@ The question of the type at Dilemmas levels 8 to 10
   and `tradeoff` and `knot` asked a red-line question of their own in its place, which is removed.
 - Then made to grow at each of levels 8, 9 and 10, so that a step in level is a step in both questions. A test
   holds the ladder: from 7 to 8, 8 to 9 and 9 to 10 no size goes down and at least one goes up. The steps are
-  sized from the generator's side; no model has run on them.
+  sized from the generator's side.
+- Pilot of those rows on one reference model, five fresh scenarios per question type at each of levels 7 to 10,
+  the question of the type alone: 87, 86, 87 and 77 of 100 at levels 7, 8, 9 and 10 (intervals of about 7 either
+  side), nothing cut. The steps to 8 and 9 do not make it harder for that model; the step to 10 does. The rows
+  are left as they are: every level keeps room above the model, the search question carries the fall from 8 to
+  10, and larger rows would run into the generator's time. They stay open until the freeze.
 - `stability`: the answer key at levels 8 to 10 is mixed. The settlement holds in about a third of scenarios, as
   at level 7. Under the earlier draw it never held, so the verdict could be given without reading.
 - `overtime`: the shape "fixes that fail" is not drawn at levels 8 to 10, because its course can be written down
