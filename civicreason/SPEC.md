@@ -722,7 +722,10 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   of the two the score falls at each level and sits inside the targets at levels 8 and 9 and just under the
   target at level 10. The other answers every item it finishes at levels 8 and 9 and reaches its own output
   limit, which is close to the cap, on most items of level 9 and nearly all of level 10: for such a model the
-  upper levels measure how much reasoning fits under the cap. The sizes and the bands stay open until the freeze.
+  upper levels measure how much reasoning fits under the cap. Inside its scenario the search question has run
+  on the stronger model only, on one scenario per question type and level: every reply was answered in the
+  asked form, none was cut, and the scores agree with the pilot as far as thirteen scenarios a level can show.
+  The sizes and the bands stay open until the freeze.
 - The question of the type at Dilemmas levels 8 to 10 grows by rows that are sized from the generator's side.
   One reference model has run on those rows, on five scenarios per question type and level, without the search
   question after it. For that model the question of the type is as hard at levels 8 and 9 as at level 7 and

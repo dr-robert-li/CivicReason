@@ -59,6 +59,11 @@ The search question of Dilemmas levels 8 to 10
   fixed by the seed (after 2,000 draws from level 8, after 20,000 below, where a seed used to fail outright).
   Found on fresh seeds: `tradeoff` at level 10 could not be generated from one archetype at all, and `knot` at
   level 10 took minutes from the same one. No scenario of the config seeds or the samples changes.
+- Pilot of the search question inside its scenario, as the benchmark sends it: one scenario per question type
+  at each of levels 8 to 10 on the stronger model. Every reply was answered in the asked form and none was cut;
+  92, 46 and 31 of 100 against 81, 46 and 18 for the question alone, which thirteen scenarios a level cannot
+  tell apart. Nineteen wrong answers were tested against the scenario: the key holds in each, eighteen are
+  sets that serve every party at up to 2.6 percent more than the cheapest, one serves not every party.
 - The cap stays at 64,000. Six of the second model's cut-off items were sent again with a cap of 128,000: all
   six stopped at 65,536 tokens of reasoning without an answer, which is that model's own limit, so a higher cap
   would not have let it finish.
