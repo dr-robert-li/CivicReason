@@ -60,9 +60,10 @@ What `--concurrency` gains depends on the model, the server and the machine, so 
 measurement, as a guide to what to expect:
 
 - Setup: llama.cpp's server (build b13186, CUDA) on one machine with 128 GB of memory shared by the CPU and the
-  GPU (NVIDIA GB10). A model of 30 billion parameters as a 4-bit GGUF file of 17 GB, all layers on the GPU, with
-  128,000 tokens of window for every slot. The requests are the benchmark's own, from levels 1 to 5, at the
-  benchmark's temperature.
+  GPU (NVIDIA GB10). The model is Muse-Glimmer-30B (`meta-models/Muse-Glimmer-30B`), 30 billion parameters, as
+  the `Q4_K_M` file of `bartowski/Muse-Glimmer-30B-GGUF`, 17 GB, with all layers on the GPU and 128,000 tokens
+  of window for every slot. The requests are the benchmark's own, from levels 1 to 5, at the benchmark's
+  temperature.
 - Method: the server was started with `-np N -c N x 128000` and every slot was kept busy for six minutes. The
   tokens are the server's own count of what it generated. The figure for one slot comes from 28 minutes of an
   ordinary run on the same server.
