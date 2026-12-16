@@ -119,6 +119,24 @@ Protocol and scoring
   percent truncation.
 - The table by level has rows `own` and `search` under each of Dilemmas levels 8 to 10. Files of versions
   before 0.3 are not split, because they asked other questions at those levels.
+- `--concurrency N` on the runner (default 1) keeps N requests in flight at once on the direct path. With 1 the
+  runner behaves as before: one request at a time, in item order. Above 1 the rows are written in the order the
+  replies finish, every row carries `concurrency`, and its `seconds` includes any wait at the endpoint. Resuming,
+  the retry of failed requests, the stop after three failures or time-outs in a row (counted in the order the
+  replies finish), `--max-cost` and HTTP 402 hold as they did; requests in flight when a run stops are let
+  finish and are recorded, so up to N-1 rows can follow the stop and the cost can pass the cap by what they
+  cost. The endpoint must serve N requests together, each with the full window of 128,000 tokens (llama.cpp's
+  server: `-c` of N times 128,000 with `-np N`); one that queues them makes them wait against `--timeout`. Not
+  with `--batch`, which has `--batch-parallel`. Scores are computed the same way; on a local server replies
+  generated together are not guaranteed to match, token for token, those of a one-at-a-time run with the same
+  seed.
+  Why: a local server can generate for several requests at close to the cost of one, and a slow local model
+  otherwise takes days over the benchmark one request at a time. Pilot, one local model on one machine, six
+  minutes on the same items: 11 tokens a second for one request, 43 a second in total for four at once.
+- `-v` / `--version` on `civicreason.run`, `civicreason.score` and `civicreason.trace` prints the package version
+  and the specification draft (`civicreason 0.3.2 (specification draft 0.3)`); the package has a `__version__`,
+  and a test holds it to the draft's number. `-h` on each command prints the usage examples with the options.
+  Why: so that a run can name the code it used, and the options can be read without the documents.
 
 Documents
 

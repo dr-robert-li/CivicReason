@@ -547,6 +547,17 @@ greedy (both `impossible` level 1).
 - Each item is asked once. An item is never reworded and never asked again to get an answer; only failed
   requests (`api_error`: the request did not go through) are sent again. A truncated reply, a reply without an
   answer and a time-out are the model's result on the item as served, and are not.
+- Requests in flight: one at a time, in item order, unless `--concurrency N` asks for N at once. A run stops
+  after three failed or timed-out requests in a row, and the same command carries on from the result file. With
+  N above 1 the endpoint must serve N requests at the same time, each with the full context window; a server
+  that divides one window among its slots (llama.cpp's server with `-np N`) must be given N times 128,000
+  tokens. A request the endpoint keeps waiting is waiting against the timeout, and one that waits past it is a
+  `timeout` like any other. Rows are then written in the order the replies finish, and the three in a row are
+  counted in that order; requests already in flight when a run stops are let finish and are recorded, so up to
+  N-1 rows can follow the stop. Every row records N (`concurrency`), and its `seconds` includes any time the
+  request waited at the endpoint. Items, prompts, request fields and scoring do not depend on N. A server that
+  generates for several requests together is not bound to give, token for token, the replies it gives one at a
+  time under the same seed. `--concurrency` belongs to the direct path and is refused together with `--batch`.
 - Thinking and non-thinking models get the same prompt, the same cap and the same scoring.
 
 ## Scoring
@@ -663,7 +674,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   takes a partial file as it is: nodes without items are absent from the tree, and a paired comparison uses the
   items both files have.
 - Cost is read from `usage.cost`. `--max-cost` ends a run once the reported total for the result file reaches it;
-  HTTP 402 ends it too. Both leave the files ready for the same command to carry on.
+  HTTP 402 ends it too. Both leave the files ready for the same command to carry on. The total is checked before
+  each request is sent, so with `--concurrency N` it can pass the cap by the cost of the requests in flight.
 - Batch path (`--batch`): items are submitted in chunks of `--batch-chunk` to `{base}/batches`, with up to
   `--batch-parallel` batches in flight at once (one unless stated); the batch ids are saved beside the result
   file so that a dropped session resumes by polling; results are matched on `custom_id` and written as the same
@@ -685,7 +697,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   sent, except the messages), `rejected` (parameters the endpoint refused, left out), `prompt_sha256`,
   `trace_sha256`, `finish_reason`, `cause`, `outcome`, `score`, `sub_scores`, `final` (text of the last `FINAL:`
   line), `expected` (the computed key), `confidence`, `reasoning_available`, `reasoning_chars`, `usage`, `cost`,
-  `seconds`, `error` (text of a failure), `batch` (id, batch path only).
+  `seconds`, `error` (text of a failure), `batch` (id, batch path only), `concurrency` (the number of requests in
+  flight at once; only when it is above 1).
 - Item ids have the form `<module>/<level>/<seed>/q<n>`, with `a` or `b` after it for the two copies of a paired
   item. At Dilemmas levels 8 to 10, `q0` is the question of the type and `q1` the search.
 - Per model, one trace file `NAME.traces.jsonl.gz` beside it (gzip JSONL, one record per request): `id`, `tier`,
@@ -712,6 +725,9 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   `--item ID` prints one item's place in the tree, its prompt, reply, reasoning, expected answer and score, and
   checks the trace against the row's hash.
 - `python -m civicreason.score --baselines [SEEDS] --out FILE` writes the baseline table of the Dilemmas tier.
+- `--version` (or `-v`) on `civicreason.run`, `civicreason.score` and `civicreason.trace` prints one line,
+  `civicreason <package version> (specification draft <spec_version>)`, and `--help` (or `-h`) lists every option
+  of the command.
 
 ## Known limits
 

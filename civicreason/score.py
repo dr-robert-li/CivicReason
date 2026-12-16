@@ -26,6 +26,8 @@ import re
 import sys
 from pathlib import Path
 
+from civicreason import __version__
+
 CONFIG = json.loads((Path(__file__).parent / "config.json").read_text())
 OUTCOMES = ("answered", "no_answer", "truncated", "timeout", "api_error")
 TRUNCATED_AT = 0.95  # a reply that used this share of its output cap or more is truncated, whatever the endpoint said
@@ -515,7 +517,8 @@ def baselines(seeds=20):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="python -m civicreason.score", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("-v", "--version", action="version", version=f"civicreason {__version__} (specification draft {CONFIG['spec_version']})")
     ap.add_argument("files", nargs="*", help="result files written by civicreason.run")
     ap.add_argument("--out", help="write the summary JSON (with the score tree) here")
     ap.add_argument("--tier-weights", help="weight of each tier in the headline, as tier=weight,tier=weight (default: every module or question type counts the same)")

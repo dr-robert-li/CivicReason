@@ -28,6 +28,21 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
 - Slow models can take over an hour per question. Replies are read as a stream, so `--timeout` (default six
   hours) is the longest wait for the next piece of a reply, not for the whole reply. A request the server took
   and then left unanswered for that long is a `timeout`: it scores zero and is not asked again.
+- `--concurrency N` keeps N requests in flight at once (default 1: one request at a time, in item order). A local
+  server can generate for several requests at close to the cost of one, and a slow model otherwise takes days
+  over the benchmark. The server has to serve N requests at the same time, each with the full window of 128,000
+  tokens. On llama.cpp's server `-np N` divides the window given with `-c` among the slots, so `-c` must be N
+  times 128,000: `-c 512000 -np 4` for `--concurrency 4`. With a smaller `-c`, replies stop for length before
+  the cap (the runner warns and the summary flags them, as above). Memory use grows with the number of windows.
+  A server that queues requests instead of serving them together makes them wait, and the wait counts toward
+  `--timeout`: a request that waits longer than that is a `timeout`, scores zero and is not asked again.
+- With `--concurrency` above 1, rows are written in the order the replies finish and not in item order (the
+  scorer reads them by id), every row carries the field `concurrency` with the value N, and a row's `seconds`
+  includes any time the request waited at the server. Stopping and starting is as safe as with 1. The three
+  failures or time-outs in a row are counted in the order the replies finish; requests already in flight are
+  let finish and are recorded, so up to N-1 more rows can follow the stop. Scores are computed the same way. On
+  a local server, replies generated together are not guaranteed to be identical, token for token, to the
+  replies of a one-at-a-time run with the same seed. `--concurrency` cannot be combined with `--batch`.
 - `--extra '{"top_k": 40}'` adds fields to every request. `--seeds 7,8,9` uses other scenarios.
 - To run part of the benchmark (a pilot, or a reference model on a budget): `--tiers dilemmas`, `--modules
   knot,tradeoff`, `--levels 4,5` and `--per-cell 1` (at most that many scenarios per module and level, taking the
@@ -52,6 +67,10 @@ python -m civicreason.run --url https://openrouter.ai/api/v1 --model author/name
   summary, because a score belongs to the effort it was obtained at.
 - `--max-cost 5` stops the run once the cost the endpoint has reported for this result file reaches 5 USD. Run the
   same command with a higher cap to carry on. An out-of-credit reply (HTTP 402) stops the run the same way.
+- `--concurrency N` (see above) sends N requests at once to a hosted endpoint too. The cap of `--max-cost` is
+  checked before each request is sent, so the total can pass it by the cost of the requests in flight. Keep N
+  within the provider's rate limit: a refused request is a failed request, and a burst of them counts toward the
+  three in a row that stop the run. They are tried again when the same command is run again.
 - `--batch` uses the provider's asynchronous batch endpoint, usually at a lower price: items go out in chunks of
   `--batch-chunk` (default 20), one batch at a time unless `--batch-parallel N` allows more, and the runner
   waits for them (`--batch-poll` seconds between checks). Batch ids are saved in `results/name.batches.jsonl`;
@@ -70,3 +89,7 @@ python -m civicreason.run --demo      # runner and scorer against a fake local s
 python -m civicreason.run --sizes     # how long the prompts are
 python -m civicreason.run --samples civicreason/samples   # write readable samples
 ```
+
+`-h` on `civicreason.run`, `civicreason.score` or `civicreason.trace` lists every option of the command, with
+usage examples. `-v` (or `--version`) prints the version of the package and the specification draft it runs, for
+example `civicreason 0.3.2 (specification draft 0.3)`.

@@ -6,6 +6,7 @@
     python -m civicreason.run ... --batch --batch-chunk 20   # asynchronous batch endpoint, see civicreason/batch.py
     python -m civicreason.run ... --tiers dilemmas --levels 4,5 --per-cell 1   # part of the benchmark, same item ids
     python -m civicreason.run ... --max-tokens 32000   # a model whose own maximum is below the benchmark's output cap
+    python -m civicreason.run ... --concurrency 4      # four requests in flight, for a server that serves four at once
     python -m civicreason.run --demo        # self-check against a fake local server
     python -m civicreason.run --sizes       # prompt size estimate per module and level
     python -m civicreason.run --samples DIR # one readable sample per module and level
@@ -16,6 +17,8 @@ in the result file are skipped, except ones that ended in `api_error`, which are
 accepted and then left unanswered past the timeout is the outcome `timeout`: scored 0 and not tried again. Replies
 are read as a stream. The only headers sent are the content type and the key; the key is never printed or stored.
 A key found in a .env file is sent to openrouter.ai only; for any other endpoint, set the key in the environment.
+Requests go one at a time unless --concurrency says otherwise. Above 1 the endpoint has to serve that many at the
+same time, each with the full context window: a request it keeps waiting is waiting against the timeout.
 Standard library only.
 """
 import argparse
@@ -24,16 +27,18 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from civicreason import score, trace
+from civicreason import __version__, score, trace
 
 CONFIG = score.CONFIG
 KEY_HOST = "openrouter.ai"  # the only host a key found in a .env file is sent to
+_LOCK = threading.Lock()  # the list of rejected parameters is shared by the requests in flight
 OPTIONAL = ("temperature", "seed", "stream_options")  # left out, and recorded, when an endpoint rejects them by name
 CONFIDENCE = ("Just before that last line, write one line of the form CONFIDENCE: <0-100>, the chance in percent that your "
               "answer is fully correct.")
@@ -236,7 +241,8 @@ def attempt(url, it, model, cfg, extra, rejected, timeout, api_key=None):
             named = [p for p in OPTIONAL if p in payload and e.status in (400, 422) and re.search(rf"\b{p}\b", e.body)]
             if not named:
                 return (payload, *failure(e))
-            rejected.extend(named)
+            with _LOCK:
+                rejected.extend(p for p in named if p not in rejected)
         except TimeoutError as e:  # urllib wraps a failure to connect in URLError, so this is a wait for the reply itself
             return payload, {"cause": "timeout"}, f"TimeoutError: {e}"[:300]
         except Exception as e:  # connection refused, malformed body
@@ -281,7 +287,7 @@ def append(path, row):
         os.fsync(f.fileno())
 
 
-def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, seconds=None, batch=None):
+def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, seconds=None, batch=None, concurrency=1):
     """Write one request's trace record, then its result row -> the row. `reply` None is a failed request (api_error).
     The cause label says what the endpoint signalled (length, content_filter, moderation) or that the request timed
     out; truncation is decided by score.cut from the finish reason, the tokens used and the cap sent in `params`."""
@@ -319,44 +325,82 @@ def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, sec
         row["error"] = error
     if batch:
         row["batch"] = batch
+    if concurrency > 1:  # `seconds` then includes any wait at the endpoint
+        row["concurrency"] = concurrency
     append(out, row)
     return row
 
 
-def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=None, timeout=None, max_cost=None):
+def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=None, timeout=None, max_cost=None, concurrency=1):
     """Run every item not yet in `out`. Returns the number of requests sent.
 
     before(item_id) is called before each request (a launcher can pace or check its server there).
     extra is merged into the request body; no tools are ever offered. timeout is the longest wait for the next piece
     of a reply. max_cost (USD) ends the run once the cost the endpoint has reported for this file reaches it.
+    concurrency is the number of requests in flight at once. At 1 they go one at a time, in the order of `items`.
+    Above 1 the rows are written as the replies finish, each row says so, a stop lets the requests in flight finish
+    (so the cost can pass max_cost by what they cost) and whatever `before` raises is raised here once they have.
     """
     timeout = timeout or cfg["timeout_seconds"]
     out = prepare(out)
     skip = done_ids(out)
     extra = {"stream": True, "stream_options": {"include_usage": True}, **(extra or {})}
-    rejected, sent, errors, total = [], 0, 0, spent(out)
-    for it in items:
-        if it["id"] in skip:
-            continue
-        if max_cost is not None and total >= max_cost:
-            print(f"stopping: reported cost {total:.4f} USD has reached the cap of {max_cost} USD; run again with a higher --max-cost to resume", file=sys.stderr)
-            break
-        if before:
-            before(it["id"])
-        t0 = time.time()
+    todo, rejected, lock = iter([it for it in items if it["id"] not in skip]), [], threading.Lock()
+    st = {"sent": 0, "errors": 0, "total": spent(out), "stop": False, "raised": None}
+
+    def stop(why=None):  # under the lock; the first reason is the one printed
+        if why and not st["stop"]:
+            print(f"stopping: {why}", file=sys.stderr)
+        st["stop"] = True
+
+    def work():
+        while True:
+            with lock:
+                it = None if st["stop"] else next(todo, None)
+                if it is None:
+                    return
+                if max_cost is not None and st["total"] >= max_cost:
+                    return stop(f"reported cost {st['total']:.4f} USD has reached the cap of {max_cost} USD; run again with a higher --max-cost to resume")
+            if before:
+                before(it["id"])
+            t0 = time.time()
+            try:
+                params, reply, error = attempt(url, it, model, cfg, extra, rejected, timeout, api_key)
+            except Stop as e:
+                with lock:
+                    return stop(f"{e}; run again to resume")
+            with lock:
+                row = record(out, it, model, cfg, params, rejected, reply, error, round(time.time() - t0, 2), concurrency=concurrency)
+                st["total"] += row["cost"] or 0
+                st["sent"] += 1
+                st["errors"] = st["errors"] + 1 if row["outcome"] in ("api_error", "timeout") else 0
+                if st["errors"] >= cfg["max_consecutive_errors"]:
+                    return stop(f"{st['errors']} requests in a row failed ({error}); run again to resume")
+
+    def guarded():
         try:
-            params, reply, error = attempt(url, it, model, cfg, extra, rejected, timeout, api_key)
-        except Stop as e:
-            print(f"stopping: {e}; run again to resume", file=sys.stderr)
-            break
-        row = record(out, it, model, cfg, params, rejected, reply, error, round(time.time() - t0, 2))
-        total += row["cost"] or 0
-        sent += 1
-        errors = errors + 1 if row["outcome"] in ("api_error", "timeout") else 0
-        if errors >= cfg["max_consecutive_errors"]:
-            print(f"stopping: {errors} requests in a row failed ({error}); run again to resume", file=sys.stderr)
-            break
-    return sent
+            work()
+        except BaseException as e:  # kept for the caller: a launcher's `before` says this way that its server is gone
+            with lock:
+                st["raised"] = st["raised"] or e
+                stop()
+
+    if concurrency <= 1:
+        work()  # in this thread, so an exception or an interrupt reaches the caller as it always did
+        return st["sent"]
+    threads = [threading.Thread(target=guarded, daemon=True) for _ in range(concurrency)]
+    for th in threads:
+        th.start()
+    try:
+        for th in threads:
+            th.join()
+    except BaseException:  # an interrupt: nothing more is sent; the requests in flight end with the process
+        with lock:
+            stop()
+        raise
+    if st["raised"]:
+        raise st["raised"]
+    return st["sent"]
 
 
 def sizes(cfg=CONFIG):
@@ -457,7 +501,8 @@ def demo():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="python -m civicreason.run", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("-v", "--version", action="version", version=f"civicreason {__version__} (specification draft {CONFIG['spec_version']})")
     ap.add_argument("--url", help="base URL ending in /v1 (or the full /chat/completions URL)")
     ap.add_argument("--model", help="model name to send")
     ap.add_argument("--out", help="per-request JSONL; appended to, so the same command resumes. Traces go beside it")
@@ -475,13 +520,14 @@ def main(argv=None):
     ap.add_argument("--reasoning-effort", help="reasoning effort to request, for example low, medium or high (reasoning.effort)")
     ap.add_argument("--max-tokens", type=int, metavar="N", help=f"output cap to send instead of the benchmark's {CONFIG['max_tokens']}, for a model whose own maximum is lower; recorded with every row, and the summary flags it")
     ap.add_argument("--max-cost", type=float, metavar="USD", help="stop, resumably, once the cost the endpoint reports for this file reaches this")
+    ap.add_argument("--concurrency", type=int, default=1, metavar="N", help="requests in flight at once (default 1). Above 1 only for an endpoint that serves that many at the same time, each with the full context window: a request kept waiting in a queue is waiting against --timeout")
     ap.add_argument("--batch", action="store_true", help="use the asynchronous batch endpoint ({base}/batches) instead of one request at a time")
     ap.add_argument("--batch-chunk", type=int, default=20, metavar="N", help="items per batch; the cost cap is checked between batches (default 20)")
     ap.add_argument("--batch-parallel", type=int, default=1, metavar="N", help="batches in flight at once; with --max-cost the first goes alone, then as many as the measured cost allows (default 1)")
     ap.add_argument("--batch-poll", type=float, default=60, metavar="SECONDS", help="seconds between checks of a batch (default 60)")
-    ap.add_argument("--demo", action="store_true")
-    ap.add_argument("--sizes", action="store_true")
-    ap.add_argument("--samples", metavar="DIR")
+    ap.add_argument("--demo", action="store_true", help="self-check against a fake local server; nothing leaves this machine")
+    ap.add_argument("--sizes", action="store_true", help="print the estimated prompt size of the largest item per module and level")
+    ap.add_argument("--samples", metavar="DIR", help="write one readable sample per module and level into DIR")
     args = ap.parse_args(argv)
     if args.demo:
         return demo()
@@ -497,6 +543,8 @@ def main(argv=None):
         return write_samples(args.samples)
     if not (args.url and args.model and args.out):
         ap.error("--url, --model and --out are required")
+    if args.concurrency < 1 or (args.batch and args.concurrency > 1):
+        ap.error("--concurrency is 1 or more, and is for the direct path: with --batch use --batch-parallel")
     seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else None
     names = lambda text: text.split(",") if text else None
     its = subset(build_items(CONFIG, seeds), names(args.tiers), names(args.modules), [int(lv) for lv in names(args.levels) or []], args.per_cell)
@@ -510,7 +558,7 @@ def main(argv=None):
         n = batch.run_batch(its, args.url, args.model, args.out, extra=extra, api_key=key, chunk=args.batch_chunk,
                             max_cost=args.max_cost, poll=args.batch_poll, parallel=args.batch_parallel)
     else:
-        n = run(its, args.url, args.model, args.out, extra=extra, api_key=key, timeout=args.timeout, max_cost=args.max_cost)
+        n = run(its, args.url, args.model, args.out, extra=extra, api_key=key, timeout=args.timeout, max_cost=args.max_cost, concurrency=args.concurrency)
     rows = score.load(args.out) if Path(args.out).exists() else {}
     print(f"{n} rows written in this run; {len(rows)} of {len(its)} requests on record in {args.out}")
     if rows:

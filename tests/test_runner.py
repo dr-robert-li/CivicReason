@@ -1,5 +1,6 @@
 """CivicReason runner, traces and batch path against a local stub endpoint. No request leaves this machine."""
 import gzip
+import itertools
 import json
 import threading
 import time
@@ -316,6 +317,56 @@ def test_cost_cap_stops_and_resumes(stub, tmp_path, capsys):
     assert run.run(its, stub.url, "m", out, timeout=10, max_cost=0.6) == 0 and len(stub.seen) == 3, "at the cap nothing more is sent"
     assert run.run(its, stub.url, "m", out, timeout=10, max_cost=5) == 2 and run.spent(out) == 1.25  # then HTTP 402: a clean stop, no row
     assert "402" in capsys.readouterr().err and len(score.load(out)) == 5 and len(stub.seen) == 6
+
+
+def test_concurrency_sends_several_at_once_and_writes_the_same_rows(stub, tmp_path):
+    """--concurrency N keeps N requests in flight. The rows are those of a one-at-a-time run, written as the replies
+    finish, and each says how many were in flight; at 1 nothing about a row changes."""
+    out, its = tmp_path / "m.jsonl", _items(["slow"] * 4 + ["right", "wrong"])
+    t0 = time.time()
+    assert run.run(its, stub.url, "m", out, timeout=10, concurrency=4) == 6
+    assert time.time() - t0 < 1.8, "four replies that take 0.6 s each were waited for together"
+    rows = score.load(out)
+    assert [rows[i["id"]]["score"] for i in its] == [1.0] * 5 + [0] and all(r["concurrency"] == 4 for r in rows.values())
+    assert len(out.read_text().splitlines()) == 6 and {r["trace_sha256"] for r in rows.values()} == set(trace.read(trace.path_for(out)))
+    assert run.run(its, stub.url, "m", out, timeout=10, concurrency=4) == 0 and len(stub.seen) == 6, "resumable as before"
+    one = tmp_path / "one.jsonl"
+    assert run.run(its[4:], stub.url, "m", one, timeout=10) == 2 and all("concurrency" not in r for r in score.load(one).values())
+    stub.reject = ["temperature", "seed"]
+    assert run.run(_items(["right"] * 4, module="picky"), stub.url, "m", out, timeout=10, concurrency=4) == 4
+    assert all(r["rejected"] == ["temperature", "seed"] for i, r in score.load(out).items() if i.startswith("picky")), "named once, however many requests met the refusal"
+
+
+def test_concurrency_stops_as_one_at_a_time_does_and_lets_requests_in_flight_finish(stub, tmp_path, capsys, monkeypatch):
+    out, its = tmp_path / "m.jsonl", _items(["right"] * 8)
+    n = run.run(its, stub.url, "m", out, timeout=10, max_cost=0.6, concurrency=2)
+    assert 3 <= n <= 4 and run.spent(out) == 0.25 * n, "the cap is checked before each request, so one request in flight can pass it"
+    assert capsys.readouterr().err.count("cap of 0.6 USD") == 1 and run.run(its, stub.url, "m", out, timeout=10, max_cost=0.6, concurrency=2) == 0
+    capsys.readouterr()  # the second run said once more that the cap is reached
+    n = run.run(_items(["slow"] * 9), stub.url, "m", tmp_path / "hung.jsonl", timeout=0.2, concurrency=2)
+    assert run.CONFIG["max_consecutive_errors"] <= n <= run.CONFIG["max_consecutive_errors"] + 1 and capsys.readouterr().err.count("stopping:") == 1
+    assert run.run(_items(["right", "broke", "right", "right"]), stub.url, "m", tmp_path / "broke.jsonl", timeout=10, concurrency=2) <= 3
+    assert "402" in capsys.readouterr().err and "stub/1/1/q0" not in score.load(tmp_path / "broke.jsonl"), "HTTP 402 stops the run and leaves no row"
+    calls = itertools.count()
+
+    def before(item_id):  # a launcher whose server is gone says so by raising here
+        if next(calls) == 2:
+            raise RuntimeError("server gone")
+
+    with pytest.raises(RuntimeError, match="server gone"):
+        run.run(_items(["right"] * 6), stub.url, "m", tmp_path / "gone.jsonl", timeout=10, before=before, concurrency=2)
+    assert 2 <= len(score.load(tmp_path / "gone.jsonl")) <= 3, "what was in flight is on record; nothing more was sent"
+    for name in ("OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.chdir(tmp_path)  # no .env here
+    got, flags = {}, ["--url", stub.url, "--model", "m", "--out", "x.jsonl"]
+    monkeypatch.setattr(run, "build_items", lambda *a: _items(["right"]))
+    monkeypatch.setattr(run, "run", lambda *a, **k: got.update(k) or 0)
+    run.main(flags + ["--concurrency", "3"])
+    assert got["concurrency"] == 3
+    for bad in (["--concurrency", "0"], ["--concurrency", "2", "--batch"]):
+        with pytest.raises(SystemExit):
+            run.main(flags + bad)
 
 
 def test_key_from_environment_or_file(stub, tmp_path, monkeypatch, capsys):

@@ -20,7 +20,7 @@ import sys
 import zlib
 from pathlib import Path
 
-from civicreason import score
+from civicreason import __version__, score
 
 
 def path_for(run_file):
@@ -139,7 +139,8 @@ def item_text(tree, rows, traces, item_id):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="python -m civicreason.trace", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("-v", "--version", action="version", version=f"civicreason {__version__} (specification draft {score.CONFIG['spec_version']})")
     ap.add_argument("summary", help="summary JSON written by civicreason.score --out")
     ap.add_argument("run_file", help="one result file written by civicreason.run; its traces are read from beside it")
     what = ap.add_mutually_exclusive_group(required=True)
