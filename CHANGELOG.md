@@ -157,6 +157,9 @@ Documents
   changing the benchmark.
 - Tagged `v0.3.1` (2026-12-15), so that the release shows the short README. Documentation only: the code and
   the items are those of `v0.3.0`.
+- Tagged `v0.3.2` (2026-12-16) with the runner's `--concurrency`, `--version` and the fuller `-h` (under
+  Protocol and scoring above) and the guide to choosing a concurrency level in `docs/running.md`. The items, the
+  prompts and the scoring are those of `v0.3.0`; a run at 1 sends what `v0.3.0` sent.
 
 ## 0.2 (draft), 2026-12-13
 

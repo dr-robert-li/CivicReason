@@ -10,7 +10,7 @@ A benchmark of civic reasoning for language models. Every question is generated 
 answer is computed by a solver and confirmed by a second, independent computation. Nobody wrote the questions or
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
-**Status: pre-release `v0.3.1` (specification draft 0.3).** The benchmark runs from end to end, but its levels
+**Status: pre-release `v0.3.2` (specification draft 0.3).** The benchmark runs from end to end, but its levels
 are still being calibrated, the specification is not frozen and no scores are published. Results from this draft
 are not comparable with later versions. The first release proper is 1.0, the frozen specification.
 
@@ -29,7 +29,7 @@ are not comparable with later versions. The first release proper is 1.0, the fro
 ## Quick start
 
 ```
-git clone --branch v0.3.1 https://github.com/dr-robert-li/CivicReason
+git clone --branch v0.3.2 https://github.com/dr-robert-li/CivicReason
 cd CivicReason
 python -m civicreason.run --demo
 python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out results/my-model.jsonl
