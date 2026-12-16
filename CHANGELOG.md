@@ -132,7 +132,8 @@ Protocol and scoring
   seed.
   Why: a local server can generate for several requests at close to the cost of one, and a slow local model
   otherwise takes days over the benchmark one request at a time. Pilot, one local model on one machine, six
-  minutes on the same items: 11 tokens a second for one request, 43 a second in total for four at once.
+  minutes at each setting: 11 tokens a second for one request, and in total 43 for four at once, 68 for eight
+  and 88 for sixteen. `docs/running.md` has the measurement as a guide to choosing N.
 - `-v` / `--version` on `civicreason.run`, `civicreason.score` and `civicreason.trace` prints the package version
   and the specification draft (`civicreason 0.3.2 (specification draft 0.3)`); the package has a `__version__`,
   and a test holds it to the draft's number. `-h` on each command prints the usage examples with the options.

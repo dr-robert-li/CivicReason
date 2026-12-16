@@ -54,6 +54,42 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   `results/my-model.traces.jsonl.gz` with the prompt, the whole reply and the model's reasoning text when the
   endpoint returns it. The reasoning is never scored.
 
+## Choosing a concurrency level
+
+What `--concurrency` gains depends on the model, the server and the machine, so measure it on yours. One
+measurement, as a guide to what to expect:
+
+- Setup: llama.cpp's server (build b13186, CUDA) on one machine with 128 GB of memory shared by the CPU and the
+  GPU (NVIDIA GB10). A model of 30 billion parameters as a 4-bit GGUF file of 17 GB, all layers on the GPU, with
+  128,000 tokens of window for every slot. The requests are the benchmark's own, from levels 1 to 5, at the
+  benchmark's temperature.
+- Method: the server was started with `-np N -c N x 128000` and every slot was kept busy for six minutes. The
+  tokens are the server's own count of what it generated. The figure for one slot comes from 28 minutes of an
+  ordinary run on the same server.
+
+| `-np` and `--concurrency` | Tokens a second, all requests | Against one | Tokens a second, each request | Memory, model and windows |
+|---:|---:|---:|---:|---:|
+| 1 | 11.2 | 1.0 | 11.2 | 20 GB |
+| 4 | 42.8 | 3.8 | 11.4 | 25 GB |
+| 8 | 68.0 | 6.1 | 9.2 | 33 GB |
+| 16 | 88.4 | 7.9 | 6.3 | 47 GB |
+
+- Up to four, the requests cost one another nothing. This model spends its time reading its weights from memory
+  once for every token, and requests generated together share that reading. Beyond four each added slot gains
+  less: from eight to sixteen the total rose by 30%.
+- Each request slows as slots are added (6.3 tokens a second at sixteen against 11.2 alone), so a single long
+  reply takes longer although the run as a whole is quicker.
+- Heat rose with the slots. This machine's thermal guard held the server paused for 0.5% of the time at four,
+  2.6% at eight and 9.2% at sixteen; the totals above include those pauses.
+- Every further window took about 1.8 GB of memory here. All the windows have to fit beside the model.
+- What this does not show: each setting ran for six minutes, so no reply was longer than about 4,000 tokens, and
+  generation slows as a reply grows at any setting. It is one model on one machine.
+
+To measure your own, run the same part of the benchmark at two settings into two result files, for example
+`--levels 1,2 --per-cell 1`, and compare the completion tokens in the rows (`usage`) with the time each run
+took. When llama.cpp's server loads a model it logs `n_slots` and `n_ctx_slot`: check there that every slot has
+the full window before trusting a run.
+
 ## Hosted models (OpenRouter and the like)
 
 ```
