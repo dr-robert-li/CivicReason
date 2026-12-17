@@ -11,8 +11,9 @@ answer is computed by a solver and confirmed by a second, independent computatio
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
 **Status: pre-release `v0.3.2` (specification draft 0.3).** The benchmark runs from end to end, but its levels
-are still being calibrated, the specification is not frozen and no scores are published. Results from this draft
-are not comparable with later versions. The first release proper is 1.0, the frozen specification.
+are still being calibrated, the specification is not frozen and no scores are published as results. The
+[pilot leaderboard](#pilot-leaderboard) below is illustrative. Results from this draft are not comparable with
+later versions. The first release proper is 1.0, the frozen specification.
 
 ## At a glance
 
@@ -73,6 +74,34 @@ The top levels are built with room for models stronger than today's.
 
 Every column and label of the output is explained in [docs/scoring.md](docs/scoring.md).
 
+## Pilot leaderboard
+
+An illustrative pilot under draft 0.3, not a result of the benchmark. The score is the model's score at level 5,
+the hardest level every model was run on, from one scenario for each module and question type. No model has yet
+been run in full on levels 6 to 10. Intervals, tiers, levels 1 to 4 and the settings of every run are in
+[docs/leaderboard.md](docs/leaderboard.md).
+
+| Rank | Model | Level 5 score | Run |
+|---:|---|---:|---|
+| 1 | `google/gemini-4-neon` †‡ | 96.9 | hosted |
+| 2 | `anthropic/claude-fable-5.2` † | 96.8 | hosted |
+| 3 | `openai/gpt-6.3-astra` † | 93.1 | hosted |
+| 4 | `thinkingmachines/Inkling-2-Mini` | 81.6 | hosted |
+| 5 | `meta-models/Muse-Glimmer-30B` | 78.1 | local, 4-bit |
+| 6 | `ricursiveai/Ripple-65B-Preview` | 77.5 | hosted |
+| 7 | `google/gemini-3-flash-preview` † | 74.0 | hosted |
+| 8 | `openai/gpt-oss-20b` | 15.1 | local, 4-bit |
+| 9 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 | local, 4-bit |
+| 10 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 | local, 4-bit |
+| 11 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 | hosted |
+| 12 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 | hosted |
+| 13 | `ai21labs/AI21-Jamba2-Mini` | 1.5 | local, 4-bit |
+| 14 | `arcee-ai/Trinity-Mini` | 0.7 | local, 4-bit |
+| 15 | `mistralai/mistral-nemo` † | 0.5 | hosted |
+
+† run under draft 0.2 (32,000-token cap, part of the items different). ‡ run on part of the Dilemmas questions.
+"Local, 4-bit" is the model's 4-bit GGUF file, not the model at full precision.
+
 ## Documentation
 
 | Document | What is in it |
@@ -80,6 +109,7 @@ Every column and label of the output is explained in [docs/scoring.md](docs/scor
 | [docs/running.md](docs/running.md) | every runner option: keys, hosted models, cost caps, batches, partial runs, traces |
 | [docs/scoring.md](docs/scoring.md) | the scorer, tier weights, baselines, traces of a score, how to read each table |
 | [docs/dilemmas.md](docs/dilemmas.md) | the thirteen question types, the scenarios, and the search question of levels 8 to 10 |
+| [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard in full: intervals, tiers, levels 1 to 5, how each run was made |
 | [docs/development.md](docs/development.md) | changing the difficulty, and the tests |
 | [civicreason/SPEC.md](civicreason/SPEC.md) | the full rules: what is fixed, what is open until 1.0, known limits |
 | [civicreason/samples/](civicreason/samples/) | a sample of every module and question type at every level, with its computed answer |

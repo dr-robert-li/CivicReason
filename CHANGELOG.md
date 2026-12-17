@@ -160,6 +160,13 @@ Documents
 - Tagged `v0.3.2` (2026-12-16) with the runner's `--concurrency`, `--version` and the fuller `-h` (under
   Protocol and scoring above) and the guide to choosing a concurrency level in `docs/running.md`. The items, the
   prompts and the scoring are those of `v0.3.0`; a run at 1 sends what `v0.3.0` sent.
+- A pilot leaderboard of levels 1 to 5 is published (2026-12-18): `docs/leaderboard.md`, with a short table in
+  the README. It names fifteen models, seven of them reference models run under draft 0.2, and ranks them by
+  their score at level 5, the one level every model was run on. The specification gains a sentence that allows
+  calibration runs to be shown in a table labelled as an illustrative pilot; the rule that no result is
+  published under a draft stands, and the draft stays 0.3 (items, prompts and scoring unchanged).
+  Why: the calibration runs had become enough to show where levels 1 to 5 stop separating models, which is
+  the case for levels 6 to 10, and a reader could not see that from unnamed figures.
 
 ## 0.2 (draft), 2026-12-13
 

@@ -63,10 +63,10 @@ not cover. With too little headroom a run still completes, in small batches one 
 
 ### To settle before it is run
 
-- The specification says that no result is published under a draft. A chart in this repository is a published
-  result. Either the demonstration is labelled as an illustrative pilot under the draft, with a sentence in the
-  specification that allows it, or the specification is frozen at 1.0 first (tier weights and the scored seed
-  set decided) and the demonstration is its first result.
+- The specification says that no result is published under a draft, and allows calibration runs to be shown in a
+  table labelled as an illustrative pilot (`docs/leaderboard.md` is the first). The demonstration is either
+  labelled in the same way, or waits for the specification to be frozen at 1.0 (tier weights and the scored seed
+  set decided) and is its first result.
 - Which of the low-cost models are released as open weights has not been checked. It has to be before any is
   labelled that way.
 - The estimates for the models that have not been run are from prices alone. A price pilot of a few requests
