@@ -76,9 +76,7 @@ Every column and label of the output is explained in [docs/scoring.md](docs/scor
 
 ## Pilot leaderboard
 
-An illustrative pilot under draft 0.3, not a result of the benchmark. The score is the model's score at level 5,
-the hardest level every model was run on, from one scenario for each module and question type. No model has yet
-been run in full on levels 6 to 10. Intervals, tiers, levels 1 to 4 and the settings of every run are in
+Pilot leaderboard showing model's score to level 5. Intervals, tiers, levels 1 to 4 and the settings of every run are in
 [docs/leaderboard.md](docs/leaderboard.md).
 
 | Rank | Model | Level 5 score | Run |
