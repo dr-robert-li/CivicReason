@@ -79,26 +79,26 @@ Every column and label of the output is explained in [docs/scoring.md](docs/scor
 Pilot leaderboard showing model's score to level 5. Intervals, tiers, levels 1 to 4 and the settings of every run are in
 [docs/leaderboard.md](docs/leaderboard.md).
 
-| Rank | Model | Level 5 score | Run |
-|---:|---|---:|---|
-| 1 | `google/gemini-4-neon` †‡ | 96.9 | hosted |
-| 2 | `anthropic/claude-fable-5.2` † | 96.8 | hosted |
-| 3 | `openai/gpt-6.3-astra` † | 93.1 | hosted |
-| 4 | `thinkingmachines/Inkling-2-Mini` | 81.6 | hosted |
-| 5 | `meta-models/Muse-Glimmer-30B` | 78.1 | local, 4-bit |
-| 6 | `ricursiveai/Ripple-65B-Preview` | 77.5 | hosted |
-| 7 | `google/gemini-3-flash-preview` † | 74.0 | hosted |
-| 8 | `openai/gpt-oss-20b` | 15.1 | local, 4-bit |
-| 9 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 | local, 4-bit |
-| 10 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 | local, 4-bit |
-| 11 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 | hosted |
-| 12 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 | hosted |
-| 13 | `ai21labs/AI21-Jamba2-Mini` | 1.5 | local, 4-bit |
-| 14 | `arcee-ai/Trinity-Mini` | 0.7 | local, 4-bit |
-| 15 | `mistralai/mistral-nemo` † | 0.5 | hosted |
+| Rank | Model | Level 5 score |
+|---:|---|---:|
+| 1 | `google/gemini-4-neon` †‡ | 96.9 |
+| 2 | `anthropic/claude-fable-5.2` † | 96.8 |
+| 3 | `openai/gpt-6.3-astra` † | 93.1 |
+| 4 | `thinkingmachines/Inkling-2-Mini` | 81.6 |
+| 5 | `meta-models/Muse-Glimmer-30B` | 78.1 |
+| 6 | `ricursiveai/Ripple-65B-Preview` | 77.5 |
+| 7 | `google/gemini-3-flash-preview` † | 74.0 |
+| 8 | `openai/gpt-oss-20b` | 15.1 |
+| 9 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 |
+| 10 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 |
+| 11 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 |
+| 12 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 |
+| 13 | `ai21labs/AI21-Jamba2-Mini` | 1.5 |
+| 14 | `arcee-ai/Trinity-Mini` | 0.7 |
+| 15 | `mistralai/mistral-nemo` † | 0.5 |
 
 † run under draft 0.2 (32,000-token cap, part of the items different). ‡ run on part of the Dilemmas questions.
-"Local, 4-bit" is the model's 4-bit GGUF file, not the model at full precision.
+Some models were run from a 4-bit file or by a provider that serves 4 bits, not at full precision.
 
 ## Documentation
 
