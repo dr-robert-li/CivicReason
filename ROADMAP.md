@@ -78,3 +78,52 @@ not cover. With too little headroom a run still completes, in small batches one 
 1. Decide between the labelled pilot and the freeze.
 2. Run the lean set. It shows the scale across strong and weak models at the lowest cost.
 3. Add the dearer frontier models only if the chart from the lean set is worth extending.
+
+## A conference paper
+
+Aim: submit the benchmark as a paper to a datasets and benchmarks venue (the NeurIPS track of that kind is the
+first choice; a workshop, or the benchmark tracks of ACL or EMNLP, are the fallback). The paper reports the
+full benchmark, levels 1 to 10, on a spread of models, and documents the evidence listed below.
+
+Status: not started. It depends on the freeze at 1.0 and on the full runs; the venue's current call for papers
+(deadline, track name, required documents) has not been checked.
+
+### The plan
+
+Each line is a piece of work with its own status. P1 to P4 have to be decided before the full runs start, so
+that no model is run twice. P5 to P9 are analyses of those runs. P10 and P11 need people, not compute. P12 to
+P16 are writing.
+
+| Id | Work | What is produced | Status |
+|---|---|---|---|
+| P1 | Freeze the specification at 1.0 (see "The freeze at 1.0") | one version for every result in the paper; no table mixes drafts | not started |
+| P2 | Choose the number of scenarios per module and level from a power calculation on the pilot's variance | a seed count at which the intervals separate the models to be ranked | not started |
+| P3 | Fix the run settings: output cap, reasoning effort, temperature, precision of local files; choose two or three models for the ablations of P8 | a settings table that every run follows | not started |
+| P4 | Split the seeds into a public set and a held-out set | a refreshable leaderboard and the material for P9 | not started |
+| P5 | Run all ten levels on the chosen models, reference and open-weight | the main results: score by level for each model, with bootstrap intervals over scenarios and a statement of which differences in rank are significant | not started |
+| P6 | Validity. Convergent: correlate scores with published scores on established reasoning benchmarks for the same models. Predictive: relate the score to results on a downstream drafting task. Construct: show that scores fall with level and that the three bands fail in different ways, from an error analysis of a few hundred responses | the validity section | not started |
+| P7 | Stability: rerun a subset on other seeds and report the rank correlation between runs | the reliability section | not started |
+| P8 | Confounds: report out-of-tokens and no-answer shares and an answered-only score beside every score; ablate precision (4-bit against full) and reasoning effort on the models chosen in P3; paraphrase the instructions on a subset and report how far scores move | the section on what the score does not measure | not started |
+| P9 | Contamination: compare scores on the held-out seeds with scores on the public seeds | evidence that the public set has not been learned | not started |
+| P10 | Ground truth: report the agreement of solver and checker over a large sample of generated items; verify a stratified sample of about 100 items by hand; have readers answer a sample without the key and repair or remove any template they find ambiguous | an error rate for the answer key | not started |
+| P11 | Human baseline: a small timed study on levels 1 to 6 with a calculator and notes; for levels 8 to 10, which cannot be listed by hand, the solver's result is given as the ceiling and the reason is stated | the anchor for the scale | not started |
+| P12 | Related work: reasoning benchmarks, legal reasoning benchmarks, computational social choice, generated benchmarks; what each lacks that this one has | the positioning section | not started |
+| P13 | The claims: exact scoring with no judge model, resistance to contamination by generation, and a ladder that goes from size to dependency to search; and one finding from P5 to lead with | the introduction and abstract | not started |
+| P14 | The documents the track asks for: a datasheet, the licence statement, a persistent identifier for the release, a hosting and maintenance plan, one command for each table | the supplementary material | not started |
+| P15 | Ethics and limits: the items test the following of rules and arithmetic on contested topics, not opinions, with the mirrored and even-handed items as the safeguard; the benchmark is synthetic and in English and does not measure deliberation with people | the limitations and ethics statements | not started |
+| P16 | Write the paper to the venue's template and page limit, and check the call for papers | the submission | not started |
+
+### What the paper has to document
+
+A reader of the paper should find each of these without opening the repository: the design of the levels and
+the three bands; how items are generated and how the answer key is checked (P10); the settings of every run
+(P3); the results with their intervals (P5); validity, stability and the confounds (P6 to P8); contamination
+(P9); the human baseline (P11); related work (P12); limits and ethics (P15). The specification, the scoring
+document and the leaderboard hold the same facts in full and are cited as the supplement.
+
+### To settle before it is started
+
+- Which venue and which year, from the current calls for papers.
+- The list of models, and how many are run through a hosted provider, which is what the cost depends on (see
+  "A demonstration on frontier models"). The demonstration and P5 can be the same runs.
+- Who takes part in P10 and P11, and whether the human study needs an ethics review.
