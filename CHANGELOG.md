@@ -167,6 +167,8 @@ Documents
   published under a draft stands, and the draft stays 0.3 (items, prompts and scoring unchanged).
   Why: the calibration runs had become enough to show where levels 1 to 5 stop separating models, which is
   the case for levels 6 to 10, and a reader could not see that from unnamed figures.
+- The pilot leaderboard gains `Qwen/Qwen4-35B-A3B` (2026-12-18), run at level 5 only from a 4-bit file under
+  the same settings as the other local runs: 78.8, fifth of sixteen.
 
 ## 0.2 (draft), 2026-12-13
 

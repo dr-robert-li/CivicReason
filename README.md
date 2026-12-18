@@ -85,17 +85,18 @@ Pilot leaderboard showing model's score to level 5. Intervals, tiers, levels 1 t
 | 2 | `anthropic/claude-fable-5.2` † | 96.8 |
 | 3 | `openai/gpt-6.3-astra` † | 93.1 |
 | 4 | `thinkingmachines/Inkling-2-Mini` | 81.6 |
-| 5 | `meta-models/Muse-Glimmer-30B` | 78.1 |
-| 6 | `ricursiveai/Ripple-65B-Preview` | 77.5 |
-| 7 | `google/gemini-3-flash-preview` † | 74.0 |
-| 8 | `openai/gpt-oss-20b` | 15.1 |
-| 9 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 |
-| 10 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 |
-| 11 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 |
-| 12 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 |
-| 13 | `ai21labs/AI21-Jamba2-Mini` | 1.5 |
-| 14 | `arcee-ai/Trinity-Mini` | 0.7 |
-| 15 | `mistralai/mistral-nemo` † | 0.5 |
+| 5 | `Qwen/Qwen4-35B-A3B` | 78.8 |
+| 6 | `meta-models/Muse-Glimmer-30B` | 78.1 |
+| 7 | `ricursiveai/Ripple-65B-Preview` | 77.5 |
+| 8 | `google/gemini-3-flash-preview` † | 74.0 |
+| 9 | `openai/gpt-oss-20b` | 15.1 |
+| 10 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 |
+| 11 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 |
+| 12 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 |
+| 13 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 |
+| 14 | `ai21labs/AI21-Jamba2-Mini` | 1.5 |
+| 15 | `arcee-ai/Trinity-Mini` | 0.7 |
+| 16 | `mistralai/mistral-nemo` † | 0.5 |
 
 † run under draft 0.2 (32,000-token cap, part of the items different). ‡ run on part of the Dilemmas questions.
 Some models were run from a 4-bit file or by a provider that serves 4 bits, not at full precision.

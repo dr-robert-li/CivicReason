@@ -22,17 +22,18 @@ zero. How a score is computed is in [scoring.md](scoring.md).
 | 2 | `anthropic/claude-fable-5.2` † | 96.8 | 100.0 (87 to 100) | 91.7 (79 to 100) | 0% / 6% | 0% / 0% | 26 + 16 |
 | 3 | `openai/gpt-6.3-astra` † | 93.1 | 96.5 (92 to 100) | 87.5 (71 to 100) | 0% / 0% | 0% / 0% | 26 + 16 |
 | 4 | `thinkingmachines/Inkling-2-Mini` | 81.6 | 88.5 (71 to 96) | 70.4 (52 to 89) | 10% / 22% | 0% / 0% | 26 + 16 |
-| 5 | `meta-models/Muse-Glimmer-30B` | 78.1 | 87.7 (76 to 97) | 62.5 (39 to 82) | 3% / 28% | 0% / 0% | 26 + 16 |
-| 6 | `ricursiveai/Ripple-65B-Preview` | 77.5 | 85.5 (73 to 96) | 64.6 (44 to 83) | 7% / 28% | 0% / 0% | 26 + 16 |
-| 7 | `google/gemini-3-flash-preview` † | 74.0 | 81.9 (69 to 94) | 61.1 (42 to 80) | 0% / 0% | 0% / 0% | 26 + 16 |
-| 8 | `openai/gpt-oss-20b` | 15.1 | 15.1 (4 to 29) | 15.0 (4 to 26) | 0% / 6% | 3% / 0% | 26 + 16 |
-| 9 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 | 11.6 (3 to 22) | 7.0 (2 to 15) | 0% / 6% | 0% / 11% | 26 + 16 |
-| 10 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 | 4.2 (1 to 9) | 6.0 (1 to 14) | 0% / 0% | 3% / 0% | 26 + 16 |
-| 11 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 | 1.1 (0 to 3) | 5.2 (0 to 10) | 10% / 11% | 3% / 0% | 26 + 16 |
-| 12 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 | 1.7 (0 to 4) | 2.6 (0 to 6) | 0% / 0% | 0% / 0% | 26 + 16 |
-| 13 | `ai21labs/AI21-Jamba2-Mini` | 1.5 | 2.5 (0 to 6) | 0.0 (0 to 19) | 0% / 11% | 10% / 22% | 26 + 16 |
-| 14 | `arcee-ai/Trinity-Mini` | 0.7 | 0.6 (0 to 2) | 1.0 (0 to 3) | 17% / 33% | 13% / 11% | 26 + 16 |
-| 15 | `mistralai/mistral-nemo` † | 0.5 | 0.0 (0 to 13) | 1.4 (0 to 4) | 0% / 0% | 10% / 11% | 26 + 16 |
+| 5 | `Qwen/Qwen4-35B-A3B` | 78.8 | 78.8 (67 to 90) | 78.8 (62 to 94) | 7% / 11% | 0% / 0% | 26 + 16 |
+| 6 | `meta-models/Muse-Glimmer-30B` | 78.1 | 87.7 (76 to 97) | 62.5 (39 to 82) | 3% / 28% | 0% / 0% | 26 + 16 |
+| 7 | `ricursiveai/Ripple-65B-Preview` | 77.5 | 85.5 (73 to 96) | 64.6 (44 to 83) | 7% / 28% | 0% / 0% | 26 + 16 |
+| 8 | `google/gemini-3-flash-preview` † | 74.0 | 81.9 (69 to 94) | 61.1 (42 to 80) | 0% / 0% | 0% / 0% | 26 + 16 |
+| 9 | `openai/gpt-oss-20b` | 15.1 | 15.1 (4 to 29) | 15.0 (4 to 26) | 0% / 6% | 3% / 0% | 26 + 16 |
+| 10 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 | 11.6 (3 to 22) | 7.0 (2 to 15) | 0% / 6% | 0% / 11% | 26 + 16 |
+| 11 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 | 4.2 (1 to 9) | 6.0 (1 to 14) | 0% / 0% | 3% / 0% | 26 + 16 |
+| 12 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 | 1.1 (0 to 3) | 5.2 (0 to 10) | 10% / 11% | 3% / 0% | 26 + 16 |
+| 13 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 | 1.7 (0 to 4) | 2.6 (0 to 6) | 0% / 0% | 0% / 0% | 26 + 16 |
+| 14 | `ai21labs/AI21-Jamba2-Mini` | 1.5 | 2.5 (0 to 6) | 0.0 (0 to 19) | 0% / 11% | 10% / 22% | 26 + 16 |
+| 15 | `arcee-ai/Trinity-Mini` | 0.7 | 0.6 (0 to 2) | 1.0 (0 to 3) | 17% / 33% | 13% / 11% | 26 + 16 |
+| 16 | `mistralai/mistral-nemo` † | 0.5 | 0.0 (0 to 13) | 1.4 (0 to 4) | 0% / 0% | 10% / 11% | 26 + 16 |
 
 - "Out of tokens" is the share of replies that reached the output cap before answering; "No answer" is the share
   that finished without a usable answer. Both count as zero.
@@ -73,6 +74,8 @@ requests) and in full at level 5.
 |  |  | Foundations | – | – | – | – | 87.5 |
 | `google/gemini-3-flash-preview` † | – | Dilemmas | 100.0 | – | 92.3 | – | 81.9 |
 |  |  | Foundations | 100.0 | – | 96.9 | – | 61.1 |
+| `Qwen/Qwen4-35B-A3B` | – | Dilemmas | – | – | – | – | 78.8 |
+|  |  | Foundations | – | – | – | – | 78.8 |
 | `allenai/Olmo-3.1-32B-Instruct` | – | Dilemmas | – | – | – | – | 11.6 |
 |  |  | Foundations | 78.6 | 58.3 | 26.7 | 0.0 | 7.0 |
 | `tiiuae/Falcon-H1-34B-Instruct` | – | Dilemmas | – | – | – | – | 4.2 |
