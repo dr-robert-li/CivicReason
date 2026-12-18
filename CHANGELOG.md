@@ -169,6 +169,8 @@ Documents
   the case for levels 6 to 10, and a reader could not see that from unnamed figures.
 - The pilot leaderboard gains `Qwen/Qwen4-35B-A3B` (2026-12-18), run at level 5 only from a 4-bit file under
   the same settings as the other local runs: 78.8, fifth of sixteen.
+- The pilot leaderboard gains `swiss-ai/Apertus-v1.5-8B` (2026-12-18), run at level 5 only from a community
+  4-bit conversion of its text part, three requests at a time: 2.1, thirteenth of seventeen.
 - The roadmap gains a section on a conference paper (2026-12-18): the aim, a plan of sixteen pieces of work
   with their status, and what the paper has to document.
 

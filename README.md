@@ -93,10 +93,11 @@ Pilot leaderboard showing model's score to level 5. Intervals, tiers, levels 1 t
 | 10 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 |
 | 11 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 |
 | 12 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 |
-| 13 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 |
-| 14 | `ai21labs/AI21-Jamba2-Mini` | 1.5 |
-| 15 | `arcee-ai/Trinity-Mini` | 0.7 |
-| 16 | `mistralai/mistral-nemo` † | 0.5 |
+| 13 | `swiss-ai/Apertus-v1.5-8B` | 2.1 |
+| 14 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 |
+| 15 | `ai21labs/AI21-Jamba2-Mini` | 1.5 |
+| 16 | `arcee-ai/Trinity-Mini` | 0.7 |
+| 17 | `mistralai/mistral-nemo` † | 0.5 |
 
 † run under draft 0.2 (32,000-token cap, part of the items different). ‡ run on part of the Dilemmas questions.
 Some models were run from a 4-bit file or by a provider that serves 4 bits, not at full precision.

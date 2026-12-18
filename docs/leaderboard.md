@@ -30,10 +30,11 @@ zero. How a score is computed is in [scoring.md](scoring.md).
 | 10 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 | 11.6 (3 to 22) | 7.0 (2 to 15) | 0% / 6% | 0% / 11% | 26 + 16 |
 | 11 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 | 4.2 (1 to 9) | 6.0 (1 to 14) | 0% / 0% | 3% / 0% | 26 + 16 |
 | 12 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 | 1.1 (0 to 3) | 5.2 (0 to 10) | 10% / 11% | 3% / 0% | 26 + 16 |
-| 13 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 | 1.7 (0 to 4) | 2.6 (0 to 6) | 0% / 0% | 0% / 0% | 26 + 16 |
-| 14 | `ai21labs/AI21-Jamba2-Mini` | 1.5 | 2.5 (0 to 6) | 0.0 (0 to 19) | 0% / 11% | 10% / 22% | 26 + 16 |
-| 15 | `arcee-ai/Trinity-Mini` | 0.7 | 0.6 (0 to 2) | 1.0 (0 to 3) | 17% / 33% | 13% / 11% | 26 + 16 |
-| 16 | `mistralai/mistral-nemo` † | 0.5 | 0.0 (0 to 13) | 1.4 (0 to 4) | 0% / 0% | 10% / 11% | 26 + 16 |
+| 13 | `swiss-ai/Apertus-v1.5-8B` | 2.1 | 1.9 (0 to 5) | 2.4 (0 to 6) | 27% / 39% | 0% / 6% | 26 + 16 |
+| 14 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 | 1.7 (0 to 4) | 2.6 (0 to 6) | 0% / 0% | 0% / 0% | 26 + 16 |
+| 15 | `ai21labs/AI21-Jamba2-Mini` | 1.5 | 2.5 (0 to 6) | 0.0 (0 to 19) | 0% / 11% | 10% / 22% | 26 + 16 |
+| 16 | `arcee-ai/Trinity-Mini` | 0.7 | 0.6 (0 to 2) | 1.0 (0 to 3) | 17% / 33% | 13% / 11% | 26 + 16 |
+| 17 | `mistralai/mistral-nemo` † | 0.5 | 0.0 (0 to 13) | 1.4 (0 to 4) | 0% / 0% | 10% / 11% | 26 + 16 |
 
 - "Out of tokens" is the share of replies that reached the output cap before answering; "No answer" is the share
   that finished without a usable answer. Both count as zero.
@@ -80,6 +81,8 @@ requests) and in full at level 5.
 |  |  | Foundations | 78.6 | 58.3 | 26.7 | 0.0 | 7.0 |
 | `tiiuae/Falcon-H1-34B-Instruct` | – | Dilemmas | – | – | – | – | 4.2 |
 |  |  | Foundations | – | – | – | – | 6.0 |
+| `swiss-ai/Apertus-v1.5-8B` | – | Dilemmas | – | – | – | – | 1.9 |
+|  |  | Foundations | – | – | – | – | 2.4 |
 | `ai21labs/AI21-Jamba2-Mini` | – | Dilemmas | – | – | – | – | 2.5 |
 |  |  | Foundations | – | – | – | – | 0.0 |
 
@@ -91,7 +94,7 @@ requests) and in full at level 5.
 | Sample | one scenario for each module and level (`--per-cell 1`): 248 requests over levels 1 to 5, 48 at level 5 |
 | Protocol | chat completion only, temperature 0.7, one seed per item, no tools |
 | Output cap | 64,000 tokens, thinking and answer together (32,000 under draft 0.2). Olmo-3.1-32B-Instruct has a 65,536-token window, which left it 46,564 |
-| Local runs | the model's 4-bit GGUF file (Q4_K_M) served by llama.cpp; a 4-bit file is not the model at full precision |
+| Local runs | the model's 4-bit GGUF file (Q4_K_M) served by llama.cpp; a 4-bit file is not the model at full precision. Apertus-v1.5-8B was run from a community conversion of its text part (`Colby/apertus-v1.5-8b-text-Q4_K_M-GGUF`), three requests at a time |
 | Hosted runs | through OpenRouter. Inkling-2-Mini was served by DeepInfra, which declares 4-bit floating point (fp4); Ripple-65B-Preview by Together, which does not declare a precision and does not accept a seed. The models marked † were served by the provider OpenRouter chose |
 | When | December 2026 |
 
