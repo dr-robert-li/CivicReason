@@ -48,6 +48,11 @@ Open until the freeze (calibration may change these, and only these):
   than a tenth of the items of a top level and, run again on some of those items with a higher cap, then
   finishes and answers.
 - Sampling temperature (now 0.7), if calibration shows a reason.
+- Reasoning effort. None is fixed yet. A run asks for one with `--reasoning-effort`: `low`, `medium`, `high`, or
+  `xhigh` where the endpoint has it. A run that asks for none gets the endpoint's own default, which is not the
+  same for every model, and the summary says that none was set. Calibration may run a reference model at more
+  than one effort. Which effort a scored run uses, or whether a model is reported at several, is settled at the
+  freeze.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
 
 Not allowed at any time: changing a module because a particular model did badly on it.
@@ -537,7 +542,8 @@ greedy (both `impossible` level 1).
   lower cap is reported as the score within that cap.
 - Reasoning effort: where an endpoint takes one, the effort asked for (`--reasoning-effort`) is part of the
   published settings of a run. It is stored with every row (`params.reasoning`) and printed in the summary,
-  which says so when a file mixes settings.
+  which says so when a file mixes settings and when none was asked for. Which effort a scored run uses is open
+  until the freeze.
 - Sampling: temperature 0.7; the request `seed` is the scenario seed. Both are sent explicitly and recorded.
   If an endpoint rejects `temperature`, `seed` or `stream_options` by name (HTTP 400 or 422), the request is sent
   once more without that parameter and every row of the run records it under `rejected`. A model run that way
@@ -740,6 +746,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   one of the two questions of levels 8 to 10 alone. No model has run on the whole benchmark as it now stands.
   Whether level 1 is easy enough for 2024-era models and whether the top levels leave the room they are built
   for is not settled.
+- Every pilot of the three frontier reference models asked for medium reasoning effort. How their scores at the
+  top levels move at a higher effort has not been measured.
 - The search question has run on two reference models only, in a pilot that asked it alone, outside a scenario
   and without the question of the type before it. The band of each level is that pilot's choice. On the stronger
   of the two the score falls at each level and sits inside the targets at levels 8 and 9 and just under the

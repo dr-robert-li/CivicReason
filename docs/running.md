@@ -101,7 +101,8 @@ python -m civicreason.run --url https://openrouter.ai/api/v1 --model author/name
 - `--provider-only a,b` and `--no-fallbacks` pin who serves the model; the provider and model that actually
   served each request are recorded. `--deny-data-collection` keeps to providers that do not keep or train on
   prompts. `--reasoning-effort` asks for a reasoning effort; it is stored with every row and printed in the
-  summary, because a score belongs to the effort it was obtained at.
+  summary, because a score belongs to the effort it was obtained at. Without it the endpoint applies its own
+  default, which differs between models, and the summary says that none was set.
 - `--max-cost 5` stops the run once the cost the endpoint has reported for this result file reaches 5 USD. Run the
   same command with a higher cap to carry on. An out-of-credit reply (HTTP 402) stops the run the same way.
 - `--concurrency N` (see above) sends N requests at once to a hosted endpoint too. The cap of `--max-cost` is

@@ -462,7 +462,7 @@ def render(table, sums):
                    f"cost {s['cost_usd']} USD; seconds {s['seconds_total']}; calibration error {s['calibration']['expected_calibration_error']} (not part of the headline)")
         caps, one = s["max_tokens"], lambda d: ", ".join(d) if len(d) < 2 else f"MIXED {d}"
         low = any(c.isdigit() and int(c) < CONFIG["max_tokens"] for c in caps)
-        out.append(f"  settings: output cap {one(caps)}{' (BELOW the benchmark cap of ' + str(CONFIG['max_tokens']) + ': scores are within the cap shown)' if low else ''}; reasoning {one(s['reasoning'])}")
+        out.append(f"  settings: output cap {one(caps)}{' (BELOW the benchmark cap of ' + str(CONFIG['max_tokens']) + ': scores are within the cap shown)' if low else ''}; reasoning {one(s['reasoning']).replace('not set', 'not set (the endpoint applied its own default effort)')}")
         if s["cut_below_cap"]:
             out.append(f"  WARNING: {s['cut_below_cap']} replies stopped for length BEFORE the output cap: the served context window, or the model's own "
                        f"output limit, is smaller than the cap plus the prompt. They are scored as truncated; serve a larger window or run with --max-tokens.")

@@ -138,6 +138,12 @@ Protocol and scoring
   and the specification draft (`civicreason 0.3.2 (specification draft 0.3)`); the package has a `__version__`,
   and a test holds it to the draft's number. `-h` on each command prints the usage examples with the options.
   Why: so that a run can name the code it used, and the options can be read without the documents.
+- Reasoning effort is listed as open until the freeze: `low`, `medium`, `high`, or `xhigh` where the endpoint has
+  it, may be tried in calibration, and the effort of a scored run is settled at 1.0. The summary now prints
+  `reasoning not set (the endpoint applied its own default effort)` for a file run without `--reasoning-effort`.
+  Why: the specification recorded the effort and did not say which to use, and an endpoint's default differs
+  between models. Every pilot of the three frontier reference models asked for medium, so the pilot figures of
+  levels 8 to 10 are figures at medium effort.
 
 Documents
 
