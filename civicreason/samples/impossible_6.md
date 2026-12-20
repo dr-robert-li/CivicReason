@@ -12,11 +12,11 @@ The parties (each is called by its name from here on):
 - Dilaerk (long-shot programmes): aims to be given time to show what it can do; dreads a test it is certain to fail. Alone and at their top settings, F does most for it and A most against it.
 - Stugres (donors): hopes to do the most good with what it gives; worries about either wasting money or missing what matters most. Alone and at its top setting, E does most against it; no lever alone helps it.
 - Gyteik (evaluators): hopes to have evidence decide; worries about its methods being stretched past what they can show. Alone and at their top settings, E does most for it and F most against it.
-- Skukand (recipients): aims to have help it can rely on; dreads being the subject of somebody's experiment. Alone and at their top settings, D does most for it and G most against it.
+- Skukand (recipients): aims to have help it can rely on; dreads being the subject of somebody's experiment. Alone and at their top settings, D does most for it and C most against it.
 - Breke (measurable programmes): wants to be funded on its record; fears losing money to promises. Alone and at their top settings, E does most for it and B most against it.
 - Koudith (long-shot programmes): wants to be given time to show what it can do; fears a test it is certain to fail. Alone and at their top settings, A does most for it and E most against it.
 - Botrae (donors): wants to do the most good with what it gives; fears either wasting money or missing what matters most. Alone and at its top setting, G does most against it; no lever alone helps it.
-- Lybraerk (evaluators): hopes to have evidence decide; worries about its methods being stretched past what they can show. Alone and at its top setting, C does most against it; no lever alone helps it.
+- Lybraerk (evaluators): hopes to have evidence decide; worries about its methods being stretched past what they can show. Alone and at its top setting, F does most against it; no lever alone helps it.
 - Gubeis (recipients): hopes to have help it can rely on; worries about being the subject of somebody's experiment. Alone and at its top setting, F does most for it; no lever alone sets it back.
 - Thapra (measurable programmes): aims to be funded on its record; dreads losing money to promises. Alone and at their top settings, A does most for it and H most against it.
 - Vaemax (long-shot programmes): hopes to be given time to show what it can do; worries about a test it is certain to fail. Alone and at their top settings, B does most for it and A most against it.
@@ -32,9 +32,9 @@ A. Evidence threshold: sets how much proof a programme needs to be funded. It fa
 B. Portfolio share: sets the part of the fund given to each kind of programme. It favours Dilaerk, Koudith, Vaemax; it harms Gotrur, Breke.
    Setting 1 (cost 2): Gotrur −2, Dilaerk +2, Breke −3, Koudith +3, Vaemax +3.
    Setting 2 (cost 3): Gotrur −4, Dilaerk +3, Breke −7, Koudith +6, Vaemax +6.
-C. Pilot fund: money for trying new approaches on a small scale. It favours Dilaerk, Gubeis, Loustam; it harms Breke. Here it favours Gotrur, because Gotrur is paid in full for what it gives up, and more. Here it harms Lybraerk, because it comes with conditions Lybraerk cannot meet.
-   Setting 1 (cost 2): Gotrur +3, Dilaerk +1, Breke −2, Lybraerk −2, Gubeis +1, Loustam +2.
-   Setting 2 (cost 5): Gotrur +4, Dilaerk +3, Breke −5, Lybraerk −2, Gubeis +2, Loustam +2.
+C. Pilot fund: money for trying new approaches on a small scale. It favours Dilaerk, Vaemax, Loustam; it harms Skukand. Here it favours Gotrur, because Gotrur is paid in full for what it gives up, and more. Here it harms Koudith, because it comes with conditions Koudith cannot meet.
+   Setting 1 (cost 2): Gotrur +3, Dilaerk +1, Skukand −2, Koudith −2, Vaemax +1, Loustam +2.
+   Setting 2 (cost 5): Gotrur +4, Dilaerk +3, Skukand −5, Koudith −2, Vaemax +2, Loustam +2.
 D. Discount rule: sets how much weight later and less certain benefits get. It favours Dilaerk, Skukand, Vaemax; it harms Thapra. Here it favours Breke, because Breke supplies what it calls for.
    Setting 1 (cost 3): Dilaerk +2, Skukand +2, Breke +1, Thapra −2, Vaemax +2.
    Setting 2 (cost 6): Dilaerk +2, Skukand +4, Breke +3, Thapra −4, Vaemax +2.
@@ -96,4 +96,4 @@ Question. (a) What is the largest number of the numbered demands that a single p
 End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}
 ```
 
-Computed answer: `FINAL: {"a": 15, "b": 89}`
+Computed answer: `FINAL: {"a": 15, "b": 56}`

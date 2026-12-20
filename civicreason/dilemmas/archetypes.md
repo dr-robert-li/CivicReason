@@ -85,7 +85,7 @@ No row names a real country, people, person or event. Rows describe a structure 
 | conflict | The spoiler at the table | S W | signatories; hold-out faction; civilians; outside guarantors; monitors | seat at the talks; ceasefire zone; disarmament schedule; aid access; penalties for defectors | Bringing in the wrecker gives a veto to those who want failure; leaving them out invites violence. | stability play credibility knot delay | no |
 | conflict | Sanctions that hurt the wrong people | W | sanctioning bloc; targeted rulers; civilians of the target; trading neighbours; relief agencies | trade embargo; targeted asset freeze; relief exemption; neighbour compensation; review clause | The tool short of war lands on civilians and must cost the sender to be believed. | credibility play tradeoff robust incentives | no |
 | conflict | The protector and the free riders | M S W | protector; sheltered members; exposed frontier; protector's taxpayers; pact council | contribution target; basing fees; withdrawal clause; joint command; burden formula | The protector's only lever is a threat to leave, and carrying it out destroys what the pact is for. | play credibility stability delay incentives | no |
-| conflict | Power sharing that freezes the conflict | M S | first community; second community; third community; cross-community parties; guarantors | reserved seats; mutual veto; rotation of offices; sunset review; cross-community threshold | Guaranteed shares end the fighting and fix the wartime leaders in place. | agenda stability impossible credibility overtime | yes |
+| conflict | Power sharing that freezes the conflict | M S | first community; second community; third community; cross-community parties; guarantors | reserved seats; mutual veto; rotation of offices; sunset clause; cross-community threshold | Guaranteed shares end the fighting and fix the wartime leaders in place. | agenda stability impossible credibility overtime | yes |
 | conflict | Intervene or respect the border | S W | intervening coalition; accused government; endangered population; neighbouring states; common council | authorisation rule; safe zone; arms embargo; relief corridor; exit timetable | Standing aside allows atrocity; acting without authority weakens the rule that shields the weak. | timing robust credibility principles agenda | yes |
 | conflict | Partition | S W | first community; second community; mixed districts; outside guarantors; boundary commission | boundary line; minority guarantees; right of return; shared city; transition force | A line that separates two communities strands people on both sides of it. | stability agenda impossible credibility principles | yes |
 | state_capacity | Patronage that works | M S | ward patrons; poor households; reformers; public clerks; treasury | merit hiring; direct transfers; audit; ward budgets; ombudsman | Ending favours removes the only help the poor reliably get before any rule-based help exists. | tradeoff overtime incentives knot credibility | no |
@@ -106,7 +106,7 @@ No row names a real country, people, person or event. Rows describe a structure 
 | rules | The popular leader and the term limit | M S | leader's supporters; opposition; courts; assembly; trustee for later majorities | term limit; referendum; court review; supermajority; cooling-off period | The majority's wish today meets the rule that protects majorities to come. | credibility agenda principles stability impossible | yes |
 | rules | Choosing the electoral system | M S | large parties; small parties; regional parties; voters; electoral board | proportional seats; district seats; threshold; preferential ballot; citizens' assembly | Those who must approve the change were chosen under the rule being changed. | agenda stability knot impossible play | no |
 | rules | Money in politics | M S | incumbents; challengers; large donors; small donors; electoral board | donation cap; spending cap; public funding; disclosure; matching funds | Limits protect equal voice and protect sitting members alike. | incentives agenda tradeoff play impossible | no |
-| rules | Entrenchment or easy amendment | S | present majority; protected minorities; courts; trustee for future majorities; regions | amendment threshold; eternity clause; sunset review; regional consent; referendum | Entrenchment shields minorities and freezes mistakes. | credibility agenda principles impossible timing overtime | no |
+| rules | Entrenchment or easy amendment | S | present majority; protected minorities; courts; trustee for future majorities; regions | amendment threshold; eternity clause; sunset clause; regional consent; referendum | Entrenchment shields minorities and freezes mistakes. | credibility agenda principles impossible timing overtime | no |
 | rules | Independent experts or elected control | M S W | elected ministers; independent board; voters; regulated firms; assembly | mandate; appointment rule; override power; reporting duty; term length | Insulation makes promises believable and takes decisions away from voters. | credibility incentives agenda robust delay | no |
 | rules | Banning an anti-democratic party | M S | party facing the ban; parties seeking the ban; courts; voters of the party; electoral board | ban; funding cut-off; oath requirement; court review; time limit | Tolerating a party that would end free elections risks them, and banning it uses the power it is accused of wanting. | credibility agenda principles stability timing robust | yes |
 | development | Aid with strings | S W | donor; recipient government; poor households of the recipient; donor's taxpayers; aid agencies | conditions; tranche release; direct delivery; audit; exit date | The donor will not let people starve to punish their rulers, so its conditions are not believed. | credibility incentives delay play stability | no |
@@ -494,7 +494,7 @@ an answer. The figures stated in a scenario are its only facts.
 - reserve designation: land set aside from farming and building > helps conservators, foresters; hurts growers, energy developers
 - food acreage rule: a least area that must stay in food crops > helps growers; hurts energy developers, conservators, foresters
 - carbon planting: trees planted to store carbon > helps conservators, foresters; hurts growers, energy developers
-- land price cap: a limit on what may be paid for land > helps energy developers, conservators; hurts growers, land board
+- land price cap: a limit on what may be paid for land > helps growers, energy developers, conservators; hurts land board
 - independent review > helps conservators; hurts energy developers, land board
 - transition fund > helps growers, foresters; hurts land board
 - sunset review > helps energy developers, foresters; hurts conservators
@@ -599,7 +599,7 @@ an answer. The figures stated in a scenario are its only facts.
 - office holders: wants to show results within its term; fears paying for safety that a successor will take the credit for
 - insurers: wants to see risks reduced before it covers them; fears losses that no premium was set for
 - reserve fund: money kept ready for emergencies > helps exposed districts, relief agencies, insurers; hurts treasury, office holders
-- defence works: structures built to reduce the damage > helps exposed districts, insurers; hurts treasury, relief agencies, office holders
+- defence works: structures built to reduce the damage > helps exposed districts, relief agencies, insurers; hurts treasury, office holders
 - relief budget: money for help after the event > helps exposed districts, relief agencies, office holders; hurts treasury, insurers
 - drill programme: regular practice of the emergency plans > helps exposed districts, relief agencies; hurts treasury, office holders
 - building code: rules on how strongly things must be built > helps treasury, insurers; hurts exposed districts, office holders
@@ -710,7 +710,7 @@ an answer. The figures stated in a scenario are its only facts.
 - public stake: a share of the provider held by the public > helps dependent households, public offices; hurts provider, rival providers
 - step-in right: lets the authorities take over operation in a crisis > helps dependent households, public offices, regulator; hurts provider
 - price rule: sets how the provider's charges are fixed > helps dependent households, public offices; hurts provider, rival providers
-- second provider: brings in another supplier alongside the first > helps dependent households, rival providers; hurts provider, public offices
+- second provider: brings in another supplier alongside the first > helps dependent households, public offices, rival providers; hurts provider
 - independent review > helps dependent households, rival providers; hurts provider, regulator
 - transition fund > helps provider, rival providers; hurts public offices
 - sunset review > helps provider; hurts dependent households, regulator
@@ -814,7 +814,7 @@ an answer. The figures stated in a scenario are its only facts.
 - employers at the destination: wants to hire trained staff where it can find them; fears paying for training it did not order
 - origin's treasury: wants to see a return on what it spent on training; fears funding schools for the benefit of richer places
 - training schools: wants to keep its standing and its students; fears rules that make its degree a chain
-- service bond: requires graduates to work at home for a set time > helps patients at the origin, origin's treasury, training schools; hurts emigrant professionals, employers at the destination
+- service bond: requires graduates to work at home for a set time > helps patients at the origin, origin's treasury; hurts emigrant professionals, employers at the destination, training schools
 - training levy on recruiters: a charge on those who hire trained staff away > helps patients at the origin, origin's treasury, training schools; hurts emigrant professionals, employers at the destination
 - return incentives: payments and posts for those who come back > helps emigrant professionals, patients at the origin; hurts employers at the destination, origin's treasury
 - recruitment code: agreed limits on recruiting from places that are short of staff > helps patients at the origin, training schools; hurts emigrant professionals, employers at the destination
@@ -1411,10 +1411,11 @@ an answer. The figures stated in a scenario are its only facts.
 - reserved seats: seats set aside for each community > helps third community; hurts cross-community parties
 - mutual veto: lets each community block decisions that touch it > helps guarantors; hurts third community, cross-community parties
 - rotation of offices: passes the top posts between communities in turn > helps third community; hurts cross-community parties
-- sunset review: a date on which the arrangement must be looked at again > helps third community, cross-community parties; hurts guarantors
+- sunset clause: a date on which the guaranteed shares lapse unless renewed > helps third community, cross-community parties; hurts guarantors
 - cross-community threshold: requires support from more than one community for a decision > helps third community, cross-community parties
 - independent review > helps guarantors; hurts cross-community parties
 - transition fund > helps third community; hurts guarantors
+- sunset review > helps cross-community parties; hurts guarantors
 
 ### Intervene or respect the border
 - stake: What is at stake is whether outside states may use force inside a border to stop the killing of civilians. / At stake is the rule against intervention, weighed against the people it leaves unprotected.
@@ -1461,7 +1462,7 @@ an answer. The figures stated in a scenario are its only facts.
 - reformers: wants to see public help given by rule and not by favour; fears reforms that hurt the very people they are for
 - public clerks: wants to be hired and promoted on its work; fears being caught between old masters and new rules
 - treasury: wants to know where the money goes; fears paying twice, for the old system and for the new
-- merit hiring: fills public posts by examination and record > helps reformers, treasury; hurts ward patrons, poor households, public clerks
+- merit hiring: fills public posts by examination and record > helps reformers, public clerks, treasury; hurts ward patrons, poor households
 - direct transfers: pays help straight to households > helps poor households, reformers; hurts ward patrons, treasury
 - audit: checks how public money was spent > helps reformers, treasury; hurts ward patrons, public clerks
 - ward budgets: money that each ward decides how to spend > helps ward patrons, poor households; hurts reformers, treasury
@@ -1605,7 +1606,7 @@ an answer. The figures stated in a scenario are its only facts.
 - insurers: wants to settle claims at the lowest cost; fears a ban that makes its cover worthless
 - security office: wants to break the business model of the attackers; fears victims that hide attacks to avoid the rules
 - software makers: wants to fix flaws on its own schedule; fears duties and blame for every weakness that is found
-- payment ban: forbids paying those who hold systems to ransom > helps other likely targets, insurers, security office; hurts attacked hospital
+- payment ban: forbids paying those who hold systems to ransom > helps other likely targets, security office; hurts attacked hospital, insurers
 - disclosure duty: requires known weaknesses to be made known > helps other likely targets, security office; hurts attacked hospital, software makers
 - shared defence fund: common money for protection and recovery > helps attacked hospital, other likely targets; hurts insurers, software makers
 - insurance rule: sets what insurers may and may not cover > helps other likely targets, security office; hurts attacked hospital, insurers
@@ -1662,7 +1663,7 @@ an answer. The figures stated in a scenario are its only facts.
 - child allowance: a payment for each child > helps pension fund; hurts treasury
 - childcare places: funded places for the care of young children > helps employers, pension fund; hurts treasury
 - parental leave: paid time off work for new parents > helps pension fund; hurts employers, treasury
-- later retirement: raises the age at which a pension begins > helps pension fund, treasury; hurts employers
+- later retirement: raises the age at which a pension begins > helps employers, pension fund, treasury
 - housing priority: moves families up the list for housing > helps employers; hurts treasury
 - independent review > helps treasury; hurts pension fund
 - transition fund > helps employers; hurts treasury
@@ -1678,7 +1679,7 @@ an answer. The figures stated in a scenario are its only facts.
 - treasury: wants to spend where the people are; fears paying for full services in emptying places
 - young leavers: wants to have a reason to come back, or leave to go; fears being tied to a place by guilt
 - service subsidy: public money to keep services open > helps remaining residents, service providers; hurts regional centre, treasury
-- consolidation of services: merges services into fewer and larger sites > helps regional centre, treasury; hurts remaining residents, service providers
+- consolidation of services: merges services into fewer and larger sites > helps regional centre, service providers, treasury; hurts remaining residents
 - relocation grants: money for households that move > helps regional centre, young leavers; hurts remaining residents, treasury
 - planned closure: a timetable for winding down services in the town > helps regional centre, treasury; hurts remaining residents, service providers
 - transport link: connects the town to the regional centre > helps remaining residents, regional centre, young leavers; hurts service providers, treasury
@@ -1787,11 +1788,12 @@ an answer. The figures stated in a scenario are its only facts.
 - regions: wants to keep its consent necessary; fears changes made over its head
 - amendment threshold: sets the share of votes needed to change the text > helps protected minorities, courts, regions; hurts present majority, trustee for future majorities
 - eternity clause: places certain provisions beyond amendment > helps protected minorities, courts; hurts present majority, trustee for future majorities
-- sunset review: a date on which provisions must be looked at again > helps present majority, trustee for future majorities; hurts protected minorities, courts
+- sunset clause: a date on which provisions lapse unless renewed > helps present majority, trustee for future majorities; hurts protected minorities, courts
 - regional consent: requires regions to agree to a change > helps protected minorities, regions; hurts present majority, trustee for future majorities
 - referendum: puts the question to a direct vote > helps present majority, trustee for future majorities; hurts protected minorities, courts, regions
 - independent review > helps protected minorities, courts; hurts present majority
 - transition fund > helps present majority, regions; hurts courts
+- sunset review > helps present majority, trustee for future majorities; hurts protected minorities
 
 ### Independent experts or elected control
 - stake: What is at stake is which decisions are taken by an independent board of experts and which by elected ministers. / At stake is how far a technical body is insulated from the voters.
@@ -1820,7 +1822,7 @@ an answer. The figures stated in a scenario are its only facts.
 - courts: wants to apply the clause as it was meant; fears deciding an election from the bench
 - voters of the party: wants to see its vote counted; fears being treated as an enemy of the state
 - electoral board: wants to run a contest that all accept; fears an election whose losers call it rigged
-- ban: decides whether the party may contest elections > helps electoral board; hurts voters of the party
+- ban: decides whether the party may contest elections > hurts voters of the party, electoral board
 - funding cut-off: withdraws public money from the party > helps courts; hurts voters of the party
 - oath requirement: requires candidates to swear to uphold free elections > helps courts, electoral board; hurts voters of the party
 - court review: lets the courts test the measure > helps courts, voters of the party; hurts electoral board
@@ -1876,7 +1878,7 @@ an answer. The figures stated in a scenario are its only facts.
 - recipients: wants to have help it can rely on; fears being the subject of somebody's experiment
 - evidence threshold: sets how much proof a programme needs to be funded > helps measurable programmes, donors, evaluators; hurts long-shot programmes
 - portfolio share: sets the part of the fund given to each kind of programme > helps long-shot programmes, recipients; hurts measurable programmes, donors
-- pilot fund: money for trying new approaches on a small scale > helps long-shot programmes, evaluators, recipients; hurts measurable programmes
+- pilot fund: money for trying new approaches on a small scale > helps long-shot programmes, evaluators; hurts measurable programmes, recipients
 - discount rule: sets how much weight later and less certain benefits get > helps long-shot programmes, recipients; hurts measurable programmes, evaluators
 - review cycle: sets how often funding decisions are looked at again > helps measurable programmes, donors, evaluators; hurts long-shot programmes, recipients
 - independent review > helps long-shot programmes, recipients; hurts evaluators
@@ -1892,7 +1894,7 @@ an answer. The figures stated in a scenario are its only facts.
 - rural households: wants to have land, work and a road; fears being fenced out in the name of nature
 - industry: wants to be free to invest where the resources are; fears rules that change with each round of talks
 - common fund: wants to turn pledges into steady payments; fears promises that are not paid in
-- development works: roads, dams and plants that open the area to use > helps poor polity, industry; hurts rich polities, rural households
+- development works: roads, dams and plants that open the area to use > helps poor polity, rural households, industry; hurts rich polities
 - conservation duty: an obligation to keep certain areas untouched > helps rich polities; hurts poor polity, industry
 - compensation transfers: payments from richer polities for growth forgone > helps poor polity, rural households; hurts rich polities, common fund
 - clean technology grant: money for cleaner ways of producing > helps poor polity, industry; hurts rich polities, common fund

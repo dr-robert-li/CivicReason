@@ -100,6 +100,16 @@ Words and figures of the Dilemmas tier
   every scenario about one described effect in six runs against the usual direction and says why.
   Why: so that a lever's description and its figures agree, while the reversed effects keep the words from
   giving the answer.
+- The archetype table no longer names a lever twice in one archetype. "Power sharing that freezes the conflict"
+  and "Entrenchment or easy amendment" had "sunset review" as a lever of their own, which is also one of the
+  three spare levers every archetype is given, so two options of an item could read the same. Their own lever
+  is now "sunset clause" (the arrangement lapses unless renewed), and the table refuses to load with a lever
+  named twice.
+- Eleven directions in the archetype table are turned to agree with the role's own stated want or fear (for
+  example, public clerks who want "to be hired and promoted on its work" are now helped by merit hiring, not
+  hurt). Items drawn from the edited archetypes change, figures included, and nine samples are regenerated.
+  Why: a second reading of the table found cells that contradicted the role they belong to. The other cells
+  that reading questioned are not changed here.
 - A baseline that reads only the words is held to the bound on a random answer.
 
 Protocol and scoring

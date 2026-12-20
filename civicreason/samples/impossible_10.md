@@ -9,22 +9,22 @@ Gyvateisk is a commonwealth. Before it: one field, four claims. What is at stake
 
 The parties (each is called by its name from here on):
 - Pynynd (growers): aims to keep good land in food; dreads being outbid for the ground it farms. Alone and at their top settings, G does most for it and C most against it.
-- Nobrik (energy developers): hopes to have sites for its crops and plant; worries about rules that change after it has invested. Alone and at their top settings, A does most for it and F most against it.
-- Toutaer (conservators): aims to keep wild land wild; dreads losing it a field at a time. Alone and at their top settings, B does most for it and H most against it.
+- Nobrik (energy developers): hopes to have sites for its crops and plant; worries about rules that change after it has invested. Alone and at their top settings, A does most for it and C most against it.
+- Toutaer (conservators): aims to keep wild land wild; dreads losing it a field at a time. Alone and at their top settings, B does most for it and F most against it.
 - Steithe (foresters): wants to plant and manage woodland for the long term; fears land prices that planting cannot pay. Alone and at its top setting, D does most for it; no lever alone sets it back.
-- Raetom (land board): hopes to settle the uses without a fight on every parcel; worries about a plan that every side ignores. No lever alone moves it.
+- Raetom (land board): hopes to settle the uses without a fight on every parcel; worries about a plan that every side ignores. Alone and at their top settings, E does most for it and G most against it.
 - Zeges (growers): aims to keep good land in food; dreads being outbid for the ground it farms. Alone and at its top setting, G does most for it; no lever alone sets it back.
-- Gaethu (energy developers): wants to have sites for its crops and plant; fears rules that change after it has invested. Alone and at their top settings, H does most for it and E most against it.
+- Gaethu (energy developers): wants to have sites for its crops and plant; fears rules that change after it has invested. Alone and at their top settings, A does most for it and D most against it.
 - Beithes (conservators): aims to keep wild land wild; dreads losing it a field at a time. Alone and at their top settings, F does most for it and H most against it.
-- Risul (foresters): hopes to plant and manage woodland for the long term; worries about land prices that planting cannot pay. Alone and at its top setting, D does most for it; no lever alone sets it back.
-- Bouzith (land board): hopes to settle the uses without a fight on every parcel; worries about a plan that every side ignores. Alone and at its top setting, E does most against it; no lever alone helps it.
-- Deskur (growers): aims to keep good land in food; dreads being outbid for the ground it farms. Alone and at its top setting, C does most for it; no lever alone sets it back.
-- Mizux (energy developers): aims to have sites for its crops and plant; dreads rules that change after it has invested. Alone and at their top settings, E does most for it and A most against it.
+- Risul (foresters): hopes to plant and manage woodland for the long term; worries about land prices that planting cannot pay. Alone and at its top setting, G does most for it; no lever alone sets it back.
+- Bouzith (land board): hopes to settle the uses without a fight on every parcel; worries about a plan that every side ignores. Alone and at its top setting, F does most against it; no lever alone helps it.
+- Deskur (growers): aims to keep good land in food; dreads being outbid for the ground it farms. Alone and at its top setting, G does most for it; no lever alone sets it back.
+- Mizux (energy developers): aims to have sites for its crops and plant; dreads rules that change after it has invested. Alone and at their top settings, F does most for it and A most against it.
 - Pydysk (conservators): aims to keep wild land wild; dreads losing it a field at a time. Alone and at their top settings, B does most for it and H most against it.
 - Zeihas (foresters): hopes to plant and manage woodland for the long term; worries about land prices that planting cannot pay. Alone and at their top settings, H does most for it and C most against it.
-- Vaefynd (land board): aims to settle the uses without a fight on every parcel; dreads a plan that every side ignores. Alone and at their top settings, F does most for it and G most against it.
-- Thagroul (growers): hopes to keep good land in food; worries about being outbid for the ground it farms. Alone and at their top settings, G does most for it and A most against it.
-- Skekum (energy developers): hopes to have sites for its crops and plant; worries about rules that change after it has invested. Alone and at its top setting, E does most for it; no lever alone sets it back.
+- Vaefynd (land board): aims to settle the uses without a fight on every parcel; dreads a plan that every side ignores. Alone and at its top setting, E does most against it; no lever alone helps it.
+- Thagroul (growers): hopes to keep good land in food; worries about being outbid for the ground it farms. Alone and at their top settings, E does most for it and A most against it.
+- Skekum (energy developers): hopes to have sites for its crops and plant; worries about rules that change after it has invested. Alone and at their top settings, A does most for it and F most against it.
 - Zatryl (conservators): wants to keep wild land wild; fears losing it a field at a time. Alone and at their top settings, A does most for it and H most against it.
 
 A party's position is a number of draezak; higher is better for that party. Present positions: Pynynd 13, Nobrik 9, Toutaer 13, Steithe 6, Raetom 11, Zeges 10, Gaethu 12, Beithes 12, Risul 8, Bouzith 8, Deskur 11, Mizux 10, Pydysk 6, Zeihas 13, Vaefynd 13, Thagroul 11, Skekum 7, Zatryl 7.
@@ -50,74 +50,74 @@ D. Carbon planting: trees planted to store carbon. It works for Steithe, Risul, 
    Setting 2 (cost 5): Steithe +7, Gaethu −4, Risul +4, Mizux −5, Zeihas +2, Zatryl +5.
    Setting 3 (cost 7): Steithe +9, Gaethu −6, Risul +6, Mizux −7, Zeihas +4, Zatryl +6.
    Setting 4 (cost 8): Steithe +13, Gaethu −8, Risul +8, Mizux −8, Zeihas +4, Zatryl +9.
-E. Land price cap: a limit on what may be paid for land. It works for Nobrik, Mizux, Pydysk, Skekum; it works against Bouzith. Here it works against Gaethu, because it draws activity away from Gaethu.
-   Setting 1 (cost 1): Nobrik +2, Gaethu −4, Bouzith −2, Mizux +3, Pydysk +2, Skekum +4.
-   Setting 2 (cost 4): Nobrik +2, Gaethu −7, Bouzith −2, Mizux +6, Pydysk +2, Skekum +7.
-   Setting 3 (cost 5): Nobrik +3, Gaethu −9, Bouzith −4, Mizux +10, Pydysk +3, Skekum +9.
-   Setting 4 (cost 7): Nobrik +4, Gaethu −12, Bouzith −4, Mizux +12, Pydysk +5, Skekum +12.
-F. Independent review: an outside body that examines how the arrangement is working. It works for Beithes, Zatryl; it works against Nobrik, Mizux. Here it works against Toutaer, because it is paid for by a levy on Toutaer. Here it works for Gaethu, because Gaethu is paid in full for what it gives up, and more. Here it works for Vaefynd, because it lifts a heavier burden that Vaefynd carried before.
-   Setting 1 (cost 1): Nobrik −3, Toutaer −1, Gaethu +3, Beithes +4, Mizux −2, Vaefynd +1, Zatryl +1.
-   Setting 2 (cost 4): Nobrik −5, Toutaer −3, Gaethu +5, Beithes +7, Mizux −5, Vaefynd +3, Zatryl +3.
-   Setting 3 (cost 7): Nobrik −6, Toutaer −3, Gaethu +7, Beithes +10, Mizux −6, Vaefynd +3, Zatryl +4.
-   Setting 4 (cost 10): Nobrik −9, Toutaer −4, Gaethu +8, Beithes +12, Mizux −9, Vaefynd +5, Zatryl +4.
-G. Transition fund: money that eases the change for those it hits. It works for Pynynd, Steithe, Zeges, Zeihas, Thagroul; it works against Vaefynd.
-   Setting 1 (cost 3): Pynynd +3, Steithe +1, Zeges +3, Zeihas +3, Vaefynd −3, Thagroul +4.
-   Setting 2 (cost 6): Pynynd +4, Steithe +3, Zeges +6, Zeihas +7, Vaefynd −6, Thagroul +7.
-   Setting 3 (cost 9): Pynynd +7, Steithe +4, Zeges +10, Zeihas +10, Vaefynd −10, Thagroul +9.
-   Setting 4 (cost 12): Pynynd +8, Steithe +5, Zeges +12, Zeihas +12, Vaefynd −12, Thagroul +13.
+E. Land price cap: a limit on what may be paid for land. It works for Toutaer, Deskur, Pydysk, Thagroul; it works against Vaefynd. Here it works for Raetom, because Raetom supplies what it calls for.
+   Setting 1 (cost 1): Toutaer +2, Raetom +4, Deskur +2, Pydysk +3, Vaefynd −2, Thagroul +4.
+   Setting 2 (cost 4): Toutaer +2, Raetom +7, Deskur +2, Pydysk +6, Vaefynd −2, Thagroul +7.
+   Setting 3 (cost 5): Toutaer +3, Raetom +9, Deskur +4, Pydysk +10, Vaefynd −3, Thagroul +9.
+   Setting 4 (cost 7): Toutaer +4, Raetom +12, Deskur +4, Pydysk +12, Vaefynd −5, Thagroul +12.
+F. Independent review: an outside body that examines how the arrangement is working. It works for Beithes, Pydysk; it works against Bouzith, Skekum. Here it works against Toutaer, because it is paid for by a levy on Toutaer. Here it works for Raetom, because Raetom is paid in full for what it gives up, and more. Here it works for Mizux, because it lifts a heavier burden that Mizux carried before.
+   Setting 1 (cost 1): Toutaer −3, Raetom +1, Beithes +3, Bouzith −4, Mizux +2, Pydysk +1, Skekum −1.
+   Setting 2 (cost 4): Toutaer −5, Raetom +3, Beithes +5, Bouzith −7, Mizux +5, Pydysk +3, Skekum −3.
+   Setting 3 (cost 7): Toutaer −6, Raetom +3, Beithes +7, Bouzith −10, Mizux +6, Pydysk +3, Skekum −4.
+   Setting 4 (cost 10): Toutaer −9, Raetom +4, Beithes +8, Bouzith −12, Mizux +9, Pydysk +5, Skekum −4.
+G. Transition fund: money that eases the change for those it hits. It works for Pynynd, Steithe, Zeges, Risul, Deskur, Thagroul; it works against Raetom.
+   Setting 1 (cost 1): Pynynd +2, Steithe +1, Raetom −3, Zeges +3, Risul +4, Deskur +3, Thagroul +3.
+   Setting 2 (cost 4): Pynynd +5, Steithe +2, Raetom −7, Zeges +7, Risul +7, Deskur +7, Thagroul +5.
+   Setting 3 (cost 7): Pynynd +7, Steithe +3, Raetom −9, Zeges +10, Risul +9, Deskur +9, Thagroul +6.
+   Setting 4 (cost 10): Pynynd +9, Steithe +5, Raetom −12, Zeges +13, Risul +13, Deskur +13, Thagroul +8.
 H. Sunset review: a date on which the arrangement must be looked at again. It works for Gaethu, Zeihas; it works against Toutaer, Beithes, Pydysk, Zatryl.
-   Setting 1 (cost 1): Toutaer −3, Gaethu +3, Beithes −2, Pydysk −2, Zeihas +3, Zatryl −2.
-   Setting 2 (cost 2): Toutaer −4, Gaethu +6, Beithes −3, Pydysk −4, Zeihas +7, Zatryl −5.
-   Setting 3 (cost 4): Toutaer −7, Gaethu +9, Beithes −3, Pydysk −7, Zeihas +9, Zatryl −7.
-   Setting 4 (cost 6): Toutaer −8, Gaethu +13, Beithes −5, Pydysk −9, Zeihas +13, Zatryl −9.
+   Setting 1 (cost 3): Toutaer −2, Gaethu +2, Beithes −1, Pydysk −2, Zeihas +2, Zatryl −1.
+   Setting 2 (cost 5): Toutaer −5, Gaethu +2, Beithes −2, Pydysk −3, Zeihas +2, Zatryl −3.
+   Setting 3 (cost 7): Toutaer −6, Gaethu +4, Beithes −4, Pydysk −4, Zeihas +4, Zatryl −4.
+   Setting 4 (cost 9): Toutaer −8, Gaethu +5, Beithes −4, Pydysk −4, Zeihas +5, Zatryl −4.
 
 Joint effects, added on top when both conditions hold:
-- B at 2 or higher and C at 2 or higher: Pydysk +4.
-- A at 3 or higher and D at 1 or higher: Raetom −4.
-- B at 3 or higher and D at 4 or higher: Steithe +3.
-- A at 3 or higher and D at 3 or higher: Raetom +2.
-- A at 3 or higher and D at 3 or higher: Pynynd +2.
-- C at 1 or higher and D at 4 or higher: Zeges −3.
-- C at 3 or higher and D at 1 or higher: Toutaer −2.
-- E at 4 or higher and F at 2 or higher: Vaefynd −3.
-- A at 1 or higher and B at 2 or higher: Skekum −2.
-- F at 2 or higher and H at 3 or higher: Deskur +3.
-- D at 4 or higher and G at 3 or higher: Risul −2.
-- E at 3 or higher and F at 1 or higher: Bouzith −3.
+- A at 2 or higher and E at 1 or higher: Gaethu −3.
+- D at 1 or higher and F at 1 or higher: Vaefynd −2.
+- E at 2 or higher and H at 4 or higher: Pynynd +2.
+- F at 3 or higher and H at 1 or higher: Pydysk −3.
+- A at 4 or higher and H at 2 or higher: Zeges −3.
+- C at 1 or higher and G at 1 or higher: Mizux −2.
+- B at 4 or higher and H at 2 or higher: Nobrik −3.
+- B at 3 or higher and H at 3 or higher: Raetom +4.
+- C at 4 or higher and E at 4 or higher: Vaefynd −2.
+- E at 3 or higher and G at 3 or higher: Deskur −4.
+- B at 2 or higher and E at 2 or higher: Zeihas −3.
+- G at 4 or higher and H at 3 or higher: Raetom −4.
 
 Demands. Each party states what it requires of the package.
-1. Risul will not accept a position below 8.
-2. Gaethu will not accept a position below 11.
-3. Zeihas will not accept D above setting 3, unless F is at setting 3 or higher.
-4. Zeges insists that B be at setting 3 or higher.
-5. Pynynd insists that A be at setting 2 or higher.
-6. Deskur will not accept a position below 11.
-7. Thagroul will not accept a position below 11.
-8. Bouzith will not accept a position below 8.
-9. Nobrik will not let the costs of the settings chosen add up to more than 30.
-10. Zeges will not accept a position below 8.
-11. Toutaer will not accept C above setting 2, unless D is at setting 4 or higher.
-12. Mizux insists that G be at setting 1 or higher.
-13. Zeihas will not accept G above setting 0, unless A is at setting 2 or higher.
-14. Vaefynd insists that D be at setting 2 or higher.
-15. Deskur insists that H be at setting 2 or higher.
-16. Bouzith will not accept A above setting 3, unless B is at setting 2 or higher.
-17. Mizux will not accept H above setting 3, unless B is at setting 4 or higher.
-18. Vaefynd will not accept a position below 14.
-19. Pydysk will not accept a position below 4.
-20. Beithes will not accept B above setting 3.
-21. Steithe will not accept a position below 7.
-22. Raetom will not accept F above setting 0, unless E is at setting 3 or higher.
-23. Nobrik will not accept a position below 8.
-24. Steithe insists that C be at setting 2 or higher.
-25. Vaefynd insists that F be at setting 1 or higher.
-26. Mizux will not accept a position below 8.
-27. Skekum insists that E be at setting 3 or higher.
-28. Zatryl will not accept a position below 5.
-29. Skekum will not accept a position below 7.
-30. Raetom will not accept E above setting 3, unless H is at setting 4 or higher.
-31. Zeihas will not accept a position below 14.
-32. Pynynd will not accept a position below 12.
+1. Zeihas insists that D be at setting 2 or higher.
+2. Thagroul will not accept a position below 9.
+3. Vaefynd will not accept B above setting 1.
+4. Gaethu will not let the costs of the settings chosen add up to more than 24.
+5. Gaethu will not accept a position below 13.
+6. Deskur will not accept a position below 10.
+7. Steithe will not accept a position below 7.
+8. Zatryl will not accept a position below 8.
+9. Bouzith will not accept E above setting 3, unless A is at setting 2 or higher.
+10. Mizux will not accept D above setting 3, unless B is at setting 4 or higher.
+11. Toutaer will not accept a position below 11.
+12. Raetom will not accept G above setting 0, unless E is at setting 3 or higher.
+13. Raetom will not accept a position below 10.
+14. Mizux insists that C be at setting 2 or higher.
+15. Thagroul will not accept F above setting 3, unless E is at setting 3 or higher.
+16. Mizux insists that G be at setting 4 or higher.
+17. Vaefynd will not accept a position below 13.
+18. Pydysk insists that H be at setting 1 or higher.
+19. Beithes will not accept a position below 13.
+20. Mizux will not accept a position below 10.
+21. Raetom will not accept C above setting 3, unless H is at setting 4 or higher.
+22. Zeges will not accept a position below 9.
+23. Skekum will not accept a position below 6.
+24. Nobrik will not accept a position below 9.
+25. Pynynd will not accept H above setting 2, unless D is at setting 2 or higher.
+26. Vaefynd insists that A be at setting 1 or higher.
+27. Bouzith will not accept a position below 8.
+28. Zeges insists that F be at setting 3 or higher.
+29. Pynynd will not accept a position below 12.
+30. Zeihas will not accept A above setting 0, unless B is at setting 2 or higher.
+31. Zatryl insists that E be at setting 1 or higher.
+32. Beithes insists that B be at setting 1 or higher.
 ```
 
 ## Question 1
@@ -127,7 +127,7 @@ Question. (a) What is the largest number of the numbered demands that a single p
 End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}
 ```
 
-Computed answer: `FINAL: {"a": 29, "b": 4}`
+Computed answer: `FINAL: {"a": 26, "b": 482}`
 
 ## Question 2
 

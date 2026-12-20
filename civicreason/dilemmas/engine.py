@@ -75,6 +75,7 @@ def _table():
     spare = blocks.get("Spare levers", {})
     for a in rows:
         b = blocks.get(a["name"], {})
+        assert len({x.lower() for x in a["levers"] + _SPARE}) == len(a["levers"]) + len(_SPARE), ("a lever is named twice", a["name"])
         a["story"] = {**{k: b.get(k, "").split(" / ") for k in ("stake", "origin", "hard")},
                       "roles": {r: tuple(x.split(" ", 2)[2] if i == 0 else x.split(" ", 1)[1] for i, x in enumerate(b[r].split("; "))) for r in a["roles"] if r in b},
                       "levers": {x: (b | spare).get(x, "") for x in a["levers"] + _SPARE},
