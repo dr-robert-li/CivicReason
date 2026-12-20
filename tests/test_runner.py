@@ -91,7 +91,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         s, url = self.server, urlparse(self.path)
-        parts = url.path.split("/")  # /v1/batches/<id>[/results]
+        parts = url.path.split("/")  # /v1/batches/<id>[/results], or /v1/models/<model>/endpoints
+        if parts[2] == "models":  # a listing only when a test sets one
+            return self._send(*(200, {"data": {"endpoints": s.listing}}) if s.listing else (404, {"error": {"message": "Not Found"}}))
         b = s.batches[parts[3]]
         s.headers.append({k.lower(): v for k, v in self.headers.items()})
         if len(parts) == 4:
@@ -112,6 +114,7 @@ class Handler(BaseHTTPRequestHandler):
 def stub():
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     server.seen, server.headers, server.submitted, server.batches, server.reject = [], [], [], {}, []
+    server.listing = None
     server.flaky, server.broke, server.batch_cost, server.ends, server.pages = True, False, 0.5, "completed", 0
     server.url = f"http://127.0.0.1:{server.server_address[1]}/v1"
     server.handle_error = lambda *a: None  # a reply written after the client gave up waiting is not news
@@ -149,7 +152,7 @@ def test_direct_path_streams_and_writes_rows_and_traces(stub, tmp_path):
     assert by("reasoning_available")[:8] == ["full", "full", "full", "full", "full", "none", "summary", "none"]
     assert by("finish_reason")[:5] == ["stop", "stop", "stop", "length", "content_filter"] and by("confidence")[:3] == [90.0, 80.0, None]
     r = rows["stub/1/0/q0"]
-    assert set(r) == {"id", "tier", "theme", "module", "level", "seed", "scenario", "model", "spec_version", "served_model", "served_provider", "response_id", "params", "rejected",
+    assert set(r) == {"id", "tier", "theme", "module", "level", "seed", "scenario", "model", "spec_version", "served_model", "served_provider", "response_id", "params", "rejected", "unsupported",
                       "prompt_sha256", "trace_sha256", "finish_reason", "cause", "outcome", "score", "sub_scores", "final", "expected", "confidence",
                       "reasoning_available", "reasoning_chars", "usage", "cost", "seconds"}
     assert (r["served_provider"], r["served_model"], r["response_id"], r["model"]) == ("StubCo", "stub-1", "gen-1", "author/m")
@@ -200,6 +203,21 @@ def test_rejected_parameter_is_dropped_once_and_recorded(stub, tmp_path):
     assert [rows[i["id"]]["outcome"] for i in its] == ["answered", "answered", "api_error"], "a 400 that names no optional parameter is not sent again"
 
 
+def test_parameter_the_listing_does_not_support_is_sent_and_recorded(stub, tmp_path):
+    """An endpoint may drop a parameter without an error. The listing says which; the request is unchanged."""
+    out, its = tmp_path / "m.jsonl", _items(["right", "wrong"])
+    assert run.run(its, stub.url, "author/m", out, timeout=10) == 2
+    assert all(r["unsupported"] is None for r in score.load(out).values()), "no listing: unknown"
+    assert "not supported" not in score.render(*score.rank({"m": score.load(out)}, resamples=10))
+    stub.listing = [{"supported_parameters": ["max_tokens", "seed"]}, {"supported_parameters": ["max_tokens"]}]
+    out = tmp_path / "listed.jsonl"
+    assert run.run(its, stub.url, "author/m", out, timeout=10) == 2 and stub.seen[-1]["temperature"] == run.CONFIG["temperature"]
+    rows = score.load(out)
+    assert all(r["unsupported"] == ["temperature"] and r["rejected"] == [] and r["params"]["temperature"] == run.CONFIG["temperature"] for r in rows.values())
+    assert score.summarize(rows, resamples=10)["unsupported"] == {'["temperature"]': 2}
+    assert "; temperature sent but not supported by the endpoint for this model (not applied)" in score.render(*score.rank({"m": rows}, resamples=10))
+
+
 def test_timeout_is_its_own_outcome(stub, tmp_path):
     """A request the endpoint accepted and did not answer in time is `timeout`: scored 0, kept in the denominator and
     not sent again, unlike a failed request. Time-outs in a row stop the run as failures do."""
@@ -217,22 +235,28 @@ def test_timeout_is_its_own_outcome(stub, tmp_path):
     assert run.run(_items(["slow"] * 5), stub.url, "m", tmp_path / "hung.jsonl", timeout=0.2) == run.CONFIG["max_consecutive_errors"]
 
 
-def test_output_cap_is_sent_stored_and_flagged(stub, tmp_path, monkeypatch, capsys):
-    """The cap is the benchmark's unless --max-tokens gives a lower one; what was sent is on every row and the summary
-    names it. The 95% rule is applied by the runner too: a reply at the cap is truncated though the endpoint says stop."""
+def test_output_limit_is_sent_stored_and_shown(stub, tmp_path, monkeypatch, capsys):
+    """The limit is the default unless --max-tokens gives the model's own, above or below it; what was sent is on every row
+    and the summary names it. The 95% rule is applied by the runner too: a reply at the limit is truncated though the endpoint says stop."""
     for name in ("OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.chdir(tmp_path)  # no .env here
-    assert run.CONFIG["max_tokens"] == 64000 and run.options(max_tokens=32000, reasoning_effort="low") == {"reasoning": {"effort": "low"}, "max_tokens": 32000}
+    assert run.CONFIG["max_tokens"] == 128000 and run.options(max_tokens=32000, reasoning_effort="low") == {"reasoning": {"effort": "low"}, "max_tokens": 32000}
     monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right", "wrong"]))
     run.main(["--url", stub.url, "--model", "m", "--out", "full.jsonl", "--timeout", "10", "--reasoning-effort", "low"])
     text = capsys.readouterr().out
-    assert stub.seen[-1]["max_tokens"] == 64000 and 'settings: output cap 64000; reasoning {"effort": "low"}' in text and "BELOW" not in text
+    assert stub.seen[-1]["max_tokens"] == 128000 and 'settings: output limit sent 128000; reasoning {"effort": "low"}' in text and "BELOW" not in text
     run.main(["--url", stub.url, "--model", "m", "--out", "low.jsonl", "--timeout", "10", "--max-tokens", "32000"])
     rows = score.load("low.jsonl")
     assert stub.seen[-1]["max_tokens"] == 32000 and all(r["params"]["max_tokens"] == 32000 and r["outcome"] == "answered" for r in rows.values())
-    assert "settings: output cap 32000 (BELOW the benchmark cap of 64000: scores are within the cap shown); reasoning not set (the endpoint applied its own default effort)" in capsys.readouterr().out
+    assert "settings: output limit sent 32000; reasoning not set (the endpoint applied its own default effort)" in capsys.readouterr().out
     assert score.summarize(rows, resamples=10)["max_tokens"] == {"32000": 2}
+    run.main(["--url", stub.url, "--model", "m", "--out", "high.jsonl", "--timeout", "10", "--max-tokens", "300000"])  # a model's own maximum above the default
+    assert stub.seen[-1]["max_tokens"] == 300000 and "settings: output limit sent 300000;" in capsys.readouterr().out
+    # truncation is judged against the limit the row was sent, never the default: 125,000 tokens is past 95% of the default and not of 300,000
+    assert 125000 >= score.TRUNCATED_AT * run.CONFIG["max_tokens"]
+    assert score.judged(_stored_row(1, 0, 1.0, 125000, cap=300000))["outcome"] == "answered" and score.judged(_stored_row(1, 0, 1.0, 30400, cap=32000))["outcome"] == "truncated"
+    assert score.judged({**_stored_row(1, 0, 1.0, 125000), "params": {}})["outcome"] == "answered", "a row that records no limit is not judged against the default"
     # the stub reports 7 completion tokens for every reply, so under a cap of 7 the reply is at the cap
     run.main(["--url", stub.url, "--model", "m", "--out", "tiny.jsonl", "--timeout", "10", "--max-tokens", "7"])
     r = score.load("tiny.jsonl")["stub/1/0/q0"]
@@ -276,22 +300,48 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     # level 1: 8 of 10 right; one over 16,000 and one at 30,399 fall out of the 16,000 budget; 64,000 cannot be known for the truncated row
     assert (one["responses"], one["score"], one["ci"], one["interval"]) == (10, 80.0, score.wilson(8, 10), "wilson") and one["ci"][0] < 80 < one["ci"][1]
     assert (one["truncation_rate"], one["censored"], one["complete_no_answer_rate"], one["completed_only"]) == (0.1, False, 0.1, round(800 / 9, 2))
-    assert one["within"] == {"16000": 60.0, "32000": 80.0, "64000": None}
-    assert one["tokens"] == {"median": 1000, "p90": 30399, "max": 30400, "reasoning_share": 0.5}
+    assert one["within"] == {"16000": 60.0, "32000": 80.0, "64000": None, "128000": None}
+    assert one["tokens"] == {"median": 1000, "p90": 30399, "max": 30400, "reasoning_share": 0.5, "reasoning_median": 500, "answer_median": 500, "reasoning_reported": 10}
     # level 2: one of five truncated is over the 10% line
-    assert (two["score"], two["truncation_rate"], two["censored"], two["within"]) == (80.0, 0.2, True, {"16000": 80.0, "32000": 80.0, "64000": None})
-    # level 3, run at 64,000: every budget is known, and the time-out is neither truncated nor complete
+    assert (two["score"], two["truncation_rate"], two["censored"], two["within"]) == (80.0, 0.2, True, {"16000": 80.0, "32000": 80.0, "64000": None, "128000": None})
+    # level 3, run at 64,000: every budget up to its own limit is known, 128,000 is not, and the time-out is neither truncated nor complete
     assert (three["score"], three["truncation_rate"], three["timeout_rate"], three["completed_only"]) == (50.0, 0.25, 0.25, 100.0)
-    assert three["within"] == {"16000": 25.0, "32000": 25.0, "64000": 50.0} and three["censored"]
-    assert four["within"] == {"16000": None, "32000": None, "64000": None} and four["tokens"] == {"median": None, "p90": None, "max": None, "reasoning_share": None}
+    assert three["within"] == {"16000": 25.0, "32000": 25.0, "64000": 50.0, "128000": None} and three["censored"]
+    assert four["within"] == {"16000": None, "32000": None, "64000": None, "128000": None} and four["tokens"] == {"median": None, "p90": None, "max": None, "reasoning_share": None, "reasoning_median": None, "answer_median": None, "reasoning_reported": 0}
     assert table["all"]["within"]["64000"] is None and table["all"]["score"] == s["headline"] and table["all"]["ci"] == s["headline_ci"] and table["all"]["interval"] == "bootstrap"
     assert score.wilson(0, 18) == [0.0, 17.59] and score.wilson(18, 18) == [82.41, 100.0], "an interval with width where the bootstrap of a cell of all zeros has none"
     text = score.render(*score.rank({"old": rows}, resamples=50))
-    assert "output cap MIXED" in text and "BELOW the benchmark cap of 64000" in text and "reasoning MIXED" in text
+    assert "output limit sent MIXED" in text and "BELOW" not in text and "reasoning MIXED" in text
     assert "WARNING: 1 replies stopped for length BEFORE the output cap" in text
     line = {ln.split()[0]: ln for ln in text.splitlines() if ln.startswith("  foundations/")}
-    assert line["foundations/1"].split()[-3:] == ["60.0", "80.0", "n/a"] and "CENSORED" not in line["foundations/1"] and " w " in line["foundations/1"]
-    assert line["foundations/2"].endswith("CENSORED") and line["foundations/3"].split()[-4:] == ["25.0", "25.0", "50.0", "CENSORED"]
+    assert line["foundations/1"].split()[-4:] == ["60.0", "80.0", "n/a", "n/a"] and "CENSORED" not in line["foundations/1"] and " w " in line["foundations/1"]
+    assert line["foundations/2"].endswith("CENSORED") and line["foundations/3"].split()[-5:] == ["25.0", "25.0", "50.0", "n/a", "CENSORED"]
+
+
+def test_tokens_by_level_split_into_reasoning_and_answer():
+    """Output tokens per response by level, with the reasoning count read where the endpoint puts it (under
+    `completion_tokens_details` or at the top level of `usage`) and never made up where it gives none."""
+    rows = [{**_stored_row(1, n, 1.0, used, cap=64000), "usage": {"completion_tokens": used, "completion_tokens_details": {"reasoning_tokens": think}}}
+            for n, (used, think) in enumerate([(1000, 900), (2000, 1500), (4000, 3900)])]
+    rows += [{**_stored_row(2, n, 1.0, used, cap=64000), "usage": {"completion_tokens": used, "reasoning_tokens": think}} for n, (used, think) in enumerate([(1000, 0), (3000, 2400)])]
+    rows += [{**_stored_row(2, 2, 1.0, 9000, cap=64000), "usage": {"completion_tokens": 9000}}]  # one reply of level 2 without a reasoning count
+    rows += [{**_stored_row(3, n, 1.0, used, cap=64000), "usage": {"completion_tokens": used, "completion_tokens_details": {}}} for n, used in enumerate([700, 800])]
+    rows = {r["id"]: r for r in rows}
+    assert [score.thought(r) for r in rows.values()] == [900, 1500, 3900, 0, 2400, None, None, None]
+    s = score.summarize(rows, resamples=10)
+    table = {r["row"]: r["tokens"] for r in s["levels"]}
+    assert table["foundations/1"] == {"median": 2000, "p90": 4000, "max": 4000, "reasoning_share": 0.9, "reasoning_median": 1500, "answer_median": 100, "reasoning_reported": 3}
+    # level 2: the split is over the two replies that carry a count; the third counts in the output tokens alone
+    assert table["foundations/2"] == {"median": 3000, "p90": 9000, "max": 9000, "reasoning_share": 0.6, "reasoning_median": 0, "answer_median": 600, "reasoning_reported": 2}
+    assert table["foundations/3"] == {"median": 700, "p90": 800, "max": 800, "reasoning_share": None, "reasoning_median": None, "answer_median": None, "reasoning_reported": 0}
+    assert table["foundations"] == table["all"] and table["all"]["reasoning_reported"] == 5 and table["all"]["reasoning_share"] == round(8700 / 11000, 4)
+    text = score.render(*score.rank({"m": rows}, resamples=10))
+    head = next(ln for ln in text.splitlines() if ln.startswith("  by level")).split()
+    cells = {ln.split()[0]: ln.split() for ln in text.splitlines() if ln.startswith("  foundations/")}
+    at = head.index("p50") - 1  # "by level" and "95% interval" are two words each in the heading, and so is an interval with its comma in a row
+    assert head[at:at + 9] == ["tok", "p50", "p90", "max", "reas", "p50", "ans", "p50", "reas"]
+    assert cells["foundations/1"][-10:-4] == ["2000", "4000", "4000", "1500", "100", "90.0"] and cells["foundations/2"][-7:-4] == ["0", "600", "60.0"]
+    assert cells["foundations/3"][-10:-4] == ["700", "800", "800", "n/r", "n/r", "n/r"] and "n/r: not reported, the endpoint gave no reasoning count" in text
 
 
 def test_top_dilemmas_levels_show_their_two_questions_apart():

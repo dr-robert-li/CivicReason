@@ -13,10 +13,13 @@ the Dilemmas score by theme. Every score has its no-answer rate and its answered
 summary file holds the whole score tree: headline, tier, module or question type, level, scenario, item.
 
 Under that comes a table by level: one row for the whole file, one per tier, one per tier and level. It shows
-how many replies ran out of tokens, how many were complete but gave no usable answer, how many tokens the
-replies used, and what the score would be within 16,000, 32,000 and 64,000 output tokens. The line above the
-tables names the output cap and the reasoning setting the file was run with, and says so when they are mixed
-or the cap is below the benchmark's.
+how many replies ran out of tokens, how many were complete but gave no usable answer, how many output tokens
+a reply used and how they divide into reasoning and answer, and what the score would be within 16,000, 32,000, 64,000 and 128,000 output tokens. The line above the
+tables names the output limit sent and the reasoning setting the file was run with, and says so when they are
+mixed. The limit is the model's own maximum output (128,000 where none was given): a safety stop, not a budget
+the models share. Two runs of one model at different limits differ only if replies were truncated at the limit. The reasoning effort is part of what a score is the score of: there is no
+official effort, and one model at two efforts is two entries. The line also names a temperature or seed that was sent and that the endpoint
+does not support for the model, which means it was not applied.
 
 How much each tier counts in the headline is not decided yet. By default every module and question type counts
 the same, which gives Foundations 8/21 and Dilemmas 13/21. `--tier-weights dilemmas=0.7,foundations=0.3` sets
@@ -57,7 +60,7 @@ step-by-step baseline score 0 in every scenario.
   items. Treat them as tied.
 - Outcomes per request: `answered` (a complete reply with a `FINAL:` line that parses), `no_answer` (a complete
   reply without one), `truncated` (ran out of tokens: the endpoint said so, or the reply used 95% or more of the
-  output cap; it scores zero whatever it holds), `timeout` (no reply within the timeout), `api_error` (the
+  output limit it was sent; it scores zero whatever it holds and stays in the count), `timeout` (no reply within the timeout), `api_error` (the
   request failed; it is sent again on the next run and is not scored). The scorer applies the truncation rule
   itself from what is stored with each row, so every result file is scored by the same rule, whatever cap it
   was run under. An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
@@ -70,7 +73,15 @@ step-by-step baseline score 0 in every scenario.
   both; these two rows show each alone. They appear for result files of version 0.3 or later.
 - Table by level, `completed`: the score over the replies that were neither truncated nor timed out. It stands
   beside the score and does not replace it: a model that runs out of tokens has not answered.
-- Table by level, `<=16000`, `<=32000`, `<=64000`: the score if the output cap had been that many tokens,
+- Table by level, `tok p50`, `p90`, `max`: the output tokens of one reply, reasoning and answer together, as
+  the endpoint counted them: the median, the 90th percentile and the largest over the row's replies.
+- Table by level, `reas p50`, `ans p50`, `reas %`: the median reasoning tokens of a reply, the median answer
+  tokens (output less reasoning), and the reasoning tokens as a share of the output tokens. They are taken over
+  the replies for which the endpoint reported a reasoning count; the two medians come from different replies
+  and need not add up to `tok p50`. `n/r` means not reported: the endpoint gave no reasoning count, and the
+  scorer does not estimate one. The summary file has the same figures under `tokens` in each row of `levels`,
+  with `reasoning_reported`, the number of replies that carried a count. These are tokens, not prices.
+- Table by level, `<=16000`, `<=32000`, `<=64000`, `<=128000`: the score if the output cap had been that many tokens,
   worked out from the tokens each reply used. `n/a` means it cannot be known: some reply was cut at a lower cap,
   and nobody can say what it would have done with more. A file run under a lower cap gives the score within
   that cap.

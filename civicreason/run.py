@@ -5,7 +5,7 @@
         --provider-only SLUG --no-fallbacks --deny-data-collection --reasoning-effort high --max-cost 5
     python -m civicreason.run ... --batch --batch-chunk 20   # asynchronous batch endpoint, see civicreason/batch.py
     python -m civicreason.run ... --tiers dilemmas --levels 4,5 --per-cell 1   # part of the benchmark, same item ids
-    python -m civicreason.run ... --max-tokens 32000   # a model whose own maximum is below the benchmark's output cap
+    python -m civicreason.run ... --max-tokens 32000   # the model's own documented maximum output, above or below the default
     python -m civicreason.run ... --concurrency 4      # four requests in flight, for a server that serves four at once
     python -m civicreason.run --demo        # self-check against a fake local server
     python -m civicreason.run --sizes       # prompt size estimate per module and level
@@ -39,7 +39,8 @@ from civicreason import __version__, score, trace
 CONFIG = score.CONFIG
 KEY_HOST = "openrouter.ai"  # the only host a key found in a .env file is sent to
 _LOCK = threading.Lock()  # the list of rejected parameters is shared by the requests in flight
-OPTIONAL = ("temperature", "seed", "stream_options")  # left out, and recorded, when an endpoint rejects them by name
+SAMPLING = ("temperature", "seed")  # looked up in the endpoint's listing: an endpoint may drop one without an error
+OPTIONAL = SAMPLING + ("stream_options",)  # left out, and recorded, when an endpoint rejects them by name
 CONFIDENCE = ("Just before that last line, write one line of the form CONFIDENCE: <0-100>, the chance in percent that your "
               "answer is fully correct.")
 
@@ -142,7 +143,7 @@ def call(url, api_key=None, body=None, timeout=300):
 
 
 def options(provider_only=None, no_fallbacks=False, deny_data_collection=False, reasoning_effort=None, extra=None, max_tokens=None):
-    """Request fields for the OpenRouter-style flags and for an output cap other than the config's; `extra` is merged
+    """Request fields for the OpenRouter-style flags and for an output limit other than the config's default; `extra` is merged
     last and wins."""
     provider = {}
     if provider_only:
@@ -249,6 +250,21 @@ def attempt(url, it, model, cfg, extra, rejected, timeout, api_key=None):
             return payload, None, f"{type(e).__name__}: {e}"[:300]
 
 
+def unsupported(url, model, api_key=None, timeout=5):
+    """The SAMPLING parameters that the endpoint's own listing for `model` does not give as supported: an endpoint may
+    drop such a parameter without an error, so the run was made without it though every request carried it. The
+    listing is {base}/models/{model}/endpoints, as OpenRouter publishes it. None when there is no such listing (a
+    local server): unknown. One short attempt; it never fails a run."""
+    try:
+        with call(f"{url.rstrip('/').removesuffix('/chat/completions')}/models/{model}/endpoints", api_key, timeout=timeout) as resp:
+            listed = [e["supported_parameters"] for e in json.loads(resp.read())["data"]["endpoints"]]
+    except Exception:  # no listing, no entry for the model, another shape, or too slow
+        return None
+    # ponytail: a parameter counts as supported when any provider of the model lists it; compare with the provider
+    # that served each request (`served_provider`) if models turn up whose providers differ on temperature
+    return [p for p in SAMPLING if not any(p in ps for ps in listed)] if listed else None
+
+
 def done_ids(out):
     """Request ids in the output file that have an outcome on record (anything but `api_error`)."""
     return {i for i, r in score.load(out).items() if r.get("outcome") != "api_error"} if Path(out).exists() else set()
@@ -287,8 +303,9 @@ def append(path, row):
         os.fsync(f.fileno())
 
 
-def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, seconds=None, batch=None, concurrency=1):
+def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, seconds=None, batch=None, concurrency=1, missing=None):
     """Write one request's trace record, then its result row -> the row. `reply` None is a failed request (api_error).
+    `missing` is what `unsupported` gave for the run; the row keeps the ones this request carried.
     The cause label says what the endpoint signalled (length, content_filter, moderation) or that the request timed
     out; truncation is decided by score.cut from the finish reason, the tokens used and the cap sent in `params`."""
     r = reply or {}
@@ -310,6 +327,7 @@ def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, sec
            "model": model, "spec_version": cfg["spec_version"],
            "served_model": r.get("model"), "served_provider": r.get("provider"), "response_id": r.get("id"),
            "params": {k: v for k, v in params.items() if k != "messages"}, "rejected": list(rejected),
+           "unsupported": None if missing is None else [p for p in missing if p in params],
            "prompt_sha256": hashlib.sha256(it["prompt"].encode()).hexdigest(),
            "trace_sha256": trace.append(trace.path_for(out), {"id": it["id"], "tier": it.get("tier"), "theme": it.get("theme"),
                                                                "system": cfg["system"], "prompt": it["prompt"],
@@ -347,6 +365,7 @@ def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=Non
     extra = {"stream": True, "stream_options": {"include_usage": True}, **(extra or {})}
     todo, rejected, lock = iter([it for it in items if it["id"] not in skip]), [], threading.Lock()
     st = {"sent": 0, "errors": 0, "total": spent(out), "stop": False, "raised": None}
+    missing = unsupported(url, model, api_key)
 
     def stop(why=None):  # under the lock; the first reason is the one printed
         if why and not st["stop"]:
@@ -370,7 +389,7 @@ def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=Non
                 with lock:
                     return stop(f"{e}; run again to resume")
             with lock:
-                row = record(out, it, model, cfg, params, rejected, reply, error, round(time.time() - t0, 2), concurrency=concurrency)
+                row = record(out, it, model, cfg, params, rejected, reply, error, round(time.time() - t0, 2), concurrency=concurrency, missing=missing)
                 st["total"] += row["cost"] or 0
                 st["sent"] += 1
                 st["errors"] = st["errors"] + 1 if row["outcome"] in ("api_error", "timeout") else 0
@@ -518,7 +537,7 @@ def main(argv=None):
     ap.add_argument("--no-fallbacks", action="store_true", help="never route to another provider (provider.allow_fallbacks false)")
     ap.add_argument("--deny-data-collection", action="store_true", help="only providers that do not keep or train on prompts (provider.data_collection deny)")
     ap.add_argument("--reasoning-effort", help="reasoning effort to request, for example low, medium or high (reasoning.effort)")
-    ap.add_argument("--max-tokens", type=int, metavar="N", help=f"output cap to send instead of the benchmark's {CONFIG['max_tokens']}, for a model whose own maximum is lower; recorded with every row, and the summary flags it")
+    ap.add_argument("--max-tokens", type=int, metavar="N", help=f"output limit to send: the model's own documented maximum output for this endpoint, above or below the default of {CONFIG['max_tokens']}; recorded with every row and shown in the summary")
     ap.add_argument("--max-cost", type=float, metavar="USD", help="stop, resumably, once the cost the endpoint reports for this file reaches this")
     ap.add_argument("--concurrency", type=int, default=1, metavar="N", help="requests in flight at once (default 1). Above 1 only for an endpoint that serves that many at the same time, each with the full context window: a request kept waiting in a queue is waiting against --timeout")
     ap.add_argument("--batch", action="store_true", help="use the asynchronous batch endpoint ({base}/batches) instead of one request at a time")

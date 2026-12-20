@@ -89,7 +89,7 @@ def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, 
         except (ValueError, KeyError, TypeError):
             pass  # a line torn by a crash
 
-    written = 0
+    written, missing = 0, run.unsupported(base, model, api_key)
 
     fails = {}
 
@@ -119,7 +119,7 @@ def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, 
             if item_id in got and item_id in by_id and item_id not in have:  # without a result it is sent again by a later run
                 it = by_id[item_id]
                 params = {**asked[batch_id], "seed": it["seed"]} if asked.get(batch_id) else run.request_body(it, model, cfg, extra)
-                run.record(out, it, model, cfg, params, (), *_reply(got[item_id]), batch=batch_id)
+                run.record(out, it, model, cfg, params, (), *_reply(got[item_id]), batch=batch_id, missing=missing)
                 written += 1
         closed[batch_id] = (info.get("usage") or {}).get("cost")  # the cost is reported for the whole batch only
         run.append(state, {"batch": batch_id, "status": info["status"], "cost": closed[batch_id]})

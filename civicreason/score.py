@@ -14,8 +14,8 @@ over the answered items alone). Themes cut across the tree and are reported in a
 
 Truncation is decided here from the fields stored with each row (finish reason, completion tokens, the output cap
 sent), so a result file is scored by the same rule whenever and under whatever cap it was written. A table by level
-shows, beside each score, how many responses were truncated and what the score is within 16,000, 32,000 and 64,000
-output tokens.
+shows, beside each score, how many responses were truncated and what the score is within 16,000, 32,000, 64,000
+and 128,000 output tokens.
 """
 import argparse
 import importlib
@@ -32,7 +32,7 @@ CONFIG = json.loads((Path(__file__).parent / "config.json").read_text())
 OUTCOMES = ("answered", "no_answer", "truncated", "timeout", "api_error")
 TRUNCATED_AT = 0.95  # a reply that used this share of its output cap or more is truncated, whatever the endpoint said
 CENSORED = 0.10  # a row of the table by level is marked censored when more than this share of its responses is truncated
-BUDGETS = (16000, 32000, 64000)  # output-token budgets the score is also reported within
+BUDGETS = (16000, 32000, 64000, 128000)  # output-token budgets the score is also reported within
 SENSITIVITY = (0.0, 0.3, 0.5, 0.7, 1.0)  # tier weights tried in the sensitivity table
 FIELDS = ("tier", "module", "level")  # what splits the tree below the headline, tier and module
 TWO_FROM, TWO_SINCE = 8, (0, 3)  # a Dilemmas scenario from this level up asks two questions, the type's own (q0) and the search (q1), since this version
@@ -116,13 +116,21 @@ def classify(content, finish_reason, score_fn, error=None, used=None, cap=None):
 
 
 def cap(r):
-    """The output cap a row was run at (`max_tokens` as sent), or None."""
+    """The output limit a row was run at (`max_tokens` as sent, the model's own maximum or the default), or None."""
     return (r.get("params") or {}).get("max_tokens")
 
 
 def tokens(r):
     """Completion tokens the endpoint reported for a row (reasoning included), or None."""
     return (r.get("usage") or {}).get("completion_tokens")
+
+
+def thought(r):
+    """Reasoning tokens the endpoint reported for a row, or None when it reported none: under
+    `completion_tokens_details`, or at the top level of `usage`. Never worked out from anything else."""
+    u = r.get("usage") or {}
+    a = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
+    return u.get("reasoning_tokens") if a is None else a
 
 
 def judged(r):
@@ -342,7 +350,9 @@ def _levels(rows, tree, resamples, seed, weights=None):
     that asks two questions one row for each of them (own, search), whose mean is the level's score. Each has the score as in the
     headline and its interval (Wilson where every item is right or wrong, otherwise the scenario bootstrap; file and
     tier rows keep the tree's), the score over completed responses alone, the shares of responses truncated, complete
-    without a usable answer and timed out, completion tokens, and the score within each of BUDGETS."""
+    without a usable answer and timed out, output tokens per response (median, 90th percentile, maximum; and, over
+    the responses whose reasoning count the endpoint reported, the reasoning share and the median reasoning and
+    answer tokens, None when it reported none), and the score within each of BUDGETS."""
     rs, its = [r for r in rows.values() if r["outcome"] != "api_error"], items(rows)
     full, done = _scores(its, weights), _scores({i: it for i, it in its.items() if it["complete"]}, weights)
     reps = _boot(_clusters([its], ("tier", "level")), resamples, seed) if its else []
@@ -357,9 +367,10 @@ def _levels(rows, tree, resamples, seed, weights=None):
         mine = [r for r in rs if key in _keys(r)]
         marks = [it["score"] for it in its.values() if key in _keys(it)]
         used = sorted(t for t in map(tokens, mine) if t is not None)
-        think = [(a, tokens(r)) for r in mine if tokens(r) and (a := (r["usage"].get("completion_tokens_details") or {}).get("reasoning_tokens")) is not None]
+        # ponytail: answer tokens are completion minus reasoning, the OpenAI convention (completion includes reasoning); an endpoint that counts them apart needs its own rule
+        think = [(a, tokens(r)) for r in mine if tokens(r) and (a := thought(r)) is not None]
         share = lambda outcome: round(sum(r["outcome"] == outcome for r in mine) / len(mine), 4)
-        rank = lambda q: used[math.ceil(q * len(used)) - 1] if used else None
+        rank = lambda q, v=used: v[math.ceil(q * len(v)) - 1] if v else None
         if len(key) < 2:
             ci, kind = (tree if not key else tree["children"][key[0]])["ci"], "bootstrap"
         elif all(m in (0, 1) for m in marks):
@@ -371,7 +382,9 @@ def _levels(rows, tree, resamples, seed, weights=None):
                     "truncation_rate": share("truncated"), "censored": share("truncated") > CENSORED,
                     "complete_no_answer_rate": share("no_answer"), "timeout_rate": share("timeout"),
                     "tokens": {"median": rank(0.5), "p90": rank(0.9), "max": rank(1),
-                               "reasoning_share": round(sum(a for a, _ in think) / sum(b for _, b in think), 4) if think else None},
+                               "reasoning_share": round(sum(a for a, _ in think) / sum(b for _, b in think), 4) if think else None,
+                               "reasoning_median": rank(0.5, sorted(a for a, _ in think)), "answer_median": rank(0.5, sorted(b - a for a, b in think)),
+                               "reasoning_reported": len(think)},
                     "within": {str(b): None if key in unknown[b] else round(within[b][key], 2) for b in BUDGETS}})
     return out
 
@@ -397,16 +410,17 @@ def summarize(rows, resamples=None, seed=None, weights=None):
     def count(key):
         return {str(v): sum(r.get(key) == v for r in rs) for v in sorted({r.get(key) for r in rs if r.get(key)})}
 
-    def sent(field):
+    def sent(field, where=lambda r: r.get("params") or {}, none="not set"):
         """{value as sent: number of requests} for one request field."""
-        vals = [json.dumps((r.get("params") or {}).get(field), sort_keys=True) for r in rs]
-        return {("not set" if v == "null" else v): vals.count(v) for v in sorted(set(vals))}
+        vals = [json.dumps(where(r).get(field), sort_keys=True) for r in rs]
+        return {(none if v == "null" else v): vals.count(v) for v in sorted(set(vals))}
 
     paired = [i for i in its.values() if "consistent" in i]
     first = rs[0] if rs else {}
     return {
         "model": first.get("model"), "served_model": first.get("served_model"), "served_provider": first.get("served_provider"),
         "spec_version": first.get("spec_version"), "max_tokens": sent("max_tokens"), "reasoning": sent("reasoning"),
+        "unsupported": sent("unsupported", lambda r: r, "unknown"),  # parameters sent that the endpoint's listing does not support for the model
         "headline": round(point[()], 2), "headline_ci": _ci([r[()] for r in reps]) if reps else None,
         "no_answer_rate": tree and tree["no_answer_rate"], "answered_only": tree and tree["answered_only"],
         "tier_weights": {t: round(v, 4) for t, v in tier_weights(point, weights).items()}, "sensitivity": _sensitivity(point, reps),
@@ -461,8 +475,9 @@ def render(table, sums):
                    f"items {s['items']}; outcomes {s['outcomes']}; completion tokens per request {s['tokens_per_request']['completion']}; "
                    f"cost {s['cost_usd']} USD; seconds {s['seconds_total']}; calibration error {s['calibration']['expected_calibration_error']} (not part of the headline)")
         caps, one = s["max_tokens"], lambda d: ", ".join(d) if len(d) < 2 else f"MIXED {d}"
-        low = any(c.isdigit() and int(c) < CONFIG["max_tokens"] for c in caps)
-        out.append(f"  settings: output cap {one(caps)}{' (BELOW the benchmark cap of ' + str(CONFIG['max_tokens']) + ': scores are within the cap shown)' if low else ''}; reasoning {one(s['reasoning']).replace('not set', 'not set (the endpoint applied its own default effort)')}")
+        dropped = sorted({p for v in s["unsupported"] if v != "unknown" for p in json.loads(v)})
+        out.append(f"  settings: output limit sent {one(caps)}; reasoning {one(s['reasoning']).replace('not set', 'not set (the endpoint applied its own default effort)')}"
+                   + (f"; {', '.join(dropped)} sent but not supported by the endpoint for this model (not applied)" if dropped else ""))
         if s["cut_below_cap"]:
             out.append(f"  WARNING: {s['cut_below_cap']} replies stopped for length BEFORE the output cap: the served context window, or the model's own "
                        f"output limit, is smaller than the cap plus the prompt. They are scored as truncated; serve a larger window or run with --max-tokens.")
@@ -472,18 +487,20 @@ def render(table, sums):
             for m, d in tier["children"].items():
                 lv = "  ".join(f"{k}: {x['score']} {x['ci']}" for k, x in d["children"].items())
                 out.append(f"    {m:<16} {d['score']:>6.2f} {str(d['ci']):<16} {d['no_answer_rate']:>9} {str(d['answered_only']):>13} | {lv}")
-        pct, na = lambda x: f"{100 * x:.1f}", lambda x: "n/a" if x is None else x
+        pct, na, nr = lambda x: f"{100 * x:.1f}", lambda x: "n/a" if x is None else x, lambda x: "n/r" if x is None else x
         out.append(f"  {'by level':<18} {'n':>4} {'score':>6} {'95% interval':<18} {'completed':>9} {'trunc %':>7} {'no ans %':>8} {'t/o %':>5} "
-                   f"{'tok p50':>7} {'p90':>6} {'max':>6} {'reas %':>6} " + " ".join(f"{'<=' + str(b):>8}" for b in BUDGETS))
+                   f"{'tok p50':>7} {'p90':>6} {'max':>6} {'reas p50':>8} {'ans p50':>7} {'reas %':>6} " + " ".join(f"{'<=' + str(b):>8}" for b in BUDGETS))
         for r in s["levels"]:
             k = r["tokens"]
             out.append(f"  {r['row']:<18} {r['responses']:>4} {r['score']:>6.2f} {str(r['ci']) + (' w' if r['interval'] == 'wilson' else ''):<18} {na(r['completed_only']):>9} "
                        f"{pct(r['truncation_rate']):>7} {pct(r['complete_no_answer_rate']):>8} {pct(r['timeout_rate']):>5} {na(k['median']):>7} {na(k['p90']):>6} {na(k['max']):>6} "
-                       f"{na(k['reasoning_share'] and pct(k['reasoning_share'])):>6} " + " ".join(f"{na(r['within'][str(b)]):>8}" for b in BUDGETS)
+                       f"{nr(k['reasoning_median']):>8} {nr(k['answer_median']):>7} {nr(k['reasoning_share'] and pct(k['reasoning_share'])):>6} " + " ".join(f"{na(r['within'][str(b)]):>8}" for b in BUDGETS)
                        + ("  CENSORED" if r["censored"] else ""))
         if s["levels"]:
             out.append(f"  (n responses; own, search: the two questions of a Dilemmas scenario at that level, each alone, the level's score being their mean; w: Wilson interval, every item right or wrong; completed: score over responses neither truncated nor timed out; trunc: stopped for length or used "
-                       f"{TRUNCATED_AT:.0%} of the cap; no ans: complete without a usable answer; <=N: score had the cap been N tokens, n/a when a response was truncated at a lower cap; "
+                       f"{TRUNCATED_AT:.0%} of the cap; no ans: complete without a usable answer; tok p50, p90, max: output tokens per response, reasoning included; "
+                       f"reas p50, ans p50, reas %: median reasoning tokens, median answer tokens and the reasoning share of the output tokens, over the responses with a reasoning count; "
+                       f"n/r: not reported, the endpoint gave no reasoning count; <=N: score had the cap been N tokens, n/a when a response was truncated at a lower cap; "
                        f"CENSORED: over {CENSORED:.0%} truncated)")
         for t, d in s["themes"].items():
             out.append(f"  theme {t:<18} {d['score']:>6.2f} {str(d['ci']):<16} {d['no_answer_rate']:>9} {str(d['answered_only']):>13} | items {d['items']}")

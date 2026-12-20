@@ -19,7 +19,6 @@ What the freeze has to settle, which is the list the specification keeps open:
 - The weight of each tier in the headline.
 - The number of scenarios per module and level and the scored seed set. The seeds in `config.json` are
   placeholders.
-- The value of the output cap, now 64,000 tokens.
 - Rows and wording of the archetype table. The usual direction of each lever for each role has had one reader.
 
 After the freeze a change is a numbered amendment.
@@ -49,7 +48,8 @@ scenarios per module and level, the full size of the benchmark with tighter inte
 
 A request costs mostly what the model reasons: about 2.2 million prompt tokens go in over the 489 requests, and
 between about 0.6 million and 10 million tokens come out, depending on the model. No request can cost more than
-its prompt plus 64,000 output tokens.
+its prompt plus the output limit it is sent: the model's own maximum output, or 128,000 tokens where none is
+given. The figures in these tables were worked out under the earlier cap of 64,000.
 
 | Set | Models | Spend | Credit to hold |
 |---|---|---|---|

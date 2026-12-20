@@ -10,11 +10,14 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
 
 - Chat completion only. The model gets no tools, no code execution and no retrieval. Results obtained with tools
   are not comparable with other results and must be labelled.
-- The server's context window should be at least 128,000 tokens: the reply (thinking and answer together) may
-  use up to 64,000, the same for every model and every level. If a model cannot give that much, run it at its
-  own maximum with `--max-tokens N`; the summary then says it was run below the benchmark cap. The runner cannot
-  check the window. If a reply stops for length before it reaches the cap, the window was too small: the runner
-  warns, and the summary counts and flags such replies.
+- Run each model at its own documented maximum output for the endpoint you use: `--max-tokens N` sets it, above
+  or below the default. Without it the runner sends 128,000. The limit covers thinking and answer together. It
+  is a safety stop and not a budget: it is stored with every row and shown in the summary, and a reply that
+  still runs out is truncated and scores zero.
+- The server's context window has to hold that limit and the prompt (prompts stay under 30,000 tokens). With a
+  smaller window, give `--max-tokens` what the window leaves. The runner cannot check the window. If a reply
+  stops for length before it reaches the limit, the window was too small: the runner warns, and the summary
+  counts and flags such replies.
 - If the endpoint needs a key, put it in the environment variable `OPENROUTER_API_KEY` or `CIVICREASON_API_KEY`
   (or name another with `--key-env`). A key in the environment is sent to the `--url` you give and nowhere else.
 - For OpenRouter you can keep the key in a `.env` file in the directory you run from instead (see
@@ -49,7 +52,10 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   seeds in order) each narrow the run, and they combine. Item ids are the same as in a full run and a scenario is
   kept or left out whole, so a partial result is scored as it is and compared with a full one on the items they
   share. A headline from part of the benchmark is not comparable with a full headline.
-- If the endpoint refuses `temperature` or `seed`, the request is sent once more without it and every row says so.
+- The temperature is 0.7 wherever the endpoint takes one. If the endpoint refuses `temperature` or `seed`, the
+  request is sent once more without it and every row says so.
+  A hosted router may drop one of them without refusing it: where the endpoint lists the parameters it supports
+  for the model, every row names the ones sent and not supported (`unsupported`), and the summary says they were not applied.
 - Every request is kept in full. Beside `results/my-model.jsonl` (one row per request) the runner writes
   `results/my-model.traces.jsonl.gz` with the prompt, the whole reply and the model's reasoning text when the
   endpoint returns it. The reasoning is never scored.
@@ -101,8 +107,10 @@ python -m civicreason.run --url https://openrouter.ai/api/v1 --model author/name
 - `--provider-only a,b` and `--no-fallbacks` pin who serves the model; the provider and model that actually
   served each request are recorded. `--deny-data-collection` keeps to providers that do not keep or train on
   prompts. `--reasoning-effort` asks for a reasoning effort; it is stored with every row and printed in the
-  summary, because a score belongs to the effort it was obtained at. Without it the endpoint applies its own
-  default, which differs between models, and the summary says that none was set.
+  summary. The benchmark has no official effort: a score belongs to the effort it was obtained at, so an entry
+  in a table is the model with its effort, and the same model run at two efforts (two result files) is two
+  entries. Without it the endpoint applies its own default, which differs between models, and the summary says
+  that none was set.
 - `--max-cost 5` stops the run once the cost the endpoint has reported for this result file reaches 5 USD. Run the
   same command with a higher cap to carry on. An out-of-credit reply (HTTP 402) stops the run the same way.
 - `--concurrency N` (see above) sends N requests at once to a hosted endpoint too. The cap of `--max-cost` is

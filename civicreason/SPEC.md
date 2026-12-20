@@ -21,10 +21,17 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
 - The two tiers: the eight Foundations modules and the thirteen question types of the Dilemmas tier, and the
   kinds of question each one asks (below), among them the search question of Dilemmas levels 8 to 10.
 - The protocol: chat completion only, no tools; one request per question; scenario first and question last; one
-  system message; a `CONFIDENCE:` line and a last line `FINAL: <answer>`; one output cap for every model and
-  every level; no judge model anywhere.
+  system message; a `CONFIDENCE:` line and a last line `FINAL: <answer>`; no judge model anywhere.
+- The output limit: each model runs at its own documented maximum output for the endpoint used, and 128,000
+  tokens are sent where none is given. The limit is a safety stop. It is not a scoring rule and not a budget
+  shared by the models. A reply that still runs out is truncated: it scores zero and stays in the count.
 - The scoring rules, and the form of the headline: a weighted mean of the two tier scores, with equal weights
   for the modules or question types inside a tier.
+- Sampling temperature: 0.7 where the endpoint takes it. Where the endpoint does not support a temperature for
+  a model, the run is made at the endpoint's own sampling and the temperature is recorded as not applied.
+- Reasoning effort is a label on an entry and not a value of the protocol. There is no official effort. An entry
+  in a table of results is a model together with the effort it was run at, and one model may appear at more
+  than one effort. Every row records the effort sent, and the summary says when none was set.
 - Scores and ranks are reported with intervals. No threshold and no verdict is part of this benchmark.
 
 Open until the freeze (calibration may change these, and only these):
@@ -43,16 +50,6 @@ Open until the freeze (calibration may change these, and only these):
   `config.json` are placeholders; the scored set is fixed at the freeze).
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
   corrected and rows added.
-- The value of the output cap (now 64,000 tokens). That there is one cap for every model and every level is
-  fixed; the number is settled when calibration ends. It is raised only if a reference model reaches it on more
-  than a tenth of the items of a top level and, run again on some of those items with a higher cap, then
-  finishes and answers.
-- Sampling temperature (now 0.7), if calibration shows a reason.
-- Reasoning effort. None is fixed yet. A run asks for one with `--reasoning-effort`: `low`, `medium`, `high`, or
-  `xhigh` where the endpoint has it. A run that asks for none gets the endpoint's own default, which is not the
-  same for every model, and the summary says that none was set. Calibration may run a reference model at more
-  than one effort. Which effort a scored run uses, or whether a model is reported at several, is settled at the
-  freeze.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
 
 Not allowed at any time: changing a module because a particular model did badly on it.
@@ -84,7 +81,10 @@ what is right.
 The scale is meant to hold models of very different strength apart, from 2024-era models at the bottom to models
 stronger than any available today at the top. The top levels are built with room for models stronger than
 today's. Calibration sets the level tables against targets, with reference models run on the same items. The
-targets that are set:
+calibration reference is one named configuration: the level tables are tuned against the strongest reference
+model at high reasoning effort, and "the strongest reference model" below means that model at that effort. This
+names what the tables are tuned against; it is not an effort for scored runs, which have none. The targets that
+are set:
 
 - Level 1: a 2024-era model scores clearly above zero in each module.
 - The search question of Dilemmas levels 8 to 10: the strongest reference model answers about 70 to 90 percent
@@ -136,8 +136,8 @@ Item count per model with the present seeds (two scenarios per module and level 
 
 Prompt sizes (`python -m civicreason.run --sizes`, which counts 3.5 characters to a token). The largest prompt
 is about 18,400 estimated tokens (`aggregation` at level 8). The largest in the Dilemmas tier is about 8,300
-(`principles` at level 10). The tests hold every prompt under 30,000. A level that needs more than a
-128,000-token window (the output cap plus its prompt) would be an extended tier, reported outside the headline;
+(`principles` at level 10). The tests hold every prompt under 30,000. A level whose prompt and reply need more than a
+128,000-token window would be an extended tier, reported outside the headline;
 none exists.
 
 ### Foundations tier
@@ -526,28 +526,39 @@ greedy (both `impossible` level 1).
 - Confidence: before the `FINAL:` line the reply gives `CONFIDENCE: <0-100>`, the chance in percent that the
   answer is fully correct. The last such line is recorded. A missing or unreadable confidence is recorded as
   null and never changes the item score.
-- Output cap: `max_tokens` 64,000, covering thinking and answer together, the same for every model and every
-  level. The served context window must be at least 128,000 tokens: the cap and room for any prompt, with a
-  margin (the tests hold every prompt under 30,000 estimated tokens, and a tokenizer may count more). A model
-  whose own maximum output is lower is run at that maximum with `--max-tokens N`. The cap sent is stored with
-  every row (`params.max_tokens`); the summary names the cap or caps of a file and flags a file run below the
-  benchmark cap. The runner cannot see the window a server was started with. What it can see is a reply that
+- Output limit: `max_tokens`, covering thinking and answer together, is the model's own documented maximum
+  output for the endpoint used, given with `--max-tokens N`; it may be above or below the default. Where no
+  maximum is given the runner sends 128,000. The served context window must hold the limit sent and the prompt
+  (the tests hold every prompt under 30,000 estimated tokens, and a tokenizer may count more); a server with a
+  smaller window is run at the limit its window leaves. The limit sent is stored with every row
+  (`params.max_tokens`), and the summary shows the limit or limits of a file. Two runs of one model at
+  different limits are different entries only if the limit bound, that is, if a reply was truncated at it;
+  otherwise the limit is reported and nothing more. The runner cannot see the window a server was started with. What it can see is a reply that
   stopped for length before it reached the cap it was sent: the window or the model's own limit stopped it.
   Such a reply is truncated like any other; the runner warns when it happens and the summary counts these
   replies (`cut_below_cap`) and flags a file that has any.
-- Why one cap. The cap is the same at every level and for every model, so that a step between levels, or a
-  difference between two models, is never also a difference in budget. It is set high because a cap that binds
-  makes a level measure the cap as much as the model. With one generous cap and the tokens of every reply on
-  record, the score under any smaller budget can be computed afterwards; the reverse cannot. A file run under a
-  lower cap is reported as the score within that cap.
-- Reasoning effort: where an endpoint takes one, the effort asked for (`--reasoning-effort`) is part of the
-  published settings of a run. It is stored with every row (`params.reasoning`) and printed in the summary,
-  which says so when a file mixes settings and when none was asked for. Which effort a scored run uses is open
-  until the freeze.
-- Sampling: temperature 0.7; the request `seed` is the scenario seed. Both are sent explicitly and recorded.
+- Why a model's own limit. The limit is a safety stop: it ends a reply that would not end, and it is not meant
+  to bind. It is not a scoring rule and not a budget the models share: a limit that binds makes a level measure
+  the limit as much as the model, and one number for every model would bind on some and not on others. A reply
+  that still runs out is truncated like any other: it scores zero, it stays in the count, and the summary
+  reports how many there were. With the tokens of every reply on record, the score under any smaller budget
+  can be computed afterwards; the reverse cannot.
+- Reasoning effort: the protocol sets none. Where an endpoint takes one, a run asks for it with
+  `--reasoning-effort` (`low`, `medium`, `high`, or `xhigh` where the endpoint has it), and the effort is part
+  of the entry: a score is reported as the score of a model at an effort, and the same model at two efforts is
+  two entries. A run that asks for none gets the endpoint's own default, which is not the same for every model.
+  The effort sent is stored with every row (`params.reasoning`) and printed in the summary, which says so when
+  a file mixes settings and when none was set.
+- Sampling: temperature 0.7 where the endpoint takes it; the request `seed` is the scenario seed. Both are sent
+  explicitly and recorded.
   If an endpoint rejects `temperature`, `seed` or `stream_options` by name (HTTP 400 or 422), the request is sent
   once more without that parameter and every row of the run records it under `rejected`. A model run that way
-  sampled with its own settings, and its results say so.
+  sampled with its own settings, and its results say so. An endpoint may also drop a parameter without
+  rejecting it. Where the endpoint publishes which parameters it supports for a model, the runner looks this up
+  once per run and every row records under `unsupported` which of `temperature` and `seed` were sent and are not
+  supported; the parameters are sent all the same. For such a model the temperature is recorded as not
+  applied: the run was made at the endpoint's own sampling, and the summary says so. Where the endpoint publishes no such listing, `unsupported` is null: not
+  known.
 - Replies are read as a stream, so a long reply does not time out while it is still arriving. A stream that breaks
   off before its finish reason is a failed request; its partial text is never scored. A request the endpoint
   accepted and then left without a reply, or without the next piece of one, for the whole timeout (six hours
@@ -566,7 +577,7 @@ greedy (both `impossible` level 1).
   request waited at the endpoint. Items, prompts, request fields and scoring do not depend on N. A server that
   generates for several requests together is not bound to give, token for token, the replies it gives one at a
   time under the same seed. `--concurrency` belongs to the direct path and is refused together with `--batch`.
-- Thinking and non-thinking models get the same prompt, the same cap and the same scoring.
+- Thinking and non-thinking models get the same prompt and the same scoring, each at its own output limit.
 
 ## Scoring
 
@@ -586,7 +597,7 @@ missing; in particular there is no refusal detection.
   (`finish_reason`, `usage.completion_tokens`, `params.max_tokens`) and is applied whenever a result file is
   loaded, so every file is scored by the same rule, whatever cap it was run under and whatever outcome its rows
   carry. A truncated reply scores 0 even when it holds a `FINAL:` line, and a reply that stopped by itself just
-  under the cap counts as truncated: the rule errs against the model, and the cap is set high so that it seldom
+  under the cap counts as truncated: the rule errs against the model, and the limit is the model's own maximum so that it seldom
   applies.
 - One rule for every unanswered item: it scores zero whatever the cause (a block by the provider, a refusal, a
   format slip, a length cut, a time-out) and stays in the denominator. Nothing is left out of a score.
@@ -625,8 +636,8 @@ The table by level stands beside the tree:
   timed out), shown beside the score and never instead of it; the truncation rate; the share of replies that are
   complete and have no usable answer; the share that timed out; the median, 90th percentile and largest count
   of completion tokens, and the share of them spent on reasoning where the endpoint reports it
-  (`usage.completion_tokens_details.reasoning_tokens`); and the score within 16,000, within 32,000 and within
-  64,000 output tokens.
+  (`usage.completion_tokens_details.reasoning_tokens`); and the score within 16,000, within 32,000, within
+  64,000 and within 128,000 output tokens.
 - Own and search. Under each of Dilemmas levels 8 to 10 the table has two more rows, `own` and `search`, each
   the score over that question alone, so that a level's score can always be read as its two parts; the level's
   score is their mean. The scorer splits the two questions only for files of version 0.3 or later: the split
@@ -654,7 +665,8 @@ Beside the tree and the table:
   and the file and tier rows repeat the tree's intervals.
 - Two models are compared on the items both have, resampling the same scenarios for both. The rank table lists
   models by headline and marks a model as not separable from the next one when that paired interval includes zero.
-- Reported beside the score and not part of it: tokens used, cost as reported by the endpoint, wall time, counts
+- Reported beside the score and not part of it: output tokens per response in every row of the table by level,
+  split into reasoning and answer tokens where the endpoint reports the reasoning count, cost as reported by the endpoint, wall time, counts
   of outcomes, cause labels and reasoning availability, the share of paired items (`evenhanded` and mirrored
   Dilemmas items) whose two answers mirror each other, and a calibration error per model (expected calibration
   error over 10 equal-width confidence bins, counting a request as correct when its score is 1; requests without
@@ -667,6 +679,13 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - `--provider-only`, `--no-fallbacks`, `--deny-data-collection` set `provider.only`, `provider.allow_fallbacks:
   false` and `provider.data_collection: "deny"`; `--reasoning-effort` sets `reasoning.effort`. Results name the
   provider and model the endpoint reported for each request.
+- The provider, and for an open-weight model the precision it serves, belong to the published settings of a
+  run: the same model name is served by several providers at different precisions and output limits. In a pilot
+  two requests for one model, sent without a pin, were served by two different providers. The rows record the
+  provider; the precision is not recorded and is stated with the run.
+- The listing looked up for `unsupported` is `<base URL>/models/<model>/endpoints`, one request with a
+  five-second limit before the first item. A parameter counts as supported when any provider of the model
+  lists it. A failed lookup never stops a run.
 - The only headers sent are the content type and the key. No header or field names the user or the project.
 - Key: read from the environment variable `OPENROUTER_API_KEY` (or the one named with `--key-env`), then
   `CIVICREASON_API_KEY`, then the same names in a `.env` file in the working directory. A key from the
@@ -702,7 +721,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   `id`, `tier`, `theme` (the Dilemmas theme; null in Foundations), `module` (or question type), `level`, `seed`,
   `scenario`, `pair` and `canon` (paired items), `model` (as requested), `spec_version`, `served_model`,
   `served_provider` and `response_id` (as the endpoint reported them), `params` (every request field actually
-  sent, except the messages), `rejected` (parameters the endpoint refused, left out), `prompt_sha256`,
+  sent, except the messages), `rejected` (parameters the endpoint refused, left out), `unsupported` (parameters sent that the endpoint's
+  listing does not support for the model, so not applied; null when there is no listing), `prompt_sha256`,
   `trace_sha256`, `finish_reason`, `cause`, `outcome`, `score`, `sub_scores`, `final` (text of the last `FINAL:`
   line), `expected` (the computed key), `confidence`, `reasoning_available`, `reasoning_chars`, `usage`, `cost`,
   `seconds`, `error` (text of a failure), `batch` (id, batch path only), `concurrency` (the number of requests in
@@ -719,13 +739,21 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   sent, so that its rows record them whichever run collects it.
 - One summary JSON (`python -m civicreason.score ... --out`): per model the headline and interval, no-answer rate,
   answered-only score, tier weights, sensitivity table, the score tree, the table by level, the theme table,
-  outcome and cause counts, the output caps and reasoning settings sent (`max_tokens` and `reasoning`: each value
-  with its number of requests), truncation rate, the number of replies cut before the cap (`cut_below_cap`), tokens per request, cost, calibration, spec version, served
+  outcome and cause counts, the output limits and reasoning settings sent (`max_tokens` and `reasoning`: each value
+  with its number of requests), the parameters sent and not supported (`unsupported`, in the same form, `unknown`
+  for rows without a listing), truncation rate, the number of replies cut before the cap (`cut_below_cap`), tokens per request, cost, calibration, spec version, served
   model and provider; and the rank table. A row of the table by level (`levels`) has `row` (`all`, a tier,
   `<tier>/<level>`, or `dilemmas/<level>/own` and `dilemmas/<level>/search`), `responses`, `items`, `score`,
   `ci`, `interval` (`wilson` or `bootstrap`), `completed_only`, `truncation_rate`, `censored`,
-  `complete_no_answer_rate`, `timeout_rate`, `tokens` (`median`, `p90`, `max`, `reasoning_share`) and `within`
-  (the score by budget, null where it cannot be known). A tree node has `path`, `score`, `ci`, `weight` (its
+  `complete_no_answer_rate`, `timeout_rate`, `tokens` and `within` (the score by budget, null where it cannot be known). `tokens` is
+  about the output tokens of one response, reasoning and answer together, as the endpoint counted them:
+  `median`, `p90` and `max` over the row's responses, and the split of those tokens over the responses for
+  which the endpoint reported a reasoning count (`reasoning_reported`, their number): `reasoning_share` (their
+  reasoning tokens as a share of their output tokens), `reasoning_median` and `answer_median` (the median
+  reasoning tokens and the median of output tokens less reasoning tokens). The reasoning count is read from
+  `usage.completion_tokens_details.reasoning_tokens`, or from `usage.reasoning_tokens`. Where the endpoint
+  reported none the three are null and the printed table says `n/r`, not reported; the split is never
+  estimated. Tokens are reported, not prices. A tree node has `path`, `score`, `ci`, `weight` (its
   share of its parent), `items`, `no_answer_rate`, `answered_only` and `children`; a scenario node has `item_ids`
   instead of children. A theme has `score`, `ci`, `items`, `no_answer_rate` and `answered_only`.
 - `python -m civicreason.trace SUMMARY NAME.jsonl --node PATH` prints a node, the way up to the headline and
@@ -746,14 +774,20 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   one of the two questions of levels 8 to 10 alone. No model has run on the whole benchmark as it now stands.
   Whether level 1 is easy enough for 2024-era models and whether the top levels leave the room they are built
   for is not settled.
-- Every pilot of the three frontier reference models asked for medium reasoning effort. How their scores at the
-  top levels move at a higher effort has not been measured.
+- Every pilot of the three frontier reference models behind the present level tables asked for medium reasoning
+  effort. The calibration reference is the strongest reference model at high effort, and the tables have not
+  been tuned against it yet.
+- A model whose replies exceed its own maximum output still loses those items: they are truncated and score
+  zero, and no limit sent can change that. For such a model the upper levels measure how much reasoning fits
+  in its maximum output, and its truncation rate is read beside its score.
+- The pilots ran under one cap of 64,000 tokens for every model (32,000 under draft 0.2), not at each model's
+  own maximum output.
 - The search question has run on two reference models only, in a pilot that asked it alone, outside a scenario
   and without the question of the type before it. The band of each level is that pilot's choice. On the stronger
   of the two the score falls at each level and sits inside the targets at levels 8 and 9 and just under the
   target at level 10. The other answers every item it finishes at levels 8 and 9 and reaches its own output
-  limit, which is close to the cap, on most items of level 9 and nearly all of level 10: for such a model the
-  upper levels measure how much reasoning fits under the cap. Inside its scenario the search question has run
+  limit, which is close to the pilot's cap of 64,000, on most items of level 9 and nearly all of level 10: for
+  such a model the upper levels measure how much reasoning fits in its own maximum output. Inside its scenario the search question has run
   on the stronger model only, on one scenario per question type and level: every reply was answered in the
   asked form, none was cut, and the scores agree with the pilot as far as thirteen scenarios a level can show.
   The sizes and the bands stay open until the freeze.
@@ -791,6 +825,9 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   as missing and not as wrong. Either way it scores zero.
 - Sub-scores are not recorded yet: each module computes its sub-answers inside its scorer and reports only the
   item score. The class of an answer to the search question is likewise computed outside the scorer's summary.
+- In the pilots, temperature 0.7 was not applied on the two frontier reference models whose endpoints do not
+  take it (GPT-6.3 Astra and Claude Fable 5.2), though their rows record it as sent. The pilot rows have no
+  `unsupported` field.
 - Seeds do not make hosted runs repeatable token for token, and reasoning effort is not the same thing across
   labs. The stored rows and traces are the record of a run.
 - The batch path is written from the provider's documentation. The points the documentation leaves open are

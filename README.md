@@ -23,7 +23,7 @@ later versions. The first release proper is 1.0, the frozen specification.
 | Levels | 10 in every module and question type |
 | Size | 840 scored questions in 978 requests |
 | Prompts | up to about 18,400 tokens |
-| Replies | up to 64,000 tokens, thinking and answer together, the same for every model and level |
+| Replies | up to the model's own maximum output, thinking and answer together (128,000 tokens sent where none is given) |
 | Protocol | chat completion only: no tools, no retrieval, no judge model |
 | Needs | Python 3.10 or later, no packages |
 

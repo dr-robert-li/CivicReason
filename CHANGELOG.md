@@ -154,6 +154,43 @@ Protocol and scoring
   Why: the specification recorded the effort and did not say which to use, and an endpoint's default differs
   between models. Every pilot of the three frontier reference models asked for medium, so the pilot figures of
   levels 8 to 10 are figures at medium effort.
+- Every row gains `unsupported`: the parameters among `temperature` and `seed` that were sent and that the
+  endpoint's own listing does not support for the model, or null where there is no listing. The runner looks the
+  listing up once per run (`<base URL>/models/<model>/endpoints`) and goes on sending the parameters as before.
+  The summary's settings line names them (`temperature sent but not supported by the endpoint for this model
+  (not applied)`) and the summary JSON counts them. The provider, with the precision it serves, is named among
+  the published settings of a run.
+  Why: a hosted router drops a parameter it cannot pass on and answers normally, so `rejected` stayed empty and
+  the rows claimed a temperature that was never applied. Seen on two of the frontier reference models: both
+  answer with `temperature: 0.7` in the request, the same request is refused when the router is told to require
+  every parameter, and the listing does not give `temperature` for either.
+- Three protocol decisions for 1.0 are entered in the specification and leave its list of what is open.
+  Reasoning effort is a label on an entry and not a value of the protocol: there is no official effort, an entry
+  is a model together with the effort it was run at, and one model may appear at more than one effort. Every
+  row still records the effort sent and the summary still says when none was set. The temperature is 0.7 where
+  the endpoint takes it; where the endpoint does not support it for a model it is recorded as not applied
+  (`unsupported`). The calibration reference is one named configuration: the level tables are tuned against the
+  strongest reference model at high effort.
+  Why: an effort fixed for every model would not mean the same thing across labs, and an endpoint that takes
+  no temperature cannot be held to one; a score is comparable when its settings are stated with it.
+- The table by level reports output tokens beside the scores, split into reasoning and answer: each row's
+  `tokens` gains `reasoning_median`, `answer_median` and `reasoning_reported` beside `median`, `p90`, `max` and
+  `reasoning_share`, and the printed table gains the columns `reas p50` and `ans p50`. The reasoning count is
+  read from `usage.completion_tokens_details.reasoning_tokens` or, where an endpoint puts it there, from
+  `usage.reasoning_tokens`. Where the endpoint reports none the table prints `n/r` (not reported) and the
+  summary holds null; nothing is estimated. Tokens are reported, not prices.
+  Why: with effort a label, two entries of one model differ in what they spend, and a score is read beside the
+  output tokens it took.
+- The output cap gives way to an output limit, decided for 1.0: each model runs at its own documented maximum
+  output for the endpoint used (`--max-tokens N`, above or below the default), and the runner sends 128,000
+  where none is given (64,000 before). The limit is a safety stop, not a scoring rule and not a shared budget.
+  A reply that still runs out is truncated as before: scored zero and kept in the count, judged against the
+  limit its own row records, and the summary keeps its truncation counts. The summary's settings line reads
+  `output limit sent N` and no longer flags a file as below a benchmark cap. Two runs of one model at different
+  limits are different entries only if the limit bound. The columns `<=16000`, `<=32000` and `<=64000` stay,
+  and `<=128000` joins them.
+  Why: a limit that binds makes a level measure the limit as much as the model, and one number for every model
+  binds on some models and not on others.
 
 Documents
 
