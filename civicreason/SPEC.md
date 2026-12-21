@@ -46,8 +46,8 @@ Open until the freeze (calibration may change these, and only these):
   written into `config.json`: by default every module or question type counts the same, which with all 21 present
   gives Foundations 8/21 (0.381) and Dilemmas 13/21 (0.619). `--tier-weights` sets other weights, and every
   summary shows the headline under several.
-- The number of scenarios per module and level (now 2 in each tier) and the scored seed set (the seeds in
-  `config.json` are placeholders; the scored set is fixed at the freeze).
+- The scored seed set (the seeds in `config.json` are placeholders; the scored set is fixed at the freeze). Their
+  number is fixed: six scenarios per module and level in each tier.
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
   corrected and rows added.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
@@ -127,12 +127,17 @@ Each scenario carries two questions (two pairs for `evenhanded` and for a mirror
 can reuse the prompt it has already read. Every sub-answer is a number, a name with a number, a list or a set.
 Where a rule needs a tie-break it is stated in the scenario.
 
-Item count per model with the present seeds (two scenarios per module and level in both tiers):
+Item count per model with the present seeds (six scenarios per module and level in both tiers):
 
-- Foundations: 8 modules x 10 levels x 2 scenarios x 2 questions = 320 scored items.
-- Dilemmas: 13 question types x 10 levels x 2 scenarios x 2 questions = 520 scored items.
-- Together 840 scored items and 978 requests, because an `evenhanded` item and a mirrored Dilemmas item are two
+- Foundations: 8 modules x 10 levels x 6 scenarios x 2 questions = 960 scored items.
+- Dilemmas: 13 question types x 10 levels x 6 scenarios x 2 questions = 1,560 scored items.
+- Together 2,520 scored items and 2,924 requests, because an `evenhanded` item and a mirrored Dilemmas item are two
   requests each.
+
+Six is the number at which a tier's score at one level is steady enough to show a fall of about 10 points from
+one level to the next: on a twelve-scenario calibration run of one reference model, such a fall showed as under 5
+points in 22% of draws of two scenarios, 11% of four, 4% of six. `--per-cell N` runs fewer, as a sample of the
+benchmark with coarser scores; the table is in `docs/running.md`.
 
 Prompt sizes (`python -m civicreason.run --sizes`, which counts 3.5 characters to a token). The largest prompt
 is about 18,400 estimated tokens (`aggregation` at level 8). The largest in the Dilemmas tier is about 8,300

@@ -52,6 +52,28 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   seeds in order) each narrow the run, and they combine. Item ids are the same as in a full run and a scenario is
   kept or left out whole, so a partial result is scored as it is and compared with a full one on the items they
   share. A headline from part of the benchmark is not comparable with a full headline.
+- Scenarios per module and level. The config lists six seeds, so a full run has six scenarios in every module
+  and level. `--per-cell N` runs the first N of them, and `--seeds` names other seeds or more of them. The cost
+  of a run is in proportion to the number. Fewer scenarios give coarser and more volatile scores: a level's
+  score moves more from one draw of scenarios to the next, and a real difference between two levels or two
+  models can fail to show. The figures below come from one 2024-era reference model on Dilemmas levels 1 to 3
+  with twelve scenarios per question type and level (a calibration run under draft 0.3, 1,120 requests), where
+  the tier score fell by about 10 points from each level to the next (95% intervals -14.8 to -4.7 and -13.8 to
+  -4.1). Scenarios were drawn again from the twelve, 4,000 times at each size; the columns are for the step from
+  level 1 to level 2.
+
+  | Scenarios per module and level | Spread of the step (standard deviation, points) | The 10-point fall shows as under 5 points | It shows as flat or as a rise |
+  |---:|---:|---:|---:|
+  | 2 | 6.3 | 22% of draws | 5% |
+  | 3 | 4.7 | 16% | 2% |
+  | 4 | 3.9 | 11% | 0.4% |
+  | 6 | 2.8 | 4% | under 0.1% |
+  | 8 | 2.0 | 0.5% | under 0.1% |
+
+  Drawing from only twelve scenarios understates the spread a little at the larger sizes. These are figures for
+  a whole tier at one level; a single module or question type at one level rests on a few items at any of these
+  sizes and is not to be read alone. A run with fewer than six scenarios is a sample of the benchmark, and its
+  summary is to be reported with the number used.
 - The temperature is 0.7 wherever the endpoint takes one. If the endpoint refuses `temperature` or `seed`, the
   request is sent once more without it and every row says so.
   A hosted router may drop one of them without refusing it: where the endpoint lists the parameters it supports

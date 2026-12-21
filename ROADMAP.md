@@ -17,8 +17,8 @@ What the freeze has to settle, which is the list the specification keeps open:
   leaves room above the strongest reference model). No level is calibrated yet, and no model has run on the
   whole benchmark as it now stands.
 - The weight of each tier in the headline.
-- The number of scenarios per module and level and the scored seed set. The seeds in `config.json` are
-  placeholders.
+- The scored seed set. The seeds in `config.json` are placeholders; their number, six scenarios per module and
+  level, is settled.
 - Rows and wording of the archetype table. The usual direction of each lever for each role has had one reader.
 
 After the freeze a change is a numbered amendment.
@@ -34,8 +34,8 @@ Status: not started. To be taken up again after the work this benchmark was buil
 ### What it costs
 
 The figures are estimates in US dollars for one scenario per module and level, which is 489 requests per model,
-through one hosted provider at the prices it listed on 2026-12-15 (batch prices where it has them). Two
-scenarios per module and level, the full size of the benchmark with tighter intervals, cost twice as much.
+through one hosted provider at the prices it listed on 2026-12-15 (batch prices where it has them). The
+full benchmark has six scenarios per module and level and costs six times as much.
 
 | Model | Estimate | What the estimate rests on |
 |---|---|---|
@@ -97,7 +97,7 @@ P16 are writing.
 | Id | Work | What is produced | Status |
 |---|---|---|---|
 | P1 | Freeze the specification at 1.0 (see "The freeze at 1.0") | one version for every result in the paper; no table mixes drafts | not started |
-| P2 | Choose the number of scenarios per module and level from a power calculation on the pilot's variance | a seed count at which the intervals separate the models to be ranked | not started |
+| P2 | Choose the number of scenarios per module and level from a power calculation on the pilot's variance | a seed count at which the intervals separate the models to be ranked | done: six, from a twelve-scenario run of one reference model on Dilemmas levels 1 to 3 (`docs/running.md`) |
 | P3 | Fix the run settings: output cap, reasoning effort, temperature, precision of local files; choose two or three models for the ablations of P8 | a settings table that every run follows | not started |
 | P4 | Split the seeds into a public set and a held-out set | a refreshable leaderboard and the material for P9 | not started |
 | P5 | Run all ten levels on the chosen models, reference and open-weight | the main results: score by level for each model, with bootstrap intervals over scenarios and a statement of which differences in rank are significant | not started |

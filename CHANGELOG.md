@@ -9,6 +9,16 @@ benchmark.
 
 ## 0.3 (draft), 2026-12-14
 
+Scenarios per module and level
+
+- Six scenarios per module and level in both tiers, where there were two: 2,520 scored items in 2,924 requests.
+  A 2024-era reference model run on three scenarios showed Dilemmas levels 1 and 2 level with each other (54 and
+  52). Run on twelve fresh scenarios per question type (1,120 requests) the same tier fell 51, 41, 32 over
+  levels 1 to 3, each step with a 95% interval clear of zero; the prompts, the keys and the level tables were
+  checked and left as they were. Drawn again from those twelve, a 10-point fall shows as under 5 points in 22%
+  of draws of two scenarios, 11% of four and 4% of six. `--per-cell N` runs fewer and `--seeds` others; the
+  figures are in `docs/running.md`. The seed values are still placeholders.
+
 Levels
 
 - Levels 6 to 10 added in both tiers; every module and question type has ten levels, not five. The benchmark has

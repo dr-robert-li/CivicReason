@@ -529,7 +529,7 @@ def main(argv=None):
     ap.add_argument("--tiers", help="comma-separated tiers to run instead of all of them")
     ap.add_argument("--modules", help="comma-separated modules or question types to run instead of all of them")
     ap.add_argument("--levels", help="comma-separated levels to run instead of all of them")
-    ap.add_argument("--per-cell", type=int, metavar="N", help="at most N scenarios per module and level, taking the seeds in the order given")
+    ap.add_argument("--per-cell", type=int, metavar="N", help="at most N scenarios per module and level, taking the seeds in the order given; the config has six, and fewer cost less and give coarser scores (docs/running.md)")
     ap.add_argument("--timeout", type=float, help=f"longest wait in seconds for the next piece of a reply (default {CONFIG['timeout_seconds']})")
     ap.add_argument("--extra", help="JSON object merged into every request body")
     ap.add_argument("--key-env", default="OPENROUTER_API_KEY", help="environment variable holding the API key, if any (then CIVICREASON_API_KEY, then a .env file here, whose key is sent to openrouter.ai only)")

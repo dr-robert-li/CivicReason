@@ -1,9 +1,9 @@
 {
   "spec_version": "0.3",
   "tiers": {
-    "foundations": {"package": "civicreason.modules", "seeds": [101, 102],
+    "foundations": {"package": "civicreason.modules", "seeds": [101, 102, 103, 104, 105, 106],
                     "modules": ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]},
-    "dilemmas": {"package": "civicreason.dilemmas", "seeds": [101, 102],
+    "dilemmas": {"package": "civicreason.dilemmas", "seeds": [101, 102, 103, 104, 105, 106],
                  "modules": ["tradeoff", "knot", "impossible", "principles", "overtime", "robust", "play", "stability", "credibility", "agenda", "incentives", "timing", "delay"]}
   },
   "temperature": 0.7,

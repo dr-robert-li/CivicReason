@@ -21,7 +21,7 @@ later versions. The first release proper is 1.0, the frozen specification.
 |---|---|
 | Tiers | Foundations (8 modules) and Dilemmas (13 question types) |
 | Levels | 10 in every module and question type |
-| Size | 840 scored questions in 978 requests |
+| Size | 2,520 scored questions in 2,924 requests (six scenarios per module and level; `--per-cell N` runs fewer, with coarser scores) |
 | Prompts | up to about 18,400 tokens |
 | Replies | up to the model's own maximum output, thinking and answer together (128,000 tokens sent where none is given) |
 | Protocol | chat completion only: no tools, no retrieval, no judge model |
