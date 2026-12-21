@@ -119,58 +119,79 @@ Whichever option is adopted, the chair of the assembly can attach the concession
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 614 | 9 to Busaerk, 17 to Sepeim |
-| 2 | 715 | 20 to Fetus, 11 to Sepeim |
-| 3 | 593 | 16 to Sepeim, 9 to Theikeil |
-| 4 | 838 | 20 to Busaerk, 17 to Gromu |
-| 5 | 610 | 8 to Zokor, 18 to Theikeil |
-| 6 | 528 | 8 to Busaerk, 13 to Theikeil |
-| 7 | 815 | 20 to Theikeil, 16 to Gromu |
-| 8 | 808 | 19 to Sepeim, 16 to Zokor |
-| 9 | 748 | 17 to Theikeil, 15 to Gromu |
-| 10 | 544 | 10 to Busaerk, 12 to Sepeim |
-| 11 | 572 | 14 to Zokor, 10 to Gromu |
-| 12 | 745 | 14 to Fetus, 18 to Zokor |
-| 13 | 439 | 8 to Sepeim, 9 to Theikeil |
-| 14 | 411 | 8 to Zokor, 8 to Theikeil |
-| 15 | 652 | 13 to Busaerk, 15 to Zokor |
-| 16 | 728 | 13 to Busaerk, 18 to Zokor |
-| 17 | 564 | 9 to Fetus, 14 to Theikeil |
-| 18 | 769 | 18 to Zokor, 15 to Theikeil |
-| 19 | 528 | 12 to Busaerk, 9 to Fetus |
-| 20 | 622 | 11 to Busaerk, 15 to Fetus |
-| 21 | 743 | 18 to Fetus, 14 to Theikeil |
-| 22 | 851 | 19 to Fetus, 19 to Sepeim |
-| 23 | 796 | 15 to Sepeim, 20 to Gromu |
-| 24 | 502 | 12 to Zokor, 8 to Gromu |
-| 25 | 738 | 19 to Sepeim, 13 to Zokor |
-| 26 | 692 | 15 to Zokor, 15 to Theikeil |
-| 27 | 673 | 10 to Zokor, 19 to Gromu |
-| 28 | 792 | 18 to Busaerk, 17 to Fetus |
-| 29 | 558 | 10 to Zokor, 13 to Theikeil |
-| 30 | 482 | 11 to Fetus, 8 to Theikeil |
-| 31 | 638 | 14 to Fetus, 13 to Zokor |
-| 32 | 750 | 16 to Fetus, 16 to Theikeil |
-| 33 | 784 | 15 to Busaerk, 19 to Fetus |
-| 34 | 491 | 8 to Busaerk, 12 to Fetus |
-| 35 | 647 | 10 to Busaerk, 17 to Gromu |
-| 36 | 522 | 9 to Sepeim, 12 to Zokor |
+| 1 | 614 | 9 to Fetus, 17 to Gromu |
+| 2 | 715 | 20 to Sepeim, 11 to Gromu |
+| 3 | 593 | 16 to Gromu, 9 to Drezeik |
+| 4 | 838 | 20 to Busaerk, 17 to Fetus |
+| 5 | 610 | 8 to Ryzae, 18 to Drezeik |
+| 6 | 709 | 13 to Busaerk, 17 to Drezeik |
+| 7 | 667 | 15 to Sepeim, 13 to Drezeik |
+| 8 | 478 | 9 to Gromu, 10 to Ryzae |
+| 9 | 572 | 14 to Paestak, 10 to Ryzae |
+| 10 | 745 | 14 to Zokor, 18 to Paestak |
+| 11 | 439 | 8 to Theikeil, 9 to Drezeik |
+| 12 | 422 | 8 to Busaerk, 8 to Paestak |
+| 13 | 570 | 15 to Busaerk, 9 to Gromu |
+| 14 | 796 | 18 to Gromu, 17 to Ryzae |
+| 15 | 743 | 15 to Fetus, 17 to Paestak |
+| 16 | 854 | 18 to Fetus, 20 to Ryzae |
+| 17 | 633 | 17 to Fetus, 10 to Theikeil |
+| 18 | 715 | 14 to Zokor, 17 to Ryzae |
+| 19 | 551 | 13 to Paestak, 10 to Drezeik |
+| 20 | 725 | 20 to Gromu, 11 to Ryzae |
+| 21 | 623 | 14 to Busaerk, 12 to Theikeil |
+| 22 | 842 | 20 to Theikeil, 17 to Gromu |
+| 23 | 682 | 9 to Ryzae, 20 to Drezeik |
+| 24 | 873 | 19 to Sepeim, 20 to Ryzae |
+| 25 | 792 | 18 to Busaerk, 17 to Zokor |
+| 26 | 558 | 10 to Paestak, 13 to Drezeik |
+| 27 | 545 | 8 to Sepeim, 14 to Zokor |
+| 28 | 758 | 13 to Zokor, 20 to Paestak |
+| 29 | 584 | 9 to Sepeim, 15 to Drezeik |
+| 30 | 491 | 8 to Fetus, 12 to Zokor |
+| 31 | 647 | 10 to Busaerk, 17 to Fetus |
+| 32 | 522 | 9 to Gromu, 12 to Paestak |
+| 33 | 513 | 12 to Busaerk, 9 to Fetus |
+| 34 | 721 | 20 to Zokor, 11 to Theikeil |
+| 35 | 621 | 16 to Ryzae, 10 to Drezeik |
+| 36 | 799 | 20 to Paestak, 15 to Ryzae |
+| 37 | 696 | 15 to Busaerk, 15 to Drezeik |
+| 38 | 679 | 10 to Theikeil, 19 to Paestak |
+| 39 | 561 | 8 to Busaerk, 15 to Theikeil |
+| 40 | 691 | 11 to Zokor, 19 to Paestak |
+| 41 | 770 | 17 to Fetus, 17 to Ryzae |
+| 42 | 471 | 10 to Fetus, 9 to Paestak |
+| 43 | 794 | 18 to Fetus, 17 to Zokor |
+| 44 | 716 | 15 to Fetus, 16 to Drezeik |
+| 45 | 524 | 11 to Gromu, 10 to Paestak |
+| 46 | 780 | 19 to Gromu, 15 to Ryzae |
+| 47 | 671 | 17 to Zokor, 12 to Ryzae |
+| 48 | 779 | 15 to Zokor, 19 to Drezeik |
+| 49 | 751 | 14 to Theikeil, 19 to Paestak |
+| 50 | 697 | 14 to Paestak, 16 to Ryzae |
+| 51 | 491 | 10 to Theikeil, 10 to Ryzae |
+| 52 | 870 | 19 to Busaerk, 20 to Sepeim |
+| 53 | 544 | 8 to Theikeil, 14 to Drezeik |
+| 54 | 626 | 11 to Zokor, 15 to Gromu |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Busaerk needs a further 24.
-- Fetus needs a further 61.
-- Sepeim needs a further 43.
-- Zokor needs a further 54.
-- Theikeil needs a further 56.
-- Gromu needs a further 48.
+- Busaerk needs a further 55.
+- Fetus needs a further 64.
+- Sepeim needs a further 36.
+- Zokor needs a further 43.
+- Theikeil needs a further 35.
+- Gromu needs a further 47.
+- Paestak needs a further 70.
+- Ryzae needs a further 61.
+- Drezeik needs a further 83.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [6, 11, 17, 18, 21, 22, 23, 27, 28, 36], "cost": 6810}`
+Computed answer: `FINAL: {"measures": [2, 5, 6, 9, 15, 20, 22, 36, 37, 39, 40, 41, 43, 44, 48, 52], "cost": 11592}`
 
 ## Scenario (copy b)
 
@@ -289,55 +310,76 @@ Whichever option is adopted, the chair of the assembly can attach the concession
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 614 | 9 to Busaerk, 17 to Sepeim |
-| 2 | 715 | 20 to Fetus, 11 to Sepeim |
-| 3 | 593 | 16 to Sepeim, 9 to Theikeil |
-| 4 | 838 | 20 to Busaerk, 17 to Gromu |
-| 5 | 610 | 8 to Zokor, 18 to Theikeil |
-| 6 | 528 | 8 to Busaerk, 13 to Theikeil |
-| 7 | 815 | 20 to Theikeil, 16 to Gromu |
-| 8 | 808 | 19 to Sepeim, 16 to Zokor |
-| 9 | 748 | 17 to Theikeil, 15 to Gromu |
-| 10 | 544 | 10 to Busaerk, 12 to Sepeim |
-| 11 | 572 | 14 to Zokor, 10 to Gromu |
-| 12 | 745 | 14 to Fetus, 18 to Zokor |
-| 13 | 439 | 8 to Sepeim, 9 to Theikeil |
-| 14 | 411 | 8 to Zokor, 8 to Theikeil |
-| 15 | 652 | 13 to Busaerk, 15 to Zokor |
-| 16 | 728 | 13 to Busaerk, 18 to Zokor |
-| 17 | 564 | 9 to Fetus, 14 to Theikeil |
-| 18 | 769 | 18 to Zokor, 15 to Theikeil |
-| 19 | 528 | 12 to Busaerk, 9 to Fetus |
-| 20 | 622 | 11 to Busaerk, 15 to Fetus |
-| 21 | 743 | 18 to Fetus, 14 to Theikeil |
-| 22 | 851 | 19 to Fetus, 19 to Sepeim |
-| 23 | 796 | 15 to Sepeim, 20 to Gromu |
-| 24 | 502 | 12 to Zokor, 8 to Gromu |
-| 25 | 738 | 19 to Sepeim, 13 to Zokor |
-| 26 | 692 | 15 to Zokor, 15 to Theikeil |
-| 27 | 673 | 10 to Zokor, 19 to Gromu |
-| 28 | 792 | 18 to Busaerk, 17 to Fetus |
-| 29 | 558 | 10 to Zokor, 13 to Theikeil |
-| 30 | 482 | 11 to Fetus, 8 to Theikeil |
-| 31 | 638 | 14 to Fetus, 13 to Zokor |
-| 32 | 750 | 16 to Fetus, 16 to Theikeil |
-| 33 | 784 | 15 to Busaerk, 19 to Fetus |
-| 34 | 491 | 8 to Busaerk, 12 to Fetus |
-| 35 | 647 | 10 to Busaerk, 17 to Gromu |
-| 36 | 522 | 9 to Sepeim, 12 to Zokor |
+| 1 | 614 | 9 to Fetus, 17 to Gromu |
+| 2 | 715 | 20 to Sepeim, 11 to Gromu |
+| 3 | 593 | 16 to Gromu, 9 to Drezeik |
+| 4 | 838 | 20 to Busaerk, 17 to Fetus |
+| 5 | 610 | 8 to Ryzae, 18 to Drezeik |
+| 6 | 709 | 13 to Busaerk, 17 to Drezeik |
+| 7 | 667 | 15 to Sepeim, 13 to Drezeik |
+| 8 | 478 | 9 to Gromu, 10 to Ryzae |
+| 9 | 572 | 14 to Paestak, 10 to Ryzae |
+| 10 | 745 | 14 to Zokor, 18 to Paestak |
+| 11 | 439 | 8 to Theikeil, 9 to Drezeik |
+| 12 | 422 | 8 to Busaerk, 8 to Paestak |
+| 13 | 570 | 15 to Busaerk, 9 to Gromu |
+| 14 | 796 | 18 to Gromu, 17 to Ryzae |
+| 15 | 743 | 15 to Fetus, 17 to Paestak |
+| 16 | 854 | 18 to Fetus, 20 to Ryzae |
+| 17 | 633 | 17 to Fetus, 10 to Theikeil |
+| 18 | 715 | 14 to Zokor, 17 to Ryzae |
+| 19 | 551 | 13 to Paestak, 10 to Drezeik |
+| 20 | 725 | 20 to Gromu, 11 to Ryzae |
+| 21 | 623 | 14 to Busaerk, 12 to Theikeil |
+| 22 | 842 | 20 to Theikeil, 17 to Gromu |
+| 23 | 682 | 9 to Ryzae, 20 to Drezeik |
+| 24 | 873 | 19 to Sepeim, 20 to Ryzae |
+| 25 | 792 | 18 to Busaerk, 17 to Zokor |
+| 26 | 558 | 10 to Paestak, 13 to Drezeik |
+| 27 | 545 | 8 to Sepeim, 14 to Zokor |
+| 28 | 758 | 13 to Zokor, 20 to Paestak |
+| 29 | 584 | 9 to Sepeim, 15 to Drezeik |
+| 30 | 491 | 8 to Fetus, 12 to Zokor |
+| 31 | 647 | 10 to Busaerk, 17 to Fetus |
+| 32 | 522 | 9 to Gromu, 12 to Paestak |
+| 33 | 513 | 12 to Busaerk, 9 to Fetus |
+| 34 | 721 | 20 to Zokor, 11 to Theikeil |
+| 35 | 621 | 16 to Ryzae, 10 to Drezeik |
+| 36 | 799 | 20 to Paestak, 15 to Ryzae |
+| 37 | 696 | 15 to Busaerk, 15 to Drezeik |
+| 38 | 679 | 10 to Theikeil, 19 to Paestak |
+| 39 | 561 | 8 to Busaerk, 15 to Theikeil |
+| 40 | 691 | 11 to Zokor, 19 to Paestak |
+| 41 | 770 | 17 to Fetus, 17 to Ryzae |
+| 42 | 471 | 10 to Fetus, 9 to Paestak |
+| 43 | 794 | 18 to Fetus, 17 to Zokor |
+| 44 | 716 | 15 to Fetus, 16 to Drezeik |
+| 45 | 524 | 11 to Gromu, 10 to Paestak |
+| 46 | 780 | 19 to Gromu, 15 to Ryzae |
+| 47 | 671 | 17 to Zokor, 12 to Ryzae |
+| 48 | 779 | 15 to Zokor, 19 to Drezeik |
+| 49 | 751 | 14 to Theikeil, 19 to Paestak |
+| 50 | 697 | 14 to Paestak, 16 to Ryzae |
+| 51 | 491 | 10 to Theikeil, 10 to Ryzae |
+| 52 | 870 | 19 to Busaerk, 20 to Sepeim |
+| 53 | 544 | 8 to Theikeil, 14 to Drezeik |
+| 54 | 626 | 11 to Zokor, 15 to Gromu |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Busaerk needs a further 24.
-- Fetus needs a further 61.
-- Sepeim needs a further 43.
-- Zokor needs a further 54.
-- Theikeil needs a further 56.
-- Gromu needs a further 48.
+- Busaerk needs a further 55.
+- Fetus needs a further 64.
+- Sepeim needs a further 36.
+- Zokor needs a further 43.
+- Theikeil needs a further 35.
+- Gromu needs a further 47.
+- Paestak needs a further 70.
+- Ryzae needs a further 61.
+- Drezeik needs a further 83.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [6, 11, 17, 18, 21, 22, 23, 27, 28, 36], "cost": 6810}`
+Computed answer: `FINAL: {"measures": [2, 5, 6, 9, 15, 20, 22, 36, 37, 39, 40, 41, 43, 44, 48, 52], "cost": 11592}`

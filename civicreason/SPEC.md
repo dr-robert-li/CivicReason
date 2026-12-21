@@ -369,7 +369,8 @@ Rules of the tier:
   meets every demand in three scenarios in ten at levels 1 to 5 and in one in five at levels 6 and 7.
 - Where a proposal is judged by how good it is, the step-by-step method fails in every scenario. A `tradeoff`
   draw is kept only if improving one lever at a time from the present state ends short of a full answer (at most
-  0.2) and at most 6 percent of the passing packages are full answers; a `stability` draw only if the
+  0.2) and at most 6 percent of the passing packages are full answers (15 percent at levels 1 and 2, which have
+  16 and 27 packages, too few for 6 percent to be met); a `stability` draw only if the
   step-by-step top-ups cost more than the cheapest ones and the cheapest cost at least 5. Partial credit is
   measured from a reference a model has to beat: the average passing package (`tradeoff`), the cost the
   step-by-step method runs up (`stability`).
@@ -456,12 +457,13 @@ mirrored pair both copies get the same menu.
 
 | | Level 8 | Level 9 | Level 10 |
 |---|---|---|---|
-| Measures on the menu | 24 | 36 | 48 |
-| Parties | 4 | 6 | 8 |
-| Measures in the reference set that the needs are taken from | 5 or 6 | 8 to 10 | 17 to 20 |
-| Fewest measures by which the best step-by-step answer differs from the cheapest set | 2 | 3 | 3 |
-| Fewest measures left once those in every near-cheapest set or in none are set aside | 12 | 18 | 24 |
-| Node budget of the solver and of the checker | 2 million | 10 million | 50 million |
+| Measures on the menu | 42 | 54 | 72 |
+| Parties | 7 | 9 | 12 |
+| Measures in the reference set that the needs are taken from | 12 to 14 | 19 to 22 | 25 to 30 |
+| Fewest measures by which the best step-by-step answer differs from the cheapest set | 3 | 3 | 3 |
+| Fewest measures left once those in every near-cheapest set or in none are set aside | 21 | 27 | 36 |
+| Close rivals: at least 20 sets within this share of the cheapest cost | 2 percent | 2 percent | 1 percent |
+| Node budget of the solver and of the checker | 25 million | 120 million | 500 million |
 
 - The menu. Every measure adds a whole amount from 8 to 20 to each of two parties and costs 100 plus 20 for each
   unit it adds, give or take up to 10. The needs are what a random reference set of measures supplies, less 0 to
@@ -481,7 +483,7 @@ mirrored pair both copies get the same menu.
   cheapest of their answers must differ from it by the number of measures in the table. So `do_nothing` and
   `greedy` score 0 on this question in every scenario.
 - A draw is kept only if the cheapest set has close rivals: at least 20 sets that meet every need and from which
-  no measure can be dropped, the cheapest among them, cost within 2 percent of it, and enough of the menu is
+  no measure can be dropped, the cheapest among them, cost within 2 percent of it (1 percent at level 10), and enough of the menu is
   neither in all of those sets nor in none (the table).
 - A draw is kept only if the menu has no easy way in: no measure is as cheap as another and adds as much to
   every party; at least 6 measures add to each party; no single measure meets a party's need; the parties are
@@ -495,8 +497,8 @@ mirrored pair both copies get the same menu.
 - The menu of one scenario is drawn from a stream of its own, after the scenario has been accepted, so the
   scenario and its first question are the same whatever the menu generator turns down.
 - Every number of the generator is in `PARAMS` of `civicreason/dilemmas/cover.py` and nowhere else. It holds
-  two bands of reference-set size for each level: `contrast` (5 or 6, 8 to 10 and 11 to 14 measures at levels 8,
-  9 and 10) and `lead` (9 or 10, 13 to 15 and 17 to 20). The scored items of levels 8 and 9 are drawn from
+  two bands of reference-set size for each level: `contrast` (12 to 14, 19 to 22 and 17 to 21 measures at levels 8,
+  9 and 10) and `lead` (15 to 17, 23 to 26 and 25 to 30). The scored items of levels 8 and 9 are drawn from
   `contrast` and those of level 10 from `lead` (`BAND` in `civicreason/dilemmas/engine.py`); the other band of
   each level exists for calibration.
 - Three tools stand beside the items and are run on batches, without any model: `stage0.py` measures what the
@@ -511,8 +513,8 @@ of answering without reasoning score. `do_nothing` answers in the right form wit
 random choice that is admissible. `greedy` takes the best-looking single step until none helps, and exists where
 a choice is asked for (`tradeoff`, `knot`, `impossible`, `stability`) and on the search question. The tests hold
 these down over 50 seeds per cell at levels 1 to 7 and 10 seeds at levels 8 to 10: do nothing at most about 10
-on any cell, random at most about 10 on any single question (20 draws per question), greedy at most 20 on
-`tradeoff` and `stability`. On `knot` and `impossible` greedy is not bounded: there it is a search for any route
+on any cell, random at most about 10 on any single question (20 draws per question; at most about 20 on the
+package of `tradeoff` levels 1 and 2, where few packages pass), greedy at most 20 on `tradeoff` and `stability`. On `knot` and `impossible` greedy is not bounded: there it is a search for any route
 or any conflicting set, and where it finds one it has done the work the question asks for. Over 10 seeds per
 cell the means over all 130 cells are 1.0 (do nothing) and 1.2 (random), and 1.1 for greedy over its 67 cells;
 the highest cells are 10 for do nothing (`play` level 4 and `credibility` level 1), 15 for random and 20 for
@@ -779,9 +781,9 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   one of the two questions of levels 8 to 10 alone. No model has run on the whole benchmark as it now stands.
   Whether level 1 is easy enough for 2024-era models and whether the top levels leave the room they are built
   for is not settled.
-- Every pilot of the three frontier reference models behind the present level tables asked for medium reasoning
-  effort. The calibration reference is the strongest reference model at high effort, and the tables have not
-  been tuned against it yet.
+- The sizes of the search question are tuned against the calibration reference, the strongest reference model at
+  high effort, on one seed and 11 to 13 items a level. Every other level table rests on pilots that asked for
+  medium reasoning effort and has not been tuned against the calibration reference yet.
 - A model whose replies exceed its own maximum output still loses those items: they are truncated and score
   zero, and no limit sent can change that. For such a model the upper levels measure how much reasoning fits
   in its maximum output, and its truncation rate is read beside its score.

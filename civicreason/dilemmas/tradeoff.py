@@ -15,10 +15,12 @@ from civicreason.dilemmas import covertext, engine
 
 NAME = "tradeoff"
 # One row per level. size: n parties. depth: k levers with `settings` settings above 0, parties touched per
-# setting, joint effects, floors, vetoes, caps on levers and whether a cap may carry an "unless".
+# setting, joint effects, floors, vetoes, caps on levers and whether a cap may carry an "unless". full: the largest share
+# of the passing packages that may be full answers, where it is not _FULL; levels 1 and 2 have 16 and 27 packages, too few
+# for _FULL to be met.
 LEVELS = {
-    1: dict(n=3, k=3, settings=3, touch=2, links=0, floors=1, blocks=1, caps=0, unless=False),
-    2: dict(n=4, k=3, settings=3, touch=2, links=1, floors=1, blocks=1, caps=1, unless=False),
+    1: dict(n=3, k=2, settings=3, touch=2, links=0, floors=1, blocks=1, caps=0, unless=False, full=0.15),
+    2: dict(n=4, k=3, settings=2, touch=2, links=1, floors=1, blocks=1, caps=1, unless=False, full=0.15),
     3: dict(n=6, k=4, settings=3, touch=3, links=2, floors=2, blocks=2, caps=1, unless=True),
     4: dict(n=10, k=6, settings=3, touch=4, links=6, floors=3, blocks=3, caps=3, unless=True),
     5: dict(n=12, k=7, settings=3, touch=5, links=10, floors=4, blocks=4, caps=4, unless=True),
@@ -32,7 +34,7 @@ LEVELS.update({8: dict(LEVELS[7], floors=7, blocks=7, caps=7, links=28), 9: dict
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Whatever package is adopted, the treasury of {polity} has side measures to offer, set out below; they touch no lever and no hard limit. Each "
         "adds to the positions of the parties it names, and a party signs only if it gains what it has said it needs.")
-_FULL = 0.06  # at most this share of the passing packages may be full answers, so a random passing package is rarely one
+_FULL = 0.06  # at most this share of the passing packages may be full answers, so a random passing package is rarely one; a row may set its own
 _STEP = 0.2  # the most the step-by-step baseline (engine.greedy) may score on a scenario that is used
 _LAST = [None, None]  # the scenario the random baseline was last asked about and its passing packages, which take a while to list at the top levels
 
@@ -46,7 +48,7 @@ def draw(rng, level, arch):
     a = rng.randrange(row["n"])  # the present state is not an answer: one party will not stay where it stands
     w["limits"].append({"kind": "floor", "actor": a, "min": w["base"][a] + rng.randint(1, 3)})
     s = solve(w)
-    if s is None or s["full"] > _FULL * s["passing"]:
+    if s is None or s["full"] > row.get("full", _FULL) * s["passing"]:
         return None  # a guess would do well: too many of the packages that pass are full answers
     g = engine.greedy(w)
     if engine.passes(w, g) and _credit(_counts(w, g), s) > _STEP:

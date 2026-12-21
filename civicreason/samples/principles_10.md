@@ -255,69 +255,97 @@ Whichever plan is adopted, the chair of the sitting can attach the riders below 
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 719 | 13 to Gikou, 18 to Mazaeth |
-| 2 | 629 | 8 to Zehound, 18 to Prithen |
-| 3 | 601 | 11 to Louthum, 14 to Mazaeth |
-| 4 | 764 | 14 to Triteil, 19 to Mazaeth |
-| 5 | 657 | 11 to Zehound, 17 to Thykrynd |
-| 6 | 512 | 9 to Louthum, 12 to Thykrynd |
-| 7 | 582 | 9 to Louthum, 15 to Prykae |
-| 8 | 629 | 12 to Mazaeth, 14 to Thykrynd |
-| 9 | 747 | 20 to Gikou, 12 to Zehound |
-| 10 | 894 | 20 to Gikou, 20 to Triteil |
-| 11 | 537 | 8 to Prithen, 14 to Mazaeth |
-| 12 | 691 | 10 to Triteil, 20 to Louthum |
-| 13 | 616 | 18 to Louthum, 8 to Thykrynd |
-| 14 | 694 | 13 to Prithen, 17 to Mazaeth |
-| 15 | 582 | 16 to Zehound, 8 to Louthum |
-| 16 | 712 | 12 to Gikou, 19 to Zehound |
-| 17 | 587 | 9 to Zehound, 15 to Triteil |
-| 18 | 770 | 17 to Louthum, 17 to Prithen |
-| 19 | 602 | 8 to Mazaeth, 17 to Thykrynd |
-| 20 | 532 | 8 to Zehound, 14 to Prykae |
-| 21 | 801 | 17 to Gikou, 18 to Triteil |
-| 22 | 790 | 19 to Triteil, 15 to Thykrynd |
-| 23 | 659 | 10 to Gikou, 18 to Louthum |
-| 24 | 750 | 20 to Gikou, 12 to Louthum |
-| 25 | 828 | 18 to Prykae, 18 to Prithen |
-| 26 | 687 | 11 to Triteil, 18 to Prykae |
-| 27 | 557 | 12 to Gikou, 11 to Triteil |
-| 28 | 717 | 14 to Zehound, 17 to Thykrynd |
-| 29 | 801 | 20 to Gikou, 15 to Louthum |
-| 30 | 520 | 11 to Mazaeth, 10 to Thykrynd |
-| 31 | 615 | 15 to Zehound, 11 to Thykrynd |
-| 32 | 731 | 18 to Zehound, 14 to Mazaeth |
-| 33 | 663 | 11 to Gikou, 17 to Thykrynd |
-| 34 | 705 | 20 to Zehound, 10 to Thykrynd |
-| 35 | 668 | 20 to Gikou, 8 to Prithen |
-| 36 | 661 | 14 to Triteil, 14 to Prykae |
-| 37 | 460 | 9 to Gikou, 9 to Prykae |
-| 38 | 698 | 17 to Gikou, 13 to Prykae |
-| 39 | 652 | 18 to Gikou, 10 to Prykae |
-| 40 | 716 | 13 to Louthum, 18 to Prithen |
-| 41 | 680 | 14 to Zehound, 15 to Triteil |
-| 42 | 790 | 18 to Gikou, 17 to Thykrynd |
-| 43 | 640 | 19 to Triteil, 8 to Prithen |
-| 44 | 676 | 19 to Gikou, 10 to Mazaeth |
-| 45 | 795 | 15 to Gikou, 20 to Zehound |
-| 46 | 698 | 11 to Zehound, 19 to Prithen |
-| 47 | 539 | 13 to Zehound, 9 to Louthum |
-| 48 | 636 | 13 to Zehound, 14 to Mazaeth |
+| 1 | 519 | 8 to Mazaeth, 13 to Kaetro |
+| 2 | 629 | 8 to Triteil, 18 to Prithen |
+| 3 | 602 | 14 to Mazaeth, 11 to Kaetro |
+| 4 | 822 | 17 to Prithen, 19 to Hinael |
+| 5 | 772 | 19 to Prykae, 15 to Mazaeth |
+| 6 | 664 | 17 to Triteil, 11 to Louthum |
+| 7 | 516 | 12 to Zehound, 9 to Thykrynd |
+| 8 | 683 | 15 to Zehound, 14 to Ratoul |
+| 9 | 612 | 17 to Prykae, 9 to Mazaeth |
+| 10 | 652 | 18 to Prykae, 10 to Fyskim |
+| 11 | 642 | 19 to Triteil, 8 to Mazaeth |
+| 12 | 591 | 15 to Triteil, 10 to Louthum |
+| 13 | 730 | 14 to Louthum, 18 to Fyskim |
+| 14 | 769 | 20 to Louthum, 13 to Prithen |
+| 15 | 527 | 11 to Triteil, 10 to Ratoul |
+| 16 | 459 | 9 to Gikou, 9 to Mazaeth |
+| 17 | 493 | 10 to Zehound, 10 to Kaetro |
+| 18 | 787 | 17 to Thykrynd, 17 to Fyskim |
+| 19 | 790 | 17 to Louthum, 18 to Ratoul |
+| 20 | 712 | 17 to Gikou, 14 to Thykrynd |
+| 21 | 732 | 14 to Gikou, 18 to Ratoul |
+| 22 | 690 | 12 to Gikou, 17 to Hinael |
+| 23 | 564 | 10 to Prithen, 13 to Kaetro |
+| 24 | 479 | 9 to Louthum, 10 to Hinael |
+| 25 | 750 | 20 to Gikou, 12 to Louthum |
+| 26 | 828 | 18 to Prykae, 18 to Hinael |
+| 27 | 687 | 11 to Prykae, 18 to Kaetro |
+| 28 | 557 | 12 to Zehound, 11 to Triteil |
+| 29 | 717 | 14 to Triteil, 17 to Thykrynd |
+| 30 | 793 | 18 to Prykae, 17 to Prithen |
+| 31 | 552 | 10 to Louthum, 13 to Thykrynd |
+| 32 | 695 | 11 to Triteil, 19 to Thykrynd |
+| 33 | 544 | 14 to Zehound, 8 to Hinael |
+| 34 | 803 | 17 to Gikou, 18 to Louthum |
+| 35 | 705 | 20 to Triteil, 10 to Thykrynd |
+| 36 | 668 | 20 to Gikou, 8 to Prithen |
+| 37 | 583 | 12 to Ratoul, 12 to Kaetro |
+| 38 | 572 | 8 to Prithen, 16 to Mazaeth |
+| 39 | 509 | 12 to Zehound, 8 to Prithen |
+| 40 | 658 | 12 to Prithen, 16 to Hinael |
+| 41 | 672 | 10 to Zehound, 19 to Hinael |
+| 42 | 656 | 15 to Prithen, 13 to Ratoul |
+| 43 | 584 | 10 to Triteil, 14 to Fyskim |
+| 44 | 629 | 8 to Gikou, 18 to Prithen |
+| 45 | 731 | 13 to Gikou, 19 to Prithen |
+| 46 | 751 | 15 to Louthum, 18 to Prithen |
+| 47 | 595 | 10 to Gikou, 15 to Fyskim |
+| 48 | 698 | 11 to Zehound, 19 to Hinael |
+| 49 | 539 | 13 to Louthum, 9 to Kaetro |
+| 50 | 601 | 14 to Fyskim, 11 to Ratoul |
+| 51 | 634 | 8 to Louthum, 19 to Mazaeth |
+| 52 | 642 | 8 to Louthum, 19 to Prykae |
+| 53 | 638 | 16 to Triteil, 11 to Kaetro |
+| 54 | 883 | 19 to Louthum, 20 to Hinael |
+| 55 | 444 | 9 to Louthum, 8 to Ratoul |
+| 56 | 788 | 18 to Triteil, 16 to Thykrynd |
+| 57 | 613 | 11 to Zehound, 15 to Louthum |
+| 58 | 769 | 13 to Zehound, 20 to Prithen |
+| 59 | 590 | 15 to Triteil, 10 to Fyskim |
+| 60 | 623 | 11 to Mazaeth, 15 to Ratoul |
+| 61 | 762 | 17 to Fyskim, 16 to Hinael |
+| 62 | 635 | 14 to Gikou, 13 to Louthum |
+| 63 | 575 | 10 to Louthum, 14 to Prithen |
+| 64 | 788 | 16 to Fyskim, 18 to Hinael |
+| 65 | 555 | 11 to Gikou, 12 to Triteil |
+| 66 | 707 | 10 to Gikou, 20 to Zehound |
+| 67 | 602 | 12 to Mazaeth, 13 to Hinael |
+| 68 | 507 | 8 to Triteil, 12 to Kaetro |
+| 69 | 793 | 20 to Gikou, 15 to Thykrynd |
+| 70 | 606 | 11 to Zehound, 14 to Triteil |
+| 71 | 825 | 18 to Gikou, 18 to Ratoul |
+| 72 | 648 | 8 to Gikou, 19 to Zehound |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Gikou needs a further 104.
-- Zehound needs a further 83.
-- Triteil needs a further 46.
-- Louthum needs a further 50.
-- Prykae needs a further 39.
-- Prithen needs a further 80.
-- Mazaeth needs a further 70.
-- Thykrynd needs a further 46.
+- Gikou needs a further 102.
+- Zehound needs a further 49.
+- Triteil needs a further 95.
+- Louthum needs a further 73.
+- Prykae needs a further 82.
+- Prithen needs a further 69.
+- Mazaeth needs a further 94.
+- Thykrynd needs a further 65.
+- Fyskim needs a further 25.
+- Ratoul needs a further 30.
+- Hinael needs a further 69.
+- Kaetro needs a further 60.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [1, 3, 5, 6, 10, 11, 18, 25, 27, 28, 37, 38, 40, 41, 44, 45, 46, 48], "cost": 12151}`
+Computed answer: `FINAL: {"measures": [2, 3, 5, 9, 16, 26, 27, 29, 30, 32, 34, 36, 37, 38, 46, 49, 51, 53, 54, 56, 59, 64, 66, 67, 69, 70, 71, 72], "cost": 19212}`

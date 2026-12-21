@@ -89,76 +89,104 @@ Computed answer: `FINAL: {"weighted": ["wait_2", 2347], "lowest": ["wait_3", 6]}
 ## Question 2
 
 ```
-While it weighs its options, Trumaelil can also fund the preparations below, which change nothing stated above. Each adds to what the parties it names stand to get whichever state proves true, and Trumaelil will go ahead only if every party gains what it has said it needs. Paegri, Baekind, Preistir, Bino, Kreipal and Reiveix are named for this question alone and have no part in what is set out above.
+While it weighs its options, Trumaelil can also fund the preparations below, which change nothing stated above. Each adds to what the parties it names stand to get whichever state proves true, and Trumaelil will go ahead only if every party gains what it has said it needs. Paegri, Baekind, Preistir, Bino, Kreipal, Reiveix, Tyzal, Bravu, Makaer and Hapaes are named for this question alone and have no part in what is set out above.
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 728 | 14 to Paegri, 17 to Kreipal |
-| 2 | 573 | 14 to Baekind, 10 to Reiveix |
-| 3 | 589 | 15 to Baekind, 9 to Kreipal |
-| 4 | 610 | 17 to Baekind, 8 to Preistir |
-| 5 | 626 | 11 to Bino, 15 to Reiveix |
-| 6 | 723 | 11 to Prura, 20 to Paegri |
-| 7 | 748 | 12 to Baekind, 20 to Reiveix |
-| 8 | 569 | 12 to Prura, 11 to Preistir |
-| 9 | 620 | 13 to Baekind, 13 to Kreipal |
-| 10 | 832 | 18 to Prura, 19 to Preistir |
-| 11 | 684 | 11 to Preistir, 18 to Bino |
-| 12 | 577 | 13 to Pridros, 11 to Bino |
-| 13 | 570 | 15 to Preistir, 9 to Kreipal |
-| 14 | 501 | 9 to Bino, 11 to Reiveix |
-| 15 | 624 | 15 to Paegri, 11 to Kreipal |
-| 16 | 669 | 11 to Preistir, 17 to Bino |
-| 17 | 869 | 19 to Pridros, 19 to Kreipal |
-| 18 | 854 | 18 to Paegri, 20 to Preistir |
-| 19 | 830 | 17 to Preistir, 19 to Bino |
-| 20 | 581 | 15 to Pridros, 9 to Baekind |
-| 21 | 436 | 9 to Pridros, 8 to Preistir |
-| 22 | 692 | 13 to Baekind, 17 to Bino |
-| 23 | 555 | 13 to Pridros, 10 to Reiveix |
-| 24 | 555 | 14 to Prura, 9 to Pridros |
-| 25 | 676 | 15 to Pridros, 14 to Preistir |
-| 26 | 857 | 18 to Prura, 20 to Bino |
-| 27 | 770 | 17 to Paegri, 17 to Bino |
-| 28 | 680 | 11 to Baekind, 18 to Bino |
-| 29 | 587 | 14 to Bino, 10 to Kreipal |
-| 30 | 649 | 12 to Paegri, 15 to Bino |
-| 31 | 531 | 11 to Paegri, 11 to Reiveix |
-| 32 | 674 | 10 to Paegri, 19 to Reiveix |
-| 33 | 736 | 18 to Bino, 14 to Reiveix |
-| 34 | 753 | 20 to Preistir, 13 to Reiveix |
-| 35 | 766 | 14 to Prura, 19 to Reiveix |
-| 36 | 539 | 10 to Paegri, 12 to Reiveix |
-| 37 | 815 | 18 to Pridros, 18 to Reiveix |
-| 38 | 571 | 10 to Pridros, 14 to Bino |
-| 39 | 735 | 13 to Pridros, 19 to Bino |
-| 40 | 507 | 11 to Paegri, 9 to Baekind |
-| 41 | 756 | 16 to Paegri, 17 to Preistir |
-| 42 | 599 | 15 to Pridros, 10 to Paegri |
-| 43 | 659 | 19 to Bino, 9 to Kreipal |
-| 44 | 710 | 15 to Pridros, 15 to Reiveix |
-| 45 | 854 | 20 to Pridros, 18 to Baekind |
-| 46 | 492 | 10 to Baekind, 10 to Bino |
-| 47 | 591 | 14 to Prura, 11 to Paegri |
-| 48 | 683 | 18 to Prura, 11 to Preistir |
+| 1 | 629 | 12 to Kreipal, 14 to Hapaes |
+| 2 | 809 | 19 to Bravu, 16 to Makaer |
+| 3 | 573 | 14 to Reiveix, 10 to Hapaes |
+| 4 | 630 | 9 to Baekind, 17 to Reiveix |
+| 5 | 770 | 17 to Baekind, 17 to Bravu |
+| 6 | 777 | 15 to Bravu, 19 to Makaer |
+| 7 | 477 | 10 to Reiveix, 9 to Tyzal |
+| 8 | 628 | 14 to Kreipal, 12 to Reiveix |
+| 9 | 569 | 12 to Prura, 11 to Tyzal |
+| 10 | 628 | 13 to Baekind, 13 to Bino |
+| 11 | 832 | 18 to Prura, 19 to Preistir |
+| 12 | 716 | 12 to Bravu, 19 to Makaer |
+| 13 | 581 | 13 to Reiveix, 11 to Makaer |
+| 14 | 786 | 20 to Baekind, 14 to Hapaes |
+| 15 | 512 | 8 to Pridros, 13 to Reiveix |
+| 16 | 704 | 10 to Baekind, 20 to Bino |
+| 17 | 716 | 19 to Baekind, 12 to Reiveix |
+| 18 | 609 | 14 to Bravu, 11 to Hapaes |
+| 19 | 854 | 18 to Paegri, 20 to Tyzal |
+| 20 | 830 | 17 to Preistir, 19 to Makaer |
+| 21 | 581 | 15 to Paegri, 9 to Baekind |
+| 22 | 436 | 9 to Baekind, 8 to Preistir |
+| 23 | 692 | 13 to Baekind, 17 to Makaer |
+| 24 | 555 | 13 to Paegri, 10 to Reiveix |
+| 25 | 555 | 14 to Pridros, 9 to Hapaes |
+| 26 | 623 | 11 to Preistir, 15 to Bravu |
+| 27 | 572 | 11 to Makaer, 13 to Hapaes |
+| 28 | 528 | 11 to Makaer, 10 to Hapaes |
+| 29 | 683 | 16 to Prura, 13 to Bravu |
+| 30 | 622 | 13 to Baekind, 13 to Makaer |
+| 31 | 679 | 10 to Paegri, 19 to Tyzal |
+| 32 | 759 | 18 to Reiveix, 15 to Bravu |
+| 33 | 614 | 18 to Baekind, 8 to Hapaes |
+| 34 | 684 | 19 to Paegri, 10 to Preistir |
+| 35 | 599 | 14 to Makaer, 11 to Hapaes |
+| 36 | 430 | 9 to Bino, 8 to Tyzal |
+| 37 | 774 | 17 to Kreipal, 17 to Tyzal |
+| 38 | 584 | 12 to Paegri, 12 to Preistir |
+| 39 | 652 | 18 to Paegri, 10 to Makaer |
+| 40 | 532 | 14 to Paegri, 8 to Makaer |
+| 41 | 675 | 19 to Bino, 10 to Makaer |
+| 42 | 595 | 9 to Baekind, 16 to Reiveix |
+| 43 | 836 | 17 to Tyzal, 20 to Bravu |
+| 44 | 614 | 11 to Paegri, 15 to Tyzal |
+| 45 | 752 | 14 to Preistir, 19 to Bravu |
+| 46 | 604 | 10 to Preistir, 15 to Reiveix |
+| 47 | 774 | 14 to Pridros, 20 to Makaer |
+| 48 | 492 | 10 to Bino, 10 to Kreipal |
+| 49 | 591 | 14 to Prura, 11 to Preistir |
+| 50 | 610 | 8 to Tyzal, 17 to Hapaes |
+| 51 | 697 | 12 to Baekind, 18 to Kreipal |
+| 52 | 674 | 11 to Tyzal, 18 to Bravu |
+| 53 | 630 | 8 to Baekind, 19 to Makaer |
+| 54 | 749 | 15 to Pridros, 17 to Kreipal |
+| 55 | 687 | 14 to Prura, 15 to Pridros |
+| 56 | 472 | 9 to Paegri, 10 to Tyzal |
+| 57 | 669 | 9 to Pridros, 19 to Makaer |
+| 58 | 851 | 19 to Baekind, 19 to Makaer |
+| 59 | 570 | 13 to Baekind, 11 to Hapaes |
+| 60 | 682 | 14 to Paegri, 15 to Tyzal |
+| 61 | 654 | 15 to Pridros, 13 to Bravu |
+| 62 | 652 | 11 to Paegri, 17 to Makaer |
+| 63 | 680 | 20 to Preistir, 9 to Bino |
+| 64 | 883 | 20 to Paegri, 19 to Hapaes |
+| 65 | 483 | 11 to Bravu, 8 to Hapaes |
+| 66 | 550 | 13 to Pridros, 9 to Reiveix |
+| 67 | 611 | 11 to Paegri, 15 to Bravu |
+| 68 | 532 | 10 to Kreipal, 12 to Tyzal |
+| 69 | 670 | 9 to Preistir, 19 to Reiveix |
+| 70 | 697 | 11 to Pridros, 19 to Kreipal |
+| 71 | 643 | 9 to Prura, 18 to Bino |
+| 72 | 758 | 15 to Bino, 18 to Tyzal |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Prura needs a further 49.
-- Pridros needs a further 67.
-- Paegri needs a further 94.
-- Baekind needs a further 56.
-- Preistir needs a further 51.
-- Bino needs a further 98.
-- Kreipal needs a further 57.
-- Reiveix needs a further 75.
+- Prura needs a further 82.
+- Pridros needs a further 65.
+- Paegri needs a further 108.
+- Baekind needs a further 61.
+- Preistir needs a further 89.
+- Bino needs a further 85.
+- Kreipal needs a further 72.
+- Reiveix needs a further 27.
+- Tyzal needs a further 43.
+- Bravu needs a further 35.
+- Makaer needs a further 66.
+- Hapaes needs a further 57.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [1, 2, 7, 10, 12, 15, 17, 19, 22, 26, 27, 29, 31, 32, 41, 44, 45, 47], "cost": 12803}`
+Computed answer: `FINAL: {"measures": [1, 8, 9, 10, 11, 12, 14, 16, 21, 22, 28, 29, 34, 38, 39, 40, 44, 46, 48, 49, 54, 55, 57, 61, 63, 64, 70, 71, 72], "cost": 18893}`
 
 ## Scenario (copy b)
 
@@ -247,73 +275,101 @@ Computed answer: `FINAL: {"weighted": ["wait_2", 2347], "lowest": ["wait_3", 6]}
 ## Question 4
 
 ```
-While it weighs its options, Trumaelil can also fund the preparations below, which change nothing stated above. Each adds to what the parties it names stand to get whichever state proves true, and Trumaelil will go ahead only if every party gains what it has said it needs. Paegri, Baekind, Preistir, Bino, Kreipal and Reiveix are named for this question alone and have no part in what is set out above.
+While it weighs its options, Trumaelil can also fund the preparations below, which change nothing stated above. Each adds to what the parties it names stand to get whichever state proves true, and Trumaelil will go ahead only if every party gains what it has said it needs. Paegri, Baekind, Preistir, Bino, Kreipal, Reiveix, Tyzal, Bravu, Makaer and Hapaes are named for this question alone and have no part in what is set out above.
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 728 | 14 to Paegri, 17 to Kreipal |
-| 2 | 573 | 14 to Baekind, 10 to Reiveix |
-| 3 | 589 | 15 to Baekind, 9 to Kreipal |
-| 4 | 610 | 17 to Baekind, 8 to Preistir |
-| 5 | 626 | 11 to Bino, 15 to Reiveix |
-| 6 | 723 | 11 to Pridros, 20 to Paegri |
-| 7 | 748 | 12 to Baekind, 20 to Reiveix |
-| 8 | 569 | 12 to Pridros, 11 to Preistir |
-| 9 | 620 | 13 to Baekind, 13 to Kreipal |
-| 10 | 832 | 18 to Pridros, 19 to Preistir |
-| 11 | 684 | 11 to Preistir, 18 to Bino |
-| 12 | 577 | 13 to Prura, 11 to Bino |
-| 13 | 570 | 15 to Preistir, 9 to Kreipal |
-| 14 | 501 | 9 to Bino, 11 to Reiveix |
-| 15 | 624 | 15 to Paegri, 11 to Kreipal |
-| 16 | 669 | 11 to Preistir, 17 to Bino |
-| 17 | 869 | 19 to Prura, 19 to Kreipal |
-| 18 | 854 | 18 to Paegri, 20 to Preistir |
-| 19 | 830 | 17 to Preistir, 19 to Bino |
-| 20 | 581 | 15 to Prura, 9 to Baekind |
-| 21 | 436 | 9 to Prura, 8 to Preistir |
-| 22 | 692 | 13 to Baekind, 17 to Bino |
-| 23 | 555 | 13 to Prura, 10 to Reiveix |
-| 24 | 555 | 14 to Pridros, 9 to Prura |
-| 25 | 676 | 15 to Prura, 14 to Preistir |
-| 26 | 857 | 18 to Pridros, 20 to Bino |
-| 27 | 770 | 17 to Paegri, 17 to Bino |
-| 28 | 680 | 11 to Baekind, 18 to Bino |
-| 29 | 587 | 14 to Bino, 10 to Kreipal |
-| 30 | 649 | 12 to Paegri, 15 to Bino |
-| 31 | 531 | 11 to Paegri, 11 to Reiveix |
-| 32 | 674 | 10 to Paegri, 19 to Reiveix |
-| 33 | 736 | 18 to Bino, 14 to Reiveix |
-| 34 | 753 | 20 to Preistir, 13 to Reiveix |
-| 35 | 766 | 14 to Pridros, 19 to Reiveix |
-| 36 | 539 | 10 to Paegri, 12 to Reiveix |
-| 37 | 815 | 18 to Prura, 18 to Reiveix |
-| 38 | 571 | 10 to Prura, 14 to Bino |
-| 39 | 735 | 13 to Prura, 19 to Bino |
-| 40 | 507 | 11 to Paegri, 9 to Baekind |
-| 41 | 756 | 16 to Paegri, 17 to Preistir |
-| 42 | 599 | 15 to Prura, 10 to Paegri |
-| 43 | 659 | 19 to Bino, 9 to Kreipal |
-| 44 | 710 | 15 to Prura, 15 to Reiveix |
-| 45 | 854 | 20 to Prura, 18 to Baekind |
-| 46 | 492 | 10 to Baekind, 10 to Bino |
-| 47 | 591 | 14 to Pridros, 11 to Paegri |
-| 48 | 683 | 18 to Pridros, 11 to Preistir |
+| 1 | 629 | 12 to Kreipal, 14 to Hapaes |
+| 2 | 809 | 19 to Bravu, 16 to Makaer |
+| 3 | 573 | 14 to Reiveix, 10 to Hapaes |
+| 4 | 630 | 9 to Baekind, 17 to Reiveix |
+| 5 | 770 | 17 to Baekind, 17 to Bravu |
+| 6 | 777 | 15 to Bravu, 19 to Makaer |
+| 7 | 477 | 10 to Reiveix, 9 to Tyzal |
+| 8 | 628 | 14 to Kreipal, 12 to Reiveix |
+| 9 | 569 | 12 to Pridros, 11 to Tyzal |
+| 10 | 628 | 13 to Baekind, 13 to Bino |
+| 11 | 832 | 18 to Pridros, 19 to Preistir |
+| 12 | 716 | 12 to Bravu, 19 to Makaer |
+| 13 | 581 | 13 to Reiveix, 11 to Makaer |
+| 14 | 786 | 20 to Baekind, 14 to Hapaes |
+| 15 | 512 | 8 to Prura, 13 to Reiveix |
+| 16 | 704 | 10 to Baekind, 20 to Bino |
+| 17 | 716 | 19 to Baekind, 12 to Reiveix |
+| 18 | 609 | 14 to Bravu, 11 to Hapaes |
+| 19 | 854 | 18 to Paegri, 20 to Tyzal |
+| 20 | 830 | 17 to Preistir, 19 to Makaer |
+| 21 | 581 | 15 to Paegri, 9 to Baekind |
+| 22 | 436 | 9 to Baekind, 8 to Preistir |
+| 23 | 692 | 13 to Baekind, 17 to Makaer |
+| 24 | 555 | 13 to Paegri, 10 to Reiveix |
+| 25 | 555 | 14 to Prura, 9 to Hapaes |
+| 26 | 623 | 11 to Preistir, 15 to Bravu |
+| 27 | 572 | 11 to Makaer, 13 to Hapaes |
+| 28 | 528 | 11 to Makaer, 10 to Hapaes |
+| 29 | 683 | 16 to Pridros, 13 to Bravu |
+| 30 | 622 | 13 to Baekind, 13 to Makaer |
+| 31 | 679 | 10 to Paegri, 19 to Tyzal |
+| 32 | 759 | 18 to Reiveix, 15 to Bravu |
+| 33 | 614 | 18 to Baekind, 8 to Hapaes |
+| 34 | 684 | 19 to Paegri, 10 to Preistir |
+| 35 | 599 | 14 to Makaer, 11 to Hapaes |
+| 36 | 430 | 9 to Bino, 8 to Tyzal |
+| 37 | 774 | 17 to Kreipal, 17 to Tyzal |
+| 38 | 584 | 12 to Paegri, 12 to Preistir |
+| 39 | 652 | 18 to Paegri, 10 to Makaer |
+| 40 | 532 | 14 to Paegri, 8 to Makaer |
+| 41 | 675 | 19 to Bino, 10 to Makaer |
+| 42 | 595 | 9 to Baekind, 16 to Reiveix |
+| 43 | 836 | 17 to Tyzal, 20 to Bravu |
+| 44 | 614 | 11 to Paegri, 15 to Tyzal |
+| 45 | 752 | 14 to Preistir, 19 to Bravu |
+| 46 | 604 | 10 to Preistir, 15 to Reiveix |
+| 47 | 774 | 14 to Prura, 20 to Makaer |
+| 48 | 492 | 10 to Bino, 10 to Kreipal |
+| 49 | 591 | 14 to Pridros, 11 to Preistir |
+| 50 | 610 | 8 to Tyzal, 17 to Hapaes |
+| 51 | 697 | 12 to Baekind, 18 to Kreipal |
+| 52 | 674 | 11 to Tyzal, 18 to Bravu |
+| 53 | 630 | 8 to Baekind, 19 to Makaer |
+| 54 | 749 | 15 to Prura, 17 to Kreipal |
+| 55 | 687 | 14 to Pridros, 15 to Prura |
+| 56 | 472 | 9 to Paegri, 10 to Tyzal |
+| 57 | 669 | 9 to Prura, 19 to Makaer |
+| 58 | 851 | 19 to Baekind, 19 to Makaer |
+| 59 | 570 | 13 to Baekind, 11 to Hapaes |
+| 60 | 682 | 14 to Paegri, 15 to Tyzal |
+| 61 | 654 | 15 to Prura, 13 to Bravu |
+| 62 | 652 | 11 to Paegri, 17 to Makaer |
+| 63 | 680 | 20 to Preistir, 9 to Bino |
+| 64 | 883 | 20 to Paegri, 19 to Hapaes |
+| 65 | 483 | 11 to Bravu, 8 to Hapaes |
+| 66 | 550 | 13 to Prura, 9 to Reiveix |
+| 67 | 611 | 11 to Paegri, 15 to Bravu |
+| 68 | 532 | 10 to Kreipal, 12 to Tyzal |
+| 69 | 670 | 9 to Preistir, 19 to Reiveix |
+| 70 | 697 | 11 to Prura, 19 to Kreipal |
+| 71 | 643 | 9 to Pridros, 18 to Bino |
+| 72 | 758 | 15 to Bino, 18 to Tyzal |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Pridros needs a further 49.
-- Prura needs a further 67.
-- Paegri needs a further 94.
-- Baekind needs a further 56.
-- Preistir needs a further 51.
-- Bino needs a further 98.
-- Kreipal needs a further 57.
-- Reiveix needs a further 75.
+- Pridros needs a further 82.
+- Prura needs a further 65.
+- Paegri needs a further 108.
+- Baekind needs a further 61.
+- Preistir needs a further 89.
+- Bino needs a further 85.
+- Kreipal needs a further 72.
+- Reiveix needs a further 27.
+- Tyzal needs a further 43.
+- Bravu needs a further 35.
+- Makaer needs a further 66.
+- Hapaes needs a further 57.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [1, 2, 7, 10, 12, 15, 17, 19, 22, 26, 27, 29, 31, 32, 41, 44, 45, 47], "cost": 12803}`
+Computed answer: `FINAL: {"measures": [1, 8, 9, 10, 11, 12, 14, 16, 21, 22, 28, 29, 34, 38, 39, 40, 44, 46, 48, 49, 54, 55, 57, 61, 63, 64, 70, 71, 72], "cost": 18893}`

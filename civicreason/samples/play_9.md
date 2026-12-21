@@ -75,59 +75,80 @@ Computed answer: `FINAL: {"cooperative": [0, 0, 3, 3, 0, 0, 0, 3], "fine": 4, "b
 ## Question 2
 
 ```
-A convenor wants every party to keep to its contribution and has the inducements below to offer, apart from everything above. Each adds to the payoff of the parties it names, and a party stays in only if it gains what it has said it needs.
+A convenor wants every party to keep to its contribution and has the inducements below to offer, apart from everything above. Each adds to the payoff of the parties it names, and a party stays in only if it gains what it has said it needs. Hesa is named for this question alone and has no part in what is set out above.
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 607 | 12 to Turath, 13 to Groukrum |
-| 2 | 684 | 20 to Turath, 9 to Groukrum |
-| 3 | 690 | 12 to Meigrux, 18 to Groukrum |
-| 4 | 766 | 14 to Meigrux, 19 to Lalund |
-| 5 | 636 | 13 to Lalund, 14 to Priskysk |
-| 6 | 649 | 19 to Grarur, 8 to Groukrum |
-| 7 | 842 | 17 to Meigrux, 20 to Priskysk |
-| 8 | 701 | 10 to Turath, 20 to Lalund |
-| 9 | 629 | 10 to Grarur, 16 to Lalund |
-| 10 | 578 | 13 to Grarur, 11 to Priskysk |
-| 11 | 792 | 15 to Turath, 20 to Priskysk |
-| 12 | 637 | 11 to Grarur, 16 to Lalund |
-| 13 | 492 | 9 to Grarur, 11 to Priskysk |
-| 14 | 843 | 19 to Meigrux, 18 to Groukrum |
-| 15 | 844 | 17 to Grarur, 20 to Lalund |
-| 16 | 690 | 20 to Grarur, 9 to Groukrum |
-| 17 | 678 | 15 to Groukrum, 14 to Lalund |
-| 18 | 676 | 15 to Meigrux, 14 to Priskysk |
-| 19 | 614 | 17 to Groukrum, 9 to Priskysk |
-| 20 | 566 | 15 to Meigrux, 8 to Groukrum |
-| 21 | 704 | 10 to Grarur, 20 to Priskysk |
-| 22 | 638 | 14 to Meigrux, 13 to Lalund |
-| 23 | 636 | 14 to Meigrux, 13 to Groukrum |
-| 24 | 464 | 9 to Grarur, 9 to Lalund |
-| 25 | 610 | 14 to Groukrum, 11 to Lalund |
-| 26 | 733 | 14 to Turath, 18 to Meigrux |
-| 27 | 751 | 18 to Meigrux, 15 to Groukrum |
-| 28 | 809 | 18 to Turath, 17 to Priskysk |
-| 29 | 705 | 14 to Grarur, 16 to Groukrum |
-| 30 | 654 | 15 to Meigrux, 13 to Lalund |
-| 31 | 540 | 11 to Lalund, 11 to Priskysk |
-| 32 | 664 | 18 to Grarur, 10 to Lalund |
-| 33 | 866 | 18 to Meigrux, 20 to Priskysk |
-| 34 | 729 | 11 to Grarur, 20 to Lalund |
-| 35 | 674 | 19 to Turath, 10 to Grarur |
-| 36 | 879 | 19 to Turath, 20 to Priskysk |
+| 1 | 607 | 12 to Turath, 13 to Galund |
+| 2 | 546 | 14 to Groukrum, 8 to Nugry |
+| 3 | 690 | 12 to Priskysk, 18 to Galund |
+| 4 | 807 | 19 to Lalund, 16 to Galund |
+| 5 | 724 | 20 to Priskysk, 11 to Galund |
+| 6 | 840 | 20 to Turath, 17 to Meigrux |
+| 7 | 574 | 16 to Priskysk, 8 to Galund |
+| 8 | 629 | 10 to Meigrux, 16 to Priskysk |
+| 9 | 550 | 11 to Groukrum, 12 to Priskysk |
+| 10 | 670 | 20 to Turath, 9 to Nugry |
+| 11 | 693 | 19 to Nugry, 11 to Hesa |
+| 12 | 623 | 14 to Grarur, 12 to Groukrum |
+| 13 | 844 | 17 to Meigrux, 20 to Hesa |
+| 14 | 690 | 20 to Meigrux, 9 to Nugry |
+| 15 | 758 | 14 to Nugry, 19 to Hesa |
+| 16 | 756 | 14 to Priskysk, 19 to Nugry |
+| 17 | 565 | 10 to Grarur, 13 to Galund |
+| 18 | 616 | 16 to Turath, 10 to Nugry |
+| 19 | 841 | 17 to Meigrux, 20 to Nugry |
+| 20 | 621 | 12 to Priskysk, 14 to Galund |
+| 21 | 634 | 11 to Priskysk, 16 to Galund |
+| 22 | 809 | 15 to Grarur, 20 to Hesa |
+| 23 | 679 | 11 to Galund, 18 to Hesa |
+| 24 | 640 | 18 to Grarur, 9 to Galund |
+| 25 | 631 | 8 to Nugry, 19 to Hesa |
+| 26 | 705 | 14 to Groukrum, 16 to Nugry |
+| 27 | 568 | 13 to Priskysk, 10 to Nugry |
+| 28 | 720 | 11 to Groukrum, 20 to Hesa |
+| 29 | 664 | 18 to Groukrum, 10 to Hesa |
+| 30 | 866 | 18 to Lalund, 20 to Priskysk |
+| 31 | 769 | 19 to Lalund, 14 to Priskysk |
+| 32 | 674 | 19 to Turath, 10 to Meigrux |
+| 33 | 656 | 17 to Grarur, 11 to Lalund |
+| 34 | 729 | 16 to Groukrum, 15 to Hesa |
+| 35 | 736 | 17 to Groukrum, 15 to Galund |
+| 36 | 752 | 15 to Priskysk, 18 to Nugry |
+| 37 | 670 | 19 to Meigrux, 9 to Lalund |
+| 38 | 466 | 9 to Groukrum, 9 to Hesa |
+| 39 | 676 | 20 to Meigrux, 9 to Groukrum |
+| 40 | 511 | 11 to Galund, 10 to Nugry |
+| 41 | 512 | 12 to Lalund, 9 to Priskysk |
+| 42 | 470 | 8 to Turath, 11 to Lalund |
+| 43 | 613 | 12 to Groukrum, 14 to Priskysk |
+| 44 | 642 | 13 to Groukrum, 14 to Priskysk |
+| 45 | 624 | 11 to Priskysk, 15 to Galund |
+| 46 | 741 | 15 to Grarur, 17 to Lalund |
+| 47 | 656 | 13 to Meigrux, 15 to Lalund |
+| 48 | 744 | 17 to Turath, 15 to Galund |
+| 49 | 629 | 17 to Turath, 9 to Meigrux |
+| 50 | 716 | 15 to Turath, 16 to Grarur |
+| 51 | 770 | 15 to Meigrux, 18 to Galund |
+| 52 | 896 | 20 to Turath, 20 to Grarur |
+| 53 | 626 | 18 to Lalund, 8 to Priskysk |
+| 54 | 790 | 15 to Turath, 20 to Hesa |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Turath needs a further 34.
-- Grarur needs a further 61.
-- Meigrux needs a further 33.
-- Groukrum needs a further 60.
-- Lalund needs a further 70.
-- Priskysk needs a further 27.
+- Turath needs a further 92.
+- Grarur needs a further 30.
+- Meigrux needs a further 25.
+- Groukrum needs a further 37.
+- Lalund needs a further 75.
+- Priskysk needs a further 107.
+- Galund needs a further 107.
+- Nugry needs a further 45.
+- Hesa needs a further 34.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [2, 4, 9, 11, 12, 14, 19, 24, 29, 32], "cost": 6798}`
+Computed answer: `FINAL: {"measures": [1, 3, 4, 9, 10, 16, 17, 20, 30, 34, 36, 41, 42, 43, 47, 48, 51, 52, 54], "cost": 13064}`

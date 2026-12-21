@@ -45,8 +45,8 @@ From level 8 a scenario asks two questions, and they count equally:
 
 - The question of its type, on a scenario that grows at each of levels 8, 9 and 10 (more parties, plans, rounds,
   states, joint effects or listed groups, by question type).
-- A search, the same in all thirteen question types: a table of 24, 36 or 48 priced measures, each adding stated
-  amounts to two parties, and what each of 4, 6 or 8 parties needs. The model has to name the one cheapest set of
+- A search, the same in all thirteen question types: a table of 42, 54 or 72 priced measures, each adding stated
+  amounts to two parties, and what each of 7, 9 or 12 parties needs. The model has to name the one cheapest set of
   measures that meets every need. Only exactly that set scores; a set that works but costs more scores 0. The
   search uses none of the scenario's figures, so its score says how well a model searches a stated table, not
   how well it handles a question type.

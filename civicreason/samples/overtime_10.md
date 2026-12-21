@@ -108,69 +108,97 @@ Apart from the policies, a council of the parties can fund the measures below, w
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 698 | 14 to Fubrind, 16 to Mugom |
-| 2 | 690 | 16 to Drurys, 13 to Traezoux |
-| 3 | 530 | 8 to Traezoux, 13 to Natynd |
-| 4 | 737 | 19 to Gripak, 13 to Dibi |
-| 5 | 725 | 16 to Fubrind, 15 to Peiraes |
-| 6 | 728 | 16 to Dibi, 15 to Peiraes |
-| 7 | 476 | 9 to Mugom, 10 to Dibi |
-| 8 | 810 | 18 to Traezoux, 17 to Gripak |
-| 9 | 746 | 17 to Mugom, 15 to Dibi |
-| 10 | 640 | 8 to Gripak, 19 to Natynd |
-| 11 | 529 | 10 to Traezoux, 11 to Peiraes |
+| 1 | 698 | 14 to Mugom, 16 to Traezoux |
+| 2 | 690 | 16 to Fubrind, 13 to Traezoux |
+| 3 | 750 | 13 to Drurys, 19 to Traezoux |
+| 4 | 737 | 19 to Gripak, 13 to Nabrus |
+| 5 | 725 | 16 to Traezoux, 15 to Peiraes |
+| 6 | 735 | 15 to Dibi, 17 to Kytren |
+| 7 | 676 | 10 to Fubrind, 19 to Nabrus |
+| 8 | 788 | 16 to Traezoux, 18 to Hemus |
+| 9 | 824 | 19 to Mugom, 17 to Nabrus |
+| 10 | 580 | 16 to Natynd, 8 to Kytren |
+| 11 | 529 | 10 to Traezoux, 11 to Natynd |
 | 12 | 695 | 17 to Drurys, 13 to Fubrind |
-| 13 | 713 | 14 to Gripak, 17 to Dibi |
-| 14 | 575 | 14 to Dibi, 10 to Natynd |
-| 15 | 765 | 14 to Dibi, 19 to Peiraes |
-| 16 | 651 | 9 to Fubrind, 19 to Gripak |
-| 17 | 646 | 17 to Drurys, 10 to Fubrind |
-| 18 | 691 | 20 to Mugom, 10 to Peiraes |
-| 19 | 541 | 13 to Mugom, 9 to Gripak |
-| 20 | 679 | 11 to Mugom, 18 to Gripak |
-| 21 | 719 | 20 to Mugom, 11 to Peiraes |
-| 22 | 831 | 20 to Drurys, 17 to Fubrind |
-| 23 | 640 | 18 to Drurys, 9 to Peiraes |
-| 24 | 722 | 18 to Traezoux, 13 to Peiraes |
-| 25 | 748 | 14 to Dibi, 18 to Peiraes |
-| 26 | 535 | 10 to Fubrind, 12 to Peiraes |
-| 27 | 651 | 18 to Drurys, 10 to Fubrind |
-| 28 | 845 | 20 to Mugom, 17 to Natynd |
-| 29 | 626 | 18 to Mugom, 8 to Dibi |
-| 30 | 598 | 10 to Gripak, 15 to Peiraes |
-| 31 | 482 | 11 to Drurys, 8 to Peiraes |
-| 32 | 790 | 16 to Fubrind, 19 to Dibi |
-| 33 | 614 | 8 to Drurys, 18 to Traezoux |
-| 34 | 562 | 14 to Drurys, 9 to Mugom |
-| 35 | 603 | 16 to Mugom, 9 to Peiraes |
-| 36 | 709 | 16 to Fubrind, 14 to Peiraes |
-| 37 | 575 | 11 to Mugom, 13 to Traezoux |
-| 38 | 558 | 12 to Traezoux, 11 to Peiraes |
-| 39 | 880 | 19 to Gripak, 20 to Natynd |
-| 40 | 674 | 15 to Drurys, 14 to Mugom |
-| 41 | 519 | 13 to Mugom, 8 to Gripak |
-| 42 | 523 | 10 to Gripak, 11 to Natynd |
-| 43 | 610 | 17 to Mugom, 8 to Dibi |
-| 44 | 504 | 11 to Gripak, 9 to Peiraes |
-| 45 | 841 | 18 to Gripak, 19 to Peiraes |
-| 46 | 609 | 17 to Mugom, 8 to Natynd |
-| 47 | 693 | 13 to Traezoux, 17 to Gripak |
-| 48 | 612 | 10 to Drurys, 16 to Peiraes |
+| 13 | 713 | 14 to Dibi, 17 to Kytren |
+| 14 | 655 | 10 to Dibi, 18 to Natynd |
+| 15 | 778 | 19 to Natynd, 15 to Peiraes |
+| 16 | 630 | 19 to Fubrind, 8 to Mugom |
+| 17 | 624 | 10 to Mugom, 16 to Hemus |
+| 18 | 499 | 8 to Mugom, 12 to Dibi |
+| 19 | 759 | 20 to Fubrind, 13 to Dibi |
+| 20 | 705 | 18 to Traezoux, 12 to Dibi |
+| 21 | 513 | 12 to Traezoux, 9 to Gripak |
+| 22 | 590 | 17 to Drurys, 8 to Hemus |
+| 23 | 664 | 13 to Fubrind, 15 to Nabrus |
+| 24 | 720 | 14 to Dibi, 17 to Nabrus |
+| 25 | 793 | 18 to Natynd, 17 to Nabrus |
+| 26 | 533 | 12 to Mugom, 10 to Traezoux |
+| 27 | 468 | 10 to Fubrind, 8 to Nabrus |
+| 28 | 708 | 10 to Nabrus, 20 to Hobreix |
+| 29 | 690 | 10 to Peiraes, 19 to Hemus |
+| 30 | 866 | 19 to Drurys, 19 to Kytren |
+| 31 | 598 | 10 to Gripak, 15 to Kytren |
+| 32 | 482 | 11 to Drurys, 8 to Hobreix |
+| 33 | 630 | 11 to Dibi, 16 to Hobreix |
+| 34 | 614 | 8 to Drurys, 18 to Natynd |
+| 35 | 562 | 14 to Drurys, 9 to Dibi |
+| 36 | 603 | 16 to Mugom, 9 to Dibi |
+| 37 | 709 | 16 to Fubrind, 14 to Traezoux |
+| 38 | 575 | 11 to Mugom, 13 to Peiraes |
+| 39 | 617 | 14 to Peiraes, 12 to Hobreix |
+| 40 | 720 | 12 to Gripak, 19 to Hobreix |
+| 41 | 569 | 12 to Traezoux, 11 to Peiraes |
+| 42 | 519 | 13 to Gripak, 8 to Dibi |
+| 43 | 523 | 10 to Natynd, 11 to Kytren |
+| 44 | 690 | 13 to Dibi, 17 to Kytren |
+| 45 | 632 | 16 to Peiraes, 11 to Nabrus |
+| 46 | 801 | 17 to Peiraes, 18 to Hobreix |
+| 47 | 599 | 8 to Mugom, 17 to Hemus |
+| 48 | 813 | 17 to Dibi, 19 to Peiraes |
+| 49 | 612 | 10 to Drurys, 16 to Fubrind |
+| 50 | 562 | 8 to Mugom, 15 to Hobreix |
+| 51 | 566 | 14 to Mugom, 9 to Nabrus |
+| 52 | 729 | 15 to Mugom, 16 to Peiraes |
+| 53 | 513 | 11 to Mugom, 10 to Natynd |
+| 54 | 510 | 10 to Peiraes, 10 to Nabrus |
+| 55 | 482 | 9 to Gripak, 10 to Peiraes |
+| 56 | 714 | 20 to Mugom, 11 to Gripak |
+| 57 | 742 | 12 to Fubrind, 20 to Nabrus |
+| 58 | 491 | 11 to Mugom, 9 to Kytren |
+| 59 | 580 | 8 to Gripak, 16 to Kytren |
+| 60 | 719 | 15 to Fubrind, 16 to Hemus |
+| 61 | 682 | 11 to Dibi, 18 to Peiraes |
+| 62 | 452 | 9 to Mugom, 9 to Peiraes |
+| 63 | 708 | 20 to Mugom, 10 to Kytren |
+| 64 | 694 | 11 to Mugom, 19 to Hobreix |
+| 65 | 865 | 20 to Mugom, 18 to Nabrus |
+| 66 | 607 | 11 to Fubrind, 14 to Gripak |
+| 67 | 498 | 12 to Mugom, 8 to Hobreix |
+| 68 | 865 | 20 to Gripak, 18 to Dibi |
+| 69 | 750 | 12 to Peiraes, 20 to Hobreix |
+| 70 | 549 | 13 to Kytren, 9 to Hobreix |
+| 71 | 498 | 12 to Nabrus, 8 to Hobreix |
+| 72 | 561 | 9 to Drurys, 14 to Kytren |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Drurys needs a further 67.
-- Fubrind needs a further 53.
-- Mugom needs a further 88.
-- Traezoux needs a further 48.
-- Gripak needs a further 57.
-- Dibi needs a further 55.
-- Natynd needs a further 64.
-- Peiraes needs a further 83.
+- Drurys needs a further 49.
+- Fubrind needs a further 79.
+- Mugom needs a further 90.
+- Traezoux needs a further 117.
+- Gripak needs a further 21.
+- Dibi needs a further 65.
+- Natynd needs a further 43.
+- Peiraes needs a further 55.
+- Kytren needs a further 23.
+- Hemus needs a further 41.
+- Nabrus needs a further 60.
+- Hobreix needs a further 67.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [2, 5, 6, 8, 10, 13, 17, 18, 22, 24, 25, 26, 28, 39, 40, 43, 46], "cost": 12097}`
+Computed answer: `FINAL: {"measures": [2, 3, 5, 8, 10, 19, 20, 22, 23, 24, 26, 28, 31, 32, 34, 36, 37, 41, 48, 53, 56, 60, 64, 65, 69], "cost": 16855}`

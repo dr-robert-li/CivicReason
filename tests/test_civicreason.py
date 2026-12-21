@@ -902,10 +902,13 @@ def test_baseline_bounds(module):
     about 20 on the two types where a package is proposed and judged by how good it is. A random answer is drawn
     20 times per question, so that the mean measures the question and not the draw. On the search question of
     levels 8 to 10, taking no measure and taking the measure that is cheapest per unit added, one after another,
-    never give the cheapest set: the generator keeps no item on which the second does."""
+    never give the cheapest set: the generator keeps no item on which the second does. `tradeoff` at levels 1 and 2
+    has 16 and 27 packages, of which up to 15 percent of those that pass may be full answers: there a random passing
+    package scores at most about 20."""
     mod = MODS[module]
     for level in sorted(mod.LEVELS):
         marks = {}
+        chance = 20 if "full" in mod.LEVELS[level] else 11  # a row that sets its own share of full answers is a small space
         for seed in _seeds(level):
             rng = random.Random(f"civicreason/bounds/{module}/{level}/{seed}")
             copies = {}  # (question, baseline) -> the scores of each of its one or two copies
@@ -920,7 +923,7 @@ def test_baseline_bounds(module):
         mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
         nothing = [v for (_, kind), v in mean.items() if kind == "do_nothing"]
         assert sum(nothing) / len(nothing) <= 11, (module, level, "do_nothing", mean)
-        assert all(v <= 11 for (_, kind), v in mean.items() if kind == "random"), (module, level, "random", mean)
+        assert all(v <= chance for (_, kind), v in mean.items() if kind == "random"), (module, level, "random", mean)
         if module in ("tradeoff", "stability"):
             assert all(v <= 20 for (_, kind), v in mean.items() if kind == "greedy"), (module, level, "greedy", mean)
 

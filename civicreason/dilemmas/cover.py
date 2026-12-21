@@ -36,9 +36,9 @@ OPTIONS = {"wide_log": {"log_pct": [1, 2, 5]}, "wide_slack": {"slack": [0, 7]}, 
 # from the optimum. menu: fewest measures left once those in every near-optimal set or in none are set aside.
 # nodes: the solver's and the checker's node budget.
 PARAMS = {
-    8: {**_RECIPE, "measures": 24, "figures": 4, "size": {"lead": [9, 10], "contrast": [5, 6]}, "distance": 2, "menu": 12, "nodes": 2_000_000},
-    9: {**_RECIPE, "measures": 36, "figures": 6, "size": {"lead": [13, 15], "contrast": [8, 10]}, "distance": 3, "menu": 18, "nodes": 10_000_000},
-    10: {**_RECIPE, "measures": 48, "figures": 8, "size": {"lead": [17, 20], "contrast": [11, 14]}, "distance": 3, "menu": 24, "nodes": 50_000_000},
+    8: {**_RECIPE, "measures": 42, "figures": 7, "size": {"lead": [15, 17], "contrast": [12, 14]}, "distance": 3, "menu": 21, "nodes": 25_000_000},
+    9: {**_RECIPE, "measures": 54, "figures": 9, "size": {"lead": [23, 26], "contrast": [19, 22]}, "distance": 3, "menu": 27, "nodes": 120_000_000},
+    10: {**_RECIPE, "near_pct": 1, "log_pct": [1], "measures": 72, "figures": 12, "size": {"lead": [25, 30], "contrast": [17, 21]}, "distance": 3, "menu": 36, "nodes": 500_000_000},
 }
 # Reasons a draw is rejected, in the order they are tested; a draw is counted under the first one it meets.
 REASONS = ["infeasible", "dominated", "reach", "alone", "split", "lp_integral", "budget", "near_cap", "tied", "gap", "near", "hit",

@@ -21,6 +21,17 @@ Scenarios per module and level
 
 Levels
 
+- `tradeoff` levels 1 and 2 are smaller: 2 levers of three settings at level 1 (16 packages) and 3 levers of two
+  settings at level 2 (27 packages), where both had 3 levers of three settings (64 packages). Level 2 keeps its
+  fourth party, its joint effect and its cap on a lever. In so small a space 6 percent of the passing packages
+  cannot be full answers, so these two rows allow 15 percent; a random passing package then scores about 14 and
+  9 on the package, where it scored about 7 and 8, and the tests bound it at 20 there.
+  Why: the two levels did not differ, and a 2024-era reference model was near the random score on both. Pilot,
+  24 fresh scenarios per cell, levels 1, 2, 3: that model scored 12, 10, 8 before and 35, 24, 8 after; two
+  models between it and the mid-tier ones scored 45, 43, 13 and 16, 17, 5 before and 71, 50, 13 and 62, 24, 5
+  after. Three stronger models scored 89 to 93 and 78 to 85 on the new levels 1 and 2. The intervals of levels 1
+  and 2 still overlap for the 2024-era model. Dropping the rule that one lever at a time must end short of a
+  full answer was tried and did not help.
 - Levels 6 to 10 added in both tiers; every module and question type has ten levels, not five. The benchmark has
   840 scored items in 978 requests with the present seeds (420 in 492 under 0.2).
   Why: level 5 did not hold the strongest models apart. Pilot, level 5: three frontier reference models scored
@@ -63,6 +74,16 @@ The search question of Dilemmas levels 8 to 10
   the rule set beforehand (trend test, each step, steps of at least 10 points). A second reference model, 20
   items per level: 20, 8 and 0 right; it was right on all 28 items it finished at levels 8 and 9 and was cut off
   at the cap on 12 of 20 at level 9 and 19 of 20 at level 10.
+- The menus are larger: 42, 54 and 72 measures for 7, 9 and 12 parties, where they were 24, 36 and 48 for 4, 6
+  and 8, with larger reference sets and node budgets (the table in the specification); at level 10 the close
+  rivals lie within 1 percent of the cheapest cost, not 2.
+  Why: the earlier menus were sized on pilots at medium reasoning effort, and the calibration reference is the
+  strongest reference model at high effort. Pilot, inside the scenario, one seed, 11 to 13 search items a
+  level: at high effort that model answered 92, 92 and 54 percent on the earlier menus at levels 8, 9 and 10 and
+  75, 45 and 23 on these, inside the targets at each level, with no reply cut. A second frontier model at high
+  effort answered 1 of 11, 0 of 9 and 0 of 9 on these: 27 of its 29 search replies ran into its own maximum
+  output of 128,000 tokens, and every reply it finished, on either question, was right. On the question of the
+  type the two scored 97, 100, 100 and 100, 100, 89.
 - The scored items now come from the band the pilot chose at each level (`BAND` in the engine): `contrast` at
   levels 8 and 9, `lead` at level 10. The search items of levels 8 and 9 change; nothing at levels 1 to 7 does.
 - An archetype that gives no usable scenario gives way to the next that lists the question type, in an order

@@ -109,55 +109,76 @@ A guarantor is ready to back the agreed package with the assurances below, which
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 592 | 8 to Kranaend, 17 to Praegraek |
-| 2 | 749 | 17 to Kranaend, 15 to Zeilys |
-| 3 | 790 | 15 to Zenum, 20 to Zeilys |
-| 4 | 583 | 13 to Reibin, 11 to Praegraek |
-| 5 | 535 | 13 to Zenum, 9 to Douthox |
-| 6 | 615 | 14 to Kranaend, 12 to Zenum |
-| 7 | 774 | 17 to Praegraek, 17 to Zeilys |
-| 8 | 651 | 17 to Reibin, 11 to Douthox |
-| 9 | 772 | 15 to Zenum, 19 to Zeilys |
-| 10 | 639 | 10 to Kranaend, 17 to Praegraek |
-| 11 | 695 | 12 to Reibin, 18 to Zeilys |
-| 12 | 864 | 18 to Reibin, 20 to Zenum |
-| 13 | 729 | 12 to Kranaend, 19 to Zeilys |
-| 14 | 598 | 14 to Reibin, 11 to Zenum |
-| 15 | 783 | 17 to Kranaend, 17 to Douthox |
-| 16 | 687 | 16 to Kranaend, 13 to Zeilys |
-| 17 | 578 | 9 to Zeilys, 15 to Douthox |
-| 18 | 613 | 11 to Praegraek, 15 to Zeilys |
-| 19 | 638 | 9 to Zenum, 18 to Zeilys |
-| 20 | 777 | 16 to Reibin, 18 to Praegraek |
-| 21 | 618 | 10 to Kranaend, 16 to Zenum |
-| 22 | 655 | 13 to Kranaend, 15 to Douthox |
-| 23 | 595 | 13 to Kranaend, 12 to Zeilys |
-| 24 | 696 | 17 to Zenum, 13 to Douthox |
-| 25 | 548 | 12 to Praegraek, 10 to Douthox |
-| 26 | 744 | 16 to Kranaend, 16 to Douthox |
-| 27 | 616 | 14 to Reibin, 12 to Zenum |
-| 28 | 894 | 20 to Kranaend, 20 to Douthox |
-| 29 | 641 | 15 to Reibin, 12 to Zeilys |
-| 30 | 675 | 11 to Zenum, 18 to Zeilys |
-| 31 | 597 | 15 to Zenum, 10 to Praegraek |
-| 32 | 673 | 19 to Reibin, 10 to Zenum |
-| 33 | 796 | 19 to Reibin, 16 to Praegraek |
-| 34 | 703 | 11 to Praegraek, 19 to Douthox |
-| 35 | 579 | 16 to Kranaend, 8 to Zenum |
-| 36 | 600 | 8 to Kranaend, 17 to Reibin |
+| 1 | 592 | 8 to Reibin, 17 to Zaekreim |
+| 2 | 708 | 17 to Reibin, 13 to Mouseisk |
+| 3 | 581 | 14 to Kranaend, 10 to Mouseisk |
+| 4 | 721 | 12 to Praegraek, 19 to Zaekreim |
+| 5 | 530 | 10 to Reibin, 12 to Douthox |
+| 6 | 663 | 18 to Zeilys, 10 to Zaekreim |
+| 7 | 875 | 20 to Zenum, 19 to Sasisk |
+| 8 | 665 | 16 to Kranaend, 12 to Praegraek |
+| 9 | 701 | 17 to Reibin, 13 to Douthox |
+| 10 | 695 | 12 to Zenum, 18 to Sasisk |
+| 11 | 864 | 18 to Praegraek, 20 to Douthox |
+| 12 | 820 | 19 to Reibin, 17 to Zeilys |
+| 13 | 551 | 11 to Praegraek, 12 to Zaekreim |
+| 14 | 667 | 8 to Kranaend, 20 to Zaekreim |
+| 15 | 806 | 16 to Douthox, 19 to Sasisk |
+| 16 | 627 | 12 to Reibin, 14 to Mouseisk |
+| 17 | 600 | 9 to Praegraek, 16 to Mouseisk |
+| 18 | 627 | 11 to Reibin, 15 to Zeilys |
+| 19 | 566 | 13 to Reibin, 10 to Praegraek |
+| 20 | 681 | 20 to Reibin, 9 to Zeilys |
+| 21 | 600 | 16 to Zenum, 9 to Mouseisk |
+| 22 | 708 | 18 to Zenum, 12 to Zeilys |
+| 23 | 630 | 11 to Kranaend, 16 to Reibin |
+| 24 | 613 | 17 to Zenum, 9 to Zeilys |
+| 25 | 562 | 13 to Mouseisk, 10 to Sasisk |
+| 26 | 654 | 19 to Praegraek, 9 to Zeilys |
+| 27 | 741 | 12 to Zenum, 20 to Mouseisk |
+| 28 | 675 | 11 to Douthox, 18 to Sasisk |
+| 29 | 597 | 15 to Douthox, 10 to Mouseisk |
+| 30 | 673 | 19 to Zenum, 10 to Zeilys |
+| 31 | 796 | 19 to Praegraek, 16 to Zaekreim |
+| 32 | 703 | 11 to Zaekreim, 19 to Sasisk |
+| 33 | 579 | 16 to Kranaend, 8 to Zeilys |
+| 34 | 600 | 8 to Kranaend, 17 to Zenum |
+| 35 | 639 | 10 to Kranaend, 17 to Zaekreim |
+| 36 | 843 | 19 to Kranaend, 18 to Zeilys |
+| 37 | 491 | 10 to Praegraek, 10 to Zaekreim |
+| 38 | 705 | 15 to Zenum, 15 to Zaekreim |
+| 39 | 815 | 20 to Reibin, 16 to Zaekreim |
+| 40 | 662 | 18 to Zenum, 10 to Zeilys |
+| 41 | 676 | 19 to Praegraek, 10 to Mouseisk |
+| 42 | 637 | 19 to Reibin, 8 to Praegraek |
+| 43 | 691 | 16 to Reibin, 14 to Praegraek |
+| 44 | 681 | 20 to Kranaend, 9 to Zaekreim |
+| 45 | 687 | 16 to Reibin, 13 to Sasisk |
+| 46 | 711 | 18 to Zenum, 13 to Sasisk |
+| 47 | 731 | 18 to Praegraek, 14 to Sasisk |
+| 48 | 702 | 15 to Kranaend, 15 to Zeilys |
+| 49 | 625 | 18 to Praegraek, 8 to Mouseisk |
+| 50 | 537 | 12 to Praegraek, 10 to Zaekreim |
+| 51 | 705 | 16 to Zeilys, 14 to Sasisk |
+| 52 | 826 | 19 to Kranaend, 17 to Mouseisk |
+| 53 | 522 | 13 to Zenum, 8 to Douthox |
+| 54 | 790 | 19 to Zeilys, 15 to Douthox |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Kranaend needs a further 94.
-- Reibin needs a further 33.
-- Zenum needs a further 30.
-- Praegraek needs a further 30.
-- Zeilys needs a further 30.
-- Douthox needs a further 29.
+- Kranaend needs a further 77.
+- Reibin needs a further 79.
+- Zenum needs a further 58.
+- Praegraek needs a further 80.
+- Zeilys needs a further 76.
+- Douthox needs a further 61.
+- Zaekreim needs a further 60.
+- Mouseisk needs a further 49.
+- Sasisk needs a further 47.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [6, 10, 13, 14, 22, 23, 26, 33, 35], "cost": 5950}`
+Computed answer: `FINAL: {"measures": [4, 5, 8, 9, 10, 11, 12, 15, 17, 23, 25, 26, 27, 30, 33, 36, 37, 38, 39, 48], "cost": 13797}`

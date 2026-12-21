@@ -44,7 +44,7 @@ This prints what answering without reasoning scores on every Dilemmas question t
 answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
 model's Dilemmas scores against these. Over 10 seeds per cell they average about 1 out of 100 each (1.0, 1.2
 and 1.1). The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
-on every question, and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
+on every question (about 20 on the package of `tradeoff` levels 1 and 2, which have 16 and 27 packages), and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
 are generated so that it stops short of a full answer. On the search question doing nothing and the
 step-by-step baseline score 0 in every scenario.
 

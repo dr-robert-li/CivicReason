@@ -136,69 +136,97 @@ Whatever package is chosen, a go-between has side measures to offer, set out bel
 
 | Measure | Cost | Adds |
 |---|---|---|
-| 1 | 576 | 16 to Risul, 8 to Bouzith |
-| 2 | 453 | 9 to Mizux, 9 to Risul |
-| 3 | 581 | 14 to Mizux, 10 to Bouzith |
-| 4 | 751 | 18 to Mizux, 15 to Beithes |
-| 5 | 431 | 9 to Beithes, 8 to Bouzith |
-| 6 | 490 | 10 to Beithes, 9 to Bouzith |
-| 7 | 497 | 8 to Bouzith, 12 to Raetom |
-| 8 | 705 | 11 to Mizux, 19 to Vaefynd |
-| 9 | 623 | 14 to Mizux, 12 to Vaefynd |
-| 10 | 656 | 19 to Beithes, 9 to Pydysk |
-| 11 | 622 | 15 to Skekum, 11 to Risul |
-| 12 | 555 | 12 to Skekum, 11 to Beithes |
-| 13 | 561 | 11 to Beithes, 12 to Pydysk |
-| 14 | 512 | 9 to Risul, 12 to Raetom |
-| 15 | 574 | 9 to Risul, 15 to Raetom |
-| 16 | 648 | 8 to Beithes, 19 to Raetom |
-| 17 | 819 | 16 to Mizux, 20 to Vaefynd |
-| 18 | 733 | 18 to Risul, 14 to Bouzith |
-| 19 | 710 | 15 to Skekum, 15 to Vaefynd |
-| 20 | 558 | 11 to Skekum, 12 to Raetom |
-| 21 | 655 | 12 to Risul, 16 to Vaefynd |
-| 22 | 883 | 20 to Bouzith, 19 to Vaefynd |
-| 23 | 520 | 13 to Mizux, 8 to Beithes |
-| 24 | 610 | 11 to Skekum, 15 to Pydysk |
-| 25 | 659 | 10 to Beithes, 18 to Raetom |
-| 26 | 519 | 9 to Pydysk, 12 to Raetom |
-| 27 | 586 | 13 to Skekum, 11 to Raetom |
-| 28 | 507 | 8 to Pydysk, 12 to Bouzith |
-| 29 | 658 | 17 to Skekum, 11 to Bouzith |
-| 30 | 479 | 8 to Risul, 11 to Pydysk |
-| 31 | 787 | 20 to Risul, 14 to Bouzith |
-| 32 | 757 | 13 to Pydysk, 20 to Raetom |
-| 33 | 679 | 11 to Beithes, 18 to Vaefynd |
-| 34 | 641 | 16 to Skekum, 11 to Mizux |
-| 35 | 464 | 10 to Bouzith, 8 to Raetom |
-| 36 | 638 | 13 to Skekum, 14 to Pydysk |
-| 37 | 855 | 19 to Mizux, 19 to Bouzith |
-| 38 | 728 | 15 to Mizux, 16 to Beithes |
-| 39 | 786 | 19 to Risul, 15 to Vaefynd |
-| 40 | 502 | 10 to Mizux, 10 to Raetom |
-| 41 | 436 | 8 to Bouzith, 9 to Vaefynd |
-| 42 | 606 | 16 to Skekum, 9 to Pydysk |
-| 43 | 599 | 13 to Beithes, 12 to Pydysk |
-| 44 | 675 | 18 to Risul, 11 to Vaefynd |
-| 45 | 720 | 16 to Pydysk, 15 to Raetom |
-| 46 | 787 | 19 to Pydysk, 15 to Raetom |
-| 47 | 809 | 18 to Pydysk, 17 to Vaefynd |
-| 48 | 826 | 18 to Beithes, 18 to Raetom |
+| 1 | 473 | 8 to Risul, 11 to Nobrik |
+| 2 | 460 | 9 to Mizux, 9 to Raetom |
+| 3 | 553 | 10 to Beithes, 13 to Vaefynd |
+| 4 | 560 | 15 to Pydysk, 8 to Zeihas |
+| 5 | 415 | 8 to Mizux, 8 to Pydysk |
+| 6 | 650 | 9 to Beithes, 18 to Zeihas |
+| 7 | 553 | 12 to Skekum, 11 to Bouzith |
+| 8 | 773 | 19 to Risul, 15 to Zeihas |
+| 9 | 587 | 14 to Pydysk, 10 to Vaefynd |
+| 10 | 482 | 11 to Mizux, 8 to Thagroul |
+| 11 | 731 | 14 to Risul, 18 to Raetom |
+| 12 | 518 | 11 to Pydysk, 10 to Thagroul |
+| 13 | 605 | 12 to Risul, 13 to Pydysk |
+| 14 | 524 | 12 to Mizux, 9 to Raetom |
+| 15 | 794 | 15 to Mizux, 20 to Raetom |
+| 16 | 528 | 13 to Beithes, 8 to Zeihas |
+| 17 | 619 | 10 to Vaefynd, 16 to Pynynd |
+| 18 | 733 | 18 to Bouzith, 14 to Vaefynd |
+| 19 | 710 | 15 to Mizux, 15 to Vaefynd |
+| 20 | 558 | 11 to Skekum, 12 to Mizux |
+| 21 | 620 | 16 to Risul, 10 to Pydysk |
+| 22 | 889 | 19 to Vaefynd, 20 to Thagroul |
+| 23 | 611 | 13 to Mizux, 13 to Thagroul |
+| 24 | 825 | 19 to Risul, 17 to Zeihas |
+| 25 | 554 | 10 to Skekum, 13 to Zeihas |
+| 26 | 712 | 15 to Pydysk, 16 to Zeihas |
+| 27 | 581 | 15 to Pydysk, 9 to Thagroul |
+| 28 | 691 | 13 to Risul, 17 to Nobrik |
+| 29 | 787 | 16 to Pydysk, 18 to Nobrik |
+| 30 | 658 | 17 to Skekum, 11 to Bouzith |
+| 31 | 479 | 8 to Pydysk, 11 to Vaefynd |
+| 32 | 787 | 20 to Risul, 14 to Zeihas |
+| 33 | 680 | 12 to Zeihas, 17 to Thagroul |
+| 34 | 617 | 14 to Risul, 12 to Zeihas |
+| 35 | 466 | 9 to Pydysk, 9 to Zeihas |
+| 36 | 864 | 18 to Risul, 20 to Bouzith |
+| 37 | 568 | 8 to Beithes, 15 to Zeihas |
+| 38 | 542 | 9 to Pydysk, 13 to Zeihas |
+| 39 | 835 | 18 to Mizux, 19 to Pydysk |
+| 40 | 728 | 15 to Mizux, 16 to Pydysk |
+| 41 | 786 | 19 to Vaefynd, 15 to Raetom |
+| 42 | 502 | 10 to Mizux, 10 to Beithes |
+| 43 | 490 | 9 to Skekum, 11 to Bouzith |
+| 44 | 599 | 9 to Nobrik, 16 to Pynynd |
+| 45 | 719 | 12 to Pydysk, 19 to Bouzith |
+| 46 | 856 | 20 to Risul, 18 to Zeihas |
+| 47 | 745 | 16 to Beithes, 16 to Raetom |
+| 48 | 664 | 12 to Bouzith, 16 to Pynynd |
+| 49 | 789 | 16 to Vaefynd, 18 to Nobrik |
+| 50 | 706 | 12 to Raetom, 18 to Pynynd |
+| 51 | 765 | 20 to Bouzith, 13 to Nobrik |
+| 52 | 816 | 19 to Mizux, 17 to Vaefynd |
+| 53 | 598 | 9 to Risul, 16 to Bouzith |
+| 54 | 856 | 20 to Risul, 18 to Pynynd |
+| 55 | 652 | 10 to Pydysk, 18 to Thagroul |
+| 56 | 760 | 19 to Raetom, 14 to Thagroul |
+| 57 | 881 | 20 to Mizux, 19 to Pynynd |
+| 58 | 831 | 20 to Skekum, 17 to Vaefynd |
+| 59 | 663 | 17 to Pynynd, 11 to Thagroul |
+| 60 | 595 | 15 to Beithes, 10 to Vaefynd |
+| 61 | 453 | 8 to Skekum, 10 to Risul |
+| 62 | 572 | 16 to Pydysk, 8 to Nobrik |
+| 63 | 619 | 18 to Pydysk, 8 to Pynynd |
+| 64 | 749 | 13 to Bouzith, 19 to Thagroul |
+| 65 | 645 | 10 to Pydysk, 17 to Vaefynd |
+| 66 | 753 | 18 to Skekum, 15 to Risul |
+| 67 | 556 | 12 to Mizux, 11 to Pynynd |
+| 68 | 782 | 19 to Mizux, 15 to Bouzith |
+| 69 | 528 | 12 to Vaefynd, 9 to Nobrik |
+| 70 | 546 | 13 to Vaefynd, 9 to Nobrik |
+| 71 | 659 | 11 to Risul, 17 to Zeihas |
+| 72 | 528 | 13 to Pydysk, 8 to Vaefynd |
 
 Each measure has a cost and adds the amounts shown to the two parties it names. Any of the measures may be taken and the others left. What the measures taken add to a party adds up, and so do their costs.
 
 What each party needs:
-- Skekum needs a further 37.
-- Mizux needs a further 51.
-- Beithes needs a further 81.
-- Risul needs a further 60.
-- Pydysk needs a further 73.
-- Bouzith needs a further 40.
-- Vaefynd needs a further 95.
-- Raetom needs a further 77.
+- Skekum needs a further 40.
+- Mizux needs a further 96.
+- Beithes needs a further 33.
+- Risul needs a further 81.
+- Pydysk needs a further 108.
+- Bouzith needs a further 75.
+- Vaefynd needs a further 23.
+- Raetom needs a further 59.
+- Nobrik needs a further 54.
+- Pynynd needs a further 66.
+- Zeihas needs a further 66.
+- Thagroul needs a further 65.
 
 Question. Which measures should be taken so that every party gains at least what it needs, at the lowest total cost? Exactly one set of measures does so at the lowest total cost. Give the numbers of its measures and their total cost.
 End with a last line in exactly this form: FINAL: {"measures": [<number>, ...], "cost": <total cost of those measures>}
 ```
 
-Computed answer: `FINAL: {"measures": [2, 4, 8, 10, 21, 22, 23, 24, 25, 27, 31, 33, 36, 39, 41, 45, 46, 48], "cost": 12137}`
+Computed answer: `FINAL: {"measures": [3, 4, 7, 8, 10, 11, 14, 15, 20, 23, 26, 27, 28, 29, 33, 37, 39, 40, 44, 45, 48, 50, 51, 54, 60, 64, 66], "cost": 18127}`
