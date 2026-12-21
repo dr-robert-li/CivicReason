@@ -1022,3 +1022,18 @@ def test_archetype_gives_way():
     sc = tradeoff.make(9100, 10)
     assert sc["rejected"]["gave_way"] == ["Trade opening with concentrated losses"] and sc["archetype"] != "Trade opening with concentrated losses"
     assert sc["rejected"]["disagree"] == 0 and sc["rejected"]["unusable"] >= 2000
+
+
+def test_knot_route_may_list_a_lever_left_at_zero():
+    """A step that states setting 0 for a lever not yet moved changes nothing: the route scores as it does without it. A lever that has been
+    moved may not be set again, to 0 or otherwise."""
+    for level in (1, 3, 6):
+        for seed in range(5):
+            q = _scenario("knot", level, seed)["questions"][0]
+            key, levers = json.loads(q["final"]), len(q["answer"]["world"]["levers"])
+            idle = [engine.LETTERS[l] for l in range(levers) if engine.LETTERS[l] not in [s[0] for s in key["steps"]]]
+            padded = {**key, "steps": key["steps"] + [[x, 0] for x in idle]}
+            assert MODS["knot"].score(q, json.dumps(padded)) == 1.0, (level, seed)
+            assert MODS["knot"].score(q, json.dumps({**key, "steps": [[x, 0] for x in idle] + key["steps"]})) == 1.0, (level, seed)
+            undone = {**key, "steps": key["steps"] + [[key["steps"][0][0], 0]]}
+            assert MODS["knot"].score(q, json.dumps(undone)) < 1.0, (level, seed)

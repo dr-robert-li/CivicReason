@@ -163,7 +163,8 @@ def _answer(steps, pay):
 
 
 def replay(w, o):
-    """A stated route, step by step -> (does it work, the end state it reaches; None if it is not a route to the reform within the purses)."""
+    """A stated route, step by step -> (does it work, the end state it reaches; None if it is not a route to the reform within the purses).
+    A step that states setting 0 for a lever not yet moved is passed over; a lever that has been moved may not be set again, to 0 or otherwise."""
     steps, pay = get(o, "steps"), get(o, "pay", [])
     if not isinstance(steps, list) or not isinstance(pay, list):
         return False, None
@@ -173,13 +174,17 @@ def replay(w, o):
         if a is None or b is None or a == b or x not in range(1, 1000):
             return False, None
         net[a], net[b], paid[a] = net[a] - int(x), net[b] + int(x), paid[a] + int(x)
+    taken = 0
     for st in steps:
         l = engine.LETTERS.find(str(st[0]).strip().upper()) if isinstance(st, list) and len(st) == 2 and len(str(st[0]).strip()) == 1 else -1
+        if 0 <= l < len(pkg) and not pkg[l] and num(st[1]) == 0:
+            continue  # a lever stated as left at 0 is no step: it changes nothing and is not counted
         if not 0 <= l < len(pkg) or pkg[l] or num(st[1]) not in range(1, len(w["effects"][l]) + 1):
             return False, None
         pkg[l] = int(num(st[1]))
+        taken += 1
         states.append(engine.position(w, pkg))
-    if pkg[0] < w["goal"] or len(steps) > w["steps"] or any(paid[a] > w["purse"][a] for a in range(n)):
+    if pkg[0] < w["goal"] or taken > w["steps"] or any(paid[a] > w["purse"][a] for a in range(n)):
         return False, None
     return all(pos[b] + net[b] >= w["base"][b] for pos in (states if w["seq"] else states[-1:]) for b in _vetoes(w)), pkg
 

@@ -19,6 +19,13 @@ Scenarios per module and level
   of draws of two scenarios, 11% of four and 4% of six. `--per-cell N` runs fewer and `--seeds` others; the
   figures are in `docs/running.md`. The seed values are still placeholders.
 
+Scoring
+
+- `knot`: a step in a route that states setting 0 for a lever not yet moved is passed over and not counted as a
+  step. It used to make the whole route invalid, so a correct route written with every lever listed scored 0.
+  Found on a mid-tier model that writes its routes that way: 10 of its 15 route answers at levels 1 and 2 were
+  correct routes scored 0. A lever that has been moved may still not be set again.
+
 Levels
 
 - `tradeoff` levels 1 and 2 are smaller: 2 levers of three settings at level 1 (16 packages) and 3 levers of two
