@@ -109,6 +109,11 @@ def worth(d, a):
     return table.letters([a["first"]], len(d["worth"][0]))[0] in d["best"][1] and a["margin"] == d["best"][0] and not isinstance(a["margin"], bool)
 
 
+def baseline(q, kind, rng):
+    n = len(q["answer"]["worth"][0])
+    return {"first": table.LETTERS[rng.randrange(n)], "margin": rng.randint(-9, 9)} if kind == "random" else None
+
+
 def make(seed, level, archetype=None):
     return table.make(sys.modules[__name__], seed, level)
 

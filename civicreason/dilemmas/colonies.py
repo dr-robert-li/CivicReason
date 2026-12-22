@@ -105,6 +105,20 @@ def worth(d, a):
     return sum(d["price"][i] for i in s) == d["best"] and kinds(d["near"], sum(1 << i for i in s), d["rounds"]) == len(d["near"])
 
 
+def baseline(q, kind, rng):
+    """Flags everywhere, taken away one at a time while no two colonies act alike: at random, or the dearest first."""
+    d = q["answer"]
+    n = len(d["near"])
+    if kind not in ("random", "greedy"):
+        return None
+    m = (1 << n) - 1
+    for i in sorted(range(n), key=lambda i: rng.random() if kind == "random" else -d["price"][i]):
+        if kinds(d["near"], m ^ 1 << i, d["rounds"]) == n:
+            m ^= 1 << i
+    s = [i for i in range(n) if m >> i & 1]
+    return {"flags": [i + 1 for i in s], "price": sum(d["price"][i] for i in s)}
+
+
 def make(seed, level, archetype=None):
     return table.make(sys.modules[__name__], seed, level)
 

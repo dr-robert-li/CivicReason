@@ -126,6 +126,18 @@ def worth(d, a):
     return len(o) == len(d["worlds"]) and against(claims(d), o) == d["best"]
 
 
+def baseline(q, kind, rng):
+    C = claims(q["answer"])
+    n = len(C)
+    if kind == "random":
+        o = rng.sample(range(n), n)
+    elif kind == "greedy":  # by the claims a world has, less those against it
+        o = sorted(range(n), key=lambda x: sum(C[y][x] - C[x][y] for y in range(n)))
+    else:
+        return None
+    return {"ranking": [x + 1 for x in o], "cost": against(C, o)}
+
+
 def make(seed, level, archetype=None):
     return table.make(sys.modules[__name__], seed, level)
 

@@ -1,10 +1,10 @@
 """What the question types without a drawn scenario share: `search` is one, and these eight are the others (border, rescue,
 claims, slots, launch, colonies, copies, worlds). Each states a dilemma in a few sentences, prints every figure and asks for
-the best choice. A module gives LEVELS, draw(rng, row, level), solve(data), check(data), text(data), final(data) and
-worth(data, answer); this file draws until solver and checker agree and turns the answer into a score.
+the best choice. A module gives LEVELS, draw(rng, row, level), solve(data), check(data), text(data), final(data),
+worth(data, answer) and baseline(question, kind, rng); this file draws until solver and checker agree and turns the answer into a score.
 
 What makes the upper levels hard is how a case is drawn, not its size alone: the figures are close to one another, every
-choice bears on most of the others, and a draw is used only if the obvious methods (`shortcuts` in each module: a rule of
+choice bears on most of the others, and a draw is used only if the obvious methods (a rule of
 thumb, and improving a random answer step by step) end short of the best.
 """
 import json
@@ -28,8 +28,17 @@ def make(mod, seed, level):
             rejected["disagree"] += 1
             continue
         q = {"q": mod.text(data), "answer": data, "final": json.dumps(mod.final(data)), "open": True}
+        if _given_away(mod, q, level):
+            rejected["unused"] += 1
+            continue
         return {"text": "", "questions": [q], "rejected": rejected, "data": data, "theme": None, "archetype": None}
     raise RuntimeError(f"{mod.NAME} level {level} seed {seed}: no case in {_TRIES} draws")
+
+
+def _given_away(mod, q, level):
+    """Whether an answer without reasoning is too often right: a random admissible one more than 12 times in 20, or, from FILTER up, the rule of thumb."""
+    hit = lambda kind, k: (a := mod.baseline(q, kind, random.Random(k))) is not None and score(mod, q, json.dumps(a))
+    return sum(hit("random", k) for k in range(20)) > 12 or level >= FILTER and bool(hit("greedy", 0))
 
 
 def score(mod, q, final):

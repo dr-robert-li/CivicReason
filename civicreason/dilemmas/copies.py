@@ -119,6 +119,19 @@ def worth(d, a):
     return value(d, set(table.whole(a["launch"], d["k"]))) == d["best"]
 
 
+def baseline(q, kind, rng):
+    d = q["answer"]
+    if kind == "random":
+        s = {i for i in range(d["k"]) if rng.random() < .5}
+    elif kind == "greedy":  # nobody launches; change one colour at a time while that helps
+        s = set()
+        while value(d, b := max((s ^ {i} for i in range(d["k"])), key=lambda x: value(d, x))) > value(d, s):
+            s = b
+    else:
+        return None
+    return {"launch": [i + 1 for i in sorted(s)], "sum": value(d, s)}
+
+
 def make(seed, level, archetype=None):
     return table.make(sys.modules[__name__], seed, level)
 

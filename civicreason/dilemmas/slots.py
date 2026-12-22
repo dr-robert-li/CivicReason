@@ -103,6 +103,18 @@ def worth(d, a):
     return cost(d, at) == d["best"]
 
 
+def baseline(q, kind, rng):
+    F, G = q["answer"]["shares"], q["answer"]["couples"]
+    n = len(F)
+    if kind == "random":
+        at = rng.sample(range(n), n)
+    elif kind == "greedy":  # the network that shares most gets the slot that couples least
+        at = dict(zip(sorted(range(n), key=lambda i: -sum(F[i])), sorted(range(n), key=lambda s: sum(G[s]))))
+    else:
+        return None
+    return {"slots": {table.LETTERS[i]: at[i] + 1 for i in range(n)}, "total": 0}
+
+
 def make(seed, level, archetype=None):
     return table.make(sys.modules[__name__], seed, level)
 

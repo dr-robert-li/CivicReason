@@ -18,7 +18,9 @@ ROOT = Path(run.__file__).parent
 MODS = {name: mod for _, name, mod in score.modules()}
 TIER = {name: tier for tier, name, _ in score.modules()}
 MODULES = list(MODS)
-DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas" and m != "search"]  # the question types that have a scenario; `search` is a table and a question
+TABLES = ["border", "rescue", "claims", "slots", "launch", "colonies", "copies", "worlds"]  # one question, a few sentences and the figures
+PLAIN = ["search"] + TABLES  # the question types with no scenario drawn from the archetypes, and one question each
+DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas" and m not in PLAIN]  # the question types that have a scenario
 CELLS = [(m, lv) for m in MODULES for lv in sorted(MODS[m].LEVELS)]
 SEEDS = range(50)
 TOP_SEEDS = range(10)  # at levels 8 to 10, where a scenario takes longer to make
@@ -268,8 +270,8 @@ def test_module(module, level):
             a, b = exact.solve(c["inst"]), exact.check(c["inst"])
             assert [a["best"], a["cost"], a["ties"]] == [b["best"], b["cost"], b["ties"]] == [c["best"], c["cost"], 1], f"search item of seed {seed}"
             assert sc["rejected"].get("disagree", 0) == 0
-        # two questions a scenario; one in `search`, and in `impossible` at levels 8 to 10, whose first question cannot be solved at that size
-        assert len(sc["questions"]) >= (1 if module == "search" or (module == "impossible" and level >= 8) else 2)
+        # two questions a scenario; one in the plain types, and in `impossible` at levels 8 to 10, whose first question cannot be solved at that size
+        assert len(sc["questions"]) >= (1 if module in PLAIN or (module == "impossible" and level >= 8) else 2)
         for q in sc["questions"]:
             assert mod.score(q, q["final"]) == 1.0
             assert score.classify(f"FINAL: {q['final']}", "stop", lambda final: mod.score(q, final)) == (q["final"], "answered", 1.0), "the computed answer is one the scorer reads"
@@ -580,13 +582,13 @@ def test_evenhanded_copies_mirror():
 
 
 def test_whole_benchmark():
-    assert [m for m in MODULES if TIER[m] == "foundations"] == run.CONFIG["tiers"]["foundations"]["modules"] and len(MODULES) - len(DILEMMAS) == 9 and MODULES[-1] == "search"
+    assert [m for m in MODULES if TIER[m] == "foundations"] == run.CONFIG["tiers"]["foundations"]["modules"] and MODULES[8:] == DILEMMAS + PLAIN
     assert DILEMMAS == engine.QTYPES and len(DILEMMAS) == 13, "all question types of the Dilemmas tier, in order"
     items = run.build_items(seeds=[0])
     cells = {(i["module"], i["level"]) for i in items}
     assert len(cells) == len(CELLS) and all(len([c for c in cells if c[0] == m]) >= 5 for m in MODULES)
     paired = [i for i in items if i["pair"] is not None]
-    one = 10 + 3  # the cells that ask one question: `search`, and `impossible` at levels 8 to 10
+    one = 10 * len(PLAIN) + 3  # the cells that ask one question: the plain types, and `impossible` at levels 8 to 10
     assert len({i["id"] for i in items}) == len(items) == 2 * len(CELLS) - one + len(paired) // 2
     assert len({i["pair"] for i in paired}) * 2 == len(paired), "a paired item is two requests"
     for i in items:
@@ -600,14 +602,14 @@ def test_baselines(capsys):
     """Answering without reasoning scores little: the do-nothing and random baselines of every question type and
     level, and the greedy one where a choice is asked for. The table is printed with -s."""
     table = score.baselines(seeds=len(TOP_SEEDS))
-    assert list(table) == engine.QTYPES + ["search"] and all(sorted(levels) == list(range(1, 11)) for levels in table.values())
+    assert list(table) == engine.QTYPES + PLAIN and all(sorted(levels) == list(range(1, 11)) for levels in table.values())
     with capsys.disabled():
         print(f"\nbaseline scores (do_nothing / random / greedy), 0 to 100, {len(TOP_SEEDS)} seeds")
         for m, levels in table.items():
             print(f"  {m:<14}" + "".join(f"{r['do_nothing']:>7.1f}/{r['random']:>5.1f}/{str(r.get('greedy', '-')):>5}" for r in levels.values()))
     rows = [r for levels in table.values() for r in levels.values()]
     assert all(0 <= v <= 100 for r in rows for v in r.values()) and all({"do_nothing", "random"} <= set(r) for r in rows)
-    assert {m for m, levels in table.items() if "greedy" in levels[1]} == {"tradeoff", "knot", "impossible", "stability", "search"}
+    assert {m for m, levels in table.items() if "greedy" in levels[1]} == {"tradeoff", "knot", "impossible", "stability", "search"} | set(TABLES) - {"claims"}
     mean = lambda kind: sum(r[kind] for r in rows) / len(rows)
     assert mean("do_nothing") < 10 and mean("random") < 15
     assert max(r["do_nothing"] for r in rows) < 40 and max(r["random"] for r in rows) < 45
@@ -651,16 +653,16 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     rows = score.load(tmp_path / "a.jsonl")
     assert all(r["final"] == r["expected"] and r["outcome"] == "answered" and r["sub_scores"] is None for r in rows.values())
     s = score.summarize(rows)
-    assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) - 13 and s["paired_items_consistent"] == 1.0
+    assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) - 10 * len(PLAIN) - 3 and s["paired_items_consistent"] == 1.0
     tiers = s["tree"]["children"]
     mods = {m: d for t in tiers.values() for m, d in t["children"].items()}
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 220, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 300, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
-    assert s["tier_weights"] == {"dilemmas": round(14 / 22, 4), "foundations": round(8 / 22, 4)}, "every module or question type counts the same"
-    assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"] - 10  # `search` has no theme
+    assert s["tier_weights"] == {"dilemmas": round(22 / 30, 4), "foundations": round(8 / 30, 4)}, "every module or question type counts the same"
+    assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"] - 10 * len(PLAIN)  # the plain types have no theme
     assert all(t["score"] == t["answered_only"] == 100.0 and t["ci"] == [100.0, 100.0] and t["no_answer_rate"] == 0 for t in s["themes"].values())
     kept = trace.read(trace.path_for(tmp_path / "a.jsonl"))
     for r in rows.values():  # tier and theme are on every row and on its trace
@@ -1016,3 +1018,83 @@ def test_knot_route_may_list_a_lever_left_at_zero():
             assert MODS["knot"].score(q, json.dumps({**key, "steps": [[x, 0] for x in idle] + key["steps"]})) == 1.0, (level, seed)
             undone = {**key, "steps": key["steps"] + [[key["steps"][0][0], 0]]}
             assert MODS["knot"].score(q, json.dumps(undone)) < 1.0, (level, seed)
+
+
+# ---- Dilemmas tier: the eight types of one hard choice ----
+
+def _brute(name, d):
+    """The best value by listing every answer, from the rules as the prompt states them and none of the module's code but its cost."""
+    from itertools import combinations, permutations
+    mod = MODS[name]
+    if name == "border":
+        n = len(d["ties"])
+        return min(sum(d["ties"][a][b] for a in s for b in range(n) if b not in s) for s in combinations(range(n), n // 2))
+    if name == "rescue":
+        n, best = len(d["cash"]), 10 ** 9
+        for o in permutations(range(n)):  # the order in which they pay; each is granted what it still lacks at its turn
+            paid, c = set(), 0
+            for i in o:
+                c += max(0, sum(v for a, _, v in d["debts"] if a == i) - d["cash"][i] - sum(v for a, b, v in d["debts"] if b == i and a in paid))
+                paid.add(i)
+            best = min(best, c)
+        return best
+    if name == "claims":
+        n = len(d["worth"][0])
+        held = lambda side, s: sum(d["worth"][side][i] for i in s) + sum(v for w, a, b, v in d["bonus"] if w == side and a in s and b in s)
+
+        def play(red, blue):
+            free = [i for i in range(n) if i not in red + blue]
+            if not free:
+                return held(0, red) - held(1, blue)
+            return max(play(red + [i], blue) for i in free) if len(red) == len(blue) else min(play(red, blue + [i]) for i in free)
+        first = [play([i], []) for i in range(n)]
+        return [max(first), [i for i in range(n) if first[i] == max(first)]]
+    if name == "slots":
+        n = len(d["shares"])
+        return min(sum(d["shares"][a][b] * d["couples"][p[a]][p[b]] for a, b in combinations(range(n), 2)) for p in permutations(range(n)))
+    if name == "launch":
+        return min(mod.cost(d, p) for p in permutations(range(len(d["days"]))))
+    if name == "colonies":
+        n = len(d["near"])
+
+        def differ(s):
+            state = [i in s for i in range(n)]
+            for _ in range(d["rounds"]):
+                state = [(state[i], tuple(sorted((state[j] for j in d["near"][i]), key=repr))) for i in range(n)]
+            return len(set(state)) == n
+        return min(sum(d["price"][i] for i in s) for k in range(n + 1) for s in combinations(range(n), k) if differ(s))
+    if name == "copies":
+        return max(sum(v for see, t, v in d["cases"] if len(set(see) & set(s)) == t) for k in range(d["k"] + 1) for s in combinations(range(d["k"]), k))
+    W = [dict(w) for w in d["worlds"]]
+    edge = lambda a, b: sum(W[a][p] - W[b][p] for p in W[a] if p in W[b])
+    return min(sum(max(0, edge(y, x)) for x, y in combinations(o, 2)) for o in permutations(range(len(W))))
+
+
+@pytest.mark.parametrize("module", TABLES)
+def test_table_types_against_every_answer(module):
+    """Up to level 5, where every answer can be listed, solver, checker and the key scored by the module all agree with the listing."""
+    for level in range(1, 6):
+        for seed in range(8):
+            sc = _scenario(module, level, seed)
+            assert _brute(module, sc["data"]) == sc["data"]["best"], (level, seed)
+
+
+@pytest.mark.parametrize("module", TABLES)
+def test_table_types_cannot_be_guessed(module):
+    """A random admissible answer reaches the best at most 55 times in 100 at level 1, where two answers may be all there are, and 5 at levels 5 and 6; from level 7 neither it nor the rule of thumb does."""
+    mod = MODS[module]
+    hit = lambda level, kind, seeds: sum(mod.score(q, json.dumps(mod.baseline(q, kind, random.Random(f"{seed}/{k}"))))
+                                         for seed in seeds for q in _scenario(module, level, seed)["questions"] for k in range(10)) / (10 * len(seeds))
+    assert hit(1, "random", range(50)) <= .55 and hit(5, "random", range(50)) <= .05 and hit(6, "random", range(50)) <= .05
+    for level in (7, 8):
+        assert hit(level, "random", range(10)) <= .01
+        assert module == "claims" or hit(level, "greedy", range(10)) == 0
+
+
+def test_table_types_grow():
+    """No row is smaller than the row before it, and each of the eight asks one question with no theme."""
+    for module in TABLES:
+        size = [len(_scenario(module, level, 0)["questions"][0]["q"]) for level in range(1, 11)]
+        assert all(a <= b * 1.05 for a, b in zip(size, size[1:])), (module, size)
+        sc = _scenario(module, 1, 0)
+        assert len(sc["questions"]) == 1 and sc["theme"] is None and sc["text"] == ""

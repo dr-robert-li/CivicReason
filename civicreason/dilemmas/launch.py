@@ -149,6 +149,14 @@ def worth(d, a):
     return len(o) == len(d["days"]) and cost(d, o) == d["best"]
 
 
+def baseline(q, kind, rng):
+    days, crew = q["answer"]["days"], q["answer"]["crew"]
+    if kind not in ("random", "greedy"):
+        return None
+    o = sorted(range(len(days)), key=(lambda j: rng.random()) if kind == "random" else (lambda j: sum(days[j]) / crew[j]))
+    return {"order": [j + 1 for j in o], "burden": cost(q["answer"], o)}
+
+
 def make(seed, level, archetype=None):
     return table.make(sys.modules[__name__], seed, level)
 

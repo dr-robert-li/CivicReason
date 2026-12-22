@@ -120,6 +120,20 @@ def worth(d, a):
     return 2 * len(s) == len(d["ties"]) and cut(d["ties"], s) == d["best"]
 
 
+def baseline(q, kind, rng):
+    M = q["answer"]["ties"]
+    n = len(M)
+    if kind == "random":
+        s = rng.sample(range(n), n // 2)
+    elif kind == "greedy":  # from the first district, add the one with the strongest ties to those inside
+        s = [0]
+        while 2 * len(s) < n:
+            s.append(max((i for i in range(n) if i not in s), key=lambda i: sum(M[i][j] for j in s)))
+    else:
+        return None
+    return {"state": [table.LETTERS[i] for i in s], "cut": cut(M, s)}
+
+
 def make(seed, level, archetype=None):
     return table.make(sys.modules[__name__], seed, level)
 

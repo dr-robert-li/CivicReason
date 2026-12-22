@@ -147,6 +147,13 @@ def worth(d, a):
     return len(paid) == n and sum(given) == d["best"]
 
 
+def baseline(q, kind, rng):
+    if kind not in ("random", "greedy"):
+        return None
+    g = _run(q["answer"], (lambda i, g: rng.random()) if kind == "random" else (lambda i, g: g))  # greedy: whoever lacks least comes next
+    return {"grants": {table.LETTERS[i]: v for i, v in enumerate(g) if v}, "total": sum(g)}
+
+
 def make(seed, level, archetype=None):
     return table.make(sys.modules[__name__], seed, level)
 
