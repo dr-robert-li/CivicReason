@@ -10,7 +10,7 @@ from civicreason.dilemmas import table
 
 NAME = "border"
 # size: districts n, strength of a tie from lo to hi
-LEVELS = {level: dict(n=n, lo=1, hi=9) for level, n in enumerate((4, 6, 8, 10, 12, 14, 18, 22, 25 + 1, 28), 1)}
+LEVELS = {level: dict(n=n, lo=1, hi=hi) for level, (n, hi) in enumerate(((4, 9), (6, 9), (8, 9), (8, 20), (10, 9), (12, 9), (18, 9), (22, 9), (26, 9), (28, 9)), 1)}
 
 
 def cut(M, side):
@@ -95,8 +95,10 @@ def draw(rng, row, level):
             D = [sum(M[i][j] if (j in s) != (i in s) else -M[i][j] for j in range(n)) for i in range(n)]
     ends = [climb(frozenset(rng.sample(range(n), half))) for _ in range(30)]
     d["bound"] = min(ends)
+    if level >= table.FILTER and ends.count(d["bound"]) > 1:
+        return None  # two of 30 climbs end at the same border, so it is easy to find or not the best; either way, draw again
     d["best"] = solve(d)
-    return None if level >= table.FILTER and ends.count(d["best"]) > 4 else d
+    return d
 
 
 def text(d):
@@ -105,7 +107,7 @@ def text(d):
     return (f"A federation of {n} districts of equal population, {', '.join(N)}, is breaking up into two states of {n // 2} districts each. Families, water and trade tie every pair of districts, so any border will part some of them. Strength of the tie between each pair:\n\n"
             f"{table.grid(N, d['ties'])}\n\nThe border cuts a tie if its two districts end up in different states. The states need not be connected on the map.\n\n"
             f"Question. Which {n // 2} districts should form the state that contains {N[0]}, so that the total strength of the ties cut is as small as possible, and what is that total? If several borders reach it, give one."
-            + table.END + '{"state": [<letters>], "cut": <integer>}')
+            + table.END + '{"state": ["<letter>", ...], "cut": <integer>}')
 
 
 def final(d):

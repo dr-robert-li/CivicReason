@@ -12,7 +12,7 @@ from civicreason.dilemmas import table
 NAME = "colonies"
 # size: colonies n, lines of each (1: they stand in a row, 2: in a ring), rounds, price of a flag from lo to hi
 LEVELS = {level: dict(n=n, lines=k, rounds=r, lo=lo, hi=hi) for level, (n, k, r, lo, hi) in enumerate((
-    (3, 1, 1, 1, 9), (4, 1, 2, 1, 9), (5, 1, 2, 1, 9), (6, 1, 2, 1, 9), (7, 2, 2, 1, 9), (8, 3, 2, 5, 12), (12, 3, 2, 20, 26), (16, 3, 2, 20, 26), (18, 3, 2, 20, 26), (20, 3, 2, 20, 26)), 1)}
+    (2, 1, 1, 1, 9), (3, 1, 1, 1, 9), (4, 1, 2, 1, 9), (6, 1, 2, 1, 9), (7, 2, 2, 1, 9), (8, 3, 2, 5, 12), (12, 3, 2, 20, 26), (16, 3, 2, 20, 26), (18, 3, 2, 20, 26), (20, 3, 2, 20, 26)), 1)}
 
 
 def kinds(near, flags, rounds):

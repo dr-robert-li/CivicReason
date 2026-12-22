@@ -11,7 +11,7 @@ from civicreason.dilemmas import table
 
 NAME = "rescue"
 # size: parties n, creditors of each party deg, amounts from lo to hi
-LEVELS = {level: dict(n=n, deg=deg, lo=3, hi=9) for level, (n, deg) in enumerate(((3, 1), (4, 1), (4, 2), (5, 2), (6, 3), (8, 4), (11, 6), (14, 9), (17, 11), (19, 12)), 1)}
+LEVELS = {level: dict(n=n, deg=deg, lo=3, hi=9) for level, (n, deg) in enumerate(((2, 1), (3, 1), (4, 1), (4, 2), (5, 3), (7, 3), (10, 5), (15, 9), (18, 11), (20, 13)), 1)}
 
 
 def _short(d):
@@ -99,8 +99,7 @@ def text(d):
 
 
 def final(d):
-    import random
-    r, g = random.Random(0), _back(d)
+    g = _back(d)
     return {"grants": {table.LETTERS[i]: v for i, v in enumerate(g) if v}, "total": d["best"]}
 
 

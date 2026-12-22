@@ -12,7 +12,7 @@ from civicreason.dilemmas import table
 NAME = "worlds"
 # size: worlds n, people p in all, people in each world; circle: the least share of all the weight that every ranking goes against
 LEVELS = {level: dict(n=n, p=p, each=e, circle=c) for level, (n, p, e, c) in enumerate((
-    (3, 4, 2, 0), (3, 4, 3, .05), (4, 6, 3, .05), (5, 7, 3, .08), (6, 8, 4, .08), (8, 10, 4, .1), (12, 13, 5, .12), (17, 15, 5, .15), (20, 16, 5, .17), (22, 18, 5, .18)), 1)}
+    (3, 3, 2, 0), (3, 4, 3, .05), (4, 6, 3, .05), (5, 7, 3, .08), (6, 8, 4, .08), (8, 10, 4, .1), (12, 13, 5, .12), (17, 15, 5, .15), (20, 16, 5, .17), (23, 18, 5, .18)), 1)}
 
 
 def claims(d):
