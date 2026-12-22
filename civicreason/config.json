@@ -4,7 +4,8 @@
     "foundations": {"package": "civicreason.modules", "seeds": [101, 102, 103, 104, 105, 106],
                     "modules": ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]},
     "dilemmas": {"package": "civicreason.dilemmas", "seeds": [101, 102, 103, 104, 105, 106],
-                 "modules": ["tradeoff", "knot", "impossible", "principles", "overtime", "robust", "play", "stability", "credibility", "agenda", "incentives", "timing", "delay", "search"]}
+                 "modules": ["tradeoff", "knot", "impossible", "principles", "overtime", "robust", "play", "stability", "credibility", "agenda", "incentives", "timing", "delay", "search",
+                             "border", "rescue", "claims", "slots", "launch", "colonies", "copies", "worlds"]}
   },
   "temperature": 0.7,
   "max_tokens": 128000,
