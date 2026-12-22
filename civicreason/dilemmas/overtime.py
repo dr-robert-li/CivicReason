@@ -12,7 +12,7 @@ import sys
 from fractions import Fraction
 
 from civicreason.common import fraction, get, obj, same_name, same_num
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "overtime"
 # One row per level. size: u parties with a quantity of their own, around one shared quantity. depth: rounds,
@@ -29,14 +29,11 @@ LEVELS = {
     5: dict(u=6, rounds=10, policies=4, decoy=0.5),
     6: dict(u=8, rounds=30, policies=6, decoy=0.5, slow=3, scale=12),
     7: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
-    # from level 8 only the question about the best policy is asked, larger at each level, and the second question is the search (engine.cover_question)
+    # from level 8: larger at each level
     8: dict(u=10, rounds=80, policies=8, decoy=0.5, slow=8, scale=56),
     9: dict(u=12, rounds=100, policies=8, decoy=0.5, slow=10, scale=80),
     10: dict(u=14, rounds=120, policies=8, decoy=0.5, slow=12, scale=108),
 }
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("Apart from the policies, a council of the parties can fund the measures below, which lie outside the rules above. Each adds to what the "
-        "parties it names hold when the rounds are over, and the council's plan stands only if every party gains what it has asked for.")
 
 
 def R(to, sign, num, den=1, of=None, when=None):
@@ -285,8 +282,6 @@ def questions(w, ans):
 def score(question, final):
     """Fraction of the stated values that are right; the best policy counts as one more value, and only when every
     value beside it is right (alone it is one of a few letters)."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     values = [same_num(get(o, k), v) for k, v in a.items() if k != "best"]
     return fraction(values + ([all(values) and same_name(get(o, "best"), a["best"])] if "best" in a else []))

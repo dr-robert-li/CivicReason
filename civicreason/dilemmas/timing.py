@@ -16,7 +16,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, named, obj, same_num
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "timing"
 # One row per level. size: states of the world. depth: measures to choose among, rounds of news (with two, the
@@ -30,14 +30,11 @@ LEVELS = {
     5: dict(states=9, k=5, rounds=2, groups=4, switches=2),
     6: dict(states=16, k=7, rounds=2, groups=6, switches=2),
     7: dict(states=24, k=8, rounds=3, groups=5, switches=3),
-    # from level 8 only the second question is asked, with more states and groups at each level, and the other question is the search (engine.cover_question)
+    # from level 8: with more states and groups at each level
     8: dict(states=30, k=8, rounds=3, groups=6, switches=3),
     9: dict(states=36, k=8, rounds=3, groups=8, switches=3),
     10: dict(states=44, k=8, rounds=3, groups=10, switches=3),
 }
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("While it weighs its options, {polity} can also fund the preparations below, which change nothing stated above. Each adds to what the parties "
-        "it names stand to get whichever state proves true, and {polity} will go ahead only if every party gains what it has said it needs.")
 
 
 def _split(rng, total, parts):
@@ -218,8 +215,6 @@ def questions(w, ans):
 
 def score(question, final):
     """Weighted sums: fraction of options exactly right. Second question: half for each part, an option with its figure."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     if "weighted" not in a:
         return fraction(same_num(get(o, k), v) for k, v in a.items())

@@ -31,3 +31,4 @@ def check(data):
 
 
 score = covertext.score
+baseline = covertext.baseline

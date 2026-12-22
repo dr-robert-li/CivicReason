@@ -12,7 +12,7 @@ import math
 import sys
 
 from civicreason.common import get, num, obj, same_num
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "knot"
 # One row per level. size: n parties, `blocks` of them holding a veto. depth: k levers with `settings` settings
@@ -28,11 +28,8 @@ LEVELS = {
     6: dict(n=14, k=8, settings=2, touch=5, links=8, blocks=11, seq=True, steps=4, purse=2),
     7: dict(n=16, k=8, settings=3, touch=6, links=12, blocks=13, seq=True, steps=4, purse=2),
 }
-# from level 8 only the first question is asked, with longer routes at each level, and the second question is the search (engine.cover_question)
+# from level 8: with longer routes at each level
 LEVELS.update({8: dict(LEVELS[7], deep=3), 9: dict(LEVELS[7], deep=4, purse=1), 10: dict(LEVELS[7], deep=4, purse=1, blocks=15)})
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("To get the reform past the vetoes, a broker can add the side measures below to whatever package is put forward; they touch no lever and no "
-        "purse. Each adds to the positions of the parties it names, and a party lets the reform pass only if it gains what it has said it needs.")
 
 
 def draw(rng, level, arch):
@@ -247,8 +244,6 @@ def score(question, final):
     """Route: 1 if it works when replayed; 0.3 if it is stopped but ends, within the purses, in an end state that
     some working route reaches (the right trade with the wrong payments or order); otherwise 0. Numbers: 1 only
     when both are right, since each alone is a small number that a guess could hit."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     if "values" in a:
         return float(all(same_num(get(o, k), v) for k, v in zip("ab", a["values"])))

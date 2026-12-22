@@ -13,7 +13,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, obj, same
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "credibility"
 # One row per level. size: n parties. depth: k levers set in turn, each with `settings` settings above 0, joint
@@ -27,15 +27,11 @@ LEVELS = {
     5: dict(n=8, k=5, settings=2, links=5, devices=5),
     6: dict(n=10, k=7, settings=2, links=10, devices=6, touch=4, movers=5),
     7: dict(n=12, k=8, settings=2, links=14, devices=7, touch=5, movers=5),
-    # from level 8 only the second question is asked, with more joint effects and devices at each level, and the other question is the search
-    # (engine.cover_question). The settings stay at two: with three a scenario takes over a minute to make.
+    # from level 8: with more joint effects and devices at each level. The settings stay at two: with three a scenario takes over a minute to make.
     8: dict(n=12, k=8, settings=2, links=20, devices=8, touch=5, movers=5),
     9: dict(n=12, k=8, settings=2, links=26, devices=9, touch=5, movers=5),
     10: dict(n=12, k=8, settings=2, links=32, devices=10, touch=5, movers=6),
 }
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("A guarantor is ready to back the agreed package with the assurances below, which are no part of the devices above. Each adds to the final "
-        "position of the parties it names, and a party keeps to the agreement only if it gains what it has said it needs.")
 
 
 def draw(rng, level, arch):
@@ -213,8 +209,6 @@ def questions(w, ans):
 
 def score(question, final):
     """The package without a device: right or wrong. Devices: fraction whose whole package is right."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     return float(same(o, a["free"])) if "free" in a else fraction(same(get(o, k), v) for k, v in a["devices"].items())
 

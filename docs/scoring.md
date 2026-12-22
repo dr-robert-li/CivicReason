@@ -44,7 +44,7 @@ This prints what answering without reasoning scores on every Dilemmas question t
 answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
 model's Dilemmas scores against these. The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
 on every question (about 20 on the package of `tradeoff` levels 1 to 3, which have 16 to 27 packages), and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
-are generated so that it stops short of a full answer. On the search item, in `search` and as the second question of `tradeoff`, doing nothing and the
+are generated so that it stops short of a full answer. On `search`, doing nothing and the
 step-by-step baseline score 0 in every scenario.
 
 ## Read the output

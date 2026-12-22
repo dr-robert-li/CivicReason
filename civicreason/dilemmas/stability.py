@@ -19,7 +19,7 @@ import math
 import sys
 
 from civicreason.common import get, num, obj, same_num
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "stability"
 # One row per level. size: n parties and listed groups. depth: k levers behind the settlement, joint effects,
@@ -37,11 +37,8 @@ LEVELS = {
     6: dict(n=16, k=8, links=10, groups=28, size=6, cond=12, most=14, walk=0.08, spread=2),
     7: dict(n=20, k=8, links=14, groups=48, size=7, cond=20, most=14, walk=0.05, spread=6),
 }
-# from level 8 only the first question is asked, with more groups listed at each level, and the second question is the search (engine.cover_question)
+# from level 8: with more groups listed at each level
 LEVELS.update({8: dict(LEVELS[7], groups=60, cond=26), 9: dict(LEVELS[7], groups=72, cond=32), 10: dict(LEVELS[7], groups=78, cond=35)})
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("To hold the settlement together, a mediator can add the sweeteners below to it; they change no lever and no outside figure. Each adds to what "
-        "the parties it names get inside the settlement, and a party stays only if it gains what it has said it needs.")
 _LEAST = 5  # scenarios whose cheapest top-ups cost less than this are not used: a few units handed out at random would do
 
 
@@ -265,8 +262,6 @@ def score(question, final):
     gains by leaving, or one closest to leaving where the settlement holds): 0.6, and 1 with its figure as well.
     Top-ups: 0 unless they give every party and group the margin; 1 at the lowest cost; above it, up to 0.5 for the
     share saved of what the step-by-step method spends over the lowest cost (nothing at or above that method's cost)."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     w = a["world"]
     if a["ask"] == "topups":

@@ -10,7 +10,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, obj, same, same_set
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "incentives"
 # One row per level. size: kinds of unit. depth: courses open to a unit (the first is always "do nothing") and
@@ -26,11 +26,8 @@ LEVELS = {
     6: dict(kinds=8, courses=10, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], plain=0.15, places=True),
     7: dict(kinds=14, courses=16, schemes=["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], plain=0.15, places=True),
 }
-# from level 8 only the second question is asked, with more kinds of unit at each level, and the other question is the search (engine.cover_question)
+# from level 8: with more kinds of unit at each level
 LEVELS.update({8: dict(LEVELS[7], kinds=18), 9: dict(LEVELS[7], kinds=22), 10: dict(LEVELS[7], kinds=26)})
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("Whatever scheme is offered, the paying party can also fund the support measures below, which change nothing stated above. Each adds to what "
-        "the parties it names come away with, and the arrangement lasts only if every party gains what it has said it needs.")
 _COURSES = "PQRSTUVWXYZJKLMN"
 
 
@@ -177,8 +174,6 @@ def questions(w, ans):
 
 def score(question, final):
     """Nets: fraction of schemes exactly right. Second question: half for the best scheme with its net, half for exactly the right set of gamed schemes."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     if "best" not in a:
         return fraction(same(get(o, k), v) for k, v in a.items())

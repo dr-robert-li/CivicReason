@@ -7,10 +7,6 @@ rankings, hidden kinds) and prints it after the common opening. The narratives (
 names, the tension, and the phrases of the opening paragraph, of each party's stake and of what each lever does)
 are data in archetypes.md; nothing in the code is specific to one archetype.
 
-From level 8 a scenario has one question of its type and one search question, the same in every type and apart
-from the type's own figures: the cheapest set of priced measures that gives every party what it needs. Its item
-comes from cover.py, its text and score from covertext.py; here it is drawn for a scenario and given its parties.
-
 The words agree with the numbers by construction. The table gives every lever a usual direction for every role
 (helps, hurts, leaves alone); a scenario draws which roles a lever touches and by how much, and takes the sign
 from the table. A stated share of the effects (one in six, at least one) is turned the other way, and each of
@@ -29,7 +25,7 @@ from pathlib import Path
 
 from civicreason import common
 from civicreason.common import get, words
-from civicreason.dilemmas import cover, covertext
+from civicreason.dilemmas import cover
 from civicreason.modules.evenhanded import canon  # noqa: F401  mirrored pairs are relabelled the same way
 
 QTYPES = ["tradeoff", "knot", "impossible", "principles", "overtime", "robust", "play", "stability", "credibility", "agenda",
@@ -386,8 +382,7 @@ def final_form(w):
 
 
 # ---- the search item: the cheapest set of priced measures that gives every party what it needs ----
-# It is the question of the type `search` (search.py) at every level. A question type that sets DEEP asks it as its second question at
-# every level, in its own words (its LEAD) and with its own parties, in place of its second question.
+# It is the question of the type `search` (search.py).
 
 SEARCH = 8  # the first of the top levels, where some question types draw their scenarios differently
 BAND = {**{level: "lead" for level in range(1, 8)}, 8: "contrast", 9: "contrast", 10: "lead"}  # the band of cover.PARAMS a level's items are drawn from
@@ -408,33 +403,6 @@ def _drawn(name, level, seed, band):
     raise RuntimeError(f"{name} level {level} seed {seed}: no search item in {_TRIES} draws")
 
 
-def covering(name, level, seed, w, band):
-    """The search item of one scenario, with the parties its figures belong to, and the count of the draws turned
-    down before it. "who" are parties of the scenario, by number; "more" are the names of further parties where the
-    scenario has fewer than the item has figures, invented for the search alone. Everything here is drawn from
-    streams of its own, so a scenario is the same whatever the generator turns down."""
-    item, rejected = copy.deepcopy(_drawn(name, level, seed, band))
-    figures, n = len(item["inst"]["need"]), len(w["actors"])
-    rng = random.Random(f"civicreason/cover/{name}/{level}/{seed}/parties")
-    who, more, taken = rng.sample(range(n), min(n, figures)), [], [a["name"] for a in w["actors"]] + [w["polity"]]
-    while len(who) + len(more) < figures:
-        x = common.word(rng)
-        if not any(x in y or y in x for y in taken + more):  # nor a part of another name: the two sides of a contested scenario are exchanged as text
-            more.append(x)
-    return dict(item, who=who, more=more), rejected
-
-
-def cover_question(w, lead):
-    """The search question of a scenario: the question type's own sentence on who offers the measures and why every
-    party must gain (`lead`), then the menu and the needs as covertext prints them."""
-    c = w["cover"]
-    # said outright: a mid-tier model otherwise counts the levers of the scenario towards the needs
-    lead += " Nothing set out above bears on this question: the needs below are met by these measures alone, whatever the levers are set to."
-    if c["more"]:
-        lead += f" {common.listing(c['more'])} {'is' if len(c['more']) == 1 else 'are'} named for this question alone and {'has' if len(c['more']) == 1 else 'have'} no part in what is set out above."
-    return covertext.question(c["inst"], [w["actors"][a]["name"] for a in c["who"]] + c["more"], lead.format(polity=w["polity"]), c["best"], c["cost"])
-
-
 # ---- one scenario of a question type ----
 
 def mirror(data):
@@ -446,8 +414,7 @@ def mirror(data):
 
 def make(mod, seed, level, archetype=None):
     """Draw until solver and checker agree, then print the scenario and its questions: the same questions at every
-    level. A type that sets DEEP asks its first question and the search item, which is drawn once the scenario stands. A contested
-    archetype is printed twice (copies a and b); the scorer gives each question the lower of its two copies' scores."""
+    level. A contested archetype is printed twice (copies a and b); the scorer gives each question the lower of its two copies' scores."""
     # lot: one number per scenario that stays the same over the attempts, for choices that must not drift towards whatever is easy to draw
     lot = random.Random(f"civicreason/lot/{mod.NAME}/{level}/{seed}").random()
     # Some archetypes cannot carry some types at the top levels (roles that lose under nearly every lever, where nearly every party holds a
@@ -471,14 +438,12 @@ def make(mod, seed, level, archetype=None):
     for name, counts in past:  # the draws of the archetypes that gave way are counted with the rest
         rejected.update({k: rejected[k] + v for k, v in counts.items()})
         rejected.setdefault("gave_way", []).append(name)
-    if getattr(mod, "DEEP", False):
-        data["cover"], rejected["search"] = covering(mod.NAME, level, seed, data, BAND[level])
     views = [("a", data), ("b", mirror(data))] if data["mirror"] else [("", data)]
     questions, texts = [], []
     for copy_, view in views:
         text = mod.render(view)
         texts.append(text)
-        for i, q in enumerate(mod.questions(view, answer)[:1] + [cover_question(view, mod.LEAD)] if "cover" in view else mod.questions(view, answer)):
+        for i, q in enumerate(mod.questions(view, answer)):
             if copy_:
                 q.update(text=text, pair=i, copy=copy_, roles={common.norm(view["actors"][r]["name"]): f"side{r}" for r in (0, 1)})
             questions.append(q)
@@ -506,8 +471,8 @@ def _blank(x, names, rng):
 def baseline(mod, q, kind, rng):
     """FINAL line of a baseline that does no reasoning: `do_nothing`, `random` (random but admissible where the
     question asks for a choice), `greedy`, or `words` (reads which party each lever is said to help or hurt, and no
-    number). None when the question type has no such baseline. The search question has covertext's baselines."""
-    own = covertext.baseline(q, kind, rng) if "inst" in q else mod.baseline(q, kind, rng) if hasattr(mod, "baseline") else None
+    number). None when the question type has no such baseline."""
+    own = mod.baseline(q, kind, rng) if hasattr(mod, "baseline") else None
     if own is None and kind in ("do_nothing", "random"):
         own = _blank(json.loads(q["final"]), q.get("names"), rng if kind == "random" else None)
     return None if own is None else json.dumps(own)

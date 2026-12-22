@@ -19,7 +19,6 @@ MODS = {name: mod for _, name, mod in score.modules()}
 TIER = {name: tier for tier, name, _ in score.modules()}
 MODULES = list(MODS)
 DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas" and m != "search"]  # the question types that have a scenario; `search` is a table and a question
-DEEP = [m for m in DILEMMAS if getattr(MODS[m], "DEEP", False)]  # the types whose second question is the search item
 CELLS = [(m, lv) for m in MODULES for lv in sorted(MODS[m].LEVELS)]
 SEEDS = range(50)
 TOP_SEEDS = range(10)  # at levels 8 to 10, where a scenario takes longer to make
@@ -268,7 +267,7 @@ def test_module(module, level):
             c = sc["data"]["cover"]
             a, b = exact.solve(c["inst"]), exact.check(c["inst"])
             assert [a["best"], a["cost"], a["ties"]] == [b["best"], b["cost"], b["ties"]] == [c["best"], c["cost"], 1], f"search item of seed {seed}"
-            assert sc["rejected"].get("search", sc["rejected"]).get("disagree", 0) == 0
+            assert sc["rejected"].get("disagree", 0) == 0
         # two questions a scenario; one in `search`, and in `impossible` at levels 8 to 10, whose first question cannot be solved at that size
         assert len(sc["questions"]) >= (1 if module == "search" or (module == "impossible" and level >= 8) else 2)
         for q in sc["questions"]:
@@ -754,8 +753,6 @@ def test_mirrored_pairs(module):
             assert body(swap(qa["text"])) == body(qb["text"]) and swap(qa["q"]) == qb["q"]
             assert json.loads(swap(qa["final"])) == json.loads(qb["final"])
             assert mod.canon(qa, qa["final"]) == mod.canon(qb, qb["final"]) is not None
-            if "inst" in qa:  # the search question: one item for both copies, its parties exchanged with the two sides
-                assert qa["inst"] == qb["inst"] and [swap(n) for n in qa["parties"]] == qb["parties"]
     ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == module and i["pair"]]
     assert all(i[-1] in "ab" for i in ids) and len(ids) % 4 == 0
 
@@ -985,13 +982,7 @@ def test_own_question_grows_from_level_7():
             assert all(a <= b for a, b in zip(below, here)) and below != here, (m, level, fields, below, here)
 
 
-# ---- Dilemmas tier: the search item, as the type `search` and as the second question of a type that sets DEEP ----
-
-def test_search_leads():
-    """Every question type leads into the search in its own words: a sentence or two, with no figure in it."""
-    leads = [MODS[m].LEAD for m in DILEMMAS]
-    assert len(set(leads)) == 13 and all(x.endswith(".") and not re.search(r"\d", x) and 100 < len(x) < 320 for x in leads)
-
+# ---- Dilemmas tier: the type `search` ----
 
 def test_search_is_a_type_of_ten_levels_that_grow():
     """`search` asks one question a scenario, the menu and the needs with no scenario before them, and its menu grows at every level."""
@@ -1001,32 +992,6 @@ def test_search_is_a_type_of_ten_levels_that_grow():
     assert all(2 * r["menu"] == r["measures"] or r["measures"] % 2 for r in rows)
     item = next(i for i in run.build_items(dict(run.CONFIG, levels=[1]), seeds=[0]) if i["module"] == "search")
     assert item["id"] == "search/1/0/q0" and item["prompt"].startswith("The measures below are on offer.") and item["theme"] is None
-
-
-@pytest.mark.parametrize("module", DEEP)
-def test_search_item_leaves_the_scenario_alone(module, monkeypatch):
-    """A type that sets DEEP, at every level. The search question follows the question of the type, begins with the type's lead and names one party
-    for each figure of its item: parties of the scenario, and where the scenario has too few, further names that occur
-    nowhere else. With the item drawn from another stream (tried at level 8, the engine being the same at every
-    level) the scenario, its text and its first question are the same, and the item is another one."""
-    mod, drawn = MODS[module], engine.covering
-    for level in (1, 4, 8, 9, 10):
-        for seed in _seeds(level)[:3]:
-            sc = _scenario(module, level, seed)
-            c, names = sc["data"]["cover"], [a["name"] for a in sc["data"]["actors"]]
-            own, search = [q for q in sc["questions"] if q.get("copy", "a") == "a"]
-            assert "inst" not in own and search["inst"] == c["inst"] and search["q"].startswith(mod.LEAD.format(polity=sc["data"]["polity"]))
-            assert len(search["parties"]) == len(set(search["parties"])) == len(c["inst"]["need"]) == cover.PARAMS[level]["figures"]
-            assert search["parties"] == [names[a] for a in c["who"]] + c["more"] and len(c["more"]) == max(0, len(c["inst"]["need"]) - len(names))
-            assert all(x not in sc["text"] and x not in own["q"] and f"{x} " in search["q"] for x in c["more"])
-            assert json.loads(search["final"]) == {"measures": [i + 1 for i in c["best"]], "cost": c["cost"]}
-    sc = _scenario(module, 8, 0)
-    monkeypatch.setattr(engine, "covering", lambda name, level, seed, w, band: drawn(name, level, f"{seed}/other", w, band))
-    other = mod.make(0, 8)
-    rest = lambda x: {k: v for k, v in x["data"].items() if k != "cover"}
-    assert other["text"] == sc["text"] and rest(other) == rest(sc) and other["data"]["cover"]["inst"] != sc["data"]["cover"]["inst"]
-    asked = lambda x: [(q["q"], q["final"], q.get("text")) for q in x["questions"] if "inst" not in q]
-    assert asked(other) == asked(sc)
 
 
 def test_archetype_gives_way():

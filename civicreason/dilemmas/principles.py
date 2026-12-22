@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 
 from civicreason.common import fraction, get, obj, same
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "principles"
 # One row per level. size: n parties (each with members). depth: k levers with `settings` settings above 0,
@@ -25,13 +25,9 @@ LEVELS = {
     6: dict(n=18, k=8, settings=3, touch=6, links=20, plans=16, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4, loss=3),
     7: dict(n=24, k=8, settings=3, touch=8, links=44, plans=28, rules=_BASE + ["pairwise", "limited_loss", "needy"], differ=4, loss=3),
 }
-# from level 8 only the first question is asked, with more parties, plans, joint effects and settings to a lever at each level, and the second
-# question is the search (engine.cover_question)
+# from level 8: with more parties, plans, joint effects and settings to a lever at each level
 LEVELS.update({8: dict(LEVELS[7], n=26, plans=32, links=50, settings=4, loss=4), 9: dict(LEVELS[7], n=28, plans=36, links=56, settings=6, loss=6),
                10: dict(LEVELS[7], n=30, plans=40, links=62, settings=9, loss=9)})
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("Whichever plan is adopted, the chair of the sitting can attach the riders below to it; they change no lever. Each adds to the positions of "
-        "the parties it names, and the chair puts the plan to the members only when every party named here has gained what it has said it needs.")
 _RULES = {
     "majority": ("Each member backs the plan under which its own party stands highest; members of a party with two or more equal-best plans back none. "
                  "The plan with the most backers is selected.", "backers"),
@@ -176,8 +172,6 @@ def questions(w, ans):
 
 def score(question, final):
     """Fraction of the principles for which both the plan and its figure are right."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o = obj(final)
     return fraction(same(get(o, rule), key) for rule, key in question["answer"].items())
 

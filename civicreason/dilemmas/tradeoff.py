@@ -10,8 +10,8 @@ import itertools
 import json
 import sys
 
-from civicreason.common import obj
-from civicreason.dilemmas import covertext, engine
+from civicreason.common import fraction, get, obj, same_num
+from civicreason.dilemmas import engine
 
 NAME = "tradeoff"
 # One row per level. size: n parties. depth: k levers with `settings` settings above 0, parties touched per
@@ -30,10 +30,6 @@ LEVELS = {
     9: dict(n=16, k=8, settings=4, touch=7, links=24, floors=6, blocks=6, caps=6, unless=True),
     10: dict(n=20, k=8, settings=5, touch=9, links=36, floors=9, blocks=9, caps=9, unless=True),
 }
-DEEP = True  # the second question at every level is the search item (engine.cover_question), in the words of LEAD
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("Whatever package is adopted, the treasury of {polity} has side measures to offer, set out below; they touch no lever and no hard limit. Each "
-        "adds to the positions of the parties it names, and a party signs only if it gains what it has said it needs.")
 _FULL = 0.06  # at most this share of the passing packages may be full answers, so a random passing package is rarely one; a row may set its own
 _STEP = 0.2  # the most the step-by-step baseline (engine.greedy) may score on a scenario that is used
 _LAST = [None, None]  # the scenario the random baseline was last asked about and its passing packages, which take a while to list at the top levels
@@ -154,18 +150,24 @@ def questions(w, ans):
           "better on both). It is a full answer if no other passing package is at least as good on both counts and better on one. Several packages "
           "may qualify; give one.\n"
           f"End with a last line in exactly this form: FINAL: {engine.final_form(w)}")
-    return [{"q": q1, "answer": dict(ans, world=w), "final": json.dumps(engine.lettered(ans["pick"])), "open": True}]
+    q2 = ("Question. Consider only packages that stay within the budget and break no hard limit. (a) What is the highest position the worst-placed "
+          "party can be left in? (b) What is the highest sum of all parties' positions? (c) What is the lowest total cost? The three may come from "
+          "different packages.\n"
+          'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>, "c": <integer>}')
+    values = ans["best"]
+    return [{"q": q1, "answer": dict(ans, world=w), "final": json.dumps(engine.lettered(ans["pick"])), "open": True},
+            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("abc", values)))}]
 
 
 
 def score(question, final):
     """Package: 0 if it fails; 1 if no passing package beats it; otherwise up to 0.5, by how far it is above the
     average passing package on both counts (nothing if it is at or below the average on either; half the square
-    of the share of the way to the best that it covers, on the count where that share is smaller). The search
-    question is scored on its set alone."""
-    if "inst" in question:
-        return covertext.score(question, final)
+    of the share of the way to the best that it covers, on the count where that share is smaller). Numbers:
+    fraction exactly right."""
     o, a = obj(final), question["answer"]
+    if "values" in a:
+        return fraction(same_num(get(o, k), v) for k, v in zip("abc", a["values"]))
     w = a["world"]
     pkg = engine.package(w, o)
     if pkg is None or not engine.passes(w, pkg):

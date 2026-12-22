@@ -7,6 +7,18 @@ Figures marked "pilot" come from calibration runs made under a draft: one scenar
 question alone, on a few reference models. They are the reasons for a change and are not results of the
 benchmark.
 
+## Unreleased
+
+Composition
+
+- `tradeoff` asks two questions of its own again: the package, and the best that passing packages reach on each
+  count with the lowest cost. Under 0.4 its second question was the search item, set in the scenario.
+  Why: pilot figures of 0.4 showed that the item there measures two things. Weaker models counted the levers of
+  the scenario towards the needs and scored 25 to 40 points under the same size of item asked in `search`,
+  while the strongest reference model lost nothing; and a type that pairs a question such a model always answers
+  with the search item cannot fall below 50 for it. The search item is asked in `search` alone, and the code
+  that set it in a scenario is gone.
+
 ## 0.4 (draft), 2026-12-22
 
 Composition

@@ -39,8 +39,7 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
 Open until the freeze (calibration may change these, and only these):
 
 - The levels: the level tables of every module and question type (the rows of `LEVELS` at the top of each
-  module file), the parameter table of the search item (`PARAMS` in `civicreason/dilemmas/cover.py`), which
-  question types ask the search item as their second question (`DEEP` in the module file), and the target bands
+  module file), the parameter table of the search item (`PARAMS` in `civicreason/dilemmas/cover.py`), and the target bands
   of calibration (`calibration` in `config.json`). Levels may be added, dropped, made harder or made
   easier. A change of size or depth is a change of rows; a level that asks a question of a new kind brings its
   own generator, solver, checker and scorer. Every such change is entered in `CHANGELOG.md`. After the freeze a
@@ -72,8 +71,7 @@ the module's own material: a coalition, a package, a drawing of constituencies, 
 Dilemmas tier it is the question type `search`: the cheapest set of priced measures, each of which adds to what
 two parties get, such that every party gains what it needs. `search` has no scenario: it is a table of figures
 and a question, at ten levels from a menu of 4 measures to one of 72. What it measures is exact search over a
-stated table under the requirement that every party be served. A question type set in a scenario may ask the
-same item as its second question, in its own words and with its own parties; `tradeoff` does.
+stated table under the requirement that every party be served.
 
 The benchmark does not measure writing quality, drafting or deliberative prose, and it never scores a view of
 what is right.
@@ -353,15 +351,14 @@ Every question type has archetypes in every theme. Themes rotate over question t
 15 consecutive seeds of one question type and level meet all 15 themes, and the archetype within the theme is
 drawn by seed.
 
-Each of the thirteen question types set in a scenario has two questions and asks both at every level. Two
-things depart from that. `tradeoff` sets `DEEP`: its second question is the search item (below) and not a
-question of its own. `impossible` asks only its second question, the count, at levels 8 to 10: there no package
+Each of the thirteen question types set in a scenario has two questions and asks both at every level, with one
+exception. `impossible` asks only its second question, the count, at levels 8 to 10: there no package
 meets every demand, and the smallest conflicting sets of so many demands are not worked out. The fourteenth
 type, `search`, has no scenario and is described after the table.
 
 | Question type | The model must | Solver / checker | Item score |
 |---|---|---|---|
-| tradeoff | Propose a package of lever settings that stays within the budget and breaks no hard limit. A passing package is judged on two counts, the position of the worst-placed party and the sum of positions; then the search item, in the type's words | depth-first search with pruning / every package through the engine's plain functions | package: 0 if it fails; 1 if no passing package is at least as good on both counts and better on one (any such package); otherwise half the square of the share of the way from the average passing package to the best one that it covers, on the count where that share is smaller, and nothing at or below the average. Search item: 1 for exactly the cheapest set, 0 otherwise |
+| tradeoff | Propose a package of lever settings that stays within the budget and breaks no hard limit. A passing package is judged on two counts, the position of the worst-placed party and the sum of positions; then the best that passing packages reach on each count, and the lowest cost | depth-first search with pruning / every package through the engine's plain functions | package: 0 if it fails; 1 if no passing package is at least as good on both counts and better on one (any such package); otherwise half the square of the share of the way from the average passing package to the best one that it covers, on the count where that share is smaller, and nothing at or below the average. Numbers: fraction exactly right |
 | knot | Get a reform past veto holders that block every direct route, by trading across levers, side-payments out of stated purses (some payment is always needed), and at depth the order of steps; then the smallest total of payments and the number of reachable end states | running positions down the tree of orders with a closed form for the payments / payments built one by one and the route replayed | 1 for any route that works when replayed (a step that states setting 0 for a lever not yet moved is passed over); 0.3 for a route that is stopped but ends, within the purses, in an end state that some working route reaches; else 0. Numbers: 1 only when both are right |
 | impossible | Say whether any package meets every demand; give one if so, and if not a smallest set of demands that cannot be met together; then the most demands that can be met at once and the number of packages that meet that many | bitmasks and minimal hitting sets / subsets by rising size | 1 for a package that meets every demand, or for any smallest conflicting set; a conflicting set with spare demands gets 0.5 times the square of the share of the spare demands it has left out, counted from the list of every demand, which gets 0; the verdict alone gets 0. Numbers: 1 only when both are right |
 | principles | For each named principle (majority, worst-off, total, and at depth pairwise majority, limited loss, most in need), say which plan it selects and with what figure; again with one plan withdrawn | sums by party / member by member | fraction of principles with plan and figure right |
@@ -488,16 +485,6 @@ parties. It has no archetype and no theme, and it is not mirrored. Its ten level
 
 A menu of levels 1 to 6 is too small to have many sets within 1 or 2 percent of the cheapest, so those rows
 count rivals within 5 or 10 percent and ask for fewer of them.
-
-The search item as a second question. A question type that sets `DEEP` in its module file asks its first
-question and then, as its second question at every level, the search item of that level: the same generator,
-the same row of `PARAMS` and the same scoring as in `search`, drawn from a stream of the type's own. `tradeoff`
-is the one type that does so. The question type supplies the sentence that leads into the item, which says who
-can take the measures and why every party must gain, and the names of the parties, which are parties of the
-scenario. A sentence after it says that nothing set out in the scenario bears on the question: the needs are
-met by the measures alone, whatever the levers are set to. Where a scenario has fewer parties than the menu
-has, the question names further parties and says that they have no part in the scenario. In a mirrored pair
-both copies get the same menu. The two questions count equally, and the level's score is the mean over both.
 
 - The menu. Every measure adds a whole amount from 8 to 20 to each of two parties and costs 100 plus 20 for each
   unit it adds, give or take up to 10. The needs are what a random reference set of measures supplies, less 0 to
@@ -767,8 +754,7 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   `seconds`, `error` (text of a failure), `batch` (id, batch path only), `concurrency` (the number of requests in
   flight at once; only when it is above 1).
 - Item ids have the form `<module>/<level>/<seed>/q<n>`, with `a` or `b` after it for the two copies of a paired
-  item. `q0` and `q1` are a scenario's questions in the order asked; in a type that sets `DEEP`, `q1` is the
-  search item.
+  item. `q0` and `q1` are a scenario's questions in the order asked.
 - Per model, one trace file `NAME.traces.jsonl.gz` beside it (gzip JSONL, one record per request): `id`, `tier`,
   `theme`, `system` and `prompt` as sent, `content` (the full visible reply), `reasoning` (the reasoning text
   returned, or empty), `sha256` of the record. The row's `trace_sha256` is the same hash, so a row and its trace
@@ -819,27 +805,13 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
     none off. The mid anchor is at 0 from level 7, under its band there: no size of menu gave that model about 20
     and the high anchor about 90. An earlier run of the high anchor on the rows of levels 8 to 10, with the item
     inside a scenario and 11 to 16 items a level, gave 75, 45 and 23.
-  - `tradeoff`, the level's score. Low: 42, 46, 23, 1, 0 over levels 1 to 5. Mid: 88, 88, 81, 56, 40, 13, 13, 6,
-    6, 0. High: 100 at levels 1 to 9 and 50 at level 10. Of 27 cells 18 are in the band, 7 near and 2 off: the low
-    anchors at level 1 (42, under 60 to 80) and the high anchor at level 10 (50, over 20 to 40).
-  - The high anchor answers the package question of `tradeoff` at every level (36 of 36), so the score of a
-    level cannot fall below 50 for it: all that separates frontier models in `tradeoff` is its search question,
-    which went 100, 100, 0 at levels 8 to 10 on four scenarios a level.
-  - The search item inside a scenario is harder for weaker models than the same size of item asked alone: they
-    count the scenario's levers towards the needs. The low anchors score 38 on it at level 1 of `tradeoff` and 75
-    in `search`; the mid anchor 75, 100, 75, 38, 12 over levels 1 to 5 of `tradeoff` and 100, 92, 100, 67, 36 in
-    `search`. The sentence that says the scenario has no part in the question reduced this and did not remove it.
-- The other twelve question types set in a scenario have not been brought onto the curve. Their level tables
-  rest on pilots that asked for medium reasoning effort. On the strongest reference model at high effort their
-  questions are answered nearly every time at levels 8 to 10, so for a model of that strength the fall of the
-  Dilemmas tier at the top comes from `search` and from the second question of `tradeoff`.
-- A question type that asks the search item as its second question cannot follow the high anchor's curve to
-  the bottom. A model that answers the first question every time scores at least 50 at every level, whatever it
-  does on the search item.
-- Inside a scenario the search item is harder for a mid-tier model than the same size of item asked bare: the
-  model counts the levers of the scenario towards the needs, though the question says they play no part. The
-  sentence that says so narrows the gap and does not close it. For such a model the second question of
-  `tradeoff` measures keeping the two problems apart as well as the search.
+  - `tradeoff`, its package question alone. Low: 46, 42, 39, 1, 1 over levels 1 to 5. Mid: 100, 76, 88, 75, 67, 26,
+    26, 12, 12, 1. High: 100 at every level. No cell is off the low and mid bands. Its second question has not run
+    on the present rows.
+- The question types set in a scenario give a frontier model no headroom. The strongest reference model at high
+  effort answers their questions nearly every time at levels 8 to 10. They are calibrated for low and mid
+  anchors, and the fall of the Dilemmas tier at the top for a frontier model comes from `search` alone. The
+  level tables of twelve of them rest on pilots that asked for medium effort and are not checked on the bands.
 - `impossible` asks one question at levels 8 to 10 and two below, the one place where the composition of a
   type changes with the level.
 - A model whose replies exceed its own maximum output still loses those items: they are truncated and score
@@ -851,9 +823,7 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   level. The other answers every item it finishes and reaches its own output limit on most items of level 9 and
   nearly all of level 10: for such a model the upper levels measure how much reasoning fits in its own maximum
   output. The sizes and the bands stay open until the freeze.
-- The search item is one problem wherever it is asked. In `tradeoff` the words that lead into it differ; the
-  problem does not. A score on it says nothing about a question type, and nothing about civic material beyond
-  the requirement that every party be served.
+- A score on the search item says nothing about civic material beyond the requirement that every party be served.
 - Exact-match scoring punishes a small slip the same as a wrong method; partial credit by sub-answer softens
   this but does not remove it. The search item has no partial credit at all: an answer a fraction of a percent
   dearer than the cheapest scores 0.

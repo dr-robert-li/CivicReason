@@ -11,7 +11,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, obj, same, same_name, same_num
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "delay"
 # One row per level. size: sides. depth: rounds to the deadline, whether delay costs rise from round to round,
@@ -24,14 +24,11 @@ LEVELS = {
     5: dict(n=6, rounds=24, rise=True, late=5),
     6: dict(n=9, rounds=90, rise=True, late=8),
     7: dict(n=12, rounds=360, rise=True, late=11),
-    # from level 8 only the first question is asked, larger at each level, and the second question is the search (engine.cover_question)
+    # from level 8: larger at each level
     8: dict(n=12, rounds=480, rise=True, late=11),
     9: dict(n=14, rounds=700, rise=True, late=13),
     10: dict(n=15, rounds=900, rise=True, late=14),
 }
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("A mediator is asked to find terms that every side can live with and has the offers below to make, apart from everything above. Each adds to "
-        "what the sides it names end with, and a side accepts the mediator's terms only if it gains what it has said it needs.")
 
 
 def draw(rng, level, arch):
@@ -155,8 +152,6 @@ def questions(w, ans):
 def score(question, final):
     """Fraction of three parts right: who concedes, the round, and what every side ends with (all of them). Who
     and the round count only together: each alone is one of a few names or a small number."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     met = same_name(get(o, "concedes"), a["concedes"]) and same_num(get(o, "round"), a["round"])
     return fraction([met, met, same(get(o, "ends_with"), a["ends_with"])])

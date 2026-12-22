@@ -12,7 +12,7 @@ import json
 import sys
 
 from civicreason.common import get, num, obj, same_num
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "impossible"
 # One row per level. size: n parties and their numbered demands. depth: k levers (`settings` settings above 0,
@@ -28,15 +28,12 @@ LEVELS = {
     6: dict(n=14, k=8, demands=16, touch=5, links=8, unless=True, core=4, ease=3, possible=0.2),
     7: dict(n=16, k=8, demands=18, touch=6, links=12, unless=True, core=4, ease=4, settings=3, possible=0.2),
     # from level 8 no package meets every demand and only the second question is asked (`count`): the conflicting sets of
-    # so many demands are not worked out. The other question is the search (engine.cover_question).
+    # so many demands are not worked out.
     # Parties, settings of a lever, parties touched and joint effects are those of level 7 or more; the demands grow at each level.
     8: dict(n=16, k=8, demands=24, touch=6, links=12, unless=True, ease=4, settings=3, count=True),
     9: dict(n=16, k=8, demands=28, touch=6, links=12, unless=True, ease=3, settings=3, count=True),
     10: dict(n=18, k=8, demands=32, touch=6, links=12, unless=True, ease=2, settings=4, count=True),
 }
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("Whatever package is chosen, a go-between has side measures to offer, set out below; they touch no lever and no demand. Each adds to what the "
-        "parties it names get, and a party gives the go-between its consent only once it has gained what it has said it needs.")
 
 
 def draw(rng, level, arch):
@@ -180,8 +177,6 @@ def score(question, final):
     the share of the spare demands it has left out, counted from the list of every demand, which gets 0; a set
     that can be met gets 0. The verdict alone earns nothing. Numbers: 1 only when both are right, since each alone
     is a small number that a guess could hit."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     if "values" in a:
         return float(all(same_num(get(o, k), v) for k, v in zip("ab", a["values"])))

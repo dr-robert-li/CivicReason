@@ -53,8 +53,7 @@ and 12 parties at levels 8, 9 and 10. The model has to name the one cheapest set
 need. Only exactly that set scores; a set that works but costs more scores 0. Its score says how well a model
 searches a stated table, and at the top levels it is where the tier has room above today's strongest models.
 
-`tradeoff` asks the same item as its second question, in its own words and with the scenario's parties; the
-question says that nothing in the scenario bears on it. The sizes of the search are still being set by
+The sizes of the search are still being set by
 calibration, against target scores for weak, middling and strong reference models at every level.
 
 Three things to know when reading Dilemmas results:

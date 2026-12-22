@@ -17,7 +17,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, named, obj, same, same_set
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "agenda"
 # One row per level. size: n blocs. depth: m options, whether the blocs vote with foresight, the counting rule
@@ -31,14 +31,11 @@ LEVELS = {
     5: dict(n=13, m=7, foresight=True, rule="points", cycle=0.7),
     6: dict(n=19, m=8, foresight=True, rule="points", cycle=0.8, free=4),
     7: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, free=8),
-    # from level 8 only the first question is asked, with more blocs at each level, and the second question is the search (engine.cover_question)
+    # from level 8: with more blocs at each level
     8: dict(n=31, m=8, foresight=True, rule="points", cycle=0.8, free=8),
     9: dict(n=37, m=8, foresight=True, rule="points", cycle=0.8, free=8),
     10: dict(n=45, m=8, foresight=True, rule="points", cycle=0.8, free=8),
 }
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("Whichever option is adopted, the chair of the assembly can attach the concessions below to it. Each adds to what the blocs it names get, and "
-        "the chair will close the sitting only when every bloc named here has gained what it has said it needs.")
 _RULE = {"plurality": "each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins",
          "points": "each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the "
                    "reported ranking; the option with the most points wins"}
@@ -276,8 +273,6 @@ def score(question, final):
     """First question: fraction of its three parts right, four where the chair's choice of order is asked about (all the
     pairwise counts make one part; the others are letters and count only when the pairwise counts are right). Second: half for the winner with
     its count, half for exactly the right set of blocs."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     if "wins" in a:
         counts = same(get(o, "wins"), a["wins"])

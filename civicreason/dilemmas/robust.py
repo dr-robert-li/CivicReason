@@ -11,7 +11,7 @@ import math
 import sys
 
 from civicreason.common import fraction, get, listing, obj, same
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "robust"
 # One row per level. size: plans and states of the world (one reaction of each party whose reaction is open).
@@ -28,14 +28,10 @@ LEVELS = {
     6: dict(n=12, k=8, plans=12, width=5, reactions=[3, 3, 3, 2], links=12, cross=6, rules=_BASE + ["safe"], differ=3),
     7: dict(n=14, k=8, plans=16, width=6, reactions=[3, 3, 3, 3, 2], links=20, cross=12, rules=_BASE + ["safe"], differ=3),
 }
-# from level 8 only the first question is asked, with more states, plans and joint effects at each level, and the second question is the
-# search (engine.cover_question)
+# from level 8: with more states, plans and joint effects at each level
 LEVELS.update({8: dict(LEVELS[7], reactions=[3, 3, 3, 3, 3], plans=18, links=22, cross=16),
                9: dict(LEVELS[7], reactions=[3, 3, 3, 3, 3], plans=22, links=26, cross=22, width=7),
                10: dict(LEVELS[7], reactions=[3, 3, 3, 3, 3], plans=26, links=28, cross=28, width=8)})
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("Before any party reacts, the planners of {polity} can also buy the assurances below, which change no plan and no result stated above. Each "
-        "adds to what the parties it names are sure of, and the planners go ahead only if every party gains what it has said it needs.")
 _REACT = [["goes along", "resists", "pulls out"], ["stays calm", "retaliates", "splits"], ["holds firm", "wavers", "walks away"],
           ["signs on", "stalls", "defects"], ["keeps quiet", "protests", "goes to court"]]
 _RULES = {
@@ -203,8 +199,6 @@ def questions(w, ans):
 
 def score(question, final):
     """Fraction of the tests for which both the plan and its figure are right."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o = obj(final)
     return fraction(same(get(o, rule), key) for rule, key in question["answer"].items())
 

@@ -14,7 +14,7 @@ import json
 import sys
 
 from civicreason.common import fraction, get, num, obj, same
-from civicreason.dilemmas import covertext, engine
+from civicreason.dilemmas import engine
 
 NAME = "play"
 # One row per level. size: n parties, each choosing 0..top. depth: the parts of the return that are in play and
@@ -28,14 +28,11 @@ LEVELS = {
     5: dict(n=6, top=3, parts=["sum", "weakest", "best", "threshold"], spill=5),
     6: dict(n=7, top=3, parts=["sum", "weakest", "best", "threshold"], spill=8, pair=4),
     7: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=12, pair=8),
-    # from level 8 only the second question is asked, larger at each level, and the other question is the search (engine.cover_question)
+    # from level 8: larger at each level
     8: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=16, pair=12),
     9: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=20, pair=14),
     10: dict(n=8, top=3, parts=["sum", "weakest", "best", "threshold"], spill=26, pair=18),
 }
-# who offers the measures of the search question, and why every party must gain
-LEAD = ("A convenor wants every party to keep to its contribution and has the inducements below to offer, apart from everything above. Each adds to "
-        "the payoff of the parties it names, and a party stays in only if it gains what it has said it needs.")
 _PARTS = {"sum": "For every unit put in by anyone, itself included, each party gets its per-unit return",
           "weakest": "The lowest contribution among the parties, counted once, is worth to each party its floor return per unit",
           "best": "The highest contribution among the parties, counted once, is worth to each party its peak return per unit",
@@ -213,8 +210,6 @@ def score(question, final):
     """Outcomes: the share of overlap between the stated set and the true set (both in, over either in); 1 only for
     the exact set. Second question: fraction of its four parts exactly right; the fine, the bond and the loss are
     all measured from the cooperative outcome and count only when that outcome is right."""
-    if "inst" in question:
-        return covertext.score(question, final)
     o, a = obj(final), question["answer"]
     if "outcomes" not in a:
         return fraction(same(get(o, k), v) for k, v in a.items()) if same(get(o, "cooperative"), a["cooperative"]) else 0.0
