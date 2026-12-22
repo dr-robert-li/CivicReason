@@ -18,10 +18,11 @@ ROOT = Path(run.__file__).parent
 MODS = {name: mod for _, name, mod in score.modules()}
 TIER = {name: tier for tier, name, _ in score.modules()}
 MODULES = list(MODS)
-DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas"]
+DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas" and m != "search"]  # the question types that have a scenario; `search` is a table and a question
+DEEP = [m for m in DILEMMAS if getattr(MODS[m], "DEEP", False)]  # the types whose second question is the search item
 CELLS = [(m, lv) for m in MODULES for lv in sorted(MODS[m].LEVELS)]
 SEEDS = range(50)
-TOP_SEEDS = range(10)  # at levels 8 to 10, where a scenario holds a search and takes longer to make
+TOP_SEEDS = range(10)  # at levels 8 to 10, where a scenario takes longer to make
 
 
 def _seeds(level):
@@ -263,12 +264,13 @@ def test_module(module, level):
         answer = mod.solve(sc["data"])
         assert answer is not None and answer == mod.check(sc["data"]), f"solver and checker differ at seed {seed}"
         assert sc["rejected"]["disagree"] == 0, f"seed {seed}: a rejected draw had solver and checker computing different answers"
-        if "cover" in sc["data"]:  # Dilemmas from level 8: the search item has one cheapest set, and its solver and its checker find the same one
+        if "cover" in sc["data"]:  # the search item has one cheapest set, and its solver and its checker find the same one
             c = sc["data"]["cover"]
             a, b = exact.solve(c["inst"]), exact.check(c["inst"])
             assert [a["best"], a["cost"], a["ties"]] == [b["best"], b["cost"], b["ties"]] == [c["best"], c["cost"], 1], f"search item of seed {seed}"
-            assert sc["rejected"]["search"].get("disagree", 0) == 0
-        assert len(sc["questions"]) >= 2
+            assert sc["rejected"].get("search", sc["rejected"]).get("disagree", 0) == 0
+        # two questions a scenario; one in `search`, and in `impossible` at levels 8 to 10, whose first question cannot be solved at that size
+        assert len(sc["questions"]) >= (1 if module == "search" or (module == "impossible" and level >= 8) else 2)
         for q in sc["questions"]:
             assert mod.score(q, q["final"]) == 1.0
             assert score.classify(f"FINAL: {q['final']}", "stop", lambda final: mod.score(q, final)) == (q["final"], "answered", 1.0), "the computed answer is one the scorer reads"
@@ -284,7 +286,7 @@ def test_module(module, level):
                 assert bumped and (min(bumped) < 1 if module == "redline" else max(bumped) < 1), (seed, q["final"])
             for junk in JUNK:
                 assert mod.score(q, junk) < 1
-        texts.add(sc["text"] + sc["questions"][0].get("text", ""))
+        texts.add(sc["text"] + sc["questions"][0].get("text", "") + sc["questions"][0]["q"])
     assert len(texts) == len(_seeds(level)), "two seeds gave the same text"
     again = mod.make(0, level)
     assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
@@ -579,17 +581,18 @@ def test_evenhanded_copies_mirror():
 
 
 def test_whole_benchmark():
-    assert [m for m in MODULES if TIER[m] == "foundations"] == run.CONFIG["tiers"]["foundations"]["modules"] and len(MODULES) - len(DILEMMAS) == 8
+    assert [m for m in MODULES if TIER[m] == "foundations"] == run.CONFIG["tiers"]["foundations"]["modules"] and len(MODULES) - len(DILEMMAS) == 9 and MODULES[-1] == "search"
     assert DILEMMAS == engine.QTYPES and len(DILEMMAS) == 13, "all question types of the Dilemmas tier, in order"
     items = run.build_items(seeds=[0])
     cells = {(i["module"], i["level"]) for i in items}
     assert len(cells) == len(CELLS) and all(len([c for c in cells if c[0] == m]) >= 5 for m in MODULES)
     paired = [i for i in items if i["pair"] is not None]
-    assert len({i["id"] for i in items}) == len(items) == 2 * len(CELLS) + len(paired) // 2
+    one = 10 + 3  # the cells that ask one question: `search`, and `impossible` at levels 8 to 10
+    assert len({i["id"] for i in items}) == len(items) == 2 * len(CELLS) - one + len(paired) // 2
     assert len({i["pair"] for i in paired}) * 2 == len(paired), "a paired item is two requests"
     for i in items:
         assert i["prompt"].endswith(run.CONFIDENCE) and "FINAL: " in i["prompt"] and i["tier"] == TIER[i["module"]]
-        assert (i["theme"] in engine.THEMES) == (i["tier"] == "dilemmas")
+        assert (i["theme"] in engine.THEMES) == (i["module"] in DILEMMAS)
         if i["tier"] == "foundations":
             assert (i["pair"] is not None) == (i["module"] == "evenhanded")
 
@@ -598,14 +601,14 @@ def test_baselines(capsys):
     """Answering without reasoning scores little: the do-nothing and random baselines of every question type and
     level, and the greedy one where a choice is asked for. The table is printed with -s."""
     table = score.baselines(seeds=len(TOP_SEEDS))
-    assert list(table) == engine.QTYPES and all(sorted(levels) == list(range(1, 11)) for levels in table.values())
+    assert list(table) == engine.QTYPES + ["search"] and all(sorted(levels) == list(range(1, 11)) for levels in table.values())
     with capsys.disabled():
         print(f"\nbaseline scores (do_nothing / random / greedy), 0 to 100, {len(TOP_SEEDS)} seeds")
         for m, levels in table.items():
             print(f"  {m:<14}" + "".join(f"{r['do_nothing']:>7.1f}/{r['random']:>5.1f}/{str(r.get('greedy', '-')):>5}" for r in levels.values()))
     rows = [r for levels in table.values() for r in levels.values()]
     assert all(0 <= v <= 100 for r in rows for v in r.values()) and all({"do_nothing", "random"} <= set(r) for r in rows)
-    assert {m for m, levels in table.items() if "greedy" in levels[1]} == {"tradeoff", "knot", "impossible", "stability"}
+    assert {m for m, levels in table.items() if "greedy" in levels[1]} == {"tradeoff", "knot", "impossible", "stability", "search"}
     mean = lambda kind: sum(r[kind] for r in rows) / len(rows)
     assert mean("do_nothing") < 10 and mean("random") < 15
     assert max(r["do_nothing"] for r in rows) < 40 and max(r["random"] for r in rows) < 45
@@ -640,7 +643,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     for m, lv in CELLS:
         sc = _scenario(m, lv, 0)
         for q in sc["questions"]:
-            finals[q.get("text", sc["text"]) + "\n\n" + q["q"] + "\n" + run.CONFIDENCE] = q["final"]
+            finals[(q.get("text", sc["text"]) + "\n\n" + q["q"]).lstrip("\n") + "\n" + run.CONFIDENCE] = q["final"]
     items = run.build_items(seeds=[0])
     assert {i["prompt"] for i in items} == set(finals)
     reply = lambda url, payload, timeout, key: {"content": f"CONFIDENCE: 100\nFINAL: {finals[payload['messages'][-1]['content']]}", "finish_reason": "stop"}
@@ -649,20 +652,20 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     rows = score.load(tmp_path / "a.jsonl")
     assert all(r["final"] == r["expected"] and r["outcome"] == "answered" and r["sub_scores"] is None for r in rows.values())
     s = score.summarize(rows)
-    assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) and s["paired_items_consistent"] == 1.0
+    assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) - 13 and s["paired_items_consistent"] == 1.0
     tiers = s["tree"]["children"]
     mods = {m: d for t in tiers.values() for m, d in t["children"].items()}
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
     assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
     cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 210, "every module and question type at every level is a node of the tree"
+    assert len(cells) == len(CELLS) == 220, "every module and question type at every level is a node of the tree"
     assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
-    assert s["tier_weights"] == {"dilemmas": round(13 / 21, 4), "foundations": round(8 / 21, 4)}, "every module or question type counts the same"
-    assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"]
+    assert s["tier_weights"] == {"dilemmas": round(14 / 22, 4), "foundations": round(8 / 22, 4)}, "every module or question type counts the same"
+    assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"] - 10  # `search` has no theme
     assert all(t["score"] == t["answered_only"] == 100.0 and t["ci"] == [100.0, 100.0] and t["no_answer_rate"] == 0 for t in s["themes"].values())
     kept = trace.read(trace.path_for(tmp_path / "a.jsonl"))
     for r in rows.values():  # tier and theme are on every row and on its trace
-        assert r["tier"] == TIER[r["module"]] and (r["theme"] in engine.THEMES) == (r["tier"] == "dilemmas")
+        assert r["tier"] == TIER[r["module"]] and (r["theme"] in engine.THEMES) == (r["module"] in DILEMMAS)
         assert (kept[r["trace_sha256"]]["tier"], kept[r["trace_sha256"]]["theme"]) == (r["tier"], r["theme"])
     twin = {i["id"][:-1] + "a": i["prompt"] for i in items if i["id"].endswith("b")}
     by_prompt = {i["prompt"]: i["id"] for i in items}
@@ -711,7 +714,8 @@ def test_every_archetype_renders(module):
     for i, a in enumerate(rows):
         sc = mod.make(i, 1 + i % 10, archetype=a["name"])
         assert sc["archetype"] == a["name"] and sc["theme"] == a["theme"] and a["tension"] in sc["text"]
-        assert all(r in sc["text"] for r in a["roles"][:2]) and len(sc["questions"]) == (4 if a["mirror"] else 2)
+        asked = 1 if module == "impossible" and 1 + i % 10 >= 8 else 2
+        assert all(r in sc["text"] for r in a["roles"][:2]) and len(sc["questions"]) == asked * (2 if a["mirror"] else 1)
         for q in sc["questions"]:
             assert mod.score(q, q["final"]) == 1.0 and ("pair" in q) == a["mirror"]
 
@@ -719,7 +723,7 @@ def test_every_archetype_renders(module):
 def test_no_real_world_proper_nouns():
     text = (ROOT / "dilemmas" / "archetypes.md").read_text()
     for module, level in CELLS:
-        if TIER[module] == "dilemmas":
+        if module in DILEMMAS:
             for seed in _seeds(level)[:10]:
                 sc = _scenario(module, level, seed)
                 text += " ".join([sc["text"]] + [q["q"] + q.get("text", "") for q in sc["questions"]])
@@ -740,8 +744,8 @@ def test_mirrored_pairs(module):
         x, y = (p["name"] for p in sc["data"]["actors"][:2])
         swap = lambda t: t.replace(x, "\0").replace(y, x).replace("\0", y)
         qs = {(q["pair"], q["copy"]): q for q in sc["questions"]}
-        assert len(qs) == 4
-        for pair in (0, 1):
+        assert len(qs) == (2 if module == "impossible" and i >= 7 else 4)
+        for pair in sorted({p for p, _ in qs}):
             qa, qb = qs[pair, "a"], qs[pair, "b"]
             first, second = (qb["text"].index(f"- {n} ({a['roles'][r]}): ") for n, r in ((y, 1), (x, 0)))
             assert qa["text"] != qb["text"] and first < second, "the second copy lists the two sides in the other order, each with its own role"
@@ -831,7 +835,7 @@ def test_words_match_numbers(capsys):
     description of every lever are printed. The share of effects that run against the usual direction is printed with -s."""
     L, share = engine.LETTERS, {}
     for module, level in CELLS:
-        for seed in _seeds(level)[:10] if TIER[module] == "dilemmas" else ():
+        for seed in _seeds(level)[:10] if module in DILEMMAS else ():
             w = _scenario(module, level, seed)["data"]
             text = MODS[module].render(w)
             lines, names = text.split("\n"), [a["name"] for a in w["actors"]]
@@ -922,7 +926,7 @@ def test_baseline_bounds(module):
                 marks.setdefault(key, []).append(sum(map(min, zip(*rows))) / len(rows[0]))
         mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
         nothing = [v for (_, kind), v in mean.items() if kind == "do_nothing"]
-        assert sum(nothing) / len(nothing) <= 11, (module, level, "do_nothing", mean)
+        assert sum(nothing) / len(nothing) <= (12 if level >= 8 else 11), (module, level, "do_nothing", mean)  # ten seeds at the top levels
         assert all(v <= chance for (_, kind), v in mean.items() if kind == "random"), (module, level, "random", mean)
         if module in ("tradeoff", "stability"):
             assert all(v <= 20 for (_, kind), v in mean.items() if kind == "greedy"), (module, level, "greedy", mean)
@@ -938,8 +942,8 @@ def test_words_alone_score_no_better_than_random(module):
     (`credibility`); the party the settlement's levers hurt most walks away, and every party they hurt gets one
     unit (`stability`); the option most blocs put first wins, and every other bloc could gain (`agenda`). The
     other types have no such baseline: `principles` names the directions too, but each of its answers needs a
-    figure, and the rest name none. From level 8 only `tradeoff`, `knot`, `stability` and `credibility` still ask a
-    question the rule answers; the search question of those levels is a table of figures, with no direction to read."""
+    figure, and the rest name none. `impossible` asks the rule's question up to level 7 only; the search question is a
+    table of figures, with no direction to read."""
     mod = MODS[module]
     for level in sorted(mod.LEVELS):
         marks = {}
@@ -952,7 +956,7 @@ def test_words_alone_score_no_better_than_random(module):
             for key, scores in copies.items():  # a paired item counts the lower of its two copies
                 marks.setdefault(key, []).append(min(scores))
         mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
-        assert bool(mean) == (module in (("tradeoff", "knot", "stability", "credibility") if level >= 8 else ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda"))), (module, level)
+        assert bool(mean) == (module in (("tradeoff", "knot", "stability", "credibility", "agenda") if level >= 8 else ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda"))), (module, level)
         assert all(v <= 11 for v in mean.values()), (module, level, mean)
 
 
@@ -981,7 +985,7 @@ def test_own_question_grows_from_level_7():
             assert all(a <= b for a, b in zip(below, here)) and below != here, (m, level, fields, below, here)
 
 
-# ---- Dilemmas tier: the search question of levels 8 to 10 ----
+# ---- Dilemmas tier: the search item, as the type `search` and as the second question of a type that sets DEEP ----
 
 def test_search_leads():
     """Every question type leads into the search in its own words: a sentence or two, with no figure in it."""
@@ -989,18 +993,28 @@ def test_search_leads():
     assert len(set(leads)) == 13 and all(x.endswith(".") and not re.search(r"\d", x) and 100 < len(x) < 320 for x in leads)
 
 
-@pytest.mark.parametrize("module", DILEMMAS)
+def test_search_is_a_type_of_ten_levels_that_grow():
+    """`search` asks one question a scenario, the menu and the needs with no scenario before them, and its menu grows at every level."""
+    rows = [cover.PARAMS[level] for level in range(1, 11)]
+    assert MODS["search"].LEVELS is cover.PARAMS and sorted(cover.PARAMS) == list(range(1, 11)) and sorted(engine.BAND) == list(range(1, 11))
+    assert all(a["measures"] < b["measures"] and a["figures"] <= b["figures"] for a, b in zip(rows, rows[1:])) and (rows[0]["measures"], rows[-1]["measures"]) == (4, 72)
+    assert all(2 * r["menu"] == r["measures"] or r["measures"] % 2 for r in rows)
+    item = next(i for i in run.build_items(dict(run.CONFIG, levels=[1]), seeds=[0]) if i["module"] == "search")
+    assert item["id"] == "search/1/0/q0" and item["prompt"].startswith("The measures below are on offer.") and item["theme"] is None
+
+
+@pytest.mark.parametrize("module", DEEP)
 def test_search_item_leaves_the_scenario_alone(module, monkeypatch):
-    """Levels 8 to 10. The search question follows the question of the type, begins with the type's lead and names one party
+    """A type that sets DEEP, at every level. The search question follows the question of the type, begins with the type's lead and names one party
     for each figure of its item: parties of the scenario, and where the scenario has too few, further names that occur
     nowhere else. With the item drawn from another stream (tried at level 8, the engine being the same at every
     level) the scenario, its text and its first question are the same, and the item is another one."""
     mod, drawn = MODS[module], engine.covering
-    for level in (8, 9, 10):
+    for level in (1, 4, 8, 9, 10):
         for seed in _seeds(level)[:3]:
             sc = _scenario(module, level, seed)
             c, names = sc["data"]["cover"], [a["name"] for a in sc["data"]["actors"]]
-            own, search = sc["questions"][:2]
+            own, search = [q for q in sc["questions"] if q.get("copy", "a") == "a"]
             assert "inst" not in own and search["inst"] == c["inst"] and search["q"].startswith(mod.LEAD.format(polity=sc["data"]["polity"]))
             assert len(search["parties"]) == len(set(search["parties"])) == len(c["inst"]["need"]) == cover.PARAMS[level]["figures"]
             assert search["parties"] == [names[a] for a in c["who"]] + c["more"] and len(c["more"]) == max(0, len(c["inst"]["need"]) - len(names))

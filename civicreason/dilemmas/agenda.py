@@ -269,7 +269,7 @@ def questions(w, ans):
         a1["possible"] = [L[o] for o in ans["possible"]]
     a2 = {"winner": [L[ans["winner"]], ans["count"]], "gainers": [names[b] for b in ans["gainers"]]}
     return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]},
-            {"q": q2, "answer": dict(a2, letters=letters, ranks=w["ranks"]), "final": json.dumps(a2), "names": names}][:1 if "cover" in w else 2]
+            {"q": q2, "answer": dict(a2, letters=letters, ranks=w["ranks"]), "final": json.dumps(a2), "names": names}]
 
 
 def score(question, final):

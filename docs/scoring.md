@@ -22,7 +22,7 @@ official effort, and one model at two efforts is two entries. The line also name
 does not support for the model, which means it was not applied.
 
 How much each tier counts in the headline is not decided yet. By default every module and question type counts
-the same, which gives Foundations 8/21 and Dilemmas 13/21. `--tier-weights dilemmas=0.7,foundations=0.3` sets
+the same, which gives Foundations 8/22 and Dilemmas 14/22. `--tier-weights dilemmas=0.7,foundations=0.3` sets
 other weights, and the output always shows the headline under several weights.
 
 To see what is behind a score:
@@ -42,10 +42,9 @@ python -m civicreason.score --baselines
 
 This prints what answering without reasoning scores on every Dilemmas question type and level: doing nothing,
 answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
-model's Dilemmas scores against these. Over 10 seeds per cell they average about 1 out of 100 each (1.0, 1.2
-and 1.1). The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
-on every question (about 20 on the package of `tradeoff` levels 1 and 2, which have 16 and 27 packages), and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
-are generated so that it stops short of a full answer. On the search question doing nothing and the
+model's Dilemmas scores against these. The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
+on every question (about 20 on the package of `tradeoff` levels 1 to 3, which have 16 to 27 packages), and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
+are generated so that it stops short of a full answer. On the search item, in `search` and as the second question of `tradeoff`, doing nothing and the
 step-by-step baseline score 0 in every scenario.
 
 ## Read the output
@@ -68,9 +67,15 @@ step-by-step baseline score 0 in every scenario.
   moderation error), it is kept as a label on the row and never changes a score.
 - No-answer rate and answered-only score: how many items had no answer, and the score over the answered items
   alone. A large gap between the headline and the answered-only score means missing answers, not wrong ones.
-- Table by level, `dilemmas/8/own` and `dilemmas/8/search` (and the same under levels 9 and 10): from level 8 a
-  Dilemmas scenario asks its type's own question and the search question. The level's score is the mean over
-  both; these two rows show each alone. They appear for result files of version 0.3 or later.
+- Table by level, `dilemmas/8/own` and `dilemmas/8/search` (and the same under levels 9 and 10): only for result
+  files of version 0.3, under which a Dilemmas scenario from level 8 asked one question of its type and the
+  search item. The level's score is the mean over both; these two rows show each alone. Under this version the
+  search item is the question type `search`, with its own rows in the score tree, and no file is split.
+- Calibration check: `python -m civicreason.curve low=a.jsonl mid=b.jsonl high=c.jsonl` compares the score of
+  each question type at each level with the target band of an anchor (a tier of model; the bands are in
+  `config.json` under `calibration`). A cell is `in` its band, `near` when only its 95% interval reaches the
+  band, or `off`. `--question 0` or `1` keeps one question of each scenario. The bands are targets for setting
+  the level tables; the check is no part of a score.
 - Table by level, `completed`: the score over the replies that were neither truncated nor timed out. It stands
   beside the score and does not replace it: a model that runs out of tokens has not answered.
 - Table by level, `tok p50`, `p90`, `max`: the output tokens of one reply, reasoning and answer together, as

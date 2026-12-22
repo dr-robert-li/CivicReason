@@ -208,7 +208,7 @@ def questions(w, ans):
           "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{i}": {form}' for i in range(1, len(w["devices"]) + 1)) + "}")
     a1 = engine.lettered(ans["free"])
     a2 = {str(i): engine.lettered(p) for i, p in enumerate(ans["devices"], 1)}
-    return [{"q": q1, "answer": {"free": a1, "world": w}, "final": json.dumps(a1)}, {"q": q2, "answer": {"devices": a2, "world": w}, "final": json.dumps(a2)}]["cover" in w:]
+    return [{"q": q1, "answer": {"free": a1, "world": w}, "final": json.dumps(a1)}, {"q": q2, "answer": {"devices": a2, "world": w}, "final": json.dumps(a2)}]
 
 
 def score(question, final):

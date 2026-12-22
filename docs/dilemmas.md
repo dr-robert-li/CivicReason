@@ -2,7 +2,7 @@
 
 Part of the [CivicReason](../README.md) documentation. The full rules are in [SPEC.md](../civicreason/SPEC.md).
 
-The thirteen question types:
+Thirteen question types are set in a scenario, and a fourteenth, `search`, is a table and a question:
 
 | Question type | What is asked |
 |---|---|
@@ -19,6 +19,7 @@ The thirteen question types:
 | incentives | what each payment scheme yields when those paid choose what suits them, and which schemes are gamed |
 | timing | whether to act now, wait for news or pay to keep the choice open |
 | delay | who gives way in a standoff where every round of holding out costs everyone |
+| search | the one cheapest set of priced measures that gives every party what it needs |
 
 The stories come from a table of 104 archetypes over 15 themes
 ([civicreason/dilemmas/archetypes.md](../civicreason/dilemmas/archetypes.md)): political economy, generations,
@@ -41,18 +42,20 @@ level 5 a scenario has up to 14 parties, 7 levers, 14 listed groups, 18 states o
 level 7 up to 24 parties, 8 levers, 48 listed groups, 162 states or 360 rounds. A level 5 prompt runs to about
 1,300 to 3,000 tokens and a level 10 prompt to about 3,000 to 8,300.
 
-From level 8 a scenario asks two questions, and they count equally:
+Every question type asks the same questions at all ten levels. A type set in a scenario asks two, and they
+count equally; from level 8 the scenario grows again at each level (more parties, plans, rounds, states, joint
+effects or listed groups, by question type). The one exception is `impossible`, which asks only its count at
+levels 8 to 10.
 
-- The question of its type, on a scenario that grows at each of levels 8, 9 and 10 (more parties, plans, rounds,
-  states, joint effects or listed groups, by question type).
-- A search, the same in all thirteen question types: a table of 42, 54 or 72 priced measures, each adding stated
-  amounts to two parties, and what each of 7, 9 or 12 parties needs. The model has to name the one cheapest set of
-  measures that meets every need. Only exactly that set scores; a set that works but costs more scores 0. The
-  search uses none of the scenario's figures, so its score says how well a model searches a stated table, not
-  how well it handles a question type.
+`search` has no scenario. It is a table of priced measures, each adding stated amounts to two parties, and what
+each party needs: 4 measures for 2 parties at level 1, 13 for 3 at level 5, and 42, 54 and 72 measures for 7, 9
+and 12 parties at levels 8, 9 and 10. The model has to name the one cheapest set of measures that meets every
+need. Only exactly that set scores; a set that works but costs more scores 0. Its score says how well a model
+searches a stated table, and at the top levels it is where the tier has room above today's strongest models.
 
-A scenario does not have to get both right, and the table by level shows the two apart. The sizes of the search
-are starting values: calibration is still setting them.
+`tradeoff` asks the same item as its second question, in its own words and with the scenario's parties; the
+question says that nothing in the scenario bears on it. The sizes of the search are still being set by
+calibration, against target scores for weak, middling and strong reference models at every level.
 
 Three things to know when reading Dilemmas results:
 

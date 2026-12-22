@@ -7,6 +7,48 @@ Figures marked "pilot" come from calibration runs made under a draft: one scenar
 question alone, on a few reference models. They are the reasons for a change and are not results of the
 benchmark.
 
+## 0.4 (draft), 2026-12-22
+
+Composition
+
+- A question type asks the same questions at every level. Under 0.3 a Dilemmas scenario asked its two own
+  questions at levels 1 to 7 and, at levels 8 to 10, one of them and the search. Now every type set in a scenario
+  asks both of its own questions at all ten levels. `impossible` is the exception: at levels 8 to 10 it asks its
+  counting question alone, because its first question cannot be solved exactly at that size.
+  Why: a kind of question that begins at one level puts a step into the scores there that is not difficulty.
+  Pilot: the strongest reference model at high effort answered 23 of 23 second own questions of `tradeoff`, `knot`
+  and `stability` at levels 8 to 10, and 6 of 6 on `tradeoff` scenarios with 7,000 to 33,000 passing packages,
+  so the own questions of those levels do not limit such a model.
+- `search` is a question type of its own, the fourteenth of the Dilemmas tier: one question a scenario, the menu
+  and the needs with no scenario before them, at ten levels of 4, 5, 7, 10, 13, 16, 30, 42, 54 and 72 measures.
+  Levels 8 to 10 are the rows the search question had. The tier's default weight is 14 of 22 modules, where it
+  was 13 of 21.
+- A type may ask the search item as its second question at every level, in its own words and with its own
+  parties (`DEEP` in its module). `tradeoff` does, and no longer asks for its three best values. The words that
+  lead into the item now say that nothing in the scenario bears on it: without that sentence a mid-tier model
+  counted the scenario's levers towards the needs and scored 29 at level 1, with it 75.
+
+Levels
+
+- `tradeoff` has a new ladder for its package question: 16, 27 and 25 packages at levels 1 to 3, then the rows
+  that were levels 3 to 7 at levels 4 and 6 to 9 with a new row between them at level 5, and the old level 10.
+  Why: a mid-tier model fell from 100 to 30 over the old levels 2 to 4 and frontier models answer every row, so
+  the upper rows told nothing apart and the lower ones were too far apart.
+
+Calibration
+
+- Target curves. `config.json` holds a band of scores for each level and each of three anchors: a low one
+  (2024-era and small open models), a mid one and a high one (the strongest reference model at high effort).
+  `python -m civicreason.curve low=... mid=... high=...` checks result files against them, cell by cell: in the
+  band, near it (only the 95% interval reaches it) or off. The bands of the high anchor at levels 8 to 10 are
+  the targets the search question had (70 to 90, 45 to 65, 20 to 40).
+- Pilot, fresh seeds, 2 to 24 scenarios a cell; the figures are in the known limits of the specification.
+
+Running
+
+- The runner generates only the tiers, modules and levels a run names. It used to generate the whole benchmark
+  and then drop the rest, which took minutes before the first request of a narrow run.
+
 ## 0.3 (draft), 2026-12-14
 
 Scenarios per module and level

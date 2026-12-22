@@ -206,7 +206,7 @@ def questions(w, ans):
           f'End with a last line in exactly this form: FINAL: {{"cooperative": {form}, "fine": <integer>, "bond": <integer>, "loss": <integer>}}')
     a1 = {"outcomes": ans["stable"]}
     a2 = {"cooperative": ans["coop"], "fine": ans["fine"], "bond": ans["bond"], "loss": ans["loss"]}
-    return [{"q": q1, "answer": dict(a1, n=len(w["actors"]), top=w["top"]), "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2)}]["cover" in w:]
+    return [{"q": q1, "answer": dict(a1, n=len(w["actors"]), top=w["top"]), "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2)}]
 
 
 def score(question, final):

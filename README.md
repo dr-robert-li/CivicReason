@@ -10,7 +10,7 @@ A benchmark of civic reasoning for language models. Every question is generated 
 answer is computed by a solver and confirmed by a second, independent computation. Nobody wrote the questions or
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
-**Status: pre-release `v0.3.2` (specification draft 0.3).** The benchmark runs from end to end, but its levels
+**Status: pre-release `v0.4.0` (specification draft 0.4).** The benchmark runs from end to end, but its levels
 are still being calibrated, the specification is not frozen and no scores are published as results. The
 [pilot leaderboard](#pilot-leaderboard) below is illustrative. Results from this draft are not comparable with
 later versions. The first release proper is 1.0, the frozen specification.
@@ -19,9 +19,9 @@ later versions. The first release proper is 1.0, the frozen specification.
 
 | | |
 |---|---|
-| Tiers | Foundations (8 modules) and Dilemmas (13 question types) |
+| Tiers | Foundations (8 modules) and Dilemmas (14 question types) |
 | Levels | 10 in every module and question type |
-| Size | 2,520 scored questions in 2,924 requests (six scenarios per module and level; `--per-cell N` runs fewer, with coarser scores) |
+| Size | 2,562 scored questions in 2,961 requests (six scenarios per module and level; `--per-cell N` runs fewer, with coarser scores) |
 | Prompts | up to about 18,400 tokens |
 | Replies | up to the model's own maximum output, thinking and answer together (128,000 tokens sent where none is given) |
 | Protocol | chat completion only: no tools, no retrieval, no judge model |
@@ -30,7 +30,7 @@ later versions. The first release proper is 1.0, the frozen specification.
 ## Quick start
 
 ```
-git clone --branch v0.3.2 https://github.com/dr-robert-li/CivicReason
+git clone --branch v0.4.0 https://github.com/dr-robert-li/CivicReason
 cd CivicReason
 python -m civicreason.run --demo
 python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out results/my-model.jsonl
@@ -108,7 +108,7 @@ Some models were run from a 4-bit file or by a provider that serves 4 bits, not 
 |---|---|
 | [docs/running.md](docs/running.md) | every runner option: keys, hosted models, cost caps, batches, partial runs, traces |
 | [docs/scoring.md](docs/scoring.md) | the scorer, tier weights, baselines, traces of a score, how to read each table |
-| [docs/dilemmas.md](docs/dilemmas.md) | the thirteen question types, the scenarios, and the search question of levels 8 to 10 |
+| [docs/dilemmas.md](docs/dilemmas.md) | the fourteen question types, the scenarios, and the search question |
 | [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard in full: intervals, tiers, levels 1 to 5, how each run was made |
 | [docs/development.md](docs/development.md) | changing the difficulty, and the tests |
 | [civicreason/SPEC.md](civicreason/SPEC.md) | the full rules: what is fixed, what is open until 1.0, known limits |

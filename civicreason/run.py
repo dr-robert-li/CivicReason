@@ -46,11 +46,11 @@ CONFIDENCE = ("Just before that last line, write one line of the form CONFIDENCE
 
 
 def build_items(cfg=CONFIG, seeds=None):
-    """Every request of the benchmark, generated from the seeds. Scenario text first, question last.
+    """Every request of the benchmark, generated from the seeds (of the levels in cfg["levels"] alone, where it names any). Scenario text first, question last.
     A module that defines parts(question, final) gets its sub-scores recorded with every answer."""
     out = []
     for tier, name, mod in score.modules(cfg):
-        for level in sorted(mod.LEVELS):
+        for level in sorted(lv for lv in mod.LEVELS if not cfg.get("levels") or lv in cfg["levels"]):
             for seed in seeds or cfg["tiers"][tier]["seeds"]:
                 sc = mod.make(seed, level)
                 for i, q in enumerate(sc["questions"]):
@@ -58,7 +58,7 @@ def build_items(cfg=CONFIG, seeds=None):
                     out.append({
                         "id": f"{base}/q{q.get('pair', i)}{q.get('copy', '')}", "pair": f"{base}/q{q['pair']}" if "pair" in q else None,
                         "tier": tier, "theme": sc.get("theme"), "module": name, "level": level, "seed": seed, "scenario": base,
-                        "prompt": q.get("text", sc["text"]) + "\n\n" + q["q"] + "\n" + CONFIDENCE,
+                        "prompt": (q.get("text", sc["text"]) + "\n\n" + q["q"]).lstrip("\n") + "\n" + CONFIDENCE,
                         "expected": q["final"], "score": lambda final, mod=mod, q=q: mod.score(q, final),
                         "parts": (lambda final, mod=mod, q=q: mod.parts(q, final)) if hasattr(mod, "parts") else None,
                         "canon": (lambda final, mod=mod, q=q: mod.canon(q, final)) if hasattr(mod, "canon") else None,
@@ -566,7 +566,11 @@ def main(argv=None):
         ap.error("--concurrency is 1 or more, and is for the direct path: with --batch use --batch-parallel")
     seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else None
     names = lambda text: text.split(",") if text else None
-    its = subset(build_items(CONFIG, seeds), names(args.tiers), names(args.modules), [int(lv) for lv in names(args.levels) or []], args.per_cell)
+    # only what the run asks for is generated: a scenario of the top levels takes seconds to draw
+    wanted = {**CONFIG, "levels": [int(lv) for lv in names(args.levels) or []],
+              "tiers": {t: {**v, "modules": [m for m in v["modules"] if not names(args.modules) or m in names(args.modules)]}
+                        for t, v in CONFIG["tiers"].items() if not names(args.tiers) or t in names(args.tiers)}}
+    its = subset(build_items(wanted, seeds), names(args.tiers), names(args.modules), [int(lv) for lv in names(args.levels) or []], args.per_cell)
     if not its:
         ap.error("--tiers, --modules, --levels and --per-cell leave no items to run")
     extra = options(args.provider_only.split(",") if args.provider_only else None, args.no_fallbacks, args.deny_data_collection,

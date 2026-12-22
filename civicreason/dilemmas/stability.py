@@ -246,7 +246,7 @@ def questions(w, ans):
     a1 = {"holds": ans["holds"], "walks": _names(w, members), "by": by}
     a2 = {"topups": {names[a]: e for a, e in enumerate(_cheapest(w)) if e}}
     return [{"q": q1, "answer": dict(ans, world=w, ask="holds"), "final": json.dumps(a1), "open": len(ans["shown"]) > 1, "names": names},
-            {"q": q2, "answer": dict(ans, world=w, ask="topups", step=_bill(w, _greedy(w))), "final": json.dumps(a2), "open": True, "names": names}][:1 if "cover" in w else 2]
+            {"q": q2, "answer": dict(ans, world=w, ask="topups", step=_bill(w, _greedy(w))), "final": json.dumps(a2), "open": True, "names": names}]
 
 
 def _topups(w, o):

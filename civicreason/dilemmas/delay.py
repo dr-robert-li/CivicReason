@@ -149,7 +149,7 @@ def questions(w, ans):
         change = f"breakdown leaves {names[c['side']]} with {c['to']} instead of {w['default'][c['side']]}"
     q2 = (f"Question. Suppose that {change}, and everything else is as stated. Who concedes then, in which round, and what does each side end with?\n"
           f"End with a last line in exactly this form: {form}")
-    return [{"q": q, "answer": a, "final": json.dumps(a), "names": names + ["nobody"]} for q, a in ((q1, _final(w, ans[0])), (q2, _final(w, ans[1])))][:1 if "cover" in w else 2]
+    return [{"q": q, "answer": a, "final": json.dumps(a), "names": names + ["nobody"]} for q, a in ((q1, _final(w, ans[0])), (q2, _final(w, ans[1])))]
 
 
 def score(question, final):

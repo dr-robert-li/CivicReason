@@ -279,7 +279,7 @@ def questions(w, ans):
           "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{x}": <integer>' for x in letters) + ', "best": "<policy letter>"}')
     a1 = {_q(i): v for i, v in enumerate(ans["end"][w["ask"]])}
     a2 = dict({x: e[w["target"]] for x, e in zip(letters, ans["end"])}, best=letters[ans["best"]])
-    return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": list(letters)}]["cover" in w:]
+    return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": list(letters)}]
 
 
 def score(question, final):

@@ -12,8 +12,8 @@ Status: not started. Calibration, which comes before it, is under way.
 
 What the freeze has to settle, which is the list the specification keeps open:
 
-- The levels: the level tables of every module and question type, the sizes and bands of the search question
-  of Dilemmas levels 8 to 10, and numbers for the aim of shape (scores fall from level to level; level 10
+- The levels: the level tables of every module and question type, the sizes and bands of the search item
+  at its ten levels, and numbers for the aim of shape (scores fall from level to level; level 10
   leaves room above the strongest reference model). No level is calibrated yet, and no model has run on the
   whole benchmark as it now stands.
 - The weight of each tier in the headline.

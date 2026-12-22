@@ -51,7 +51,7 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   knot,tradeoff`, `--levels 4,5` and `--per-cell 1` (at most that many scenarios per module and level, taking the
   seeds in order) each narrow the run, and they combine. Item ids are the same as in a full run and a scenario is
   kept or left out whole, so a partial result is scored as it is and compared with a full one on the items they
-  share. A headline from part of the benchmark is not comparable with a full headline.
+  share. Only the tiers, modules and levels named are generated, so a narrow run starts quickly. A headline from part of the benchmark is not comparable with a full headline.
 - Scenarios per module and level. The config lists six seeds, so a full run has six scenarios in every module
   and level. `--per-cell N` runs the first N of them, and `--seeds` names other seeds or more of them. The cost
   of a run is in proportion to the number. Fewer scenarios give coarser and more volatile scores: a level's
@@ -160,4 +160,4 @@ python -m civicreason.run --samples civicreason/samples   # write readable sampl
 
 `-h` on `civicreason.run`, `civicreason.score` or `civicreason.trace` lists every option of the command, with
 usage examples. `-v` (or `--version`) prints the version of the package and the specification draft it runs, for
-example `civicreason 0.3.2 (specification draft 0.3)`.
+example `civicreason 0.4.0 (specification draft 0.4)`.

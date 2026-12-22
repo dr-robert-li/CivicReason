@@ -171,7 +171,7 @@ def questions(w, ans):
           f"End with a last line in exactly this form: FINAL: {form}")
     q2 = (f"Question. Plan {w['drop'] + 1} is withdrawn; the other plans keep their numbers. For each principle, which of the remaining plans does it "
           f"select, and with what figure?\nEnd with a last line in exactly this form: FINAL: {form}")
-    return [{"q": q, "answer": a, "final": json.dumps(a)} for q, a in ((q1, ans[0]), (q2, ans[1]))][:1 if "cover" in w else 2]
+    return [{"q": q, "answer": a, "final": json.dumps(a)} for q, a in ((q1, ans[0]), (q2, ans[1]))]
 
 
 def score(question, final):

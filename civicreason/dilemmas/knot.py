@@ -240,7 +240,7 @@ def questions(w, ans):
           'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}')
     values = [ans["min"], ans["ends"]]
     return [{"q": q1, "answer": {"world": w, "states": ans["states"]}, "final": json.dumps(_answer(ans["route"], _settle(w, ans["route"]))), "open": True},
-            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}][:1 if "cover" in w else 2]
+            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}]
 
 
 def score(question, final):

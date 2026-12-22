@@ -35,7 +35,7 @@ CENSORED = 0.10  # a row of the table by level is marked censored when more than
 BUDGETS = (16000, 32000, 64000, 128000)  # output-token budgets the score is also reported within
 SENSITIVITY = (0.0, 0.3, 0.5, 0.7, 1.0)  # tier weights tried in the sensitivity table
 FIELDS = ("tier", "module", "level")  # what splits the tree below the headline, tier and module
-TWO_FROM, TWO_SINCE = 8, (0, 3)  # a Dilemmas scenario from this level up asks two questions, the type's own (q0) and the search (q1), since this version
+TWO_FROM, TWO_SINCE, TWO_UNTIL = 8, (0, 3), (0, 4)  # under version 0.3 a Dilemmas scenario from this level up asked the type's own question (q0) and the search (q1)
 _FINAL = re.compile(r"^[\s*`>#]*FINAL:(.*)$", re.M)
 _CONFIDENCE = re.compile(r"^[\s*`>#]*CONFIDENCE:[\s*`]*(\d+(?:\.\d+)?)\s*%?[\s*`.]*$", re.M)
 
@@ -158,7 +158,7 @@ def part(r):
     """Which of the two questions of a top-level Dilemmas scenario a result row is: "own", "search", or None elsewhere
     (a file written before version 0.3 asked other questions there, in another order)."""
     version = tuple(int(x) for x in re.findall(r"\d+", r.get("spec_version") or "0"))
-    if (r.get("tier") or "foundations") != "dilemmas" or r["level"] < TWO_FROM or version < TWO_SINCE:
+    if (r.get("tier") or "foundations") != "dilemmas" or r["level"] < TWO_FROM or not TWO_SINCE <= version < TWO_UNTIL:
         return None
     return "search" if r["id"].rsplit("/", 1)[-1].startswith("q1") else "own"
 

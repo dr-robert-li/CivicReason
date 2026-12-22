@@ -213,7 +213,7 @@ def questions(w, ans):
           'End with a last line in exactly this form: FINAL: {"weighted": ["<option>", <integer>], "lowest": ["<option>", <integer>]}')
     a1 = dict(zip(names, ans["sums"]))
     a2 = {"weighted": [names[ans["best"]], ans["sums"][ans["best"]]], "lowest": [names[ans["safe"]], ans["floor"]]}
-    return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": names}]["cover" in w:]
+    return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": names}]
 
 
 def score(question, final):

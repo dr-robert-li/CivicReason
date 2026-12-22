@@ -198,7 +198,7 @@ def questions(w, ans):
     q2 = (f"Question. It becomes known that the reaction \"{_react(w, *w['drop'])}\" will not happen. States with that reaction are struck out; the "
           "weights of the remaining states stand as they are. For each test, which plan does it select now, and with what figure?\n"
           f"End with a last line in exactly this form: FINAL: {form}")
-    return [{"q": q, "answer": a, "final": json.dumps(a)} for q, a in ((q1, ans[0]), (q2, ans[1]))][:1 if "cover" in w else 2]
+    return [{"q": q, "answer": a, "final": json.dumps(a)} for q, a in ((q1, ans[0]), (q2, ans[1]))]
 
 
 def score(question, final):

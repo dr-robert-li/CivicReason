@@ -1,4 +1,4 @@
-"""The search item of Dilemmas levels 8 to 10: the cheapest set of priced measures that brings every figure to its need.
+"""The search item of the Dilemmas tier: the cheapest set of priced measures that brings every figure to its need.
 
 An instance is {"cost": [...], "moves": [[[figure, amount], [figure, amount]], ...], "need": [...]} with 0-based
 indices; a set is a sorted list of measure indices. Rows stay in the order drawn.
@@ -35,7 +35,17 @@ OPTIONS = {"wide_log": {"log_pct": [1, 2, 5]}, "wide_slack": {"slack": [0, 7]}, 
 # size: how many measures the reference subset has, per band. distance: how many measures the best heuristic must be
 # from the optimum. menu: fewest measures left once those in every near-optimal set or in none are set aside.
 # nodes: the solver's and the checker's node budget.
+# Levels 1 to 5 are small menus: within 1 or 2 percent of the cheapest set there is nothing, so their rivals are counted within 5 or 10.
+_LOW = {**_RECIPE, "near_pct": 10, "gap_pct": 10, "log_pct": [10]}
+_MID = {**_RECIPE, "near_pct": 5, "gap_pct": 5, "log_pct": [5]}
 PARAMS = {
+    1: {**_LOW, "measures": 4, "figures": 2, "size": {"lead": [2, 2]}, "distance": 1, "menu": 2, "reach": 2, "near_floor": 1, "nodes": 100_000},
+    2: {**_LOW, "measures": 5, "figures": 2, "size": {"lead": [2, 3]}, "distance": 1, "menu": 3, "reach": 3, "near_floor": 1, "nodes": 100_000},
+    3: {**_LOW, "measures": 7, "figures": 2, "size": {"lead": [3, 3]}, "distance": 1, "menu": 4, "reach": 4, "near_floor": 2, "nodes": 100_000},
+    4: {**_LOW, "measures": 10, "figures": 3, "size": {"lead": [3, 4]}, "distance": 1, "menu": 5, "reach": 4, "near_floor": 4, "nodes": 100_000},
+    5: {**_MID, "measures": 13, "figures": 3, "size": {"lead": [4, 5]}, "distance": 2, "menu": 7, "reach": 5, "near_floor": 5, "nodes": 500_000},
+    6: {**_MID, "measures": 16, "figures": 4, "size": {"lead": [4, 6]}, "distance": 2, "menu": 8, "near_floor": 6, "nodes": 500_000},
+    7: {**_RECIPE, "measures": 30, "figures": 5, "size": {"lead": [8, 10]}, "distance": 3, "menu": 15, "nodes": 10_000_000},
     8: {**_RECIPE, "measures": 42, "figures": 7, "size": {"lead": [15, 17], "contrast": [12, 14]}, "distance": 3, "menu": 21, "nodes": 25_000_000},
     9: {**_RECIPE, "measures": 54, "figures": 9, "size": {"lead": [23, 26], "contrast": [19, 22]}, "distance": 3, "menu": 27, "nodes": 120_000_000},
     10: {**_RECIPE, "near_pct": 1, "log_pct": [1], "measures": 72, "figures": 12, "size": {"lead": [25, 30], "contrast": [17, 21]}, "distance": 3, "menu": 36, "nodes": 500_000_000},

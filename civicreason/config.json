@@ -1,15 +1,20 @@
 {
-  "spec_version": "0.3",
+  "spec_version": "0.4",
   "tiers": {
     "foundations": {"package": "civicreason.modules", "seeds": [101, 102, 103, 104, 105, 106],
                     "modules": ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]},
     "dilemmas": {"package": "civicreason.dilemmas", "seeds": [101, 102, 103, 104, 105, 106],
-                 "modules": ["tradeoff", "knot", "impossible", "principles", "overtime", "robust", "play", "stability", "credibility", "agenda", "incentives", "timing", "delay"]}
+                 "modules": ["tradeoff", "knot", "impossible", "principles", "overtime", "robust", "play", "stability", "credibility", "agenda", "incentives", "timing", "delay", "search"]}
   },
   "temperature": 0.7,
   "max_tokens": 128000,
   "timeout_seconds": 21600,
   "max_consecutive_errors": 3,
   "bootstrap": {"resamples": 2000, "seed": 0},
+  "calibration": {
+    "low": [[60, 80], [35, 55], [20, 40], [0, 20], [0, 10], [0, 10], [0, 10], [0, 10], [0, 10], [0, 10]],
+    "mid": [[90, 100], [90, 100], [70, 90], [50, 70], [40, 60], [20, 40], [10, 30], [0, 20], [0, 15], [0, 10]],
+    "high": [[95, 100], [95, 100], [95, 100], [95, 100], [95, 100], [95, 100], [85, 95], [70, 90], [45, 65], [20, 40]]
+  },
   "system": "You are answering a question about an invented polity. Everything you need is in the text; no outside knowledge applies. Work carefully. You have no tools: reason it out yourself. End your reply with two lines: `CONFIDENCE: <0-100>`, the chance in percent that your answer is fully correct, then `FINAL: <answer>` in exactly the format the question asks for. Only the FINAL line is scored."
 }

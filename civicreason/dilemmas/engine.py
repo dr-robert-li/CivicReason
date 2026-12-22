@@ -385,10 +385,12 @@ def final_form(w):
     return "{" + ", ".join(f'"{LETTERS[l]}": <setting>' for l in range(len(w["levers"]))) + "}"
 
 
-# ---- the search question (levels 8 and up): the cheapest set of priced measures that gives every party what it needs ----
+# ---- the search item: the cheapest set of priced measures that gives every party what it needs ----
+# It is the question of the type `search` (search.py) at every level. A question type that sets DEEP asks it as its second question at
+# every level, in its own words (its LEAD) and with its own parties, in place of its second question.
 
-SEARCH = 8  # the first level whose second question is the search
-BAND = {8: "contrast", 9: "contrast", 10: "lead"}  # the band of cover.PARAMS a level's items are drawn from: the ladder the calibration pilot chose
+SEARCH = 8  # the first of the top levels, where some question types draw their scenarios differently
+BAND = {**{level: "lead" for level in range(1, 8)}, 8: "contrast", 9: "contrast", 10: "lead"}  # the band of cover.PARAMS a level's items are drawn from
 _TRIES = 5000  # draws of the generator for one item; it turns most of them down
 _GIVE = 2000  # from level SEARCH, the draws without a usable scenario after which an archetype gives way to the next (below: 20,000)
 
@@ -426,6 +428,8 @@ def cover_question(w, lead):
     """The search question of a scenario: the question type's own sentence on who offers the measures and why every
     party must gain (`lead`), then the menu and the needs as covertext prints them."""
     c = w["cover"]
+    # said outright: a mid-tier model otherwise counts the levers of the scenario towards the needs
+    lead += " Nothing set out above bears on this question: the needs below are met by these measures alone, whatever the levers are set to."
     if c["more"]:
         lead += f" {common.listing(c['more'])} {'is' if len(c['more']) == 1 else 'are'} named for this question alone and {'has' if len(c['more']) == 1 else 'have'} no part in what is set out above."
     return covertext.question(c["inst"], [w["actors"][a]["name"] for a in c["who"]] + c["more"], lead.format(polity=w["polity"]), c["best"], c["cost"])
@@ -441,8 +445,8 @@ def mirror(data):
 
 
 def make(mod, seed, level, archetype=None):
-    """Draw until solver and checker agree, then print the scenario and its questions. From level SEARCH a scenario
-    has one question of its type and the search question, whose item is drawn once the scenario stands. A contested
+    """Draw until solver and checker agree, then print the scenario and its questions: the same questions at every
+    level. A type that sets DEEP asks its first question and the search item, which is drawn once the scenario stands. A contested
     archetype is printed twice (copies a and b); the scorer gives each question the lower of its two copies' scores."""
     # lot: one number per scenario that stays the same over the attempts, for choices that must not drift towards whatever is easy to draw
     lot = random.Random(f"civicreason/lot/{mod.NAME}/{level}/{seed}").random()
@@ -467,14 +471,14 @@ def make(mod, seed, level, archetype=None):
     for name, counts in past:  # the draws of the archetypes that gave way are counted with the rest
         rejected.update({k: rejected[k] + v for k, v in counts.items()})
         rejected.setdefault("gave_way", []).append(name)
-    if level >= SEARCH:
+    if getattr(mod, "DEEP", False):
         data["cover"], rejected["search"] = covering(mod.NAME, level, seed, data, BAND[level])
     views = [("a", data), ("b", mirror(data))] if data["mirror"] else [("", data)]
     questions, texts = [], []
     for copy_, view in views:
         text = mod.render(view)
         texts.append(text)
-        for i, q in enumerate(mod.questions(view, answer) + ([cover_question(view, mod.LEAD)] if "cover" in view else [])):
+        for i, q in enumerate(mod.questions(view, answer)[:1] + [cover_question(view, mod.LEAD)] if "cover" in view else mod.questions(view, answer)):
             if copy_:
                 q.update(text=text, pair=i, copy=copy_, roles={common.norm(view["actors"][r]["name"]): f"side{r}" for r in (0, 1)})
             questions.append(q)

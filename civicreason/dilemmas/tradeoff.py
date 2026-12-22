@@ -10,27 +10,27 @@ import itertools
 import json
 import sys
 
-from civicreason.common import fraction, get, obj, same_num
+from civicreason.common import obj
 from civicreason.dilemmas import covertext, engine
 
 NAME = "tradeoff"
 # One row per level. size: n parties. depth: k levers with `settings` settings above 0, parties touched per
 # setting, joint effects, floors, vetoes, caps on levers and whether a cap may carry an "unless". full: the largest share
-# of the passing packages that may be full answers, where it is not _FULL; levels 1 and 2 have 16 and 27 packages, too few
+# of the passing packages that may be full answers, where it is not _FULL; levels 1 to 3 have 16 to 27 packages, too few
 # for _FULL to be met.
 LEVELS = {
     1: dict(n=3, k=2, settings=3, touch=2, links=0, floors=1, blocks=1, caps=0, unless=False, full=0.15),
     2: dict(n=4, k=3, settings=2, touch=2, links=1, floors=1, blocks=1, caps=1, unless=False, full=0.15),
-    3: dict(n=6, k=4, settings=3, touch=3, links=2, floors=2, blocks=2, caps=1, unless=True),
-    4: dict(n=10, k=6, settings=3, touch=4, links=6, floors=3, blocks=3, caps=3, unless=True),
-    5: dict(n=12, k=7, settings=3, touch=5, links=10, floors=4, blocks=4, caps=4, unless=True),
-    6: dict(n=14, k=8, settings=3, touch=6, links=16, floors=5, blocks=5, caps=5, unless=True),
-    7: dict(n=16, k=8, settings=4, touch=7, links=24, floors=6, blocks=6, caps=6, unless=True),
+    3: dict(n=4, k=2, settings=4, touch=2, links=1, floors=1, blocks=1, caps=1, unless=False, full=0.15),
+    4: dict(n=6, k=4, settings=3, touch=3, links=2, floors=2, blocks=2, caps=1, unless=True),
+    5: dict(n=8, k=5, settings=3, touch=3, links=4, floors=2, blocks=2, caps=2, unless=True),
+    6: dict(n=10, k=6, settings=3, touch=4, links=6, floors=3, blocks=3, caps=3, unless=True),
+    7: dict(n=12, k=7, settings=3, touch=5, links=10, floors=4, blocks=4, caps=4, unless=True),
+    8: dict(n=14, k=8, settings=3, touch=6, links=16, floors=5, blocks=5, caps=5, unless=True),
+    9: dict(n=16, k=8, settings=4, touch=7, links=24, floors=6, blocks=6, caps=6, unless=True),
+    10: dict(n=20, k=8, settings=5, touch=9, links=36, floors=9, blocks=9, caps=9, unless=True),
 }
-# from level 8 only the first question is asked, with more hard limits and joint effects at each level, and the second question is the search
-# (engine.cover_question)
-LEVELS.update({8: dict(LEVELS[7], floors=7, blocks=7, caps=7, links=28), 9: dict(LEVELS[7], n=18, touch=8, floors=8, blocks=8, caps=8, links=32),
-               10: dict(LEVELS[7], n=20, touch=9, floors=9, blocks=9, caps=9, links=36, settings=5)})
+DEEP = True  # the second question at every level is the search item (engine.cover_question), in the words of LEAD
 # who offers the measures of the search question, and why every party must gain
 LEAD = ("Whatever package is adopted, the treasury of {polity} has side measures to offer, set out below; they touch no lever and no hard limit. Each "
         "adds to the positions of the parties it names, and a party signs only if it gains what it has said it needs.")
@@ -154,25 +154,18 @@ def questions(w, ans):
           "better on both). It is a full answer if no other passing package is at least as good on both counts and better on one. Several packages "
           "may qualify; give one.\n"
           f"End with a last line in exactly this form: FINAL: {engine.final_form(w)}")
-    q2 = ("Question. Consider only packages that stay within the budget and break no hard limit. (a) What is the highest position the worst-placed "
-          "party can be left in? (b) What is the highest sum of all parties' positions? (c) What is the lowest total cost? The three may come from "
-          "different packages.\n"
-          'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>, "c": <integer>}')
-    values = ans["best"]
-    return [{"q": q1, "answer": dict(ans, world=w), "final": json.dumps(engine.lettered(ans["pick"])), "open": True},
-            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("abc", values)))}][:1 if "cover" in w else 2]
+    return [{"q": q1, "answer": dict(ans, world=w), "final": json.dumps(engine.lettered(ans["pick"])), "open": True}]
+
 
 
 def score(question, final):
     """Package: 0 if it fails; 1 if no passing package beats it; otherwise up to 0.5, by how far it is above the
     average passing package on both counts (nothing if it is at or below the average on either; half the square
-    of the share of the way to the best that it covers, on the count where that share is smaller). Numbers:
-    fraction exactly right."""
+    of the share of the way to the best that it covers, on the count where that share is smaller). The search
+    question is scored on its set alone."""
     if "inst" in question:
         return covertext.score(question, final)
     o, a = obj(final), question["answer"]
-    if "values" in a:
-        return fraction(same_num(get(o, k), v) for k, v in zip("abc", a["values"]))
     w = a["world"]
     pkg = engine.package(w, o)
     if pkg is None or not engine.passes(w, pkg):

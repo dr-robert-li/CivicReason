@@ -164,7 +164,7 @@ Computed answer: `FINAL: {"A": 3, "B": 2, "C": 2, "D": 0, "E": 1, "F": 0, "G": 0
 ## Question 2
 
 ```
-Whatever package is adopted, the treasury of Veigaery has side measures to offer, set out below; they touch no lever and no hard limit. Each adds to the positions of the parties it names, and a party signs only if it gains what it has said it needs.
+Whatever package is adopted, the treasury of Veigaery has side measures to offer, set out below; they touch no lever and no hard limit. Each adds to the positions of the parties it names, and a party signs only if it gains what it has said it needs. Nothing set out above bears on this question: the needs below are met by these measures alone, whatever the levers are set to.
 
 | Measure | Cost | Adds |
 |---|---|---|
