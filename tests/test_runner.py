@@ -485,7 +485,7 @@ def test_subset_run_is_part_of_the_full_run_and_scores(stub, tmp_path, monkeypat
     rows = score.load("runs/direct.jsonl")
     assert sorted(rows) == sorted(ids(part)) == sorted(score.load("runs/batch.jsonl")) and set(rows) < set(ids(full))
     s = score.summarize(rows, resamples=50)
-    assert s["items"] == len(score.items(rows)) > 0 and s["outcomes"]["answered"] == len(rows) and s["headline_ci"] is not None
+    assert s["items"] == len(score.items(rows)) > 0 and s["outcomes"]["answered"] == len(rows) and s["headline_ci"] is None, "one scenario a cell gives no interval"
     assert {t: list(d["children"]) for t, d in s["tree"]["children"].items()} == {"dilemmas": ["knot"], "foundations": ["evenhanded"]}
     assert all(list(m["children"]) == ["4", "5"] for d in s["tree"]["children"].values() for m in d["children"].values())
     assert set(score.items(rows)) == {i["pair"] or i["id"] for i in part} < {i["pair"] or i["id"] for i in full}, "scored items too, a pair counting once"

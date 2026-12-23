@@ -1,4 +1,11 @@
 file,model,effort,spec,rows,answered,modules,levels,first_12_seeds,sha256_first_16
+runs/base/claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,195,189,9,1 2 3 4 5 6 7 8 9 10,541,ced2bb29f006af42
+runs/base/claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,584,567,30,1 2 3 4 5 6 7 8 9 10,541,46fb0cfe58dd4425
+runs/base/claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,584,582,30,1 2 3 4 5 6 7 8 9 10,541,b0dc25421fc16677
+runs/base/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,584,584,30,1 2 3 4 5 6 7 8 9 10,541,d29efc7a4146d300
+runs/base/claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,584,580,30,1 2 3 4 5 6 7 8 9 10,541,1d7b1dd57071974a
+runs/base/claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,584,584,30,1 2 3 4 5 6 7 8 9 10,541,32fa1b92fcae6c7e
+runs/base/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,211,198,10,1 2 3 4 5 6 7 8 9 10,541,5922b4d5e1458383
 runs/curve/astra-search.jsonl,openai/gpt-6.3-astra,high,0.4,24,24,1,1 2 3 4 5 6 7,501 502 503 504 505 506,9672220ebcaecc89
 runs/curve/astra-search23.jsonl,openai/gpt-6.3-astra,high,0.4,6,6,1,2 3,501 502 503,acaf0bc56a874058
 runs/curve/astra-search67.jsonl,openai/gpt-6.3-astra,high,0.4,12,12,1,6 7,501 502 503 504 505 506,7d87459863eec73e
@@ -99,6 +106,7 @@ runs/frontier/val-astra.jsonl,openai/gpt-6.3-astra,high,0.4,24,24,2,7 8 9 10,501
 runs/frontier/val2-astra.jsonl,openai/gpt-6.3-astra,high,0.4,16,16,6,10,511 512 513,b76fe04eb5896a49
 runs/l12/hosted-llama-d123-b.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,529,525,6,1 2 3,201 202 203 204 205 206 207 208 209 210 211 212,196c73171c629336
 runs/l12/hosted-llama-d123.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,594,580,7,1 2 3,201 202 203 204 205 206 207 208 209 210 211 212,b42a243689e3d98a
+runs/ladder/GLM-4-9B-0414.jsonl,GLM-4-9B-0414,None,0.5,144,144,8,1 2 3,531 532 533 534 535 536,815b232bfbcae645
 runs/ladder/claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.5,96,83,8,5 6 7 8,531 532 533,466d795ec8abfa06
 runs/ladder/claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,96,94,8,5 6 7 8,531 532 533,23ec32c98c89d7be
 runs/ladder/claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.5,96,92,8,5 6 7 8,531 532 533,f6f7d6fee47be2f3
@@ -106,7 +114,7 @@ runs/ladder/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,96,96,8,5 6 7 8,53
 runs/ladder/claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,96,95,8,5 6 7 8,531 532 533,610c13c23bcde32f
 runs/ladder/claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,96,96,8,5 6 7 8,531 532 533,ae299de222d12f75
 runs/ladder/claude-sonnet-5-6-medium.jsonl,claude-sonnet-5-6,medium,0.5,96,96,8,5 6 7 8,531 532 533,c42e804c0011d7ee
-runs/ladder/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,143,143,8,1 2 3,531 532 533 534 535 536,3c94f095f9f0a5f4
+runs/ladder/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,144,143,8,1 2 3,531 532 533 534 535 536,b95fe3a76e4b5524
 runs/ladder/probe-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,1,1,1,3,531,889a5cb572b5b0bb
 runs/ladder/probe-claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.5,1,1,1,3,531,144fd5b257dabb39
 runs/ladder/probe-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,1,1,1,3,531,11856bf0fd74b898

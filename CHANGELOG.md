@@ -24,6 +24,8 @@ Scoring
   simulation of two equal models they were called separable in 15% of cases at two scenarios a cell and 7.5% at six, where 5% is
   meant; now in 3.5 to 5%. Scores do not change. Intervals printed before this, those of the pilot leaderboard among
   them, are too narrow.
+- No interval is given when some module and level has one scenario; the report says `n/a`, and does not say whether models are separable. Such a
+  file used to get an interval of no width, so any two models with different scores looked separable.
 
 Corrections to what earlier entries and documents said, found while the history of the project was written up
 

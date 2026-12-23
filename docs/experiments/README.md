@@ -9,7 +9,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E0](top-levels/E0-top-levels-saturated.md) | do the top levels have room above the strongest models? | no: 13 of 22 Dilemmas types are answered nearly every time |
 | [E1](calibration/E1-stated-dilemmas.md) | can rows for the eight stated dilemmas follow the target bands? | done, with misses |
 | [E2](calibration/E2-fall-at-level-7.md) | is the fall at level 7 the benchmark's or one model's? | that model's; the rows are left |
-| [E3](calibration/E3-weak-models-lowest-levels.md) | is `rescue` too hard at the lowest levels? | running |
+| [E3](calibration/E3-weak-models-lowest-levels.md) | is `rescue` too hard at the lowest levels? | yes for small models, for one insight they lack; left |
 | [E4](top-levels/E4-many-yes-no-levers.md) | do many yes/no levers keep the scenario types hard? | no, dropped |
 | [E5](top-levels/E5-border-three-states.md) | do three states make `border` hard? | dropped |
 | [E6](top-levels/E6-levels-cleared.md) | does a count of levels cleared hold up as the headline? | rule written, waiting for the full baseline |

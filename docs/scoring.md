@@ -68,6 +68,8 @@ of thumb score about 0.
   of scenarios.
 - "NOT SEPARABLE from next" means the difference between two neighbouring models could be chance on this set of
   items. Treat them as tied.
+- `n/a` in place of an interval, and "SEPARABLE OR NOT: UNKNOWN", mean that some module and level has only one scenario. One
+  scenario says nothing about the spread. Run two or more a cell to compare models.
 - Outcomes per request: `answered` (a complete reply with a `FINAL:` line that parses), `no_answer` (a complete
   reply without one), `truncated` (ran out of tokens: the endpoint said so, or the reply used 95% or more of the
   output limit it was sent; it scores zero whatever it holds and stays in the count), `timeout` (no reply within the timeout), `api_error` (the

@@ -287,11 +287,17 @@ def _roll(means, k=0, weights=None, cleared=False):
 
 
 def _ci(values):
+    """The 95% percentile interval, or None without resamples (see `_boot`)."""
     v = sorted(values)
+    if not v:
+        return None
     return [round(v[int(0.025 * (len(v) - 1))], 2), round(v[int(round(0.975 * (len(v) - 1)))], 2)]
 
 
 def _boot(clusters, resamples, seed):
+    """The resamples; none when a cell has one scenario. It would be drawn every time, and the interval would have no width, as if the score were exact."""
+    if any(len(cs) < 2 for cs in clusters.values()):
+        return []
     rng = random.Random(seed)
     return [_means(clusters, rng) for _ in range(resamples)]
 
@@ -507,7 +513,7 @@ def compare(rows_a, rows_b, resamples=None, seed=None, weights=None, frontier=Fa
     diff = lambda m: _roll(m, 0, weights, cleared=True)[()] - _roll(m, 1, weights, cleared=True)[()]
     ci = _ci([diff(m) for m in _boot(cl, resamples, seed)])
     return {"diff": round(diff(_means(cl)), 2), "ci": ci, "items": sum(c[0] for cs in cl.values() for c in cs),
-            "separable": not ci[0] <= 0 <= ci[1]}
+            "separable": bool(ci) and not ci[0] <= 0 <= ci[1]}
 
 
 def rank(models, resamples=None, seed=None, weights=None):
@@ -532,8 +538,8 @@ def render(table, sums):
     def ranking(rows):
         for row in rows:
             v = row["vs_next"]
-            note = "" if not v else (f"  +{v['diff']} {v['ci']} over {row['next']}" + ("" if v["separable"] else "  NOT SEPARABLE from next"))
-            out.append(f"{row['rank']:>4}  {row['levels']:>8.2f}  {str(row['ci']):<16}  {row['model']}{note}")
+            note = "" if not v else (f"  +{v['diff']} {v['ci'] or 'n/a'} over {row['next']}" + ("" if v["separable"] else "  NOT SEPARABLE from next" if v["ci"] else "  SEPARABLE OR NOT: UNKNOWN"))
+            out.append(f"{row['rank']:>4}  {row['levels']:>8.2f}  {str(row['ci'] or 'n/a'):<16}  {row['model']}{note}")
 
     out = ["CORE\nrank    levels  95% interval      model  (levels cleared; paired difference from the model ranked next)"]
     ranking({**r, "levels": r["headline"]} for r in table)
@@ -541,6 +547,8 @@ def render(table, sums):
     if front:
         out.append(f"\nFRONTIER, a separate count over {len(CONFIG['frontier']['modules'])} modules that are to go on past level {CONFIG['core']['levels']} ({CONFIG['frontier']['status']})")
         ranking(front)
+    if any(r["ci"] is None for r in table):
+        out.append("\nn/a: no interval, because some module and level has one scenario, which says nothing about the spread. Run two or more a cell (--per-cell) to compare models.")
     for name, s in sums.items():
         reach = s["reach"]
         out.append(f"\n{name}: levels cleared {s['headline']} {s['headline_ci']}{'' if not reach['at_top'] else ' OR MORE'}; score 0 to 100 {s['score']} {s['score_ci']}; no-answer rate {s['no_answer_rate']}; answered-only score {s['answered_only']}; "

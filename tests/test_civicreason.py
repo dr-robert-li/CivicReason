@@ -133,6 +133,17 @@ def test_scores_intervals_ranks():
     assert "NOT SEPARABLE" in text and "pass" not in text.lower() and "fail" not in text.lower()
 
 
+def test_one_scenario_a_cell_gives_no_interval():
+    """Drawn again and again, a single scenario gives an interval of no width, and any two models would look separable."""
+    a, b = ({i: r for i, r in _rows(p, n).items() if r["scenario"].endswith("/1")} for p, n in ((0.9, 1), (0.5, 2)))
+    assert a and {len(c) for c in score._clusters([score.items(a)]).values()} == {1}
+    s, d = score.summarize(a), score.compare(a, b)
+    assert s["headline_ci"] is None and s["score_ci"] is None and s["tree"]["ci"] is None
+    assert d["diff"] is not None and d["ci"] is None and not d["separable"]
+    text = score.render(*score.rank({"a": a, "b": b}))
+    assert "UNKNOWN" in text and "NOT SEPARABLE" not in text and "None" not in text.split("levels cleared", 2)[1]
+
+
 def test_paired_items_need_both_copies():
     rows = {}
     for q, (sa, sb, ca, cb) in enumerate([(1, 1, "x", "x"), (1, 0, "x", "y"), (0, 0, "z", "z")]):

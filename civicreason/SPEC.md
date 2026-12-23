@@ -761,13 +761,14 @@ Beside the tree and the table:
 - Intervals: 95% percentile bootstrap, 2,000 resamples, seeded, resampling scenarios within each tier, module and
   level (all questions of a scenario stay together); for a theme, scenarios within the theme. Each resample draws one
   scenario fewer than the cell has, because drawing as many makes the spread of a small cell too small. A cell with a
-  single scenario adds no spread, so a headline from one scenario a cell has an interval that is too narrow to be read. Scenario nodes are
+  single scenario says nothing about the spread, so where any cell has only one, no interval is given (`null`, printed `n/a`). Scenario nodes are
   the resampling unit and carry no interval. In the table by level a row for a tier and level, or for one of its
   two questions, where every item scored 0 or 1 carries a 95% Wilson interval on the number of items right,
   which has width even when all are right or all wrong; any other such row is bootstrapped over its scenarios,
   and the file and tier rows repeat the tree's intervals.
 - Two models are compared on the items both have, resampling the same scenarios for both. The rank table lists
   models by headline and marks a model as not separable from the next one when that paired interval includes zero.
+  Without an interval it says that this is unknown.
 - Reported beside the score and not part of it: output tokens per response in every row of the table by level,
   split into reasoning and answer tokens where the endpoint reports the reasoning count, cost as reported by the endpoint, wall time, counts
   of outcomes, cause labels and reasoning availability, the share of paired items (`evenhanded` and mirrored
