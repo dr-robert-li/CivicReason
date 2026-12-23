@@ -10,7 +10,7 @@ A benchmark of civic reasoning for language models. Every question is generated 
 answer is computed by a solver and confirmed by a second, independent computation. Nobody wrote the questions or
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
-**Status: pre-release 0.5.0 (specification draft 0.5).** The benchmark runs from end to end, but its levels
+**Status: pre-release `v0.5.0` (specification draft 0.5).** The benchmark runs from end to end, but its levels
 are still being calibrated, the specification is not frozen and no scores are published as results. The
 [pilot leaderboard](#pilot-leaderboard) below is illustrative. Results from this draft are not comparable with
 later versions. Draft 0.4 had 14 Dilemmas question types and 2,562 questions; what changed is
@@ -31,7 +31,7 @@ in the [changelog](CHANGELOG.md). The first release proper is 1.0, the frozen sp
 ## Quick start
 
 ```
-git clone https://github.com/dr-robert-li/CivicReason
+git clone --branch v0.5.0 https://github.com/dr-robert-li/CivicReason
 cd CivicReason
 python -m civicreason.run --demo
 python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out results/my-model.jsonl
@@ -77,7 +77,8 @@ Every column and label of the output is explained in [docs/scoring.md](docs/scor
 
 ## Pilot leaderboard
 
-Pilot leaderboard showing model's score to level 5. Intervals, tiers, levels 1 to 4 and the settings of every run are in
+Pilot leaderboard showing model's score to level 5. The runs were made under draft 0.3 and are not comparable
+with this draft. Intervals, tiers, levels 1 to 4 and the settings of every run are in
 [docs/leaderboard.md](docs/leaderboard.md).
 
 | Rank | Model | Level 5 score |

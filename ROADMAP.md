@@ -14,7 +14,9 @@ What the freeze has to settle, which is the list the specification keeps open:
 
 - The levels: the level tables of every module and question type, the sizes and bands of the search item
   at its ten levels, and numbers for the aim of shape (scores fall from level to level; level 10
-  leaves room above the strongest reference model). No level is calibrated yet, and no model has run on the
+  leaves room above the strongest reference model). Calibration is partial: `search`, `tradeoff`
+  and the eight stated dilemmas have been set against target bands (what is still off is under "Known limits" in the
+  specification), the other modules and types have not, and no model has run on the
   whole benchmark as it now stands.
 - The weight of each tier in the headline.
 - The scored seed set. The seeds in `config.json` are placeholders; their number, six scenarios per module and
