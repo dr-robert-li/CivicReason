@@ -11,7 +11,7 @@ from civicreason.dilemmas import table
 
 NAME = "rescue"
 # size: parties n, creditors of each party deg, amounts from lo to hi
-LEVELS = {level: dict(n=n, deg=deg, lo=3, hi=9) for level, (n, deg) in enumerate(((2, 1), (3, 1), (4, 1), (4, 2), (5, 3), (7, 3), (10, 5), (15, 9), (18, 11), (20, 13)), 1)}
+LEVELS = {level: dict(n=n, deg=deg, lo=3, hi=9 if level > 2 else 60) for level, (n, deg) in enumerate(((2, 1), (3, 1), (4, 1), (4, 2), (5, 3), (7, 3), (8, 4), (15, 9), (18, 11), (22, 15)), 1)}
 
 
 def _short(d):

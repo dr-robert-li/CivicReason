@@ -11,7 +11,7 @@ from civicreason.dilemmas import table
 
 NAME = "claims"
 # size: sites n, pairs with a bonus
-LEVELS = {level: dict(n=n, pairs=p) for level, (n, p) in enumerate(((2, 1), (3, 0), (3, 1), (5, 3), (5, 5), (6, 6), (7, 9), (10, 24), (12, 38), (14, 50)), 1)}
+LEVELS = {level: dict(n=n, pairs=p) for level, (n, p) in enumerate(((2, 1), (3, 0), (3, 1), (5, 3), (5, 5), (6, 6), (7, 7), (10, 24), (12, 38), (14, 50)), 1)}
 _bits = lambda m: [i for i in range(m.bit_length()) if m >> i & 1]
 
 

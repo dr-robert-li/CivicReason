@@ -11,7 +11,7 @@ from civicreason.dilemmas import table
 
 NAME = "copies"
 # size: colours k, cases m, colours in a case see; worth of a case from 6 to 9
-LEVELS = {level: dict(k=k, m=m, see=s) for level, (k, m, s) in enumerate(((3, 3, 2), (3, 5, 2), (4, 6, 2), (5, 9, 3), (6, 12, 3), (8, 18, 4), (12, 34, 4), (15, 50, 5), (20, 72, 5), (24, 90, 5)), 1)}
+LEVELS = {level: dict(k=k, m=m, see=s) for level, (k, m, s) in enumerate(((3, 4, 2), (3, 5, 2), (4, 6, 2), (5, 9, 3), (6, 12, 3), (8, 18, 4), (10, 26, 4), (14, 42, 4), (15, 50, 5), (24, 90, 5)), 1)}
 
 
 def value(d, launch):

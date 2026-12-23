@@ -11,7 +11,7 @@ from civicreason.dilemmas import table
 
 NAME = "slots"
 # size: networks n (and as many slots); shares and couplings from 1 to top
-LEVELS = {level: dict(n=n, top=top) for level, (n, top) in enumerate(((3, 5), (4, 5), (4, 9), (5, 9), (6, 4), (6, 9), (7, 9), (9, 9), (10, 9), (11, 9)), 1)}
+LEVELS = {level: dict(n=n, top=top) for level, (n, top) in enumerate(((3, 5), (4, 5), (4, 9), (5, 9), (6, 4), (6, 9), (7, 4), (9, 9), (10, 9), (11, 9)), 1)}
 
 
 def cost(d, at):

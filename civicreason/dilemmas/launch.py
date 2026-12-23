@@ -11,7 +11,7 @@ from civicreason.dilemmas import table
 
 NAME = "launch"
 # size: expeditions n, yards m
-LEVELS = {level: dict(n=n, m=m) for level, (n, m) in enumerate(((3, 1), (3, 2), (4, 2), (5, 2), (5, 3), (6, 3), (8, 4), (10, 4), (12, 5), (14, 5)), 1)}
+LEVELS = {level: dict(n=n, m=m) for level, (n, m) in enumerate(((3, 1), (3, 2), (4, 2), (5, 2), (5, 3), (6, 3), (7, 3), (10, 4), (12, 4), (14, 5)), 1)}
 YARDS = "PQRSTUV"
 
 

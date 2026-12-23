@@ -282,7 +282,10 @@ def test_module(module, level):
                 assert max(bumped) == 0 and mod.score(q, json.dumps({**key, "cost": key["cost"] + 1})) == 1.0
             # where any valid choice is a full answer (redline, questions marked open), one changed value can still be valid
             if q.get("open"):
-                assert mod.score(q, json.dumps(_far(json.loads(q["final"])))) < 1, (seed, q["final"])
+                far = _far(json.loads(q["final"]))
+                if module in TABLES:  # the value stated with a choice is not scored (table.score), so the letters of the choice are spoilt too
+                    far = {k: [x + "x" if isinstance(x, str) else x for x in v] if isinstance(v, list) else v for k, v in far.items()}
+                assert mod.score(q, json.dumps(far)) < 1, (seed, q["final"])
             else:
                 assert bumped and (min(bumped) < 1 if module == "redline" else max(bumped) < 1), (seed, q["final"])
             for junk in JUNK:
@@ -612,7 +615,9 @@ def test_baselines(capsys):
     assert {m for m, levels in table.items() if "greedy" in levels[1]} == {"tradeoff", "knot", "impossible", "stability", "search"} | set(TABLES) - {"claims"}
     mean = lambda kind: sum(r[kind] for r in rows) / len(rows)
     assert mean("do_nothing") < 10 and mean("random") < 15
-    assert max(r["do_nothing"] for r in rows) < 40 and max(r["random"] for r in rows) < 45
+    assert max(r["do_nothing"] for r in rows) < 40
+    # one random answer a seed is too few to judge a case with two or three answers in all; test_table_types_cannot_be_guessed bounds those over 500
+    assert max(r["random"] for m, levels in table.items() for lv, r in levels.items() if m not in TABLES or lv > 4) < 45
     assert score.baselines(seeds=2) == score.baselines(seeds=2), "baselines are deterministic"
 
 
@@ -1081,13 +1086,14 @@ def test_table_types_against_every_answer(module):
 
 @pytest.mark.parametrize("module", TABLES)
 def test_table_types_cannot_be_guessed(module):
-    """A random admissible answer reaches the best at most 55 times in 100 at level 1, where two answers may be all there are, and 5 at levels 5 and 6; from level 7 neither it nor the rule of thumb does."""
+    """A random admissible answer reaches the best at most 55 times in 100 at level 1, where two answers may be all there are, 45 at levels 2 to 4, and 5 at levels 5 and 6; from level 7 neither it nor the rule of thumb does."""
     mod = MODS[module]
-    hit = lambda level, kind, seeds: sum(mod.score(q, json.dumps(mod.baseline(q, kind, random.Random(f"{seed}/{k}"))))
-                                         for seed in seeds for q in _scenario(module, level, seed)["questions"] for k in range(10)) / (10 * len(seeds))
+    hit = lambda level, kind, seeds, draws=10: sum(mod.score(q, json.dumps(mod.baseline(q, kind, random.Random(f"{seed}/{k}"))))
+                                         for seed in seeds for q in _scenario(module, level, seed)["questions"] for k in range(draws)) / (draws * len(seeds))
+    assert all(hit(level, "random", range(50)) <= .45 for level in (2, 3, 4))
     assert hit(1, "random", range(50)) <= .55 and hit(5, "random", range(50)) <= .05 and hit(6, "random", range(50)) <= .05
     for level in (7, 8):
-        assert hit(level, "random", range(10)) <= .01
+        assert hit(level, "random", range(10), 100) <= .01  # 1,000 answers: 100 are too few to tell a rate of half a percent from the bound
         assert module == "claims" or hit(level, "greedy", range(10)) == 0
 
 

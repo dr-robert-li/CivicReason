@@ -10,7 +10,7 @@ from civicreason.dilemmas import table
 
 NAME = "border"
 # size: districts n, strength of a tie from lo to hi
-LEVELS = {level: dict(n=n, lo=1, hi=hi) for level, (n, hi) in enumerate(((4, 9), (6, 9), (8, 9), (8, 20), (10, 9), (12, 9), (18, 9), (22, 9), (26, 9), (28, 9)), 1)}
+LEVELS = {level: dict(n=n, lo=1, hi=hi) for level, (n, hi) in enumerate(((4, 9), (6, 9), (8, 9), (8, 20), (10, 9), (12, 9), (16, 9), (22, 9), (26, 9), (28, 9)), 1)}
 
 
 def cut(M, side):
