@@ -4,9 +4,12 @@
     python -m civicreason.score --baselines [N]      what answering without reasoning scores, over N seeds
 
 Reads the per-item files written by civicreason.run. Standard library only; makes no requests of any kind.
-Scores are on 0 to 100. Nothing here states a threshold or a verdict.
+The headline is the number of levels cleared: the shares right at each level, added up over the levels, so a new level
+on top leaves the old ones as they were. There are two counts, never blended: the Core (every module, levels 1 to 10)
+is the headline, and the Frontier (the modules listed in config.json, at every level they have) stands beside it. Scores in the tree are on 0 to 100.
+Nothing here states a threshold or a verdict.
 
-Every score is a node of one tree: headline -> tier -> module or question type -> level -> scenario -> item ids.
+Every score is a node of one tree: whole file -> tier -> module or question type -> level -> scenario -> item ids.
 Each node carries its score, its weight in its parent (a node's score is the weighted sum of its children), the
 no-answer rate (share of its items without a parseable answer) and the answered-only score (the same roll-up
 over the answered items alone). Themes cut across the tree and are reported in a table of their own.
@@ -184,6 +187,52 @@ def items(rows):
     return out
 
 
+def _reach(point):
+    """What the count of levels cleared rests on. `levels`: lowest and highest level in the file. `from_level_1`: every module was run at
+    each level from 1 up to its highest, without which the count leaves out levels nobody asked. `at_top`: the modules scoring 50 or more at
+    their highest level, so that how far the model gets there is not known and the count is a lower bound."""
+    levels = {}
+    for tier, module, level in (k for k in point if len(k) == 3):
+        levels.setdefault((tier, module), []).append(level)
+    return {"levels": [min(map(min, levels.values())), max(map(max, levels.values()))] if levels else None,
+            "from_level_1": all(sorted(v) == list(range(1, len(v) + 1)) for v in levels.values()),
+            "modules": len(levels), "at_top": sorted(m for (t, m), v in levels.items() if point[t, m, max(v)] >= 50)}
+
+
+def beyond(r):
+    """Whether a row lies above the Core: a level past the Core's last one, of a module on the Frontier list. Only the Frontier count has it."""
+    return r["module"] in CONFIG["frontier"]["modules"] and r["level"] > CONFIG["core"]["levels"]
+
+
+def _track(rows, frontier=False):
+    """The rows a count is made from: the Core's (everything not `beyond`), or those of the Frontier's modules at every level."""
+    return {i: r for i, r in rows.items() if (r["module"] in CONFIG["frontier"]["modules"] if frontier else not beyond(r))}
+
+
+def _cleared_within(rows, weights=None):
+    """Levels cleared had the output limit been each of BUDGETS: a reply that used more counts as wrong. None where a reply was cut at a lower
+    limit, so that what it would have done is not known."""
+    out = {}
+    for b in BUDGETS:
+        got = {i: _within(r, b) for i, r in rows.items()}
+        its = {} if None in got.values() else items({i: {**r, "score": got[i]} for i, r in rows.items()})
+        out[str(b)] = round(_roll(_means(_clusters([its])), 0, weights, cleared=True)[()], 2) if its else None
+    return out
+
+
+def _frontier(rows, resamples, seed):
+    """The Frontier count: levels cleared over the Frontier's modules alone, each counting the same, with no last level. None without such rows."""
+    rows = _track(rows, frontier=True)
+    its = items(rows)
+    if not its:
+        return None
+    cl = _clusters([its])
+    point, reps = _roll(_means(cl), cleared=True), [_roll(m, cleared=True) for m in _boot(cl, resamples, seed)]
+    return {"levels": round(point[()], 2), "ci": _ci([r[()] for r in reps]), "status": CONFIG["frontier"]["status"], "within": _cleared_within(rows),
+            "modules": {k[1]: {"levels": round(v, 2), "ci": _ci([r[k] for r in reps])} for k, v in sorted(point.items()) if len(k) == 2},
+            "missing": sorted(set(CONFIG["frontier"]["modules"]) - {k[1] for k in cl}), "reach": _reach(_roll(_means(cl)))}
+
+
 def _clusters(series, fields=FIELDS):
     """series: list of item dicts sharing ids -> {(tier, module, level): [(n, sum_0, sum_1, ...) per scenario]}."""
     acc = {}
@@ -202,7 +251,7 @@ def _means(clusters, pick=None):
     for key in sorted(clusters):
         cs = clusters[key]
         if pick:
-            cs = [cs[pick.randrange(len(cs))] for _ in cs]
+            cs = [cs[pick.randrange(len(cs))] for _ in cs[1:] or cs]  # one fewer than there are: as many would make the spread too small by (n - 1) / n
         n = sum(c[0] for c in cs)
         out[key] = [sum(c[k] for c in cs) / n for k in range(1, len(cs[0]))]
     return out
@@ -221,16 +270,17 @@ def tier_weights(keys, weights=None):
     return {t: v / sum(raw.values()) for t, v in raw.items()}
 
 
-def _roll(means, k=0, weights=None):
-    """-> scores on 0 to 100 by node: (tier, module, level), (tier, module), (tier,) and () for the headline.
-    A module is the mean of its levels, a tier the mean of its modules, the headline the weighted mean of the tiers."""
-    out = {key: 100 * v[k] for key, v in means.items()}
+def _roll(means, k=0, weights=None, cleared=False):
+    """-> scores on 0 to 100 by node: (tier, module, level), (tier, module), (tier,) and () for the whole file.
+    A module is the mean of its levels, a tier the mean of its modules, the whole the weighted mean of the tiers.
+    With `cleared`, levels cleared: the same, but a level counts 0 to 1 and a module is the sum of its levels."""
+    out = {key: (1 if cleared else 100) * v[k] for key, v in means.items()}
     for depth in (2, 1):
         up = {}
         for key, v in list(out.items()):
             if len(key) == depth + 1:
                 up.setdefault(key[:depth], []).append(v)
-        out.update({key: sum(v) / len(v) for key, v in up.items()})
+        out.update({key: sum(v) / (1 if cleared and depth == 2 else len(v)) for key, v in up.items()})
     w = tier_weights(out, weights)
     out[()] = sum(w[t] * out[(t,)] for t in w)
     return out
@@ -390,17 +440,21 @@ def _levels(rows, tree, resamples, seed, weights=None):
 
 
 def summarize(rows, resamples=None, seed=None, weights=None):
-    """Summary for one result file: headline, score tree, intervals, outcomes, tokens, cost, time."""
+    """Summary for one result file: headline (Core), Frontier count, score tree, intervals, outcomes, tokens, cost, time. The tree and the tables
+    are the Core's; outcomes, tokens and cost are of every request in the file."""
     resamples = resamples or CONFIG["bootstrap"]["resamples"]
     seed = CONFIG["bootstrap"]["seed"] if seed is None else seed
+    every, rows = rows, _track(rows)
     its = items(rows)
     cl = _clusters([its]) if its else {}
     point = _roll(_means(cl), 0, weights)
     answered = {i: it for i, it in its.items() if it["answered"]}
     only = _roll(_means(_clusters([answered])), 0, weights) if answered else {}
-    reps = [_roll(m, 0, weights) for m in _boot(cl, resamples, seed)] if cl else []
+    boot = _boot(cl, resamples, seed) if cl else []
+    reps, creps = [_roll(m, 0, weights) for m in boot], [_roll(m, 0, weights, cleared=True) for m in boot]
+    cleared = _roll(_means(cl), 0, weights, cleared=True)
     tree = _tree(its, point, only, reps, weights) if its else None
-    rs = list(rows.values())
+    rs = list(every.values())
     usage = [r.get("usage") or {} for r in rs]
 
     def mean(key):
@@ -421,9 +475,12 @@ def summarize(rows, resamples=None, seed=None, weights=None):
         "model": first.get("model"), "served_model": first.get("served_model"), "served_provider": first.get("served_provider"),
         "spec_version": first.get("spec_version"), "max_tokens": sent("max_tokens"), "reasoning": sent("reasoning"),
         "unsupported": sent("unsupported", lambda r: r, "unknown"),  # parameters sent that the endpoint's listing does not support for the model
-        "headline": round(point[()], 2), "headline_ci": _ci([r[()] for r in reps]) if reps else None,
+        "headline": round(cleared[()], 2), "headline_ci": _ci([r[()] for r in creps]) if creps else None, "reach": _reach(point),
+        "cleared": {"/".join(k): {"levels": round(v, 2), "ci": _ci([r[k] for r in creps])} for k, v in sorted(cleared.items()) if len(k) in (1, 2)},
+        "cleared_within": _cleared_within(rows, weights), "frontier": _frontier(every, resamples, seed),
+        "score": round(point[()], 2), "score_ci": tree and tree["ci"],
         "no_answer_rate": tree and tree["no_answer_rate"], "answered_only": tree and tree["answered_only"],
-        "tier_weights": {t: round(v, 4) for t, v in tier_weights(point, weights).items()}, "sensitivity": _sensitivity(point, reps),
+        "tier_weights": {t: round(v, 4) for t, v in tier_weights(point, weights).items()}, "sensitivity": _sensitivity(cleared, creps),
         "tree": tree, "levels": _levels(rows, tree, resamples, seed, weights), "themes": _themes(its, resamples, seed), "items": len(its), "requests": len(rs),
         "outcomes": {o: sum(r["outcome"] == o for r in rs) for o in OUTCOMES}, "causes": count("cause"),
         "reasoning_available": count("reasoning_available"),
@@ -438,42 +495,68 @@ def summarize(rows, resamples=None, seed=None, weights=None):
     }
 
 
-def compare(rows_a, rows_b, resamples=None, seed=None, weights=None):
-    """Paired difference in headline (a minus b) on the items both files have, with the same scenarios resampled for both."""
+def compare(rows_a, rows_b, resamples=None, seed=None, weights=None, frontier=False):
+    """Paired difference in levels cleared (a minus b), in the Core or on the Frontier, on the items both files have, with the same scenarios
+    resampled for both."""
     resamples = resamples or CONFIG["bootstrap"]["resamples"]
     seed = CONFIG["bootstrap"]["seed"] if seed is None else seed
-    a, b = items(rows_a), items(rows_b)
+    a, b = (items(_track(rows, frontier)) for rows in (rows_a, rows_b))
     if not set(a) & set(b):
         return {"diff": None, "ci": None, "items": 0, "separable": False}
     cl = _clusters([a, b])
-    diff = lambda m: _roll(m, 0, weights)[()] - _roll(m, 1, weights)[()]
+    diff = lambda m: _roll(m, 0, weights, cleared=True)[()] - _roll(m, 1, weights, cleared=True)[()]
     ci = _ci([diff(m) for m in _boot(cl, resamples, seed)])
     return {"diff": round(diff(_means(cl)), 2), "ci": ci, "items": sum(c[0] for cs in cl.values() for c in cs),
             "separable": not ci[0] <= 0 <= ci[1]}
 
 
 def rank(models, resamples=None, seed=None, weights=None):
-    """models: {name: rows}. Sorted by headline; each row carries the paired comparison with the model ranked next."""
+    """models: {name: rows}. Sorted by headline (Core); each row carries the paired comparison with the model ranked next, and under `frontier`
+    the same for the Frontier count, which has an order of its own (None for a file without Frontier modules)."""
     sums = {name: summarize(rows, resamples, seed, weights) for name, rows in models.items()}
     order = sorted(models, key=lambda n: (-sums[n]["headline"], n))
     table = []
     for i, name in enumerate(order):
         nxt = order[i + 1] if i + 1 < len(order) else None
         table.append({"rank": i + 1, "model": name, "headline": sums[name]["headline"], "ci": sums[name]["headline_ci"],
-                      "next": nxt, "vs_next": compare(models[name], models[nxt], resamples, seed, weights) if nxt else None})
+                      "next": nxt, "vs_next": compare(models[name], models[nxt], resamples, seed, weights) if nxt else None, "frontier": None})
+    front = sorted((r for r in table if sums[r["model"]]["frontier"]), key=lambda r: (-sums[r["model"]]["frontier"]["levels"], r["model"]))
+    for i, row in enumerate(front):
+        f, nxt = sums[row["model"]]["frontier"], front[i + 1]["model"] if i + 1 < len(front) else None
+        row["frontier"] = {"rank": i + 1, "levels": f["levels"], "ci": f["ci"], "next": nxt,
+                           "vs_next": compare(models[row["model"]], models[nxt], resamples, seed, frontier=True) if nxt else None}
     return table, sums
 
 
 def render(table, sums):
-    out = ["rank  headline  95% interval      model  (paired difference from the model ranked next)"]
-    for row in table:
-        v = row["vs_next"]
-        note = "" if not v else (f"  +{v['diff']} {v['ci']} over {row['next']}" + ("" if v["separable"] else "  NOT SEPARABLE from next"))
-        out.append(f"{row['rank']:>4}  {row['headline']:>8.2f}  {str(row['ci']):<16}  {row['model']}{note}")
+    def ranking(rows):
+        for row in rows:
+            v = row["vs_next"]
+            note = "" if not v else (f"  +{v['diff']} {v['ci']} over {row['next']}" + ("" if v["separable"] else "  NOT SEPARABLE from next"))
+            out.append(f"{row['rank']:>4}  {row['levels']:>8.2f}  {str(row['ci']):<16}  {row['model']}{note}")
+
+    out = ["CORE\nrank    levels  95% interval      model  (levels cleared; paired difference from the model ranked next)"]
+    ranking({**r, "levels": r["headline"]} for r in table)
+    front = sorted(({**r["frontier"], "model": r["model"]} for r in table if r["frontier"]), key=lambda r: r["rank"])
+    if front:
+        out.append(f"\nFRONTIER, a separate count over {len(CONFIG['frontier']['modules'])} modules that are to go on past level {CONFIG['core']['levels']} ({CONFIG['frontier']['status']})")
+        ranking(front)
     for name, s in sums.items():
-        out.append(f"\n{name}: headline {s['headline']} {s['headline_ci']}; no-answer rate {s['no_answer_rate']}; answered-only score {s['answered_only']}; "
+        reach = s["reach"]
+        out.append(f"\n{name}: levels cleared {s['headline']} {s['headline_ci']}{'' if not reach['at_top'] else ' OR MORE'}; score 0 to 100 {s['score']} {s['score_ci']}; no-answer rate {s['no_answer_rate']}; answered-only score {s['answered_only']}; "
                    f"items {s['items']}; outcomes {s['outcomes']}; completion tokens per request {s['tokens_per_request']['completion']}; "
                    f"cost {s['cost_usd']} USD; seconds {s['seconds_total']}; calibration error {s['calibration']['expected_calibration_error']} (not part of the headline)")
+        if reach["at_top"]:
+            out.append(f"  at the top: {len(reach['at_top'])} of {reach['modules']} modules score 50 or more at the highest level run, so the count is a lower bound: {', '.join(reach['at_top'])}")
+        if not reach["from_level_1"]:
+            out.append(f"  PARTIAL: not every level from 1 up was run (levels {reach['levels'][0]} to {reach['levels'][1]}); levels cleared counts only those run and is not comparable with a full count")
+        budget = lambda d: ", ".join(f"{int(b):,}: {'n/a' if v is None else v}" for b, v in d.items())
+        out.append(f"  levels cleared within output tokens: {budget(s['cleared_within'])}")
+        if s["frontier"]:
+            f = s["frontier"]
+            out.append(f"  frontier: levels cleared {f['levels']} {f['ci']}{' OR MORE' if f['reach']['at_top'] else ''} (levels {f['reach']['levels'][0]} to {f['reach']['levels'][1]}"
+                       + ("" if f["reach"]["from_level_1"] and not f["missing"] else "; PARTIAL" + (f", without {', '.join(f['missing'])}" if f["missing"] else ""))
+                       + f"); within output tokens: {budget(f['within'])}; " + "; ".join(f"{m} {v['levels']} {v['ci']}" for m, v in f["modules"].items()))
         caps, one = s["max_tokens"], lambda d: ", ".join(d) if len(d) < 2 else f"MIXED {d}"
         dropped = sorted({p for v in s["unsupported"] if v != "unknown" for p in json.loads(v)})
         out.append(f"  settings: output limit sent {one(caps)}; reasoning {one(s['reasoning']).replace('not set', 'not set (the endpoint applied its own default effort)')}"
@@ -487,6 +570,7 @@ def render(table, sums):
             for m, d in tier["children"].items():
                 lv = "  ".join(f"{k}: {x['score']} {x['ci']}" for k, x in d["children"].items())
                 out.append(f"    {m:<16} {d['score']:>6.2f} {str(d['ci']):<16} {d['no_answer_rate']:>9} {str(d['answered_only']):>13} | {lv}")
+        out.append("  levels cleared: " + "; ".join(f"{k} {v['levels']} {v['ci']}" for k, v in s["cleared"].items()))
         pct, na, nr = lambda x: f"{100 * x:.1f}", lambda x: "n/a" if x is None else x, lambda x: "n/r" if x is None else x
         out.append(f"  {'by level':<18} {'n':>4} {'score':>6} {'95% interval':<18} {'completed':>9} {'trunc %':>7} {'no ans %':>8} {'t/o %':>5} "
                    f"{'tok p50':>7} {'p90':>6} {'max':>6} {'reas p50':>8} {'ans p50':>7} {'reas %':>6} " + " ".join(f"{'<=' + str(b):>8}" for b in BUDGETS))
@@ -505,7 +589,7 @@ def render(table, sums):
         for t, d in s["themes"].items():
             out.append(f"  theme {t:<18} {d['score']:>6.2f} {str(d['ci']):<16} {d['no_answer_rate']:>9} {str(d['answered_only']):>13} | items {d['items']}")
         for row in s["sensitivity"]:
-            out.append(f"  with tier weights {row['weights']}: headline {row['headline']} {row['ci']}")
+            out.append(f"  with tier weights {row['weights']}: levels cleared {row['headline']} {row['ci']}")
     return "\n".join(out)
 
 

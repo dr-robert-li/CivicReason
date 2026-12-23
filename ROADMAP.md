@@ -19,6 +19,7 @@ What the freeze has to settle, which is the list the specification keeps open:
   specification), the other modules and types have not, and no model has run on the
   whole benchmark as it now stands.
 - The weight of each tier in the headline.
+- Which modules are on the Frontier list. The eight there are candidates; each has to pass the four tests in the specification.
 - The scored seed set. The seeds in `config.json` are placeholders; their number, six scenarios per module and
   level, is settled.
 - Rows and wording of the archetype table. The usual direction of each lever for each role has had one reader.

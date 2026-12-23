@@ -120,9 +120,9 @@ def test_scores_intervals_ranks():
     flip["score"], flip["outcome"] = 0.0, "wrong"
     s = score.summarize(a)
     assert s == score.summarize(a), "the bootstrap is seeded"
-    assert s["headline_ci"][0] <= s["headline"] <= s["headline_ci"][1] and s["items"] == 40
+    assert s["score_ci"][0] <= s["score"] <= s["score_ci"][1] and s["items"] == 40
     by_hand = 100 * sum(sum(r["score"] for r in a.values() if r["module"] == m and r["level"] == lv) / 10 for m in ("alpha", "beta") for lv in (12, 60)) / 4
-    assert abs(s["headline"] - by_hand) < 0.01
+    assert abs(s["score"] - by_hand) < 0.01 and abs(s["headline"] - by_hand / 50) < 0.01
     assert set(s["tree"]["children"]["foundations"]["children"]["alpha"]["children"]) == {"12", "60"}
     assert score.compare(a, b)["separable"] and not score.compare(b, c)["separable"]
     assert score.compare(a, a)["diff"] == 0
@@ -154,7 +154,7 @@ def test_score_tree_rolls_up_to_the_headline():
     s = score.summarize(rows)
     tree, its = s["tree"], score.items(rows)
     assert list(tree["children"]) == ["foundations"] and s["tier_weights"] == {"foundations": 1.0} and s["sensitivity"] == []
-    assert tree["score"] == s["headline"] == tree["children"]["foundations"]["score"] and tree["ci"] == s["headline_ci"] and tree["path"] == ""
+    assert tree["score"] == s["score"] == tree["children"]["foundations"]["score"] and tree["ci"] == s["score_ci"] and tree["path"] == ""
     seen = []
     for node in _walk(tree):
         kids = node.get("children")
@@ -171,7 +171,7 @@ def test_score_tree_rolls_up_to_the_headline():
     assert sorted(seen) == sorted(its) and tree["children"]["foundations"]["children"]["alpha"]["children"]["12"]["children"]["0"]["path"] == "foundations/alpha/12/0"
     # the answered-only score is the same roll-up over the answered items alone, and missing answers only ever lower the headline
     answered = {i: r for i, r in rows.items() if r["outcome"] == "answered"}
-    assert s["answered_only"] == score.summarize(answered)["headline"] > s["headline"] and 0 < s["no_answer_rate"] < 1
+    assert s["answered_only"] == score.summarize(answered)["score"] > s["score"] and 0 < s["no_answer_rate"] < 1
     assert s["outcomes"] == {"answered": len(answered), "no_answer": len(rows) - len(answered), "truncated": 0, "timeout": 0, "api_error": 0}
     text = score.render(*score.rank({"m": rows}))
     assert "no-answer rate" in text and "answered-only" in text
@@ -189,16 +189,16 @@ def test_tier_weights_and_sensitivity():
     s = score.summarize(rows)
     tiers = s["tree"]["children"]
     d, f = tiers["dilemmas"]["score"], tiers["foundations"]["score"]
-    assert s["tier_weights"] == {"dilemmas": 0.6, "foundations": 0.4} and abs(s["headline"] - (0.6 * d + 0.4 * f)) < 0.02
+    assert s["tier_weights"] == {"dilemmas": 0.6, "foundations": 0.4} and abs(s["score"] - (0.6 * d + 0.4 * f)) < 0.02
     units = [m["score"] for t in tiers.values() for m in t["children"].values()]
-    assert len(units) == 5 and abs(s["headline"] - sum(units) / 5) < 0.02
+    assert len(units) == 5 and abs(s["score"] - sum(units) / 5) < 0.02 and abs(s["headline"] - sum(units) / 5 / 50) < 0.02, "two levels were run"
     assert [r["weights"]["dilemmas"] for r in s["sensitivity"]] == list(score.SENSITIVITY)
     for r in s["sensitivity"]:
         w = r["weights"]["dilemmas"]
-        assert abs(r["headline"] - (w * d + (1 - w) * f)) < 0.02 and r["ci"][0] <= r["headline"] <= r["ci"][1]
-        assert score.summarize(rows, weights=r["weights"])["headline"] == r["headline"]
+        assert abs(r["headline"] - (w * d + (1 - w) * f) / 50) < 0.02 and r["ci"][0] <= r["headline"] <= r["ci"][1]
+        assert abs(score.summarize(rows, weights=r["weights"])["headline"] - r["headline"]) < 0.011, "the same to a rounding of the last digit"
     heavy = score.summarize(rows, weights={"dilemmas": 7, "foundations": 3})
-    assert heavy["tier_weights"] == {"dilemmas": 0.7, "foundations": 0.3} and abs(heavy["headline"] - (0.7 * d + 0.3 * f)) < 0.02
+    assert heavy["tier_weights"] == {"dilemmas": 0.7, "foundations": 0.3} and abs(heavy["score"] - (0.7 * d + 0.3 * f)) < 0.02
     assert heavy["tree"]["children"]["dilemmas"]["weight"] == 0.7 and heavy["tree"]["children"]["dilemmas"]["score"] == d
     # a weight for a tier the file does not have changes nothing
     assert score.summarize(_rows(0.9, 4), weights={"dilemmas": 0.7, "foundations": 0.3})["headline"] == score.summarize(_rows(0.9, 4))["headline"]
@@ -658,7 +658,7 @@ def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
     rows = score.load(tmp_path / "a.jsonl")
     assert all(r["final"] == r["expected"] and r["outcome"] == "answered" and r["sub_scores"] is None for r in rows.values())
     s = score.summarize(rows)
-    assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) - 10 * len(PLAIN) - 3 and s["paired_items_consistent"] == 1.0
+    assert s["score"] == 100.0 and s["headline"] == 10.0 and len(s["reach"]["at_top"]) == len(MODULES) and s["items"] == 2 * len(CELLS) - 10 * len(PLAIN) - 3 and s["paired_items_consistent"] == 1.0
     tiers = s["tree"]["children"]
     mods = {m: d for t in tiers.values() for m, d in t["children"].items()}
     assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0

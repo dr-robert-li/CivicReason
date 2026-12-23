@@ -510,7 +510,7 @@ def demo():
             rows = score.load(out)
             assert rows["stub/1/4/q0"]["outcome"] == "answered" and rows["stub/1/4/q0"]["final"] == "4"
             s = score.summarize(rows)
-            assert s["headline"] == 40.0 and s["outcomes"]["truncated"] == 1 and s["tokens_per_request"]["completion"] == 7
+            assert s["score"] == 40.0 and s["outcomes"]["truncated"] == 1 and s["tokens_per_request"]["completion"] == 7
             assert s["calibration"]["expected_calibration_error"] == 45.0 and s["calibration"]["without_confidence"] == 3
         finally:
             server.shutdown()

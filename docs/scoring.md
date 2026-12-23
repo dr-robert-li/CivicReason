@@ -10,7 +10,7 @@ python -m civicreason.score results/*.jsonl --out results/summary.json
 
 This prints a rank table and, per model, the headline, both tiers, each module and question type by level, and
 the Dilemmas score by theme. Every score has its no-answer rate and its answered-only score beside it. The
-summary file holds the whole score tree: headline, tier, module or question type, level, scenario, item.
+summary file holds the whole score tree: whole file, tier, module or question type, level, scenario, item.
 
 Under that comes a table by level: one row for the whole file, one per tier, one per tier and level. It shows
 how many replies ran out of tokens, how many were complete but gave no usable answer, how many output tokens
@@ -34,7 +34,7 @@ python -m civicreason.trace results/summary.json results/my-model.jsonl --item a
 ```
 
 The first two list every request under a node of the tree with its outcome and score (`--node /` is the
-headline). The third prints one item: its prompt, the reply, the reasoning, the expected answer and the score.
+whole file). The third prints one item: its prompt, the reply, the reasoning, the expected answer and the score.
 
 ```
 python -m civicreason.score --baselines
@@ -51,8 +51,17 @@ of thumb score about 0.
 
 ## Read the output
 
-- Headline: 0 to 100, a weighted average of the two tier scores (see above for the weights). A tier score is the
-  plain average of its module (or question type) scores, and a module score is the average of its levels.
+- Levels cleared, the headline: the shares right at each level, added up over the levels. A model right on everything up to level 4, half the
+  time at level 5 and never above has cleared 4.5. It is averaged over the modules (or question types) of a tier, then
+  over the tiers (see above for the weights). Levels are in order but are not equal steps, so 8 is not twice 4.
+- "OR MORE": some modules still score 50 or more at the highest level that was run, so where the model stops there is not known. They are listed
+  under "at the top".
+- "PARTIAL": not every level from 1 up was run, so the count is not comparable with a full one.
+- CORE and FRONTIER: two rankings that are never blended. The Core is every module at levels 1 to 10 and is the headline. The Frontier is the few
+  modules meant to go on past level 10, at every level they have. Its list is of candidates for now. The two share their items up to level 10.
+- "levels cleared within output tokens": the count if a reply had to be finished within that many tokens. `n/a` means a reply was cut at a lower limit, so
+  it cannot be said. Use it to see how much work a result took. It ranks nothing.
+- Score, 0 to 100: the plain average over levels, then modules, then the weighted tiers. This is the scale of every other table.
 - Theme scores: the Dilemmas items grouped by theme instead of by question type. They are a second view of the
   same items and are not added to the headline.
 - The bracket after each score is a 95% interval. It says how much the score would move with a different draw
@@ -68,7 +77,7 @@ of thumb score about 0.
   there is no refusal detection. Where the endpoint itself gives a signal (cut for length, content filter,
   moderation error), it is kept as a label on the row and never changes a score.
 - No-answer rate and answered-only score: how many items had no answer, and the score over the answered items
-  alone. A large gap between the headline and the answered-only score means missing answers, not wrong ones.
+  alone. A large gap between the score and the answered-only score means missing answers, not wrong ones.
 - Table by level, `dilemmas/8/own` and `dilemmas/8/search` (and the same under levels 9 and 10): only for result
   files of version 0.3, under which a Dilemmas scenario from level 8 asked one question of its type and the
   search item. The level's score is the mean over both; these two rows show each alone. Under this version the

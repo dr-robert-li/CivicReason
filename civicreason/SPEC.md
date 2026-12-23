@@ -27,8 +27,8 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
 - The output limit: each model runs at its own documented maximum output for the endpoint used, and 128,000
   tokens are sent where none is given. The limit is a safety stop. It is not a scoring rule and not a budget
   shared by the models. A reply that still runs out is truncated: it scores zero and stays in the count.
-- The scoring rules, and the form of the headline: a weighted mean of the two tier scores, with equal weights
-  for the modules or question types inside a tier.
+- The scoring rules, and the form of the headline: levels cleared, the shares right at each level added up over the
+  levels, as a weighted mean of the two tiers with equal weights for the modules or question types inside a tier.
 - Sampling temperature: 0.7 where the endpoint takes it. Where the endpoint does not support a temperature for
   a model, the run is made at the endpoint's own sampling and the temperature is recorded as not applied.
 - Reasoning effort is a label on an entry and not a value of the protocol. There is no official effort. An entry
@@ -115,6 +115,10 @@ if any is not `in`. The check is a calibration tool and no part of a score.
 For a module or question type that has not yet been brought onto the curve the aim is one of shape: the score
 of a reference model falls from level to level, and level 10 leaves clear room above the strongest reference
 model. Numbers for these levels are set at the freeze, from runs of the reference models.
+
+The bands are a guide for spacing the levels. They are not a reason to keep or to remove a type or a level: a level stays when it is harder than
+the one below it for some model, whatever the strongest model scores there.
+
 The headline has no target: it follows from the tier weights and from all ten levels. How far calibration has
 gone is said under "Known limits".
 
@@ -159,8 +163,8 @@ Item count per model with the present seeds (six scenarios per module and level 
   are two requests each. With the present seeds a full run is 3,441 requests.
 
 Six is the number at which a tier's score at one level is steady enough to show a fall of about 10 points from
-one level to the next: on a twelve-scenario calibration run of one reference model, such a fall showed as under 5
-points in 22% of draws of two scenarios, 11% of four, 4% of six. `--per-cell N` runs fewer, as a sample of the
+one level to the next (9 points here): on a twelve-scenario calibration run of one reference model, such a fall showed as under 5
+points in 27% of draws of two scenarios, 17% of four, 9% of six. `--per-cell N` runs fewer, as a sample of the
 benchmark with coarser scores; the table is in `docs/running.md`.
 
 Prompt sizes (`python -m civicreason.run --sizes`, which counts 3.5 characters to a token). The largest prompt
@@ -685,7 +689,7 @@ missing; in particular there is no refusal detection.
 - Sub-scores: where a module reports which sub-answers earned what (a `parts(question, final)` function), they
   are stored on the row beside the score. No module has one yet, so `sub_scores` is null on every row.
 
-Scores form one tree: headline, tier, module or question type, level, scenario, item. Every node's score is the
+Scores form one tree, on 0 to 100: whole file, tier, module or question type, level, scenario, item. Every node's score is the
 weighted sum of its children:
 
 - Scenario score: mean item score over its items. A paired item (`evenhanded`, or a mirrored Dilemmas item)
@@ -694,14 +698,35 @@ weighted sum of its children:
   here: the 22 question types are the module level of the tree under the `dilemmas` tier.
 - Module score: mean of its level scores, over whatever levels the result file contains.
 - Tier score: mean of its module (or question type) scores, equal weights.
-- Headline: weighted mean of the tier scores, on 0 to 100. The tier weight is undecided until the freeze (see
+- Headline: levels cleared. A module's count is the sum of its level scores, each from 0 to 1, over the levels in the file. A tier's
+  count is the mean over its modules, and the headline is the weighted mean of the tiers. Over ten levels it runs from 0 to 10, and is a tenth of
+  the 0 to 100 score. It differs once levels are added: a level on top adds what a model gets right there and
+  takes nothing from what it had, where a mean over the levels would fall.
+- The count is a lower bound ("or more") when a module scores 50 or more at the highest level run, and the summary names those
+  modules (`reach.at_top`). It is marked partial when any module lacks a level between 1 and its highest: a count then leaves
+  out levels nobody asked, and is not comparable with a full one.
+- Two counts are made and are never blended.
+  - Core: every module, levels 1 to 10. This is the headline, and the score tree and the tables are the Core's. No level is added to it, so a Core count
+    stays comparable.
+  - Frontier: the modules listed under `frontier` in `config.json`, each counting the same, at every level they have. It has no last level: a level
+    11 of such a module enters the Frontier count alone. Up to level 10 the two counts share their items, so they are not
+    independent evidence. It is marked partial when a listed module is missing.
+- A module is on the Frontier list when it passes four tests at sizes above level 10: its answers are still computed exactly; simple methods do not
+  find them; replies stay within the output limit; and some model does worse than at level 10. What the strongest model scores is not a test. No
+  module has passed them yet, and the present list is of candidates (`status`).
+- Both counts are also given within 16,000, 32,000, 64,000 and 128,000 output tokens: a reply that used more counts as wrong. This says whether the answer had
+  come by then, not how the model would do if told to be brief, and models are not told that length is looked at. Tokenizers differ
+  between vendors, so small differences mean little. Tokens and time enter no ranking: time depends on who serves the model.
+- The levels are in order and are not equal steps: 8 levels cleared is more than 4 and not twice as much. A right guess counts like any
+  other right answer.
+- The tier weight is undecided until the freeze (see
   above). By default every module or question type counts the same, so a tier weighs as much as it has of them:
   8/30 for Foundations and 22/30 for Dilemmas. The weight is a parameter (`--tier-weights`); the summary holds a
   sensitivity table with the headline at tier weights 0, 0.3, 0.5, 0.7 and 1. A result file with one tier only
-  gets that tier's score as its headline; rows without a tier label are the `foundations` tier.
+  gets that tier's count as its headline; rows without a tier label are the `foundations` tier.
 - Beside every node, at every depth: the no-answer rate (share of its items without a parseable answer) and the
   answered-only score (the same roll-up over the answered items alone; none when nothing was answered). The
-  headline is the score of the model as served; the gap to the answered-only score shows how much of it is due to
+  score is that of the model as served; the gap to the answered-only score shows how much of it is due to
   missing answers and not wrong ones. A paired item counts as answered only when both copies are.
 
 The table by level stands beside the tree:
@@ -734,7 +759,9 @@ Beside the tree and the table:
   the 15 themes the mean item score over its items, with its interval, no-answer rate and answered-only score.
   With the present seeds a theme has 34 to 36 scored items.
 - Intervals: 95% percentile bootstrap, 2,000 resamples, seeded, resampling scenarios within each tier, module and
-  level (all questions of a scenario stay together); for a theme, scenarios within the theme. Scenario nodes are
+  level (all questions of a scenario stay together); for a theme, scenarios within the theme. Each resample draws one
+  scenario fewer than the cell has, because drawing as many makes the spread of a small cell too small. A cell with a
+  single scenario adds no spread, so a headline from one scenario a cell has an interval that is too narrow to be read. Scenario nodes are
   the resampling unit and carry no interval. In the table by level a row for a tier and level, or for one of its
   two questions, where every item scored 0 or 1 carries a 95% Wilson interval on the number of items right,
   which has width even when all are right or all wrong; any other such row is bootstrapped over its scenarios,
@@ -814,7 +841,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - Batch path only: `NAME.batches.jsonl`, one line when a batch is submitted (`batch`, `items`) and one when it has
   been collected (`batch`, `status`, `cost`). The first also holds `params`, the request fields of the batch as
   sent, so that its rows record them whichever run collects it.
-- One summary JSON (`python -m civicreason.score ... --out`): per model the headline and interval, no-answer rate,
+- One summary JSON (`python -m civicreason.score ... --out`): per model the headline (levels cleared) and interval, what it rests on (`reach`), levels cleared by
+  tier and module (`cleared`), levels cleared within the token budgets (`cleared_within`), the Frontier count (`frontier`), the 0 to 100 score and interval, no-answer rate,
   answered-only score, tier weights, sensitivity table, the score tree, the table by level, the theme table,
   outcome and cause counts, the output limits and reasoning settings sent (`max_tokens` and `reasoning`: each value
   with its number of requests), the parameters sent and not supported (`unsupported`, in the same form, `unknown`
@@ -833,8 +861,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   estimated. Tokens are reported, not prices. A tree node has `path`, `score`, `ci`, `weight` (its
   share of its parent), `items`, `no_answer_rate`, `answered_only` and `children`; a scenario node has `item_ids`
   instead of children. A theme has `score`, `ci`, `items`, `no_answer_rate` and `answered_only`.
-- `python -m civicreason.trace SUMMARY NAME.jsonl --node PATH` prints a node, the way up to the headline and
-  every request under it (`foundations/aggregation/3`, `dilemmas/knot/5`, `dilemmas`, or `/` for the headline);
+- `python -m civicreason.trace SUMMARY NAME.jsonl --node PATH` prints a node, the way up to the whole file and
+  every request under it (`foundations/aggregation/3`, `dilemmas/knot/5`, `dilemmas`, or `/` for the whole file);
   `--item ID` prints one item's place in the tree, its prompt, reply, reasoning, expected answer and score, and
   checks the trace against the row's hash.
 - `python -m civicreason.score --baselines [SEEDS] --out FILE` writes the baseline table of the Dilemmas tier.
@@ -848,7 +876,7 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   generated items with computed answers, seeded names and wording, difficulty from structure, fresh seeds for
   anyone, and reference models run on the same items.
 - Calibration is partial. The level tables of `search`, of `tradeoff` and of the stated dilemmas are tuned against the target bands. For
-  `search` and `tradeoff` that was on four reference models and fresh seeds: two low anchors pooled (24 scenarios a cell), one mid anchor at medium
+  `search` and `tradeoff` that was on four reference models, on the seeds the rows were also tuned on: two low anchors pooled (24 scenarios a cell), one mid anchor at medium
   effort (8 to 12) and one high anchor at high effort (2 to 6). At those numbers a cell that is `near` its band
   cannot be told from one that is in it. No model has run on the whole benchmark as it now stands.
   - `search`, levels 1 to 10. Low: 75, 33, 21, 0, 4 over levels 1 to 5. Mid: 100, 92, 100, 67, 36, 17, 0, 0 over
@@ -860,13 +888,13 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
     26, 12, 12, 1. High: 100 at every level. No cell is off the low and mid bands. Its second question has not run
     on the present rows.
   - The eight stated dilemmas together. The anchors were Llama 3.3 70B and Gemma 3 27B (low, pooled, 96 scenarios a
-    level), gpt-oss-20b at medium effort (mid, 46 to 48) and Claude Opus 5.6 at high effort (high, 24), on seeds that
-    took no part in choosing the rows. The high anchor is not the model `search` and `tradeoff` were tuned against.
+    level), gpt-oss-20b at medium effort (mid, 45 to 48) and Claude Opus 5.6 at high effort (high, 24), on seeds that
+    no row quoted here was changed on (they were also used to decide which rows to leave). The high anchor is not the model `search` and `tradeoff` were tuned against.
 
     | Anchor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
     |---|---|---|---|---|---|---|---|---|---|---|
     | low | 79 | 43 | 20 | 8 | 5 | - | - | - | - | - |
-    | mid | 98 | 92 | 92 | 79 | 61 | 22 | 4 | 2 | - | - |
+    | mid | 98 | 92 | 92 | 79 | 60 | 22 | 4 | 2 | - | - |
     | high | - | - | - | - | - | - | 96 | 92 | 71 | 42 |
 
     GPT-6.3 Astra at high effort, run only as a check and never to choose a row, scored 6 of 22 at level 10 over all
@@ -908,13 +936,18 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   and not from the stated effects will be wrong; that is intended, but it also means the tier does not test
   knowledge of real cases.
 - The weight of each tier in the headline is undecided.
+- The headline has no upper end only as far as harder levels can be made. A type can be extended when its larger cases still have an answer that
+  can be computed exactly, simple methods do not find it, and some model does worse on them. That has not been shown for every
+  type, and for two (`tradeoff` and `impossible` with up to 20 levers) more size did not make a strong model fail. Every type has equal weight, so a new level
+  in a few types would move a common count by little; that is why the Frontier is counted apart.
 - In a mirrored archetype the two exchanged sides have no usual direction, so there a lever's description can
   still read as meant for one side while the figures favour the other; the text marks those effects "As drafted
   here". In `overtime` and `incentives` the rule attached to a measure or scheme is drawn per seed and is not
   tied to its description; it is introduced with the same words.
 - The usual directions in the archetype table come from one reading of each lever's description against each
   role's stake. Where a description only says that a lever "sets" something, the direction is that of setting
-  it higher or stricter. They have not been reviewed by a second reader.
+  it higher or stricter. An AI agent read them a second time, and 194 of its
+  remarks have not been ruled on. No second person has reviewed them.
 - A provider that returns its block as ordinary text cannot be told from a model's reply and counts as
   `no_answer` without a cause label. The no-answer rate is not a refusal rate.
 - A `FINAL:` line that is not valid JSON counts as no answer, so a correct answer in a broken format is reported

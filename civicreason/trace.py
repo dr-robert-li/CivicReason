@@ -2,7 +2,7 @@
 
     python -m civicreason.trace SUMMARY RUN_FILE --node foundations/aggregation/3   # the items under a score node
     python -m civicreason.trace SUMMARY RUN_FILE --node dilemmas/knot               # a question type of the Dilemmas tier
-    python -m civicreason.trace SUMMARY RUN_FILE --node /                           # the headline
+    python -m civicreason.trace SUMMARY RUN_FILE --node /                           # the whole file
     python -m civicreason.trace SUMMARY RUN_FILE --item aggregation/3/101/q0        # one item: prompt, reply, reasoning, key, score
 
 SUMMARY is the JSON written by `civicreason.score --out`; RUN_FILE is one result file written by `civicreason.run`.
@@ -76,7 +76,7 @@ def mend(path):
 
 
 def _find(node, want, above=()):
-    """The nodes from the headline down to the first node that `want` accepts, or None."""
+    """The nodes from the whole file down to the first node that `want` accepts, or None."""
     above = above + (node,)
     if want(node):
         return above
@@ -87,7 +87,7 @@ def _find(node, want, above=()):
 
 
 def _line(n):
-    return (f"{n['path'] or 'headline'}: score {n['score']}{' ' + str(n['ci']) if n['ci'] else ''}; no-answer rate {n['no_answer_rate']}; "
+    return (f"{n['path'] or 'whole file'}: score {n['score']}{' ' + str(n['ci']) if n['ci'] else ''}; no-answer rate {n['no_answer_rate']}; "
             f"answered-only score {n['answered_only']}; items {n['items']}; weight in parent {n['weight']}")
 
 
@@ -103,7 +103,7 @@ def _requests(rows, item_id):
 
 
 def node_text(tree, rows, path):
-    """A score node: the way up to the headline, its children, and every request under it."""
+    """A score node: the way up to the whole file, its children, and every request under it."""
     found = _find(tree, lambda n: n["path"] == path.strip("/"))
     if not found:
         return None
@@ -144,7 +144,7 @@ def main(argv=None):
     ap.add_argument("summary", help="summary JSON written by civicreason.score --out")
     ap.add_argument("run_file", help="one result file written by civicreason.run; its traces are read from beside it")
     what = ap.add_mutually_exclusive_group(required=True)
-    what.add_argument("--node", help="path of a score node, for example foundations/aggregation/3, or / for the headline")
+    what.add_argument("--node", help="path of a score node, for example foundations/aggregation/3, or / for the whole file")
     what.add_argument("--item", help="an item id")
     args = ap.parse_args(argv)
     name = Path(args.run_file).stem

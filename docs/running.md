@@ -58,17 +58,17 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   score moves more from one draw of scenarios to the next, and a real difference between two levels or two
   models can fail to show. The figures below come from one 2024-era reference model on Dilemmas levels 1 to 3
   with twelve scenarios per question type and level (a calibration run under draft 0.3, 1,120 requests), where
-  the tier score fell by about 10 points from each level to the next (95% intervals -14.8 to -4.7 and -13.8 to
-  -4.1). Scenarios were drawn again from the twelve, 4,000 times at each size; the columns are for the step from
+  the tier score fell by about 9 points from each level to the next (95% intervals -14.9 to -3.2 and -13.8 to
+  -3.7). Scenarios were drawn again from the twelve, 4,000 times at each size; the columns are for the step from
   level 1 to level 2.
 
-  | Scenarios per module and level | Spread of the step (standard deviation, points) | The 10-point fall shows as under 5 points | It shows as flat or as a rise |
+  | Scenarios per module and level | Spread of the step (standard deviation, points) | The 9-point fall shows as under 5 points | It shows as flat or as a rise |
   |---:|---:|---:|---:|
-  | 2 | 6.3 | 22% of draws | 5% |
-  | 3 | 4.7 | 16% | 2% |
-  | 4 | 3.9 | 11% | 0.4% |
-  | 6 | 2.8 | 4% | under 0.1% |
-  | 8 | 2.0 | 0.5% | under 0.1% |
+  | 2 | 6.6 | 27% of draws | 8% |
+  | 3 | 5.0 | 21% | 4% |
+  | 4 | 4.2 | 17% | 1% |
+  | 6 | 3.0 | 9% | under 0.1% |
+  | 8 | 2.1 | 2% | under 0.1% |
 
   Drawing from only twelve scenarios understates the spread a little at the larger sizes. These are figures for
   a whole tier at one level; a single module or question type at one level rests on a few items at any of these

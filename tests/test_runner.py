@@ -185,7 +185,7 @@ def test_direct_path_streams_and_writes_rows_and_traces(stub, tmp_path):
     rows = score.load(out)
     assert by("outcome")[8:] == ["answered", "api_error", "api_error"] and len(trace.read(trace.path_for(out))) == len(its) + 1  # two failed again, with the same empty record
     s = score.summarize(rows)
-    assert s["outcomes"] == {"answered": 5, "no_answer": 3, "truncated": 1, "timeout": 0, "api_error": 2} and s["items"] == 9 and s["headline"] == round(400 / 9, 2)
+    assert s["outcomes"] == {"answered": 5, "no_answer": 3, "truncated": 1, "timeout": 0, "api_error": 2} and s["items"] == 9 and s["score"] == round(400 / 9, 2)
     assert s["causes"] == {"content_filter": 1, "length": 1, "moderation": 1} and s["cost_usd"] == 2.0 and s["served_provider"] == "StubCo"
     # an endpoint that does not stream gives the same reply
     assert run.run(_items(["right"]), stub.url, "author/m", tmp_path / "whole.jsonl", extra={"stream": False}, timeout=10) == 1
@@ -230,7 +230,7 @@ def test_timeout_is_its_own_outcome(stub, tmp_path):
     assert run.run(its, stub.url, "m", out, timeout=0.2) == 0 and len(stub.seen) == 3, "a time-out is not asked again"
     s = score.summarize(rows, resamples=10)
     assert s["outcomes"] == {"answered": 2, "no_answer": 0, "truncated": 0, "timeout": 1, "api_error": 0}
-    assert s["items"] == 3 and s["headline"] == round(200 / 3, 2) and s["causes"] == {"timeout": 1} and s["levels"][0]["timeout_rate"] == round(1 / 3, 4)
+    assert s["items"] == 3 and s["score"] == round(200 / 3, 2) and s["causes"] == {"timeout": 1} and s["levels"][0]["timeout_rate"] == round(1 / 3, 4)
     assert s["levels"][0]["truncation_rate"] == 0 and s["levels"][0]["completed_only"] == 100.0
     assert run.run(_items(["slow"] * 5), stub.url, "m", tmp_path / "hung.jsonl", timeout=0.2) == run.CONFIG["max_consecutive_errors"]
 
@@ -291,7 +291,7 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     assert score.cut("stop", 30400, 32000) and score.cut("length") and not score.cut("stop", 30399, 32000) and not score.cut("stop", 30400) and not score.cut("stop", None, 32000)
     s = score.summarize(rows, resamples=50)
     assert s["items"] == 20 and s["outcomes"] == {"answered": 15, "no_answer": 1, "truncated": 3, "timeout": 1, "api_error": 0}
-    assert s["headline"] == round((80 + 80 + 50 + 100) / 4, 2), "a truncated reply scores 0 and stays in the denominator"
+    assert s["score"] == round((80 + 80 + 50 + 100) / 4, 2), "a truncated reply scores 0 and stays in the denominator"
     assert s["cut_below_cap"] == 1 and score.cut_short(rows["stub/2/4/q0"]) and not score.cut_short(rows["stub/1/8/q0"]), "stopped for length at 5,000 of 32,000: not by the cap"
     assert s["max_tokens"] == {"32000": 15, "64000": 4, "not set": 1} and s["reasoning"] == {"not set": 1, '{"effort": "high"}': 1, '{"effort": "medium"}': 18}
     table = {r["row"]: r for r in s["levels"]}
@@ -308,7 +308,7 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     assert (three["score"], three["truncation_rate"], three["timeout_rate"], three["completed_only"]) == (50.0, 0.25, 0.25, 100.0)
     assert three["within"] == {"16000": 25.0, "32000": 25.0, "64000": 50.0, "128000": None} and three["censored"]
     assert four["within"] == {"16000": None, "32000": None, "64000": None, "128000": None} and four["tokens"] == {"median": None, "p90": None, "max": None, "reasoning_share": None, "reasoning_median": None, "answer_median": None, "reasoning_reported": 0}
-    assert table["all"]["within"]["64000"] is None and table["all"]["score"] == s["headline"] and table["all"]["ci"] == s["headline_ci"] and table["all"]["interval"] == "bootstrap"
+    assert table["all"]["within"]["64000"] is None and table["all"]["score"] == s["score"] and table["all"]["ci"] == s["score_ci"] and table["all"]["interval"] == "bootstrap"
     assert score.wilson(0, 18) == [0.0, 17.59] and score.wilson(18, 18) == [82.41, 100.0], "an interval with width where the bootstrap of a cell of all zeros has none"
     text = score.render(*score.rank({"old": rows}, resamples=50))
     assert "output limit sent MIXED" in text and "BELOW" not in text and "reasoning MIXED" in text
@@ -503,7 +503,7 @@ def test_trace_command(stub, tmp_path, capsys):
     capsys.readouterr()
     show = lambda *args: (trace.main([str(summary), str(out), *args]), capsys.readouterr().out)[1]
     text = show("--node", "foundations/stub/1")
-    assert text.splitlines()[0].startswith(f"headline: score {tree['score']}") and "    foundations/stub/1: score 66.67" in text
+    assert text.splitlines()[0].startswith(f"whole file: score {tree['score']}") and "    foundations/stub/1: score 66.67" in text
     assert "child 0: score 100.0" in text and "stub/1/0/q0  answered  1.0" in text and "stub/1/1/q0  no_answer  0.0" in text and "knot/" not in text.split("requests under")[1]
     assert "knot/1/1/q0  truncated  0.0  length" in show("--node", "/") and "knot/1/1/q0  truncated" in show("--node", "dilemmas")
     text = show("--item", "stub/1/0/q0")

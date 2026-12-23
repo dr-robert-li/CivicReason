@@ -65,7 +65,10 @@ The top levels are built with room for models stronger than today's.
 
 ## Reading a result
 
-- The headline is 0 to 100, with a 95% interval. There is no pass mark: the benchmark ranks.
+- The headline is levels cleared: the shares right at each level, added up from level 1. It has a 95% interval, and says "or more" where a
+  model is still right half of the time at the top level. Harder levels can be added without changing what earlier levels gave.
+  A second count, the Frontier, covers the few question types meant to go on past level 10 and is never blended with the first.
+  (`v0.5.0` prints a 0 to 100 score as its headline.) There is no pass mark: the benchmark ranks.
 - An item with no usable answer scores zero, whatever the reason. A reply that ran out of tokens has not answered.
 - In Dilemmas, where more than one answer can be valid, any valid answer scores in full: a proposal is run through
   the scenario's own rules and is not compared with one stored answer.
@@ -112,6 +115,7 @@ Some models were run from a 4-bit file or by a provider that serves 4 bits, not 
 | [docs/scoring.md](docs/scoring.md) | the scorer, tier weights, baselines, traces of a score, how to read each table |
 | [docs/dilemmas.md](docs/dilemmas.md) | the 22 question types, the scenarios, the search question and the stated dilemmas |
 | [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard in full: intervals, tiers, levels 1 to 5, how each run was made |
+| [docs/experiments/](docs/experiments/) | the experiment log: what was tried while the benchmark was built, and what was decided |
 | [docs/development.md](docs/development.md) | changing the difficulty, and the tests |
 | [civicreason/SPEC.md](civicreason/SPEC.md) | the full rules: what is fixed, what is open until 1.0, known limits |
 | [civicreason/samples/](civicreason/samples/) | a sample of every module and question type at every level, with its computed answer |
