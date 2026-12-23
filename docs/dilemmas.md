@@ -2,7 +2,8 @@
 
 Part of the [CivicReason](../README.md) documentation. The full rules are in [SPEC.md](../civicreason/SPEC.md).
 
-Thirteen question types are set in a scenario, and a fourteenth, `search`, is a table and a question:
+The tier has 22 question types. Thirteen are set in a scenario, `search` is a table and a question, and the last eight
+are stated dilemmas:
 
 | Question type | What is asked |
 |---|---|
@@ -20,6 +21,14 @@ Thirteen question types are set in a scenario, and a fourteenth, `search`, is a 
 | timing | whether to act now, wait for news or pay to keep the choice open |
 | delay | who gives way in a standoff where every round of holding out costs everyone |
 | search | the one cheapest set of priced measures that gives every party what it needs |
+| border | which equal split of a federation into two states cuts the least total strength of ties |
+| rescue | the least public money that gets everyone paid when every payment is frozen |
+| claims | which site to claim first when two powers claim in turn, and how far ahead that puts the first |
+| slots | which orbital slot each network should get when every pair disturbs each other |
+| launch | the order in which expeditions should pass shared yards |
+| colonies | whom to mark out, at the lowest price, so that identical colonies stop acting alike |
+| copies | one rule for all copies of a mind when no copy knows where it is |
+| worlds | a ranking of possible worlds that do not hold the same people, when their claims run in circles |
 
 The stories come from a table of 104 archetypes over 15 themes
 ([civicreason/dilemmas/archetypes.md](../civicreason/dilemmas/archetypes.md)): political economy, generations,
@@ -42,7 +51,7 @@ level 5 a scenario has up to 14 parties, 7 levers, 14 listed groups, 18 states o
 level 7 up to 24 parties, 8 levers, 48 listed groups, 162 states or 360 rounds. A level 5 prompt runs to about
 1,300 to 3,000 tokens and a level 10 prompt to about 3,000 to 8,300.
 
-Every question type asks the same questions at all ten levels. A type set in a scenario asks two, and they
+The sizes above are those of the thirteen types set in a scenario. Every question type asks the same questions at all ten levels. A type set in a scenario asks two, and they
 count equally; from level 8 the scenario grows again at each level (more parties, plans, rounds, states, joint
 effects or listed groups, by question type). The one exception is `impossible`, which asks only its count at
 levels 8 to 10.
@@ -51,14 +60,23 @@ levels 8 to 10.
 each party needs: 4 measures for 2 parties at level 1, 13 for 3 at level 5, and 42, 54 and 72 measures for 7, 9
 and 12 parties at levels 8, 9 and 10. The model has to name the one cheapest set of measures that meets every
 need. Only exactly that set scores; a set that works but costs more scores 0. Its score says how well a model
-searches a stated table, and at the top levels it is where the tier has room above today's strongest models.
+searches a stated table.
 
-The sizes of the search are still being set by
-calibration, against target scores for weak, middling and strong reference models at every level.
+The eight stated dilemmas have no scenario of the long kind either. Each tells its problem in a few sentences, prints
+every figure and asks one question. Two examples: at level 1 `border` splits 4 districts and `rescue` frees 2 parties;
+at level 10 they split 28 districts and free 22 parties. Any best answer scores 1 and anything else 0; the total stated
+with it is not scored, except in `claims`, where the answer alone could be guessed. From level 7 a case is used only if
+a rule of thumb and step-by-step improvement miss the best answer or seldom find it.
+
+`search` and the stated dilemmas are where the tier has room above today's strongest models. Their sizes are still being
+set by calibration, against target scores for weak, middling and strong reference models at every level. On fresh
+seeds the eight stated dilemmas together scored 79, 43, 20, 8 and 5 at levels 1 to 5 for two weak models, 98 falling to 2
+over levels 1 to 8 for a middling one, and 96, 92, 71 and 42 at levels 7 to 10 for a strong one. A single type rests on a
+few cases a level. Where they miss the targets is listed under "Known limits" in the specification.
 
 Three things to know when reading Dilemmas results:
 
-- Any valid answer scores in full. A proposed package, route or set of top-ups is run through the scenario's own
+- Any valid answer scores in full (in the stated dilemmas and `search`: any best answer). A proposed package, route or set of top-ups is run through the scenario's own
   rules; it is not compared with one stored answer. A proposal that passes but is not a full answer earns partial
   credit only for what it adds over a stated reference: the average passing package, or what taking the
   best-looking step at a time would cost.

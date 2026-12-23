@@ -22,7 +22,7 @@ official effort, and one model at two efforts is two entries. The line also name
 does not support for the model, which means it was not applied.
 
 How much each tier counts in the headline is not decided yet. By default every module and question type counts
-the same, which gives Foundations 8/22 and Dilemmas 14/22. `--tier-weights dilemmas=0.7,foundations=0.3` sets
+the same, which gives Foundations 8/30 and Dilemmas 22/30. `--tier-weights dilemmas=0.7,foundations=0.3` sets
 other weights, and the output always shows the headline under several weights.
 
 To see what is behind a score:
@@ -45,7 +45,9 @@ answering at random, and (where a choice is asked for) taking the best-looking s
 model's Dilemmas scores against these. The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
 on every question (about 20 on the package of `tradeoff` levels 1 to 3, which have 16 to 27 packages), and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
 are generated so that it stops short of a full answer. On `search`, doing nothing and the
-step-by-step baseline score 0 in every scenario.
+step-by-step baseline score 0 in every scenario. The eight stated dilemmas (`border` to `worlds`) have so few possible
+answers at levels 1 to 4 that a random one is right up to about half the time; from level 7 a random answer and the rule
+of thumb score about 0.
 
 ## Read the output
 

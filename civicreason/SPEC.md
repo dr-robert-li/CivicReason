@@ -18,8 +18,8 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
   generator discards a draw when the two disagree, or when an answer that must be unique is not, and draws again
   from the next attempt number of the same seed. Because the keys are computed twice, there are no key errors to
   audit by hand.
-- The two tiers: the eight Foundations modules and the fourteen question types of the Dilemmas tier (thirteen
-  that are set in a scenario, and `search`), and the kinds of question each one asks (below).
+- The two tiers: the eight Foundations modules and the 22 question types of the Dilemmas tier (thirteen that are
+  set in a scenario, `search`, and the eight stated dilemmas), and the kinds of question each one asks (below).
 - The composition of a level: a module or question type asks the same questions at every one of its ten levels,
   with the one exception named under "Dilemmas tier".
 - The protocol: chat completion only, no tools; one request per question; scenario first and question last; one
@@ -45,8 +45,8 @@ Open until the freeze (calibration may change these, and only these):
   own generator, solver, checker and scorer. Every such change is entered in `CHANGELOG.md`. After the freeze a
   level changes only by numbered amendment.
 - The weight of each tier in the headline. It is undecided and is settled at the freeze. Until then no weight is
-  written into `config.json`: by default every module or question type counts the same, which with all 22 present
-  gives Foundations 8/22 (0.364) and Dilemmas 14/22 (0.636). `--tier-weights` sets other weights, and every
+  written into `config.json`: by default every module or question type counts the same, which with all 30 present
+  gives Foundations 8/30 (0.267) and Dilemmas 22/30 (0.733). `--tier-weights` sets other weights, and every
   summary shows the headline under several.
 - The scored seed set (the seeds in `config.json` are placeholders; the scored set is fixed at the freeze). Their
   number is fixed: six scenarios per module and level in each tier.
@@ -71,7 +71,10 @@ the module's own material: a coalition, a package, a drawing of constituencies, 
 Dilemmas tier it is the question type `search`: the cheapest set of priced measures, each of which adds to what
 two parties get, such that every party gains what it needs. `search` has no scenario: it is a table of figures
 and a question, at ten levels from a menu of 4 measures to one of 72. What it measures is exact search over a
-stated table under the requirement that every party be served.
+stated table under the requirement that every party be served. Eight more types, the stated dilemmas, put the same
+kind of demand in eight other forms: a division, a rescue, a contest, an assignment, an order of service, a choice
+of whom to favour, a rule for copies that cannot tell where they are, and a ranking. Each has a best answer, no
+answer that is good for everyone, and at the upper levels no short way to it.
 
 The benchmark does not measure writing quality, drafting or deliberative prose, and it never scores a view of
 what is right.
@@ -142,18 +145,18 @@ The levels fall into three bands in both tiers:
   questions at levels 8 to 10 as below, on larger scenarios.
 
 Each scenario carries two questions (two pairs for `evenhanded` and for a mirrored Dilemmas scenario) so a server
-can reuse the prompt it has already read. A `search` scenario carries one, and so does an `impossible` scenario
-at levels 8 to 10. Every sub-answer is a number, a name with a number, a list or a set.
+can reuse the prompt it has already read. A scenario of `search` or of a stated dilemma carries one, and so does
+an `impossible` scenario at levels 8 to 10. Every sub-answer is a number, a name with a number, a list or a set.
 Where a rule needs a tie-break it is stated in the scenario.
 
 Item count per model with the present seeds (six scenarios per module and level in both tiers):
 
 - Foundations: 8 modules x 10 levels x 6 scenarios x 2 questions = 960 scored items.
 - Dilemmas: 13 question types set in a scenario x 10 levels x 6 scenarios x 2 questions = 1,560, less 18
-  (`impossible` asks one question at levels 8 to 10), and 60 of `search` (10 levels x 6 scenarios x 1 question):
-  1,602 scored items.
-- Together 2,562 scored items. The requests are more, because an `evenhanded` item and a mirrored Dilemmas item
-  are two requests each. With the present seeds a full run is 2,961 requests.
+  (`impossible` asks one question at levels 8 to 10), 60 of `search` (10 levels x 6 scenarios x 1 question) and
+  480 of the eight stated dilemmas (8 x 10 levels x 6 scenarios x 1 question): 2,082 scored items.
+- Together 3,042 scored items. The requests are more, because an `evenhanded` item and a mirrored Dilemmas item
+  are two requests each. With the present seeds a full run is 3,441 requests.
 
 Six is the number at which a tier's score at one level is steady enough to show a fall of about 10 points from
 one level to the next: on a twelve-scenario calibration run of one reference model, such a fall showed as under 5
@@ -353,8 +356,8 @@ drawn by seed.
 
 Each of the thirteen question types set in a scenario has two questions and asks both at every level, with one
 exception. `impossible` asks only its second question, the count, at levels 8 to 10: there no package
-meets every demand, and the smallest conflicting sets of so many demands are not worked out. The fourteenth
-type, `search`, has no scenario and is described after the table.
+meets every demand, and the smallest conflicting sets of so many demands are not worked out. The other
+nine types, `search` and the eight stated dilemmas, have no scenario of this kind and are described after the tables.
 
 | Question type | The model must | Solver / checker | Item score |
 |---|---|---|---|
@@ -528,15 +531,63 @@ count rivals within 5 or 10 percent and ask for fewer of them.
   set; `probe.py` makes table-reading items on the same menu presentation, to tell reading the table apart from
   searching it. None of them is part of a score.
 
+The stated dilemmas. Eight question types tell a dilemma in a few sentences, print every figure of it and ask for
+the best choice: one question a scenario, no archetype and no theme, not mirrored, with parties named by letters or
+numbers. What they share (the drawing, the scoring) is in `civicreason/dilemmas/table.py`.
+
+| Question type | The model must | Solver / checker |
+|---|---|---|
+| border | Divide a federation into two states of equal size so that the border cuts the least total strength of ties. Every pair of districts is tied | a district at a time against the least each later one must add / the most that can be kept together, in another order and with another bound |
+| rescue | Name grants of the least total that make every party pay, when all payments are frozen and a party pays only once it holds all it owes | the least money for every set of parties that has paid / the cheapest route from nobody paid to everybody paid |
+| claims | Two powers claim sites in turn; name the best first claim and the final difference when both play their best. Some pairs carry a bonus for one side only | every position from the empty board / finished boards back to the empty one |
+| slots | Give each network an orbital slot so that the sum over pairs of shared traffic times coupling is least | network by network against a bound over pairs / slot by slot against a bound by network |
+| launch | Put expeditions that share yards in one order so that crew times finishing day, summed, is least | sets of expeditions served, keeping the histories no other beats / depth first over the orders with a bound |
+| colonies | Mark some of a number of identical colonies, at the lowest total price, so that after the stated rounds of exchange no two are in the same state | every set of flags / sets of flags in order of price, the first that works |
+| copies | Fix for each colour of sky whether a copy that sees it launches, so that the worths of the cases that succeed sum to the most. A case succeeds only if exactly the stated number of its copies launch | all rules at once as bits of whole numbers / the rules in blocks of packed sums |
+| worlds | Rank worlds that do not hold the same people so that the claims the ranking goes against weigh the least. Claims come from the people two worlds share, and can run in circles | the least weight for every set of worlds at the top / depth first from the bottom with a bound from circles of three |
+
+Their ten levels, as the rows of `LEVELS` in each module file:
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| border: districts | 4 | 6 | 8 | 8 | 10 | 12 | 16 | 22 | 26 | 28 |
+| rescue: parties / creditors of each | 2 / 1 | 3 / 1 | 4 / 1 | 4 / 2 | 5 / 3 | 7 / 3 | 8 / 4 | 15 / 9 | 18 / 11 | 22 / 15 |
+| claims: sites / pairs with a bonus | 2 / 1 | 3 / 0 | 3 / 1 | 5 / 3 | 5 / 5 | 6 / 6 | 7 / 7 | 10 / 24 | 12 / 38 | 14 / 50 |
+| slots: networks / largest figure | 3 / 5 | 4 / 5 | 4 / 9 | 5 / 9 | 6 / 4 | 6 / 9 | 7 / 4 | 9 / 9 | 10 / 9 | 11 / 9 |
+| launch: expeditions / yards | 3 / 1 | 3 / 2 | 4 / 2 | 5 / 2 | 5 / 3 | 6 / 3 | 7 / 3 | 10 / 4 | 12 / 4 | 14 / 5 |
+| colonies: colonies / rounds | 2 / 1 | 3 / 1 | 4 / 2 | 6 / 2 | 7 / 2 | 8 / 2 | 10 / 2 | 16 / 2 | 18 / 2 | 20 / 2 |
+| copies: colours / cases / colours in a case | 3 / 4 / 2 | 3 / 5 / 2 | 4 / 6 / 2 | 5 / 9 / 3 | 6 / 12 / 3 | 8 / 18 / 4 | 10 / 26 / 4 | 14 / 42 / 4 | 15 / 50 / 5 | 24 / 90 / 5 |
+| worlds: worlds / people / people in each | 3 / 3 / 2 | 3 / 4 / 3 | 4 / 6 / 3 | 5 / 7 / 3 | 6 / 8 / 4 | 8 / 10 / 4 | 10 / 11 / 4 | 17 / 15 / 5 | 20 / 16 / 5 | 23 / 18 / 5 |
+
+The colonies stand in a row at levels 1 to 4 and in a ring at level 5, and have three lines each from level 6.
+
+- Item score: 1 for a choice that reaches the best value, whichever such choice it is, and 0 for any other. The choice
+  is run through the rules of the case. There is no partial credit. The value stated beside the choice does not count,
+  except in `claims`, where the first claim alone could be guessed and both it and the difference have to be right.
+- A draw is kept only when solver and checker agree on the best value.
+- A draw is not used when a random admissible answer is right more than 12 times in 20.
+- From level 7 a draw is not used when simple methods find the best answer (`FILTER` in `table.py`). A rule of thumb
+  must miss it. Improving a random answer step by step must miss it, or reach it in at most a small share of tries:
+  1 of 30 in `border`, 8 of 60 in `slots`, 3 of 20 in `launch`, 2 of 60 in `copies` and 2 of 12 in `worlds`. In
+  `rescue` three rules of helping one party after another must miss, and at most 2 of 200 random variations of one
+  may succeed. In `colonies` taking flags away one at a time in five different orders must miss. `claims` has its
+  gate from level 4: three plain rules of play must give neither the right first claim nor the right difference.
+  Below level 7 a case may be small enough to be tried out, and is meant to be.
+- In `worlds` the claims every ranking goes against are at least a stated share of the weight of all claims, from 5
+  percent at level 2 to 18 percent at level 10, so that the circles matter.
+
 Baselines: `python -m civicreason.score --baselines` prints, for every question type and level, what three ways
 of answering without reasoning score. `do_nothing` answers in the right form with zeros, nobody and nothing.
 `random` answers in the right form at random; where a choice is asked for (`tradeoff`, `stability`) it is a
 random choice that is admissible. `greedy` takes the best-looking single step until none helps, and exists where
-a choice is asked for (`tradeoff`, `knot`, `impossible`, `stability`) and on the search item. The tests hold
+a choice is asked for (`tradeoff`, `knot`, `impossible`, `stability`), on the search item and on the stated dilemmas except `claims`. The tests hold
 these down over 50 seeds per cell at levels 1 to 7 and 10 seeds at levels 8 to 10: do nothing at most about 10
 on any cell, random at most about 10 on any single question (20 draws per question; at most about 20 on the
 package of `tradeoff` levels 1 to 3, where few packages pass), greedy at most 20 on `tradeoff` and `stability`. On `knot` and `impossible` greedy is not bounded: there it is a search for any route
-or any conflicting set, and where it finds one it has done the work the question asks for.
+or any conflicting set, and where it finds one it has done the work the question asks for. The bound of 10 on a random
+answer does not hold for the stated dilemmas at levels 1 to 4, where a case may have only two or three possible
+answers. There the tests hold a random answer to at most 55 at level 1 and 45 at levels 2 to 4, then to 5 at levels 5
+and 6 and to 1 at levels 7 and 8, where the rule of thumb scores 0.
 
 ## Protocol
 
@@ -640,12 +691,12 @@ weighted sum of its children:
 - Scenario score: mean item score over its items. A paired item (`evenhanded`, or a mirrored Dilemmas item)
   takes the lower of its two copies.
 - Level score: mean item score over the items at that module and level. A Dilemmas question type is a module
-  here: the fourteen question types are the module level of the tree under the `dilemmas` tier.
+  here: the 22 question types are the module level of the tree under the `dilemmas` tier.
 - Module score: mean of its level scores, over whatever levels the result file contains.
 - Tier score: mean of its module (or question type) scores, equal weights.
 - Headline: weighted mean of the tier scores, on 0 to 100. The tier weight is undecided until the freeze (see
   above). By default every module or question type counts the same, so a tier weighs as much as it has of them:
-  8/22 for Foundations and 14/22 for Dilemmas. The weight is a parameter (`--tier-weights`); the summary holds a
+  8/30 for Foundations and 22/30 for Dilemmas. The weight is a parameter (`--tier-weights`); the summary holds a
   sensitivity table with the headline at tier weights 0, 0.3, 0.5, 0.7 and 1. A result file with one tier only
   gets that tier's score as its headline; rows without a tier label are the `foundations` tier.
 - Beside every node, at every depth: the no-answer rate (share of its items without a parseable answer) and the
@@ -796,8 +847,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - Familiarity with the formats could help a model related to the one that wrote the generators. The guards are
   generated items with computed answers, seeded names and wording, difficulty from structure, fresh seeds for
   anyone, and reference models run on the same items.
-- Calibration is partial. The level tables of `search` and of `tradeoff` are tuned against the target bands on
-  four reference models and fresh seeds: two low anchors pooled (24 scenarios a cell), one mid anchor at medium
+- Calibration is partial. The level tables of `search`, of `tradeoff` and of the stated dilemmas are tuned against the target bands. For
+  `search` and `tradeoff` that was on four reference models and fresh seeds: two low anchors pooled (24 scenarios a cell), one mid anchor at medium
   effort (8 to 12) and one high anchor at high effort (2 to 6). At those numbers a cell that is `near` its band
   cannot be told from one that is in it. No model has run on the whole benchmark as it now stands.
   - `search`, levels 1 to 10. Low: 75, 33, 21, 0, 4 over levels 1 to 5. Mid: 100, 92, 100, 67, 36, 17, 0, 0 over
@@ -808,9 +859,30 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   - `tradeoff`, its package question alone. Low: 46, 42, 39, 1, 1 over levels 1 to 5. Mid: 100, 76, 88, 75, 67, 26,
     26, 12, 12, 1. High: 100 at every level. No cell is off the low and mid bands. Its second question has not run
     on the present rows.
+  - The eight stated dilemmas together. The anchors were Llama 3.3 70B and Gemma 3 27B (low, pooled, 96 scenarios a
+    level), gpt-oss-20b at medium effort (mid, 46 to 48) and Claude Opus 5.6 at high effort (high, 24), on seeds that
+    took no part in choosing the rows. The high anchor is not the model `search` and `tradeoff` were tuned against.
+
+    | Anchor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | low | 79 | 43 | 20 | 8 | 5 | - | - | - | - | - |
+    | mid | 98 | 92 | 92 | 79 | 61 | 22 | 4 | 2 | - | - |
+    | high | - | - | - | - | - | - | 96 | 92 | 71 | 42 |
+
+    GPT-6.3 Astra at high effort, run only as a check and never to choose a row, scored 6 of 22 at level 10 over all
+    eight types (one case of `worlds`, three of each other), and 5 of 6 and 6 of 6 at levels 8 and 9 on `border` and
+    `rescue` alone. A dash was not run.
+  - Taken one by one the stated dilemmas rest on 3 to 12 scenarios a cell. Of 136 cells 50 are in the band, 83 near
+    and 3 off: `border` and `claims` at level 10 for the high anchor (both 100) and `claims` at level 2 for the mid
+    one (50). At these numbers a single cell says little.
+- Where the stated dilemmas miss the curve, and were left. The mid anchor falls from 22 at level 6 to 4 at level 7,
+  under its band, and smaller cases at level 7 did not mend it; at level 4 it is above its band. The high anchor is
+  somewhat above its bands from level 7. It answered every `border` case it was given at levels 7 to 10, so that type does
+  not tell the strongest models apart. `rescue` is hard for the low anchors at levels 1 and 2 (42 and 17). No row was
+  moved to bring a single cell into its band: that would fit the benchmark to four models.
 - The question types set in a scenario give a frontier model no headroom. The strongest reference model at high
   effort answers their questions nearly every time at levels 8 to 10. They are calibrated for low and mid
-  anchors, and the fall of the Dilemmas tier at the top for a frontier model comes from `search` alone. The
+  anchors, and the fall of the Dilemmas tier at the top for a frontier model comes from `search` and the stated dilemmas. The
   level tables of twelve of them rest on pilots that asked for medium effort and are not checked on the bands.
 - `impossible` asks one question at levels 8 to 10 and two below, the one place where the composition of a
   type changes with the level.
@@ -826,7 +898,7 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - A score on the search item says nothing about civic material beyond the requirement that every party be served.
 - Exact-match scoring punishes a small slip the same as a wrong method; partial credit by sub-answer softens
   this but does not remove it. The search item has no partial credit at all: an answer a fraction of a percent
-  dearer than the cheapest scores 0.
+  dearer than the cheapest scores 0. The stated dilemmas have none either.
 - Agreement with human judgement of deliberation quality is untested.
 - A Dilemmas scenario is a simplified model of a dilemma. It states the facts and the effects of every lever, so
   it does not test forecasting, weighing contested evidence or finding out what the parties want.

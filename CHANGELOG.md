@@ -11,6 +11,14 @@ benchmark.
 
 Composition
 
+- Eight question types join the Dilemmas tier, the stated dilemmas: `border`, `rescue`, `claims`, `slots`, `launch`,
+  `colonies`, `copies` and `worlds`. Each tells a dilemma in a few sentences, prints every figure and asks one
+  question with a best answer, at ten levels. The tier has 22 types, the benchmark 3,042 scored items in 3,441
+  requests, and the default weights are 8/30 and 22/30.
+  Why: a frontier model at high effort answers the types set in a scenario nearly every time at levels 8 to 10, so
+  the top of the tier rested on `search` alone.
+- They score 1 for any best choice and 0 otherwise. The value stated with the choice is not scored, except in `claims`.
+  From level 7 a draw is used only if simple methods miss the best answer or seldom find it.
 - `tradeoff` asks two questions of its own again: the package, and the best that passing packages reach on each
   count with the lowest cost. Under 0.4 its second question was the search item, set in the scenario.
   Why: pilot figures of 0.4 showed that the item there measures two things. Weaker models counted the levers of
@@ -18,6 +26,28 @@ Composition
   while the strongest reference model lost nothing; and a type that pairs a question such a model always answers
   with the search item cannot fall below 50 for it. The search item is asked in `search` alone, and the code
   that set it in a scenario is gone.
+
+Levels
+
+- The rows of the eight stated dilemmas after calibration. Level 7 is smaller than first set in all eight, because the
+  mid anchor scored about 0 there. `copies` 8 and 9 and `launch` 9 are smaller too, and `rescue` 10 larger.
+  `rescue`, `colonies` and `copies` draw from more cases at the lowest levels, where different seeds gave the same text.
+
+Calibration
+
+- The eight types were calibrated against the target bands on Llama 3.3 70B and Gemma 3 27B (low), gpt-oss-20b (mid)
+  and Claude Opus 5.6 at high effort (high), with GPT-6.3 Astra as a check at the top. The figures, and the places
+  where the types miss the bands, are in the known limits of the specification.
+- Level 10 of `launch` and `copies` was made smaller, scored too high, and was put back to its first size, which
+  is choosing on few results. All rows were then fixed and run again on seeds that had taken
+  no part in choosing them. Only those runs are quoted.
+- Cells were not moved one at a time into their bands. The mid anchor stays under its band at level 7, and `border`
+  does not separate the strongest models.
+
+Tests
+
+- The random baseline of the eight types is bounded over 500 answers at levels 2 to 4 and 1,000 at levels 7 and 8.
+  Fewer were too few to tell a rate from its bound.
 
 ## 0.4 (draft), 2026-12-22
 

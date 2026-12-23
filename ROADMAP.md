@@ -49,7 +49,8 @@ full benchmark has six scenarios per module and level and costs six times as muc
 A request costs mostly what the model reasons: about 2.2 million prompt tokens go in over the 489 requests, and
 between about 0.6 million and 10 million tokens come out, depending on the model. No request can cost more than
 its prompt plus the output limit it is sent: the model's own maximum output, or 128,000 tokens where none is
-given. The figures in these tables were worked out under the earlier cap of 64,000.
+given. The figures in these tables were worked out under the earlier cap of 64,000, and before the eight stated
+dilemmas were added, which are 80 more requests per model at one scenario per module and level.
 
 | Set | Models | Spend | Credit to hold |
 |---|---|---|---|
