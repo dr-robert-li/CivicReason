@@ -1,9 +1,9 @@
 # CivicReason specification
 
-Version 0.4, draft. No result is published under a draft: a run made under one serves calibration and is not
+Version 0.5, draft. No result is published under a draft: a run made under one serves calibration and is not
 comparable with a run under another version. Calibration runs may be shown in a table labelled as an illustrative
 pilot, which states the draft, the part of the benchmark that was run and the settings of each run; such a table
-is not a result and is not carried into 1.0. A draft may be tagged as a pre-release (`v0.4.x` for this draft), so
+is not a result and is not carried into 1.0. A draft may be tagged as a pre-release (`v0.5.x` for this draft), so
 that a run can name the code it used; a pre-release fixes nothing that is listed below as open. The
 specification becomes 1.0 when it is frozen and tagged; after that, any change is a numbered amendment that
 says what was known when it was made. What changed from one draft to the next is listed in `CHANGELOG.md` at

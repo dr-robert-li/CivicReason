@@ -160,4 +160,4 @@ python -m civicreason.run --samples civicreason/samples   # write readable sampl
 
 `-h` on `civicreason.run`, `civicreason.score` or `civicreason.trace` lists every option of the command, with
 usage examples. `-v` (or `--version`) prints the version of the package and the specification draft it runs, for
-example `civicreason 0.4.0 (specification draft 0.4)`.
+example `civicreason 0.5.0 (specification draft 0.5)`.

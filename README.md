@@ -10,11 +10,11 @@ A benchmark of civic reasoning for language models. Every question is generated 
 answer is computed by a solver and confirmed by a second, independent computation. Nobody wrote the questions or
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
-**Status: pre-release `v0.4.0` (specification draft 0.4).** The benchmark runs from end to end, but its levels
+**Status: pre-release 0.5.0 (specification draft 0.5).** The benchmark runs from end to end, but its levels
 are still being calibrated, the specification is not frozen and no scores are published as results. The
 [pilot leaderboard](#pilot-leaderboard) below is illustrative. Results from this draft are not comparable with
-later versions. This branch is ahead of `v0.4.0`, which has 14 Dilemmas question types and 2,562 questions; see
-"Unreleased" in the [changelog](CHANGELOG.md). The first release proper is 1.0, the frozen specification.
+later versions. Draft 0.4 had 14 Dilemmas question types and 2,562 questions; what changed is
+in the [changelog](CHANGELOG.md). The first release proper is 1.0, the frozen specification.
 
 ## At a glance
 
@@ -31,7 +31,7 @@ later versions. This branch is ahead of `v0.4.0`, which has 14 Dilemmas question
 ## Quick start
 
 ```
-git clone --branch v0.4.0 https://github.com/dr-robert-li/CivicReason
+git clone https://github.com/dr-robert-li/CivicReason
 cd CivicReason
 python -m civicreason.run --demo
 python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out results/my-model.jsonl

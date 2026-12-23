@@ -7,7 +7,7 @@ Figures marked "pilot" come from calibration runs made under a draft: one scenar
 question alone, on a few reference models. They are the reasons for a change and are not results of the
 benchmark.
 
-## Unreleased
+## 0.5 (draft), 2026-12-23
 
 Composition
 
