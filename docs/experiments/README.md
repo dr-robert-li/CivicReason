@@ -1,0 +1,31 @@
+# Experiment log
+
+What was run while the benchmark was built, why, what was found and what was decided, kept so that a paper can be written
+from it. These are calibration runs and not results of the benchmark. Failures and changes of mind stay in.
+
+| Entry | Question | Status |
+|---|---|---|
+| [history/](history/) | everything from the first commit to v0.5.0 | written afterwards |
+| [E0](top-levels/E0-top-levels-saturated.md) | do the top levels have room above the strongest models? | no: 13 of 22 Dilemmas types are answered nearly every time |
+| [E1](calibration/E1-stated-dilemmas.md) | can rows for the eight stated dilemmas follow the target bands? | done, with misses |
+| [E2](calibration/E2-fall-at-level-7.md) | is the fall at level 7 the benchmark's or one model's? | that model's; the rows are left |
+| [E3](calibration/E3-weak-models-lowest-levels.md) | is `rescue` too hard at the lowest levels? | running |
+| [E4](top-levels/E4-many-yes-no-levers.md) | do many yes/no levers keep the scenario types hard? | no, dropped |
+| [E5](top-levels/E5-border-three-states.md) | do three states make `border` hard? | dropped |
+| [E6](top-levels/E6-levels-cleared.md) | does a count of levels cleared hold up as the headline? | rule written, waiting for the full baseline |
+| [E7](top-levels/E7-room-above-level-10.md) | can the stated dilemmas grow past level 10? | little room with the present solvers |
+| [E8](top-levels/E8-core-and-frontier.md) | one count or two, and does time belong in it? | two counts; tokens beside them, no time |
+| [E9](calibration/E9-full-baseline.md) | how do models do on the whole benchmark? | running |
+
+## Rules for an entry
+
+- Written before the results are looked at: the question, what is run (models, effort, levels, seeds, code) and the rule by
+  which the result will be read. A rule written afterwards is marked so.
+- Added afterwards: the figures with their numbers of cases, the decision, and what the run does not show.
+- Seeds used to choose a setting are never quoted as evidence for it.
+
+## The data
+
+Raw rows and full replies (`runs/`) are not in this repository; a private copy is kept outside it. [files.csv](files.csv) lists
+every result file with its model, effort, levels, seeds and hash. Each row holds the hash of its prompt, and prompts can be made
+again from the module, level, seed and commit.

@@ -1,0 +1,124 @@
+file,model,effort,spec,rows,answered,modules,levels,first_12_seeds,sha256_first_16
+runs/curve/astra-search.jsonl,openai/gpt-6.3-astra,high,0.4,24,24,1,1 2 3 4 5 6 7,501 502 503 504 505 506,9672220ebcaecc89
+runs/curve/astra-search23.jsonl,openai/gpt-6.3-astra,high,0.4,6,6,1,2 3,501 502 503,acaf0bc56a874058
+runs/curve/astra-search67.jsonl,openai/gpt-6.3-astra,high,0.4,12,12,1,6 7,501 502 503 504 505 506,7d87459863eec73e
+runs/curve/astra-search810.jsonl,openai/gpt-6.3-astra,high,0.4,18,18,1,8 9 10,501 502 503 504 505 506,5843da64b49f56d3
+runs/curve/astra-tradeoff.jsonl,openai/gpt-6.3-astra,high,0.4,68,68,1,1 2 3 4 5 6 7 8 9 10,501 502 503 504,429fc8fafc764fa7
+runs/curve/final/astra-search.jsonl,openai/gpt-6.3-astra,high,0.4,45,45,1,1 2 3 4 5 6 7 8 9 10,501 502 503 504 505 506,84eec870c332482f
+runs/curve/final/astra-tradeoff.jsonl,openai/gpt-6.3-astra,high,0.4,68,68,1,1 2 3 4 5 6 7 8 9 10,501 502 503 504,429fc8fafc764fa7
+runs/curve/final/gemma3-search.jsonl,google/gemma-3-27b-it,None,0.4,60,60,1,1 2 3 4 5,501 502 503 504 505 506 507 508 509 510 511 512,f334d9cecdd6c756
+runs/curve/final/gemma3-tradeoff.jsonl,google/gemma-3-27b-it,None,0.4,188,188,1,1 2 3 4 5 6 7,501 502 503 504 505 506 507 508 509 510 511 512,ba12055a693d6be5
+runs/curve/final/llama-search.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,60,57,1,1 2 3 4 5,501 502 503 504 505 506 507 508 509 510 511 512,65ee459a832cdd26
+runs/curve/final/llama-tradeoff.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,188,159,1,1 2 3 4 5 6 7,501 502 503 504 505 506 507 508 509 510 511 512,e0846834b9aedb4f
+runs/curve/final/oss20-search.jsonl,openai/gpt-oss-20b,medium,0.4,96,95,1,1 2 3 4 5 6 7 8,501 502 503 504 505 506 507 508 509 510 511 512,4021939a7935c6b1
+runs/curve/final/oss20-tradeoff.jsonl,openai/gpt-oss-20b,medium,0.4,182,180,1,1 2 3 4 5 6 7 8 9 10,501 502 503 504 505 506 507 508,0d7bed477064c7e0
+runs/curve/gemma3-search.jsonl,google/gemma-3-27b-it,None,0.4,60,60,1,1 2 3 4 5,501 502 503 504 505 506 507 508 509 510 511 512,a4dd877af5bea298
+runs/curve/gemma3-search23.jsonl,google/gemma-3-27b-it,None,0.4,24,24,1,2 3,501 502 503 504 505 506 507 508 509 510 511 512,b15da87e7a02229b
+runs/curve/gemma3-tradeoff.jsonl,google/gemma-3-27b-it,None,0.4,188,188,1,1 2 3 4 5 6 7,501 502 503 504 505 506 507 508 509 510 511 512,46892b2e88c716f8
+runs/curve/gemma3-tradeoff3.jsonl,google/gemma-3-27b-it,None,0.4,110,110,1,1 2 3 4,501 502 503 504 505 506 507 508 509 510 511 512,9d3d10a7a1b30a01
+runs/curve/llama-search.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,60,55,1,1 2 3 4 5,501 502 503 504 505 506 507 508 509 510 511 512,9891d1ea30fb3f52
+runs/curve/llama-search23.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,24,23,1,2 3,501 502 503 504 505 506 507 508 509 510 511 512,5319dc7c9680ead1
+runs/curve/llama-tradeoff.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,188,166,1,1 2 3 4 5 6 7,501 502 503 504 505 506 507 508 509 510 511 512,46b423adb2f2eaa1
+runs/curve/llama-tradeoff3.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,110,96,1,1 2 3 4,501 502 503 504 505 506 507 508 509 510 511 512,7da7d317fe6d48ec
+runs/curve/oss20-search.jsonl,openai/gpt-oss-20b,medium,0.4,87,86,1,1 2 3 4 5 6 7 8,501 502 503 504 505 506 507 508 509 510 511 512,785ad48497645d42
+runs/curve/oss20-search23.jsonl,openai/gpt-oss-20b,medium,0.4,24,24,1,2 3,501 502 503 504 505 506 507 508 509 510 511 512,52ba1ac0cb8b944b
+runs/curve/oss20-search67.jsonl,openai/gpt-oss-20b,medium,0.4,24,24,1,6 7,501 502 503 504 505 506 507 508 509 510 511 512,2c25142c1c45e393
+runs/curve/oss20-search78.jsonl,openai/gpt-oss-20b,medium,0.4,24,24,1,7 8,501 502 503 504 505 506 507 508 509 510 511 512,21257615b8a45648
+runs/curve/oss20-tradeoff-q0only.jsonl,openai/gpt-oss-20b,medium,0.4,63,62,1,1 2 3 4 5 6 7 8 9 10,501 502 503 504 505 506,c1cbe0386eafd279
+runs/curve/oss20-tradeoff.jsonl,openai/gpt-oss-20b,medium,0.4,124,122,1,1 2 3 4 5 6 7 8 9 10,501 502 503 504 505 506,f31374ab2c453503
+runs/curve/oss20-tradeoff2.jsonl,openai/gpt-oss-20b,medium,0.4,124,122,1,1 2 3 4 5 6 7,501 502 503 504 505 506 507 508,2c7407bf370dfd7c
+runs/curve/oss20-tradeoff3.jsonl,openai/gpt-oss-20b,medium,0.4,96,95,1,2 3 8 9 10,501 502 503 504 505 506 507 508,71d33daf9e7b49aa
+runs/easier/dschat-c16t.jsonl,deepseek/deepseek-chat-v3-0324,None,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,c9c04394f193426d
+runs/easier/dschat-l2-27.jsonl,deepseek/deepseek-chat-v3-0324,None,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,063bb38252eaad1b
+runs/easier/gemma3-c16t.jsonl,google/gemma-3-27b-it,None,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,8d7c5b90add37410
+runs/easier/gemma3-cur1.jsonl,google/gemma-3-27b-it,None,0.3,52,52,1,1,201 202 203 204 205 206 207 208 209 210 211 212,fc4fba0ca478cded
+runs/easier/gemma3-cur2.jsonl,google/gemma-3-27b-it,None,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,f6d43b45b09bc9b5
+runs/easier/gemma3-cur3.jsonl,google/gemma-3-27b-it,None,0.3,60,60,1,3,201 202 203 204 205 206 207 208 209 210 211 212,6d20acf60674d76f
+runs/easier/gemma3-l2-27.jsonl,google/gemma-3-27b-it,None,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,819c56acef86f653
+runs/easier/gpt41mini-c16t.jsonl,openai/gpt-4.1-mini,None,0.3,56,55,1,1,201 202 203 204 205 206 207 208 209 210 211 212,8e8f19633e213205
+runs/easier/gpt41mini-l2-27.jsonl,openai/gpt-4.1-mini,None,0.3,60,57,1,2,201 202 203 204 205 206 207 208 209 210 211 212,ea761e34d184d2ad
+runs/easier/llama-c16-more.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,60,54,1,1,225 226 227 228 229 230 231 232 233 234 235 236,5f1f1806e6257376
+runs/easier/llama-c16.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,52,50,1,1,201 202 203 204 205 206 207 208 209 210 211 212,f0fd0452e1f929e3
+runs/easier/llama-c16t.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,56,53,1,1,201 202 203 204 205 206 207 208 209 210 211 212,8f49186b5b2354fa
+runs/easier/llama-c25.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,52,50,1,1,201 202 203 204 205 206 207 208 209 210 211 212,601e1d1e93e06b1b
+runs/easier/llama-c27.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,52,51,1,1,201 202 203 204 205 206 207 208 209 210 211 212,18c648fd7693a9eb
+runs/easier/llama-c64g.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,52,52,1,1,201 202 203 204 205 206 207 208 209 210 211 212,238fa6913de3345d
+runs/easier/llama-c9.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,52,51,1,1,201 202 203 204 205 206 207 208 209 210 211 212,cfd30036a1bc16a3
+runs/easier/llama-cur.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,52,52,1,1,201 202 203 204 205 206 207 208 209 210 211 212,79d6ae99a553bf18
+runs/easier/llama-l2-27.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,60,58,1,2,201 202 203 204 205 206 207 208 209 210 211 212,ee88dd270402632c
+runs/easier/llama-l2-27nocap.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,60,59,1,2,201 202 203 204 205 206 207 208 209 210 211 212,92f0d99a11af1949
+runs/easier/llama-l2.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,60,58,1,2,201 202 203 204 205 206 207 208 209 210 211 212,714f166bf51f99df
+runs/easier/llama-l3.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,60,57,1,3,201 202 203 204 205 206 207 208 209 210 211 212,1a282583fdb79a3d
+runs/easier/oss20-c16t.jsonl,openai/gpt-oss-20b,medium,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,f5f653463b2a9ff8
+runs/easier/oss20-l2-27.jsonl,openai/gpt-oss-20b,medium,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,7611145d56653135
+runs/easier/oss20low-c16t.jsonl,openai/gpt-oss-20b,low,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,83b2e2041bb9eda3
+runs/easier/oss20low-cur1.jsonl,openai/gpt-oss-20b,low,0.3,52,52,1,1,201 202 203 204 205 206 207 208 209 210 211 212,56a23788e286f92f
+runs/easier/oss20low-cur2.jsonl,openai/gpt-oss-20b,low,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,53ab5e8930de2f63
+runs/easier/oss20low-cur3.jsonl,openai/gpt-oss-20b,low,0.3,60,60,1,3,201 202 203 204 205 206 207 208 209 210 211 212,697b9522576b3319
+runs/easier/oss20low-l2-27.jsonl,openai/gpt-oss-20b,low,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,a5d2dc42e4ef45e4
+runs/effort/astra-d10-high.jsonl,openai/gpt-6.3-astra,high,0.3,32,32,13,10,9100,e25260256d1a11dc
+runs/effort/astra-d8-9-high.jsonl,openai/gpt-6.3-astra,high,0.3,64,64,13,8 9,9100,e5801614a53f4cce
+runs/effort/astra-harder-d10-high.jsonl,openai/gpt-6.3-astra,high,0.3,32,32,13,10,9100,0541c3f9f72c4ea9
+runs/effort/astra-harder-d8-9-high.jsonl,openai/gpt-6.3-astra,high,0.3,56,56,12,8 9,9100,94a841052a4f5982
+runs/effort/fable-harder-d8-10-high.jsonl,claude-fable-5-2,high,0.3,61,32,9,8 9 10,9100,bdd7e7afe84fb5a2
+runs/frontier/cal-gemma.jsonl,google/gemma-3-27b-it,None,0.4,240,240,8,1 2 3 4 5,501 502 503 504 505 506,c1daf00f40034571
+runs/frontier/cal-llama.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,240,236,8,1 2 3 4 5,501 502 503 504 505 506,7125f133afacd86c
+runs/frontier/cal-opus.jsonl,claude-opus-5-6,high,0.4,72,65,8,8 9 10,501 502 503,84f4ffefbe33c7b4
+runs/frontier/cal-oss.jsonl,openai/gpt-oss-20b,medium,0.4,384,380,8,1 2 3 4 5 6 7 8,501 502 503 504 505 506,15c0902bfb02e29e
+runs/frontier/final-gemma.jsonl,google/gemma-3-27b-it,None,0.4,240,240,8,1 2 3 4 5,501 502 503 504 505 506,f904c4465d69fdf5
+runs/frontier/final-llama.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,240,237,8,1 2 3 4 5,501 502 503 504 505 506,c314d80ce97cba99
+runs/frontier/final-opus.jsonl,claude-opus-5-6,high,0.4,174,165,8,7 8 9 10,501 502 503 504 505 506 507 508 509,e24cad2814e6a789
+runs/frontier/final-oss.jsonl,openai/gpt-oss-20b,medium,0.4,384,382,8,1 2 3 4 5 6 7 8,501 502 503 504 505 506,b46f84f2e5824ca1
+runs/frontier/fresh-astra.jsonl,openai/gpt-6.3-astra,high,0.4,33,33,7,8 9 10,501 502 503 511 512 513,49a4d4a7de834719
+runs/frontier/fresh-gemma.jsonl,google/gemma-3-27b-it,None,0.4,240,240,8,1 2 3 4 5,511 512 513 514 515 516 521 522 523 524 525 526,1135f96b5e72d8b0
+runs/frontier/fresh-llama.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,240,237,8,1 2 3 4 5,511 512 513 514 515 516 521 522 523 524 525 526,1bbdee89df1e9d74
+runs/frontier/fresh-opus.jsonl,claude-opus-5-6,high,0.4,96,93,8,7 8 9 10,511 512 513 521 522 523,aabe84e567ed1e4a
+runs/frontier/fresh-oss.jsonl,openai/gpt-oss-20b,medium,0.4,383,377,8,1 2 3 4 5 6 7 8,511 512 513 514 515 516 521 522 523 524 525 526,ea406de6f80873d8
+runs/frontier/gemma-low.jsonl,google/gemma-3-27b-it,None,0.4,191,191,8,1 2 3 4,1 2 3 4 5 6,0d51e18912b908cd
+runs/frontier/hold-gemma.jsonl,google/gemma-3-27b-it,None,0.4,240,240,8,1 2 3 4 5,511 512 513 514 515 516,31187e1fd0432056
+runs/frontier/hold-llama.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,240,237,8,1 2 3 4 5,511 512 513 514 515 516,202414b9950eb3f8
+runs/frontier/hold-opus.jsonl,claude-opus-5-6,high,0.4,96,93,8,7 8 9 10,511 512 513,3ed17db8f6b0daa4
+runs/frontier/hold-oss.jsonl,openai/gpt-oss-20b,medium,0.4,384,378,8,1 2 3 4 5 6 7 8,511 512 513 514 515 516,534bdd58b3f8ce09
+runs/frontier/hold2-gemma.jsonl,google/gemma-3-27b-it,None,0.4,24,24,3,1 2,521 522 523 524 525 526,09018c667b4d24fd
+runs/frontier/hold2-llama.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,24,24,3,1 2,521 522 523 524 525 526,21be14366270393c
+runs/frontier/hold2-opus.jsonl,claude-opus-5-6,high,0.4,24,24,8,7,521 522 523,cf85914533684a65
+runs/frontier/hold2-oss.jsonl,openai/gpt-oss-20b,medium,0.4,72,71,8,1 2 7,521 522 523 524 525 526,4f2d376404579ec8
+runs/frontier/llama-low.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,191,186,8,1 2 3 4,1 2 3 4 5 6,5677d8cb0c5f8244
+runs/frontier/opus-search.jsonl,claude-opus-5-6,high,0.4,12,8,1,9 10,501 502 503 504 505 506,b916809fef2c1ef0
+runs/frontier/oss-low.jsonl,openai/gpt-oss-20b,medium,0.4,335,332,8,1 2 3 4 5 6 7,1 2 3 4 5 6,24e203b1c8a5c216
+runs/frontier/re-gemma.jsonl,google/gemma-3-27b-it,None,0.4,102,102,6,1 2 3 4 5,501 502 503 504 505 506,82143d7031b97e3c
+runs/frontier/re-llama.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,102,100,6,1 2 3 4 5,501 502 503 504 505 506,2f606ee452524d4a
+runs/frontier/re-opus.jsonl,claude-opus-5-6,high,0.4,132,129,8,7 8 9 10,501 502 503 504 505 506,707f20f0fb9cccfc
+runs/frontier/re-oss.jsonl,openai/gpt-oss-20b,medium,0.4,156,155,7,1 2 3 4 5 6 7 8,501 502 503 504 505 506,48e052f8d1bdd2c5
+runs/frontier/re2-gemma.jsonl,google/gemma-3-27b-it,None,0.4,9,9,4,1 2,502 503 505 506,09540dc635252385
+runs/frontier/re2-llama.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.4,9,9,4,1 2,502 503 505 506,661bb6296073364e
+runs/frontier/re2-oss.jsonl,openai/gpt-oss-20b,medium,0.4,21,21,4,1 2 8,501 502 503 504 505 506,9d430e3e4afc428f
+runs/frontier/re3-opus.jsonl,claude-opus-5-6,high,0.4,57,56,6,8 9 10,501 502 503 504 505 506 507 508 509,1b5f2cf417e6e8f2
+runs/frontier/re3-oss.jsonl,openai/gpt-oss-20b,medium,0.4,12,12,2,8,501 502 503 504 505 506,ebea19de92d93c13
+runs/frontier/val-astra.jsonl,openai/gpt-6.3-astra,high,0.4,24,24,2,7 8 9 10,501 502 503,043cb44d6b8c30ee
+runs/frontier/val2-astra.jsonl,openai/gpt-6.3-astra,high,0.4,16,16,6,10,511 512 513,b76fe04eb5896a49
+runs/l12/hosted-llama-d123-b.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,529,525,6,1 2 3,201 202 203 204 205 206 207 208 209 210 211 212,196c73171c629336
+runs/l12/hosted-llama-d123.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,594,580,7,1 2 3,201 202 203 204 205 206 207 208 209 210 211 212,b42a243689e3d98a
+runs/ladder/claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.5,96,83,8,5 6 7 8,531 532 533,466d795ec8abfa06
+runs/ladder/claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,96,94,8,5 6 7 8,531 532 533,23ec32c98c89d7be
+runs/ladder/claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.5,96,92,8,5 6 7 8,531 532 533,f6f7d6fee47be2f3
+runs/ladder/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,96,96,8,5 6 7 8,531 532 533,f42ca0165e1125bd
+runs/ladder/claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,96,95,8,5 6 7 8,531 532 533,610c13c23bcde32f
+runs/ladder/claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,96,96,8,5 6 7 8,531 532 533,ae299de222d12f75
+runs/ladder/claude-sonnet-5-6-medium.jsonl,claude-sonnet-5-6,medium,0.5,96,96,8,5 6 7 8,531 532 533,c42e804c0011d7ee
+runs/ladder/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,143,143,8,1 2 3,531 532 533 534 535 536,3c94f095f9f0a5f4
+runs/ladder/probe-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,1,1,1,3,531,889a5cb572b5b0bb
+runs/ladder/probe-claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.5,1,1,1,3,531,144fd5b257dabb39
+runs/ladder/probe-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,1,1,1,3,531,11856bf0fd74b898
+runs/ladder/probe-claude-sonnet-5-6-medium.jsonl,claude-sonnet-5-6,medium,0.5,1,1,1,3,531,fef55438dbb691a6
+runs/local/llama-3.3-70b-q8.jsonl,Llama-3.3-70B-Instruct-Q8_0,None,0.3,354,349,21,1 2 3,101 102 103,7207dbdea51e66d4
+runs/shim/fable-l10-test.jsonl,claude-fable-5-2,high,0.3,10,4,4,10,101,424a3281bb056922
+runs/slice/astra-hard10.jsonl,openai/gpt-6.3-astra,high,0.3,6,6,1,10,401 402 403 404 405 406,8701b34e35ec654e
+runs/slice/astra-own.jsonl,openai/gpt-6.3-astra,high,0.3,23,23,3,8 9 10,401 402,9ed2be7cd2c343f7
+runs/slice/gemma3-own.jsonl,google/gemma-3-27b-it,None,0.3,428,428,3,1 2 3 4 5 6 7 8 9 10,401 402 403 404 405 406,74ab2925da2ad771
+runs/slice/gemma3-search.jsonl,google/gemma-3-27b-it,None,0.3,96,96,1,1 2 3 4 5 6 7 8,401 402 403 404 405 406 407 408 409 410 411 412,ff81482f6dca630b
+runs/slice/llama-own.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,428,399,3,1 2 3 4 5 6 7 8 9 10,401 402 403 404 405 406,38af3e65fe9ccd88
+runs/slice/llama-search.jsonl,meta-llama/llama-3.3-70b-instruct,None,0.3,96,87,1,1 2 3 4 5 6 7 8,401 402 403 404 405 406 407 408 409 410 411 412,6679fb693c0fc9e8
+runs/slice/oss20-own.jsonl,openai/gpt-oss-20b,medium,0.3,413,410,3,1 2 3 4 5 6 7 8 9 10,401 402 403 404 405 406,a510464e58878292
+runs/slice/oss20-search.jsonl,openai/gpt-oss-20b,medium,0.3,96,96,1,1 2 3 4 5 6 7 8,401 402 403 404 405 406 407 408 409 410 411 412,709ffb5825fac697
+runs/top/wide-opus-high.jsonl,claude-opus-5-6,high,0.5,27,27,2,8 9 10,611 612 613,613fb031cc3c0a41
