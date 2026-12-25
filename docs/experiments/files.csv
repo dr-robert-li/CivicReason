@@ -1,4 +1,7 @@
 file,model,effort,spec,rows,answered,modules,levels,first_12_seeds,sha256_first_16
+runs/aims/claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,72,72,12,1 2 3 4 5,1001 1002 1003 1004 1005 1006,71cfc663acd0c2c4
+runs/aims/claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,72,72,12,1 2 3 4 5,1001 1002 1003 1004 1005 1006,a7eb4ff6accb06bd
+runs/aims/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,72,72,12,1 2 3 4 5,1001 1002 1003 1004 1005 1006,7fac665534499f3e
 runs/base/claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,588,566,30,1 2 3 4 5 6 7 8 9 10,541,134c6ae7bbe267cc
 runs/base/claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,584,567,30,1 2 3 4 5 6 7 8 9 10,541,46fb0cfe58dd4425
 runs/base/claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,584,582,30,1 2 3 4 5 6 7 8 9 10,541,b0dc25421fc16677
@@ -7,7 +10,7 @@ runs/base/claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,584,580,30,1 2
 runs/base/claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,584,584,30,1 2 3 4 5 6 7 8 9 10,541,32fa1b92fcae6c7e
 runs/base/gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,584,486,30,1 2 3 4 5 6 7 8 9 10,541,e0f403ca22cd22de
 runs/base/gemma-4-26b-a4b-thinking-128k.jsonl,gemma-4-26b-a4b,None,0.5,80,44,6,1 2 3 4 5 6 7 8 9 10,541,5338808f33efeff2
-runs/base/gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,510,232,25,1 2 3 4 5 6 7 8 9 10,541,806ae95f8517f8b6
+runs/base/gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,584,262,30,1 2 3 4 5 6 7 8 9 10,541,750ba853113a6c2e
 runs/base/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,584,557,30,1 2 3 4 5 6 7 8 9 10,541,674183407a4e7372
 runs/curve/astra-search.jsonl,openai/gpt-6.3-astra,high,0.4,24,24,1,1 2 3 4 5 6 7,501 502 503 504 505 506,9672220ebcaecc89
 runs/curve/astra-search23.jsonl,openai/gpt-6.3-astra,high,0.4,6,6,1,2 3,501 502 503,acaf0bc56a874058

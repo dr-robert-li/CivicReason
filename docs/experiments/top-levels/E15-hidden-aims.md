@@ -42,3 +42,32 @@ Models: Opus 5.6 high, Opus 5.6 low, Haiku 5.5 low; limit 128,000; one mixed ord
 
 If 3 and 5 hold, hidden aims go into draft 0.6 as a source of difficulty at the top levels, with layers as the dial only if 2 holds, and relations are written for the archetypes. If 3 holds and 5 does not, one more test at a smaller size decides. If 3 fails, the search for depth stops here:
 levels 8 to 10 are described as more parts to work through, and room at the top comes from size. Six cases a cell: single cells are for orientation.
+
+## Result (2026-12-26)
+
+216 of 216 answered, none cut, no errors. Cases, code and analysis unchanged from before the run (checked by hash).
+
+| Mean score (median tokens) | 1 | 2 | 3 | 4 | 5 | all5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Opus high, told | 100 (3.8k) | 100 (4.1k) | 100 (3.8k) | 100 (4.0k) | 100 (4.1k) | 100 (11.4k) |
+| Opus high, hidden | 100 (9.7k) | 100 (21.2k) | 100 (21.8k) | 100 (18.9k) | 100 (29.3k) | 100 (38.5k) |
+| Opus low, told | 100 (3.4k) | 100 (3.6k) | 100 (3.6k) | 100 (3.5k) | 100 (3.7k) | 100 (8.5k) |
+| Opus low, hidden | 100 (8.0k) | 100 (15.9k) | 100 (17.0k) | 100 (15.7k) | 100 (21.3k) | 95.5 (27.5k) |
+| Haiku low, told | 98.6 (7.9k) | 100 (10.0k) | 91.7 (10.2k) | 98.6 (11.7k) | 90.3 (10.4k) | 59.1 (3.2k) |
+| Haiku low, hidden | 85.2 (33.2k) | 13.0 (1.8k) | 18.8 (1.9k) | 39.8 (2.2k) | 29.6 (1.9k) | 17.4 (1.2k) |
+
+| Rule | Met? |
+|---|---|
+| 1. told at least 10 above hidden, layers 2 to 5, range above 0 | yes, 23.3 (20.4 to 26.0), all of it Haiku |
+| 2. hid2 at least 10 above hid5, range above 0 | **no**, -5.6 (-11.3 to -0.4): the other way round |
+| 3. Opus high at most 90 on hid5 and hidall5 | **no**, 100 |
+| 4. Hiding costs the plan 10 more in the combined case | **no**, -14.7 (-29.8 to 1.6) |
+| 5. Under 10% cut on hid5 and hidall5 | yes, none |
+
+- By the rule the search for depth stops here. Levels 8 to 10 are to be described as more parts to work through, and room at the top comes from size.
+- What hiding, layers and combining do change is the work: Opus high needs 4 thousand tokens when told, 21 at layer 2, 29 at layer 5 and 39 in the combined case. Its answers stay right.
+- Haiku gave up: from layer 2 on it wrote 1 to 3 thousand tokens (33 at layer 1) and put its chance of being right at 2 to 8 percent in the replies looked at. Its scores there are those of the short ways. So its fall says that it did not try at low effort, not that it cannot; and rules 2 and 4 had
+  little left to measure, as one model was at the ceiling and the other at the floor.
+- Looked for a leak, as 72 of 72 is a lot: one turn each and no tools (the shim refuses anything else); the place of the right deed among the four is spread (51, 53, 39, 37); taking the deed of the most similar occasion is right in 33 to 56% of the situations. None found.
+- What this does not show: the records nearly settle what a party will do (in 125 of the 144 situations of layers 2 to 5 one deed is certain). Records that leave much more open were not tried; there the best answer is an average over hundreds of possibilities, and a good guess would earn nearly as much.
+- E11 to E15 together: five ways of making a case deeper, and none takes Opus high below 94 at the sizes tried.
