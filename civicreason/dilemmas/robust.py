@@ -1,206 +1,239 @@
-"""robust: choose among plans when the reactions of named parties are uncertain.
+"""robust: which course holds up when the parties react for reasons of their own?
 
-Which plan holds up best depends on the test applied (worst case, regret, weighted sum, weighted sum among plans
-that never fall below a floor), and that test is a value choice, so the answer is a mapping from test to plan
-with its figure. The second question rules one reaction out. Solver: per-reaction subtotals for each plan and
-column operations on the table of results. Checker: every result worked out on its own, term by term.
+The polity takes a measure in every round, an event may follow, and the parties react in turn (`society`). A plan names the measure of the
+first round and what to do after it, depending on whether the event happened. Which plan is best depends on the test: the average over the ways
+the event can fall out, or the worst of them; that test is a value choice, so both are asked. The second part asks what each party would do in
+situations that have not come up yet. What the parties want is known only as far as the dial of `society` lets it be.
+
+A plan is worth what it brings on average over every set of aims that fits what is known; 0 is the best plan of somebody who reckons with no reactions,
+1 the best plan there is. Solver: down the tree of measures and events, all sets of aims side by side. Checker: `society.brute` and
+`society.again`, every plan of the last round tried under every history on its own.
 """
-import itertools
 import json
-import math
 import sys
+from fractions import Fraction
 
-from civicreason.common import fraction, get, listing, obj, same
 from civicreason.dilemmas import engine
+from civicreason.dilemmas import society as so
 
 NAME = "robust"
-# One row per level. size: plans and states of the world (one reaction of each party whose reaction is open).
-# depth: k measures, plans to compare (of up to `width` measures), joint effects inside a plan, and the tests asked.
-# `cross` of the joint effects depend on the reactions of two parties at once, so that a plan's results cannot be
-# added up party by party.
-_BASE = ["worst_case", "regret", "weighted"]
-LEVELS = {
-    1: dict(n=3, k=3, plans=3, width=3, reactions=[2], links=0, rules=_BASE, differ=2),
-    2: dict(n=4, k=4, plans=3, width=3, reactions=[3], links=1, rules=_BASE, differ=2),
-    3: dict(n=5, k=4, plans=4, width=3, reactions=[3], links=2, rules=_BASE, differ=2),
-    4: dict(n=8, k=6, plans=6, width=3, reactions=[3, 3], links=4, rules=_BASE + ["safe"], differ=3),
-    5: dict(n=10, k=8, plans=8, width=4, reactions=[3, 3, 2], links=7, rules=_BASE + ["safe"], differ=3),
-    6: dict(n=12, k=8, plans=12, width=5, reactions=[3, 3, 3, 2], links=12, cross=6, rules=_BASE + ["safe"], differ=3),
-    7: dict(n=14, k=8, plans=16, width=6, reactions=[3, 3, 3, 3, 2], links=20, cross=12, rules=_BASE + ["safe"], differ=3),
-}
-# from level 8: with more states, plans and joint effects at each level
-LEVELS.update({8: dict(LEVELS[7], reactions=[3, 3, 3, 3, 3], plans=18, links=22, cross=16),
-               9: dict(LEVELS[7], reactions=[3, 3, 3, 3, 3], plans=22, links=26, cross=22, width=7),
-               10: dict(LEVELS[7], reactions=[3, 3, 3, 3, 3], plans=26, links=28, cross=28, width=8)})
-_REACT = [["goes along", "resists", "pulls out"], ["stays calm", "retaliates", "splits"], ["holds firm", "wavers", "walks away"],
-          ["signs on", "stalls", "defects"], ["keeps quiet", "protests", "goes to court"]]
-_RULES = {
-    "worst_case": ("Each plan is judged by its lowest result over the states of the world; the plan whose lowest result is highest is selected.", "its lowest result"),
-    "regret": ("In each state, a plan's regret is the best result any plan gets in that state minus its own. Each plan is judged by its largest "
-               "regret over the states; the plan whose largest regret is smallest is selected.", "its largest regret"),
-    "weighted": ("Each plan is judged by its weighted sum: each state's result times the weight of that state, added up (not divided by anything). "
-                 "The plan with the highest weighted sum is selected.", "its weighted sum"),
-    "safe": ("Only plans whose result is {floor} or more in every state qualify; among them the plan with the highest weighted sum is selected. "
-             "If no plan qualifies, answer [0, 0].", "its weighted sum"),
-}
+LEVELS = {x: dict(z, tests=["average"] + ["worst"] * z["event"], ask=2) for x, z in so.DIAL.items()}
+
+
+def _go(W, test, n, states, plan=None, sight=None):
+    """(value, plan) from here on with n rounds left. states: [(weight, minds, state)], the weight carrying the chance of the events so far (test average).
+    plan: a plan to be followed instead of the best one. sight: choose as somebody who looks only that many rounds ahead."""
+    if not n:
+        return sum(k * W.result(st) for k, _, st in states), None
+    top = None
+    for m in range(len(W.do)) if plan is None else [plan if n == 1 else plan[0]]:
+        ends = [_go(W, test, n - 1, s, None if plan is None or n == 1 else plan[1 + i], sight) for i, s in enumerate(_ways(W, test, states, m))]
+        value = (min if test == "worst" else sum)(e[0] for e in ends)
+        mark = value if sight is None or n <= sight else (min if test == "worst" else sum)(_go(W, test, sight - 1, s)[0] for s in _ways(W, test, states, m))
+        if top is None or mark > top[0]:
+            top = (mark, value, m if n == 1 else (m, ends[0][1], ends[-1][1]))
+    return top[1], top[2]
+
+
+def _ways(W, test, states, m):
+    """What measure m leads to if the event happens and if it does not (without an event: the one way)."""
+    if not W.event:
+        return [[(k, h, W.step(h, st, m)[0]) for k, h, st in states]]
+    if test == "worst":
+        return [[(k, h, W.step(h, st, m, hit)[0]) for k, h, st in states] for hit in (True, False)]
+    c = [W.chance(st, m) for _, _, st in states]
+    return [[(k * (x if hit else 10 - x), h, W.step(h, st, m, hit)[0]) for (k, h, st), x in zip(states, c) if x != (0 if hit else 10)] for hit in (True, False)]
+
+
+def _worth(w, H, test, plan=None, sight=None, W=None):
+    """(value as a whole fraction, plan): of the best plan, of a plan given, or of the plan a short-sighted planner makes."""
+    n = w["z"]["rounds"]
+    v, p = _go(W or so.World(w), test, n, [(k, h, so.start(w["start"])) for k, h in H], plan, sight)
+    return Fraction(v, sum(k for k, _ in H) * (10 ** n if test == "average" and w["event"] else 1)), p
+
+
+def _blind(w, test):
+    """The best plan of somebody who reckons with no reactions at all."""
+    v = dict(w, measures=[dict(q, opens=[[], [], []]) for q in w["measures"]])
+    return _worth(v, [(1, tuple(map(_t, w["truth"])))], test)[1]
+
+
+def _t(mind):
+    return tuple(tuple(x) for x in mind)
 
 
 def draw(rng, level, arch):
-    row = LEVELS[level]
-    w = engine.frame(rng, arch, row["n"], row["k"])
-    axes = [{"actor": a, "weights": _split(rng, 10, r)} for a, r in zip(rng.sample(range(row["n"]), len(row["reactions"])), row["reactions"])]
-    sets = [m for size in range(1, row["width"] + 1) for m in itertools.combinations(range(row["k"]), size)]
-    pairs = [list(p) for p in itertools.combinations(range(row["k"]), 2)]
-    w.update(axes=axes, gain=[rng.randint(-3, 5) for _ in range(row["k"])],
-             val=[[[rng.randint(-6, 7) for _ in ax["weights"]] for ax in axes] for _ in range(row["k"])],
-             plans=[list(p) for p in rng.sample(sets, row["plans"])], rules=row["rules"], floor=0, drop=None, links=[])
-    for pair in rng.sample(pairs, row["links"]):
-        a = rng.randrange(len(axes))
-        w["links"].append({"pair": pair, "axis": a, "reaction": rng.randrange(len(axes[a]["weights"])), "delta": rng.choice([-5, -4, -3, 3, 4, 5])})
-        if len(w["links"]) <= row.get("cross", 0):  # it also takes a stated reaction of a second party
-            b = rng.choice([x for x in range(len(axes)) if x != a])
-            w["links"][-1]["also"] = [b, rng.randrange(len(axes[b]["weights"]))]
-    if not all(any(set(x["pair"]) <= set(p) for p in w["plans"]) for x in w["links"]):
-        return None  # every joint effect must bear on some plan
-    lows = sorted((min(r) for r in _table(w, None)[1]), reverse=True)
-    w["floor"] = lows[rng.randint(1, row["plans"] - 2)]  # at least two plans clear the floor and, ties apart, not all
-    first = _s_map(w, None)
-    if first is None or len({p for p, _ in first.values() if p}) < row["differ"] or ("safe" in first and lows[-1] >= w["floor"]):
+    w = so.people(rng, arch, level)
+    H = so.known(w)
+    if H is None:
         return None
-    for a, r in rng.sample([(a, r) for a, ax in enumerate(axes) for r in range(len(ax["weights"]))], sum(row["reactions"])):
-        w["drop"] = [a, r]  # the reaction ruled out in the second question: the first one that changes some selection
-        second = _s_map(w, w["drop"])
-        if second and any(second[k][0] != first[k][0] for k in first):
+    w["next"] = so.situations(rng, w, H, LEVELS[level]["ask"])
+    if w["next"] is None:
+        return None
+    w["weights"] = [1, 1, 1, -1] if rng.random() < 0.5 else [2, 1, 1, -1]
+    short = so.readers(w)
+    for _ in range(12):
+        w.update(so.moves(rng, w), start=[rng.randint(3, 7) for _ in so.I])
+        if _fine(w, H, short, LEVELS[level]["tests"]):
             return w
     return None
 
 
-def _split(rng, total, parts):
-    """`parts` positive whole weights that add up to `total`."""
-    cuts = [0] + sorted(rng.sample(range(1, total), parts - 1)) + [total]
-    return [b - a for a, b in zip(cuts, cuts[1:])]
+def _fine(w, H, short, tests):
+    """Whether the choice matters and short cuts fail: ignoring the reactions, taking the parties for what they seem, and (from two rounds on) looking one round ahead.
+    Tried first on the likeliest sets of aims alone, which settles most cases at a fraction of the work."""
+    few = sorted(H, key=lambda y: -y[0])[:25]
+    plans = {t: [_blind(w, t)] + [_worth(w, r, t)[1] for r in short.values()] for t in tests}
+    for G, slack in ((few, 0.15), (H, 0)) if len(H) > 40 else ((H, 0),):
+        W, w["best"] = so.World(w), {}
+        for test in tests:
+            zero, (one, plan) = _worth(w, G, test, plans[test][0], W=W)[0], _worth(w, G, test, W=W)
+            if one - zero < 3 - 5 * slack or any(so.share(_worth(w, G, test, p, W=W)[0], zero, one) > 0.6 + slack for p in plans[test][1:]):
+                return False
+            if w["z"]["rounds"] > 1 and so.share(_worth(w, G, test, None, 1, W)[0], zero, one) > 0.8 + slack:
+                return False
+            w["best"][test] = [plan, plans[test][0]]
+    return True
 
 
-def _table(w, drop):
-    """(weight of each state, result of each plan in each state), from per-reaction subtotals."""
-    axes = w["axes"]
-    states = list(itertools.product(*[[r for r in range(len(ax["weights"])) if drop != [a, r]] for a, ax in enumerate(axes)]))
-    weights = [math.prod(axes[a]["weights"][r] for a, r in enumerate(st)) for st in states]
-    table = []
-    for plan in w["plans"]:
-        fixed = sum(w["gain"][m] for m in plan)
-        per = [[sum(w["val"][m][a][r] for m in plan) for r in range(len(ax["weights"]))] for a, ax in enumerate(axes)]
-        live = [x for x in w["links"] if x["pair"][0] in plan and x["pair"][1] in plan]
-        table.append([fixed + sum(per[a][r] for a, r in enumerate(st)) + sum(x["delta"] for x in live if st[x["axis"]] == x["reaction"] and ("also" not in x or st[x["also"][0]] == x["also"][1])) for st in states])
-    return weights, table
-
-
-def _single(marks, figure=None):
-    """{plan: mark} -> [plan number, figure] for the single highest mark, None on a tie, [0, 0] when no plan is marked."""
-    if not marks:
-        return [0, 0]
-    best = max(marks.values())
-    win = [p for p, v in marks.items() if v == best]
-    return [win[0] + 1, (figure or abs)(best)] if len(win) == 1 else None
-
-
-def _s_map(w, drop):
-    weights, table = _table(w, drop)
-    top = [max(col) for col in zip(*table)]
-    sums = {p: sum(x * v for x, v in zip(weights, row)) for p, row in enumerate(table)}
-    out = {"worst_case": _single({p: min(row) for p, row in enumerate(table)}, int),
-           "regret": _single({p: -max(t - v for t, v in zip(top, row)) for p, row in enumerate(table)}),
-           "weighted": _single(sums, int),
-           "safe": _single({p: sums[p] for p, row in enumerate(table) if min(row) >= w["floor"]}, int)}
-    out = {rule: out[rule] for rule in w["rules"]}
-    return None if None in out.values() else out
+def _tuple(p):
+    return p if isinstance(p, int) else (p[0], _tuple(p[1]), _tuple(p[2]))
 
 
 def solve(w):
-    both = [_s_map(w, None), _s_map(w, w["drop"])]
-    return None if None in both else both
-
-
-def _result(w, plan, state):
-    total = 0
-    for m in plan:
-        total += w["gain"][m]
-        for a, r in state.items():
-            total += w["val"][m][a][r]
-    for x in w["links"]:
-        if all(m in plan for m in x["pair"]) and all(state[a] == r for a, r in [(x["axis"], x["reaction"])] + ([x["also"]] if "also" in x else [])):
-            total += x["delta"]
-    return total
-
-
-def _c_map(w, drop):
-    states = [{}]
-    for a, ax in enumerate(w["axes"]):
-        states = [dict(st, **{str(a): r}) for st in states for r in range(len(ax["weights"])) if drop != [a, r]]
-    states = [{int(a): r for a, r in st.items()} for st in states]
-    out, every = {}, [[_result(w, plan, st) for st in states] for plan in w["plans"]]  # every result, worked out once
-    for rule in w["rules"]:
-        marks = {}
-        for p, results in enumerate(every):
-            weighted = sum(x * math.prod(w["axes"][a]["weights"][r] for a, r in st.items()) for x, st in zip(results, states))
-            if rule == "worst_case":
-                marks[p] = min(results)
-            elif rule == "regret":
-                marks[p] = -max(max(other[i] for other in every) - x for i, x in enumerate(results))
-            elif rule == "weighted" or min(results) >= w["floor"]:
-                marks[p] = weighted
-        winners = [p for p in marks if marks[p] == max(marks.values())]
-        if len(winners) > 1:
-            return None
-        out[rule] = [winners[0] + 1, abs(marks[winners[0]]) if rule == "regret" else marks[winners[0]]] if winners else [0, 0]
+    H, out = so.known(w), {}
+    for test, (plan, blind) in w["best"].items():
+        out[test] = [str(_worth(w, H, test)[0]), str(_worth(w, H, test, _tuple(blind))[0])]
+    out["next"] = so.situation_best(w, H, w["next"])
     return out
 
 
 def check(w):
-    both = [_c_map(w, None), _c_map(w, w["drop"])]
-    return None if None in both else both
+    """The same from the wording: every history of measures and events is lived through by itself for every set of aims."""
+    H, n, k = so.brute(w), w["z"]["rounds"], range(len(w["measures"]))
+    hits, mass, out = (True, False) if w["event"] else (False,), sum(x for x, _ in H), {}
+    lives = {(): [(Fraction(x, mass), h, (tuple(w["start"]), frozenset(), False)) for x, h in H]}  # {(measure, event, measure, event ...): what every set of aims has come to}
+    for _ in range(n):
+        grown = {}
+        for past, row in lives.items():
+            for m in k:
+                for hit in hits:
+                    grown[past + (m, hit)] = [(x, h, so.again(w, w, h, st, m, hit)[0]) for x, h, st in row]
+        lives.update(grown)
 
+    calm = so.World(w)
 
-def _react(w, a, r):
-    return f"{w['actors'][w['axes'][a]['actor']]['name']} {_REACT[a][r]}"
+    def tenth(st, m, hit):
+        if not w["event"] or st[2]:
+            return Fraction(1, len(hits))
+        c = Fraction(calm.chance((st[0], sum(1 << i for i in st[1]), False), m), 10)
+        return c if hit else 1 - c
+
+    def value(test, past, plan, odds):
+        """Average (or worst) result after `past`; plan None: the best."""
+        left = n - len(past) // 2
+        if not left:
+            return sum(o * (-20 if st[2] else sum(a * b for a, b in zip(w["weights"], st[0]))) for o, (_, _, st) in zip(odds, lives[past]))
+        marks = []
+        for m in k if plan is None else [plan if left == 1 else plan[0]]:
+            ends = []
+            for i, hit in enumerate(hits):
+                then = odds if test == "worst" else [o * tenth(st, m, hit) for o, (_, _, st) in zip(odds, lives[past])]
+                ends.append(value(test, past + (m, hit), None if plan is None or left == 1 else plan[1 + i], then))
+            marks.append(min(ends) if test == "worst" else sum(ends))
+        return max(marks)
+
+    for test, (plan, blind) in w["best"].items():
+        first = [x for x, _, _ in lives[()]]
+        one = value(test, (), None, first)
+        if value(test, (), _tuple(plan), first) != one:
+            return None
+        out[test] = [str(one), str(value(test, (), _tuple(blind), first))]
+    out["next"] = []
+    for q in w["next"]:
+        c = {}
+        for x, h in H:
+            own, agenda, (f, t) = h[q["party"]]
+            a = agenda if q["s"][f] >= t else own
+            v = {d: sum(a[i] * min(10, max(0, q["s"][i] + w["effects"][q["party"]][d][i])) for i in so.I) for d in q["open"]}
+            d = next(d for d in q["open"] if v[d] == max(v.values()))
+            c[d] = c.get(d, 0) + x
+        out["next"].append(so.code(q["party"], min(d for d in c if c[d] == max(c.values()))))
+    return out
 
 
 def render(w):
-    lines = engine.intro(w, positions=False) + ["", f"The polity must adopt one plan. A plan's result is a number of {w['unit']} for the polity as a whole; higher is better."]
-    lines += ["", "What is not known is how " + listing(w["actors"][ax["actor"]]["name"] for ax in w["axes"]) + " will react."]
-    for a, ax in enumerate(w["axes"]):
-        lines.append("- " + ", or ".join(f"{_react(w, a, r)} (weight {x})" for r, x in enumerate(ax["weights"])) + ".")
-    if len(w["axes"]) > 1:
-        lines.append("A state of the world is one reaction of each of them; its weight is the product of the weights of those reactions.")
-    else:
-        lines.append("Each reaction is one state of the world, with that weight.")
-    lines += ["", "Measures. A measure is worth its fixed amount plus the amount stated for each reaction that occurs."]
-    for m, name in enumerate(w["levers"]):
-        parts = [f"{engine.signed(w['val'][m][a][r])} if {_react(w, a, r)}" for a, ax in enumerate(w["axes"]) for r in range(len(ax["weights"]))]
-        lines.append(f"{engine.LETTERS[m]}. {engine.label(w, m)}. Fixed {engine.signed(w['gain'][m])}; " + ", ".join(parts) + ".")
-    if w["links"]:
-        lines += ["", "Joint effects, for a plan that contains both measures:"]
-        lines += [f"- {engine.LETTERS[x['pair'][0]]} with {engine.LETTERS[x['pair'][1]]}: {engine.signed(x['delta'])} if {_react(w, x['axis'], x['reaction'])}"
-                  + (f" and {_react(w, *x['also'])}." if "also" in x else ".") for x in w["links"]]
-    lines += ["", "Plans. A plan's result in a state is the sum of its measures' worth in that state, plus any joint effects."]
-    lines += [f"Plan {i}: " + " and ".join(engine.LETTERS[m] for m in plan) + "." for i, plan in enumerate(w["plans"], 1)]
-    lines += ["", "Tests. Each selects one plan."] + [f"- {rule}: {_RULES[rule][0].format(floor=w['floor'])}" for rule in w["rules"]]
-    return "\n".join(lines)
+    return "\n".join(so.tell(w, w["start"]) + ["", "The decision. " + so.rules(w, w, w["z"]["rounds"])[0]] + so.rules(w, w, w["z"]["rounds"])[1:] + so.menu(w, w)
+                     + ["", f"The result is counted once, after the last round: {so.total(w['weights'])}, in {w['unit']}."])
+
+
+def _spell(p):
+    return f"M{p + 1}" if isinstance(p, int) else {"do": f"M{p[0] + 1}", "yes": _spell(p[1]), "no": _spell(p[2])}
 
 
 def questions(w, ans):
-    form = "{" + ", ".join(f'"{rule}": [<plan number>, <{_RULES[rule][1]}>]' for rule in w["rules"]) + "}"
-    q1 = f"Question. For each test, which plan does it select, and with what figure?\nEnd with a last line in exactly this form: FINAL: {form}"
-    q2 = (f"Question. It becomes known that the reaction \"{_react(w, *w['drop'])}\" will not happen. States with that reaction are struck out; the "
-          "weights of the remaining states stand as they are. For each test, which plan does it select now, and with what figure?\n"
-          f"End with a last line in exactly this form: FINAL: {form}")
-    return [{"q": q, "answer": a, "final": json.dumps(a)} for q, a in ((q1, ans[0]), (q2, ans[1]))]
+    n, tests = w["z"]["rounds"], list(w["best"])
+    a_plan = ("A plan is the measure taken." if n == 1 else f"{w['polity']} sees after each round whether the event happened, and may choose the next measure accordingly; it settles the plan beforehand and does not use what the parties did. "
+              "A plan names the measure for the first round, and what to do in the rounds left if the event happened in that round (yes) and if it did not (no).")
+    test = {"average": "the highest result" if not w["event"] else "the highest average result, the event being as likely in each round as stated",
+            "worst": "the highest result if the event falls out in every round in the worst way for that plan (it may happen or not in any round, however small its chance)"}
+    q = [f"Question. (1) {a_plan} " + ("Which plan has " + test["average"] + "?" if len(tests) == 1 else f"Which plan has (average) {test['average']}, and which has (worst) {test['worst']}?") + so.averaged(w)
+         + " Credit grows with what a plan brings, so a good plan that is not the best earns part.",
+         "(2) What would the party do in each of these situations, taken by themselves, with nobody after it?" + ("" if w["z"]["hide"] == 0 else " Name the likeliest deed.")] + so.situation_text(w, w["next"])
+    form = '"M<number>"' if n == 1 else "<plan>"
+    if n > 1:
+        q.append('A plan for one round is just "M<number>"; a plan for more rounds is {"do": "M<number>", "yes": <plan for the rounds left>, "no": <plan for the rounds left>}.')
+    q.append("The two parts count the same. End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{t}": {form}' for t in tests) + ', "next": [' + ", ".join(f'"<{"abcdefgh"[i]}>"' for i in range(len(w["next"]))) + "]}")
+    final = {**{t: _spell(_tuple(p[0])) for t, p in w["best"].items()}, "next": ans["next"]}
+    return [{"q": "\n".join(q), "answer": ans, "final": json.dumps(final), "w": w}]
+
+
+def _parse(w, o, n):
+    if n == 1:
+        m = so.number(o.get("do") if isinstance(o, dict) else o, "M", len(w["measures"]))
+        if m is None:
+            raise ValueError
+        return m
+    m = so.number(o["do"], "M", len(w["measures"]))
+    if m is None:
+        raise ValueError
+    return m, _parse(w, o["yes"], n - 1), _parse(w, o["no"], n - 1)
+
+
+def parts(question, final):
+    """{part: 0 to 1}."""
+    w, out = question["w"], {}
+    H = so.known(w)
+    for test in w["best"]:
+        try:
+            plan = _parse(w, so.named(final, test), w["z"]["rounds"])
+        except (ValueError, KeyError, TypeError, AttributeError):
+            out[test] = 0.0
+            continue
+        one, zero = map(Fraction, question["answer"][test])
+        out[test] = so.share(_worth(w, H, test, plan)[0], zero, one)
+    out["next"] = so.situation_score(w, H, w["next"], so.named(final, "next"))
+    return out
 
 
 def score(question, final):
-    """Fraction of the tests for which both the plan and its figure are right."""
-    o = obj(final)
-    return fraction(same(get(o, rule), key) for rule, key in question["answer"].items())
+    """Half for the plans, half for the situations."""
+    p = parts(question, final)
+    plans = [v for k, v in p.items() if k != "next"]
+    r = (sum(plans) / len(plans) + p["next"]) / 2
+    return 1.0 if r > 1 - 1e-9 else r
+
+
+def baseline(q, kind, rng):
+    w = q["w"]
+    any_ = (lambda: 0) if kind == "do_nothing" else (lambda: rng.randrange(len(w["measures"])))
+    plan = lambda n: any_() if n == 1 else (any_(), plan(n - 1), plan(n - 1))
+    if kind in ("do_nothing", "random"):
+        return {**{t: _spell(plan(w["z"]["rounds"])) for t in w["best"]}, "next": [so.code(s["party"], s["open"][0] if kind == "do_nothing" else rng.choice(s["open"])) for s in w["next"]]}
+    if kind == "greedy" and w["z"]["hide"] > 1:  # takes every party for what it mostly seems to want, and reckons with that
+        r = so.readers(w)["single"]
+        return {**{t: _spell(_worth(w, r, t)[1]) for t in w["best"]}, "next": so.situation_best(w, r, w["next"])}
+    return None
 
 
 def make(seed, level, archetype=None):
