@@ -80,3 +80,25 @@ A type that fails 1 is reworked once and tested on new seeds. A failure of 2 or 
 ## The pilot as run
 
 Cases were made once and frozen, seeds 6001 to 6003, all 11 points: `robust`, `overtime` and `stability` at commit `457b4d4` (sha256 of the file `c9e9f48664c1b63b`), `credibility` later as a set of its own. Settings: Claude Opus 5.6 at high and low effort, Sonnet 5.6 and Haiku 5.5 at low effort, 128,000 output tokens. The told twins go to the two Opus settings. A twin is left out where reckoning with no reactions happens to be best for the true aims, as nothing could then be scored (10 of 63). Two copies of a mirrored case count as one, at the lower score. The analysis was written before the results were read.
+
+## Result of the pilot
+
+582 answers, no errors of the endpoint. (The first set was ended once from outside by mistake and resumed on the same frozen cases.)
+
+Mean score by point of the dial, four types together; levels 1 to 6 are points 1, 3, 5, 7, 9, 11:
+
+| Setting | 1 | 3 | 5 | 7 | 9 | 11 | all 11 points |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Opus 5.6 high | 100 | 100 | 100 | 100 | 100 | 100 | 99.8 |
+| Opus 5.6 low | 100 | 100 | 100 | 95 | 95 | 97 | 98.5 |
+| Sonnet 5.6 low | 100 | 100 | 100 | 100 | 68 | 64 | 89.6 |
+| Haiku 5.5 low | 94 | 56 | 21 | 18 | 19 | 18 | 36.6 |
+
+1. **Falls: met.** Points 1 to 3 less points 9 to 11, over the settings at 10 to 90 on a type: credibility 57.5 (40 to 74), overtime 40.6 (22 to 60), robust 80.5 (73 to 88), stability 45.8 (32 to 61). It rests on few settings: Haiku alone for two types, Haiku and Sonnet for the other two. The Opus settings are above 90 everywhere.
+2. **Separates: met.** Best less weakest 63.1 (60 to 66).
+3. **Fits: met.** 1.9% of 528 replies were cut at 128,000 tokens, all of them Sonnet's (7.6% of its replies). Most are on `robust` at points 9 to 11, where Sonnet has 17, 0 and 0: that is its limit on output, not wrong answers.
+4. **Depth: not met.** Told less hidden on the same cases: Opus high 0.3 (0 to 1), Opus low 1.6 (0 to 3), 66 pairs each. The draft may not say that hidden aims make cases harder for strong models.
+
+What this means. The shared world does what it was built for: guessing and the short ways fail, a weaker model falls early and stays down, and the texts are clear enough for a strong model to be right nearly always. It does not make strong models err. What rises for them along the dial is the work: from 2,000 to 4,000 output tokens at point 1 to between 50,000 and 80,000 at point 11 for Opus high. This is the same finding as in E11 to E15.
+
+Looked at after the fact, and so no more than a lead: strong settings do come apart within a budget of tokens. Counting only answers within 32,000 tokens, Opus low has 64, Opus high 46, Sonnet low 36 and Haiku 33; within 64,000 they have 96, 87, 49 and 38.
