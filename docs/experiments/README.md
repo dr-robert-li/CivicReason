@@ -17,6 +17,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E8](top-levels/E8-core-and-frontier.md) | one count or two, and does time belong in it? | two counts; tokens beside them, no time |
 | [E9](calibration/E9-full-baseline.md) | how do models do on the whole benchmark? | running |
 | [E10](top-levels/E10-depth-and-breadth.md) | do levels 8 to 10 get deeper, or only larger? | mostly larger; depth to be added and tested |
+| [E11](top-levels/E11-does-depth-count.md) | is a deeper case harder than a larger one? | running |
 
 ## Rules for an entry
 
