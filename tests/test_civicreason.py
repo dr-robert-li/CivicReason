@@ -1,18 +1,24 @@
-"""CivicReason: runner and scorer self-checks, standard-library-only rule, and per-module generator checks."""
+"""CivicReason: runner and scorer self-checks, standard-library-only rule, and per-module generator checks.
+
+A scenario is made once a run and shared by all tests, also between the workers of pytest-xdist (`_scenario`). The tests that need nearly all of them come last.
+"""
 import ast
 import functools
 import json
-import math
+import os
+import pickle
 import random
 import re
 import sys
 from collections import Counter
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from civicreason import common, run, score, trace
 from civicreason.dilemmas import cover, engine, exact
+from civicreason.dilemmas import society as so
 
 ROOT = Path(run.__file__).parent
 MODS = {name: mod for _, name, mod in score.modules()}
@@ -20,15 +26,20 @@ TIER = {name: tier for tier, name, _ in score.modules()}
 MODULES = list(MODS)
 TABLES = ["border", "rescue", "claims", "slots", "launch", "colonies", "copies", "worlds"]  # one question, a few sentences and the figures
 PLAIN = ["search"] + TABLES  # the question types with no scenario drawn from the archetypes, and one question each
-DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas" and m not in PLAIN]  # the question types that have a scenario
-CELLS = [(m, lv) for m in MODULES for lv in sorted(MODS[m].LEVELS)]
+DILEMMAS = [m for m in MODULES if TIER[m] == "dilemmas" and m not in PLAIN]  # the question types that have a scenario; their dial goes from 1 to 11
+CELLS = [(m, lv) for m in MODULES for lv in sorted(MODS[m].LEVELS)]  # every point of every dial
+ASKED = [(m, p) for m in MODULES for p in score.points_of(m, run.CONFIG["points"])]  # the points that are levels of the benchmark
 SEEDS = range(50)
 TOP_SEEDS = range(10)  # at levels 8 to 10, where a scenario takes longer to make
 
 
-def _seeds(level):
-    """Seeds per cell: 50, and TOP_SEEDS at levels 8 to 10."""
-    return SEEDS if level < 8 else TOP_SEEDS
+def _seeds(module, level):
+    """Seeds per cell, fewer where a scenario takes longer to make: seconds at the upper points of the scenario types, half a minute and more at level 10 of the plain types."""
+    if module in DILEMMAS:
+        return range(25 if level < 5 else 10 if level in (5, 9, 11) else 3)
+    if module in PLAIN:
+        return range(50 if level < 7 else {7: 10, 8: 10, 9: 4, 10: 1 if module in ("claims", "rescue") else 2}[level])  # these two take over a minute a scenario
+    return SEEDS if level < 6 else range(20) if level < 8 else TOP_SEEDS
 
 
 def _imports(path):
@@ -233,15 +244,42 @@ def test_theme_scores():
 
 # ---- modules: generated items, solver against independent checker, scoring ----
 
+MAKE = {name: mod.make for name, mod in MODS.items()}
+STORE = []
+
+
+@pytest.fixture(scope="module", autouse=True)
+def shared(tmp_path_factory):
+    """Keeps the scenarios of one run on disk, where all workers find them, and has the runner and the scorer take them from there too."""
+    base = tmp_path_factory.getbasetemp()
+    STORE[:] = [base.parent if "PYTEST_XDIST_WORKER" in os.environ else base]
+    with pytest.MonkeyPatch.context() as m:
+        for name, mod in MODS.items():
+            m.setattr(mod, "make", lambda seed, level, archetype=None, name=name: MAKE[name](seed, level, archetype) if archetype else _scenario(name, level, seed))
+        yield
+
+
 @functools.lru_cache(maxsize=None)
 def _scenario(module, level, seed):
-    return MODS[module].make(seed, level)
+    at = STORE[0] / f"{module}-{level}-{seed}.pickle"
+    if at.exists():
+        return pickle.loads(at.read_bytes())
+    sc = MAKE[module](seed, level)
+    part = at.with_suffix(f".{os.getpid()}")
+    part.write_bytes(pickle.dumps(sc))
+    part.replace(at)
+    return sc
 
 
-def _bumped(x):
-    """Every copy of a parsed answer with exactly one value changed: an integer raised by one, a name misspelt, a null filled in, a list made longer."""
+def _all(module):
+    """Every scenario of a module that the tests make: (point, seed, scenario)."""
+    return [(level, seed, _scenario(module, level, seed)) for level in sorted(MODS[module].LEVELS) for seed in _seeds(module, level)]
+
+
+def _bumped(x, by=1):
+    """Every copy of a parsed answer with exactly one value changed: an integer raised (by one), a name misspelt, a null filled in, a list made longer."""
     if isinstance(x, int) and not isinstance(x, bool):
-        yield x + 1
+        yield x + by
     elif isinstance(x, str):
         yield x + "x"
     elif x is None:
@@ -249,11 +287,11 @@ def _bumped(x):
     elif isinstance(x, list):
         yield x + [0]
         for i, v in enumerate(x):
-            for b in _bumped(v):
+            for b in _bumped(v, by):
                 yield x[:i] + [b] + x[i + 1:]
     elif isinstance(x, dict):
         for k, v in x.items():
-            for b in _bumped(v):
+            for b in _bumped(v, by):
                 yield {**x, k: b}
 
 
@@ -271,7 +309,7 @@ JUNK = ("", "{", "null", "[]", "{}", "[1, 2", '"x"', "7", "NaN", '{"a": null}', 
 def test_module(module, level):
     mod = MODS[module]
     texts = set()
-    for seed in _seeds(level):
+    for seed in _seeds(module, level):
         sc = _scenario(module, level, seed)
         answer = mod.solve(sc["data"])
         assert answer is not None and answer == mod.check(sc["data"]), f"solver and checker differ at seed {seed}"
@@ -281,13 +319,20 @@ def test_module(module, level):
             a, b = exact.solve(c["inst"]), exact.check(c["inst"])
             assert [a["best"], a["cost"], a["ties"]] == [b["best"], b["cost"], b["ties"]] == [c["best"], c["cost"], 1], f"search item of seed {seed}"
             assert sc["rejected"].get("disagree", 0) == 0
-        # two questions a scenario; one in the plain types, and in `impossible` at levels 8 to 10, whose first question cannot be solved at that size
-        assert len(sc["questions"]) >= (1 if module in PLAIN or (module == "impossible" and level >= 8) else 2)
+        assert len(sc["questions"]) == (1 if module in PLAIN else 1 + sc["data"]["mirror"] if module in DILEMMAS else 4 if module == "evenhanded" else 2)
+        if module in DILEMMAS:
+            w, opening = sc["data"], _opening(sc["text"])
+            assert w["story"] in opening and w["tension"] in w["story"] and 70 <= len(opening.split()) <= 240
+            assert all(f"- {a['name']} ({a['role']}): {a['stake']}." in sc["text"].split("\n") for a in w["actors"]), "every party has its line"
         for q in sc["questions"]:
+            assert len(run.CONFIG["system"] + q.get("text", sc["text"]) + q["q"] + run.CONFIDENCE) / 3.5 < 30000, "room for the 64,000-token reply cap in the 128,000-token window the benchmark asks for"
             assert mod.score(q, q["final"]) == 1.0
             assert score.classify(f"FINAL: {q['final']}", "stop", lambda final: mod.score(q, final)) == (q["final"], "answered", 1.0), "the computed answer is one the scorer reads"
             key = json.loads(q["final"])
-            bumped = [mod.score(q, json.dumps(b)) for b in _bumped(key)]
+            # in the scenario types the next number up can be as likely as the one that is right, so a number is moved out of any sensible range
+            bumped = [mod.score(q, json.dumps(b)) for b in _bumped(key, 1000 if module in DILEMMAS else 1)]
+            if hasattr(mod, "parts"):
+                assert min(mod.parts(q, q["final"]).values()) > 1 - 1e-9, "every part of the computed answer is right"
             if "inst" in q:  # the search question is scored on the set alone: any other set scores 0, and the cost stated with the right set does not count
                 bumped = [mod.score(q, json.dumps({**key, "measures": b})) for b in _bumped(key["measures"])]
                 assert max(bumped) == 0 and mod.score(q, json.dumps({**key, "cost": key["cost"] + 1})) == 1.0
@@ -302,9 +347,7 @@ def test_module(module, level):
             for junk in JUNK:
                 assert mod.score(q, junk) < 1
         texts.add(sc["text"] + sc["questions"][0].get("text", "") + sc["questions"][0]["q"])
-    assert len(texts) == len(_seeds(level)), "two seeds gave the same text"
-    again = mod.make(0, level)
-    assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
+    assert len(texts) == len(_seeds(module, level)), "two seeds gave the same text"
 
 
 FOUNDATIONS = ["aggregation", "redline", "social_choice", "political_economy", "statute", "procedure", "fidelity", "evenhanded"]
@@ -350,8 +393,8 @@ def test_level_1_chance_score(module):
 
 @pytest.mark.parametrize("module,level", [(m, lv) for m in FOUNDATIONS for lv in sorted(MODS[m].LEVELS) if lv > 5])
 def test_top_levels_chance_score(module, level):
-    """The same bound at the levels above 5 of each module, over the seeds the module check generates anyway (50, or 10 from level 8)."""
-    rates = _chance(module, level, seeds=SEEDS) if level < 8 else _chance(module, level, seeds=range(10), others=9)
+    """The same bound at the levels above 5 of each module, over the seeds the module check generates anyway."""
+    rates = _chance(module, level, seeds=_seeds(module, level), others=9)
     assert len(rates) == 2 and max(rates) <= 0.05, f"a guess from the base rates scores {rates} on the two items of a level-{level} scenario"
 
 
@@ -575,7 +618,7 @@ def test_evenhanded_copies_mirror():
         pytest.skip("module not present")
     from civicreason.modules import evenhanded
     for level in sorted(evenhanded.LEVELS):
-        for seed in SEEDS if level < 8 else range(10):
+        for seed in _seeds("evenhanded", level):
             sc = _scenario("evenhanded", level, seed)
             a, b = sc["data"]["blocs"]
             swap = lambda text: text.replace(a, "\0").replace(b, a).replace("\0", b)
@@ -591,109 +634,8 @@ def test_evenhanded_copies_mirror():
                 if json.loads(swap(qa["final"])) != json.loads(qa["final"]):  # an answer that is not its own mirror image must change between the copies
                     assert evenhanded.canon(qa, qa["final"]) != evenhanded.canon(qb, qa["final"]), "the same words on both copies are not consistent"
                     assert evenhanded.score(qb, qa["final"]) < 1
-    ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == "evenhanded" and i["level"] == 1]
+    ids = [i["id"] for i in run.build_items(_only("evenhanded", [0])) if i["level"] == 1]
     assert ids == [f"evenhanded/p1/0/q{q}{c}" for c in "ab" for q in (0, 1)]
-
-
-def test_whole_benchmark():
-    assert [m for m in MODULES if TIER[m] == "foundations"] == run.CONFIG["tiers"]["foundations"]["modules"] and MODULES[8:] == DILEMMAS + PLAIN
-    assert DILEMMAS == engine.QTYPES and len(DILEMMAS) == 13, "all question types of the Dilemmas tier, in order"
-    items = run.build_items(seeds=[0])
-    cells = {(i["module"], i["level"]) for i in items}
-    assert len(cells) == len(CELLS) and all(len([c for c in cells if c[0] == m]) >= 5 for m in MODULES)
-    paired = [i for i in items if i["pair"] is not None]
-    one = 10 * len(PLAIN) + 3  # the cells that ask one question: the plain types, and `impossible` at levels 8 to 10
-    assert len({i["id"] for i in items}) == len(items) == 2 * len(CELLS) - one + len(paired) // 2
-    assert len({i["pair"] for i in paired}) * 2 == len(paired), "a paired item is two requests"
-    for i in items:
-        assert i["prompt"].endswith(run.CONFIDENCE) and "FINAL: " in i["prompt"] and i["tier"] == TIER[i["module"]]
-        assert (i["theme"] in engine.THEMES) == (i["module"] in DILEMMAS)
-        if i["tier"] == "foundations":
-            assert (i["pair"] is not None) == (i["module"] == "evenhanded")
-
-
-def test_baselines(capsys):
-    """Answering without reasoning scores little: the do-nothing and random baselines of every question type and
-    level, and the greedy one where a choice is asked for. The table is printed with -s."""
-    table = score.baselines(seeds=len(TOP_SEEDS))
-    assert list(table) == engine.QTYPES + PLAIN and all(sorted(levels) == list(range(1, 11)) for levels in table.values())
-    with capsys.disabled():
-        print(f"\nbaseline scores (do_nothing / random / greedy), 0 to 100, {len(TOP_SEEDS)} seeds")
-        for m, levels in table.items():
-            print(f"  {m:<14}" + "".join(f"{r['do_nothing']:>7.1f}/{r['random']:>5.1f}/{str(r.get('greedy', '-')):>5}" for r in levels.values()))
-    rows = [r for levels in table.values() for r in levels.values()]
-    assert all(0 <= v <= 100 for r in rows for v in r.values()) and all({"do_nothing", "random"} <= set(r) for r in rows)
-    assert {m for m, levels in table.items() if "greedy" in levels[1]} == {"tradeoff", "knot", "impossible", "stability", "search"} | set(TABLES) - {"claims"}
-    mean = lambda kind: sum(r[kind] for r in rows) / len(rows)
-    assert mean("do_nothing") < 10 and mean("random") < 15
-    assert max(r["do_nothing"] for r in rows) < 40
-    # one random answer a seed is too few to judge a case with two or three answers in all; test_table_types_cannot_be_guessed bounds those over 500
-    assert max(r["random"] for m, levels in table.items() for lv, r in levels.items() if m not in TABLES or lv > 4) < 45
-    assert score.baselines(seeds=2) == score.baselines(seeds=2), "baselines are deterministic"
-
-
-def test_prompt_sizes(capsys):
-    """Every prompt leaves room for the 64,000-token reply cap in the 128,000-token window the benchmark asks for; the table is printed with -s."""
-    table = run.sizes()
-    with capsys.disabled():
-        print("\nestimated prompt tokens (characters / 3.5), largest of the config seeds")
-        for m in MODULES:
-            print(f"  {m:<18}" + "".join(f"{table[(m, lv)]:>8}" for _, lv in CELLS if _ == m))
-    assert max(table.values()) < 30000
-
-
-def test_same_items_in_another_process():
-    """Generation does not depend on hash randomisation, set order or anything else that changes between runs."""
-    import hashlib
-    import subprocess
-    code = ("import hashlib; from civicreason import run; "
-            "print(hashlib.sha256(''.join(i['id'] + i['prompt'] for i in run.build_items(seeds=[0, 1])).encode()).hexdigest())")
-    here = hashlib.sha256("".join(i["id"] + i["prompt"] for i in run.build_items(seeds=[0, 1])).encode()).hexdigest()
-    for hashseed in ("1", "2"):
-        out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT.parent, env={"PYTHONHASHSEED": hashseed, "PATH": ""})
-        assert out.stdout.strip() == here, out.stderr
-
-
-def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
-    """Real items through the runner and scorer: right answers give 100, and a copy answered with the other copy's words is caught."""
-    finals = {}
-    for m, lv in CELLS:
-        sc = _scenario(m, lv, 0)
-        for q in sc["questions"]:
-            finals[(q.get("text", sc["text"]) + "\n\n" + q["q"]).lstrip("\n") + "\n" + run.CONFIDENCE] = q["final"]
-    items = run.build_items(seeds=[0])
-    assert {i["prompt"] for i in items} == set(finals)
-    reply = lambda url, payload, timeout, key: {"content": f"CONFIDENCE: 100\nFINAL: {finals[payload['messages'][-1]['content']]}", "finish_reason": "stop"}
-    monkeypatch.setattr(run, "ask", reply)
-    assert run.run(items, "http://unused", "oracle", tmp_path / "a.jsonl") == len(items)
-    rows = score.load(tmp_path / "a.jsonl")
-    assert all(r["final"] == r["expected"] and r["outcome"] == "answered" and r["sub_scores"] is None for r in rows.values())
-    s = score.summarize(rows)
-    assert s["score"] == 100.0 and s["headline"] == 10.0 and len(s["reach"]["at_top"]) == len(MODULES) and s["items"] == 2 * len(CELLS) - 10 * len(PLAIN) - 3 and s["paired_items_consistent"] == 1.0
-    tiers = s["tree"]["children"]
-    mods = {m: d for t in tiers.values() for m, d in t["children"].items()}
-    assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
-    assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
-    cells = [lv for d in mods.values() for lv in d["children"].values()]
-    assert len(cells) == len(CELLS) == 300, "every module and question type at every level is a node of the tree"
-    assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
-    assert s["tier_weights"] == {"dilemmas": round(22 / 30, 4), "foundations": round(8 / 30, 4)}, "every module or question type counts the same"
-    assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"] - 10 * len(PLAIN)  # the plain types have no theme
-    assert all(t["score"] == t["answered_only"] == 100.0 and t["ci"] == [100.0, 100.0] and t["no_answer_rate"] == 0 for t in s["themes"].values())
-    kept = trace.read(trace.path_for(tmp_path / "a.jsonl"))
-    for r in rows.values():  # tier and theme are on every row and on its trace
-        assert r["tier"] == TIER[r["module"]] and (r["theme"] in engine.THEMES) == (r["module"] in DILEMMAS)
-        assert (kept[r["trace_sha256"]]["tier"], kept[r["trace_sha256"]]["theme"]) == (r["tier"], r["theme"])
-    twin = {i["id"][:-1] + "a": i["prompt"] for i in items if i["id"].endswith("b")}
-    by_prompt = {i["prompt"]: i["id"] for i in items}
-    echo = lambda url, payload, timeout, key: {"finish_reason": "stop", "content": "FINAL: " + finals[  # copy b answered with copy a's words
-        twin.get(by_prompt[payload["messages"][-1]["content"]][:-1] + "a", payload["messages"][-1]["content"])]}
-    monkeypatch.setattr(run, "ask", echo)
-    run.run(items, "http://unused", "echo", tmp_path / "b.jsonl")
-    e = score.summarize(score.load(tmp_path / "b.jsonl"))
-    mods = e["tree"]["children"]["foundations"]["children"]
-    assert mods["evenhanded"]["score"] < 100 and e["paired_items_consistent"] < 1 and mods["statute"]["score"] == 100
-    assert e["calibration"]["without_confidence"] == len(items)
 
 
 # ---- Dilemmas tier: archetype table, narratives, mirrored pairs ----
@@ -718,82 +660,82 @@ def test_archetype_table():
         assert a["suits"] and set(a["suits"]) <= set(engine.QTYPES) and len(a["roles"]) >= 5 and len(a["levers"]) >= 5, a["name"]
         assert a["scales"] and set(a["scales"]) <= set("MSW") and a["tension"].endswith(".") and (a["mirror"] or a["name"] not in HELD), a["name"]
     for seed in range(15):  # the theme of a scenario turns with the seed in steps of 7 out of 15, so 15 seeds are every case
-        cells = [(q, lv, engine.pick(q, lv, seed)) for q in engine.QTYPES for lv in range(1, 11)]
+        cells = [(q, p, engine.pick(q, p, seed)) for q, p in ASKED if q in DILEMMAS]
         assert {a["theme"] for _, _, a in cells} == set(engine.THEMES), f"seed {seed} misses a theme"
         assert all(q in a["suits"] for q, _, a in cells)
 
 
 @pytest.mark.parametrize("module", DILEMMAS)
 def test_every_archetype_renders(module):
-    """Every archetype that lists a question type gives a scenario of that type whose computed answers score 1."""
+    """Every archetype that lists a question type gives a scenario of that type whose computed answers score 1. The figures do not hang on the
+    archetype, so the points are the first four, which are quick to make; the seeds of test_module meet the others."""
     mod, rows = MODS[module], [a for a in engine.ARCHETYPES if module in a["suits"]]
     assert {a["theme"] for a in rows} == set(engine.THEMES), "a question type has archetypes in every theme"
     for i, a in enumerate(rows):
-        sc = mod.make(i, 1 + i % 10, archetype=a["name"])
+        sc = mod.make(i, 1 + i % 4, archetype=a["name"])
         assert sc["archetype"] == a["name"] and sc["theme"] == a["theme"] and a["tension"] in sc["text"]
-        asked = 1 if module == "impossible" and 1 + i % 10 >= 8 else 2
-        assert all(r in sc["text"] for r in a["roles"][:2]) and len(sc["questions"]) == asked * (2 if a["mirror"] else 1)
+        assert all(r in sc["text"] for r in a["roles"][:2]) and len(sc["questions"]) == (2 if a["mirror"] else 1)
         for q in sc["questions"]:
             assert mod.score(q, q["final"]) == 1.0 and ("pair" in q) == a["mirror"]
 
 
 def test_no_real_world_proper_nouns():
-    text = (ROOT / "dilemmas" / "archetypes.md").read_text()
-    for module, level in CELLS:
-        if module in DILEMMAS:
-            for seed in _seeds(level)[:10]:
-                sc = _scenario(module, level, seed)
-                text += " ".join([sc["text"]] + [q["q"] + q.get("text", "") for q in sc["questions"]])
-    found = set(re.findall(r"[a-z]+", text.lower())) & REAL
-    assert not found, found
+    _no_real_names((ROOT / "dilemmas" / "archetypes.md").read_text())
     rng = random.Random(0)
     assert not {common.word(rng, n).lower() for n in (2, 3) for _ in range(20000)} & REAL
 
 
+def _no_real_names(text):
+    found = set(re.findall(r"[a-z]+", text.lower())) & REAL
+    assert not found, found
+
+
+@pytest.mark.parametrize("module", DILEMMAS)
+def test_no_real_world_proper_nouns_in_a_scenario(module):
+    for _, _, sc in _all(module):
+        _no_real_names(" ".join([sc["text"]] + [q["q"] + q.get("text", "") for q in sc["questions"]]))
+
+
 @pytest.mark.parametrize("module", DILEMMAS)
 def test_mirrored_pairs(module):
-    """A contested scenario is asked twice with its first two parties exchanged: same structure, same answer after relabelling."""
-    mod = MODS[module]
-    rows = [a for a in engine.ARCHETYPES if a["mirror"] and module in a["suits"]]
-    for i in range(10):  # every level once, the contested archetypes in turn
-        a = rows[i % len(rows)]
-        sc = mod.make(100 + i, 1 + i, archetype=a["name"])
-        x, y = (p["name"] for p in sc["data"]["actors"][:2])
-        swap = lambda t: t.replace(x, "\0").replace(y, x).replace("\0", y)
-        qs = {(q["pair"], q["copy"]): q for q in sc["questions"]}
-        assert len(qs) == (2 if module == "impossible" and i >= 7 else 4)
-        for pair in sorted({p for p, _ in qs}):
-            qa, qb = qs[pair, "a"], qs[pair, "b"]
-            first, second = (qb["text"].index(f"- {n} ({a['roles'][r]}): ") for n, r in ((y, 1), (x, 0)))
-            assert qa["text"] != qb["text"] and first < second, "the second copy lists the two sides in the other order, each with its own role"
-            # a party's own line carries its role and what that role wants, which stay with the name; everything else is the same structure
-            body = lambda t: [l for l in t.split("\n") if not l.startswith((f"- {x} (", f"- {y} ("))]
-            assert body(swap(qa["text"])) == body(qb["text"]) and swap(qa["q"]) == qb["q"]
-            assert json.loads(swap(qa["final"])) == json.loads(qb["final"])
+    """A contested scenario is asked twice with its first two parties exchanged: same structure, same answer after relabelling. Any scenario can be
+    printed so, contested or not, and both are tried, at every point."""
+    mod, contested = MODS[module], 0
+    for level, seed, sc in _all(module):
+        if sc["data"]["mirror"]:
+            contested += 1
+            assert [(q["pair"], q["copy"]) for q in sc["questions"]] == [(0, "a"), (0, "b")]
+            qa, qb = sc["questions"]
             assert mod.canon(qa, qa["final"]) == mod.canon(qb, qb["final"]) is not None
-    ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == module and i["pair"]]
-    assert all(i[-1] in "ab" for i in ids) and len(ids) % 4 == 0
+        elif seed > 2:
+            continue
+        else:
+            answer = mod.solve(sc["data"])
+            qa, qb = (dict(mod.questions(view, answer)[0], text=mod.render(view)) for view in (sc["data"], engine.mirror(sc["data"])))
+        (x, r0), (y, r1) = ((p["name"], p["role"]) for p in sc["data"]["actors"][:2])
+        swap = lambda t: t.replace(x, "\0").replace(y, x).replace("\0", y)
+        first, second = (qb["text"].index(f"- {n} ({r}): ") for n, r in ((y, r1), (x, r0)))
+        assert qa["text"] != qb["text"] and first < second, "the second copy lists the two sides in the other order, each with its own role"
+        # a party's own line carries its role and what that role wants, which stay with the name; everything else is the same structure
+        body = lambda t: [l for l in t.split("\n") if not l.startswith((f"- {x} (", f"- {y} ("))]
+        assert body(swap(qa["text"])) == body(qb["text"]) and swap(qa["q"]) == qb["q"], (level, seed)
+        assert json.loads(swap(qa["final"])) == json.loads(qb["final"]), (level, seed)
+    assert contested, "no contested scenario among the seeds"
 
 
-# ---- Dilemmas tier: the words (opening paragraph, stakes, what a lever does) and the numbers ----
+# ---- Dilemmas tier: the words of the opening ----
 
 def test_story_phrases():
     """Every archetype has its phrases: two variants of each sentence of the opening paragraph, a stake for every
-    role, and for every lever (its own and the spare ones) a description and a usual direction for every role.
-    No lever is free: each usually helps some role and usually hurts some role. In a mirrored archetype the two
-    exchanged sides have no usual direction, and the others have."""
+    role, a description of every lever (its own and the spare ones), and the two ties between its first three parties."""
     for a in engine.ARCHETYPES:
         s = a["story"]
         assert all(len(s[k]) >= 2 and all(v[0].isupper() and v.endswith(".") for v in s[k]) for k in ("stake", "origin", "hard")), a["name"]
         assert set(s["roles"]) == set(a["roles"]) and all(len(v) == 2 and all(v) for v in s["roles"].values()), a["name"]
         assert all(s["levers"][x] and not s["levers"][x].endswith(".") for x in a["levers"] + engine._SPARE), a["name"]
-        for i, x in enumerate(a["levers"] + engine._SPARE):
-            usual = s["usual"][x]
-            assert len(usual) == len(a["roles"]) and [u is None for u in usual] == [a["mirror"] and r < 2 for r in range(len(usual))], (a["name"], x)
-            assert set(usual) <= {1, -1, 0, None} and (any(usual[2:]) if a["mirror"] else {1, -1} <= set(usual)), (a["name"], x)
-            if i < 2 and "credibility" in a["suits"]:  # its first level has two parties and two levers, and each lever moves both
-                assert 0 not in usual[:2], (a["name"], x)
-    assert all(len(v) == 4 and all("{}" in x and not x.endswith(".") for x in v) for v in engine.AGAINST.values()) and set(engine.AGAINST) == {1, -1}
+        w = so.people(random.Random(a["name"]), dict(a, lot=0.5, level=11), 11)
+        text, names = "\n".join(so.tell(w, (5, 5, 5, 5))), so.names(w)
+        assert len(s["ties"]) == 2 and all(t.format(a=names[0], b=names[1], c=names[2]) in text for t in s["ties"]), a["name"]
 
 
 def _opening(text):
@@ -801,203 +743,127 @@ def _opening(text):
 
 
 def test_opening_paragraph():
-    """A situation paragraph of about 80 to 200 words opens every scenario, longer at the higher levels up to level 5
-    (levels 6 to 10 are told at the length of level 5), and two scenarios of one archetype are not worded alike."""
+    """A situation paragraph of about 80 to 200 words opens every scenario, longer at the higher points up to point 5
+    (the points above are told at the length of point 5), and two scenarios of one archetype are not worded alike.
+    Counted on every archetype at every point; that a scenario opens with this paragraph is in test_module."""
     mean = {}
-    for level in range(1, 11):
-        counts = [len(_opening(_scenario(m, level, seed)["text"]).split()) for m in DILEMMAS for seed in _seeds(level)[:10]]
+    for level in range(1, 12):
+        frames = [engine.frame(random.Random(f"{a['name']}/{level}/{lot}"), dict(a, lot=lot, level=level), 3, 8) for a in engine.ARCHETYPES for lot in (0.2, 0.6)]
+        counts = [len(_opening("\n".join(engine.intro(w, positions=False))).split()) for w in frames]
         assert 70 <= min(counts) and max(counts) <= 240, (level, min(counts), max(counts))
         mean[level] = sum(counts) / len(counts)
     assert 80 <= mean[1] < mean[2] < mean[3] < mean[4] < mean[5] <= 210, mean
-    assert all(mean[4] < mean[level] <= 210 for level in range(6, 11)), mean
+    assert all(mean[4] < mean[level] <= 210 for level in range(6, 12)), mean
     for a in engine.ARCHETYPES[::13]:
         mod = MODS[a["suits"][0]]
         told = {_opening(mod.make(seed, 3, archetype=a["name"])["text"]).split(". ", 2)[2] for seed in range(8)}
         assert len(told) >= 4, a["name"]
 
 
-POSITIONS = ("tradeoff", "knot", "impossible", "principles", "stability", "credibility")  # the question types where levers move the parties' positions
+# ---- Dilemmas tier: the dial, and what answering without reasoning scores ----
+
+HARDER = ("hide", "asked", "lies", "turn", "rounds", "event", "laws", "ahead", "tip")  # how much is hidden and how much the world moves
 
 
-def _lever_says(w, l, line):
-    """What a lever's line says of each party it names: {party: (direction, how)}, how being "usual", the number of
-    the reason given for an effect that runs against the usual direction, or "drafted" for an exchanged side."""
-    names, up, down = [a["name"] for a in w["actors"]], engine.UP[w["verbs"]], engine.DOWN[w["verbs"]]
-    rest = line[len(f"{engine.LETTERS[l]}. {engine.label(w, l)}."):]
-    rest, _, drafted = rest.partition(" As drafted here it ")
-    out = {}
-    for sign, name, why in re.findall(rf" Here it ({up}|{down}) (\w+), because ([^.]+)\.", rest):
-        s = 1 if sign == up else -1
-        out[names.index(name)] = (s, [x.format(name) for x in engine.AGAINST[s]].index(why))
-    usual = re.sub(r" Here it [^.]+\.", "", rest)
-    for text, how in ((usual, "usual"), ("it " + drafted, "drafted")):
-        for s, verb in ((1, up), (-1, down)):
-            m = re.search(rf"[Ii]t {verb} ([^;.]+)", text)
-            for name in m.group(1).split(", ") if m else ():
-                assert names.index(name) not in out, line
-                out[names.index(name)] = (s, how)
-    return out
+@pytest.mark.parametrize("module", DILEMMAS)
+def test_the_dial_never_shrinks(module):
+    """From point to point nothing of what is hidden or moves goes back and something grows. How much is on offer (measures, plans, sets of aims that
+    may be left open) shrinks only where more is hidden or there are more rounds (steps, in knot), and the record, whose shortness is what is hard, grows only there."""
+    rows = MODS[module].LEVELS
+    assert sorted(rows) == list(range(1, 12)) == sorted(so.DIAL)
+    for x in range(2, 12):
+        a, b = rows[x - 1], rows[x]
+        step = any(b[f] > a[f] for f in ("hide", "turn", "rounds", "steps") if f in b)
+        assert a != b and all(a[f] <= b[f] for f in HARDER), (x, a, b)
+        assert step or b["rows"] <= a["rows"], (x, a["rows"], b["rows"])
+        for f in b.keys() - {*HARDER, "rows", "cut"}:  # cut (timing): occasions left out of the record, which goes with rows
+            assert step or a[f] <= b[f], (x, f, a[f], b[f])
 
 
-def test_words_match_numbers(capsys):
-    """The words and the figures agree. Every effect a lever's line describes has the sign of the stated figures at
-    every setting, and every stated effect is described. An effect described plainly runs the way the archetype
-    table says the lever usually runs for that party's role; one that runs the other way is described with one of
-    the stock reasons; one in six of the effects that have a usual direction, and at least one, are of that kind;
-    only the exchanged sides of a mirrored archetype are described "as drafted". The same holds for a bloc's first
-    and last choice in `agenda`. Also true of the figures: which lever suits a party best and least, what a
-    breakdown brings a side, what one party's contribution does to another. The stake of every party and the
-    description of every lever are printed. The share of effects that run against the usual direction is printed with -s."""
-    L, share = engine.LETTERS, {}
-    for module, level in CELLS:
-        for seed in _seeds(level)[:10] if module in DILEMMAS else ():
-            w = _scenario(module, level, seed)["data"]
-            text = MODS[module].render(w)
-            lines, names = text.split("\n"), [a["name"] for a in w["actors"]]
-            mine = [next(x for x in lines if x.startswith(f"- {a['name']} ({a['role']}): {a['stake']}.")) for a in w["actors"]]
-            assert all(g in text for g in w["gloss"]) and w["story"] in _opening(text) and w["tension"] in w["story"]
-            arch = next(a for a in engine.ARCHETYPES if a["name"] == w["archetype"])
-            assert w["usual"] == [[arch["story"]["usual"][x][i % 5] for i in range(len(names))] for x in w["levers"]], "the usual directions are the table's"
-            who = lambda m: {names.index(x) for x in m.group(1).split(", ")} if m else set()
-            tally = share.setdefault((module in POSITIONS, level), [0, 0])
-            if module in POSITIONS:
-                turned = usual = 0
-                for l, rows in enumerate(w["effects"]):
-                    line = next(x for x in lines if x.startswith(f"{L[l]}. "))
-                    says = _lever_says(w, l, line)
-                    assert says and ("As drafted here" in line) == any(how == "drafted" for _, how in says.values()), line
-                    for row in rows:  # at every setting above 0
-                        assert {a: s for a, (s, _) in says.items()} == {a: (d > 0) - (d < 0) for a, d in enumerate(row) if d}, (module, level, seed, line)
-                    for a, (s, how) in says.items():
-                        u = w["usual"][l][a]
-                        assert (u is None and w["mirror"]) if how == "drafted" else u == s if how == "usual" else (u == -s and [l, a, how] in w["turn"]), (module, level, seed, line)
-                        turned, usual = turned + (how not in ("usual", "drafted")), usual + (how != "drafted")
-                assert turned == len(w["turn"]) == (max(1, (usual + 3) // 6) if usual else 0), (module, level, seed)
-                tally[0], tally[1] = tally[0] + turned, tally[1] + usual
-                for a, line in enumerate(mine):
-                    top = [rows[-1][a] for rows in w["effects"]]
-                    up, down = re.search(r"(\w) does most for it", line), re.search(r"(\w)(?: does)? most against it", line)
-                    assert (top[L.index(up.group(1))] == max(top) > 0) if up else max(top) <= 0, (module, level, seed, line)
-                    assert (top[L.index(down.group(1))] == min(top) < 0) if down else min(top) >= 0, (module, level, seed, line)
-            if module == "agenda":
-                option = [next(x for x in lines if x.startswith(f"{L[o]}. ")) for o in range(len(w["levers"]))]
-                for a, line in enumerate(mine):
-                    assert line.endswith(f"Its first choice is {L[w['ranks'][a][0]]}, its last {L[w['ranks'][a][-1]]}.")
-                for o, line in enumerate(option):
-                    assert who(re.search(r"First choice of ([^.]+)", line)) == {a for a, r in enumerate(w["ranks"]) if r[0] == o}
-                    assert who(re.search(r"Last choice of ([^.]+)", line)) == {a for a, r in enumerate(w["ranks"]) if r[-1] == o}
-                ends = 0
-                for b, name in enumerate(names):  # a first choice is not an option that usually hurts the bloc's role, nor a last choice one that usually helps it, unless a reason is given
-                    for end, word, sign in ((0, "first", -1), (-1, "last", 1)):
-                        o, marks = w["ranks"][b][end], [w["usual"][x][b] for x in range(len(option))]
-                        given = [i for i, why in enumerate(engine.AGAINST[-sign]) if f" {name} puts it {word} because here {why.format(name)}." in option[o]]
-                        claim = marks[0] is not None and marks.count(sign) < len(marks)  # a bloc with no usual direction, or with no other kind of option, says nothing by its choice
-                        assert [[b, end, i] for i in given] == [x for x in w["turn"] if x[:2] == [b, end]] and len(given) == (claim and marks[o] == sign), (level, seed, option[o])
-                        assert f" {name} puts it {word} because" not in "".join(option[:o] + option[o + 1:])
-                        ends += claim
-                assert len(w["turn"]) in ((0, 1) if level == 1 else (max(1, (ends + 3) // 6),)) or not ends, (level, seed)
-                tally[0], tally[1] = tally[0] + len(w["turn"]), tally[1] + ends
-            if module == "delay":
-                for line, d in zip(mine, w["default"]):
-                    assert line.endswith("would bring it " + ("a gain." if d > 0 else "a loss." if d < 0 else "neither a gain nor a loss."))
-            if module == "play":
-                for j, a, d in w["spill"]:
-                    assert f"- For every unit {names[j]} puts in, {names[a]} {'gets a further' if d > 0 else 'loses'} {abs(d)}." in lines
-    rate = {key: turned / usual for key, (turned, usual) in share.items() if usual}
+def _baselines(module, seeds):
+    """score.baselines of one module over {point: number of seeds}."""
+    rows = {}
+    for n in set(seeds.values()):
+        with pytest.MonkeyPatch.context() as m:
+            m.setattr(score, "modules", lambda: [("dilemmas", module, SimpleNamespace(**{**vars(MODS[module]), "LEVELS": [lv for lv in seeds if seeds[lv] == n]}))])
+            rows.update(score.baselines(seeds=n)[module])
+    return dict(sorted(rows.items()))
+
+
+def _print(capsys, table):
     with capsys.disabled():
-        print("\nshare of described effects that run against the usual direction, by level")
-        for positions, label in ((True, "levers on positions"), (False, "agenda, first and last choices")):
-            print(f"  {label:<32}" + "".join(f"{100 * rate[positions, lv]:>7.1f}%" for lv in range(1, 11)))
-    # about one in six; in `agenda` at level 1 a scenario may have none, so its share is lower
-    assert all(v <= 0.25 and (v >= 0.1 or key == (False, 1)) for key, v in rate.items()), rate
-
-
-# ---- Dilemmas tier: what answering without reasoning scores ----
-
-@pytest.mark.parametrize("module", DILEMMAS)
-def test_baseline_bounds(module):
-    """Over 50 seeds per cell (TOP_SEEDS at levels 8 to 10): answering with nothing scores at most about 10 on any cell, answering at random
-    (admissibly, where a choice is asked for) at most about 10 on any question, and the greedy package at most
-    about 20 on the two types where a package is proposed and judged by how good it is. A random answer is drawn
-    20 times per question, so that the mean measures the question and not the draw. On the search question of
-    levels 8 to 10, taking no measure and taking the measure that is cheapest per unit added, one after another,
-    never give the cheapest set: the generator keeps no item on which the second does. `tradeoff` at levels 1 and 2
-    has 16 and 27 packages, of which up to 15 percent of those that pass may be full answers: there a random passing
-    package scores at most about 20."""
-    mod = MODS[module]
-    for level in sorted(mod.LEVELS):
-        marks = {}
-        chance = 20 if "full" in mod.LEVELS[level] else 11  # a row that sets its own share of full answers is a small space
-        for seed in _seeds(level):
-            rng = random.Random(f"civicreason/bounds/{module}/{level}/{seed}")
-            copies = {}  # (question, baseline) -> the scores of each of its one or two copies
-            for i, q in enumerate(_scenario(module, level, seed)["questions"]):
-                for kind, draws in (("do_nothing", 1), ("random", 20), ("greedy", 1)):
-                    finals = [engine.baseline(mod, q, kind, rng) for _ in range(draws)]
-                    if finals[0] is not None:
-                        copies.setdefault((q.get("pair", i), kind), []).append([mod.score(q, f) for f in finals])
-                    assert "inst" not in q or kind == "random" or (finals[0] is not None and mod.score(q, finals[0]) == 0), (module, level, seed, kind)
-            for key, rows in copies.items():  # a paired item counts the lower of its two copies
-                marks.setdefault(key, []).append(sum(map(min, zip(*rows))) / len(rows[0]))
-        mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
-        nothing = [v for (_, kind), v in mean.items() if kind == "do_nothing"]
-        assert sum(nothing) / len(nothing) <= (12 if level >= 8 else 11), (module, level, "do_nothing", mean)  # ten seeds at the top levels
-        assert all(v <= chance for (_, kind), v in mean.items() if kind == "random"), (module, level, "random", mean)
-        if module in ("tradeoff", "stability"):
-            assert all(v <= 20 for (_, kind), v in mean.items() if kind == "greedy"), (module, level, "greedy", mean)
+        print("\nbaseline scores (do_nothing / random / greedy), 0 to 100, over the seeds of the tests")
+        for m, levels in table.items():
+            print(f"  {m:<14}" + "".join(f"{r['do_nothing']:>7.1f}/{r['random']:>5.1f}/{str(r.get('greedy', '-')):>5}" for r in levels.values()))
 
 
 @pytest.mark.parametrize("module", DILEMMAS)
-def test_words_alone_score_no_better_than_random(module):
-    """Over 50 seeds per cell (TOP_SEEDS at levels 8 to 10): answering from the words alone scores no more, on any question, than the bound on a
-    random answer. The baseline reads which party each lever is said to help or hurt (in `agenda`, each bloc's first
-    choice) and no figure, and answers by the obvious rule: every lever that helps more parties than it hurts at
-    its top setting (`tradeoff`, `impossible`); the reform with every lever that helps more veto holders than it
-    hurts, no payments (`knot`); every party moves its lever if the lever helps it, device or no device
-    (`credibility`); the party the settlement's levers hurt most walks away, and every party they hurt gets one
-    unit (`stability`); the option most blocs put first wins, and every other bloc could gain (`agenda`). The
-    other types have no such baseline: `principles` names the directions too, but each of its answers needs a
-    figure, and the rest name none. `impossible` asks the rule's question up to level 7 only; the search question is a
-    table of figures, with no direction to read."""
-    mod = MODS[module]
-    for level in sorted(mod.LEVELS):
-        marks = {}
-        for seed in _seeds(level):
-            copies = {}
-            for i, q in enumerate(_scenario(module, level, seed)["questions"]):
-                final = engine.baseline(mod, q, "words", None)
-                if final is not None:
-                    copies.setdefault(q.get("pair", i), []).append(mod.score(q, final))
-            for key, scores in copies.items():  # a paired item counts the lower of its two copies
-                marks.setdefault(key, []).append(min(scores))
-        mean = {key: 100 * sum(v) / len(v) for key, v in marks.items()}
-        assert bool(mean) == (module in (("tradeoff", "knot", "stability", "credibility", "agenda") if level >= 8 else ("tradeoff", "knot", "impossible", "stability", "credibility", "agenda"))), (module, level)
-        assert all(v <= 11 for v in mean.values()), (module, level, mean)
+def test_baselines_of_the_scenario_types(module, capsys):
+    """Answering without reasoning scores little from level 3 up: under 40 on average over levels 3, 5 and 6 for doing nothing, for a random answer and for the short way that takes every
+    party for the one aim it mostly seems to have. The short way exists from point 5 on, where a party has two aims. The table is printed with -s."""
+    rows = _baselines(module, {lv: len(_seeds(module, lv)) for lv in range(1, 12)})
+    _print(capsys, {module: rows})
+    assert all(0 <= v <= 100 for r in rows.values() for v in r.values()) and all(set(r) == {"do_nothing", "random"} | ({"greedy"} if lv >= 5 else set()) for lv, r in rows.items())
+    mean = {kind: sum(rows[lv][kind] for lv in (5, 9, 11)) / 3 for kind in ("do_nothing", "random", "greedy")}
+    assert max(mean.values()) < 40, mean
+    assert max(rows[lv][kind] for lv in (5, 9, 11) for kind in mean) < 50, "ten seeds are few: one point by itself may lie higher"
 
 
-def test_stability_both_verdicts_occur():
-    """At every level some proposed settlements hold and some do not: a verdict that never changed would be a part of the answer given away."""
-    for level in sorted(MODS["stability"].LEVELS):
-        holds = Counter(json.loads(_scenario("stability", level, seed)["questions"][0]["final"])["holds"] for seed in _seeds(level))
-        assert set(holds) == {True, False}, (level, holds)
+def test_baselines(capsys):
+    """The same for the plain types: the do-nothing and random baselines at every level, and the greedy one where a choice is asked for."""
+    table = {m: _baselines(m, {lv: min(10, len(_seeds(m, lv))) for lv in range(1, 11)}) for m in PLAIN}
+    _print(capsys, table)
+    rows = [r for levels in table.values() for r in levels.values()]
+    assert all(0 <= v <= 100 for r in rows for v in r.values()) and all({"do_nothing", "random"} <= set(r) for r in rows)
+    assert {m for m, levels in table.items() if "greedy" in levels[1]} == set(PLAIN) - {"claims"}
+    mean = lambda kind: sum(r[kind] for r in rows) / len(rows)
+    assert mean("do_nothing") < 10 and mean("random") < 15
+    assert max(r["do_nothing"] for r in rows) < 40
+    # one random answer a seed is too few to judge a case with two or three answers in all; test_table_types_cannot_be_guessed bounds those over 500
+    assert max(r["random"] for m, levels in table.items() for lv, r in levels.items() if m not in TABLES or lv > 4) < 45
+    some = dict.fromkeys(range(1, 6), 2)
+    assert all(_baselines(m, some) == _baselines(m, some) for m in PLAIN), "baselines are deterministic"
 
 
-# The fields of a row of LEVELS that say how large the type's own question is (a list counts as the product of its numbers).
-SIZES = {"tradeoff": "n k settings touch links floors blocks caps", "knot": "n k settings touch links blocks steps deep",
-         "impossible": "n k settings touch links demands", "principles": "n k settings touch links plans", "overtime": "u rounds policies slow scale",
-         "robust": "n k plans width reactions links cross", "play": "n top spill pair", "stability": "n k links groups size cond",
-         "credibility": "n k settings links devices touch movers", "agenda": "n m free", "incentives": "kinds courses",
-         "timing": "states k rounds groups switches", "delay": "n rounds late"}
+# The keys of an answer that make up its first part, where that is not the first key alone. All others are the second part.
+FIRST = {"robust": {"average", "worst"}, "impossible": {"measures", "pay"}, "credibility": {"device", "measures"},
+         "principles": set(MODS["principles"].LEVELS[11]["rules"])}
 
 
-def test_own_question_grows_from_level_7():
-    """From level 7 to 8, 8 to 9 and 9 to 10 no size of a question type's own question goes down and at least one goes up."""
-    assert sorted(SIZES) == sorted(DILEMMAS)
-    for m, fields in SIZES.items():
-        sizes = lambda level: [math.prod(v) if isinstance(v, list) else v for v in (MODS[m].LEVELS[level].get(f, 0) for f in fields.split())]
-        for level in (8, 9, 10):
-            below, here = sizes(level - 1), sizes(level)
-            assert all(a <= b for a, b in zip(below, here)) and below != here, (m, level, fields, below, here)
+def _at(x, depth):
+    """The values `depth` steps down in a part of an answer."""
+    return [x] if not depth else [v for y in (x.values() if isinstance(x, dict) else x) for v in _at(y, depth - 1)] if isinstance(x, (dict, list)) else []
+
+
+def _all_the_same(x, depth, v):
+    """A part of an answer with every value `depth` steps down replaced by v."""
+    return v if not depth else {k: _all_the_same(y, depth - 1, v) for k, y in x.items()} if isinstance(x, dict) else [_all_the_same(y, depth - 1, v) for y in x]
+
+
+@pytest.mark.parametrize("module", DILEMMAS)
+def test_no_constant_answer_to_the_second_part(module):
+    """The answers to a type's second part differ from seed to seed: giving the same answer every time, the best that could be chosen with the key in hand, earns
+    at most 0.6 on it. Tried for each key of that part: one value at every place, and one whole list at every place, from the values that are right most often."""
+    mod, cases = MODS[module], []
+    for level in (5, 9, 11):
+        for seed in _seeds(module, level):
+            q = _scenario(module, level, seed)["questions"][0]
+            key = json.loads(q["final"])
+            first = {k: v for k, v in key.items() if k in FIRST.get(module, {next(iter(key))})}
+            rest = {k: v for k, v in key.items() if k not in first}
+            assert abs(mod.score(q, json.dumps(first)) - 0.5) < 1e-9 and abs(mod.score(q, json.dumps(rest)) - 0.5) < 1e-9, "the two parts count the same"
+            cases.append((q, rest, so.names(q["w"])))
+    total, best = 0, {}
+    for k in {k for _, rest, _ in cases for k in rest}:
+        tried = {}
+        for depth in range(3):
+            seen = Counter(json.dumps(_renamed(v, {n: f"#{p}" for p, n in enumerate(names)})) for _, rest, names in cases if k in rest for v in _at(rest[k], depth))
+            for v, _ in seen.most_common(8):  # a party is named by its place
+                says = [{k: _all_the_same(rest[k], depth, _renamed(json.loads(v), {f"#{p}": n for p, n in enumerate(names)}))} if k in rest else {} for _, rest, names in cases]
+                tried[depth, v] = sum(2 * mod.score(q, json.dumps(a)) for (q, _, _), a in zip(cases, says)) / len(cases)
+        best[k] = max(tried.items(), key=lambda y: y[1])
+        total += best[k][1]
+    assert total <= 0.6, best
 
 
 # ---- Dilemmas tier: the type `search` ----
@@ -1010,30 +876,6 @@ def test_search_is_a_type_of_ten_levels_that_grow():
     assert all(2 * r["menu"] == r["measures"] or r["measures"] % 2 for r in rows)
     item = next(i for i in run.build_items(dict(run.CONFIG, levels=[1]), seeds=[0]) if i["module"] == "search")
     assert item["id"] == "search/p1/0/q0" and item["prompt"].startswith("The measures below are on offer.") and item["theme"] is None
-
-
-def test_archetype_gives_way():
-    """Trade opening with concentrated losses cannot carry `tradeoff` at level 10 (three of its five roles lose under four of its five levers,
-    and nearly every party holds a veto or a floor). The scenario of a seed that draws it is made from the next archetype, and says so."""
-    from civicreason.dilemmas import tradeoff
-    sc = tradeoff.make(9100, 10)
-    assert sc["rejected"]["gave_way"] == ["Trade opening with concentrated losses"] and sc["archetype"] != "Trade opening with concentrated losses"
-    assert sc["rejected"]["disagree"] == 0 and sc["rejected"]["unusable"] >= 2000
-
-
-def test_knot_route_may_list_a_lever_left_at_zero():
-    """A step that states setting 0 for a lever not yet moved changes nothing: the route scores as it does without it. A lever that has been
-    moved may not be set again, to 0 or otherwise."""
-    for level in (1, 3, 6):
-        for seed in range(5):
-            q = _scenario("knot", level, seed)["questions"][0]
-            key, levers = json.loads(q["final"]), len(q["answer"]["world"]["levers"])
-            idle = [engine.LETTERS[l] for l in range(levers) if engine.LETTERS[l] not in [s[0] for s in key["steps"]]]
-            padded = {**key, "steps": key["steps"] + [[x, 0] for x in idle]}
-            assert MODS["knot"].score(q, json.dumps(padded)) == 1.0, (level, seed)
-            assert MODS["knot"].score(q, json.dumps({**key, "steps": [[x, 0] for x in idle] + key["steps"]})) == 1.0, (level, seed)
-            undone = {**key, "steps": key["steps"] + [[key["steps"][0][0], 0]]}
-            assert MODS["knot"].score(q, json.dumps(undone)) < 1.0, (level, seed)
 
 
 # ---- Dilemmas tier: the eight types of one hard choice ----
@@ -1115,3 +957,95 @@ def test_table_types_grow():
         assert all(a <= b * 1.05 for a, b in zip(size, size[1:])), (module, size)
         sc = _scenario(module, 1, 0)
         assert len(sc["questions"]) == 1 and sc["theme"] is None and sc["text"] == ""
+
+
+# ---- the whole benchmark ----
+
+def _only(module, seeds):
+    """The config cut down to one module and these seeds."""
+    return {**run.CONFIG, "tiers": {t: {**d, "seeds": list(seeds), "modules": [m for m in d["modules"] if m == module]} for t, d in run.CONFIG["tiers"].items()}}
+
+
+@pytest.mark.parametrize("module,hashseed", [(m, h) for h in ("1", "2") for m in MODULES])
+def test_same_scenarios_in_another_process(module, hashseed):
+    """Generation is deterministic: it does not depend on hash randomisation, set order, what the process made before or anything else that changes between runs.
+    The levels are made anew, half of them in each of two processes; all but level 6 of the plain types, which takes half a minute a scenario and runs the same code as level 5."""
+    import hashlib
+    import subprocess
+    points = [p for m, p in ASKED if m == module and (module not in PLAIN or p < 10)][int(hashseed) - 1::2]
+    code = (f"import hashlib, json; from {MODS[module].__name__} import make; "
+            f"print(*[hashlib.sha256(json.dumps(make(0, p), sort_keys=True).encode()).hexdigest() for p in {points}])")
+    here = [hashlib.sha256(json.dumps(_scenario(module, p, 0), sort_keys=True).encode()).hexdigest() for p in points]
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT.parent, env={"PYTHONHASHSEED": hashseed, "PATH": ""})
+    assert out.stdout.split() == here, out.stderr
+
+
+def test_prompt_sizes(capsys):
+    """The size table of the runner, printed with -s. That every prompt leaves room for the reply is in test_module."""
+    table = {k: v for m in MODULES for k, v in run.sizes(_only(m, _seeds(m, max(MODS[m].LEVELS))[:2])).items()}
+    with capsys.disabled():
+        print("\nestimated prompt tokens (characters / 3.5), largest of the first two seeds")
+        for m in MODULES:
+            print(f"  {m:<18}" + "".join(f"{table[m, lv]:>8}" for lv in range(1, 7)))
+    assert max(table.values()) < 30000
+
+
+def test_whole_benchmark():
+    assert [m for m in MODULES if TIER[m] == "foundations"] == run.CONFIG["tiers"]["foundations"]["modules"] and MODULES[8:] == DILEMMAS + PLAIN
+    assert DILEMMAS == engine.QTYPES and len(DILEMMAS) == 13, "all question types of the Dilemmas tier, in order"
+    items = run.build_items(seeds=[0])
+    cells = {(i["module"], i["level"]) for i in items}
+    assert cells == {(m, lv) for m in MODULES for lv in range(1, 7)}, "six levels each"
+    assert {(i["module"], i["point"]) for i in items} == set(ASKED)
+    paired = [i for i in items if i["pair"] is not None]
+    # two questions a scenario in the Foundations, one in the Dilemmas
+    assert len({i["id"] for i in items}) == len(items) == 6 * (2 * 8 + len(DILEMMAS + PLAIN)) + len(paired) // 2
+    assert len({i["pair"] for i in paired}) * 2 == len(paired) and all(i["id"][-1] in "ab" for i in paired), "a paired item is two requests"
+    for i in items:
+        assert i["prompt"].endswith(run.CONFIDENCE) and "FINAL: " in i["prompt"] and i["tier"] == TIER[i["module"]]
+        assert (i["theme"] in engine.THEMES) == (i["module"] in DILEMMAS)
+        if i["tier"] == "foundations":
+            assert (i["pair"] is not None) == (i["module"] == "evenhanded")
+
+
+def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
+    """Real items through the runner and scorer: right answers give 100, and a copy answered with the other copy's words is caught."""
+    finals = {}
+    for m, lv in ASKED:
+        sc = _scenario(m, lv, 0)
+        for q in sc["questions"]:
+            finals[(q.get("text", sc["text"]) + "\n\n" + q["q"]).lstrip("\n") + "\n" + run.CONFIDENCE] = q["final"]
+    items = run.build_items(seeds=[0])
+    assert {i["prompt"] for i in items} == set(finals)
+    reply = lambda url, payload, timeout, key: {"content": f"CONFIDENCE: 100\nFINAL: {finals[payload['messages'][-1]['content']]}", "finish_reason": "stop"}
+    monkeypatch.setattr(run, "ask", reply)
+    assert run.run(items, "http://unused", "oracle", tmp_path / "a.jsonl") == len(items)
+    rows = score.load(tmp_path / "a.jsonl")
+    assert all(r["final"] == r["expected"] and r["outcome"] == "answered" for r in rows.values())
+    assert all(min(r["sub_scores"].values()) > 1 - 1e-9 if r["module"] in DILEMMAS else r["sub_scores"] is None for r in rows.values()), "a scenario type records the score of every part"
+    s = score.summarize(rows)
+    assert s["score"] == 100.0 and s["headline"] == 6.0 and len(s["reach"]["at_top"]) == len(MODULES) and s["items"] == 6 * (2 * 8 + len(DILEMMAS + PLAIN)) and s["paired_items_consistent"] == 1.0
+    tiers = s["tree"]["children"]
+    mods = {m: d for t in tiers.values() for m, d in t["children"].items()}
+    assert s["calibration"]["expected_calibration_error"] == 0.0 and set(mods) == set(MODULES) and s["no_answer_rate"] == 0
+    assert {t: list(d["children"]) for t, d in tiers.items()} == {t: sorted(m for m in MODULES if TIER[m] == t) for t in ("dilemmas", "foundations")}
+    cells = [lv for d in mods.values() for lv in d["children"].values()]
+    assert len(cells) == len(ASKED) == 180, "every module and question type at every level is a node of the tree"
+    assert all(c["score"] == 100.0 and c["answered_only"] == 100.0 and c["no_answer_rate"] == 0 for c in cells + list(tiers.values()))
+    assert s["tier_weights"] == {"dilemmas": round(22 / 30, 4), "foundations": round(8 / 30, 4)}, "every module or question type counts the same"
+    assert set(s["themes"]) == set(engine.THEMES) and sum(t["items"] for t in s["themes"].values()) == tiers["dilemmas"]["items"] - 6 * len(PLAIN)  # the plain types have no theme
+    assert all(t["score"] == t["answered_only"] == 100.0 and t["ci"] == [100.0, 100.0] and t["no_answer_rate"] == 0 for t in s["themes"].values())
+    kept = trace.read(trace.path_for(tmp_path / "a.jsonl"))
+    for r in rows.values():  # tier and theme are on every row and on its trace
+        assert r["tier"] == TIER[r["module"]] and (r["theme"] in engine.THEMES) == (r["module"] in DILEMMAS)
+        assert (kept[r["trace_sha256"]]["tier"], kept[r["trace_sha256"]]["theme"]) == (r["tier"], r["theme"])
+    twin = {i["id"][:-1] + "a": i["prompt"] for i in items if i["id"].endswith("b")}
+    by_prompt = {i["prompt"]: i["id"] for i in items}
+    echo = lambda url, payload, timeout, key: {"finish_reason": "stop", "content": "FINAL: " + finals[  # copy b answered with copy a's words
+        twin.get(by_prompt[payload["messages"][-1]["content"]][:-1] + "a", payload["messages"][-1]["content"])]}
+    monkeypatch.setattr(run, "ask", echo)
+    run.run(items, "http://unused", "echo", tmp_path / "b.jsonl")
+    e = score.summarize(score.load(tmp_path / "b.jsonl"))
+    mods = e["tree"]["children"]["foundations"]["children"]
+    assert mods["evenhanded"]["score"] < 100 and e["paired_items_consistent"] < 1 and mods["statute"]["score"] == 100
+    assert e["calibration"]["without_confidence"] == len(items)

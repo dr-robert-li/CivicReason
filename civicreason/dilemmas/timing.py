@@ -459,6 +459,7 @@ def parts(question, final):
     except ValueError:
         out["plan"] = 0.0
     said = so.named(final, "percent")
+    said = said if isinstance(said, list) and len(said) == len(w["asked"]) else []  # a list of another length answers nothing
     for i, (q, c) in enumerate(zip(w["asked"], a["chance"])):
         try:
             x = float(str(said[i]).strip().rstrip("%"))

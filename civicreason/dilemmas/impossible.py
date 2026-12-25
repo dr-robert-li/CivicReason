@@ -130,8 +130,9 @@ def _yes(w, q, table):
     return Fraction(sum(k for k, ends in table if _together(w, q, ends)), sum(k for k, _ in table))
 
 
-def _cases(rng, table, short, w, n):
-    """n sets of demands, some that can be met together and some that cannot though each of them can be met alone. short: the tables of the short ways, which get half of them right at most."""
+def _cases(rng, table, short, w, n, lot):
+    """n sets of demands, some that can be met together and some that cannot though each of them can be met alone. short: the tables of the short ways, which get half of them right at most.
+    lot settles how many can be met, so that it does not drift from attempt to attempt towards what is easy to draw."""
     pool, found, sure = [v for _, ends in table for v in ends], [], Fraction(2, 3)
     if not pool:
         return None
@@ -141,7 +142,7 @@ def _cases(rng, table, short, w, n):
         if max(c, 1 - c) >= sure and all(_yes(w, [one], table) >= sure for one in q):
             yes = c >= sure
             found.append((q, yes, [(_yes(w, q, t) > Fraction(1, 2)) == yes for t in short]))
-    want = rng.choice([1, 2, 2, 3])
+    want = [1, 2, 2, 3][int(4 * lot)]
     by = [[y for y in found if y[1]], [y for y in found if not y[1]]]
     if len(by[0]) < want or len(by[1]) < n - want:
         return None
@@ -166,12 +167,12 @@ def draw(rng, level, arch):
     w["purse"], short = row["purse"], list(so.readers(w).values())
     for _ in range(8):
         w.update(so.moves(rng, w), start=[rng.randint(3, 7) for _ in so.I])
-        if _fine(rng, w, H, short, row["ask"]):
+        if _fine(rng, w, H, short, row["ask"], arch["lot"]):
             return w
     return None
 
 
-def _fine(rng, w, H, readers, ask):
+def _fine(rng, w, H, readers, ask, lot):
     """Whether the choice matters and short cuts fail. The demands are set by what is known of the parties and never by what is true: each is a standing that comes up fairly often."""
     W, calm = so.World(w), _calm(w)
     ends, blind, seem = _ends(w, H, W), _ends(calm, H), [_ends(w, r) for r in readers]
@@ -193,7 +194,7 @@ def _fine(rng, w, H, readers, ask):
         zero = max(worth)
         if one - zero < Fraction(1, 4) or zero > one * Fraction(3, 5):
             continue
-        w["cases"] = _cases(rng, _table(w, H, W), [_table(w, r) for r in readers] + ([_table(calm, H)] if readers else []), w, ask)
+        w["cases"] = _cases(rng, _table(w, H, W), [_table(w, r) for r in readers] + ([_table(calm, H)] if readers else []), w, ask, lot)
         if w["cases"] is None:
             return False
         w["best"] = [_plain(*best), _plain(*picks[worth.index(zero)])]

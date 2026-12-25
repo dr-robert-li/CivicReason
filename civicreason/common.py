@@ -115,16 +115,6 @@ def same_name(x, key):
     return isinstance(x, str) and norm(x) == norm(key)
 
 
-def same_set(x, key):
-    """x is a list with exactly the members of key (strings or numbers), in any order."""
-    return isinstance(x, list) and len(x) == len(key) and sorted(norm(i) for i in x) == sorted(norm(i) for i in key)
-
-
-def named(x, name, value, tol=0):
-    """x is [name, number]."""
-    return isinstance(x, list) and len(x) == 2 and same_name(x[0], name) and same_num(x[1], value, tol)
-
-
 def fraction(units):
     units = list(units)
     return sum(bool(u) for u in units) / len(units)
