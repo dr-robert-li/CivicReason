@@ -1,5 +1,6 @@
 """CivicReason runner, traces and batch path against a local stub endpoint. No request leaves this machine."""
 import gzip
+import hashlib
 import itertools
 import json
 import threading
@@ -152,7 +153,7 @@ def test_direct_path_streams_and_writes_rows_and_traces(stub, tmp_path):
     assert by("reasoning_available")[:8] == ["full", "full", "full", "full", "full", "none", "summary", "none"]
     assert by("finish_reason")[:5] == ["stop", "stop", "stop", "length", "content_filter"] and by("confidence")[:3] == [90.0, 80.0, None]
     r = rows["stub/1/0/q0"]
-    assert set(r) == {"id", "tier", "theme", "module", "level", "seed", "scenario", "model", "spec_version", "served_model", "served_provider", "response_id", "params", "rejected", "unsupported",
+    assert set(r) == {"id", "tier", "theme", "module", "level", "point", "seed", "scenario", "model", "spec_version", "served_model", "served_provider", "response_id", "params", "rejected", "unsupported",
                       "prompt_sha256", "trace_sha256", "finish_reason", "cause", "outcome", "score", "sub_scores", "final", "expected", "confidence",
                       "reasoning_available", "reasoning_chars", "usage", "cost", "seconds"}
     assert (r["served_provider"], r["served_model"], r["response_id"], r["model"]) == ("StubCo", "stub-1", "gen-1", "author/m")
@@ -467,26 +468,31 @@ def test_key_from_a_file_goes_to_openrouter_only(stub, tmp_path, monkeypatch, ca
     assert stub.headers[-1]["authorization"] == "Bearer sk-from-the-environment" and "no key is sent" not in io.err and "sk-from" not in io.out + io.err
 
 
+def _only(*modules, **more):
+    """The config with these modules alone, at levels 1 to 5: a scenario of the last level can take a minute to draw."""
+    return {**run.CONFIG, "levels": [1, 2, 3, 4, 5], "tiers": {t: {**v, "modules": [m for m in v["modules"] if m in modules]} for t, v in run.CONFIG["tiers"].items()}, **more}
+
+
 def test_subset_run_is_part_of_the_full_run_and_scores(stub, tmp_path, monkeypatch):
     for name in ("OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.chdir(tmp_path)  # no .env here
-    full = run.build_items()
+    full = run.build_items(_only("evenhanded", "claims"))
     ids = lambda its: [i["id"] for i in its]
     assert run.subset(full) == full and ids(run.subset(full, per_cell=1)) == [i["id"] for i in full if i["seed"] == 101], "seeds are taken in config order"
-    part = run.subset(full, ["foundations", "dilemmas"], ["evenhanded", "knot"], [4, 5], 1)  # evenhanded asks every scenario twice
-    assert {(i["tier"], i["module"], i["level"], i["seed"]) for i in part} == {(t, m, lv, 101) for t, m in (("foundations", "evenhanded"), ("dilemmas", "knot")) for lv in (4, 5)}
+    part = run.subset(full, ["foundations", "dilemmas"], ["evenhanded", "claims"], [4, 5], 1)  # evenhanded asks every scenario twice
+    assert {(i["tier"], i["module"], i["level"], i["seed"]) for i in part} == {(t, m, lv, 101) for t, m in (("foundations", "evenhanded"), ("dilemmas", "claims")) for lv in (4, 5)}
     assert not run.subset(full, ["dilemmas"], ["evenhanded"]) and {i["level"] for i in run.subset(full, levels=[2])} == {2}
     copies = lambda its: sorted(i["pair"] for i in its if i["pair"])
     assert copies(part) and all(copies(part).count(p) == copies(full).count(p) for p in copies(part)), "both copies of a paired item are kept"
-    flags = ["--tiers", "foundations,dilemmas", "--modules", "evenhanded,knot", "--levels", "4,5", "--per-cell", "1", "--timeout", "10", "--url", stub.url, "--model", "m", "--out"]
+    flags = ["--tiers", "foundations,dilemmas", "--modules", "evenhanded,claims", "--levels", "4,5", "--per-cell", "1", "--timeout", "10", "--url", stub.url, "--model", "m", "--out"]
     run.main(flags + ["runs/direct.jsonl"])
     run.main(flags + ["runs/batch.jsonl", "--batch", "--batch-poll", "0"])  # the batch path gets the same items
     rows = score.load("runs/direct.jsonl")
     assert sorted(rows) == sorted(ids(part)) == sorted(score.load("runs/batch.jsonl")) and set(rows) < set(ids(full))
     s = score.summarize(rows, resamples=50)
     assert s["items"] == len(score.items(rows)) > 0 and s["outcomes"]["answered"] == len(rows) and s["headline_ci"] is None, "one scenario a cell gives no interval"
-    assert {t: list(d["children"]) for t, d in s["tree"]["children"].items()} == {"dilemmas": ["knot"], "foundations": ["evenhanded"]}
+    assert {t: list(d["children"]) for t, d in s["tree"]["children"].items()} == {"dilemmas": ["claims"], "foundations": ["evenhanded"]}
     assert all(list(m["children"]) == ["4", "5"] for d in s["tree"]["children"].values() for m in d["children"].values())
     assert set(score.items(rows)) == {i["pair"] or i["id"] for i in part} < {i["pair"] or i["id"] for i in full}, "scored items too, a pair counting once"
     with pytest.raises(SystemExit):
@@ -520,3 +526,112 @@ def test_trace_command(stub, tmp_path, capsys):
     assert len(trace.read(path)) == 4 and run.run(its + _items(["right"], module="late"), stub.url, "m", out, timeout=10) == 1
     assert len(trace.read(path)) == 5 and score.load(out)["late/1/0/q0"]["trace_sha256"] in trace.read(path)
     assert "MISSING OR DOES NOT MATCH" in show("--item", "knot/1/1/q0") and "matches the row" in show("--item", "knot/1/0/q0")
+
+
+def test_ids_name_the_point_and_a_run_can_name_points(stub, tmp_path, monkeypatch, capsys):
+    """Level n is the n-th point that the config lists for the module; the id has the point. --points names points of the dial: those between two levels have no level."""
+    monkeypatch.chdir(tmp_path)
+    its = run.build_items(_only("robust", levels=[1, 4]), seeds=[7]) + run.build_items(_only("claims"), seeds=[7])
+    at = {(i["module"], i["level"]): i["point"] for i in its}
+    assert at == {("robust", 1): 1, ("robust", 4): 7, ("claims", 1): 1, ("claims", 2): 2, ("claims", 3): 3, ("claims", 4): 5, ("claims", 5): 7}
+    assert {i["id"] for i in its if i["module"] == "robust" and i["level"] == 4} == {"robust/p7/7/q0"} and all(i["id"].startswith(i["scenario"] + "/q") for i in its)
+    with pytest.raises(ValueError, match=r"claims 11 \(it has 1 to 10\)"):
+        run.build_items(_only("claims", points={"default": [1, 11], "modules": {}}))
+    flags = ["--url", stub.url, "--model", "m", "--timeout", "10", "--modules", "claims", "--per-cell", "1", "--out", "c.jsonl"]
+    for bad in (["--points", "10,11"], ["--points", "3,2"], ["--points", '{"nowhere": [1]}'], ["--points", "1", "--levels", "1"], ["--points", "1", "--stop-early"]):
+        with pytest.raises(SystemExit):
+            run.main(flags + bad)
+    assert "claims 11 (it has 1 to 10)" in capsys.readouterr().err and not stub.seen
+    run.main(flags + ["--points", "4"])
+    assert "1 rows at points of a dial that are no level here" in capsys.readouterr().out
+    run.main(flags + ["--points", '{"claims": [2, 4]}'])
+    rows = [json.loads(line) for line in (tmp_path / "c.jsonl").read_text().splitlines()]
+    assert {(r["id"].split("/q")[0], r["level"], r["point"]) for r in rows} == {("claims/p2/101", 2, 2), ("claims/p4/101", None, 4)} and len(rows) == len(stub.seen), "the point of the first run is not asked again"
+    run.main(flags + ["--levels", "2"])
+    assert len(stub.seen) == len(rows), "level 2 is point 2, which is on record"
+    (tmp_path / "old.jsonl").write_text(json.dumps({"id": "claims/1/101/q0", "module": "claims", "level": 1, "outcome": "answered", "score": 1.0}) + "\n")
+    with pytest.raises(SystemExit):
+        run.main(flags[:-1] + ["old.jsonl", "--levels", "2"])
+    assert "before version 0.6" in capsys.readouterr().err
+
+
+def test_the_order_is_shuffled_and_the_same_for_any_part(stub, tmp_path, monkeypatch):
+    its = run.build_items(_only("evenhanded", "claims"))
+    ids = lambda part: [i["id"] for i in run.shuffled(part)]
+    whole = ids(its)
+    assert whole != [i["id"] for i in its] and sorted(whole) == sorted(i["id"] for i in its) and ids(its[::-1]) == whole
+    for part in (run.subset(its, levels=[2, 5]), run.subset(its, modules=["evenhanded"]), run.subset(its, per_cell=2)):
+        assert ids(part) == [i for i in whole if i in set(ids(part))]
+    assert all((b == a[:-1] + "b") for a, b in zip(whole, whole[1:]) if a.endswith("a")), "the two copies of a paired item go together"
+    levels = [i["level"] for i in run.shuffled(its)]
+    assert all(abs(sum(lv == n for lv in levels[:len(levels) // 2]) / sum(lv == n for lv in levels) - .5) < .2 for n in range(1, 6)), "half a run has about half of every level"
+    monkeypatch.chdir(tmp_path)
+    part = ids(run.subset(its, modules=["claims"], levels=[1, 2], per_cell=2))
+    flags = ["--url", stub.url, "--model", "m", "--timeout", "10", "--modules", "claims", "--levels", "1,2", "--per-cell", "2", "--out"]
+    run.main(flags + ["a.jsonl"])
+    assert [json.loads(line)["id"] for line in (tmp_path / "a.jsonl").read_text().splitlines()] == part
+    run.main(flags + ["b.jsonl", "--batch", "--batch-poll", "0"])
+    assert [r["custom_id"].replace("-", "/") for r in json.loads(stub.submitted[0])["requests"]] == part
+
+
+def _dial(cases):
+    """Stub items by level, {level: cases}, at the points the config's default list gives the levels."""
+    out = []
+    for level, words in cases.items():
+        point = run.CONFIG["points"]["default"][level - 1]
+        out += [{**it, "id": f"stub/p{point}/{it['seed']}/q0", "scenario": f"stub/p{point}/{it['seed']}", "level": level, "point": point} for it in _items(words)]
+    return out
+
+
+def test_stop_early(stub, tmp_path, monkeypatch, capsys):
+    """Two levels running under 10: the rest is written down as not sent, counts as 0 and is marked; a later run without the option sends it."""
+    its = _dial({1: ["right"] * 2, 2: ["wrong"] * 2, 3: ["right", "wrong"], 4: ["wrong"] * 2, 5: ["wrong"] * 2, 6: ["right"] * 2})
+    full, out = tmp_path / "full.jsonl", tmp_path / "early.jsonl"
+    run.run(its, stub.url, "m", full, timeout=10)
+    early = lambda **kw: run.run_early(its[::-1], lambda part: run.run(part, stub.url, "m", out, timeout=10, **kw), out, "m")
+    assert early(max_cost=0.6) == 3 and all(r["outcome"] == "answered" for r in score.load(out).values()), "a run cut off by the cost cap is not stopped early"
+    assert "stopping early" not in capsys.readouterr().err
+    assert early() == 7 and "stopping early at level 5" in capsys.readouterr().err
+    rows, whole = score.load(out), score.load(full)
+    assert {r["level"] for r in rows.values() if r["outcome"] == "not_sent"} == {6} and len(rows) == 12 and len(out.read_text().splitlines()) == 12
+    assert early() == 0 and len(out.read_text().splitlines()) == 12
+    assert score.stop_level(whole) == 5 and score.stopped(whole).keys() == rows.keys(), "the rule applied to a finished file gives the same"
+    a, b, c = (score.summarize(r, resamples=50) for r in (rows, whole, score.stopped(whole)))
+    assert a["headline"] == c["headline"] == 1.5 and b["headline"] == 2.5 and a["score"] == c["score"] == 25.0 and (a["stopped_early"], b["stopped_early"]) == (5, None)
+    assert a["outcomes"]["not_sent"] == 2 and a["requests"] == 10 and a["tokens_per_request"] == b["tokens_per_request"] and a["levels"][-1]["responses"] == 0 and a["reach"]["from_level_1"]
+    assert score.compare(whole, rows, resamples=50)["diff"] == 1.0, "a level that was not sent counts as 0 against a model that was asked"
+    text = score.render(*score.rank({"early": rows, "full": whole}, resamples=50))
+    assert "early  stopped early at level 5" in text and "NOT SENT" in text and "full  stopped" not in text and "PARTIAL" not in text
+    assert run.run(its, stub.url, "m", out, timeout=10) == 2 and score.summarize(score.load(out), resamples=50)["headline"] == 2.5 and score.summarize(score.load(out), resamples=50)["stopped_early"] is None
+    good = _dial({1: ["right"], 2: ["wrong"], 3: ["right"], 4: ["wrong"]})
+    assert run.run_early(good, lambda part: run.run(part, stub.url, "m", tmp_path / "g.jsonl", timeout=10), tmp_path / "g.jsonl", "m") == 4 and score.stop_level(score.load(tmp_path / "g.jsonl")) is None
+    monkeypatch.chdir(tmp_path)  # from the command line, on real questions, which the stub answers wrong
+    run.main(["--url", stub.url, "--model", "m", "--timeout", "10", "--modules", "colonies", "--levels", "1,2,3", "--per-cell", "2", "--stop-early", "--out", "cli.jsonl"])
+    io = capsys.readouterr()
+    assert "4 rows written in this run; 4 of 6 requests on record" in io.out and "cli  stopped early at level 2" in io.out and "2 questions above are not sent" in io.err
+
+
+def test_unpublished_seeds_stay_out_of_the_files(stub, tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    seeds = [2 ** 127 + 12345678901234567, 2 ** 126 + 98765432109876543]
+    (tmp_path / "secret").write_text("\n".join(map(str, seeds)))
+    flags = ["--url", stub.url, "--model", "m", "--timeout", "10", "--modules", "claims,evenhanded,robust", "--levels", "1", "--out"]
+    run.main(flags + ["runs/m.jsonl", "--seeds-file", "secret"])
+    run.main(flags + ["runs/b.jsonl", "--seeds-file", "secret", "--batch", "--batch-poll", "0"])
+    io = capsys.readouterr()
+    rows, sha = score.load("runs/m.jsonl"), hashlib.sha256(",".join(map(str, seeds)).encode()).hexdigest()
+    assert {r["seeds_sha256"] for r in rows.values()} == {sha} and {r["seed"] for r in rows.values()} == {1, 2} == {r["params"]["seed"] for r in rows.values()}
+    assert f"claims/p1/{sha[:8]}_2/q0" in rows and set(rows) == set(score.load("runs/b.jsonl")) and "warning: a seed" not in io.err
+    everything = io.out + io.err + _stored(tmp_path / "runs" / "m.jsonl") + json.dumps(stub.seen) + b"".join(stub.submitted).decode()
+    assert not any(str(s) in everything for s in seeds) and "secret" not in everything
+    (tmp_path / "other").write_text("5, 6")
+    assert run.secret_seeds(tmp_path / "other") == ([5, 6], hashlib.sha256(b"5,6").hexdigest()) and "found by trying" in capsys.readouterr().err
+    (tmp_path / "bad").write_text("5, 5")
+    for bad in (["--seeds-file", "bad"], ["--seeds-file", "nowhere"], ["--seeds-file", run.__file__], ["--seeds-file", "secret", "--seeds", "1"]):
+        with pytest.raises(SystemExit):
+            run.main(flags + ["x.jsonl", *bad])
+    from civicreason.dilemmas import claims
+    monkeypatch.setattr(claims, "make", lambda seed, level: 1 / 0 if level else None)
+    with pytest.raises(RuntimeError) as e:
+        run.build_items(_only("claims", seeds_sha256=sha), seeds)
+    assert not any(str(s) in str(e.value) for s in seeds) and "no scenario could be made" in str(e.value)

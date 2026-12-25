@@ -63,13 +63,14 @@ def _reply(result):
         return run.failure(e)
 
 
-def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, chunk=20, max_cost=None, poll=60, sleep=time.sleep, parallel=1):
+def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, chunk=20, max_cost=None, poll=60, sleep=time.sleep, parallel=1, known=None):
     """Run every item not yet in `out` through the batch endpoint. Returns the number of rows written.
 
     Up to `parallel` batches are in flight at once and all are watched together. max_cost (USD) holds like this: the
     first batch goes alone as a probe; after that a further batch is submitted only while the cost reported so far plus
     twice the measured mean cost per item for every item in flight stays under the cap. The cap can still be passed by
     what is in flight, so size the chunks against the worst case. HTTP 402 on submission ends the run cleanly.
+    known: every item of the run, where `items` is one level of it (--stop-early), so that a batch sent before a dropped session is collected whole.
     """
     out = run.prepare(out)
     state = out.with_suffix(".batches.jsonl")
@@ -79,7 +80,7 @@ def run_batch(items, url, model, out, cfg=run.CONFIG, extra=None, api_key=None, 
     provider = {k: wanted[k] for k in ("only", "allow_fallbacks") if k in wanted}  # the only provider fields a batch takes
     if set(wanted) - set(provider):
         print(f"note: {sorted(set(wanted) - set(provider))} cannot be set for a batch; the data policy has to be set on the account", file=sys.stderr)
-    by_id = {it["id"]: it for it in items}
+    by_id = {it["id"]: it for it in known or items}
     sent, closed, asked = {}, {}, {}  # asked: the request fields of each batch as sent, the same for all its items but the seed
     for line in state.read_text().splitlines() if state.exists() else []:
         try:

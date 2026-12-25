@@ -1,11 +1,15 @@
 """CivicReason scorer: outcomes, the score tree, clustered bootstrap intervals, paired comparison, ranks.
 
     python -m civicreason.score results/*.jsonl [--out summary.json] [--tier-weights dilemmas=0.7,foundations=0.3]
+    python -m civicreason.score results/*.jsonl --points 1,3,5,7,9,11      the same files, with these points of the dials as the levels
     python -m civicreason.score --baselines [N]      what answering without reasoning scores, over N seeds
 
 Reads the per-item files written by civicreason.run. Standard library only; makes no requests of any kind.
 The headline is the number of levels cleared: the shares right at each level, added up over the levels, so a new level
-on top leaves the old ones as they were. There are two counts, never blended: the Core (every module, levels 1 to 10)
+on top leaves the old ones as they were. A module makes its scenarios at the points of a dial, and its levels are the points
+that config.json lists under "points" (or --points): level n is the n-th. Rows at other points are left out. Files written before
+version 0.6 have no points and are scored by the ten levels they were run at.
+There are two counts, never blended: the Core (every module, up to core.levels in config.json)
 is the headline, and the Frontier (the modules listed in config.json, at every level they have) stands beside it. Scores in the tree are on 0 to 100.
 Nothing here states a threshold or a verdict.
 
@@ -34,7 +38,9 @@ from civicreason import __version__
 CONFIG = json.loads((Path(__file__).parent / "config.json").read_text())
 OUTCOMES = ("answered", "no_answer", "truncated", "timeout", "api_error")
 TRUNCATED_AT = 0.95  # a reply that used this share of its output cap or more is truncated, whatever the endpoint said
-CENSORED = 0.10  # a row of the table by level is marked censored when more than this share of its responses is truncated
+CENSORED = 0.10  # a score is marked censored when more than this share of the responses it rests on is truncated
+EARLY = 0.10  # --stop-early ends a run after two levels running with a mean score under this
+OLD_LEVELS = 10  # the Core's levels in files written before version 0.6, whose rows have no `point`
 BUDGETS = (16000, 32000, 64000, 128000)  # output-token budgets the score is also reported within
 SENSITIVITY = (0.0, 0.3, 0.5, 0.7, 1.0)  # tier weights tried in the sensitivity table
 FIELDS = ("tier", "module", "level")  # what splits the tree below the headline, tier and module
@@ -48,6 +54,35 @@ def modules(cfg=CONFIG):
     for tier, t in cfg["tiers"].items():
         for name in t["modules"]:
             yield tier, name, importlib.import_module(f"{t['package']}.{name}")
+
+
+def choice(text=None, cfg=CONFIG):
+    """Which points of the modules' dials are the levels: {"default": points, "modules": {name: points}, "core": number of levels of the
+    Core}. From the config, or from the text of --points: 1,3,5 for every module, or a JSON object of lists for the modules it names (the
+    others keep the config's). The Core then goes up to the longest list of a module that is not on the Frontier list."""
+    names, front = [m for t in cfg["tiers"].values() for m in t["modules"]], cfg["frontier"]["modules"]
+    if text is None:
+        out = {**cfg["points"], "core": cfg["core"]["levels"]}
+    else:
+        given = json.loads(text if text.lstrip().startswith("{") else f"[{text}]")
+        out = {"default": cfg["points"]["default"], "modules": {**cfg["points"]["modules"], **given}} if isinstance(given, dict) else {"default": given, "modules": {}}
+    for name, points in [("default", out["default"]), *out["modules"].items()]:
+        if name not in ("default", *names):
+            raise ValueError(f"points: there is no module {name}")
+        if not (isinstance(points, list) and points and all(type(p) is int and p > 0 for p in points) and points == sorted(set(points))):
+            raise ValueError(f"points of {name}: {points} is not a rising list of whole numbers from 1 up")
+    return out if text is None else {**out, "core": max(len(points_of(m, out)) for m in names if m not in front)}
+
+
+def points_of(module, points):
+    """The points of a module's dial that are its levels, lowest first, under a `choice`."""
+    return points["modules"].get(module, points["default"])
+
+
+def level_of(module, point, points):
+    """The level a point is under a `choice`, or None where it is no level."""
+    at = points_of(module, points)
+    return at.index(point) + 1 if point in at else None
 
 
 def final_line(content):
@@ -144,14 +179,24 @@ def judged(r):
     return r
 
 
-def load(path):
-    """Rows by request id, each under the truncation rule (see `judged`); the last row for an id wins (an errored
-    request retried on resume replaces the error)."""
+def placed(r, points=None):
+    """A stored row with the level its point has under a `choice` (default: the config's), so that a file is read the same way whatever levels it was
+    run for; `core` is how many levels the Core has there. A row without a point, from before version 0.6, is left as it is unless points
+    are given: its level was the point of the old dial."""
+    if points is None and r.get("point") is None:
+        return r
+    points = points or choice()
+    return {**r, "level": level_of(r["module"], r.get("point") or r["level"], points), "core": points["core"]}
+
+
+def load(path, points=None):
+    """Rows by request id, each under the truncation rule (see `judged`) and at its level (see `placed`; None for a point that is no level); the
+    last row for an id wins (an errored request retried on resume replaces the error)."""
     rows = {}
     for line in Path(path).read_text().splitlines():
         try:
             r = json.loads(line)
-            rows[r["id"]] = judged(r)
+            rows[r["id"]] = placed(judged(r), points)
         except (ValueError, KeyError, TypeError):
             pass  # a line torn by a crash
     return rows
@@ -169,9 +214,12 @@ def part(r):
 def items(rows):
     """Scored items by id. A failed request (`api_error`) is not an item until it has been tried again. A paired item
     (two copies of one scenario) gets the lower of its two copies' scores, so it scores 1 only when both copies are
-    fully right, and counts as answered, or as complete (neither truncated nor timed out), only when both copies are."""
+    fully right, and counts as answered, or as complete (neither truncated nor timed out), only when both copies are.
+    A row at a point that is no level is no item. A question that an early stop left out (`not_sent`) is one, with score 0."""
     groups = {}
     for r in rows.values():
+        if r["level"] is None:
+            continue
         groups.setdefault(r.get("pair") or r["id"], []).append(r)
     out = {}
     for iid, rs in groups.items():
@@ -185,6 +233,37 @@ def items(rows):
             it["consistent"] = r.get("canon") is not None and all(x.get("canon") == r.get("canon") for x in rs)
         out[iid] = it
     return out
+
+
+def stop_level(rows):
+    """The rule of --stop-early: the level a run ends after, the second of two running whose mean score over all items is under EARLY, or None."""
+    marks = {}
+    for it in items(rows).values():
+        marks.setdefault(it["level"], []).append(it["score"])
+    low = [(level, sum(v) / len(v) < EARLY) for level, v in sorted(marks.items())]
+    return next((b for (_, under), (b, again) in zip(low, low[1:]) if under and again), None)
+
+
+def stopped(rows):
+    """A finished file as --stop-early would have left it: what lies above `stop_level` was not sent and scores 0."""
+    end = stop_level(rows)
+    return {i: r if end is None or (r["level"] or 0) <= end else {**r, "outcome": "not_sent", "score": 0.0, "usage": {}, "cost": None, "seconds": None}
+            for i, r in rows.items()}
+
+
+def _early(rows):
+    """The level after which a run was stopped early, or None: the last level with a request, where the file has questions that were not sent."""
+    sent = [r["level"] for r in rows.values() if r["outcome"] != "not_sent"]
+    return max(sent, default=0) if len(sent) < len(rows) else None
+
+
+def censored(rows):
+    """The levels at which more than CENSORED of a tier's responses were cut at the output limit."""
+    cuts = {}
+    for r in rows.values():
+        if r["outcome"] not in ("api_error", "not_sent"):
+            cuts.setdefault((r.get("tier") or "foundations", r["level"]), []).append(r["outcome"] == "truncated")
+    return sorted({level for (_, level), v in cuts.items() if sum(v) / len(v) > CENSORED})
 
 
 def _reach(point):
@@ -201,12 +280,12 @@ def _reach(point):
 
 def beyond(r):
     """Whether a row lies above the Core: a level past the Core's last one, of a module on the Frontier list. Only the Frontier count has it."""
-    return r["module"] in CONFIG["frontier"]["modules"] and r["level"] > CONFIG["core"]["levels"]
+    return r["module"] in CONFIG["frontier"]["modules"] and r["level"] > r.get("core", OLD_LEVELS)
 
 
 def _track(rows, frontier=False):
-    """The rows a count is made from: the Core's (everything not `beyond`), or those of the Frontier's modules at every level."""
-    return {i: r for i, r in rows.items() if (r["module"] in CONFIG["frontier"]["modules"] if frontier else not beyond(r))}
+    """The rows a count is made from: the Core's (everything not `beyond`), or those of the Frontier's modules at every level. Points that are no level are in neither."""
+    return {i: r for i, r in rows.items() if r["level"] is not None and (r["module"] in CONFIG["frontier"]["modules"] if frontier else not beyond(r))}
 
 
 def _cleared_within(rows, weights=None):
@@ -228,7 +307,7 @@ def _frontier(rows, resamples, seed):
         return None
     cl = _clusters([its])
     point, reps = _roll(_means(cl), cleared=True), [_roll(m, cleared=True) for m in _boot(cl, resamples, seed)]
-    return {"levels": round(point[()], 2), "ci": _ci([r[()] for r in reps]), "status": CONFIG["frontier"]["status"], "within": _cleared_within(rows),
+    return {"levels": round(point[()], 2), "ci": _ci([r[()] for r in reps]), "status": CONFIG["frontier"]["status"], "within": _cleared_within(rows), "censored": censored(rows), "stopped_early": _early(rows),
             "modules": {k[1]: {"levels": round(v, 2), "ci": _ci([r[k] for r in reps])} for k, v in sorted(point.items()) if len(k) == 2},
             "missing": sorted(set(CONFIG["frontier"]["modules"]) - {k[1] for k in cl}), "reach": _reach(_roll(_means(cl)))}
 
@@ -324,7 +403,7 @@ def _tree(its, point, only, reps, weights):
             groups.setdefault(it["scenario"], {})[iid] = it
         n["children"] = {}
         for name, m in sorted(groups.items()):
-            short = name.removeprefix("/".join(str(k) for k in key[1:]) + "/")
+            short = re.sub(rf"^{re.escape(str(key[1]))}/p?\d+/", "", name)
             answered = [i["score"] for i in m.values() if i["answered"]]
             leaf = node(key + (short,), m, len(m) / len(members), 100 * sum(i["score"] for i in m.values()) / len(m))
             leaf["answered_only"] = round(100 * sum(answered) / len(answered), 2) if answered else None
@@ -408,7 +487,7 @@ def _levels(rows, tree, resamples, seed, weights=None):
     tier rows keep the tree's), the score over completed responses alone, the shares of responses truncated, complete
     without a usable answer and timed out, output tokens per response (median, 90th percentile, maximum; and, over
     the responses whose reasoning count the endpoint reported, the reasoning share and the median reasoning and
-    answer tokens, None when it reported none), and the score within each of BUDGETS."""
+    answer tokens, None when it reported none), and the score within each of BUDGETS. A level that was not sent has no responses and scores 0."""
     rs, its = [r for r in rows.values() if r["outcome"] != "api_error"], items(rows)
     full, done = _scores(its, weights), _scores({i: it for i, it in its.items() if it["complete"]}, weights)
     reps = _boot(_clusters([its], ("tier", "level")), resamples, seed) if its else []
@@ -420,12 +499,12 @@ def _levels(rows, tree, resamples, seed, weights=None):
         unknown[b] = {k for i, r in rows.items() if got[i] is None for k in _keys(r)}
     out = []
     for key in sorted(full):
-        mine = [r for r in rs if key in _keys(r)]
+        mine = [r for r in rs if r["outcome"] != "not_sent" and key in _keys(r)]
         marks = [it["score"] for it in its.values() if key in _keys(it)]
         used = sorted(t for t in map(tokens, mine) if t is not None)
         # ponytail: answer tokens are completion minus reasoning, the OpenAI convention (completion includes reasoning); an endpoint that counts them apart needs its own rule
         think = [(a, tokens(r)) for r in mine if tokens(r) and (a := thought(r)) is not None]
-        share = lambda outcome: round(sum(r["outcome"] == outcome for r in mine) / len(mine), 4)
+        share = lambda outcome: round(sum(r["outcome"] == outcome for r in mine) / len(mine), 4) if mine else 0.0
         rank = lambda q, v=used: v[math.ceil(q * len(v)) - 1] if v else None
         if len(key) < 2:
             ci, kind = (tree if not key else tree["children"][key[0]])["ci"], "bootstrap"
@@ -447,10 +526,11 @@ def _levels(rows, tree, resamples, seed, weights=None):
 
 def summarize(rows, resamples=None, seed=None, weights=None):
     """Summary for one result file: headline (Core), Frontier count, score tree, intervals, outcomes, tokens, cost, time. The tree and the tables
-    are the Core's; outcomes, tokens and cost are of every request in the file."""
+    are the Core's; outcomes, tokens and cost are of every request in the file that is at a level. Rows at other points are left out and counted (`other_points`)."""
     resamples = resamples or CONFIG["bootstrap"]["resamples"]
     seed = CONFIG["bootstrap"]["seed"] if seed is None else seed
-    every, rows = rows, _track(rows)
+    every = {i: r for i, r in rows.items() if r["level"] is not None}
+    other, rows = len(rows) - len(every), _track(rows)
     its = items(rows)
     cl = _clusters([its]) if its else {}
     point = _roll(_means(cl), 0, weights)
@@ -460,7 +540,8 @@ def summarize(rows, resamples=None, seed=None, weights=None):
     reps, creps = [_roll(m, 0, weights) for m in boot], [_roll(m, 0, weights, cleared=True) for m in boot]
     cleared = _roll(_means(cl), 0, weights, cleared=True)
     tree = _tree(its, point, only, reps, weights) if its else None
-    rs = list(every.values())
+    rs = [r for r in every.values() if r["outcome"] != "not_sent"]
+    unsent = len(every) - len(rs)
     usage = [r.get("usage") or {} for r in rs]
 
     def mean(key):
@@ -482,13 +563,14 @@ def summarize(rows, resamples=None, seed=None, weights=None):
         "spec_version": first.get("spec_version"), "max_tokens": sent("max_tokens"), "reasoning": sent("reasoning"),
         "unsupported": sent("unsupported", lambda r: r, "unknown"),  # parameters sent that the endpoint's listing does not support for the model
         "headline": round(cleared[()], 2), "headline_ci": _ci([r[()] for r in creps]) if creps else None, "reach": _reach(point),
+        "core_levels": next((r["core"] for r in every.values() if "core" in r), OLD_LEVELS), "censored": censored(rows), "stopped_early": _early(rows), "other_points": other,
         "cleared": {"/".join(k): {"levels": round(v, 2), "ci": _ci([r[k] for r in creps])} for k, v in sorted(cleared.items()) if len(k) in (1, 2)},
         "cleared_within": _cleared_within(rows, weights), "frontier": _frontier(every, resamples, seed),
         "score": round(point[()], 2), "score_ci": tree and tree["ci"],
         "no_answer_rate": tree and tree["no_answer_rate"], "answered_only": tree and tree["answered_only"],
         "tier_weights": {t: round(v, 4) for t, v in tier_weights(point, weights).items()}, "sensitivity": _sensitivity(cleared, creps),
         "tree": tree, "levels": _levels(rows, tree, resamples, seed, weights), "themes": _themes(its, resamples, seed), "items": len(its), "requests": len(rs),
-        "outcomes": {o: sum(r["outcome"] == o for r in rs) for o in OUTCOMES}, "causes": count("cause"),
+        "outcomes": {o: sum(r["outcome"] == o for r in rs) for o in OUTCOMES} | ({"not_sent": unsent} if unsent else {}), "causes": count("cause"),
         "reasoning_available": count("reasoning_available"),
         "truncation_rate": round(sum(r["outcome"] == "truncated" for r in rs) / len(rs), 4) if rs else None,
         "cut_below_cap": sum(cut_short(r) for r in rs),
@@ -525,11 +607,12 @@ def rank(models, resamples=None, seed=None, weights=None):
     for i, name in enumerate(order):
         nxt = order[i + 1] if i + 1 < len(order) else None
         table.append({"rank": i + 1, "model": name, "headline": sums[name]["headline"], "ci": sums[name]["headline_ci"],
+                      "censored": sums[name]["censored"], "stopped_early": sums[name]["stopped_early"],
                       "next": nxt, "vs_next": compare(models[name], models[nxt], resamples, seed, weights) if nxt else None, "frontier": None})
     front = sorted((r for r in table if sums[r["model"]]["frontier"]), key=lambda r: (-sums[r["model"]]["frontier"]["levels"], r["model"]))
     for i, row in enumerate(front):
         f, nxt = sums[row["model"]]["frontier"], front[i + 1]["model"] if i + 1 < len(front) else None
-        row["frontier"] = {"rank": i + 1, "levels": f["levels"], "ci": f["ci"], "next": nxt,
+        row["frontier"] = {"rank": i + 1, "levels": f["levels"], "ci": f["ci"], "censored": f["censored"], "stopped_early": f["stopped_early"], "next": nxt,
                            "vs_next": compare(models[row["model"]], models[nxt], resamples, seed, frontier=True) if nxt else None}
     return table, sums
 
@@ -539,14 +622,21 @@ def render(table, sums):
         for row in rows:
             v = row["vs_next"]
             note = "" if not v else (f"  +{v['diff']} {v['ci'] or 'n/a'} over {row['next']}" + ("" if v["separable"] else "  NOT SEPARABLE from next" if v["ci"] else "  SEPARABLE OR NOT: UNKNOWN"))
-            out.append(f"{row['rank']:>4}  {row['levels']:>8.2f}  {str(row['ci'] or 'n/a'):<16}  {row['model']}{note}")
+            mark = (f"  CENSORED at level {', '.join(map(str, row['censored']))}" if row["censored"] else "") + ("" if row["stopped_early"] is None else f"  stopped early at level {row['stopped_early']}")
+            out.append(f"{row['rank']:>4}  {row['levels']:>8.2f}  {str(row['ci'] or 'n/a'):<16}  {row['model']}{mark}{note}")
 
     out = ["CORE\nrank    levels  95% interval      model  (levels cleared; paired difference from the model ranked next)"]
     ranking({**r, "levels": r["headline"]} for r in table)
     front = sorted(({**r["frontier"], "model": r["model"]} for r in table if r["frontier"]), key=lambda r: r["rank"])
     if front:
-        out.append(f"\nFRONTIER, a separate count over {len(CONFIG['frontier']['modules'])} modules that are to go on past level {CONFIG['core']['levels']} ({CONFIG['frontier']['status']})")
+        out.append(f"\nFRONTIER, a separate count over {len(CONFIG['frontier']['modules'])} modules that are to go on past the Core's last level ({CONFIG['frontier']['status']})")
         ranking(front)
+    if any(t["censored"] for r in table for t in (r, r["frontier"] or r)):
+        out.append(f"\nCENSORED at a level: more than {CENSORED:.0%} of a tier's replies there were cut at the output limit and count as wrong, so the score is a lower bound.")
+    if any(r["stopped_early"] is not None for r in table):
+        out.append(f"\nstopped early: two levels running had a mean score under {100 * EARLY:.0f}, so the levels above were not sent; they count as 0.")
+    if len({s["core_levels"] for s in sums.values()}) > 1:
+        out.append("\nWARNING: these files do not have the same levels (ten before version 0.6), so their counts cannot be compared.")
     if any(r["ci"] is None for r in table):
         out.append("\nn/a: no interval, because some module and level has one scenario, which says nothing about the spread. Run two or more a cell (--per-cell) to compare models.")
     for name, s in sums.items():
@@ -556,6 +646,8 @@ def render(table, sums):
                    f"cost {s['cost_usd']} USD; seconds {s['seconds_total']}; calibration error {s['calibration']['expected_calibration_error']} (not part of the headline)")
         if reach["at_top"]:
             out.append(f"  at the top: {len(reach['at_top'])} of {reach['modules']} modules score 50 or more at the highest level run, so the count is a lower bound: {', '.join(reach['at_top'])}")
+        if s["other_points"]:
+            out.append(f"  {s['other_points']} rows at points of a dial that are no level here are left out (--points scores a file by other points)")
         if not reach["from_level_1"]:
             out.append(f"  PARTIAL: not every level from 1 up was run (levels {reach['levels'][0]} to {reach['levels'][1]}); levels cleared counts only those run and is not comparable with a full count")
         budget = lambda d: ", ".join(f"{int(b):,}: {'n/a' if v is None else v}" for b, v in d.items())
@@ -587,7 +679,7 @@ def render(table, sums):
             out.append(f"  {r['row']:<18} {r['responses']:>4} {r['score']:>6.2f} {str(r['ci']) + (' w' if r['interval'] == 'wilson' else ''):<18} {na(r['completed_only']):>9} "
                        f"{pct(r['truncation_rate']):>7} {pct(r['complete_no_answer_rate']):>8} {pct(r['timeout_rate']):>5} {na(k['median']):>7} {na(k['p90']):>6} {na(k['max']):>6} "
                        f"{nr(k['reasoning_median']):>8} {nr(k['answer_median']):>7} {nr(k['reasoning_share'] and pct(k['reasoning_share'])):>6} " + " ".join(f"{na(r['within'][str(b)]):>8}" for b in BUDGETS)
-                       + ("  CENSORED" if r["censored"] else ""))
+                       + ("  CENSORED" if r["censored"] else "" if r["responses"] else "  NOT SENT"))
         if s["levels"]:
             out.append(f"  (n responses; own, search: the two questions of a Dilemmas scenario at that level, each alone, the level's score being their mean; w: Wilson interval, every item right or wrong; completed: score over responses neither truncated nor timed out; trunc: stopped for length or used "
                        f"{TRUNCATED_AT:.0%} of the cap; no ans: complete without a usable answer; tok p50, p90, max: output tokens per response, reasoning included; "
@@ -602,7 +694,7 @@ def render(table, sums):
 
 
 def baselines(seeds=20):
-    """{question type: {level: {baseline: mean score 0-100}}} for the Dilemmas tier, over fresh seeds. do_nothing
+    """{question type: {point of its dial: {baseline: mean score 0-100}}} for the Dilemmas tier, over fresh seeds. do_nothing
     answers in the right form with zeros, nobody and nothing; random answers in the right form at random (a random
     admissible choice where a choice is asked for); greedy takes the best-looking single step until none helps, and
     exists only where a choice is asked for. A paired item counts the lower of its two copies, as in the headline."""
@@ -631,13 +723,14 @@ def main(argv=None):
     ap.add_argument("files", nargs="*", help="result files written by civicreason.run")
     ap.add_argument("--out", help="write the summary JSON (with the score tree) here")
     ap.add_argument("--tier-weights", help="weight of each tier in the headline, as tier=weight,tier=weight (default: every module or question type counts the same)")
+    ap.add_argument("--points", help="score by these points of the dials as levels 1, 2, ... in place of the ones in config.json: 1,3,5 for every module, or JSON for the modules it names, as {\"robust\": [1, 3, 5]}")
     ap.add_argument("--baselines", nargs="?", type=int, const=20, metavar="SEEDS", help="print what the no-reasoning baselines score on the Dilemmas tier")
     args = ap.parse_args(argv)
     if args.baselines:
         table = baselines(args.baselines)
         kinds = ("do_nothing", "random", "greedy")
         print(f"baseline scores, 0 to 100, mean over {args.baselines} seeds; - where a question type has no such baseline")
-        print(f"{'question type':<14}{'level':>6}" + "".join(f"{k:>12}" for k in kinds))
+        print(f"{'question type':<14}{'point':>6}" + "".join(f"{k:>12}" for k in kinds))
         for name, levels in table.items():
             for level, row in levels.items():
                 print(f"{name:<14}{level:>6}" + "".join(f"{row.get(k, '-'):>12}" for k in kinds))
@@ -650,11 +743,15 @@ def main(argv=None):
     if not args.files:
         ap.error("give result files, or --baselines")
     weights = {k: float(v) for k, v in (kv.split("=") for kv in args.tier_weights.split(","))} if args.tier_weights else None
-    models = {Path(f).stem: load(f) for f in args.files}
+    try:
+        points = choice(args.points) if args.points else None
+    except ValueError as e:
+        ap.error(str(e))
+    models = {Path(f).stem: load(f, points) for f in args.files}
     table, sums = rank(models, weights=weights)
     print(render(table, sums))
     if args.out:
-        Path(args.out).write_text(json.dumps({"spec_version": CONFIG["spec_version"], "rank": table, "models": sums}, indent=1) + "\n")
+        Path(args.out).write_text(json.dumps({"spec_version": CONFIG["spec_version"], "points": points or choice(), "rank": table, "models": sums}, indent=1) + "\n")
 
 
 if __name__ == "__main__":

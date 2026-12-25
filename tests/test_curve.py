@@ -4,6 +4,14 @@ import json
 from civicreason import curve
 
 
+def _dial(path, module, marks, cut=()):
+    """A result file of version 0.6 with one scenario per mark at every point in `marks`; at the points in `cut` every reply that is not right was cut at the limit."""
+    rows = [{"id": f"{module}/p{point}/{seed}/q0", "tier": "dilemmas", "module": module, "level": None, "point": point, "seed": seed, "scenario": f"{module}/p{point}/{seed}",
+             "outcome": "truncated" if point in cut and not s else "answered", "score": float(s), "spec_version": "0.6"} for point, ms in marks.items() for seed, s in enumerate(ms)]
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return str(path)
+
+
 def _file(path, module, marks, questions=1):
     """A result file with one scenario per mark at every level in `marks` ({level: [score of each scenario]})."""
     rows = [{"id": f"{module}/{level}/{seed}/q{q}", "tier": "dilemmas", "module": module, "level": level, "seed": seed, "scenario": f"{module}/{level}/{seed}",
@@ -68,9 +76,9 @@ def test_levels_cleared_adds_up_and_a_new_level_leaves_old_counts_alone(tmp_path
 
 
 def test_core_and_frontier_are_counted_apart(tmp_path):
-    """A level above the Core changes the Frontier count and nothing else; a module off the Frontier list is in the Core alone."""
+    """A level above the Core changes the Frontier count and nothing else; a module off the Frontier list is in the Core alone. Files without points have a Core of ten levels."""
     from civicreason import run, score
-    assert set(score.CONFIG["frontier"]["modules"]) <= {name for _, name, _ in score.modules()} and run.CONFIG["core"]["levels"] == 10
+    assert set(score.CONFIG["frontier"]["modules"]) <= {name for _, name, _ in score.modules()} and run.CONFIG["core"]["levels"] == 6
     ten = {level: [1, 1] if level < 10 else [1, 0] for level in range(1, 11)}
     rows = score.load(_file(tmp_path / "a.jsonl", "search", ten)) | score.load(_file(tmp_path / "b.jsonl", "knot", ten))
     more = rows | score.load(_file(tmp_path / "c.jsonl", "search", {11: [1, 0]}))
@@ -94,3 +102,61 @@ def test_levels_cleared_within_a_budget(tmp_path):
     last = list(rows.values())[-1]
     last.update(outcome="truncated", score=0.0, usage={"completion_tokens": 32000}, params={"max_tokens": 32000}, finish_reason="length")
     assert score.summarize(rows, resamples=50)["cleared_within"] == {"16000": 1.0, "32000": 2.0, "64000": None, "128000": None}
+
+
+def test_config_names_the_levels_of_every_module():
+    from civicreason import score
+    points, names = score.choice(), [name for _, name, _ in score.modules()]
+    assert set(points["modules"]) <= set(names) and all(len(score.points_of(m, points)) == score.CONFIG["core"]["levels"] == points["core"] for m in names if m not in score.CONFIG["frontier"]["modules"])
+    assert all(len(score.points_of(m, points)) >= points["core"] for m in names), "a module of the Frontier may go on past the Core"
+
+
+def test_one_file_of_points_under_any_choice_of_levels(tmp_path, capsys):
+    """The points are the levels that the choice says, whatever choice the file was run under; rows at other points are left out of everything and counted."""
+    import pytest
+    from civicreason import score
+    path = _dial(tmp_path / "a.jsonl", "robust", {p: [1, 1] if p < 6 else [1, 0] if p < 9 else [0, 0] for p in range(1, 12)})
+    s = score.summarize(score.load(path), resamples=50)
+    assert s["headline"] == 3.5 and s["reach"]["levels"] == [1, 6] and (s["requests"], s["other_points"], s["core_levels"]) == (12, 10, 6), "points 1, 3, 5, 7, 9, 11"
+    assert list(s["tree"]["children"]["dilemmas"]["children"]["robust"]["children"]["4"]["children"]) == ["0", "1"]
+    for text, cleared, core in (("2,8", 1.5, 2), ("1,2,3,4,5,6,7,8", 6.5, 8), ('{"robust": [1, 9]}', 1.0, 6), ('{"knot": [1]}', 3.5, 6)):
+        rows = score.load(path, score.choice(text))
+        assert (score.summarize(rows, resamples=50)["headline"], next(iter(rows.values()))["core"]) == (cleared, core), text
+    score.main([path, "--points", "9,11", "--out", str(tmp_path / "s.json")])
+    assert json.loads((tmp_path / "s.json").read_text())["points"]["default"] == [9, 11] and "18 rows at points of a dial that are no level here" in capsys.readouterr().out
+    for bad in ("", "[1", "0,1", "3,2", "2,2", '{"nowhere": [1]}', '{"robust": 3}', '{"robust": []}'):
+        with pytest.raises(ValueError):
+            score.choice(bad)
+    # a Frontier module may have a level past the Core's last; it is in the Frontier's count alone
+    path = _dial(tmp_path / "f.jsonl", "search", {p: [1, 1] for p in (1, 2, 3, 5, 7, 10, 11)})
+    s = score.summarize(score.load(path, score.choice('{"search": [1, 2, 3, 5, 7, 10, 11]}')), resamples=50)
+    assert s["headline"] == 6.0 and s["frontier"]["levels"] == 7.0
+    # rows from before version 0.6: as they were run, or by points when points are named; and never compared with new ones without a warning
+    old = _file(tmp_path / "o.jsonl", "search", {lv: [1, 1] for lv in range(1, 11)})
+    assert score.summarize(score.load(old), resamples=50)["headline"] == 10.0 and score.summarize(score.load(old, score.choice("1,2,3,5,7,10")), resamples=50)["headline"] == 6.0
+    assert "do not have the same levels" in score.render(*score.rank({"old": score.load(old), "new": score.load(path)}, resamples=50))
+
+
+def test_scores_that_rest_on_cut_replies_are_marked(tmp_path, capsys):
+    from civicreason import score
+    a = _dial(tmp_path / "a.jsonl", "search", {1: [1] * 10, 2: [1] * 9 + [0], 3: [1] * 8 + [0] * 2}, cut=(2, 3))
+    b = _dial(tmp_path / "b.jsonl", "search", {1: [1] * 10, 2: [1] * 9 + [0], 3: [1] * 8 + [0] * 2})
+    table, sums = score.rank({"a": score.load(a), "b": score.load(b)}, resamples=50)
+    assert [r["censored"] for r in table] == [[3], []] == [r["frontier"]["censored"] for r in table], "one in ten is not over 10%"
+    text = score.render(table, sums)
+    assert text.count("a  CENSORED at level 3") == 2 and "b  CENSORED" not in text and text.count("CENSORED at a level: more than 10%") == 1
+    assert "CENSORED at a level" not in score.render(*score.rank({"b": score.load(b)}, resamples=50))
+    assert [(r["cut"], r["censored"]) for r in curve.table({"high": [a]})] == [(0, False), (0.1, False), (0.2, True)] and curve.table({"high": [a]})[1]["band"] == [95, 100]
+    curve.main([f"high={a}"])
+    text = capsys.readouterr().out
+    assert "80 off*" in text and "* more than 10%" in text
+    curve.main([f"high={b}"])
+    assert "*" not in capsys.readouterr().out
+    deep = _dial(tmp_path / "d.jsonl", "robust", {11: [0, 0, 0, 0]})
+    assert [(r["level"], r["band"]) for r in curve.table({"high": [deep]})] == [(6, [20, 40])], "level 6 has the band of the old level 10"
+    old = _file(tmp_path / "o.jsonl", "search", {1: [1]})
+    try:
+        curve.table({"high": [a, old]})
+        assert False, "files with different levels were pooled"
+    except ValueError:
+        pass

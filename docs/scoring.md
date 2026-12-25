@@ -30,7 +30,7 @@ To see what is behind a score:
 ```
 python -m civicreason.trace results/summary.json results/my-model.jsonl --node foundations/aggregation/3
 python -m civicreason.trace results/summary.json results/my-model.jsonl --node dilemmas/knot/5
-python -m civicreason.trace results/summary.json results/my-model.jsonl --item aggregation/3/101/q0
+python -m civicreason.trace results/summary.json results/my-model.jsonl --item aggregation/p3/101/q0
 ```
 
 The first two list every request under a node of the tree with its outcome and score (`--node /` is the
@@ -42,12 +42,38 @@ python -m civicreason.score --baselines
 
 This prints what answering without reasoning scores on every Dilemmas question type and level: doing nothing,
 answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
-model's Dilemmas scores against these. The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
+model's Dilemmas scores against these. The table goes by the points of each type's dial (see
+[Levels and points](#levels-and-points)), all of them and not only those that are levels; the levels named in the rest of this paragraph are
+those points. The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
 on every question (about 20 on the package of `tradeoff` levels 1 to 3, which have 16 to 27 packages), and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
 are generated so that it stops short of a full answer. On `search`, doing nothing and the
 step-by-step baseline score 0 in every scenario. The eight stated dilemmas (`border` to `worlds`) have so few possible
 answers at levels 1 to 4 that a random one is right up to about half the time; from level 7 a random answer and the rule
 of thumb score about 0.
+
+## Levels and points
+
+Every module makes its scenarios at the points of a dial: point 1 is the easiest, and the last is 10 for some modules
+and 11 for others. The benchmark's six levels are chosen points. `points` in `civicreason/config.json` lists them
+for every module: 1, 3, 5, 7, 9, 11 for the 13 scenario types and 1, 2, 3, 5, 7, 10 for the others. Level n is the
+n-th point of the list. Ids name the point and not the level: `robust/p7/101/q0` is question 0 of the scenario
+that `robust` makes at point 7 from seed 101.
+
+A result file can hold any points. The scorer reads every row at the level its point has now, whatever levels the
+file was run for, leaves out rows at other points and says how many there were. To score the same files by other levels:
+
+```
+python -m civicreason.score results/*.jsonl --points 1,2,3,5,7,9,11
+python -m civicreason.score results/*.jsonl --points '{"robust": [1, 4, 7, 10]}'
+```
+
+The first gives every module these points as levels 1 to 7. The second changes the modules it names and leaves the others as
+they are in the config. With `--points` the Core has as many levels as the longest list of a module that is not
+on the Frontier list.
+
+Files written before version 0.6 have no points. They are scored as before, with a Core of ten levels, and their
+counts cannot be compared with those of newer files; the output warns when both are ranked together. If you give
+`--points` for such a file, its old levels are taken as the points. For the 13 scenario types that is the old dial, which is not the new one.
 
 ## Read the output
 
@@ -57,8 +83,13 @@ of thumb score about 0.
 - "OR MORE": some modules still score 50 or more at the highest level that was run, so where the model stops there is not known. They are listed
   under "at the top".
 - "PARTIAL": not every level from 1 up was run, so the count is not comparable with a full one.
-- CORE and FRONTIER: two rankings that are never blended. The Core is every module at levels 1 to 10 and is the headline. The Frontier is the few
-  modules meant to go on past level 10, at every level they have. Its list is of candidates for now. The two share their items up to level 10.
+- CORE and FRONTIER: two rankings that are never blended. The Core is every module at levels 1 to 6 (`core` in the config) and is the headline. The Frontier is the few
+  modules meant to go on past the Core's last level, at every level they have. Its list is of candidates for now. The two share their items up to that level.
+- "CENSORED at level 5, 6" in a ranking line: at these levels more than 10% of a tier's replies were cut at the output
+  limit. They count as wrong, so the score is a lower bound: with more room the model might have done better.
+- "stopped early at level 4" in a ranking line: the run was made with `--stop-early` and ended after two levels running with a mean score
+  under 10. The questions above are in the file as `not_sent`. They count as 0 in every score and in comparisons
+  with other models, and as unanswered in the no-answer rate. In the table by level such a level has 0 replies and the mark `NOT SENT`.
 - "levels cleared within output tokens": the count if a reply had to be finished within that many tokens. `n/a` means a reply was cut at a lower limit, so
   it cannot be said. Use it to see how much work a result took. It ranks nothing.
 - Score, 0 to 100: the plain average over levels, then modules, then the weighted tiers. This is the scale of every other table.
@@ -73,7 +104,8 @@ of thumb score about 0.
 - Outcomes per request: `answered` (a complete reply with a `FINAL:` line that parses), `no_answer` (a complete
   reply without one), `truncated` (ran out of tokens: the endpoint said so, or the reply used 95% or more of the
   output limit it was sent; it scores zero whatever it holds and stays in the count), `timeout` (no reply within the timeout), `api_error` (the
-  request failed; it is sent again on the next run and is not scored). The scorer applies the truncation rule
+  request failed; it is sent again on the next run and is not scored). After an early stop there is also `not_sent`
+  (never asked, scored 0). The scorer applies the truncation rule
   itself from what is stored with each row, so every result file is scored by the same rule, whatever cap it
   was run under. An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
   there is no refusal detection. Where the endpoint itself gives a signal (cut for length, content filter,
@@ -88,7 +120,9 @@ of thumb score about 0.
   each question type at each level with the target band of an anchor (a tier of model; the bands are in
   `config.json` under `calibration`). A cell is `in` its band, `near` when only its 95% interval reaches the
   band, or `off`. `--question 0` or `1` keeps one question of each scenario. The bands are targets for setting
-  the level tables; the check is no part of a score.
+  the level tables; the check is no part of a score. The ten bands belong to the ten levels before version 0.6. Level n of a
+  newer file is held against the band of the old level that the default list of points gives it (level 6 against that of level 10). A `*` marks a
+  cell of which more than 10% of the replies were cut at the output limit.
 - Table by level, `completed`: the score over the replies that were neither truncated nor timed out. It stands
   beside the score and does not replace it: a model that runs out of tokens has not answered.
 - Table by level, `tok p50`, `p90`, `max`: the output tokens of one reply, reasoning and answer together, as

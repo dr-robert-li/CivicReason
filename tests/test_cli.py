@@ -9,8 +9,8 @@ from civicreason import run, score, trace
 
 SPEC = json.loads((Path(civicreason.__file__).parent / "config.json").read_text())["spec_version"]
 LINE = f"civicreason {civicreason.__version__} (specification draft {SPEC})\n"
-OPTIONS = {run: "--url --model --out --concurrency --max-cost --timeout --batch --version",  # long options the help must name
-           score: "--out --tier-weights --baselines --version",
+OPTIONS = {run: "--url --model --out --concurrency --max-cost --timeout --batch --points --seeds-file --stop-early --version",  # long options the help must name
+           score: "--out --tier-weights --points --baselines --version",
            trace: "--node --item --version"}
 commands = pytest.mark.parametrize("command", list(OPTIONS), ids=lambda m: m.__name__.split(".")[-1])
 

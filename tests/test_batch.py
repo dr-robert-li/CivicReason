@@ -4,7 +4,7 @@ import json
 import pytest
 
 from civicreason import batch, run, score, trace
-from test_runner import KEY, THOUGHT, _items, _stored, stub  # noqa: F401  (stub is a fixture)
+from test_runner import KEY, THOUGHT, _dial, _items, _stored, stub  # noqa: F401  (stub is a fixture)
 
 
 def test_batch_submit_poll_results(stub, tmp_path, capsys):
@@ -104,3 +104,19 @@ def test_batches_in_parallel(stub, tmp_path):
         assert order.count("submit") == 4 and "".join(o[0] for o in order).split("w")[-1].count("s") <= 2
     finally:
         batch.submit = real
+
+
+def test_batch_of_a_later_level_is_collected_when_a_level_by_level_run_resumes(stub, tmp_path):
+    """--stop-early gives the batch path one level at a time. A batch of level 2 that was in flight when the session dropped is collected in the pass over level 1."""
+    out, its = tmp_path / "m.jsonl", _dial({1: ["right"] * 2, 2: ["wrong"] * 2, 3: ["wrong"] * 2, 4: ["right"] * 2})
+
+    def dropped(seconds):
+        raise KeyboardInterrupt
+
+    send = lambda sleep: lambda part: batch.run_batch(part, stub.url, "m", out, chunk=2, poll=0, sleep=sleep, known=its)
+    send(lambda s: None)(its[:2])
+    with pytest.raises(KeyboardInterrupt):
+        run.run_early(its, send(dropped), out, "m")
+    assert len(stub.batches) == 2 and len(score.load(out)) == 2
+    assert run.run_early(its, send(lambda s: None), out, "m") == 4 and len(stub.batches) == 3, "level 2 is not sent again; after level 3 the run ends"
+    assert [r["outcome"] for r in score.load(out).values()] == ["answered"] * 6 + ["not_sent"] * 2

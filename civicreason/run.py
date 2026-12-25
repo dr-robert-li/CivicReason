@@ -5,6 +5,9 @@
         --provider-only SLUG --no-fallbacks --deny-data-collection --reasoning-effort high --max-cost 5
     python -m civicreason.run ... --batch --batch-chunk 20   # asynchronous batch endpoint, see civicreason/batch.py
     python -m civicreason.run ... --tiers dilemmas --levels 4,5 --per-cell 1   # part of the benchmark, same item ids
+    python -m civicreason.run ... --points 1,2,3 --modules robust   # points of a dial by name, for calibration
+    python -m civicreason.run ... --seeds-file PATH    # unpublished seeds: the result file has their sha256 and never the seeds
+    python -m civicreason.run ... --stop-early         # level by level; ends after two levels running with a mean score under 10
     python -m civicreason.run ... --max-tokens 32000   # the model's own documented maximum output, above or below the default
     python -m civicreason.run ... --concurrency 4      # four requests in flight, for a server that serves four at once
     python -m civicreason.run --demo        # self-check against a fake local server
@@ -17,6 +20,7 @@ in the result file are skipped, except ones that ended in `api_error`, which are
 accepted and then left unanswered past the timeout is the outcome `timeout`: scored 0 and not tried again. Replies
 are read as a stream. The only headers sent are the content type and the key; the key is never printed or stored.
 A key found in a .env file is sent to openrouter.ai only; for any other endpoint, set the key in the environment.
+Questions go in one shuffled order that is the same for every model, so that a run that is cut off is a fair sample.
 Requests go one at a time unless --concurrency says otherwise. Above 1 the endpoint has to serve that many at the
 same time, each with the full context window: a request it keeps waiting is waiting against the timeout.
 Standard library only.
@@ -46,28 +50,69 @@ CONFIDENCE = ("Just before that last line, write one line of the form CONFIDENCE
 
 
 def build_items(cfg=CONFIG, seeds=None):
-    """Every request of the benchmark, generated from the seeds (of the levels in cfg["levels"] alone, where it names any). Scenario text first, question last.
+    """Every request of the benchmark, generated from the seeds. Scenario text first, question last. Each module is made at the points of its dial
+    that are its levels; cfg["levels"] keeps some of the levels, and cfg["only"] (a score.choice) names points instead, whose level is None where they are none.
+    An id names the point: robust/p7/101/q0. With cfg["seeds_sha256"] the seeds are unpublished: ids and rows have the first figures of that hash and
+    the number of the seed in its list in place of the seed (robust/p7/1f2e3d4c_3/q0), so files made from different lists never share an id.
     A module that defines parts(question, final) gets its sub-scores recorded with every answer."""
-    out = []
+    out, cells, missing, sha = [], [], [], cfg.get("seeds_sha256")
     for tier, name, mod in score.modules(cfg):
-        for level in sorted(lv for lv in mod.LEVELS if not cfg.get("levels") or lv in cfg["levels"]):
-            for seed in seeds or cfg["tiers"][tier]["seeds"]:
-                sc = mod.make(seed, level)
-                for i, q in enumerate(sc["questions"]):
-                    base = f"{name}/{level}/{seed}"
-                    out.append({
-                        "id": f"{base}/q{q.get('pair', i)}{q.get('copy', '')}", "pair": f"{base}/q{q['pair']}" if "pair" in q else None,
-                        "tier": tier, "theme": sc.get("theme"), "module": name, "level": level, "seed": seed, "scenario": base,
-                        "prompt": (q.get("text", sc["text"]) + "\n\n" + q["q"]).lstrip("\n") + "\n" + CONFIDENCE,
-                        "expected": q["final"], "score": lambda final, mod=mod, q=q: mod.score(q, final),
-                        "parts": (lambda final, mod=mod, q=q: mod.parts(q, final)) if hasattr(mod, "parts") else None,
-                        "canon": (lambda final, mod=mod, q=q: mod.canon(q, final)) if hasattr(mod, "canon") else None,
-                    })
+        for point in score.points_of(name, cfg.get("only") or cfg["points"]):
+            level = score.level_of(name, point, cfg["points"])
+            if not cfg.get("levels") or level in cfg["levels"]:
+                cells.append((tier, name, mod, level, point))
+                if point not in mod.LEVELS:
+                    missing.append(f"{name} {point} (it has {min(mod.LEVELS)} to {max(mod.LEVELS)})")
+    if missing:
+        raise ValueError(f"points that are not on the dial of their module: {', '.join(missing)}. Change \"points\" in config.json, leave the module out with --modules, or name other points with --points")
+    for tier, name, mod, level, point in cells:
+        for n, seed in enumerate(seeds or cfg["tiers"][tier]["seeds"], 1):
+            shown = f"{sha[:8]}_{n}" if sha else seed
+            try:
+                sc = mod.make(seed, point)
+            except Exception as e:
+                if not sha:
+                    raise
+                raise RuntimeError(f"{name}, point {point}, seed {shown}: no scenario could be made ({type(e).__name__})") from None  # the message of the module names the seed
+            for i, q in enumerate(sc["questions"]):
+                base = f"{name}/p{point}/{shown}"
+                out.append({
+                    "id": f"{base}/q{q.get('pair', i)}{q.get('copy', '')}", "pair": f"{base}/q{q['pair']}" if "pair" in q else None,
+                    "tier": tier, "theme": sc.get("theme"), "module": name, "level": level, "point": point, "seed": n if sha else seed, "seeds_sha256": sha, "scenario": base,
+                    "prompt": (q.get("text", sc["text"]) + "\n\n" + q["q"]).lstrip("\n") + "\n" + CONFIDENCE,
+                    "expected": q["final"], "score": lambda final, mod=mod, q=q: mod.score(q, final),
+                    "parts": (lambda final, mod=mod, q=q: mod.parts(q, final)) if hasattr(mod, "parts") else None,
+                    "canon": (lambda final, mod=mod, q=q: mod.canon(q, final)) if hasattr(mod, "canon") else None,
+                })
     return out
 
 
+def secret_seeds(path):
+    """The seeds in a file (whole numbers, apart by spaces, commas or lines) -> (seeds, sha256 of the list as written with commas). The file has
+    to lie outside the repository. A seed that is not very large can be found by making the scenarios of every number and comparing."""
+    path = Path(path).resolve()
+    if path.is_relative_to(Path(__file__).resolve().parents[1]):
+        raise ValueError("--seeds-file: the file is inside the repository; keep it outside, where it cannot be published by mistake")
+    try:
+        seeds = [int(x) for x in path.read_text().replace(",", " ").split()]
+    except ValueError:
+        raise ValueError("--seeds-file: the file has something in it that is not a whole number") from None
+    if not seeds or len(set(seeds)) < len(seeds) or min(seeds) < 0:
+        raise ValueError("--seeds-file: the file needs one or more different whole numbers from 0 up")
+    if min(seeds) < 2 ** 64:
+        print("warning: a seed below 2**64 can be found by trying numbers until the prompts match; draw seeds with python -c 'import secrets; print(secrets.randbits(128))'", file=sys.stderr)
+    return seeds, hashlib.sha256(",".join(map(str, seeds)).encode()).hexdigest()
+
+
+def shuffled(items):
+    """The items in the order they are sent: shuffled, with the two copies of a paired item together. The place of an item hangs on its id alone, so
+    the order is the same for every model, and a part of the benchmark keeps the order it has in the whole."""
+    key = lambda name: hashlib.sha256(f"civicreason/order/{name}".encode()).hexdigest()
+    return sorted(items, key=lambda it: (key(it.get("pair") or it["id"]), it["id"]))
+
+
 def subset(items, tiers=None, modules=None, levels=None, per_cell=None):
-    """The items of the named tiers, modules and levels, and of at most `per_cell` scenarios per module and level
+    """The items of the named tiers, modules and levels, and of at most `per_cell` scenarios per module and level (or point)
     (the first ones in the order given, which is the order of the seeds in the config). Ids are unchanged, so a
     subset run is part of a full run. Whole scenarios are kept or dropped, so the two copies of a paired item stay
     together. An option left as None keeps everything."""
@@ -75,7 +120,7 @@ def subset(items, tiers=None, modules=None, levels=None, per_cell=None):
     for it in items:
         if (tiers and it.get("tier") not in tiers) or (modules and it["module"] not in modules) or (levels and it["level"] not in levels):
             continue
-        cell = cells.setdefault((it["module"], it["level"]), [])
+        cell = cells.setdefault((it["module"], it.get("point"), it["level"]), [])
         if it["scenario"] not in cell:
             cell.append(it["scenario"])
         if per_cell is None or cell.index(it["scenario"]) < per_cell:
@@ -266,8 +311,8 @@ def unsupported(url, model, api_key=None, timeout=5):
 
 
 def done_ids(out):
-    """Request ids in the output file that have an outcome on record (anything but `api_error`)."""
-    return {i for i, r in score.load(out).items() if r.get("outcome") != "api_error"} if Path(out).exists() else set()
+    """Request ids in the output file that have an outcome on record (anything but `api_error`, or `not_sent` after an early stop)."""
+    return {i for i, r in score.load(out).items() if r.get("outcome") not in ("api_error", "not_sent")} if Path(out).exists() else set()
 
 
 def spent(out, batches=None):
@@ -303,6 +348,13 @@ def append(path, row):
         os.fsync(f.fileno())
 
 
+def identity(it, model, cfg):
+    """The fields that say which question a row is about."""
+    row = {"id": it["id"], "tier": it.get("tier"), "theme": it.get("theme"), "module": it["module"], "level": it["level"], "point": it.get("point"), "seed": it["seed"],
+           "scenario": it["scenario"], "model": model, "spec_version": cfg["spec_version"]}
+    return {**row, **({"seeds_sha256": it["seeds_sha256"]} if it.get("seeds_sha256") else {}), **({"pair": it["pair"]} if it.get("pair") else {})}
+
+
 def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, seconds=None, batch=None, concurrency=1, missing=None):
     """Write one request's trace record, then its result row -> the row. `reply` None is a failed request (api_error).
     `missing` is what `unsupported` gave for the run; the row keeps the ones this request carried.
@@ -323,8 +375,7 @@ def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, sec
             sub = it["parts"](final)
         except Exception:  # as with the score: a malformed answer never stops a run
             pass
-    row = {"id": it["id"], "tier": it.get("tier"), "theme": it.get("theme"), "module": it["module"], "level": it["level"], "seed": it["seed"], "scenario": it["scenario"],
-           "model": model, "spec_version": cfg["spec_version"],
+    row = {**identity(it, model, cfg),
            "served_model": r.get("model"), "served_provider": r.get("provider"), "response_id": r.get("id"),
            "params": {k: v for k, v in params.items() if k != "messages"}, "rejected": list(rejected),
            "unsupported": None if missing is None else [p for p in missing if p in params],
@@ -337,7 +388,6 @@ def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, sec
            "confidence": score.confidence(content), "reasoning_available": r.get("reasoning_available", "none"),
            "reasoning_chars": len(reasoning), "usage": usage, "cost": usage.get("cost"), "seconds": seconds}
     if it.get("pair"):
-        row["pair"] = it["pair"]
         row["canon"] = it["canon"](final) if it.get("canon") and outcome == "answered" else None
     if error:
         row["error"] = error
@@ -422,6 +472,25 @@ def run(items, url, model, out, cfg=CONFIG, before=None, extra=None, api_key=Non
     return st["sent"]
 
 
+def run_early(items, send, out, model, cfg=CONFIG):
+    """--stop-early: the levels from the lowest up, `send` being the run of one level's items (it returns the number of rows written). After two levels
+    running with a mean score under 10 (score.stop_level) the run ends, and every question above is written down as `not_sent`, which scores 0
+    and is sent by a later run without --stop-early. A level that was cut off (cost cap, dead server) ends the run without a verdict."""
+    n = 0
+    for level in sorted({it["level"] for it in items}):
+        n += send([it for it in items if it["level"] == level])
+        rows, so_far = score.load(out) if Path(out).exists() else {}, [it["id"] for it in items if it["level"] <= level]
+        if any(i not in rows for i in so_far):
+            return n
+        if score.stop_level({i: rows[i] for i in so_far}) is not None:
+            left = [it for it in items if it["level"] > level and rows.get(it["id"], {}).get("outcome", "api_error") == "api_error"]
+            print(f"stopping early at level {level}: two levels running have a mean score under {100 * score.EARLY:.0f}; {len(left)} questions above are not sent and count as 0", file=sys.stderr)
+            for it in left:
+                append(out, {**identity(it, model, cfg), "outcome": "not_sent", "score": 0.0})
+            return n
+    return n
+
+
 def sizes(cfg=CONFIG):
     """Largest prompt per module and level, in estimated tokens (characters / 3.5)."""
     table = {}
@@ -436,10 +505,10 @@ def write_samples(directory, seed=9000, cfg=CONFIG):
     d = Path(directory)
     d.mkdir(parents=True, exist_ok=True)
     for tier, name, mod in score.modules(cfg):
-        for level in sorted(mod.LEVELS):
-            sc = mod.make(seed, level)
+        for level, point in enumerate(score.points_of(name, cfg["points"]), 1):
+            sc = mod.make(seed, point)
             about = f" Theme: {sc['theme']}. Archetype: {sc['archetype']}." if "theme" in sc else ""
-            parts = [f"# {name}, level {level}, seed {seed}\n\nTier: {tier}.{about} Generated by `{mod.__name__}.make({seed}, {level})`. "
+            parts = [f"# {name}, level {level} (point {point} of its dial), seed {seed}\n\nTier: {tier}.{about} Generated by `{mod.__name__}.make({seed}, {point})`. "
                      f"Draws rejected before this one: {sc['rejected']}.\n"]
             shown = None
             for i, q in enumerate(sc["questions"]):
@@ -529,6 +598,9 @@ def main(argv=None):
     ap.add_argument("--tiers", help="comma-separated tiers to run instead of all of them")
     ap.add_argument("--modules", help="comma-separated modules or question types to run instead of all of them")
     ap.add_argument("--levels", help="comma-separated levels to run instead of all of them")
+    ap.add_argument("--points", help="points of the dials to run in place of the levels in config.json: 1,3,5 for every module that runs, or JSON for the modules it names, as {\"robust\": [1, 2, 3]}")
+    ap.add_argument("--seeds-file", metavar="PATH", help="read unpublished seeds from this file, outside the repository; the result file gets the sha256 of the list and never a seed")
+    ap.add_argument("--stop-early", action="store_true", help="send the levels from the lowest up and end after two running with a mean score under 10; the levels above count as 0 (off by default)")
     ap.add_argument("--per-cell", type=int, metavar="N", help="at most N scenarios per module and level, taking the seeds in the order given; the config has six, and fewer cost less and give coarser scores (docs/running.md)")
     ap.add_argument("--timeout", type=float, help=f"longest wait in seconds for the next piece of a reply (default {CONFIG['timeout_seconds']})")
     ap.add_argument("--extra", help="JSON object merged into every request body")
@@ -564,26 +636,40 @@ def main(argv=None):
         ap.error("--url, --model and --out are required")
     if args.concurrency < 1 or (args.batch and args.concurrency > 1):
         ap.error("--concurrency is 1 or more, and is for the direct path: with --batch use --batch-parallel")
-    seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else None
+    if args.points and (args.levels or args.stop_early):
+        ap.error("--points names points of the dials; --levels and --stop-early go by levels")
+    if args.seeds and args.seeds_file:
+        ap.error("give --seeds or --seeds-file")
     names = lambda text: text.split(",") if text else None
     # only what the run asks for is generated: a scenario of the top levels takes seconds to draw
-    wanted = {**CONFIG, "levels": [int(lv) for lv in names(args.levels) or []],
+    try:
+        seeds, sha = secret_seeds(args.seeds_file) if args.seeds_file else ([int(s) for s in args.seeds.split(",")] if args.seeds else None, None)
+        only = score.choice(args.points) if args.points else None
+    except (ValueError, OSError) as e:
+        ap.error(str(e))
+    wanted = {**CONFIG, "seeds_sha256": sha, "only": only, "levels": [int(lv) for lv in names(args.levels) or []],
               "tiers": {t: {**v, "modules": [m for m in v["modules"] if not names(args.modules) or m in names(args.modules)]}
                         for t, v in CONFIG["tiers"].items() if not names(args.tiers) or t in names(args.tiers)}}
-    its = subset(build_items(wanted, seeds), names(args.tiers), names(args.modules), [int(lv) for lv in names(args.levels) or []], args.per_cell)
+    try:
+        its = shuffled(subset(build_items(wanted, seeds), names(args.tiers), names(args.modules), wanted["levels"], args.per_cell))
+    except ValueError as e:
+        ap.error(str(e))
     if not its:
         ap.error("--tiers, --modules, --levels and --per-cell leave no items to run")
     extra = options(args.provider_only.split(",") if args.provider_only else None, args.no_fallbacks, args.deny_data_collection,
                     args.reasoning_effort, json.loads(args.extra) if args.extra else None, args.max_tokens)
+    if Path(args.out).exists() and any("point" not in r for r in score.load(args.out).values()):
+        ap.error(f"{args.out} was written before version 0.6, whose levels and ids are others: use a new file")
     key = api_key(args.key_env, url=args.url)
     if args.batch:
         from civicreason import batch
-        n = batch.run_batch(its, args.url, args.model, args.out, extra=extra, api_key=key, chunk=args.batch_chunk,
-                            max_cost=args.max_cost, poll=args.batch_poll, parallel=args.batch_parallel)
+        send = lambda part: batch.run_batch(part, args.url, args.model, args.out, extra=extra, api_key=key, chunk=args.batch_chunk,
+                            max_cost=args.max_cost, poll=args.batch_poll, parallel=args.batch_parallel, known=its)
     else:
-        n = run(its, args.url, args.model, args.out, extra=extra, api_key=key, timeout=args.timeout, max_cost=args.max_cost, concurrency=args.concurrency)
+        send = lambda part: run(part, args.url, args.model, args.out, extra=extra, api_key=key, timeout=args.timeout, max_cost=args.max_cost, concurrency=args.concurrency)
+    n = run_early(its, send, args.out, args.model) if args.stop_early else send(its)
     rows = score.load(args.out) if Path(args.out).exists() else {}
-    print(f"{n} rows written in this run; {len(rows)} of {len(its)} requests on record in {args.out}")
+    print(f"{n} rows written in this run; {sum(r['outcome'] != 'not_sent' for r in rows.values())} of {len(its)} requests on record in {args.out}")
     if rows:
         print(score.render(*score.rank({Path(args.out).stem: rows})))
 

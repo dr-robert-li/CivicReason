@@ -592,7 +592,7 @@ def test_evenhanded_copies_mirror():
                     assert evenhanded.canon(qa, qa["final"]) != evenhanded.canon(qb, qa["final"]), "the same words on both copies are not consistent"
                     assert evenhanded.score(qb, qa["final"]) < 1
     ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == "evenhanded" and i["level"] == 1]
-    assert ids == [f"evenhanded/1/0/q{q}{c}" for c in "ab" for q in (0, 1)]
+    assert ids == [f"evenhanded/p1/0/q{q}{c}" for c in "ab" for q in (0, 1)]
 
 
 def test_whole_benchmark():
@@ -1009,7 +1009,7 @@ def test_search_is_a_type_of_ten_levels_that_grow():
     assert all(a["measures"] < b["measures"] and a["figures"] <= b["figures"] for a, b in zip(rows, rows[1:])) and (rows[0]["measures"], rows[-1]["measures"]) == (4, 72)
     assert all(2 * r["menu"] == r["measures"] or r["measures"] % 2 for r in rows)
     item = next(i for i in run.build_items(dict(run.CONFIG, levels=[1]), seeds=[0]) if i["module"] == "search")
-    assert item["id"] == "search/1/0/q0" and item["prompt"].startswith("The measures below are on offer.") and item["theme"] is None
+    assert item["id"] == "search/p1/0/q0" and item["prompt"].startswith("The measures below are on offer.") and item["theme"] is None
 
 
 def test_archetype_gives_way():
