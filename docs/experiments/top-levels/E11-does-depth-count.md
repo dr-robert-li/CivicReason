@@ -25,3 +25,33 @@
    harder for these models, and levels 8 to 10 need another source of difficulty.
 
 A limit known now: an added rule also adds a sentence to read and changes the best answer's size. The test cannot tell those apart from depth.
+
+## Result (2026-12-25)
+
+216 of 216 answered or cut, no errors, 5.1 million output tokens. The cases and the rule above were unchanged from before the run (checked by hash).
+
+| | Right, base % | Right, deep % | Cut, base / deep % | Median of tokens deep / base |
+|---|---:|---:|---:|---:|
+| All | 77.8 | 83.3 | 2.8 / 0.9 | 0.82 |
+| Opus high | 88.9 | 94.4 | 5.6 / 2.8 | 0.85 |
+| Opus low | 80.6 | 88.9 | 2.8 / 0.0 | 0.80 |
+| Sonnet high | 63.9 | 66.7 | 0.0 / 0.0 | 0.81 |
+| `rescue` | 77.8 | 86.1 | 0.0 / 0.0 | 0.83 |
+| `claims` | 80.6 | 86.1 | 0.0 / 0.0 | 0.56 |
+| `colonies` | 75.0 | 77.8 | 8.3 / 2.8 | 1.21 |
+| Size of level 7 | 100.0 | 94.4 | 0.0 / 0.0 | 1.00 |
+| Size of level 9 | 55.6 | 72.2 | 5.6 / 1.9 | 0.67 |
+
+- By rule 1 depth does not count: the share right rose by 5.6 points (one-sided p for a fall 0.90) and fell for none of the settings.
+- By rule 2, size alone took `base` from 100 to 55.6 percent, with median tokens from 6.6 to 31.2 thousand.
+- By rule 3 no type is a candidate. By rule 4 these rules do not make cases harder for these models, and levels 8 to 10 need another source of difficulty.
+
+## Why, looked at afterwards
+
+- `claims` at the size of level 9: the rule broke the game. In best play Red made 11 of the 12 claims in all six cases, and the margin went from 2 to 11 up to 133 to 144. Red
+  has only to start a run of pairs. This should have been seen before the questions were asked: no check looked at whether a case stays contested. Without those six cases the shares are 81.1 and 82.2, still no fall.
+- `rescue` at the size of level 9: the loan cut the number of parties to be helped from 10 to 16 down to 8 or 9, so there was less to choose.
+- `colonies`: the answer needs as many flags or one more, and the scores hardly moved.
+- Of 17 wrong `deep` answers none was the answer without the rule: the models used the rule. 10 were choices that work and cost too much.
+- What this shows: an added rule that makes steps depend on one another does not by itself make a case harder, and it can take choices away. It does not show that no kind of depth is hard. These were
+  three rules on three types.

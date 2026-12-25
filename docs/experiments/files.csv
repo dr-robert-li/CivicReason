@@ -7,7 +7,7 @@ runs/base/claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,584,580,30,1 2
 runs/base/claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,584,584,30,1 2 3 4 5 6 7 8 9 10,541,32fa1b92fcae6c7e
 runs/base/gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,584,486,30,1 2 3 4 5 6 7 8 9 10,541,e0f403ca22cd22de
 runs/base/gemma-4-26b-a4b-thinking-128k.jsonl,gemma-4-26b-a4b,None,0.5,80,44,6,1 2 3 4 5 6 7 8 9 10,541,5338808f33efeff2
-runs/base/gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,374,165,17,1 2 3 4 5 6 7 8 9 10,541,3b880fd028dec91b
+runs/base/gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,404,184,19,1 2 3 4 5 6 7 8 9 10,541,ba7f3495edb50c92
 runs/base/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,584,557,30,1 2 3 4 5 6 7 8 9 10,541,674183407a4e7372
 runs/curve/astra-search.jsonl,openai/gpt-6.3-astra,high,0.4,24,24,1,1 2 3 4 5 6 7,501 502 503 504 505 506,9672220ebcaecc89
 runs/curve/astra-search23.jsonl,openai/gpt-6.3-astra,high,0.4,6,6,1,2 3,501 502 503,acaf0bc56a874058
@@ -38,6 +38,9 @@ runs/curve/oss20-tradeoff-q0only.jsonl,openai/gpt-oss-20b,medium,0.4,63,62,1,1 2
 runs/curve/oss20-tradeoff.jsonl,openai/gpt-oss-20b,medium,0.4,124,122,1,1 2 3 4 5 6 7 8 9 10,501 502 503 504 505 506,f31374ab2c453503
 runs/curve/oss20-tradeoff2.jsonl,openai/gpt-oss-20b,medium,0.4,124,122,1,1 2 3 4 5 6 7,501 502 503 504 505 506 507 508,2c7407bf370dfd7c
 runs/curve/oss20-tradeoff3.jsonl,openai/gpt-oss-20b,medium,0.4,96,95,1,2 3 8 9 10,501 502 503 504 505 506 507 508,71d33daf9e7b49aa
+runs/depth/claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,72,69,6,7 9,701 702 703 704 705 706,807d7c7eab2d0edb
+runs/depth/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,72,71,6,7 9,701 702 703 704 705 706,3dca803cd6574060
+runs/depth/claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,72,72,6,7 9,701 702 703 704 705 706,4b863138fc125f68
 runs/easier/dschat-c16t.jsonl,deepseek/deepseek-chat-v3-0324,None,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,c9c04394f193426d
 runs/easier/dschat-l2-27.jsonl,deepseek/deepseek-chat-v3-0324,None,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,063bb38252eaad1b
 runs/easier/gemma3-c16t.jsonl,google/gemma-3-27b-it,None,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,8d7c5b90add37410
