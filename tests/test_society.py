@@ -1,11 +1,10 @@
 """The shared world of draft 0.6 against a second reader that is given only the printed text (tests/reader.py), and the stated chances against the truth.
 
 `python tests/test_society.py [first seed] [seeds] [workers]` compares more scenarios and prints the calibration table with five times the draws.
-
-The engine lets a party's agenda be by chance the same as its everyday aim, and an agenda come out unchanged when things turn. The text says "two aims"
-and "another aim"; SAME tells the reader of the engine's reading. With SAME = () the two differ in weights at points 9 to 11 now and then.
 """
+import importlib
 import multiprocessing
+import pkgutil
 import random
 import sys
 from collections import Counter, defaultdict
@@ -17,10 +16,10 @@ import pytest
 sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parent.parent)]
 from reader import Reader  # noqa: E402
 
+from civicreason import dilemmas  # noqa: E402
 from civicreason.dilemmas import engine, robust  # noqa: E402
 from civicreason.dilemmas import society as so  # noqa: E402
 
-SAME = ("aim", "old")
 DRAWS = {3: 3000, 5: 1500, 8: 1500, 11: 1200}  # societies a point for the calibration
 
 
@@ -44,7 +43,7 @@ def compare(case):
     r, wrong = robust.make(seed, point), []
     for q in r["questions"]:
         w, H = q["w"], so.known(q["w"])
-        x = Reader(q.get("text", r["text"]), SAME)
+        x = Reader(q.get("text", r["text"]))
         minds = x.minds()
         table = x.tables(minds)
         best = dict(zip(("average", "worst"), x.best(table)))
@@ -62,6 +61,26 @@ def compare(case):
             x = Reader(robust.render(t))
             best = dict(zip(("average", "worst"), x.best(x.tables(x.minds()))))
             wrong += [f"told {k}" for k in w["best"] if best[k] != robust._worth(t, so.known(t), k)[0]]
+    return case, wrong
+
+
+def shared(case):
+    """The same for the part that a scenario of any type shares with the others: the sets of aims, and rounds from chance states where the parties react to measures."""
+    name, seed, point = case
+    r, wrong, rng = importlib.import_module(f"civicreason.dilemmas.{name}").make(seed, point), [], random.Random(f"rounds/{case}")
+    for text, w in {q.get("text", r["text"]): q["w"] for q in r["questions"]}.items():
+        x, H = Reader.common(text), so.known(w)
+        if shares(x.minds()) != as_read(w, H):
+            wrong.append("aims")
+        if x.start != tuple(w["start"]) or x.result and x.result != tuple(w["weights"]):
+            wrong.append("figures")
+        W = so.World(w) if x.rounds and x.order and x.measures and x.laws is not None else None  # else the type has a round of its own
+        for _ in range(50 if W else 0):
+            h, s, m, hit = rng.choice(H)[1], tuple(rng.randint(0, 10) for _ in range(4)), rng.randrange(len(x.measures)), bool(x.event) and rng.random() < 0.5
+            on = [i for i in range(len(x.laws)) if rng.random() < 0.5]
+            st = (s, sum(1 << i for i in on), False)
+            chance, end, laws = x.play(s, frozenset(on), f"M{m + 1}", hit, tuple((a, None, None, None) if w["z"]["hide"] < 2 else (a, g, *t) for a, g, t in h))
+            wrong += ["round"] * ((chance, end, sum(1 << i for i in laws)) != (10 * W.chance(st, m), *W.step(h, st, m, hit)[0][:2]))
     return case, wrong
 
 
@@ -96,6 +115,13 @@ def pool():
 def test_reader_agrees(pool):
     cases = [(seed, point) for point in range(11, 0, -1) for seed in range(3)]
     assert {c: x for c, x in pool.imap_unordered(compare, cases, 1) if x} == {}
+
+
+def test_reader_agrees_on_every_type(pool):
+    names = [m.name for m in pkgutil.iter_modules(dilemmas.__path__) if 11 in getattr(importlib.import_module(f"civicreason.dilemmas.{m.name}"), "LEVELS", {})]
+    assert {"robust", "overtime", "credibility", "stability"} <= set(names)
+    cases = [(name, 1, point) for point in (11, 9, 5, 1) for name in names]
+    assert {c: x for c, x in pool.imap_unordered(shared, cases, 1) if x} == {}
 
 
 def test_chances_come_true(pool):

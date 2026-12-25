@@ -1,11 +1,7 @@
 """A second reader of the shared world (draft 0.6). It is given the printed text and nothing else, and shares no code with the engine.
 
-Readings chosen where the text leaves a choice (each is reported to the authors):
-- "each party has two aims": a party's agenda is never the same as its own everyday aim; an agenda that "became another aim" is also not the old agenda.
-- the four things a linked agenda can be are equally likely, also where two of them come to the same aim.
-- figure and level "differ from party to party" means they may differ, not that they must.
-- in the worst case the event may happen, or not, in every round, also where its chance is 0 or 100 percent.
-- a measure that people have learned to get round changes the figures otherwise, but opens the same deeds.
+`Reader(text)` reads a scenario of `robust` and complains about anything it does not find. `Reader.common(text)` reads what all scenario types have in common:
+figures, deeds, links, record, answers, sets of aims (`minds()`), and, where the type words them as `robust` does, measures, event, laws, who looks ahead and a round (`play`).
 """
 import re
 from collections import Counter, defaultdict
@@ -54,9 +50,9 @@ def find(pattern, text):
 
 
 class Reader:
-    def __init__(self, text, same=()):
-        """same: which aims may by chance be the same after all: "aim" (a party's agenda and its own everyday aim), "old" (its agenda before and after things turned)."""
-        self.text, self.same = text, same
+    def __init__(self, text, whole=True):
+        """whole: the decision must be worded as in `robust`; otherwise each of rounds, event, end, result, order, ahead, measures and laws is None where the text has none or words it in another way."""
+        self.text, self.whole = text, whole
         self.start = numbers(find(r"told by four figures, each from 0 to 10: (.*?)\.", text)[1])
         self.parties = re.findall(r"^- (.+?) \(", text.split("The parties (")[1].split("\n\n")[0], re.M)
         self.deeds, self.owner = {}, {}
@@ -64,7 +60,7 @@ class Reader:
             name, rest = line[2:].split(": ", 1)
             for code, change in re.findall(r"([A-Z]\d+) [^()]*\(([^)]*)\)", rest):
                 self.deeds[code], self.owner[code] = numbers(change), name
-        self.two = "Each party has two aims." in text
+        self.two = "Each party has two aims, which may by chance be the same." in text
         if not self.two and "Each party has one aim, and it never changes." not in text:
             raise ValueError("how many aims?")
         self.levels = range(0)
@@ -76,10 +72,17 @@ class Reader:
             raise ValueError("whose agenda is about whom?")
         m = re.search(r"At one of the occasions from (\d+) to (\d+) \(each equally likely\) things turned", text)
         self.turns = range(int(m[1]), int(m[2]) + 1) if m else [None]
+        if m and set(re.findall(r"(\S+)'s agenda was drawn anew from all possible aims \(by chance it may have come out the same\)", text)) != set(self.parties) - set(self.link):
+            raise ValueError("what became of the agendas?")
         self._told()
         self._record()
         self._said()
         self._decision()
+
+    @classmethod
+    def common(cls, text):
+        """The part that every scenario type shares, from the text of any of them."""
+        return cls(text, whole=False)
 
     # what is known of the aims
     def _told(self):
@@ -162,7 +165,7 @@ class Reader:
                 else:
                     new &= ok
             for g1, g2, a in product([None] if t is None else old, new, mine):
-                if ("aim" in self.same or a not in (g1, g2)) and speaks(a, g2):
+                if speaks(a, g2):
                     out[g1, g2].append((a, f, level, speaks(a, g2)))
         return out
 
@@ -176,7 +179,7 @@ class Reader:
                 return
             p = order[k]
             if p not in self.link:
-                pairs = [(x, 1) for x in can[p] if "old" in self.same or x[0] != x[1]]
+                pairs = [(x, 1) for x in can[p]]
             else:
                 a, g1, g2 = past[self.link[p]][:3]
                 now = (a, g2, opposite(a), opposite(g2))
@@ -193,31 +196,45 @@ class Reader:
 
     # the decision
     def _decision(self):
-        text = self.text.split("The decision.")[1]
-        self.rounds = int(find(r"There (?:is|are) (\d+) rounds?\.", text)[1])
+        text = self.text
+        m = re.search(r"There (?:is|are) (\d+) rounds?\.", text)
+        self.rounds = m and int(m[1])
         m = re.search(r"It may happen that .*?\. The chance is (\d+) percent times the figure for " + F + r" at that moment\. If it happens: (.*?)\.", text)
         self.event = m and (int(m[1]), FIG.index(m[2]), numbers(m[3]))
-        line = find(r"^\d\. (.* each do one of the deeds that the measure opens to them\..*)$", text)[1]
-        self.order = line.split(" each do one")[0].split(", then ")
-        m = re.search(r"opens to them\. (.*?) (?:has|have) learned to look ahead", line)
-        self.ahead = m[1].split(" and ") if m else []
-        m = re.search(r"If unrest stands at (\d+) at the end of a round, .* the result is ([−\d]+) whatever", text)
+        m = re.search(r"If unrest stands at (\d+) at the end of a (?:round|step)\b.* the result is ([−\d]+)", text)
         self.end = m and (int(m[1]), int(m[2].replace("−", "-")))
-        self.measures = {}
-        for line in text.split("Measures:\n")[1].split("\n\n")[0].split("\n"):
-            m = re.fullmatch(r"- (M\d+) \(.*?\): (.*?)\. Opens to (.*)\.", line)
-            opens = [x.split(", ") for x in m[3].split("; ")]
-            opens = [[re.sub(r"^(to )?.* ", "", x[0])] + x[1:] for x in opens]
-            self.measures[m[1]] = (numbers(m[2]), {self.owner[x[0]]: x for x in opens})
-        self.laws = []
-        if "Rules that come into force" in text:
-            for line in text.split("Rules that come into force")[1].split("\n\n")[0].split("\n")[1:]:
-                once, then = re.fullmatch(r"- Once (.*?), (.*)\.", line).groups()
-                a, b, c = re.fullmatch(F + r" stands at (\d+) or more at the end of a round", once), re.fullmatch(r"(.+) has done (\S+)", once), re.fullmatch(r"(M\d+) has been taken", once)
-                when = ("figure", FIG.index(a[1]), int(a[2])) if a else ("done", b[2]) if b else ("taken", c[1])
-                a, b, c = re.fullmatch(r"(\S+) is closed to (.+)", then), re.fullmatch(r"every round begins, before the measure, with this change: (.*)", then), re.fullmatch(r"people have learned to get round it, and (M\d+) brings instead: (.*)", then)
-                self.laws.append((when, ("closed", a[1]) if a else ("begins", numbers(b[1])) if b else ("instead", c[1], numbers(c[2]))))
-        self.result = weights(find(r"counted once, after the last round: (.*), in ", text)[1])
+        m = re.search(r"counted once, (?:after|at) .*?: (.*), in ", text)
+        self.result = m and weights(m[1])
+        m = re.search(r"(\S+), then (\S+), then (\S+) each do one of the deeds that the measure opens to them(?:, veto or not)?\.(?: (\S+)(?: and (\S+))? (?:has|have) learned to look ahead: a party that)?", text)
+        self.order, self.ahead = (list(m.groups()[:3]), [p for p in m.groups()[3:] if p]) if m else (None, None)
+        self.measures = self._measures(text.split("\nMeasures:\n")[1].split("\n\n")[0].split("\n")) if "\nMeasures:\n" in text else None
+        laws = text.split("Rules that come into force")[1].split("\n\n")[0].split("\n") if "Rules that come into force" in text else []
+        self.laws = [self._law(x) for x in laws if x.startswith("- ")]
+        if None in self.laws:
+            self.laws = None
+        if self.whole and (None in (self.rounds, self.result, self.order, self.measures, self.laws) or bool(self.event) != ("It may happen" in text) or bool(self.end) != ("breaks down" in text) or bool(self.ahead) != ("look ahead" in text)):
+            raise ValueError("the decision is worded in another way")
+
+    def _measures(self, lines):
+        out = {}
+        for line in lines:
+            m = re.fullmatch(r"- (M\d+) \(.*?\): (.*?)\. Opens to (.*?)\.(?: Veto: .*)?", line)
+            if not m:
+                return None
+            opens = [x.removeprefix("to ").split(" ", 1) for x in m[3].split("; ")]
+            out[m[1]] = numbers(m[2]), {p: d.split(", ") for p, d in opens}
+        return out
+
+    def _law(self, line):
+        m = re.fullmatch(r"- Once (.*?), (.*?)\.(?: It opens the same deeds as before\.)?", line)
+        if not m:
+            return None
+        once, then = m.groups()
+        a, b, c = re.fullmatch(F + r" stands at (\d+) or more at the end of a round", once), re.fullmatch(r"(\S+) has done (\S+)", once), re.fullmatch(r"(M\d+) has been taken", once)
+        when = ("figure", FIG.index(a[1]), int(a[2])) if a else ("done", b[2]) if b else ("taken", c[1]) if c else None
+        a, b, c = re.fullmatch(r"(\S+) is closed to (\S+)", then), re.fullmatch(r"every round begins, before the measure, with this change: (.*)", then), re.fullmatch(r".*, and (M\d+) brings instead: (.*)", then)
+        what = ("closed", a[1]) if a else ("begins", numbers(b[1])) if b else ("instead", c[1], numbers(c[2])) if c else None
+        return (when, what) if when and what else None
 
     def _acts(self, k, s, opens, minds):
         """(figures at the end, deeds) when the parties from the k-th on act in turn from s."""
