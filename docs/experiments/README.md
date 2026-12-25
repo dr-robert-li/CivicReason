@@ -18,6 +18,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E9](calibration/E9-full-baseline.md) | how do models do on the whole benchmark? | running |
 | [E10](top-levels/E10-depth-and-breadth.md) | do levels 8 to 10 get deeper, or only larger? | mostly larger; depth to be added and tested |
 | [E11](top-levels/E11-does-depth-count.md) | is a deeper case harder than a larger one? | not with these rules: 78% right without, 83% with |
+| [E12](top-levels/E12-worst-case.md) | is an answer that must hold in the worst case harder, at the same size? | rule written, running |
 
 ## Rules for an entry
 
