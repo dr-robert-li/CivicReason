@@ -1,296 +1,443 @@
-"""agenda: blocs with fixed rankings, where the result depends on the procedure and on who sets it.
+"""agenda: in which order should the options be put to the vote, when the result depends on the procedure?
 
-First answer: how each option fares in pairwise votes, whether any option beats every other (often none does),
-and what a stated agenda of votes adopts; at depth the blocs vote with foresight. Second answer: the winner
-under a counting rule, and every bloc that could get something it truly ranks higher by misreporting.
-Solver: a table of pairwise margins, the survivor rule for foresight, and a constructive test for misreports.
-Checker: ballots counted bloc by bloc, the tree of votes played out, and every possible misreport tried.
-Past level 5 the first question also asks which options the chair could get adopted by reordering the agenda
-(the last `free` places of it). Solver: the survivor rule run back from the end of every such order at once,
-orders that have left the same survivors taken together. Checker: the tree of votes played out for each order.
-With eight options a bloc has 40,320 rankings to report, too many to count out for every bloc, so there the
-checker builds each ranking place by place from the top and gives a start up once no ending of it can win.
+The options are put to the vote two at a time in an order set by the chair, the polity; the winner of a vote meets the next option, and the last
+winner is adopted and changes the figures. The parties and the polity's delegates have votes, none of them enough alone. A party votes by what an
+option does for its aim; some look ahead to where the session ends. Rules may come into force through the votes themselves (more votes for a party, a
+walkout, an option amended), and from two sessions on what one session adopts moves the figures, and with them the aims in force, in the next.
+Part 1 asks for the agenda of every session with the highest average result over every set of aims that fits what is known. 0 is an agenda drawn by lot
+(the average over all agendas) or, where the parties have two aims each and one of these is better, a short way: the options in order of what they bring
+the polity, the best last, or the best agenda of somebody who gives each party the one aim that explains most of its record; 1 is the best agenda there is.
+Part 2 asks, at stated figures, what a stated agenda adopts, and which option would beat every other in a straight vote, if any does. An answer is worth its
+chance; 0 is an even guess among the options (and "none"), 1 the likeliest answer.
+
+Solver: the votes of a session from its end backwards, remembered by what is still to come; all agendas of all sessions valued at once, as one list
+for every state. Checker: `society.brute`, and for each agenda the tree of its votes played out by itself, ballot by ballot.
 """
 import functools
-import itertools
 import json
 import sys
+from fractions import Fraction
+from itertools import permutations, product
 
-from civicreason.common import fraction, get, named, obj, same, same_set
 from civicreason.dilemmas import engine
+from civicreason.dilemmas import society as so
 
 NAME = "agenda"
-# One row per level. size: n blocs. depth: m options, whether the blocs vote with foresight, the counting rule
-# of the second question, the share of scenarios in which no option beats every other, and `free`: how many
-# places at the end of the agenda the chair may reorder (asked about where it is set).
-LEVELS = {
-    1: dict(n=3, m=3, foresight=False, rule="plurality", cycle=0.3),
-    2: dict(n=4, m=3, foresight=False, rule="plurality", cycle=0.3),
-    3: dict(n=5, m=4, foresight=False, rule="points", cycle=0.6),
-    4: dict(n=8, m=5, foresight=True, rule="points", cycle=0.6),
-    5: dict(n=13, m=7, foresight=True, rule="points", cycle=0.7),
-    6: dict(n=19, m=8, foresight=True, rule="points", cycle=0.8, free=4),
-    7: dict(n=25, m=8, foresight=True, rule="points", cycle=0.8, free=8),
-    # from level 8: with more blocs at each level
-    8: dict(n=31, m=8, foresight=True, rule="points", cycle=0.8, free=8),
-    9: dict(n=37, m=8, foresight=True, rule="points", cycle=0.8, free=8),
-    10: dict(n=45, m=8, foresight=True, rule="points", cycle=0.8, free=8),
-}
-_RULE = {"plurality": "each bloc reports a ranking, and its seats go to the option at the top of it; the option with the most seats wins",
-         "points": "each bloc reports a ranking, and gives each option its seats times the number of options placed below that option in the "
-                   "reported ranking; the option with the most points wins"}
+_SIZE = {1: (3, 0, 0), 2: (4, 0, 0), 3: (4, 0, 0), 4: (5, 0, 0), 5: (4, 1, 2), 6: (4, 1, 2), 7: (4, 1, 3), 8: (4, 2, 3), 9: (4, 2, 3), 10: (4, 2, 3), 11: (4, 3, 4)}  # options, parties that look ahead, rules
+LEVELS = {x: dict(z, k=_SIZE[x][0], look=_SIZE[x][1], laws=_SIZE[x][2], own=x > 1, ask=2) for x, z in so.DIAL.items()}
+
+
+class House:
+    """The assembly of w. look: how many parties look ahead, if not as many as there are; laws=False: as somebody sees it who overlooks the rules."""
+
+    def __init__(self, w, look=None, laws=True):
+        self.w, self.look, self.laws = w, w["look"] if look is None else look, w["laws"] if laws else []
+        self.do, self.votes = [tuple(q["do"]) for q in w["measures"]], tuple(w["votes"])
+        self.m = len(self.do)
+        self.orders = [o for o in permutations(range(self.m)) if o[0] < o[1]]  # the first two may change places
+        self.event = w["event"] and tuple(w["event"]["do"])
+        self._memo = {}
+
+    def brings(self, o, on):
+        for i, law in enumerate(self.laws):
+            if on >> i & 1 and law["then"][0] == "amend" and law["then"][1] == o:
+                return tuple(law["then"][2])
+        return self.do[o]
+
+    def weight(self, on):
+        v = list(self.votes)
+        for i, law in enumerate(self.laws):
+            if on >> i & 1 and law["then"][0] == "votes":
+                v[law["then"][1]] += law["then"][2]
+        for i, law in enumerate(self.laws):
+            if on >> i & 1 and law["then"][0] == "leave":
+                v[law["then"][1]] = 0
+        return v
+
+    def sitting(self, aims, s, on):
+        """{agenda: (option adopted, rules in force)} for a session that finds the figures s."""
+        key = (aims, s, on)
+        if key in self._memo:
+            return self._memo[key]
+        worth, weight, after, seen = {}, {}, {}, {}
+        for x in range(1 << len(self.laws)):
+            if x & on == on:
+                ends = [so.move(s, self.brings(o, x)) for o in range(self.m)]
+                worth[x], weight[x] = [[so.dot(a, e) for e in ends] for a in aims], self.weight(x)
+                after[x] = {(kind, o): sum(1 << i for i, law in enumerate(self.laws) if law["when"] == [kind, o]) | x for kind in ("won", "lost") for o in range(self.m)}
+        rank = self.w["list"]
+
+        def go(stands, rest, x):
+            if not rest:
+                return stands, x
+            k = (stands, rest, x)
+            if k in seen:
+                return seen[k]
+            a, b = sorted((stands, rest[0]))  # the lower number wins every tie
+            ends = [go(o, rest[1:], after[x]["won", o] | after[x]["lost", other]) for o, other in ((a, b), (b, a))]
+            balance = 0
+            for p, n in enumerate(weight[x]):
+                if p == 3:
+                    first = rank.index(a) < rank.index(b)
+                elif p < self.look:
+                    first = worth[ends[0][1]][p][ends[0][0]] >= worth[ends[1][1]][p][ends[1][0]]
+                else:
+                    first = worth[x][p][a] >= worth[x][p][b]
+                balance += n if first else -n
+            seen[k] = ends[balance < 0]
+            return seen[k]
+
+        out = self._memo[key] = {o: go(o[0], o[1:], on) for o in self.orders}
+        return out
+
+    def ends(self, h, s, on, n):
+        """What every row of agendas for n sessions (in the order of product(orders)) brings from here on, times 10 for each session."""
+        memo = {}
+
+        def go(s, on, n):
+            if not n:
+                return [so.dot(self.w["weights"], s)]
+            if (s, on, n) in memo:
+                return memo[s, on, n]
+            c, ways, out, pairs = s[self.w["event"]["on"]] if self.event else 0, [], [], {}
+            for hit, k in ((True, c), (False, 10 - c)):
+                if k:
+                    now = so.move(s, self.event) if hit else s
+                    ways.append((k, now, self.sitting(tuple([so.in_force(x, now) for x in h]), now, on)))
+            for o in self.orders:
+                got = tuple([w[o] for _, _, w in ways])
+                if got not in pairs:
+                    rows = []
+                    for (k, now, _), (x, on2) in zip(ways, got):
+                        end = so.move(now, self.brings(x, on2))
+                        rows.append([k * v for v in (go(end, on2, n - 1) if not (self.w["tip"] and end[3] >= 10) else [-20 * 10 ** (n - 1)] * len(self.orders) ** (n - 1))])
+                    pairs[got] = rows[0] if len(rows) == 1 else [a + b for a, b in zip(*rows)]
+                out += pairs[got]
+            memo[s, on, n] = out
+            return out
+
+        return go(s, on, n)
+
+    def table(self, H, n):
+        """The worth of every row of agendas, as whole numbers, and what to divide them by."""
+        rows = [[k * v for v in self.ends(h, tuple(self.w["start"]), 0, n)] for k, h in H]
+        return list(map(sum, zip(*rows))), sum(k for k, _ in H) * 10 ** n
+
+    def place(self, plan):
+        """Where a row of agendas stands in the table."""
+        at = 0
+        for o in plan:
+            at = at * len(self.orders) + self.orders.index(tuple(sorted(o[:2])) + tuple(o[2:]))
+        return at
+
+    def plan(self, at, n):
+        return [list(self.orders[at // len(self.orders) ** i % len(self.orders)]) for i in reversed(range(n))]
+
+    def best(self, H, n):
+        t, _ = self.table(H, n)
+        return self.plan(t.index(max(t)), n)
+
+    def step_by_step(self, H, n):
+        """The agendas of a chair that looks at one session at a time."""
+        at, k = 0, len(self.orders)
+        for i in range(1, n + 1):
+            t = self.table(H, i)[0][at * k:at * k + k]
+            at = at * k + t.index(max(t))
+        return self.plan(at, n)
+
+    def adopts(self, h, s, order):
+        return self.sitting(tuple(so.in_force(x, s) for x in h), s, 0)[tuple(sorted(order[:2])) + tuple(order[2:])][0]
+
+    def champion(self, h, s):
+        """The option that beats every other when any two are put to one vote by themselves, or None."""
+        v = [[so.dot(so.in_force(x, s), so.move(s, d)) for d in self.do] for x in h] + [[-self.w["list"].index(o) for o in range(self.m)]]
+        beats = lambda a, b: (sum(n if v[p][a] > v[p][b] or (v[p][a] == v[p][b] and a < b) else -n for p, n in enumerate(self.votes)), b) > (0, a)
+        return next((a for a in range(self.m) if all(beats(a, b) for b in range(self.m) if b != a)), None)
 
 
 def draw(rng, level, arch):
-    row = LEVELS[level]
-    n, m = row["n"], row["m"]
-    w = engine.frame(rng, arch, n, m)
-    seats = [rng.randint(1, 9) for _ in range(n)]
-    seats[0] += 1 - sum(seats) % 2  # an odd total: no pairwise vote is tied
-    if max(seats) * 2 > sum(seats):
-        return None  # no bloc decides alone
-    # What the words say of a ranking is its two ends. A bloc does not put first an option that usually hurts its role, or last one
-    # that usually helps it, except for the ends listed in w["turn"] as [bloc, end, reason]: one in six, and at least one. At level 1
-    # half the draws have none: three blocs whose rankings run in a circle seldom leave room for exactly one such end.
-    usual = w["usual"]
-    against = lambda b, end: [o for o in range(m) if usual[o][b] == (1 if end else -1)]
-    ends = [(b, end) for b in range(n) for end in (0, -1) if usual[0][b] is not None and len(against(b, end)) < m]
-    can = [e for e in ends if against(*e)]
-    turn = rng.sample(can, min(len(can), max(1, (len(ends) + 3) // 6))) if level > 1 or rng.random() < 0.5 else []
-    ranks = []
-    for b in range(n):
-        first, last = ([o for o in range(m) if ((b, end) in turn) == (o in against(b, end)) or (b, end) not in ends] for end in (0, -1))
-        r = [rng.choice(first)]
-        if not set(last) - set(r):
-            return None
-        r.append(rng.choice(sorted(set(last) - set(r))))
-        ranks.append(r[:1] + rng.sample(sorted(set(range(m)) - set(r)), m - 2) + r[1:])
-    w.update(seats=seats, ranks=ranks, order=rng.sample(range(m), m), foresight=row["foresight"], rule=row["rule"],
-             turn=engine.reasons(rng, sorted(turn)), free=row.get("free", 0))
-    s = solve(w)
-    if (s["top"] is None) != (arch["lot"] < row["cycle"]) or (not s["gainers"] and rng.random() < 0.97) or len(s["gainers"]) == n:
+    z = LEVELS[level]
+    w = so.people(rng, arch, level)
+    H = so.known(w)
+    if H is None:
         return None
-    if s["top"] is None and row["foresight"] and s["adopted"] == _s_adopted(w, _margins(w), False):
-        return None  # where foresight is asked for, it changes what is adopted
-    if w["free"] and s["top"] is None and len(s["possible"]) == 1 and rng.random() < 0.9:
-        return None  # where the chair's choice of order is asked about, it mostly has more than one result
-    if s["gainers"] == _wordy(ranks)[1] and rng.random() < 0.5:
-        return None  # who could gain by misreporting is a matter of the seats: half the draws where the first choices alone give it away are not used
-    return w
-
-
-def _wordy(ranks):
-    """What a reader of the words alone expects: the option most blocs put first wins, and every bloc that put another one first could gain."""
-    firsts = [r[0] for r in ranks]
-    top = max(sorted(set(firsts)), key=firsts.count)
-    return top, [b for b, f in enumerate(firsts) if f != top]
-
-
-def _margins(w):
-    """beats[x][y]: seats ranking x above y minus seats ranking y above x."""
-    m = len(w["levers"])
-    place = [{o: i for i, o in enumerate(r)} for r in w["ranks"]]
-    return [[sum(s if p[x] < p[y] else -s for s, p in zip(w["seats"], place)) if x != y else 0 for y in range(m)] for x in range(m)]
-
-
-def _s_adopted(w, beats, foresight):
-    order = w["order"]
-    if not foresight:
-        alive = order[0]
-        for x in order[1:]:
-            alive = x if beats[x][alive] > 0 else alive
-        return alive
-    stand = [order[-1]]  # what each later stage would end in; an option survives only if it beats all of these
-    for x in reversed(order[:-1]):
-        stand.append(x if all(beats[x][z] > 0 for z in set(stand)) else stand[-1])
-    return stand[-1]
-
-
-def _s_possible(w, beats):
-    """The options that some order of the agenda's last `free` places gets adopted, the blocs voting with foresight."""
-    cut = len(w["order"]) - w["free"]
-
-    @functools.lru_cache(maxsize=None)
-    def back(left, stand, last):
-        """From the end of the agenda backwards: `left` are the free options not yet placed, `stand` the survivors so far, `last` the latest of them."""
-        if not left:
-            for x in reversed(w["order"][:cut]):
-                if all(beats[x][z] > 0 for z in stand):
-                    stand, last = stand | {x}, x
-            return {last}
-        out = set()
-        for x in left:
-            through = all(beats[x][z] > 0 for z in stand)
-            out |= back(left - {x}, stand | {x} if through else stand, x if through else last)
-        return out
-
-    return sorted(back(frozenset(w["order"][cut:]), frozenset(), None))
-
-
-def _tally(w, ranks):
-    """Winner under the counting rule from reported rankings; ties go to the option listed first."""
-    m = len(w["levers"])
-    pts = [0] * m
-    for s, r in zip(w["seats"], ranks):
-        for i, o in enumerate(r):
-            pts[o] += s * (m - 1 - i) if w["rule"] == "points" else s * (i == 0)
-    return pts.index(max(pts)), pts
-
-
-def _s_gains(w, b, winner):
-    """Can bloc b, alone, bring about an option it ranks above the winner?"""
-    m, s, mine = len(w["levers"]), w["seats"][b], w["ranks"][b]
-    _, rest = _tally(w, w["ranks"][:b] + [[]] + w["ranks"][b + 1:])  # the other blocs' count
-    ahead = lambda x, px, o, po: px > po or (px == po and x < o)
-    for x in mine[:mine.index(winner)]:
-        if w["rule"] == "plurality":
-            if all(ahead(x, rest[x] + s, o, rest[o]) for o in range(m) if o != x):
-                return True
+    w["weights"] = [1, 1, 1, -1] if rng.random() < 0.5 else [2, 1, 1, -1]
+    w["look"] = z["look"]
+    short = so.readers(w)
+    for _ in range(40):
+        w.update(so.moves(rng, w, k=z["k"], laws=0), start=[rng.randint(3, 7) for _ in so.I])
+        w["votes"] = [rng.randint(2, 9) for _ in range(3)] + [rng.randint(1, 5)] * z["own"]
+        w["list"] = rng.sample(range(z["k"]), z["k"])
+        if sum(w["votes"]) % 2 == 0 or 2 * max(w["votes"]) > sum(w["votes"]):
             continue
-        mark, left = rest[x] + s * (m - 1), [o for o in range(m) if o != x]
-        for p in range(m - 2, -1, -1):  # hand out the next most points to anyone who stays behind x with them
-            fit = next((o for o in left if ahead(x, mark, o, rest[o] + s * p)), None)
-            if fit is None:
-                break
-            left.remove(fit)
-        if not left:
-            return True
-    return False
+        w["laws"] = _laws(rng, w, z["laws"])
+        if _fine(w, H, short):
+            w["next"] = _situations(rng, w, H)
+            if w["next"]:
+                return w
+    return None
 
 
-def solve(w):
-    beats, m = _margins(w), len(w["levers"])
-    wins = [sum(v > 0 for v in row) for row in beats]
-    winner, pts = _tally(w, w["ranks"])
-    return {"wins": wins, "top": wins.index(m - 1) if m - 1 in wins else None, "adopted": _s_adopted(w, beats, w["foresight"]),
-            "winner": winner, "count": pts[winner], "gainers": [b for b in range(len(w["actors"])) if _s_gains(w, b, winner)],
-            **({"possible": _s_possible(w, beats)} if w["free"] else {})}
-
-
-def _c_vote(w, x, y):
-    """Which of x and y has more seats behind it, each bloc backing the one it ranks higher."""
-    for_x = sum(s for s, r in zip(w["seats"], w["ranks"]) if r.index(x) <= r.index(y))
-    return x if for_x > sum(w["seats"]) - for_x else y
-
-
-def _c_can(w, rest, s, x):
-    """Is there a ranking that a bloc of s seats could report, on top of the others' count `rest`, under which x wins? Rankings are built
-    place by place from the top; a start is given up once some other option is sure to finish ahead of x however the rest is filled in."""
-    m = len(rest)
-    give = lambda p: s * (p if w["rule"] == "points" else p == m - 1)  # what the bloc adds to an option it leaves p options below
-
-    def go(left, p, mark, placed):
-        """left: options not yet placed. p: how many are still unplaced, less one. mark: x's count once placed. placed: counts of the others placed."""
-        most = rest[x] + give(p) if mark is None else mark  # the most x can end with
-        if any(c > most or (c == most and o < x) for o, c in placed + [(o, rest[o]) for o in left if o != x]):
-            return False
-        return not left or any(go(left - {o}, p - 1, rest[x] + give(p) if o == x else mark, placed + [(o, rest[o] + give(p))] * (o != x)) for o in left)
-
-    return go(frozenset(range(m)), m - 1, None, [])
-
-
-def check(w):
-    m, n = len(w["levers"]), len(w["actors"])
-    vote = functools.lru_cache(maxsize=None)(lambda x, y: _c_vote(w, x, y))
-    wins = [sum(vote(x, y) == x for y in range(m) if y != x) for x in range(m)]
-    top = [x for x in range(m) if all(vote(x, y) == x for y in range(m) if y != x)]
-
-    @functools.lru_cache(maxsize=None)
-    def end(alive, rest):
-        """What is finally adopted if `alive` has come through the votes so far and the options in `rest` are still to be put up, in turn.
-        With foresight a vote is in effect between what each side of it would end in."""
-        if not rest:
-            return alive
-        return vote(end(alive, rest[1:]), end(rest[0], rest[1:])) if w["foresight"] else end(vote(alive, rest[0]), rest[1:])
-
-    winner, pts = _tally(w, w["ranks"])
-    gainers = []
-    for b in range(n):
-        _, rest = _tally(w, w["ranks"][:b] + [[]] + w["ranks"][b + 1:])  # the other blocs' count, to which every ranking b could report is added in turn
-        if m > 7:  # too many rankings to count out one by one
-            gainers += [b] * any(_c_can(w, rest, w["seats"][b], x) for x in w["ranks"][b][:w["ranks"][b].index(winner)])
-            continue
-        ends = set()
-        for r in itertools.permutations(range(m)):
-            mine = list(rest)
-            for i, o in enumerate(r):
-                mine[o] += w["seats"][b] * (m - 1 - i if w["rule"] == "points" else i == 0)
-            ends.add(mine.index(max(mine)))
-        if any(w["ranks"][b].index(o) < w["ranks"][b].index(winner) for o in ends):
-            gainers.append(b)
-    out = {"wins": wins, "top": top[0] if top else None, "adopted": end(w["order"][0], tuple(w["order"][1:])), "winner": winner, "count": pts[winner], "gainers": gainers}
-    if w["free"]:
-        orders = [w["order"][:m - w["free"]] + list(tail) for tail in itertools.permutations(w["order"][m - w["free"]:])]
-        out["possible"] = sorted({end(o[0], tuple(o[1:])) for o in orders})
+def _laws(rng, w, n):
+    out, m, kinds = [], len(w["measures"]), rng.sample(["votes", "amend", "leave"], 3)
+    free = rng.sample(range(m), m)  # no option is amended twice
+    for i in range(n):
+        kind, b = kinds[i % 3], free[i]
+        a = rng.choice([o for o in range(m) if o != b])
+        then = {"votes": ["votes", rng.randrange(3), rng.choice([2, 4])], "amend": ["amend", b, [rng.randint(-3, 3) for _ in so.I]], "leave": ["leave", rng.randrange(3)]}[kind]
+        out.append({"when": [rng.choice(["won", "lost"]), a], "then": then})
     return out
 
 
+def _fine(w, H, short):
+    """Whether the order matters and short ways fail: those that make zero, the parties for what they seem and say, nobody looking ahead, the rules overlooked, and one session
+    at a time. Tried first on the likeliest sets of aims, which settles most cases at a fraction of the work."""
+    n, m = w["z"]["rounds"], len(w["measures"])
+    likely, least, house = sorted(H, key=lambda y: -y[0]), 3 if short else 2, House(w)
+    rising = sorted(range(m), key=lambda o: so.dot(w["weights"], so.move(w["start"], w["measures"][o]["do"])))
+    for size, slack in ((3, 0.3), (25, 0.15), (len(H), 0)):
+        if slack and size * 1.5 > len(H):
+            continue
+        G = likely[:size]
+        t, mass = house.table(G, n)
+        worth = lambda plan: Fraction(t[house.place(plan)], mass)
+        one, zero, zeros = Fraction(max(t), mass), Fraction(sum(t), mass * len(t)), []
+        for plan in (lambda: [rising] * n, lambda: house.best(short["single"], n)) if short else ():
+            if one - zero < least - 5 * slack:
+                return False
+            zeros.append(plan())
+            zero = max(zero, worth(zeros[-1]))
+        if one - zero < least - 5 * slack:
+            return False
+        if short:
+            tries = [lambda: house.best(short["trusting"], n), lambda: House(w, look=0).best(G, n)] + [lambda: House(w, laws=False).best(G, n)] * bool(w["laws"])
+            if any(so.share(worth(p()), zero, one) > 0.6 + slack for p in tries) or (n > 1 and so.share(worth(house.step_by_step(G, n)), zero, one) > 0.8 + slack):
+                return False
+    w["best"] = [house.plan(t.index(max(t)), n), *zeros]
+    return True
+
+
+def _odds(house, H, q):
+    s = tuple(q["s"])
+    return so.odds(H, (lambda h: house.adopts(h, s, q["order"])) if q["order"] else lambda h: house.champion(h, s))
+
+
+def _likeliest(c):
+    """The likeliest answer; among equals the lowest, "none" last."""
+    return min((k for k in c if c[k] == max(c.values())), key=lambda k: (k is None, k))
+
+
+def _even(w, q):
+    return Fraction(1, len(w["measures"]) + (not q["order"]))
+
+
+def _situations(rng, w, H):
+    """Agendas and figures that what is known goes some way to settle, and that short ways get wrong: first what an agenda adopts, then which option beats every other."""
+    house, m, short, out = House(w), len(w["measures"]), list(so.readers(w).values()), []
+    plain = House(w, look=0, laws=False)
+    for kind in ("adopts", "champion"):
+        got, tops = [], []
+        for _ in range(150):
+            q = {"s": [rng.randint(1, 9) for _ in so.I], "order": rng.sample(range(m), m) if kind == "adopts" else None}
+            c = _odds(house, H, q)
+            top, even = _likeliest(c), _even(w, q)
+            told = top is None or (q["order"] and top == q["order"][-1])  # "none", and the option put up last, must not be the usual answer
+            if c[top] < even + Fraction(1, 4) or (told and rng.random() < 0.6) or top in tops:
+                continue
+            wrong = [so.share(c.get(_likeliest(_odds(house, r, q)), 0), even, c[top]) <= 0.5 for r in short]
+            if kind == "adopts" and w["look"]:  # taking every vote as if it were the last, by the rules as they stand at the start
+                wrong.append(_likeliest(_odds(plain, H, q)) != top)
+            if wrong and sum(wrong) < len(wrong) - len(got):
+                continue
+            got.append(q)
+            tops.append(top)
+            if len(got) == LEVELS[w["x"]]["ask"]:
+                break
+        else:
+            return None
+        out += got
+    return out
+
+
+def solve(w):
+    H, house, n = so.known(w), House(w), w["z"]["rounds"]
+    t, mass = house.table(H, n)
+    odds = [_odds(house, H, q) for q in w["next"]]
+    zero = max([Fraction(sum(t), mass * len(t))] + [Fraction(t[house.place(p)], mass) for p in w["best"][1:]])
+    return {"plan": [str(Fraction(max(t), mass)), str(zero)], "next": [[_say(_likeliest(c)), str(max(c.values()))] for c in odds]}
+
+
+def _say(o):
+    return "none" if o is None else f"O{o + 1}"
+
+
+# ---- the checker ----
+
+def _session(w, aims, s, laws, order):
+    """One session from the wording, vote by vote -> (option adopted, rules in force, figures left)."""
+    now = lambda o, laws: next((w["laws"][i]["then"][2] for i in laws if w["laws"][i]["then"][:2] == ["amend", o]), w["measures"][o]["do"])
+    left = lambda o, laws: [min(10, max(0, x + y)) for x, y in zip(s, now(o, laws))]
+    likes = lambda p, o, laws: sum(a * x for a, x in zip(aims[p], left(o, laws)))
+
+    def vote(stands, rest, laws):
+        if not rest:
+            return stands, laws
+        x, then = rest[0], {}
+        for win, lose in ((stands, x), (x, stands)):
+            more = {i for i, law in enumerate(w["laws"]) if law["when"] in (["won", win], ["lost", lose])}
+            then[win] = vote(win, rest[1:], laws | more)
+        count = {stands: 0, x: 0}
+        for p in range(len(w["votes"])):
+            n = w["votes"][p] + sum(w["laws"][i]["then"][2] for i in laws if w["laws"][i]["then"][:2] == ["votes", p])
+            if any(w["laws"][i]["then"] == ["leave", p] for i in laws):
+                n = 0
+            if p == 3:
+                pick = next(o for o in w["list"] if o in count)
+            else:
+                mark = {o: likes(p, *then[o]) if p < w["look"] else likes(p, o, laws) for o in count}
+                pick = min(o for o in count if mark[o] == max(mark.values()))
+            count[pick] += n
+        return then[min(o for o in count if count[o] == max(count.values()))]
+
+    o, laws = vote(order[0], order[1:], laws)
+    return o, laws, tuple(left(o, laws))
+
+
+def check(w):
+    H, m, n = so.brute(w), range(len(w["measures"])), w["z"]["rounds"]
+    mass = sum(x for x, _ in H)
+    orders = [o for o in permutations(m) if o[0] < o[1]]
+    same = lambda o: tuple(sorted(o[:2])) + tuple(o[2:])
+    session = functools.lru_cache(maxsize=None)(lambda aims, s, laws, order: _session(w, aims, s, laws, order))
+    force = lambda h, s: tuple(tuple(g if s[f] >= t else a) for a, g, (f, t) in h)
+
+    def lives(h, rounds):
+        """{(agenda, agenda ...): average result} for one set of aims, every history of events by itself."""
+        @functools.lru_cache(maxsize=None)
+        def after(s, laws, left):
+            if w["tip"] and s[3] == 10 and left < rounds:
+                return {p: -20 for p in product(orders, repeat=left)}
+            if not left:
+                return {(): sum(a * b for a, b in zip(w["weights"], s))}
+            out = {}
+            chance = Fraction(s[w["event"]["on"]], 10) if w["event"] else 0
+            for c, found in ((chance, w["event"] and tuple(min(10, max(0, x + y)) for x, y in zip(s, w["event"]["do"]))), (1 - chance, s)):
+                if c:
+                    for o in orders:
+                        _, on, end = session(force(h, found), found, laws, o)
+                        for p, v in after(end, on, left - 1).items():
+                            out[(o,) + p] = out.get((o,) + p, 0) + c * v
+            return out
+        return after(tuple(w["start"]), frozenset(), rounds)
+
+    total = {}
+    for x, h in H:
+        for p, v in lives(h, n).items():
+            total[p] = total.get(p, 0) + x * v
+    one = max(total.values())
+    if total[tuple(map(same, w["best"][0]))] != one:
+        return None
+    zero = max([Fraction(sum(total.values())) / len(total)] + [total[tuple(map(same, p))] for p in w["best"][1:]])
+    out = {"plan": [str(Fraction(one) / mass), str(Fraction(zero) / mass)], "next": []}
+    for q in w["next"]:
+        c, s = {}, tuple(q["s"])
+        for x, h in H:
+            if q["order"]:
+                o = session(force(h, s), s, frozenset(), tuple(q["order"]))[0]
+            else:  # a session of two options is one straight vote
+                free = dict(w, laws=[], look=0)
+                o = next((a for a in m if all(_session(free, force(h, s), s, frozenset(), (a, b))[0] == a for b in m if b != a)), 99)
+            c[o] = c.get(o, 0) + x
+        o = min(c, key=lambda o: (-c[o], o))
+        out["next"].append([_say(None if o == 99 else o), str(Fraction(c[o], mass))])
+    return out
+
+
+# ---- the words ----
+
+def _law(w, law):
+    P, (kind, o), (what, *arg) = so.names(w), law["when"], law["then"]
+    return f"Once O{o + 1} has {kind} a vote, " + {"votes": lambda: f"{P[arg[0]]} has {arg[1]} votes more", "leave": lambda: f"{P[arg[0]]} walks out for good and its votes no longer count", "amend": lambda: f"O{arg[0] + 1} is amended and brings instead: {so.change(arg[1])}"}[what]() + "."
+
+
 def render(w):
-    L, names = engine.LETTERS, [a["name"] for a in w["actors"]]
-    lines = engine.intro(w, positions=False, notes=[f"Its first choice is {L[r[0]]}, its last {L[r[-1]]}." for r in w["ranks"]])
-    lines += ["", "The parties sit in an assembly as blocs; each bloc votes as one, with all its seats. Seats: " + ", ".join(f"{x} {s}" for x, s in zip(names, w["seats"])) + ".",
-              "", "The options before the assembly, of which exactly one will be adopted:"]
-    for o in range(len(w["levers"])):
-        first, last = (", ".join(x for x, r in zip(names, w["ranks"]) if r[i] == o) for i in (0, -1))
-        why = [f" {names[b]} puts it {'last' if end else 'first'} because here {engine.AGAINST[-1 if end else 1][i].format(names[b])}." for b, end, i in w["turn"] if w["ranks"][b][end] == o]
-        lines.append(f"{L[o]}. {engine.label(w, o)}." + (f" First choice of {first}." if first else "") + (f" Last choice of {last}." if last else "") + "".join(why))
-    lines += ["", "How each bloc ranks the options, best first:"] + [f"- {x}: " + ", ".join(L[o] for o in r) for x, r in zip(names, w["ranks"])]
-    order = [L[o] for o in w["order"]]
-    lines += ["", "A pairwise vote is a vote between two options: the one with more seats behind it wins.",
-              "", f"The agenda. {order[0]} is first put against {order[1]}; " + "; ".join(f"the winner is then put against {o}" for o in order[2:])
-              + ("; " if order[2:] else "") + "the winner of the last vote is adopted."]
-    lines.append("In every vote each bloc backs whichever of the two leads, through the votes still to come, to the final result it ranks higher, knowing that "
-                 "all blocs will vote this way in every later vote." if w["foresight"] else "In every vote each bloc backs whichever of the two it ranks higher.")
-    return "\n".join(lines)
+    P, n, m, look = so.names(w), w["z"]["rounds"], len(w["measures"]), w["look"]
+    who = " and ".join([", ".join(P[:look - 1]), P[look - 1]] if look > 1 else P[:look])
+    out = so.tell(w, w["start"]) + ["", f"The decision. {'An assembly meets for one session' if n == 1 else f'An assembly meets for {n} sessions, one after the other'}, and {w['polity']} has the chair. "
+        + ("The session" if n == 1 else "Each session") + " goes as follows, every step starting from the figures the step before has left."]
+    steps = [f"It may happen that {w['event']['name']}. The chance is 10 percent times the figure for {so.FIGURES[w['event']['on']]} at that moment. If it happens: {so.change(w['event']['do'])}."] if w["event"] else []
+    steps += ["The options below are put to the vote two at a time, in the order of the agenda that the chair has set for the session: the first is put against the second, the winner against the third, and so on. An agenda names every option once.",
+              "The winner of the last vote is adopted, and its change is put on the figures. " + ("" if n == 1 else "All options are on the table again in the next session; one that has been adopted can be adopted again.")]
+    out += [f"{i + 1}. {x.strip()}" for i, x in enumerate(steps)]
+    out += ["If unrest stands at 10 at the end of a session, public order breaks down: nothing more is done, and the result is −20 whatever the other figures are."] * w["tip"]
+    out += ["", "The parties do none of their deeds here, they only vote. Votes: " + ", ".join(f"{P[p]} {w['votes'][p]}" for p in range(3)) + (f", and the delegates of {w['polity']} {w['votes'][3]}" if len(w["votes"]) > 3 else "")
+            + ". Each casts all its votes for one of the two options. The option with more votes wins; with equally many, the one with the lower number.",
+            "- A party judges an option by the value its aim would have if the option were adopted, that is, if the option's change were put on the figures as they stand when the votes of the session begin"
+            + ("" if w["z"]["hide"] < 2 else ". The same figures settle which of its two aims is in force, for the whole session") + "." + ("" if look == 3 else f" {'It' if look == 0 else 'A party that does not look ahead'} votes for the one of the two options that it judges higher; of two equals, for the one with the lower number.")]
+    if look:
+        out.append(f"- {who} look{'s' if look == 1 else ''} ahead. {'It knows' if look == 1 else 'They know'} what the others want, how everyone votes, and the rest of the agenda. In every vote {'it' if look == 1 else 'each of them'} works out which option the session adopts in the end if the one option wins this vote, and which if the other wins, "
+                   "and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two with the lower number. Nobody looks beyond the session." + (" The other parties do not look ahead." if look < 2 else " The other party does not look ahead." if look == 2 else ""))
+    if len(w["votes"]) > 3:
+        out.append(f"- The delegates of {w['polity']} do not look ahead. They vote for the one of the two options that comes first in this list: {', '.join(_say(o) for o in w['list'])}.")
+    if w["laws"]:
+        out += ["", "Rules that come into force through the votes. Each is out of force at the start. It comes into force as soon as the vote that fulfils its condition is over, and so counts for the votes after that one and for what the adopted option brings, " + ("" if n == 1 else "and it stays in force in all later sessions. ")
+                + "Whoever judges an option without looking ahead takes it as it stands at that moment; whoever looks ahead reckons with the rules that will have come into force by the end of the session."] + [f"- {_law(w, x)}" for x in w["laws"]]
+    return "\n".join(out + ["", "Options:"] + [f"- O{o + 1} ({w['names'][o]}): {so.change(q['do'])}." for o, q in enumerate(w["measures"])]
+                     + ["", f"The result is counted once, after the last session: {so.total(w['weights'])}, in {w['unit']}."])
 
 
 def questions(w, ans):
-    L, names = engine.LETTERS, [a["name"] for a in w["actors"]]
-    letters = list(L[:len(w["levers"])])
-    q1 = ("Question. (a) For each option, how many of the other options does it beat in a pairwise vote in which each bloc backs the one it ranks higher? "
-          "(b) Which option beats every other option in such votes, if any? (c) Which option is adopted under the agenda?"
-          + (" (d) The chair could put the options on the agenda in any other order. " if w["free"] == len(letters) else
-             f" (d) The chair could put the last {w['free']} options on the agenda ({', '.join(L[o] for o in w['order'][-w['free']:])}) in any other "
-             "order, the ones before them staying where they are. " if w["free"] else "")
-          + ("With the blocs voting in the same way whatever the order, which options would be adopted under at least one order open to the chair? "
-             "Give every such option, the one adopted under the agenda as it stands among them." if w["free"] else "") + "\n"
-          'End with a last line in exactly this form: FINAL: {"wins": {' + ", ".join(f'"{x}": <number>' for x in letters)
-          + '}, "beats_all": "<option letter, or none>", "adopted": "<option letter>"' + (', "possible": ["<option letter>", ...]' if w["free"] else "") + "}")
-    q2 = (f"Question. Set the agenda aside. The assembly decides by this rule instead: {_RULE[w['rule']]}; a tie goes to the option listed first. "
-          f"(a) Which option wins if every bloc reports its true ranking, and with how many {'points' if w['rule'] == 'points' else 'seats'}? (b) Which blocs "
-          "could, each acting alone while all the others report their true rankings, bring about an option they truly rank higher than that winner by "
-          "reporting some other ranking? Give every such bloc; there may be none.\n"
-          f'End with a last line in exactly this form: FINAL: {{"winner": ["<option letter>", <its {"points" if w["rule"] == "points" else "seats"}>], "gainers": ["<bloc>", ...]}}')
-    a1 = {"wins": dict(zip(letters, ans["wins"])), "beats_all": "none" if ans["top"] is None else L[ans["top"]], "adopted": L[ans["adopted"]]}
-    if w["free"]:
-        a1["possible"] = [L[o] for o in ans["possible"]]
-    a2 = {"winner": [L[ans["winner"]], ans["count"]], "gainers": [names[b] for b in ans["gainers"]]}
-    return [{"q": q1, "answer": a1, "final": json.dumps(a1), "names": letters + ["none"]},
-            {"q": q2, "answer": dict(a2, letters=letters, ranks=w["ranks"]), "final": json.dumps(a2), "names": names}]
+    n, m = w["z"]["rounds"], len(w["measures"])
+    q = ["Question. (1) " + ("Which agenda" if n == 1 else f"{w['polity']} settles the agendas of all {n} sessions beforehand and does not change them afterwards. Which row of agendas, one for each session,") + " has the highest " + ("average result, the event being as likely as stated?" if w["event"] else "result?") + so.averaged(w)
+         + " Credit grows with what the choice brings, so a good one that is not the best earns part.",
+         "(2) Take each of these cases by itself. The figures are those that stand when the votes begin, " + ("no event follows, " if w["event"] else "") + ("and no rule is in force when the votes begin." if w["laws"] else "and everyone votes as described above.") + (" Give the likeliest answer to each." if w["z"]["hide"] else "")]
+    straight = "suppose any two options could be put to a single vote by themselves" + (", with no rule in force and nothing to follow" if w["laws"] else ", with nothing to follow") + ". Which option would win against every other one (\"none\" if there is no such option)?"
+    for i, x in enumerate(w["next"]):
+        q.append(f"{'abcdefgh'[i]}) {so.figures(x['s'])}: " + (f"which option does one session adopt with the agenda {', '.join(_say(o) for o in x['order'])}?" if x["order"] else straight))
+    form = "[" + ", ".join(['"O<number>"'] * m) + "]"
+    q.append('The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [' + ", ".join([form] * n) + '], "next": [' + ", ".join(f'"<{"abcdefgh"[i]}>"' for i in range(len(w["next"]))) + "]}, with every option named once in " + ("the agenda" if n == 1 else "each agenda, the first session first") + '; each answer in "next" is "O<number>" or "none".')
+    final = {"plan": [[_say(o) for o in a] for a in w["best"][0]], "next": [a for a, _ in ans["next"]]}
+    return [{"q": "\n".join(q), "answer": ans, "final": json.dumps(final), "w": w}]
+
+
+def parts(question, final):
+    """{part: 0 to 1}."""
+    w = question["w"]
+    H, house, m, n, out = so.known(w), House(w), len(w["measures"]), w["z"]["rounds"], {"plan": 0.0, "next": 0.0}
+    said = so.named(final, "plan")
+    if isinstance(said, list) and len(said) == 1 == n or isinstance(said, list) and len(said) == n:
+        plan = [[so.number(o, "O", m) for o in a] if isinstance(a, list) else [] for a in said]
+        if all(None not in a and sorted(a) == list(range(m)) for a in plan):
+            t, mass = house.table(H, n)
+            one, zero = map(Fraction, question["answer"]["plan"])
+            out["plan"] = so.share(Fraction(t[house.place(plan)], mass), zero, one)
+    said = so.named(final, "next")
+    if isinstance(said, list) and len(said) == len(w["next"]):
+        for q, x in zip(w["next"], said):
+            o = None if isinstance(x, str) and x.strip().lower() == "none" else so.number(x, "O", m)
+            if o is not None or (isinstance(x, str) and x.strip().lower() == "none"):
+                c = _odds(house, H, q)
+                out["next"] += so.share(c.get(o, Fraction(0)), _even(w, q), max(c.values())) / len(said)
+    return out
 
 
 def score(question, final):
-    """First question: fraction of its three parts right, four where the chair's choice of order is asked about (all the
-    pairwise counts make one part; the others are letters and count only when the pairwise counts are right). Second: half for the winner with
-    its count, half for exactly the right set of blocs."""
-    o, a = obj(final), question["answer"]
-    if "wins" in a:
-        counts = same(get(o, "wins"), a["wins"])
-        return fraction([counts] + [counts and same(get(o, k), a[k]) for k in ("beats_all", "adopted")]
-                        + ([counts and same_set(get(o, "possible"), a["possible"])] if "possible" in a else []))
-    return fraction([named(get(o, "winner"), *a["winner"]), same_set(get(o, "gainers"), a["gainers"])])
+    """Half for the agendas, half for the cases."""
+    r = sum(parts(question, final).values()) / 2
+    return 1.0 if r > 1 - 1e-9 else r
 
 
 def baseline(q, kind, rng):
-    a = q["answer"]
-    if "wins" in a or kind == "greedy":
-        return None
-    if kind == "words":  # no count can be read off the words
-        top, gainers = _wordy(a["ranks"])
-        return {"winner": [a["letters"][top], 0], "gainers": [q["names"][b] for b in gainers]}
+    w = q["w"]
+    m, n = len(w["measures"]), w["z"]["rounds"]
+    if kind == "do_nothing":
+        return {"plan": [[_say(o) for o in range(m)]] * n, "next": ["O1" if x["order"] else "none" for x in w["next"]]}
     if kind == "random":
-        return {"winner": [rng.choice(a["letters"]), rng.randint(0, 2 * a["winner"][1] + 2)], "gainers": rng.sample(q["names"], rng.randint(0, len(q["names"])))}
-    return {"winner": ["A", 0], "gainers": []}
+        return {"plan": [[_say(o) for o in rng.sample(range(m), m)] for _ in range(n)], "next": [_say(rng.choice(list(range(m)) + [None] * (not x["order"]))) for x in w["next"]]}
+    if kind == "greedy" and w["z"]["hide"] > 1:  # takes every party for what it mostly seems to want, and reckons with that
+        r, house = so.readers(w)["single"], House(w)
+        return {"plan": [[_say(o) for o in a] for a in house.best(r, n)], "next": [_say(_likeliest(_odds(house, r, x))) for x in w["next"]]}
+    return None
 
 
 def make(seed, level, archetype=None):
