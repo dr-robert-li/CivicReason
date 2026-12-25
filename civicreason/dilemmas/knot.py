@@ -1,270 +1,326 @@
-"""knot: a reform every direct route to which is vetoed; find a way through.
+"""knot: in which order do the steps of a reform get past the parties that can veto them, and as far as the target?
 
-The way through is a trade across levers, side-payments out of the parties' purses, and at depth the order in
-which levers are moved, since every veto holder looks at where it stands after each step. Any route that works
-is a full answer: the scorer replays it. In every scenario some payment is needed. Solver: running positions
-down the tree of orders and a closed form for the payments needed against what can be paid. Checker: builds the
-payments one by one and replays every candidate route through the same function that scores a model's answer.
+The polity puts steps before the parties one after the other, each a measure. Every measure needs the consent of some parties, and one that would see its aim set back
+right away blocks it: the measure is not taken and the step is used up. After a step that passes, the parties react (`society`), so what the next veto holders find,
+and which of their two aims is in force, hangs on what went before. Part 1 asks for the order with the highest average result, a bonus included if a target figure is
+reached. Part 2 asks who blocks a stated step in stated figures.
+
+Part 1: 0 is the order picked by somebody who reckons with no vetoes and no reactions and only adds up the changes listed, 1 the best order there is. Part 2: a set of
+blocking parties is worth its chance, 0 being an even guess among all the sets there can be, 1 the likeliest. Solver: down the tree of orders, all sets of aims side by
+side (`society.World`). Checker: every order written out and lived through by itself from `society.brute` and `society.again`, with the vote in code of its own.
 """
+import functools
 import itertools
 import json
-import math
 import sys
+from fractions import Fraction
 
-from civicreason.common import get, num, obj, same_num
 from civicreason.dilemmas import engine
+from civicreason.dilemmas import society as so
 
 NAME = "knot"
-# One row per level. size: n parties, `blocks` of them holding a veto. depth: k levers with `settings` settings
-# above 0, joint effects, whether steps are taken one at a time (seq), and `steps`: the most levers a route may move.
-# Where `steps` is set, the reform never gets through on payments alone. `purse` is the largest purse (4 unless stated).
-# `deep`: the fewest levers any route that works may move.
-LEVELS = {
-    1: dict(n=3, k=3, settings=2, touch=2, links=0, blocks=2, seq=False),
-    2: dict(n=4, k=3, settings=2, touch=2, links=1, blocks=2, seq=False),
-    3: dict(n=6, k=4, settings=2, touch=3, links=1, blocks=3, seq=True),
-    4: dict(n=10, k=4, settings=2, touch=4, links=3, blocks=5, seq=True),
-    5: dict(n=12, k=5, settings=2, touch=4, links=5, blocks=6, seq=True),
-    6: dict(n=14, k=8, settings=2, touch=5, links=8, blocks=11, seq=True, steps=4, purse=2),
-    7: dict(n=16, k=8, settings=3, touch=6, links=12, blocks=13, seq=True, steps=4, purse=2),
-}
-# from level 8: with longer routes at each level
-LEVELS.update({8: dict(LEVELS[7], deep=3), 9: dict(LEVELS[7], deep=4, purse=1), 10: dict(LEVELS[7], deep=4, purse=1, blocks=15)})
+BONUS = 10
+NOBODY = ((), (), ())  # the deeds open after a blocked step
+# steps: the most steps an order may have. k: measures on offer. vetoes: how many parties may hold a veto on one measure. ask: stated steps in part 2
+_ROWS = {1: (2, 4, (1,), 3), 2: (2, 5, (1,), 3), 3: (2, 6, (1, 2), 3), 4: (3, 5, (1, 2), 3), 5: (3, 5, (1, 2), 4), 6: (3, 6, (1, 2), 4),
+         7: (3, 6, (2,), 4), 8: (3, 7, (2,), 4), 9: (4, 5, (2,), 4), 10: (4, 5, (2, 3), 4), 11: (4, 5, (2, 3), 4)}
+LEVELS = {x: dict(so.DIAL[x], steps=n, k=k, vetoes=v, ask=a) for x, (n, k, v, a) in _ROWS.items()}
+
+
+def _against(mind, s, after):
+    """Whether a party that finds the figures s would be set back by a step that leaves the figures `after`."""
+    a = so.in_force(mind, s)
+    return so.dot(a, after) < so.dot(a, s)
+
+
+def _step(w, W, h, st, m):
+    """One step put forward: taken, with the reactions, or blocked, and then nothing is taken and nobody reacts."""
+    if st[2]:
+        return st
+    s, after = W.act(st, None), W.act(st, m)
+    if any(_against(h[p], s, after) for p in w["measures"][m]["veto"]):
+        return W.step(h, st, None, False, NOBODY)[0]
+    return W.step(h, st, m)[0]
+
+
+def _met(w, s):
+    f, sign, least = w["target"]
+    return s[f] >= least if sign > 0 else s[f] <= least
+
+
+def _starts(w, H):
+    """[(weight, minds, state)] before the first step, the event having happened or not."""
+    if not w["event"]:
+        return [(k, h, so.start(w["start"])) for k, h in H]
+    c = w["start"][w["event"]["on"]]
+    return [(k * n, h, so.start(s)) for n, s in ((c, so.move(w["start"], w["event"]["do"])), (10 - c, w["start"])) if n for k, h in H]
+
+
+def _worth(w, H, order=None, W=None):
+    """(value as a whole fraction, order, chance that the target is reached): of the best order, or of the order given."""
+    W = W or so.World(w)
+    first = _starts(w, H)
+
+    def go(rows, past):
+        top = None
+        if past and (order is None or len(past) == len(order)):
+            good = sum(k for k, _, st in rows if not st[2] and _met(w, st[0]))
+            top = (sum(k * W.result(st) for k, _, st in rows) + BONUS * good, past, good)
+        if len(past) < w["steps"]:
+            for m in range(len(W.do)) if order is None else order[len(past):len(past) + 1]:
+                if m not in past:
+                    x = go([(k, h, _step(w, W, h, st, m)) for k, h, st in rows], past + (m,))
+                    top = x if top is None or x[0] > top[0] else top
+        return top
+
+    v, best, good = go(first, ())
+    mass = sum(k for k, _, _ in first)
+    return Fraction(v, mass), best, Fraction(good, mass)
+
+
+def _calm(w, veto):
+    """The same case as it looks to somebody who reckons with no reactions, and with or without the vetoes."""
+    return dict(w, measures=[dict(q, opens=q["opens"] if veto is None else NOBODY, veto=q["veto"] if veto else []) for q in w["measures"]])
+
+
+def _near(w, H, W):
+    """The value of the order made one step at a time, each the best if it were the last, until none helps."""
+    past, top = (), None
+    while len(past) < w["steps"]:
+        v, m = max((_worth(w, H, past + (m,), W)[0], -m) for m in range(len(W.do)) if m not in past)
+        if top is not None and v <= top:
+            break
+        past, top = past + (-m,), v
+    return top
 
 
 def draw(rng, level, arch):
     row = LEVELS[level]
-    w = engine.pw(rng, engine.frame(rng, arch, row["n"], row["k"]), row["settings"], row["touch"], row["links"])
-    engine.limits(rng, w, blocks=row["blocks"])
-    w.update(seq=row["seq"], goal=rng.randint(1, row["settings"]), purse=[rng.randint(0, row.get("purse", 4)) for _ in range(row["n"])], steps=row.get("steps", row["k"]))
-    direct = [[s] + [0] * (row["k"] - 1) for s in range(w["goal"], row["settings"] + 1)]
-    if any(engine.passes(w, p) for p in direct):
-        return None  # not a knot: the reform alone gets through
-    if _works(w, _wordy(w)) and rng.random() < 0.95:
-        return None  # the trade the words alone point to may be one that works with the right payments, but hardly ever
-    s = solve(w)
-    eligible = (row["settings"] + 1 - w["goal"]) * sum(math.comb(row["k"] - 1, j) * row["settings"] ** j for j in range(w["steps"]))  # end states a route may reach
-    if s is None or s["min"] == 0 or s["ends"] > max(1, eligible // 4) or (row["seq"] and s["any_order"] == s["ends"]):
-        return None  # some payment must be needed, few end states may be reachable, and where steps are taken in turn the order must matter
-    if "steps" in row and any(st.count(0) == row["k"] - 1 for st in s["states"]):
-        return None  # at the top levels the reform alone does not get through whatever is paid: a trade across levers is needed
-    if min(row["k"] - st.count(0) for st in s["states"]) < row.get("deep", 0):
-        return None  # from level 8 no route that works is short: every one of them moves `deep` levers or more
-    return w
+    w = so.people(rng, arch, level)
+    H = so.known(w)
+    if H is None:
+        return None
+    w["blocks"] = _asked(rng, w, H, row["ask"], row["vetoes"][-1])
+    if w["blocks"] is None:
+        return None
+    w["steps"], w["weights"] = row["steps"], [1, 1, 1, -1] if rng.random() < 0.5 else [2, 1, 1, -1]
+    for _ in range(12):
+        w.update(so.moves(rng, w, row["k"]), start=[rng.randint(3, 7) for _ in so.I])
+        for q in w["measures"]:
+            q["veto"] = sorted(rng.sample(range(3), rng.choice(row["vetoes"])))
+        for law in w["laws"]:
+            if law["then"][0] == "wear":  # no measure is taken twice here: one step changes what another brings
+                law["then"][1] = rng.choice([m for m in range(row["k"]) if m != law["when"][1]])
+        f = rng.randrange(4)
+        w["target"] = [f, -1, 2] if f == 3 else [f, 1, 8]
+        if _fine(w, H, level):
+            return w
+    return None
 
 
-def _wordy(w):
-    """The end state a reader of the words alone goes for: the reform at its top setting with every other lever
-    that is said to help more veto holders than it hurts."""
-    return [len(w["effects"][0])] + engine.wordy(w, _vetoes(w))[1:]
-
-
-def _works(w, pkg):
-    """Do these settings get through in some order, with the side-payments that keep every veto holder whole?"""
-    changed = [l for l in range(len(pkg)) if pkg[l]]
-    if len(changed) > w["steps"]:
+def _fine(w, H, level):
+    """Whether there is a way through that matters and that short cuts miss: no vetoes, no reactions, parties taken for what they seem, one step looked ahead. First on the likeliest sets of aims alone."""
+    if _met(w, w["start"]):
         return False
-    for order in itertools.permutations(changed) if w["seq"] else [changed]:
-        steps = [[l, pkg[l]] for l in order]
-        pay = _settle(w, steps)
-        if pay is not None and replay(w, _answer(steps, pay))[0]:
-            return True
-    return False
+    few, blind, short = sorted(H, key=lambda y: -y[0])[:12], _worth(_calm(w, False), [(1, H[0][1])])[1], []
+    for G, slack in ((few, 0.15), (H, 0)) if len(H) > 20 else ((H, 0),):
+        W = so.World(w)
+        zero, (one, order, good) = _worth(w, G, blind, W)[0], _worth(w, G, None, W)
+        if one - zero < 3 - 5 * slack or good < Fraction(1, 2) - Fraction(slack) or len(order) < 2:
+            return False
+        for i, (v, who) in enumerate([(w, r) for r in so.readers(w).values()] + ([(_calm(w, None), few), (_calm(w, True), few)] if level >= 5 else [])):
+            if i == len(short):  # what this short way picks, worked out only if the case has got so far
+                short.append(_worth(v, who)[1])
+            if so.share(_worth(w, G, short[i], W)[0], zero, one) > 0.6 + slack:
+                return False
+        if level >= 5 and so.share(_near(w, G, W), zero, one) > 0.6 + slack:
+            return False
+    w["best"] = [list(order), list(blind)]
+    return True
 
 
-def _vetoes(w):
-    return [lim["actor"] for lim in w["limits"]]
+# ---- part 2: who blocks a stated step? ----
 
+def _blockers(q, h):
+    after = so.move(q["s"], q["do"])
+    return tuple(p for p in q["veto"] if _against(h[p], q["s"], after))
+
+
+def _asked(rng, w, H, n, most):
+    """n stated steps whose blockers can be told fairly well from what is known, no answer coming twice, and that short ways of reading the parties mostly get wrong."""
+    short, got, seen = [r[0][1] for r in so.readers(w).values()], [], set()
+    for _ in range(150):
+        q = {"s": [rng.randint(1, 9) for _ in so.I], "do": [rng.randint(-3, 3) for _ in so.I], "veto": sorted(rng.sample(range(3), max(2, most)))}
+        c = so.odds(H, lambda h: _blockers(q, h))
+        top = max(c.values())
+        best = [b for b in c if c[b] == top]
+        miss = sum(c.get(_blockers(q, h), 0) < top for h in short)
+        if top >= Fraction(1, 2) and len(best) == 1 and best[0] not in seen and (miss == len(short) or (len(got) == n - 1 and miss)):
+            got.append(q)
+            seen.add(best[0])
+            if len(got) == n:
+                return rng.sample(got, n)
+    return None
+
+
+def _likeliest(H, qs):
+    out = []
+    for q in qs:
+        c = so.odds(H, lambda h: _blockers(q, h))
+        out.append(_say(min(c, key=lambda b: (-c[b], b))))
+    return out
+
+
+def _say(ps):
+    return "".join("ABC"[p] for p in ps) or "nobody"
+
+
+def _hear(x):
+    """"AC" -> (0, 2); "nobody" -> (); None for anything else."""
+    x = "".join(x) if isinstance(x, list) and all(isinstance(y, str) for y in x) else x
+    if not isinstance(x, str):
+        return None
+    x = x.strip().upper()
+    if x in ("NOBODY", "NONE", ""):
+        return ()
+    x = x.replace("AND", "").replace(",", "").replace("+", "").replace(" ", "")
+    return tuple(sorted("ABC".index(y) for y in x)) if x and set(x) <= set("ABC") and len(set(x)) == len(x) else None
+
+
+# ---- solver and checker ----
 
 def solve(w):
-    k, base, purse, vetoes, seq = len(w["levers"]), w["base"], w["purse"], _vetoes(w), w["seq"]
-    free = sum(p for a, p in enumerate(purse) if a not in vetoes)
-    held = [base[b] for b in vetoes]  # only the veto holders' positions are followed
-    moves = [[[row[b] for b in vetoes] for row in rows] for rows in w["effects"]]
-    best, states, any_order = None, [], 0
-
-    def owed(low):
-        """What the veto holders must be paid if these are the lowest points they pass through; None if the purses cannot cover it."""
-        short = [h - x for h, x in zip(held, low)]  # what each must receive (negative: what it can spare)
-        need = sum(v for v in short if v > 0)
-        return need if need <= free + sum(min(purse[b], -v) for b, v in zip(vetoes, short) if v <= 0) else None
-
-    for pkg in itertools.product(*[range(len(e) + 1) for e in w["effects"]]):
-        if pkg[0] < w["goal"] or pkg.count(0) < k - w["steps"]:
-            continue
-        changed = [l for l in range(k) if pkg[l]]
-        live = [(x["when"][0][0], x["when"][1][0], vetoes.index(x["actor"]), x["delta"]) for x in w["links"] if x["actor"] in vetoes and all(pkg[l] >= s for l, s in x["when"])]
-        end = [h + sum(moves[l][pkg[l] - 1][i] for l in changed) + sum(d for _, _, actor, d in live if actor == i) for i, h in enumerate(held)]
-        if owed(end) is None:
-            continue  # every order passes through the end state: if that cannot be paid for, no order works
-        tally = [0, 0]  # orders that work, orders tried
-
-        def go(order, pos, low):
-            """Down the tree of orders, with the positions so far and the lowest point each veto holder has passed through."""
-            nonlocal best
-            if len(order) == len(changed):
-                need = owed(low if seq else pos)
-                tally[1] += 1
-                if need is not None:
-                    tally[0] += 1
-                    if best is None or need < best[0]:
-                        best = (need, [[l, pkg[l]] for l in order])
-                return
-            for l in changed:
-                if l not in order:
-                    new = [p + d for p, d in zip(pos, moves[l][pkg[l] - 1])]
-                    for a, b, actor, delta in live:
-                        if (a == l and b in order) or (b == l and a in order):
-                            new[actor] += delta
-                    go(order + [l], new, list(map(min, low, new)))
-                    if not seq:
-                        break  # one vote: the order does not matter
-
-        go([], held, [10 ** 6] * len(vetoes))
-        states += [list(pkg)] * (tally[0] > 0)
-        any_order += tally[0] == tally[1]
-    return None if best is None else {"min": best[0], "ends": len(states), "any_order": any_order, "route": best[1], "states": states}
-
-
-def _settle(w, steps, table=None):
-    """Side-payments that keep every veto holder whole along these steps, payer by payer, or None if the purses cannot cover them.
-    table, if given, holds the positions under every setting of the levers that can come up."""
-    vetoes, pkg, states = _vetoes(w), [0] * len(w["levers"]), []
-    for l, s in steps:
-        pkg[l] = s
-        states.append(table[tuple(pkg)] if table else engine.position(w, pkg))
-    states = states if w["seq"] else states[-1:]
-    spare = {a: w["purse"][a] for a in range(len(w["actors"]))}
-    owed = {}
-    for b in vetoes:
-        short = max(w["base"][b] - pos[b] for pos in states)
-        if short > 0:
-            owed[b], spare[b] = short, 0
-        else:
-            spare[b] = min(spare[b], -short)
-    pay = []
-    for b in sorted(owed):
-        for a in sorted(spare):
-            give = min(spare[a], owed[b])
-            if give:
-                pay.append([w["actors"][a]["name"], w["actors"][b]["name"], give])
-                spare[a] -= give
-                owed[b] -= give
-        if owed[b]:
-            return None
-    return pay
-
-
-def _answer(steps, pay):
-    return {"steps": [[engine.LETTERS[l], s] for l, s in steps], "pay": pay}
-
-
-def replay(w, o):
-    """A stated route, step by step -> (does it work, the end state it reaches; None if it is not a route to the reform within the purses).
-    A step that states setting 0 for a lever not yet moved is passed over; a lever that has been moved may not be set again, to 0 or otherwise."""
-    steps, pay = get(o, "steps"), get(o, "pay", [])
-    if not isinstance(steps, list) or not isinstance(pay, list):
-        return False, None
-    n, pkg, states, net, paid = len(w["actors"]), [0] * len(w["levers"]), [], [0] * len(w["actors"]), [0] * len(w["actors"])
-    for p in pay:
-        a, b, x = (engine.who(w, p[0]), engine.who(w, p[1]), num(p[2])) if isinstance(p, list) and len(p) == 3 else (None, None, None)
-        if a is None or b is None or a == b or x not in range(1, 1000):
-            return False, None
-        net[a], net[b], paid[a] = net[a] - int(x), net[b] + int(x), paid[a] + int(x)
-    taken = 0
-    for st in steps:
-        l = engine.LETTERS.find(str(st[0]).strip().upper()) if isinstance(st, list) and len(st) == 2 and len(str(st[0]).strip()) == 1 else -1
-        if 0 <= l < len(pkg) and not pkg[l] and num(st[1]) == 0:
-            continue  # a lever stated as left at 0 is no step: it changes nothing and is not counted
-        if not 0 <= l < len(pkg) or pkg[l] or num(st[1]) not in range(1, len(w["effects"][l]) + 1):
-            return False, None
-        pkg[l] = int(num(st[1]))
-        taken += 1
-        states.append(engine.position(w, pkg))
-    if pkg[0] < w["goal"] or taken > w["steps"] or any(paid[a] > w["purse"][a] for a in range(n)):
-        return False, None
-    return all(pos[b] + net[b] >= w["base"][b] for pos in (states if w["seq"] else states[-1:]) for b in _vetoes(w)), pkg
+    H = so.known(w)
+    return {"order": [str(_worth(w, H)[0]), str(_worth(w, H, w["best"][1])[0])], "blocks": _likeliest(H, w["blocks"])}
 
 
 def check(w):
-    k, best, found, any_order = len(w["levers"]), None, [], 0
-    table = {pkg: engine.position(w, pkg) for pkg in itertools.product(*[range(len(e) + 1) for e in w["effects"]]) if k - pkg.count(0) <= w["steps"]}
-    for pkg in table:
-        if pkg[0] < w["goal"]:
-            continue
-        changed = [l for l in range(k) if pkg[l]]
-        if _settle(dict(w, seq=False), [[l, pkg[l]] for l in changed], table) is None:
-            continue  # the end state cannot be paid for even in one vote, so no order of steps gets there
-        works = total = 0
-        for order in (itertools.permutations(changed) if w["seq"] else [tuple(changed)]):
-            steps = [[l, pkg[l]] for l in order]
-            pay = _settle(w, steps, table)
-            total += 1
-            if pay is not None and replay(w, _answer(steps, pay))[0]:
-                works += 1
-                paid = sum(p[2] for p in pay)
-                if best is None or paid < best[0]:
-                    best = (paid, steps)
-        if works:
-            found.append(list(pkg))
-        any_order += works == total
-    return None if best is None else {"min": best[0], "ends": len(found), "any_order": any_order, "route": best[1], "states": found}
+    """The same from the wording: every order is written out, and every set of aims lives through it step by step."""
+    H, n = so.brute(w), len(w["measures"])
+    mass, add = sum(x for x, _ in H), lambda s, d: [min(10, max(0, a + b)) for a, b in zip(s, d)]
+
+    def blocks(mind, s, after):
+        own, agenda, (f, least) = mind
+        aim = agenda if s[f] >= least else own
+        return sum(a * (y - x) for a, x, y in zip(aim, s, after)) < 0
+
+    @functools.cache
+    def put(h, st, m):
+        """A step from the wording: laws that open a round, the vote, and the measure with its reactions or nothing."""
+        now, brings = list(st[0]), w["measures"][m]["do"]
+        for i in sorted(st[1]):
+            kind, *what = w["laws"][i]["then"]
+            if kind == "drift":
+                now = add(now, what[0])
+            elif kind == "wear" and what[0] == m:
+                brings = what[1]
+        if any(blocks(h[p], now, add(now, brings)) for p in w["measures"][m]["veto"]):
+            return so.again(w, w, h, st, None, False, [[], [], []])[0]
+        return so.again(w, w, h, st, m, False)[0]
+
+    first = [(Fraction(1), w["start"])]
+    if w["event"]:
+        c = Fraction(w["start"][w["event"]["on"]], 10)
+        first = [(c, add(w["start"], w["event"]["do"])), (1 - c, w["start"])]
+    lives = {(): [(x * c, h, (tuple(s), frozenset(), False)) for c, s in first if c for x, h in H]}
+    f, sign, least = w["target"]
+    worth = {}
+    for size in range(1, w["steps"] + 1):
+        for order in itertools.permutations(range(n), size):
+            lives[order] = [(x, h, st if st[2] else put(h, st, order[-1])) for x, h, st in lives[order[:-1]]]
+            worth[order] = sum(x * (-20 if st[2] else sum(a * b for a, b in zip(w["weights"], st[0])) + (BONUS if sign * st[0][f] >= sign * least else 0)) for x, _, st in lives[order]) / mass
+    best, blind = map(tuple, w["best"])
+    if worth[best] != max(worth.values()):
+        return None
+    out = []
+    for q in w["blocks"]:
+        c = {}
+        for x, h in H:
+            who = "".join("ABC"[p] for p in q["veto"] if blocks(h[p], q["s"], add(q["s"], q["do"])))
+            c[who] = c.get(who, 0) + x
+        out.append(min(b for b in c if c[b] == max(c.values())) or "nobody")
+    return {"order": [str(max(worth.values())), str(worth[blind])], "blocks": out}
+
+
+# ---- the words ----
+
+def _target(w, at="at"):
+    f, sign, least = w["target"]
+    return f"{so.FIGURES[f]} {at} {least} or {'more' if sign > 0 else 'less'}"
+
+
+def _law(w, law):
+    if law["then"][0] == "wear":
+        return f"Once M{law['when'][1] + 1} has been taken, the ground has shifted, and M{law['then'][1] + 1} brings instead: {so.change(law['then'][2])}. It opens the same deeds and is subject to the same vetoes as before."
+    return so.law_text(w, law)
 
 
 def render(w):
-    lines = engine.intro(w) + engine.lever_text(w, costs=False)
-    lines += ["", f"The reform at stake is lever A: it must end at setting {w['goal']} or higher."]
-    lines += engine.limits_text(w, "Vetoes.")
-    lines += ["", f"Side-payments. Parties may pay one another in {w['unit']}: a payment lowers the payer's position and raises the receiver's by the same "
-              "amount. No party may pay out more than its purse in total. Purses: " + ", ".join(f"{a['name']} {p}" for a, p in zip(w["actors"], w["purse"])) + "."]
-    if w["seq"]:
-        lines += ["", "Steps. Levers are moved one at a time, each lever at most once, straight to its final setting; a lever that is not moved stays at 0. "
-                  + (f"No more than {w['steps']} levers may be moved in all. " if w["steps"] < len(w["levers"]) else "") +
-                  "All side-payments are made before the first step. After every step each veto holder looks at its position at that point, payments "
-                  "counted, and stops the whole route if it is below its present position."]
-    else:
-        lines += ["", "The settings are adopted together in one vote. A veto holder stops the package if, payments counted, it would end below its present position."]
-    return "\n".join(lines)
+    P, e = so.names(w), w["event"]
+    out = so.tell(w, w["start"]) + ["", f"The reform. {w['polity']} wants to bring {_target(w, 'to')}. It puts from 1 to {w['steps']} steps before the parties, one after the other, in an order settled beforehand. A step is one of the measures below, and none is put forward twice."]
+    if e:
+        out.append(f"Before the first step it may happen that {e['name']}; the chance is {10 * w['start'][e['on']]} percent. If it happens: {so.change(e['do'])}. It cannot happen later.")
+    out += ["Every step goes as follows, each stage starting from the figures the stage before has left:",
+            "1. The parties that hold a veto on the measure (listed with it) decide. Each takes the aim that is in force on the figures as it finds them, and compares the value of that same aim on those figures and on the figures the measure's own change would leave. "
+            "If the second value is lower, it blocks the step; if it is equal or higher, it does not. What would follow after the measure is left out of account.",
+            "2. If any party blocks the step, the measure is not taken and nobody reacts. The step is used up, and the next in the order follows.",
+            f"3. Otherwise the measure is taken and brings its change. Then {P[0]}, then {P[1]}, then {P[2]} each do one of the deeds that the measure opens to them, veto or not." + so.ahead(w, w)]
+    if w["tip"]:
+        out.append("If unrest stands at 10 at the end of a step, blocked or not, public order breaks down: nothing more is done, and the result is −20, whatever else holds.")
+    if w["laws"]:
+        out += ["", "Rules that come into force through what is done. A round is one step, blocked or not; a blocked measure has not been taken. Each rule is out of force at the start; once its condition is met it is in force from the next round on, for good."
+                + (" A change with which a round begins comes before stage 1, so the parties find the figures it has left." if any(x["then"][0] == "drift" for x in w["laws"]) else "")] + [f"- {_law(w, x)}" for x in w["laws"]]
+    menu = so.menu(w, w)
+    out += menu[:2] + [f"{line} Veto: {' and '.join(P[p] for p in q['veto']) if len(q['veto']) < 3 else 'all three parties'}." for line, q in zip(menu[2:], w["measures"])]
+    return "\n".join(out + ["", f"The result is counted once, after the last step of the order: {so.total(w['weights'])}, in {w['unit']}, and {BONUS} more if the target is reached then ({_target(w)})."])
 
 
 def questions(w, ans):
-    order = " in the order they are taken" if w["seq"] else ""
-    q1 = (f"Question. Find a route that gets A to setting {w['goal']} or higher without being stopped. Give the steps{order}, each as [lever, setting], "
-          "and the side-payments, each as [payer, receiver, amount] (an empty list if there are none). Any route that works is a full answer.\n"
-          'End with a last line in exactly this form: FINAL: {"steps": [["A", <setting>], ...], "pay": [["<payer>", "<receiver>", <amount>], ...]}')
-    q2 = ("Question. (a) What is the smallest total of side-payments with which some route works? (b) How many different end states (the final "
-          "settings of all levers) can be reached by some route that works?\n"
-          'End with a last line in exactly this form: FINAL: {"a": <integer>, "b": <integer>}')
-    values = [ans["min"], ans["ends"]]
-    return [{"q": q1, "answer": {"world": w, "states": ans["states"]}, "final": json.dumps(_answer(ans["route"], _settle(w, ans["route"]))), "open": True},
-            {"q": q2, "answer": {"values": values}, "final": json.dumps(dict(zip("ab", values)))}]
+    P = so.names(w)
+    q = [f"Question. (1) Which steps should {w['polity']} put forward, and in which order, for the highest {'average ' if w['event'] else ''}result?" + (" The average is taken over the event happening or not, by its chance." if w["event"] else "") + so.averaged(w)
+         + f" An order has from 1 to {w['steps']} different measures. Credit grows with what an order brings, so a good order that is not the best earns part.",
+         "(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it?"
+         + ("" if w["z"]["hide"] == 0 else " Name the likeliest answer for all of them together.") + f" Write A for {P[0]}, B for {P[1]} and C for {P[2]}: for example \"AC\" if {P[0]} and {P[2]} block it and no other party does, \"nobody\" if none does."]
+    q += [f"{'abcd'[i]}) The step brings {so.change(x['do'])}. Veto: {', '.join(P[p] for p in x['veto'])}. They find {so.figures(x['s'])}." for i, x in enumerate(w["blocks"])]
+    q.append('The two parts count the same. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": [' + ", ".join(f'"<{"abcd"[i]}>"' for i in range(len(w["blocks"]))) + "]}")
+    return [{"q": "\n".join(q), "answer": ans, "final": json.dumps({"order": [f"M{m + 1}" for m in w["best"][0]], "blocks": ans["blocks"]}), "w": w}]
+
+
+# ---- scoring ----
+
+def parts(question, final):
+    """{part: 0 to 1}."""
+    w, out = question["w"], {"order": 0.0, "blocks": 0.0}
+    H, order, blocks = so.known(w), so.named(final, "order"), so.named(final, "blocks")
+    if isinstance(order, list) and 1 <= len(order) <= w["steps"]:
+        order = [so.number(x, "M", len(w["measures"])) for x in order]
+        if None not in order and len(set(order)) == len(order):
+            one, zero = map(Fraction, question["answer"]["order"])
+            out["order"] = so.share(_worth(w, H, order)[0], zero, one)
+    if isinstance(blocks, list) and len(blocks) == len(w["blocks"]):
+        for q, x in zip(w["blocks"], blocks):
+            c = so.odds(H, lambda h: _blockers(q, h))
+            out["blocks"] += so.share(c.get(_hear(x), Fraction(0)), Fraction(1, 2 ** len(q["veto"])), max(c.values())) / len(blocks)
+    return out
 
 
 def score(question, final):
-    """Route: 1 if it works when replayed; 0.3 if it is stopped but ends, within the purses, in an end state that
-    some working route reaches (the right trade with the wrong payments or order); otherwise 0. Numbers: 1 only
-    when both are right, since each alone is a small number that a guess could hit."""
-    o, a = obj(final), question["answer"]
-    if "values" in a:
-        return float(all(same_num(get(o, k), v) for k, v in zip("ab", a["values"])))
-    ok, end = replay(a["world"], o)
-    return 1.0 if ok else 0.3 * (end in a["states"])
+    """Half for the order, half for who blocks."""
+    p = parts(question, final)
+    r = (p["order"] + p["blocks"]) / 2
+    return 1.0 if r > 1 - 1e-9 else r
 
 
 def baseline(q, kind, rng):
-    if "world" not in q["answer"]:
-        return None
-    w = q["answer"]["world"]
+    w = q["w"]
     if kind == "do_nothing":
-        return {"steps": [], "pay": []}
-    if kind == "words":  # the reform at its top setting, after every other lever said to help more veto holders than it hurts; no payments
-        pkg = _wordy(w)
-        return _answer([[l, s] for l, s in enumerate(pkg) if s and l] + [[0, pkg[0]]], [])
-    if kind == "greedy":
-        pkg = engine.greedy(w, lambda p: p[0] >= w["goal"])
-    else:  # random settings that reach the reform, no payments
-        pkg = [rng.randint(w["goal"], len(w["effects"][0]))] + [rng.randint(0, len(e)) for e in w["effects"][1:]]
-    return _answer([[l, s] for l, s in enumerate(pkg) if s], [])
+        return {"order": ["M1"], "blocks": ["nobody"] * len(w["blocks"])}
+    if kind == "random":
+        return {"order": [f"M{m + 1}" for m in rng.sample(range(len(w["measures"])), rng.randint(1, w["steps"]))], "blocks": [_say([p for p in x["veto"] if rng.random() < 0.5]) for x in w["blocks"]]}
+    if kind == "greedy" and w["z"]["hide"] > 1:  # takes every party for what it mostly seems to want, and reckons with that
+        r = so.readers(w)["single"]
+        return {"order": [f"M{m + 1}" for m in _worth(w, r)[1]], "blocks": _likeliest(r, w["blocks"])}
+    return None
 
 
 def make(seed, level, archetype=None):
