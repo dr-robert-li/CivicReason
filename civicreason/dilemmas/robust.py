@@ -176,7 +176,7 @@ def questions(w, ans):
     a_plan = ("A plan is the measure taken." if n == 1 else f"{w['polity']} sees after each round whether the event happened, and may choose the next measure accordingly; it settles the plan beforehand and does not use what the parties did. "
               "A plan names the measure for the first round, and what to do in the rounds left if the event happened in that round (yes) and if it did not (no).")
     test = {"average": "the highest result" if not w["event"] else "the highest average result, the event being as likely in each round as stated",
-            "worst": "the highest result if the event falls out in every round in the worst way for that plan (it may happen or not in any round, however small its chance)"}
+            "worst": "the highest result if the event falls out in every round in the worst way for that plan (it may happen or not in any round, however small its chance; a plan is worth its lowest result over all the ways the event can fall out, each result being averaged first as said next)"}
     q = [f"Question. (1) {a_plan} " + ("Which plan has " + test["average"] + "?" if len(tests) == 1 else f"Which plan has (average) {test['average']}, and which has (worst) {test['worst']}?") + so.averaged(w)
          + " Credit grows with what a plan brings, so a good plan that is not the best earns part.",
          "(2) What would the party do in each of these situations, taken by themselves, with nobody after it?" + ("" if w["z"]["hide"] == 0 else " Name the likeliest deed.")] + so.situation_text(w, w["next"])
