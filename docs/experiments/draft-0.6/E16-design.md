@@ -70,3 +70,13 @@ A type that fails 1 is reworked once and tested on new seeds. A failure of 2 or 
 **Live play.** The same cases, live and in one prompt. It stays outside the headline unless it orders the settings differently (a pair told apart turns) or tells apart a pair that one prompt does not.
 
 **Duplicates.** As in [E9](../calibration/E9-full-baseline.md): flagged, not removed; that is the owner's decision.
+
+## Checks without models, before the pilot
+
+- **An independent reader.** `tests/reader.py` was written from the printed text alone and works out from it every set of aims that fits, with its weight, and plays the rounds. On its first 495 scenarios of `robust` it agreed with the engine only after it was told how to take two sentences; read literally, they gave other chances in 17 of 66 scenarios at points 9 to 11. The text was at fault (an agenda may by chance be the same as the everyday aim, and may come out the same when it is drawn anew), and it now says so, with eleven smaller changes of wording. Since then the reader takes the text literally: 220 of 220 new scenarios of `robust` agree, and the aims in 72 of 72 scenarios of six types.
+- **Stated chances.** On people drawn by the engine and filtered by nothing that looks at the truth, chances said and shares that came true differ by at most 0.024 in every band of 0.2, at points 3, 5, 8 and 11.
+- **Stopping early,** tried on the nine finished files of the ten-level baseline: no pair told apart turns, and no count of levels cleared moves by more than 0.07, so the rule is met. At six levels it saves 0.8% of the output tokens, as only the weakest model stops. It stays in the runner as an option and is off by default.
+
+## The pilot as run
+
+Cases were made once and frozen, seeds 6001 to 6003, all 11 points: `robust`, `overtime` and `stability` at commit `457b4d4` (sha256 of the file `c9e9f48664c1b63b`), `credibility` later as a set of its own. Settings: Claude Opus 5.6 at high and low effort, Sonnet 5.6 and Haiku 5.5 at low effort, 128,000 output tokens. The told twins go to the two Opus settings. A twin is left out where reckoning with no reactions happens to be best for the true aims, as nothing could then be scored (10 of 63). Two copies of a mirrored case count as one, at the lower score. The analysis was written before the results were read.
