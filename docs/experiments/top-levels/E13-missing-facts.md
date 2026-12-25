@@ -47,3 +47,29 @@ Models: Opus 5.6 high, Opus 5.6 low, Haiku 5.5 low; limit 128,000; one mixed ord
 
 If 1 fails, missing facts do not give room by themselves. If 2 or 3 fails, uncertainty flattens the differences. If only 5 fails, the cases are too long and not wrong in kind. Six scenarios a level: figures for single levels and for single parts are for
 orientation. Whether the difficulty is depth or only more to work out is not tested here.
+
+## Result (2026-12-26)
+
+108 of 108 answered or cut, no errors. Cases, code and analysis unchanged from before the run (checked by hash); every answer scored a second time got the same score.
+
+| | All | Level 6 | Level 8 | Level 10 | Plans at 6 / 8 / 10 | Reasons at 6 / 8 / 10 | Cut % | Best plan found % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Opus high | 99.9 | 100.0 | 100.0 | 99.8 | 100 / 100 / 99.6 | 100 / 100 / 100 | 0 | 97 |
+| Opus low | 100.0 | 100.0 | 100.0 | 100.0 | 100 / 100 / 100 | 100 / 100 / 100 | 0 | 100 |
+| Haiku low | 84.8 | 99.9 | 77.7 | 76.8 | 100 / 59 / 54 | 100 / 97 / 100 | 2.8 | 44 |
+
+| Rule | Met? |
+|---|---|
+| 1. Room: Opus high at most 90 on levels 8 and 10 | **no**, 99.9 |
+| 2. Opus high at least 15 above Haiku, range above 0 | yes, barely: 15.1 (10.0 to 20.3) |
+| 3. Opus high at least 50 at level 6 | yes, 100 |
+| 4. Lower at level 10 than at level 6 | yes, 92.2 against 100, all of it Haiku |
+| 5. Under 10% cut | yes |
+| 6. Order kept under the other assumptions | yes; Opus 96 to 99, Haiku 78 to 83 |
+
+- By the rule, missing facts do not give room by themselves. The way of scoring holds: it repeats, it agrees with a second scorer, and it tells Haiku from Opus where the old `timing` gave both 100.
+- Checked because it surprised: could the Claude models have run code or read the answers? No. The shim starts each request with all tools off, in safe mode, with no saved session, and refuses a reply of more than one turn.
+- Looked at afterwards: Opus found the best plan by working through every combination (median 28 to 36 thousand tokens for the plans at level 10). The chance questions are too easy for all three. The cases gave a full account of how
+  the unknowns came about, and once that is given, uncertainty is arithmetic. The cases were also small enough to finish.
+- Taken with [E11](E11-does-depth-count.md) and [E12](E12-worst-case.md): what strong models have failed on so far is cases with more to work through than they do in a reply. Whether depth adds anything beyond the amount of work has to be tested with
+  the amount of work held equal.
