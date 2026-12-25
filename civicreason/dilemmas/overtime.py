@@ -1,290 +1,386 @@
-"""overtime: trace stated feedback rules forward, and say which policy ends best.
+"""overtime: which standing policy ends best, and what becomes of it in the long run?
 
-Each scenario is one of six named loop shapes (_SHAPES; five from level 8), written in one small rule language: every round a
-quantity rises or falls by a constant or by a fraction of a quantity, some rules apply only while a condition
-holds, and a policy adds rules or ceilings. The first measure of every shape is the remedy the textbook
-recommends for that shape; in a decoy the numbers make another policy end better. Solver: integer arithmetic over
-lists. Checker: exact fractions over a table of named changes, written separately.
+The polity fixes one standing policy, a plain rule for which measure is taken in a round, and keeps to it. Every round the measure
+is taken, the parties react in turn (`society`), and laws come into force through what was done. Nothing is left to chance, so for given
+aims every course is certain. The first part asks which policy ends best after a stated number of rounds. The second asks what becomes of
+some policies if they are followed for ever: the figures are whole numbers, so every course in the end settles, turns in circles or (from
+point 5) breaks down; and, from point 5, the lowest starting unrest with which a policy breaks down, its tipping point.
+
+A policy is worth what it brings on average over every set of aims that fits what is known. 0 is the better of two short ways: the policy
+of somebody who reckons with no reactions, and an even guess among the policies; 1 is the best policy. A fate or a tipping point is worth
+its chance; 0 is an even guess among the answers offered, 1 the likeliest. Solver: every course is followed until a state comes back, and
+everything is read off that one list. Checker: `society.brute` and `society.again`, the policies read afresh, the rounds counted
+out one by one, and the long run found by two walkers, one twice as fast as the other.
 """
 import json
-import math
 import sys
 from fractions import Fraction
 
-from civicreason.common import fraction, get, obj, same_name, same_num
 from civicreason.dilemmas import engine
+from civicreason.dilemmas import society as so
 
 NAME = "overtime"
-# One row per level. size: u parties with a quantity of their own, around one shared quantity. depth: rounds,
-# policies to compare, and the chance that the item is a decoy (the textbook remedy is not the best policy). A shape
-# has four policies; any beyond those are phased: one of the four for a stated number of rounds, then another.
-# The shapes run their course in about ten rounds. Past level 5 a scenario is the same course taken `slow` times
-# more slowly (every change per round is that many times smaller) in figures `scale` times larger, so that it can
-# be followed for `slow` times as many rounds, in whole numbers, without dying out or growing without bound.
-LEVELS = {
-    1: dict(u=2, rounds=3, policies=2, decoy=0.2),
-    2: dict(u=2, rounds=4, policies=3, decoy=0.3),
-    3: dict(u=3, rounds=4, policies=3, decoy=0.4),
-    4: dict(u=4, rounds=7, policies=4, decoy=0.5),
-    5: dict(u=6, rounds=10, policies=4, decoy=0.5),
-    6: dict(u=8, rounds=30, policies=6, decoy=0.5, slow=3, scale=12),
-    7: dict(u=10, rounds=60, policies=8, decoy=0.5, slow=6, scale=42),
-    # from level 8: larger at each level
-    8: dict(u=10, rounds=80, policies=8, decoy=0.5, slow=8, scale=56),
-    9: dict(u=12, rounds=100, policies=8, decoy=0.5, slow=10, scale=80),
-    10: dict(u=14, rounds=120, policies=8, decoy=0.5, slow=12, scale=108),
-}
+_ROWS = {  # rounds, policies on offer, measures, laws, fates asked for, whether a tipping point is asked for (and unrest at 10 ends the world)
+    1: (2, 3, 3, 0, 2, False), 2: (3, 3, 3, 0, 2, False), 3: (3, 4, 4, 1, 2, False), 4: (4, 4, 4, 1, 2, False), 5: (5, 4, 4, 2, 2, True), 6: (6, 5, 4, 2, 2, True),
+    7: (7, 5, 4, 2, 3, True), 8: (8, 5, 4, 3, 3, True), 9: (10, 6, 4, 3, 3, True), 10: (12, 6, 4, 4, 3, True), 11: (14, 6, 4, 4, 3, True)}
+SOON = {1: 4, 2: 8}  # at the first points the long run asked for has shown itself after so many rounds
+LEVELS = {x: dict(z, event=False, **dict(zip(("rounds", "policies", "k", "laws", "ask", "tip"), _ROWS[x]))) for x, z in so.DIAL.items()}
+FATES = ["settles", "circles", "breaks down"]
+STARTS = [str(u) for u in range(11)] + ["never"]
 
 
-def R(to, sign, num, den=1, of=None, when=None):
-    """One rule: quantity `to` rises (sign 1) or falls (-1) by `num` or by num/den of quantity `of`, rounded down;
-    `when` = [quantity, ">=" or "<", bound, bound is a quantity] limits it to rounds that start that way."""
-    return {"to": to, "sign": sign, "num": num, "den": den, "of": of, "if": when}
+# ---- policies ----
+
+def _policies(rng, n, do):
+    """n different policies: measures in turn (one, two or three rounds long), by a figure as it stands, or one until a figure has been reached and then another.
+    do: what the measures bring. A policy that goes by a figure mostly takes the measure that holds the figure down while it is high."""
+    out, k = [], len(do)
+    while len(out) < n:
+        a, b = rng.sample(range(k), 2)
+        kind = rng.choice(["always", "turns", "if", "if", "until"])
+        if kind in ("always", "turns"):
+            p = {"kind": "turns", "seq": [a] if kind == "always" else rng.choice([[a, b], [a, a, b]])}
+        else:
+            f = rng.randrange(4)
+            if kind == "if" and do[a][f] > do[b][f] and rng.random() < 0.7:
+                a, b = b, a
+            p = {"kind": kind, "a": a, "b": b, "f": f, "t": rng.randint(4, 8)}
+        if p not in out:
+            out.append(p)
+    return out
 
 
-def P(rules=(), caps=()):
-    return {"rules": list(rules), "caps": [list(c) for c in caps]}
+def _measure(p, mem, s):
+    """The measure the policy takes in a round that starts from the figures s. mem: the place in the turn, or whether the figure has been reached."""
+    if p["kind"] == "turns":
+        return p["seq"][mem]
+    return p["a"] if (s[p["f"]] >= p["t"] if p["kind"] == "if" else not mem) else p["b"]
 
 
-def _own(text, u):
-    """Names of the quantities that belong to parties 0..u-1; the party's name is filled in when the scenario is printed."""
-    return [[text, i] for i in range(u)]
+def _recall(p, mem, s):
+    """What the policy remembers after a round that ended with the figures s."""
+    return (mem + 1) % len(p["seq"]) if p["kind"] == "turns" else int(mem or s[p["f"]] >= p["t"]) if p["kind"] == "until" else 0
 
 
-# ---- loop shapes. Each returns names, starting values, rules, policies (none, the textbook remedy, others), the
-# quantity judged and whether high is good. Quantity 0 is the shared one; 1..u belong to the parties. `long` is 1
-# up to four rounds and grows with the rounds: a shared quantity that is drawn down starts that many times larger,
-# so that it is not simply used up in every policy before a long scenario ends. ----
-
-def _commons(rng, u, long=1):
-    take, landed = [rng.randint(2, 5) for _ in range(u)], u + 1
-    stock = sum(take) * rng.randint(2, 5)
-    low, high = stock // 3, stock // 2
-    rules = [R(0, 1, 1, rng.choice([3, 4, 5]), 0)]
-    for i in range(1, u + 1):
-        rules += [R(0, -1, 1, 1, i, [0, ">=", low, False]), R(landed, 1, 1, 1, i, [0, ">=", low, False]), R(i, 1, 1, when=[0, ">=", high, False])]
-    policies = [P(), P(caps=[[i, max(1, take[i - 1] - rng.randint(0, 2))] for i in range(1, u + 1)]), P([R(0, 1, rng.randint(1, 3))]), P([R(1, -1, 1)])]
-    return (["the common stock"] + _own("what {} takes each round", u) + ["everything landed so far"], [stock] + take + [0], rules, policies, landed, True)
+def _course(W, h, p, s):
+    """(states, place): the states of the world from the start to the last new one, and the place in that list to which the course then returns."""
+    st, mem, seen, past = so.start(s), 0, {}, []
+    while (st, mem) not in seen:
+        seen[st, mem] = len(past)
+        past.append(st)
+        st = W.step(h, st, _measure(p, mem, st[0]))[0]
+        mem = _recall(p, mem, st[0])
+    return past, seen[st, mem]
 
 
-def _fixes(rng, u, long=1):
-    cap, d, sore = u + 1, rng.choice([1, 2]), rng.randint(4, 30)  # the strain feeds the backlogs once it passes `sore`
-    rules = [x for i in range(1, u + 1) for x in (R(i, 1, rng.randint(2, 4)), R(i, 1, 1, d, 0, [0, ">=", sore, False]))]
-    slow = P([R(cap, 1, 1)] + [R(i, -1, 1, 1, cap) for i in range(1, u + 1)])
-    f, s = rng.randint(3, 6), rng.randint(1, 2)
-    quick = P([R(i, -1, f) for i in range(1, u + 1)] + [R(0, 1, s * u)])
-    return (["the strain on the service"] + _own("the backlog of {}", u) + ["capacity built"],
-            [rng.randint(0, 3)] + [rng.randint(10, 25) for _ in range(u)] + [0], rules, [P(), slow, quick, P(slow["rules"] + quick["rules"])], 1, False)
+def _after(course, n):
+    """The state after n rounds."""
+    past, i = course
+    return past[n if n < len(past) else i + (n - i) % (len(past) - i)]
 
 
-def _success(rng, u, long=1):
-    hold, g = rng.sample(range(10, 31), u), rng.randint(3, 6)
-    rules = [R(i, 1, 1, rng.randint(4, 6), i) for i in range(u)]
-    for i in range(u - 1):
-        rules += [R(i, 1, g, when=[i, ">=", i + 1, True]), R(i + 1, 1, g, when=[i, "<", i + 1, True])]
-    last, first = hold.index(min(hold)), hold.index(max(hold))
-    g2 = rng.randint(2, 6)  # third policy: a second grant that goes to the smaller holding of each pair
-    turn = [x for i in range(u - 1) for x in (R(i, 1, g2, when=[i, "<", i + 1, True]), R(i + 1, 1, g2, when=[i, ">=", i + 1, True]))]
-    policies = [P(), P([R(last, 1, rng.randint(2, 6))]), P(turn), P([R(first, -1, 1, rng.randint(4, 7), first)])]
-    return (_own("the holding of {}", u), hold, rules, policies, last, True)
+def _fate(course):
+    past, i = course
+    return "breaks down" if past[-1][2] else "settles" if len({st[0] for st in past[i:]}) == 1 else "circles"
 
 
-def _escalation(rng, u, long=1):
-    arms, a, d = [rng.randint(4, 10) for _ in range(u)], rng.randint(3, 5), rng.choice([2, 3])
-    rules = [R(0, 1, rng.randint(2, 6))]
-    for i in range(1, u + 1):  # each party answers the next one's build-up while that is at or above its own
-        rules += [R(i, 1, 1, a, 1 + i % u, [1 + i % u, ">=", i, True]), R(i, 1, 1), R(0, -1, 1, d, i)]
-    policies = [P(), P(caps=[[i, arms[i - 1] + rng.randint(2, 5)] for i in range(1, u + 1)]), P([R(1, -1, 1, 3, 1), R(0, 1, rng.randint(0, 2))]), P([R(0, 1, rng.randint(2, 5))])]
-    return (["the common purse"] + _own("the build-up of {}", u), [rng.randint(40, 80) * long * max(1, u // 3)] + arms, rules, policies, 0, True)
+def _rows(w, W, H, p):
+    """[(weight, course)] of policy p over the sets of aims H."""
+    return [(k, _course(W, h, p, w["start"])) for k, h in H]
 
 
-def _limits(rng, u, long=1):
-    act, g = [rng.randint(4, 9) for _ in range(u)], rng.randint(2, 4)
-    reserve = sum(act) * rng.randint(2, 5) * long
-    low, rules = reserve // 3, [R(0, 1, rng.randint(1, 4))]
-    for i in range(1, u + 1):
-        rules += [R(i, 1, 1, g, i, [0, ">=", low, False]), R(i, -1, 1, 2, i, [0, "<", low, False]), R(0, -1, 1, 1, i)]
-    policies = [P(), P([R(i, -1, 1, g + 2, i) for i in range(1, u + 1)]), P([R(0, 1, rng.randint(1, 3))]), P([R(1, -1, 1, 3, 1)])]
-    return (["the shared reserve"] + _own("the activity of {}", u), [reserve] + act, rules, policies, 1, True)
+def _worth(W, rows, n):
+    """The average result after n rounds."""
+    return so.mean(rows, lambda c: W.result(_after(c, n)))
 
 
-def _goals(rng, u, long=1):
-    goal, a, e = rng.randint(30, 50), rng.randint(4, 6), rng.randint(1, 3)
-    rules = []
-    for i in range(1, u + 1):
-        rules += [R(i, 1, 1, a, 0), R(i, -1, 1, a, i), R(i, -1, rng.randint(1, 3)), R(0, -1, e, when=[i, "<", 0, True])]
-    policies = [P(), P([R(0, 1, e, when=[i, "<", 0, True]) for i in range(1, u + 1)]), P([R(i, 1, rng.randint(1, 3)) for i in range(1, u + 1)]), P([R(0, 1, 1)])]
-    return (["the standard"] + _own("the performance of {}", u), [goal] + [goal - rng.randint(2, 8) for _ in range(u)], rules, policies, 1, True)
+def _tips(w, W, H, p):
+    """{lowest starting unrest with which p breaks down: chance}"""
+    return so.odds(H, lambda h: next((str(u) for u in range(11) if _fate(_course(W, h, p, w["start"][:3] + [u])) == "breaks down"), "never"))
 
 
-_SHAPES = {"tragedy of the commons": _commons, "fixes that fail": _fixes, "success to the successful": _success, "escalation": _escalation,
-           "limits to growth": _limits, "eroding goals": _goals}
+def _pick(values):
+    return values.index(max(values))
 
+
+def _deaf(w):
+    """The world of somebody who reckons with no reactions at all."""
+    return so.World(dict(w, measures=[dict(q, opens=[[], [], []]) for q in w["measures"]]))
+
+
+def _top(c, order):
+    """The likeliest outcome, the first of equals."""
+    return max(order, key=lambda x: (c.get(x, 0), -order.index(x)))
+
+
+# ---- which cases are kept ----
 
 def draw(rng, level, arch):
-    row = LEVELS[level]
-    w = engine.frame(rng, arch, row["u"], min(row["policies"], 4) - 1)
-    # from level 8 without "fixes that fail": its course is linear and can be written down in closed form, so there is no chain to follow
-    shapes = [x for x in sorted(_SHAPES) if level < engine.SEARCH or x != "fixes that fail"]
-    lot = arch["lot"] * len(shapes)  # the shape and whether it is a decoy are fixed for the scenario, not redrawn with each attempt
-    shape = shapes[int(lot)]
-    slow, scale = row.get("slow", 1), row.get("scale", 1)
-    long = 1 + row["rounds"] // slow // 5
-    names, init, rules, policies, target, high = _SHAPES[shape](rng, row["u"], long)
-    if scale > 1:
-        init = [v * scale + rng.randrange(scale) if v else 0 for v in init]
-        for r in {id(r): r for p in [P(rules)] + policies for r in p["rules"]}.values():  # each rule once: policies share some
-            if r["of"] is None:
-                r["num"] *= scale // slow
-            else:
-                r["den"] *= slow
-            if r["if"] and not r["if"][3]:
-                r["if"][2] *= scale
-        for p in policies:
-            p["caps"] = [[v, cap * scale] for v, cap in p["caps"]]
-    for _ in range(row["policies"] - 4):  # a phased policy: [the policy in force first, for how many rounds, the policy in force after that]
-        a, b = rng.sample(range(4), 2)
-        policies.append(dict(P(), first=[a, rng.randint(row["rounds"] // 3, 2 * row["rounds"] // 3), b]))
-    w.update(shape=shape, vars=names, init=init, rules=rules, policies=policies[:row["policies"]], target=target, high=high, rounds=row["rounds"],
-             decoy=lot % 1 < row["decoy"], ask=rng.randrange(row["policies"]) if level > 2 else 0)
-    s = solve(w)
-    want = w["decoy"] if rng.random() < 0.98 else not w["decoy"]  # one attempt in fifty tries the other kind, in case the wanted kind cannot be drawn
-    w["decoy"] = s is not None and s["best"] != 1
-    if s is None or w["decoy"] != want or max(map(max, s["end"])) > 400 * long * scale:
+    w = so.people(rng, arch, level)
+    z = w["z"] = dict(LEVELS[level])
+    H = so.known(w)
+    if H is None:
         return None
-    if level > 1 and all(_switches(w, p) == 0 for p in w["policies"]):
-        return None  # past level 1 some conditional rule must switch on or off along the way
-    return w
+    w["weights"] = [1, 1, 1, -1] if rng.random() < 0.5 else [2, 1, 1, -1]
+    offer = FATES if z["tip"] else FATES[:2]
+    # the fates to be asked for are settled by the lot of the scenario, so that each comes up as often as the others and none is a safe guess
+    want = [offer[int(arch["lot"] * len(offer) ** (i + 1)) % len(offer)] for i in range(z["ask"])]
+    if z["ask"] == 3 and len(set(want)) == 1:
+        want[2] = offer[(offer.index(want[2]) + 1) % 3]  # three times the same is too rare to be found
+    never = z["tip"] and int(arch["lot"] * 10 ** 6) % 6 == 0  # one tipping point in six is that there is none
+    short = so.readers(w)
+    for _ in range(12):
+        w.update(so.moves(rng, w, z["k"], z["laws"]), start=[rng.randint(3, 7) for _ in so.I])
+        worn = [x["then"][1] for x in w["laws"] if x["then"][0] == "wear"]
+        if len(set(worn)) == len(worn) and _offer(rng, w, H, short, want, never):
+            return w
+    return None
 
 
-def _live(x, rule):
-    c = rule["if"]
-    return c is None or (x[c[0]] >= (x[c[2]] if c[3] else c[2])) == (c[1] == ">=")
+def _offer(rng, w, H, short, want, never):
+    """Puts together policies among which the choice matters and short cuts fail, some of them with the fates wanted. False if this world has none.
+    Sought on the likeliest sets of aims alone, which takes a fraction of the work, and then tried on all."""
+    z, W = w["z"], so.World(w)
+    few = sorted(H, key=lambda y: -y[0])[:5]
+    slack = 0.1 if len(few) < len(H) else 0
+    pool = _policies(rng, 3 * z["policies"], [q["do"] for q in w["measures"]])
+    rows = [_rows(w, W, few, p) for p in pool]
+    # measures in turn nearly always circle or break down, so the fate of such a policy is no question
+    fates = lambda rows, ps: {i: so.odds(rows[i], _fate) for i, p in enumerate(ps) if len(p.get("seq", "1")) == 1 and max(len(c[0]) for _, c in rows[i]) <= SOON.get(w["x"], 999)}
+    asked = _choose(rng, fates(rows, pool), want, slack)
+    if asked is None:
+        return False
+    fixed = set(asked)
+    if z["tip"]:
+        tipping = next((i for i in rng.sample(range(len(pool)), 6) if _tells(_tips(w, W, few, pool[i]), never, slack)), None)
+        if tipping is None:
+            return False
+        fixed.add(tipping)
+    others = [i for i in range(len(pool)) if i not in fixed]
+    marks = _marks(w, W, few, short, pool, rows)
+    mix = lambda ids: rng.sample(ids, len(ids))  # settled before the tests: the order decides between equals
+    ids = next((ids for ids in (mix([*fixed, *rng.sample(others, z["policies"] - len(fixed))]) for _ in range(100)) if _matters(marks, ids, slack)), None)
+    if ids is None:
+        return False
+    ps = w["policies"] = [pool[i] for i in ids]
+    w["asked"], w["tipping"] = sorted(map(ids.index, asked)), ids.index(tipping) if z["tip"] else None
+    if not slack:
+        return True
+    rows = [_rows(w, W, H, p) for p in ps]
+    return (_matters(_marks(w, W, H, short, ps, rows), range(len(ps)), 0) and _choose(rng, {i: c for i, c in fates(rows, ps).items() if i in w["asked"]}, want, 0) is not None
+            and (not z["tip"] or _tells(_tips(w, W, H, ps[w["tipping"]]), never, 0)))
 
 
-def _step(w, policy, x):
-    new = list(x)
-    for r in w["rules"] + policy["rules"]:
-        if _live(x, r):
-            new[r["to"]] += r["sign"] * (r["num"] if r["of"] is None else r["num"] * x[r["of"]] // r["den"])
-    new = [max(0, v) for v in new]
-    for v, cap in policy["caps"]:
-        new[v] = min(new[v], cap)
-    return new
+def _choose(rng, chances, want, slack):
+    """For each fate wanted a policy of its own that most likely comes to it, or None. chances: {policy: {fate: chance}}"""
+    out = []
+    for f in want:
+        ids = [i for i, c in chances.items() if i not in out and c.get(f, 0) >= 0.6 - slack]
+        if not ids:
+            return None
+        out.append(rng.choice(ids))
+    return out
 
 
-def _switches(w, policy):
-    x, seen = w["init"], []
-    for _ in range(w["rounds"]):
-        seen.append([_live(x, r) for r in w["rules"] + policy["rules"]])
-        x = _step(w, policy, x)
-    return sum(len(set(col)) > 1 for col in zip(*seen))
+def _tells(tips, never, slack):
+    """Whether a tipping point is a fit question: what is known goes some way to settle it, and it is not at 0."""
+    top = _top(tips, STARTS)
+    return tips[top] >= 0.4 - slack and top != "0" and (top == "never") == never
 
 
-def _best(w, end):
-    marks = [e[w["target"]] for e in end]
-    top = max(marks) if w["high"] else min(marks)
-    return marks.index(top) if marks.count(top) == 1 else None
+def _marks(w, W, G, short, ps, rows):
+    """What every policy is worth, and then what it seems worth on each short way: with no reactions, by the first rounds, without the laws, the parties taken for what they seem."""
+    n, deaf, free = w["z"]["rounds"], _deaf(w), so.World(dict(w, laws=[]))
+    out = [[_worth(W, r, n) for r in rows], [_worth(deaf, _rows(w, deaf, G[:1], p), n) for p in ps]]
+    if w["z"]["hide"] > 1:
+        out += [[_worth(W, r, max(1, n // 4)) for r in rows], [_worth(free, _rows(w, free, G, p), n) for p in ps]] + [[_worth(W, _rows(w, W, r, p), n) for p in ps] for r in short.values()]
+    return out
 
+
+def _matters(marks, ids, slack):
+    v, blind, *ways = [[m[i] for i in ids] for m in marks]
+    zero, one = _zero(v, blind), max(v)
+    return v.count(one) == 1 and one - zero >= 3 - 5 * slack and all(so.share(v[_pick(m)], zero, one) <= 0.6 + slack for m in ways)
+
+
+def _zero(v, blind):
+    """What is worth nothing: the better of the policy that looks best with no reactions and an even guess."""
+    return max(v[_pick(blind)], Fraction(sum(v), len(v)))
+
+
+# ---- solver and checker ----
 
 def solve(w):
-    end = []
-    for policy in w["policies"]:
-        x, (a, h, b) = w["init"], policy.get("first", [None, 0, None])
-        for r in range(w["rounds"]):
-            x = _step(w, policy if a is None else w["policies"][a if r < h else b], x)
-        end.append(x)
-    best = _best(w, end)
-    return None if best is None else {"end": end, "best": best}
+    H, W, deaf, n, ps = so.known(w), so.World(w), _deaf(w), w["z"]["rounds"], w["policies"]
+    rows = [_rows(w, W, H, p) for p in ps]
+    v = [_worth(W, r, n) for r in rows]
+    fates = {f"P{i + 1}": so.odds(rows[i], _fate) for i in w["asked"]}
+    tips = _tips(w, W, H, ps[w["tipping"]]) if w["z"]["tip"] else {}
+    text = lambda c: {k: str(x) for k, x in c.items()}
+    return {"values": [str(x) for x in v], "zero": str(_zero(v, [_worth(deaf, _rows(w, deaf, H[:1], p), n) for p in ps])), "fates": {p: text(c) for p, c in fates.items()}, "tips": text(tips),
+            "final": _final(v, fates, tips)}
+
+
+def _final(v, fates, tips):
+    return {"best": f"P{_pick(v) + 1}", "fate": {p: _top(c, FATES) for p, c in fates.items()}, **({"tipping": _top(tips, STARTS)} if tips else {})}
 
 
 def check(w):
-    end = []
-    for policy in w["policies"]:
-        state = dict(enumerate(w["init"]))
-        plan = [policy] * w["rounds"]  # the policy in force in each round
-        if "first" in policy:
-            a, h, b = policy["first"]
-            plan = [w["policies"][a]] * h + [w["policies"][b]] * (w["rounds"] - h)
-        for policy in plan:
-            change = {v: 0 for v in state}
-            for rule in w["rules"] + policy["rules"]:
-                if rule["if"]:
-                    v, op, bound, is_quantity = rule["if"]
-                    bound = state[bound] if is_quantity else bound
-                    if (op == ">=" and state[v] < bound) or (op == "<" and not state[v] < bound):
-                        continue
-                amount = rule["num"] if rule["of"] is None else math.floor(Fraction(rule["num"], rule["den"]) * state[rule["of"]])
-                change[rule["to"]] += amount if rule["sign"] > 0 else -amount
-            state = {v: max(0, state[v] + change[v]) for v in state}
-            for v, cap in policy["caps"]:
-                if state[v] > cap:
-                    state[v] = cap
-        end.append([state[v] for v in sorted(state)])
-    best = _best(w, end)
-    return None if best is None else {"end": end, "best": best}
+    """The same from the wording."""
+    H, n = so.brute(w), w["z"]["rounds"]
+    mass = sum(x for x, _ in H)
+
+    def walker(h, p, v):
+        """One round of policy p as a function: (what the world is like, what the policy has to bear in mind) -> the same a round later."""
+        been = {}
+
+        def go(at):
+            if at not in been:
+                world, note = at
+                if "seq" in p:
+                    m, note = p["seq"][note], 0 if note + 1 == len(p["seq"]) else note + 1
+                elif p["kind"] == "if":
+                    m = p["b"] if world[0][p["f"]] < p["t"] else p["a"]
+                else:
+                    m = [p["a"], p["b"]][note]
+                world = so.again(w, v, h, world, m, False)[0]
+                if p["kind"] == "until" and world[0][p["f"]] >= p["t"]:
+                    note = 1
+                been[at] = world, note
+            return been[at]
+        return go
+
+    begin = lambda u=None: (((*w["start"][:3], w["start"][3] if u is None else u), frozenset(), False), 0)
+
+    def ends(p, hs, v):
+        total = 0
+        for x, h in hs:
+            go, at = walker(h, p, v), begin()
+            for _ in range(n):
+                at = go(at)
+            total += x * (-20 if at[0][2] else sum(a * b for a, b in zip(w["weights"], at[0][0])))
+        return total
+
+    def fate(go, at):
+        slow, fast = go(at), go(go(at))
+        while slow != fast:
+            slow, fast = go(slow), go(go(fast))
+        if slow[0][2]:
+            return "breaks down"
+        moved, x = False, go(slow)
+        while x != slow:
+            moved, x = moved or x[0][0] != slow[0][0], go(x)
+        return "circles" if moved else "settles"
+
+    def chances(outcome):
+        c = {}
+        for x, h in H:
+            y = outcome(h)
+            c[y] = c.get(y, 0) + x
+        return c
+
+    def tipping(h):
+        go = walker(h, w["policies"][w["tipping"]], w)
+        low = [u for u in range(11) if fate(go, begin(u)) == "breaks down"]
+        return str(low[0]) if low else "never"
+
+    v = [Fraction(ends(p, H, w), mass) for p in w["policies"]]
+    deaf = dict(w, measures=[{"do": q["do"], "opens": [[], [], []]} for q in w["measures"]])
+    calm = [ends(p, [(1, H[0][1])], deaf) for p in w["policies"]]
+    fates = {f"P{i + 1}": chances(lambda h: fate(walker(h, w["policies"][i], w), begin())) for i in w["asked"]}
+    tips = chances(tipping) if w["z"]["tip"] else {}
+    first = lambda c, order: next(x for x in order if c.get(x) == max(c.values()))
+    text = lambda c: {k: str(Fraction(x, mass)) for k, x in c.items()}
+    final = {"best": next(f"P{i + 1}" for i, x in enumerate(v) if x == max(v)), "fate": {p: first(c, ("settles", "circles", "breaks down")) for p, c in fates.items()}}
+    if tips:
+        final["tipping"] = first(tips, [*map(str, range(11)), "never"])
+    return {"values": list(map(str, v)), "zero": str(max(v[calm.index(max(calm))], Fraction(sum(v), len(v)))), "fates": {p: text(c) for p, c in fates.items()}, "tips": text(tips), "final": final}
 
 
-def _q(i):
-    return f"Q{i + 1}"
+# ---- the words ----
 
-
-def _name(w, i):
-    v = w["vars"][i]
-    return v if isinstance(v, str) else v[0].format(w["actors"][v[1]]["name"])
-
-
-def _rule_text(r):
-    if r["of"] is None:
-        amount = str(r["num"])
-    else:
-        amount = (f"{r['num']}/{r['den']} of " if r["den"] > 1 else "" if r["num"] == 1 else f"{r['num']} times ") + _q(r["of"])
-    text = f"{_q(r['to'])} {'rises' if r['sign'] > 0 else 'falls'} by {amount}"
-    if r["if"]:
-        v, op, bound, is_quantity = r["if"]
-        text += f", but only in a round that starts with {_q(v)} {'at or above' if op == '>=' else 'below'} {_q(bound) if is_quantity else bound}"
-    return text + "."
+def _policy_text(p):
+    if p["kind"] == "turns":
+        q = [f"M{m + 1}" for m in p["seq"]]
+        return f"{q[0]} in every round." if len(q) == 1 else f"{', then '.join(q)}, then from the beginning again ({', '.join((q * 3)[:6])} and so on)."
+    a, b, f = f"M{p['a'] + 1}", f"M{p['b'] + 1}", so.FIGURES[p["f"]]
+    if p["kind"] == "if":
+        return f"{a} in every round that starts with {f} at {p['t']} or more, {b} in every other round."
+    return f"{a} until {f} has once stood at {p['t']} or more at the end of a round; from the next round on {b}, for good."
 
 
 def render(w):
-    lines = engine.intro(w, positions=False) + ["", "The matter is followed through these quantities, with their values now:"]
-    lines += [f"{_q(i)}. {_name(w, i)}: {v}" for i, v in enumerate(w["init"])]
-    lines += ["", "What happens each round. Every change in a round is worked out from the values at the start of that round, and all are applied together. "
-              "A fraction of a quantity is rounded down to a whole number. A quantity that would fall below 0 is set to 0."]
-    lines += [f"{i}. {_rule_text(r)}" for i, r in enumerate(w["rules"], 1)]
-    lines += ["", f"Policies. Exactly one is in force for all {w['rounds']} rounds."]
-    for i, policy in enumerate(w["policies"]):
-        if i == 0:
-            lines.append("A. Leave things as they are: nothing is added to the rules above.")
-            continue
-        if "first" in policy:
-            a, h, b = policy["first"]
-            lines.append(f"{engine.LETTERS[i]}. Policy {engine.LETTERS[a]} is in force for the first {h} rounds, then policy {engine.LETTERS[b]} for the other {w['rounds'] - h}.")
-            continue
-        parts = [_rule_text(r)[:-1] for r in policy["rules"]]
-        parts += [f"{_q(v)} is held at no more than {cap} (if it would end a round higher, it is set to {cap})" for v, cap in policy["caps"]]
-        lines.append(f"{engine.LETTERS[i]}. {engine.label(w, i - 1)}. As drafted here it means that, in addition, each round, " + "; ".join(parts) + ".")
-    return "\n".join(lines)
+    n = w["z"]["rounds"]
+    first, *rest = so.rules(w, w, n)
+    out = so.tell(w, w["start"]) + ["", f"The decision. {w['polity']} does not decide round by round. It fixes one standing policy now, and the policy says which measure is taken in each round. {first}"] + rest
+    if sum(x["then"][0] == "drift" for x in w["laws"]) > 1:
+        out.append("If several rules in force change the figures at the beginning of a round, their changes are applied one after the other in the order listed.")
+    out += so.menu(w, w) + ["", "Policies on offer. A policy goes by the figures as the round before has left them (in the first round: by the figures as they stand now), before anything else happens in the round."]
+    out += [f"- P{i + 1}: {_policy_text(p)}" for i, p in enumerate(w["policies"])]
+    return "\n".join(out + ["", f"The result is counted once, after round {n}: {so.total(w['weights'])}, in {w['unit']}."])
+
+
+def _and(xs):
+    return ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
 def questions(w, ans):
-    letters = engine.LETTERS[:len(w["policies"])]
-    q1 = (f"Question. Policy {letters[w['ask']]} is in force. What does each quantity stand at after {w['rounds']} rounds?\n"
-          "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{_q(i)}": <integer>' for i in range(len(w["vars"]))) + "}")
-    q2 = (f"Question. For each policy, what does {_q(w['target'])} ({_name(w, w['target'])}) stand at after {w['rounds']} rounds? Under which policy is it "
-          f"{'highest' if w['high'] else 'lowest'}?\n"
-          "End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{x}": <integer>' for x in letters) + ', "best": "<policy letter>"}')
-    a1 = {_q(i): v for i, v in enumerate(ans["end"][w["ask"]])}
-    a2 = dict({x: e[w["target"]] for x, e in zip(letters, ans["end"])}, best=letters[ans["best"]])
-    return [{"q": q1, "answer": a1, "final": json.dumps(a1)}, {"q": q2, "answer": a2, "final": json.dumps(a2), "names": list(letters)}]
+    n, z, asked = w["z"]["rounds"], w["z"], [f"P{i + 1}" for i in w["asked"]]
+    likely = "" if z["hide"] == 0 else " Name the likeliest, given what is known."
+    q = [f"Question. (1) Which policy has the highest {'' if z['hide'] == 0 else 'average '}result after {n} rounds?{so.averaged(w)} Credit grows with what a policy brings, so a good policy that is not the best may earn part.",
+         f"(2) Now suppose that a policy is followed not for {n} rounds but for ever, with everything else as described. Its course then has one of these fates:",
+         "- settles: from some round on, all four figures at the end of a round are the same as at the end of the round before, for good (whichever measures are taken)" + (", and public order never breaks down." if z["tip"] else "."),
+         "- circles: the figures never come to rest like that" + (", and public order never breaks down either" if z["tip"] else "") + ". They keep changing, and in the end they run through the same series of rounds again and again."]
+    if z["tip"]:
+        q.append("- breaks down: at the end of some round, however late, unrest stands at 10 and public order breaks down.")
+    q.append(f"What is the fate of {_and(asked)}, each starting from the figures as they stand now?" + likely.replace("likeliest", "likeliest fate for each"))
+    if z["tip"]:
+        q.append(f"And the tipping point of P{w['tipping'] + 1}: suppose unrest stood at another figure now, with the other three figures as stated. What is the lowest starting figure for unrest, from 0 to 10, with which P{w['tipping'] + 1} breaks down if followed for ever? "
+                 "Only the end of a round counts, so a start at 10 is not yet a breakdown; and a policy that breaks down from one figure need not do so from every higher one. If it breaks down from none of them, the answer is \"never\"." + likely)
+    form = '{"best": "P<number>", "fate": {' + ", ".join(f'"{p}": "<fate>"' for p in asked) + "}" + (', "tipping": "<number or never>"' if z["tip"] else "") + "}"
+    q.append(f"Parts (1) and (2) count the same{', and within (2) every answer counts the same' if len(asked) + z['tip'] > 1 else ''}. End with a last line in exactly this form: FINAL: {form}")
+    return [{"q": "\n".join(q), "answer": ans, "final": json.dumps(ans["final"]), "w": w}]
+
+
+# ---- scoring ----
+
+def _chance(c, x, among):
+    c = {k: Fraction(v) for k, v in c.items()}
+    x = " ".join(str(x).lower().split()) if isinstance(x, (str, int)) and not isinstance(x, bool) else ""
+    return so.share(c.get(x, Fraction(0)), Fraction(1, among), max(c.values()))
+
+
+def parts(question, final):
+    """{part: 0 to 1}."""
+    w, a = question["w"], question["answer"]
+    v, i = [Fraction(x) for x in a["values"]], so.number(so.named(final, "best"), "P", len(w["policies"]))
+    fate = so.named(final, "fate")
+    out = {"best": 0.0 if i is None else so.share(v[i], Fraction(a["zero"]), max(v))}
+    out.update({p: _chance(c, so.get(fate, p), 3 if w["z"]["tip"] else 2) for p, c in a["fates"].items()})
+    if a["tips"]:
+        out["tipping"] = _chance(a["tips"], so.named(final, "tipping"), len(STARTS))
+    return out
 
 
 def score(question, final):
-    """Fraction of the stated values that are right; the best policy counts as one more value, and only when every
-    value beside it is right (alone it is one of a few letters)."""
-    o, a = obj(final), question["answer"]
-    values = [same_num(get(o, k), v) for k, v in a.items() if k != "best"]
-    return fraction(values + ([all(values) and same_name(get(o, "best"), a["best"])] if "best" in a else []))
+    """Half for the policy, half for the long run."""
+    p = parts(question, final)
+    run = [v for k, v in p.items() if k != "best"]
+    r = (p["best"] + sum(run) / len(run)) / 2
+    return 1.0 if r > 1 - 1e-9 else r
+
+
+def baseline(q, kind, rng):
+    w = q["w"]
+    offer = FATES if w["z"]["tip"] else FATES[:2]
+    if kind in ("do_nothing", "random"):
+        one = (lambda xs: xs[0]) if kind == "do_nothing" else rng.choice
+        return {"best": f"P{one(range(len(w['policies']))) + 1}", "fate": {f"P{i + 1}": one(offer) for i in w["asked"]}, **({"tipping": one(STARTS[::-1])} if w["z"]["tip"] else {})}
+    if kind == "greedy" and w["z"]["hide"] > 1:  # takes every party for what it mostly seems to want, and reckons with that
+        r, W, ps = so.readers(w)["single"], so.World(w), w["policies"]
+        rows = [_rows(w, W, r, p) for p in ps]
+        return _final([_worth(W, x, w["z"]["rounds"]) for x in rows], {f"P{i + 1}": so.odds(rows[i], _fate) for i in w["asked"]}, _tips(w, W, r, ps[w["tipping"]]) if w["z"]["tip"] else {})
+    return None
 
 
 def make(seed, level, archetype=None):
