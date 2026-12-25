@@ -16,6 +16,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E7](top-levels/E7-room-above-level-10.md) | can the stated dilemmas grow past level 10? | little room with the present solvers |
 | [E8](top-levels/E8-core-and-frontier.md) | one count or two, and does time belong in it? | two counts; tokens beside them, no time |
 | [E9](calibration/E9-full-baseline.md) | how do models do on the whole benchmark? | running |
+| [E10](top-levels/E10-depth-and-breadth.md) | do levels 8 to 10 get deeper, or only larger? | mostly larger; depth to be added and tested |
 
 ## Rules for an entry
 

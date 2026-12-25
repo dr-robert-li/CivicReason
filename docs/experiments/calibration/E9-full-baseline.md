@@ -42,3 +42,30 @@
 | Haiku 5.5 low | 7.29 | 7.05 to 7.53 | 5.75 | 5.26 to 6.24 |
 
 All pairs are separable by this method on both counts, except Opus low and Sonnet high.
+
+## Progress, 2026-12-24, second entry (interim; no rule has been applied yet)
+
+- Fable 5.2 high is complete after its limit was lifted: 393 more requests, 584 in all, no errors left. Core 9.26 (9.09 to 9.43), Frontier candidates 7.75 (7.15 to 8.35).
+  It is not separable from Opus low or Sonnet high on either count.
+- Fable's score is held down by the output limit. Of its 18 replies cut at 128,000 tokens, 16 are at levels 8 to 10 of the eight stated dilemmas and `search`. In those 27 cells it was
+  right on 7, wrong on 4 and cut on 16; Opus high was right on 18, wrong on 7 and cut on 2. What Fable would have answered is not known. This bears on the third test for the Frontier (replies fit
+  the output limit), which will be read for each candidate.
+- granite-4.1-8b is complete: Core 1.05 (0.83 to 1.26), Frontier candidates 1.25 (0.76 to 1.74).
+- Gemma with thinking off was running at 157 tokens a second over 12 replies. A one-minute trial gave 337 at 32 and 464 at 48, so the queue was restarted with 40 at once (32 with
+  thinking on). The 51 finished answers were kept. The 12 unfinished ones were dropped unread and are asked again; long replies are over-represented among them.
+  The number at once is recorded in each row.
+
+## Change to the run, 2026-12-25, made after answers had been read
+
+- Gemma with thinking off is complete: Core 2.81 (2.50 to 3.11), Frontier candidates 3.12 (2.39 to 3.86). 97 of 584 replies were cut at 32,000 tokens.
+- With thinking on and a limit of 128,000, Gemma had 41 answers after eight hours. 12 of them ran to the limit, 11 on `aggregation`, and each of the 12 was repeating itself when it was cut. Of the 41,
+  19.5 were right at 128,000 and at 64,000, and 18.3 at 32,000.
+- The output limit is now 32,000 for Gemma with thinking and for Qwen4, not 128,000 as named at the start. The user decided this after seeing those counts. Reasons: the time it would take, and one limit for
+  all local models. For a comparison with the Claude settings, use their levels cleared within 32,000 tokens.
+- 80 answers were in when the run was stopped. They are kept, and a reply over 95% of 32,000 tokens counts as cut off (44 of 80; right 30.5 before, 29.3 after), so that no question that ran too long gets a second
+  try. `runs/tools/recap.py`; the rows as they were are in `gemma-4-26b-a4b-thinking-128k.jsonl`.
+- The 32 replies in progress were dropped unread and are asked again. Some had probably passed 32,000 tokens already, so Gemma with thinking gets a second try on those, which favours it slightly.
+- Qwen4 is served with 20 slots of 60,000 tokens, not 8 of 150,000.
+- Checked at 350 of 584 answers (2026-12-25, 20:36): the limit of 32,000 holds Gemma with thinking down more than the first 41 answers suggested. Of the 270 replies asked at that limit 155 were cut, and only about 41
+  of those were repeating themselves (the end of the reply compresses better than that of any finished one); the rest were still reasoning. On the same 350 requests it
+  is right on 120.2 and with thinking off on 111.5; at levels 8 to 10, 88 of 97 replies were cut. Its score is to be read as levels cleared within 32,000 tokens, not as what it can do without a limit. The run goes on unchanged.
