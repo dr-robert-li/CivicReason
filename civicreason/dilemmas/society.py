@@ -562,14 +562,14 @@ def tell(w, now):
     if L < 2:
         out += ["Each party has one aim, and it never changes."]
     else:
-        out += ["Each party has two aims. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Which figure and which level differ from party to party and never change."]
-        t = lambda p, q: (f"{w['links'][p - 1].format(a=P[0], b=P[1], c=P[2])}, and {P[p]}'s agenda is about {P[q]}: it is either exactly {P[q]}'s everyday aim, or exactly {P[q]}'s agenda, or the exact opposite of one of these two (every + and − turned round).")
+        out += ["Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same."]
+        t = lambda p, q: (f"{w['links'][p - 1].format(a=P[0], b=P[1], c=P[2])}, and {P[p]}'s agenda is about {P[q]}: it is either exactly {P[q]}'s everyday aim, or exactly {P[q]}'s agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.")
         out += [t(p, p - 1) for p in (1, 2) if linked(L, p)]
         if z["turn"]:
             span, about = TURN[max(z["rows"])], [P[p] for p in (1, 2) if linked(L, p)]
-            out += [f"The occasions in the record are numbered in order of time and are the same for all parties. At one of the occasions from {span[0]} to {span[-1]} (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. "
-                    + ", and ".join([f"{P[p]}'s agenda became another aim" for p in range(3) if not linked(L, p)] + ([f"for {' and '.join(about)} it was settled anew which of the four {'their agendas are' if len(about) > 1 else 'its agenda is'}, counted from the aims the other party has from then on"] if about else []))
-                    + " (so a party that worked for another may since have worked against it). Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties speak of themselves as if nothing had changed. Nothing has turned since, and nothing will during what is asked below."]
+            out += [f"The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from {span[0]} to {span[-1]} (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. "
+                    + ", and ".join([f"{P[p]}'s agenda was drawn anew from all possible aims (by chance it may have come out the same)" for p in range(3) if not linked(L, p)] + ([f"for {' and '.join(about)} it was settled anew which of the four {'their agendas are' if len(about) > 1 else 'its agenda is'}, counted from the aims the other party has from then on (this too may come out as before)"] if about else []))
+                    + " (so a party that worked for another may since have worked against it). Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below."]
     if L == 0:
         return out + ["", "What the parties want is known:"] + [f"- {P[p]}: its aim is {total(m[0])}." for p, m in enumerate(w["truth"])]
     if w.get("told"):
@@ -616,7 +616,7 @@ def ahead(w, v):
     who = [P[p] for p in range(3) if v["ahead"][p]]
     if not who:
         return ""
-    return (f" {' and '.join(who)} {'has' if len(who) == 1 else 'have'} learned to look ahead: the parties know what the others want, and {'it picks' if len(who) == 1 else 'each of these picks'} the open deed that leaves the highest value of its aim "
+    return (f" {' and '.join(who)} {'has' if len(who) == 1 else 'have'} learned to look ahead: a party that looks ahead knows every other party's aims, agenda and trigger and how it chooses, and {'it picks' if len(who) == 1 else 'each of these picks'} the open deed that leaves the highest value of its aim "
             "once all those after it in the round have reacted (the first listed of equals), the aim being the one in force when it acts. The others look no further than their own deed.")
 
 
@@ -627,7 +627,8 @@ def law_text(w, law):
     kind, *arg = law["then"]
     then = {"wear": lambda: f"people have learned to get round it, and M{arg[0] + 1} brings instead: {change(arg[1])}", "shut": lambda: f"{code(arg[0], arg[1])} is closed to {P[arg[0]]}",
             "drift": lambda: f"every round begins, before the measure, with this change: {change(arg[0])}"}[kind]()
-    return f"{when}, {then}."
+    keep = " It opens the same deeds as before." if kind == "wear" and any(q.get("opens") for q in w.get("measures") or []) else ""
+    return f"{when}, {then}.{keep}"
 
 
 def menu(w, v):

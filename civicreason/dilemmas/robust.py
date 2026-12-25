@@ -175,15 +175,15 @@ def questions(w, ans):
     n, tests = w["z"]["rounds"], list(w["best"])
     a_plan = ("A plan is the measure taken." if n == 1 else f"{w['polity']} sees after each round whether the event happened, and may choose the next measure accordingly; it settles the plan beforehand and does not use what the parties did. "
               "A plan names the measure for the first round, and what to do in the rounds left if the event happened in that round (yes) and if it did not (no).")
-    test = {"average": "the highest result" if not w["event"] else "the highest average result, the event being as likely in each round as stated",
-            "worst": "the highest result if the event falls out in every round in the worst way for that plan (it may happen or not in any round, however small its chance; a plan is worth its lowest result over all the ways the event can fall out, each result being averaged first as said next)"}
+    test = {"average": "the highest result" if not w["event"] else "the highest average result, the event being as likely in each round as stated (worked out for each possibility of what the parties want by itself, as the figures differ)",
+            "worst": "the highest result if the event falls out in every round in the worst way for that plan (in any round it may happen or not, even where its chance is 0 or 100 percent: for every way the event can fall out over the rounds, take the plan's result, averaged as said next; the plan is worth the lowest of these)"}
     q = [f"Question. (1) {a_plan} " + ("Which plan has " + test["average"] + "?" if len(tests) == 1 else f"Which plan has (average) {test['average']}, and which has (worst) {test['worst']}?") + so.averaged(w)
          + " Credit grows with what a plan brings, so a good plan that is not the best earns part.",
-         "(2) What would the party do in each of these situations, taken by themselves, with nobody after it?" + ("" if w["z"]["hide"] == 0 else " Name the likeliest deed.")] + so.situation_text(w, w["next"])
+         "(2) What would the party do in each of these situations, taken by themselves, with its aims as they are today, nobody after it, and none of the rules above closing a deed?" + ("" if w["z"]["hide"] == 0 else " Name the likeliest deed.")] + so.situation_text(w, w["next"])
     form = '"M<number>"' if n == 1 else "<plan>"
     if n > 1:
         q.append('A plan for one round is just "M<number>"; a plan for more rounds is {"do": "M<number>", "yes": <plan for the rounds left>, "no": <plan for the rounds left>}.')
-    q.append("The two parts count the same. End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{t}": {form}' for t in tests) + ', "next": [' + ", ".join(f'"<{"abcdefgh"[i]}>"' for i in range(len(w["next"]))) + "]}")
+    q.append("The two parts count the same. End with a last line in exactly this form: FINAL: {" + ", ".join(f'"{t}": {form}' for t in tests) + ', "next": [' + ", ".join(f'"<deed in {"abcdefgh"[i]}>"' for i in range(len(w["next"]))) + "]}")
     final = {**{t: _spell(_tuple(p[0])) for t, p in w["best"].items()}, "next": ans["next"]}
     return [{"q": "\n".join(q), "answer": ans, "final": json.dumps(final), "w": w}]
 
