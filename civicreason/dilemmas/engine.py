@@ -21,6 +21,7 @@ import copy
 import functools
 import json
 import random
+import re
 from pathlib import Path
 
 from civicreason import common
@@ -54,7 +55,7 @@ _CLOSE = ["What follows states the case in figures, and the figures alone decide
 
 
 def _table():
-    """The archetype rows, each with its story phrases: {"stake", "origin", "hard": variants, "roles": {role: (wants, fears)},
+    """The archetype rows, each with its story phrases: {"stake", "origin", "hard": variants, "ties": the two clauses, "roles": {role: (wants, fears)},
     "levers": {lever: what it does}, "usual": {lever: its usual direction for each role, in the order of the roles}}."""
     rows, blocks, block = [], {}, None
     for line in (Path(__file__).parent / "archetypes.md").read_text().splitlines():
@@ -72,10 +73,11 @@ def _table():
     for a in rows:
         b = blocks.get(a["name"], {})
         assert len({x.lower() for x in a["levers"] + _SPARE}) == len(a["levers"]) + len(_SPARE), ("a lever is named twice", a["name"])
-        a["story"] = {**{k: b.get(k, "").split(" / ") for k in ("stake", "origin", "hard")},
+        a["story"] = {**{k: b.get(k, "").split(" / ") for k in ("stake", "origin", "hard", "ties")},
                       "roles": {r: tuple(x.split(" ", 2)[2] if i == 0 else x.split(" ", 1)[1] for i, x in enumerate(b[r].split("; "))) for r in a["roles"] if r in b},
                       "levers": {x: (b | spare).get(x, "") for x in a["levers"] + _SPARE},
                       "usual": {x: _usual(b.get(">" + x, ""), a) for x in a["levers"] + _SPARE}}
+        assert [set(re.findall(r"{.*?}", t)) for t in a["story"]["ties"]] == [{"{a}", "{b}"}, {"{b}", "{c}"}], ("two ties", a["name"])
     return rows
 
 

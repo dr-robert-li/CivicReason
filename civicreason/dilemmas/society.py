@@ -53,8 +53,6 @@ DEEDS = [("calls its people out on the streets", (-1, 0, -1, 1)), ("moves its mo
          ("puts its projects on hold", (-1, -1, 1, 0)), ("publishes the minutes", (1, 0, 0, 1))]
 EVENTS = [("the largest lender pulls out", (0, -1, -1, 1)), ("a strike is called", (0, -1, -1, 1)), ("a scandal breaks", (-1, 0, 0, 1)), ("the harvest fails", (0, -1, -1, 1)), ("an old debt is repaid early", (1, 0, 1, 0))]
 FORCE = ["light", "moderate", "strong", "full"]
-LINKS = [["{b} lives off contracts from {a}", "{b} owes {a} a large debt", "{b} was founded by people from {a}", "{b} holds its place at the table through {a}"],
-         ["{c} sells most of what it has to offer to {b}", "{c} shares its offices with {b}", "{c} has long competed with {b} for the same support", "{c} depends on {b} for its information"]]
 FOUR = [lambda a, g: a, lambda a, g: g, lambda a, g: neg(a), lambda a, g: neg(g)]  # what a linked agenda can be, given the aims of the party it is about
 
 
@@ -121,7 +119,7 @@ def people(rng, arch, x, parties=3):
         was.append(old if w["turn"] else new)
         truth.append([own, new, rng.choice(TRIGGERS)])
     w["truth"], w["was"] = truth, was
-    w["links"] = [rng.choice(q) for q in LINKS]
+    w["links"] = arch["story"]["ties"]  # why the second party has a stake in the first, and the third in the second
     w["record"] = []
     for p in range(3):
         rows = []
@@ -565,7 +563,7 @@ def tell(w, now):
         out += ["Each party has one aim, and it never changes."]
     else:
         out += ["Each party has two aims. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Which figure and which level differ from party to party and never change."]
-        t = lambda p, q: (f"{w['links'][p - 1].format(a=P[0], b=P[1], c=P[2])}, and its agenda is about {P[q]}: it is either exactly {P[q]}'s everyday aim, or exactly {P[q]}'s agenda, or the exact opposite of one of these two (every + and − turned round).")
+        t = lambda p, q: (f"{w['links'][p - 1].format(a=P[0], b=P[1], c=P[2])}, and {P[p]}'s agenda is about {P[q]}: it is either exactly {P[q]}'s everyday aim, or exactly {P[q]}'s agenda, or the exact opposite of one of these two (every + and − turned round).")
         out += [t(p, p - 1) for p in (1, 2) if linked(L, p)]
         if z["turn"]:
             span, about = TURN[max(z["rows"])], [P[p] for p in (1, 2) if linked(L, p)]
