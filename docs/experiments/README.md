@@ -21,6 +21,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E12](top-levels/E12-worst-case.md) | is an answer that must hold in the worst case harder, at the same size? | no: 98% right without, 93% with, replies three times as long |
 | [E13](top-levels/E13-missing-facts.md) | can the engine score decisions made with missing facts? | the scoring works and tells Haiku from Opus; no room above Opus (100) |
 | [E14](top-levels/E14-orders.md) | are consequences of consequences harder than the same amount of work? | not shown (6 points, range -1 to 13); Opus has 100 at order 4 |
+| [E15](top-levels/E15-hidden-aims.md) | is a case harder when the aims of the others are hidden, in layers? | rule written, running |
 
 ## Rules for an entry
 
