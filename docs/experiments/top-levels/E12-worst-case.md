@@ -29,3 +29,24 @@ The same as in E11.
 
 Limits known now: the filters choose cases that are hard in the worst case, not in the base version (about 1 `slots` draw in 200 is kept), as a real level would, so a fall says that such cases can be made, not that every
 case with this rule is harder. Holding against several outcomes also means more checking; the last point of rule 1 is there for that. Two types only.
+
+## Result (2026-12-26)
+
+216 of 216 answered or cut, no errors. Cases, code and analysis unchanged from before the run (checked by hash).
+
+| | Right, base % | Right, deep % | Cut, base / deep % | Median tokens, base / deep | Median of deep / base |
+|---|---:|---:|---:|---:|---:|
+| All | 98.1 | 92.6 | 0.0 / 0.9 | 7.7k / 23.8k | 3.00 |
+| Opus high | 97.2 | 97.2 | 0.0 / 0.0 | 5.8k / 20.5k | 3.29 |
+| Opus low | 97.2 | 86.1 | 0.0 / 0.0 | 4.6k / 16.3k | 2.75 |
+| Sonnet high | 100.0 | 94.4 | 0.0 / 2.8 | 19.6k / 61.4k | 2.92 |
+| `rescue` | 100.0 | 87.0 | 0.0 / 1.9 | 4.7k / 25.3k | 5.07 |
+| `slots` | 96.3 | 98.1 | 0.0 / 0.0 | 11.6k / 21.0k | 1.88 |
+
+- By rule 1 this kind of depth does not count: the share right fell by 5.6 points (15 needed), one-sided p 0.13, and replies became three times as long (at most twice allowed). It fell for two of the three settings.
+- By rule 2 neither type is a candidate: `rescue` fell by 13 points, `slots` rose by 2.
+- By rule 4 the search for depth in these types stops. Levels 8 to 10 of the stated dilemmas are described as harder search and sized so that replies fit the limit.
+
+Looked at afterwards: of 8 wrong `deep` answers 5 were grants that hold and cost 1 or 2 too much, 1 did not hold, 1 was cut, and 1 `slots` plan was 1 above the best. The models did the extra work and nearly always got it right. Together with E11:
+at a size strong models master, neither a rule that links steps nor an answer that must hold in the worst case takes them far below their score; the second costs them tokens instead.
+Not shown: that depth is never hard, or what happens at larger sizes.
