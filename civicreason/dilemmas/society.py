@@ -184,7 +184,7 @@ def minds(w, links=True, cap=None):
     """[(weight, (mind of party 1, 2, 3))]: every set of aims in force today that fits all that is known, or None when there are more than `cap` (by default the dial's).
     The weight counts the pasts and the manners of speaking that lead there. links=False leaves out what the links say."""
     hide, cap = w["z"]["hide"], cap or w["z"]["cap"]
-    if hide == 0:
+    if hide == 0 or w.get("told"):
         return [(1, tuple((tuple(a), tuple(g), tuple(t)) for a, g, t in w["truth"]))]
     if hide == 1:
         each = []
@@ -231,7 +231,7 @@ def minds(w, links=True, cap=None):
 def brute(w):
     """The same sets by another way: party by party every everyday aim, agenda, trigger and turn is lived through occasion by occasion, and what was said is replayed for each manner."""
     z = w["z"]
-    if z["hide"] == 0:
+    if z["hide"] == 0 or w.get("told"):
         return [(1, tuple((tuple(a), tuple(g), tuple(t)) for a, g, t in w["truth"]))]
     ends = lambda p, s, a: {d: dot(a, [min(10, max(0, x + y)) for x, y in zip(s, w["effects"][p][d])]) for d in range(8)}
 
@@ -519,7 +519,12 @@ def _known(key):
 
 def known(w):
     """`minds`, remembered."""
-    return _known(json.dumps({k: w[k] for k in ("z", "effects", "record", "said", "truth")}, sort_keys=True))
+    return _known(json.dumps({k: w.get(k) for k in ("z", "effects", "record", "said", "truth", "told")}, sort_keys=True))
+
+
+def twin(w):
+    """The same case with the aims told, the record and all else as they were: what hiding them costs is the difference. For calibration only."""
+    return dict(w, told=True)
 
 
 # ---- the words ----
@@ -569,9 +574,11 @@ def tell(w, now):
                     + " (so a party that worked for another may since have worked against it). Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties speak of themselves as if nothing had changed. Nothing has turned since, and nothing will during what is asked below."]
     if L == 0:
         return out + ["", "What the parties want is known:"] + [f"- {P[p]}: its aim is {total(m[0])}." for p, m in enumerate(w["truth"])]
+    if w.get("told"):
+        out += ["", "What the parties want today is known:"] + [f"- {P[p]}: its {'aim' if L < 2 else 'everyday aim'} is {total(a)}" + ("" if L < 2 else f"; its agenda is {total(g)}, in force whenever {FIGURES[f]} is {t} or more") + "." for p, (a, g, (f, t)) in enumerate(w["truth"])]
     hidden = "what the parties want" + ("" if L < 2 else ", nor when an agenda is in force") + (", nor when things turned" if z["turn"] else "") + (", nor who tells the truth" if z["lies"] else "")
-    out += ["", f"Nobody has told {w['polity']} {hidden}. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.",
-            "", "The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it."]
+    out += [] if w.get("told") else ["", f"Nobody has told {w['polity']} {hidden}. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were."]
+    out += ["", "The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it."]
     for p in range(3):
         out += [f"{P[p]}:"] + ["- " + (f"occasion {i + 1}: " if z["turn"] else "") + f"{figures(r['s'])}; open {codes(p, r['open'])}; did {code(p, r['did'])}" for i, r in enumerate(w["record"][p])]
     if z["asked"]:
@@ -631,7 +638,7 @@ def menu(w, v):
 
 
 def averaged(w):
-    return "" if w["z"]["hide"] == 0 else " Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is."
+    return "" if w["z"]["hide"] == 0 or w.get("told") else " Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is."
 
 
 # ---- scoring ----
