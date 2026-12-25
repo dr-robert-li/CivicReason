@@ -37,3 +37,27 @@ Models: Opus 5.6 high, Opus 5.6 low, Haiku 5.5 low; limit 128,000; one mixed ord
 
 If all hold, orders are a source of difficulty of their own and a ladder can be built on them. If 1 holds and 2 does not, orders are a way of adding work without a longer text and are to be described so. If 1 fails, or 3 fails, orders up to 4 give no room above
 strong models at this size. Six cases a cell: single cells are for orientation. The words are a prototype's: some events and reactions have effects that make little sense, and would have to be given usual directions as the levers have now.
+
+## Result (2026-12-26)
+
+126 of 126 answered or cut, no errors. Cases, code and analysis unchanged from before the run (checked by hash).
+
+| Mean score (median tokens) | deep1 | deep2 | deep3 | deep4 | wide3 | wide4 | wide4x |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Opus high | 100 (2.1k) | 100 (4.2k) | 100 (8.7k) | 100 (13.6k) | 100 (6.0k) | 100 (7.4k) | 100 (9.6k) |
+| Opus low | 100 (1.9k) | 100 (3.8k) | 100 (6.1k) | 100 (12.0k) | 94 (4.9k) | 100 (5.1k) | 100 (7.3k) |
+| Haiku low | 83 (4.7k) | 100 (19.3k) | 87 (54.5k) | 45 (79.8k) | 92 (49.5k) | 83 (75.8k) | 56 (40.4k) |
+| All three | 94.4 | 100.0 | 95.7 | 81.8 | 95.5 | 94.4 | 85.3 |
+
+| Rule | Met? |
+|---|---|
+| 1. deep2 at least 15 above deep4, range above 0 | yes, 18.2 (11.0 to 26.0), all of it Haiku |
+| 2. wide3 and wide4 at least 10 above deep3 and deep4, range above 0 | **no**, 6.2 (-1.1 to 13.4) |
+| 3. Opus high at most 90 on deep4 | **no**, 100 |
+| 4. Under 10% of deep4 cut; tokens at most twice those of the wide cases | **no**: 11.1% cut (2 of 18, both Haiku); tokens 1.74 times |
+
+- By the rule, orders are a way of adding work without a longer text, and up to order 4 at this size they give no room above strong models. That deep cases are harder than wide ones with as much to work out is not shown; with six cases a cell a
+  difference of a few points cannot be ruled out either. Haiku's 45 against 83 on order 4 is for orientation only.
+- Opus finds the best plan of an order 4 case, 625 different rounds, in 12 to 14 thousand tokens.
+- E11 to E14 together: four ways of making a case deeper (rules that link steps, the worst case, missing facts, consequences of consequences), and at the sizes tried none takes Opus high below 94. In all four every rule of the case was stated in full, and
+  then a strong model works it out. Not tried: cases in which the rules themselves have to be learned from what is known of the past, and larger cases of the new kinds.
