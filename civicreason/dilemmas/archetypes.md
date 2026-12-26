@@ -5,8 +5,8 @@ This table is data: `engine.py` reads it. One row per archetype. Nothing in the 
 - theme: one of the 15 themes. scales: M municipal, S state, W world of blocs.
 - parties: role names, separated by `;`. The generator gives each party an invented name. In rows marked
   `mirror`, the first two parties are the two sides whose places are exchanged in the second copy.
-- levers: names of the policy levers, options or measures, separated by `;`.
-- tension: one sentence, printed at the top of the scenario.
+- levers: names from which a scenario takes its measures, options, settlements or schemes, separated by `;`.
+- tension: one sentence, printed in the opening paragraph of the scenario.
 - suits: the question types this archetype is used for.
 - mirror: `yes` for contested scenarios. They are asked twice with the first two parties exchanged, and the item
   gets the lower of its two scores.
@@ -130,17 +130,13 @@ Also data: `engine.py` reads these blocks. One block per archetype, under its na
   `{a}`, `{b}`, `{c}` stand for the names of parties 1, 2 and 3. A tie never says whether a party is for or
   against the other. In a mirrored archetype it holds whichever of the two sides comes first.
 - one line per party role: what the party wants and what it fears, in the form `wants to ...; fears ...`.
-- one line per lever: what the lever does, then after ` > ` its usual direction: the roles it usually helps and
-  the roles it usually hurts. A role in neither list is left alone by the lever and is never moved by it. Every
-  lever usually helps some role and usually hurts some role, so no lever is free. The three spare levers (used
-  when a scenario needs more than five) have a direction line in every block and their description once, at
-  the end.
-- in a mirrored archetype the two sides are in neither list: the scenario is asked twice with the sides
-  exchanged, so which of them a lever favours is drawn and stated as part of the draft.
+- one line per lever: what the lever does. The three spare levers (used when a scenario needs more than five) have
+  their description once, at the end.
+- what stands after ` > ` in a lever's line is not read any more. Before version 0.6 it gave the lever's usual
+  direction: the roles it usually helps and the roles it usually hurts.
 
-A scenario draws which of these roles a lever touches and by how much; the direction is the one written here,
-except for a stated minority of effects (one in six) that run the other way and say why. Nothing here carries
-an answer. The figures stated in a scenario are its only facts.
+Nothing here carries an answer. What a measure does and what the parties can do is drawn for every scenario and has
+no tie to these words; the scenario itself says that only the figures and rules stated in it count.
 
 ### Sovereign debt crisis with competing claimants
 - stake: What is at stake is who is paid, how much and when, out of a public purse that cannot cover what it has promised. / At stake is the order in which the claims on an empty treasury are met, and how much of each is written off.

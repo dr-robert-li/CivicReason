@@ -10,20 +10,21 @@ A benchmark of civic reasoning for language models. Every question is generated 
 answer is computed by a solver and confirmed by a second, independent computation. Nobody wrote the questions or
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
-**Status: pre-release `v0.5.0` (specification draft 0.5).** The benchmark runs from end to end, but its levels
-are still being calibrated, the specification is not frozen and no scores are published as results. The
-[pilot leaderboard](#pilot-leaderboard) below is illustrative. Results from this draft are not comparable with
-later versions. Draft 0.4 had 14 Dilemmas question types and 2,562 questions; what changed is
-in the [changelog](CHANGELOG.md). The first release proper is 1.0, the frozen specification.
+**Status: draft 0.6 of the specification.** The benchmark runs from end to end, but its levels are still being
+calibrated, the specification is not frozen and no scores are published as results. The
+[pilot leaderboard](#pilot-leaderboard) below is older and illustrative. Results from this draft are not comparable with
+earlier or later versions. Draft 0.6 rebuilds thirteen of the question types and changes what a level is; see the
+[changelog](CHANGELOG.md). The last tagged pre-release is `v0.5.0`. The first release proper is 1.0, the frozen
+specification.
 
 ## At a glance
 
 | | |
 |---|---|
 | Tiers | Foundations (8 modules) and Dilemmas (22 question types) |
-| Levels | 10 in every module and question type |
-| Size | 3,042 scored questions in 3,441 requests (six scenarios per module and level; `--per-cell N` runs fewer, with coarser scores) |
-| Prompts | up to about 18,400 tokens |
+| Levels | 6 in every module and question type, as a working assumption; calibration may change the number |
+| Size | 1,368 scored questions in 1,526 requests (six scenarios per module and level; `--per-cell N` runs fewer, with coarser scores) |
+| Prompts | up to about 19,400 tokens |
 | Replies | up to the model's own maximum output, thinking and answer together (128,000 tokens sent where none is given) |
 | Protocol | chat completion only: no tools, no retrieval, no judge model |
 | Needs | Python 3.10 or later, no packages |
@@ -31,7 +32,7 @@ in the [changelog](CHANGELOG.md). The first release proper is 1.0, the frozen sp
 ## Quick start
 
 ```
-git clone --branch v0.5.0 https://github.com/dr-robert-li/CivicReason
+git clone https://github.com/dr-robert-li/CivicReason
 cd CivicReason
 python -m civicreason.run --demo
 python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out results/my-model.jsonl
@@ -51,27 +52,42 @@ Hosted models, keys, cost caps, batches and partial runs are in [docs/running.md
   hard limits, who wins under a voting rule, who is worst off under a tax package, what a statute says about a
   case, whether a bill passes, which lines of a summary the record does not back, and whether the answer follows
   when the two sides swap positions.
-- **Dilemmas** puts the same kind of exact question inside scenarios with the structure of hard public problems:
-  a debt that cannot be paid in full, a shared resource being run down, a reform every direct route to which is
-  vetoed, a settlement a group can walk out of. See [docs/dilemmas.md](docs/dilemmas.md).
+- **Dilemmas** has 22 question types about decisions with the structure of hard public problems.
+  - Thirteen are scenarios in one shared world. A polity has to choose, and three parties react for reasons of their own,
+    which it is not told. It has a record of what they did and some of what they said, and what they said may be untrue.
+    Which plan is best, which settlement holds, which promise is kept, who gives way?
+  - Nine state everything they need and ask for a best choice: the cheapest set of measures that serves everybody, and
+    eight short dilemmas.
 
-| Levels | What changes |
-|---|---|
-| 1 to 5 | scenarios grow, and more rules, exceptions and trade-offs interact |
-| 6 and 7 | the same questions with further rules that act on one another |
-| 8 to 10 | a best choice, or the one choice that fits, among more possibilities than can be tried one by one |
+  See [docs/dilemmas.md](docs/dilemmas.md).
 
-The top levels are built with room for models stronger than today's.
+Where facts are missing, an answer is scored by what it brings on average over everything that fits what is known. The
+best score goes to the best that can be known, and not to a lucky guess.
+
+Difficulty goes up a dial of points, from small cases to large ones. In the thirteen scenario types the points also hide
+more: at first nothing, then aims, then second aims that take over at times, aims that turn on another party, and
+parties that have changed sides. Around them events happen and rules come into force through what is done. A level is
+one point of the dial. The levels are listed in `civicreason/config.json`.
+
+### What it does not show
+
+- Hidden aims make the work longer. They were not shown to make strong models err. In a pilot on four of the thirteen
+  types, telling a strong model the aims raised its score by 0.3 points at high effort and by 1.6 at low effort. So no
+  claim is made that these types test a deeper kind of reasoning.
+- On those four types strong Claude settings are near the top at every point. The types separated weaker models from
+  stronger ones. How the pilot was run and what it found is in
+  [E16](docs/experiments/draft-0.6/E16-design.md).
 
 ## Reading a result
 
 - The headline is levels cleared: the shares right at each level, added up from level 1. It has a 95% interval, and says "or more" where a
   model is still right half of the time at the top level. Harder levels can be added without changing what earlier levels gave.
-  A second count, the Frontier, covers the few question types meant to go on past level 10 and is never blended with the first.
-  (`v0.5.0` prints a 0 to 100 score as its headline.) There is no pass mark: the benchmark ranks.
+  A second count, the Frontier, covers the few question types meant to go on past the last level and is never blended with the first.
+  There is no pass mark: the benchmark ranks.
 - An item with no usable answer scores zero, whatever the reason. A reply that ran out of tokens has not answered.
-- In Dilemmas, where more than one answer can be valid, any valid answer scores in full: a proposal is run through
-  the scenario's own rules and is not compared with one stored answer.
+- In Dilemmas an answer is run through the scenario's own rules and is not compared with one stored answer. Any best answer
+  scores in full. In the thirteen scenario types credit grows with what an answer brings: 0 is a named short way or an
+  even guess, 1 is the best that can be known.
 - The benchmark never scores a view of what is right.
 - Results obtained with tools are not comparable with other results and must be labelled. A headline from part
   of the benchmark is not comparable with a full headline.
@@ -80,8 +96,8 @@ Every column and label of the output is explained in [docs/scoring.md](docs/scor
 
 ## Pilot leaderboard
 
-Pilot leaderboard showing model's score to level 5. The runs were made under draft 0.3 and are not comparable
-with this draft. Intervals, tiers, levels 1 to 4 and the settings of every run are in
+Pilot leaderboard showing model's score to level 5. The runs were made under drafts 0.2 and 0.3, when
+the questions and the levels were others. They cannot be compared with this draft. Intervals, tiers, levels 1 to 4 and the settings of every run are in
 [docs/leaderboard.md](docs/leaderboard.md).
 
 | Rank | Model | Level 5 score |
@@ -111,10 +127,10 @@ Some models were run from a 4-bit file or by a provider that serves 4 bits, not 
 
 | Document | What is in it |
 |---|---|
-| [docs/running.md](docs/running.md) | every runner option: keys, hosted models, cost caps, batches, partial runs, traces |
+| [docs/running.md](docs/running.md) | every runner option: keys, hosted models, cost caps, batches, partial runs, traces, live play |
 | [docs/scoring.md](docs/scoring.md) | the scorer, tier weights, baselines, traces of a score, how to read each table |
-| [docs/dilemmas.md](docs/dilemmas.md) | the 22 question types, the scenarios, the search question and the stated dilemmas |
-| [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard in full: intervals, tiers, levels 1 to 5, how each run was made |
+| [docs/dilemmas.md](docs/dilemmas.md) | the 22 question types, the shared world of the scenarios, how answers are scored when facts are missing |
+| [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard of drafts 0.2 and 0.3 in full: intervals, tiers, levels 1 to 5, how each run was made |
 | [docs/experiments/](docs/experiments/) | the experiment log: what was tried while the benchmark was built, and what was decided |
 | [docs/development.md](docs/development.md) | changing the difficulty, and the tests |
 | [civicreason/SPEC.md](civicreason/SPEC.md) | the full rules: what is fixed, what is open until 1.0, known limits |

@@ -40,21 +40,29 @@ whole file). The third prints one item: its prompt, the reply, the reasoning, th
 python -m civicreason.score --baselines
 ```
 
-This prints what answering without reasoning scores on every Dilemmas question type and level: doing nothing,
-answering at random, and (where a choice is asked for) taking the best-looking step until none helps. Read a
-model's Dilemmas scores against these. The table goes by the points of each type's dial (see
-[Levels and points](#levels-and-points)), all of them and not only those that are levels; the levels named in the rest of this paragraph are
-those points. The tests keep doing nothing at or below about 10 on every cell, a random answer at or below about 10
-on every question (about 20 on the package of `tradeoff` levels 1 to 3, which have 16 to 27 packages), and the step-by-step baseline at or below 20 on `tradeoff` and `stability`, where scenarios
-are generated so that it stops short of a full answer. On `search`, doing nothing and the
-step-by-step baseline score 0 in every scenario. The eight stated dilemmas (`border` to `worlds`) have so few possible
-answers at levels 1 to 4 that a random one is right up to about half the time; from level 7 a random answer and the rule
-of thumb score about 0.
+This prints what answering without reasoning scores on every Dilemmas question type: doing nothing, answering at random,
+and a short way (`greedy`). In the thirteen scenario types the short way takes every party for the one aim that explains
+most of its record; it exists from point 5. In `search` and the stated dilemmas except `claims` it takes the
+best-looking step until none helps. Read a model's Dilemmas scores against these. The table goes by the points of each type's dial (see
+[Levels and points](#levels-and-points)), all of them and not only those that are levels; the points named in the rest of this paragraph are
+of that dial. In every scenario type the tests keep each of the three under 40 on average over points 5, 9 and 11. A random
+answer is not near 0 there, because credit grows with what an answer brings and some of the plans on offer are fair. On
+`search`, doing nothing and the step-by-step baseline score 0 in every scenario. The eight stated dilemmas (`border` to
+`worlds`) have so few possible answers at points 1 to 4 that a random one is right up to about half the time; from point 7 a
+random answer and the rule of thumb score about 0.
+
+## How a scenario with missing facts is scored
+
+In the thirteen scenario types the text does not say what the parties want. The scorer goes through every set of aims that fits
+the record and the messages, each by how likely it is, and takes what the answer brings on average. That is placed on a
+scale from 0, a named short way or an even guess, to 1, the best that can be known. So 60 on a part means 60% of the
+way from its zero to the best answer, and not a 60% chance of being right. The two parts of a scenario count the
+same. The zero of every type is in [dilemmas.md](dilemmas.md). A row's `sub_scores` hold the score of each answer.
 
 ## Levels and points
 
 Every module makes its scenarios at the points of a dial: point 1 is the easiest, and the last is 10 for some modules
-and 11 for others. The benchmark's six levels are chosen points. `points` in `civicreason/config.json` lists them
+and 11 for others. The benchmark's levels are chosen points, six for now. `points` in `civicreason/config.json` lists them
 for every module: 1, 3, 5, 7, 9, 11 for the 13 scenario types and 1, 2, 3, 5, 7, 10 for the others. Level n is the
 n-th point of the list. Ids name the point and not the level: `robust/p7/101/q0` is question 0 of the scenario
 that `robust` makes at point 7 from seed 101.
@@ -79,11 +87,11 @@ counts cannot be compared with those of newer files; the output warns when both 
 
 - Levels cleared, the headline: the shares right at each level, added up over the levels. A model right on everything up to level 4, half the
   time at level 5 and never above has cleared 4.5. It is averaged over the modules (or question types) of a tier, then
-  over the tiers (see above for the weights). Levels are in order but are not equal steps, so 8 is not twice 4.
+  over the tiers (see above for the weights). Levels are in order but are not equal steps, so 4 is not twice 2.
 - "OR MORE": some modules still score 50 or more at the highest level that was run, so where the model stops there is not known. They are listed
   under "at the top".
 - "PARTIAL": not every level from 1 up was run, so the count is not comparable with a full one.
-- CORE and FRONTIER: two rankings that are never blended. The Core is every module at levels 1 to 6 (`core` in the config) and is the headline. The Frontier is the few
+- CORE and FRONTIER: two rankings that are never blended. The Core is every module at as many levels as `core` in the config says, and is the headline. The Frontier is the few
   modules meant to go on past the Core's last level, at every level they have. Its list is of candidates for now. The two share their items up to that level.
 - "CENSORED at level 5, 6" in a ranking line: at these levels more than 10% of a tier's replies were cut at the output
   limit. They count as wrong, so the score is a lower bound: with more room the model might have done better.

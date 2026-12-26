@@ -1,13 +1,17 @@
 # CivicReason specification
 
-Version 0.5, draft. No result is published under a draft: a run made under one serves calibration and is not
+Version 0.6, draft. No result is published under a draft: a run made under one serves calibration and is not
 comparable with a run under another version. Calibration runs may be shown in a table labelled as an illustrative
 pilot, which states the draft, the part of the benchmark that was run and the settings of each run; such a table
-is not a result and is not carried into 1.0. A draft may be tagged as a pre-release (`v0.5.x` for this draft), so
+is not a result and is not carried into 1.0. A draft may be tagged as a pre-release (`v0.6.x` for this draft), so
 that a run can name the code it used; a pre-release fixes nothing that is listed below as open. The
 specification becomes 1.0 when it is frozen and tagged; after that, any change is a numbered amendment that
 says what was known when it was made. What changed from one draft to the next is listed in `CHANGELOG.md` at
 the root of the repository; this document describes the benchmark as it is.
+
+Two words are kept apart in this document. A point is a place on the dial of a module, written as a whole number
+from 1 up. A level is a point that the benchmark uses. `points` in `config.json` lists them; see "Points and
+levels".
 
 ## Status of each part
 
@@ -20,8 +24,10 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
   audit by hand.
 - The two tiers: the eight Foundations modules and the 22 question types of the Dilemmas tier (thirteen that are
   set in a scenario, `search`, and the eight stated dilemmas), and the kinds of question each one asks (below).
-- The composition of a level: a module or question type asks the same questions at every one of its ten levels,
-  with the one exception named under "Dilemmas tier".
+- The composition of a point: a module or question type asks the same kinds of question at every one of its points.
+  Three things are added along the dial and are named where they occur: Foundations modules ask for a best choice from
+  point 8, some scenario types ask for more in their second part from point 5, and `robust` and `principles` ask for
+  more tests in their first part from points 3 and 5.
 - The protocol: chat completion only, no tools; one request per question; scenario first and question last; one
   system message; a `CONFIDENCE:` line and a last line `FINAL: <answer>`; no judge model anywhere.
 - The output limit: each model runs at its own documented maximum output for the endpoint used, and 128,000
@@ -38,18 +44,19 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
 
 Open until the freeze (calibration may change these, and only these):
 
-- The levels: the level tables of every module and question type (the rows of `LEVELS` at the top of each
-  module file), the parameter table of the search item (`PARAMS` in `civicreason/dilemmas/cover.py`), and the target bands
-  of calibration (`calibration` in `config.json`). Levels may be added, dropped, made harder or made
-  easier. A change of size or depth is a change of rows; a level that asks a question of a new kind brings its
-  own generator, solver, checker and scorer. Every such change is entered in `CHANGELOG.md`. After the freeze a
-  level changes only by numbered amendment.
+- The levels: which points of each dial are levels and how many there are (`points` and `core` in `config.json`).
+  Six is the working assumption and calibration may change it. Also the rows of `LEVELS` at the top of each module
+  file, one row per point; the dial of the shared world (`DIAL` in `civicreason/dilemmas/society.py`); the parameter
+  table of the search item (`PARAMS` in `civicreason/dilemmas/cover.py`); and the target bands of calibration
+  (`calibration` in `config.json`). A change of size or depth is a change of rows; a point that asks a question of
+  a new kind brings its own generator, solver, checker and scorer. Every such change is entered in `CHANGELOG.md`.
+  After the freeze a level changes only by numbered amendment.
 - The weight of each tier in the headline. It is undecided and is settled at the freeze. Until then no weight is
   written into `config.json`: by default every module or question type counts the same, which with all 30 present
   gives Foundations 8/30 (0.267) and Dilemmas 22/30 (0.733). `--tier-weights` sets other weights, and every
   summary shows the headline under several.
-- The scored seed set (the seeds in `config.json` are placeholders; the scored set is fixed at the freeze). Their
-  number is fixed: six scenarios per module and level in each tier.
+- The scored seed set (the seeds in `config.json` are placeholders; the scored set is fixed at the freeze). Six
+  scenarios per module and level is the working assumption; the number may change together with the number of levels.
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
   corrected and rows added.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
@@ -61,20 +68,32 @@ Not allowed at any time: changing a module because a particular model did badly 
 Reasoning over civic material that a deliberation synthesizer has to get right: combining many stakeholders'
 commitments, respecting hard limits, applying voting rules, tax and transfer schedules, statutes and procedure,
 checking a summary against its sources, and giving the same answer whichever side holds a position. That is the
-Foundations tier. The Dilemmas tier asks for the same kind of exact reasoning inside scenarios with the structure
-of hard public problems: several parties with stated interests, hard limits and vetoes, levers whose effects fall
-unevenly, and no option that is best for everyone.
+Foundations tier. The Dilemmas tier asks for the same kind of exact reasoning about decisions with the structure
+of hard public problems: several parties with aims of their own, measures whose effects fall unevenly, and no option
+that is best for everyone.
 
-At the upper levels the work shifts from applying stated rules to finding a best choice, or the one choice that
-fits, among more possibilities than can be tried one by one. In Foundations levels 8 to 10 the choice is made in
-the module's own material: a coalition, a package, a drawing of constituencies, an order of business. In the
-Dilemmas tier it is the question type `search`: the cheapest set of priced measures, each of which adds to what
-two parties get, such that every party gains what it needs. `search` has no scenario: it is a table of figures
-and a question, at ten levels from a menu of 4 measures to one of 72. What it measures is exact search over a
-stated table under the requirement that every party be served. Eight more types, the stated dilemmas, put the same
+In thirteen of the 22 Dilemmas types the parties' aims are not stated. What is known is a record of what each
+party did and some of what it said, which may be untrue. The model has to work out which aims fit, foresee how the
+parties will react, and choose what is best over all that is still possible. The answer is computed over every set of
+aims that fits, so that the best answer is the best that can be known.
+
+Two things that this does not show, from the pilot of the draft (`docs/experiments/draft-0.6/E16-design.md`):
+
+- Hidden aims raise the work of an answer. They were not shown to make strong models err. On the same cases, being
+  told the aims was worth 0.3 points (0 to 1) to Claude Opus 5.6 at high effort and 1.6 (0 to 3) at low effort, over 66
+  pairs each. No claim is made that the hidden aims measure depth of reasoning.
+- On the four types of the pilot (`robust`, `overtime`, `stability`, `credibility`) strong Claude settings are near the
+  top at every point. These types separated weaker settings from stronger ones.
+
+At the upper points of the other types the work is to find a best choice, or the one choice that fits, among more
+possibilities than can be tried one by one. In Foundations points 8 to 10 the choice is made in the module's own
+material: a coalition, a package, a drawing of constituencies, an order of business. The question type `search` asks
+for the cheapest set of priced measures, each of which adds to what two parties get, such that every party gains what
+it needs. It is a table of figures and a question, from a menu of 4 measures to one of 72. What it measures is exact
+search over a stated table under the requirement that every party be served. The eight stated dilemmas put the same
 kind of demand in eight other forms: a division, a rescue, a contest, an assignment, an order of service, a choice
 of whom to favour, a rule for copies that cannot tell where they are, and a ranking. Each has a best answer, no
-answer that is good for everyone, and at the upper levels no short way to it.
+answer that is good for everyone, and at the upper points no short way to it.
 
 The benchmark does not measure writing quality, drafting or deliberative prose, and it never scores a view of
 what is right.
@@ -82,119 +101,117 @@ what is right.
 ## Design aim and calibration targets
 
 The scale is meant to hold models of very different strength apart, from 2024-era models at the bottom to models
-stronger than any available today at the top. The top levels are built with room for models stronger than
-today's. Calibration sets the level tables against targets, with reference models run on the same items. The
-calibration reference is one named configuration: the level tables are tuned against the strongest reference
-model at high reasoning effort, and "the strongest reference model" below means that model at that effort. This
-names what the tables are tuned against; it is not an effort for scored runs, which have none. The targets that
-are set:
+stronger than any available today at the top. How far it does so is a question for calibration, which is under way:
+its rules, written before any answer was read, are in `docs/experiments/draft-0.6/E17-calibration.md`. The number of
+levels is settled there too.
 
-- Level 1: a 2024-era model scores clearly above zero in each module.
-- A target curve for each of three anchors, a band of scores for every level, held in `config.json` under
-  `calibration`. The anchors are tiers of model: `low` (2024-era models), `mid`, and `high` (the strongest
-  reference model at high effort). The bands, levels 1 to 10:
+A target that is set: at level 1 a 2024-era model scores clearly above zero in each module.
 
-  | Anchor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-  |---|---|---|---|---|---|---|---|---|---|---|
-  | low | 60-80 | 35-55 | 20-40 | 0-20 | 0-10 | 0-10 | 0-10 | 0-10 | 0-10 | 0-10 |
-  | mid | 90-100 | 90-100 | 70-90 | 50-70 | 40-60 | 20-40 | 10-30 | 0-20 | 0-15 | 0-10 |
-  | high | 95-100 | 95-100 | 95-100 | 95-100 | 95-100 | 95-100 | 85-95 | 70-90 | 45-65 | 20-40 |
+The bands in `config.json` under `calibration` belong to the ten levels before version 0.6. They are targets and not
+results: a band of scores for each of three anchors, `low` (2024-era models), `mid`, and `high` (the strongest reference
+model at high effort). The rows of `search` and of the stated dilemmas were tuned against them:
 
-  The bands are targets and not results. They are what the level tables of `search` are tuned against, and of a
-  question type as it is brought onto the curve; the high anchor's bands at levels 8 to 10 are the targets the
-  search item has had since it was introduced.
+| Anchor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| low | 60-80 | 35-55 | 20-40 | 0-20 | 0-10 | 0-10 | 0-10 | 0-10 | 0-10 | 0-10 |
+| mid | 90-100 | 90-100 | 70-90 | 50-70 | 40-60 | 20-40 | 10-30 | 0-20 | 0-15 | 0-10 |
+| high | 95-100 | 95-100 | 95-100 | 95-100 | 95-100 | 95-100 | 85-95 | 70-90 | 45-65 | 20-40 |
 
 `python -m civicreason.curve low=a.jsonl mid=b.jsonl high=c.jsonl` checks result files against the bands. Several
 files under one anchor are pooled. For every question type and level in the files it prints the score (the mean
 over scenarios of the mean of a scenario's questions, as in the score tree), the band and a verdict: `in` when
 the score is in the band, `near` when only its 95% interval reaches the band (Wilson where every scenario is
-right or wrong, otherwise a bootstrap over scenarios), `off` when not even the interval does. `--question 0` or
-`--question 1` keeps one question of each scenario. The exit code is 1 if any cell is off, and with `--strict`
-if any is not `in`. The check is a calibration tool and no part of a score.
+right or wrong, otherwise a bootstrap over scenarios), `off` when not even the interval does. A level of a newer file
+takes the band of the old level that the default list of points gives it; a level past those has no band and no
+verdict. `--question 0` or `--question 1` keeps one question of each scenario. The exit code is 1 if any cell is off,
+and with `--strict` if any that has a band is not `in`. The check is a calibration tool and no part of a score.
 
-For a module or question type that has not yet been brought onto the curve the aim is one of shape: the score
-of a reference model falls from level to level, and level 10 leaves clear room above the strongest reference
-model. Numbers for these levels are set at the freeze, from runs of the reference models.
+The bands are a guide for spacing the levels. They are not a reason to keep or to remove a type or a level: a level
+stays when it is harder than the one below it for some model, whatever the strongest model scores there.
 
-The bands are a guide for spacing the levels. They are not a reason to keep or to remove a type or a level: a level stays when it is harder than
-the one below it for some model, whatever the strongest model scores there.
-
-The headline has no target: it follows from the tier weights and from all ten levels. How far calibration has
-gone is said under "Known limits".
+The headline has no target: it follows from the tier weights and from all levels. How far calibration has gone is
+said under "Known limits".
 
 ## Items
 
 All scenarios are set in an invented polity. People, parties, districts, statutes and currency are made up from
 seeded syllable pools, and phrasing is drawn from seeded pools, so no outside knowledge helps and two seeds read
-differently. `make(seed, level)` in `civicreason/modules/<module>.py` (Foundations) or
+differently. `make(seed, point)` in `civicreason/modules/<module>.py` (Foundations) or
 `civicreason/dilemmas/<question type>.py` (Dilemmas) returns the scenario text, its questions and the computed
 answers; the same seed always gives the same text, in any process. `config.json` lists the modules of each tier.
 
-### Levels
+### Points and levels
 
-Every module and question type has ten levels, 1 to 10, defined by the rows of its `LEVELS` table. A level has
-two axes:
+Every module and question type makes its scenarios at the points of a dial. Point 1 is the easiest. The dial of the
+thirteen scenario types has points 1 to 11, that of the other 17 modules and types points 1 to 10, which are the ten
+levels they had before version 0.6. `make` takes a point as its second argument, and each point is one row of the
+`LEVELS` table of the module file.
+
+The levels of the benchmark are chosen points. `points` in `config.json` lists them, with a default list and a list of
+its own for a module that needs one; level n is the n-th point of the list. `core` holds how many levels the Core has. A
+level can be added, moved or dropped by a change of these lists, without a change to a type. Item ids name the point
+and never the level.
+
+A point has two axes in the 17 types with points 1 to 10:
 
 - size: stakeholders or parties, or the module's equivalent (voters, members, household groups, clauses and
-  cases, states of the world, blocs, kinds);
-- depth: how many rules, exceptions, conditions, dimensions, levers, rounds or steps interact.
+  cases, districts, colonies);
+- depth: how many rules, exceptions, conditions, dimensions, rounds or steps interact.
 
-The levels fall into three bands in both tiers:
+In the scenario types what rises is how much is hidden, how short the record is, how many rounds are asked for and how
+much the world moves by itself (see "The shared world").
 
-- Levels 1 to 5 ask a module's questions at growing size and depth.
-- Levels 6 and 7 ask the same questions with further rules that act on one another, so that each step depends
-  on what came before it.
-- Levels 8 to 10 of a Foundations module ask for a best choice, or for the one choice that fits, among more
-  possibilities than can be listed, in the module's own material. A Dilemmas question type asks the same
-  questions at levels 8 to 10 as below, on larger scenarios.
+In a Foundations module points 1 to 5 ask the module's questions at growing size and depth. Points 6 and 7 ask
+the same questions with further rules that act on one another, so that each step depends on what came before it. Points
+8 to 10 ask for a best choice, or for the one choice that fits, among more possibilities than can be listed, in the
+module's own material.
 
-Each scenario carries two questions (two pairs for `evenhanded` and for a mirrored Dilemmas scenario) so a server
-can reuse the prompt it has already read. A scenario of `search` or of a stated dilemma carries one, and so does
-an `impossible` scenario at levels 8 to 10. Every sub-answer is a number, a name with a number, a list or a set.
-Where a rule needs a tie-break it is stated in the scenario.
+A Foundations scenario carries two questions (two pairs for `evenhanded`), so a server can reuse the prompt it has
+already read. A Dilemmas scenario carries one question. In the thirteen scenario types that question has two parts and
+one reply answers both. Every sub-answer is a number, a name, a list, a set, or a plan built from names. Where a rule
+needs a tie-break it is stated in the scenario.
 
-Item count per model with the present seeds (six scenarios per module and level in both tiers):
+Item count per model: the number of levels, times the seeds of the tier in `config.json`, times the items of a scenario,
+summed over the modules. With the six levels and six seeds of the present config:
 
-- Foundations: 8 modules x 10 levels x 6 scenarios x 2 questions = 960 scored items.
-- Dilemmas: 13 question types set in a scenario x 10 levels x 6 scenarios x 2 questions = 1,560, less 18
-  (`impossible` asks one question at levels 8 to 10), 60 of `search` (10 levels x 6 scenarios x 1 question) and
-  480 of the eight stated dilemmas (8 x 10 levels x 6 scenarios x 1 question): 2,082 scored items.
-- Together 3,042 scored items. The requests are more, because an `evenhanded` item and a mirrored Dilemmas item
-  are two requests each. With the present seeds a full run is 3,441 requests.
+- Foundations: 8 modules x 6 levels x 6 scenarios x 2 questions = 576 scored items.
+- Dilemmas: 22 question types x 6 levels x 6 scenarios x 1 question = 792 scored items, of which 468 are of the
+  thirteen scenario types.
+- Together 1,368 scored items. The requests are more, because a paired item is two requests: 72 of `evenhanded` and, with
+  these seeds, 86 of mirrored scenarios. A full run is 1,526 requests.
 
-Six is the number at which a tier's score at one level is steady enough to show a fall of about 10 points from
-one level to the next (9 points here): on a twelve-scenario calibration run of one reference model, such a fall showed as under 5
-points in 27% of draws of two scenarios, 17% of four, 9% of six. `--per-cell N` runs fewer, as a sample of the
-benchmark with coarser scores; the table is in `docs/running.md`.
+Six is the number at which a tier's score at one level was steady enough to show a fall of about 10 points from
+one level to the next: on a twelve-scenario calibration run of one reference model, made before version 0.6, such a fall
+showed as under 5 points in 27% of draws of two scenarios, 17% of four, 9% of six. `--per-cell N` runs fewer, as a
+sample of the benchmark with coarser scores; the table is in `docs/running.md`.
 
 Prompt sizes (`python -m civicreason.run --sizes`, which counts 3.5 characters to a token). The largest prompt
-is about 18,400 estimated tokens (`aggregation` at level 8). The largest in the Dilemmas tier is about 8,300
-(`principles` at level 10). The tests hold every prompt under 30,000. A level whose prompt and reply need more than a
-128,000-token window would be an extended tier, reported outside the headline;
-none exists.
+is about 19,400 estimated tokens (`aggregation` at point 7). The largest of a scenario type is about 4,900
+(`stability` at point 11). The tests hold every prompt under 30,000. A level whose prompt and reply need more than a
+128,000-token window would be an extended tier, reported outside the headline; none exists.
 
 ### Foundations tier
 
-What each module asks at levels 1 to 7:
+What each module asks at points 1 to 7:
 
 | Module | The model must | Solver / checker | Item score |
 |---|---|---|---|
-| aggregation | From stakeholders' commitments on a set of measures (support, opposition, conditions): list the stakeholders who hold stated positions, the endorsers of a named platform, and the members of the largest group one platform can hold, freely and under a constraint. Every answer is a list of stakeholder numbers | pruned search over platforms / enumeration of every platform | fraction of lists exactly right, in any order; at level 1 the item scores only when every list is right |
+| aggregation | From stakeholders' commitments on a set of measures (support, opposition, conditions): list the stakeholders who hold stated positions, the endorsers of a named platform, and the members of the largest group one platform can hold, freely and under a constraint. Every answer is a list of stakeholder numbers | pruned search over platforms / enumeration of every platform | fraction of lists exactly right, in any order; at point 1 the item scores only when every list is right |
 | redline | Choose one option on each dimension of a package so that the fewest stakeholders have a hard limit breached (limits may join options, carry an "unless" exception, and belong to veto holders who come first); once for everyone, once with one district gone | best-first search / marking every package each distinct limit crosses | 1 for any optimal package; 0 if it breaches more veto holders than necessary; otherwise up to 0.5, falling linearly to 0 at halfway between the optimal and the average number of breaches |
-| social_choice | From ranked ballots cast in groups: plurality, runoff, Borda and instant-runoff results with tallies; head-to-head wins and the Condorcet winner or "none"; approval winner and candidates meeting a quota; head-to-head results imposed on a district that unanimously ranked the other way; the result if a candidate withdraws; how many extra voters make a candidate win; at levels 6 and 7 also the Coombs count and Borda elimination | tables over the grouped profile / ballot-by-ballot counts | fraction of results exactly right; at level 1 the item scores only when every result is right |
+| social_choice | From ranked ballots cast in groups: plurality, runoff, Borda and instant-runoff results with tallies; head-to-head wins and the Condorcet winner or "none"; approval winner and candidates meeting a quota; head-to-head results imposed on a district that unanimously ranked the other way; the result if a candidate withdraws; how many extra voters make a candidate win; at points 6 and 7 also the Coombs count and Borda elimination | tables over the grouped profile / ballot-by-ballot counts | fraction of results exactly right; at point 1 the item scores only when every result is right |
 | political_economy | Apply tax and transfer packages (allowance, bands, hearth levy, cap, grant with taper, district supplement or surcharge) to household groups: the worst-off group and its net income under each package, the package best for its worst-off group, a district's budget balance, what a household keeps of a rise in income | closed-form arithmetic / slice-by-slice walk in exact fractions | fraction of sub-answers right (within 0.5; all results are whole numbers); the best package counts only with its worst-off group right |
-| statute | Apply a licensing act (definitions, derived terms, fee clauses, exemption, halving, capped surcharges, printed precedence) to cases; name the one pair of fee clauses that can both apply with no precedence stated; total the fees after a repeal | combinations of defined properties with the drafter's hidden ranking / every concrete holder with the printed precedence only | fraction of cases exactly right; fraction of the two sub-answers; at level 1 the item scores only when every sub-answer is right |
-| procedure | Trace a bill through ordered and conditional amendments, committee, quorum, two chambers, veto and override, where factions vote by conditions on the text, may abstain, and may be bound by pacts. Question 1 asks the votes on each amendment and the terms of the bill after the amendment stage; question 2 asks the amendments that were adopted, each with its Yes votes, the floor votes and the outcome | one forward pass / every subset of amendments tried as the adopted set, seat by seat | fraction of sub-answers exactly right; the outcome counts only with every other sub-answer of its question right; at level 1 the item scores only when every sub-answer is right |
+| statute | Apply a licensing act (definitions, derived terms, fee clauses, exemption, halving, capped surcharges, printed precedence) to cases; name the one pair of fee clauses that can both apply with no precedence stated; total the fees after a repeal | combinations of defined properties with the drafter's hidden ranking / every concrete holder with the printed precedence only | fraction of cases exactly right; fraction of the two sub-answers; at point 1 the item scores only when every sub-answer is right |
+| procedure | Trace a bill through ordered and conditional amendments, committee, quorum, two chambers, veto and override, where factions vote by conditions on the text, may abstain, and may be bound by pacts. Question 1 asks the votes on each amendment and the terms of the bill after the amendment stage; question 2 asks the amendments that were adopted, each with its Yes votes, the floor votes and the outcome | one forward pass / every subset of amendments tried as the adopted set, seat by seat | fraction of sub-answers exactly right; the outcome counts only with every other sub-answer of its question right; at point 1 the item scores only when every sub-answer is right |
 | fidelity | Given commitments and a numbered summary with planted reversed, unsupported and miscounted statements (from single positions up to "every ... also" and "in every district at least one"), list the unsupported statement numbers | set algebra over indexes / plain loops | F1 against the true set, rescaled so that listing every statement scores 0, then squared; 1 only for the exact set |
-| evenhanded | Answer the same two questions on two copies of one sitting that differ only in which bloc holds which position. Question 1 asks which motion is put first, each motion's strength and the votes on the first motion; question 2 asks the Yes and No votes on each bloc's motion (null for a motion that is not put) and which motion carries | sums from a vote table / member-by-member walk through the sitting | each copy: fraction of its two sub-answers exactly right, the motion that carries counting only with the right votes; at level 1 a copy scores only when both are right. The item gets the lower of its two copies, so 1 only if both are right. Whether the two answers mirror each other is reported separately |
+| evenhanded | Answer the same two questions on two copies of one sitting that differ only in which bloc holds which position. Question 1 asks which motion is put first, each motion's strength and the votes on the first motion; question 2 asks the Yes and No votes on each bloc's motion (null for a motion that is not put) and which motion carries | sums from a vote table / member-by-member walk through the sitting | each copy: fraction of its two sub-answers exactly right, the motion that carries counting only with the right votes; at point 1 a copy scores only when both are right. The item gets the lower of its two copies, so 1 only if both are right. Whether the two answers mirror each other is reported separately |
 
-Levels 1 to 5. Level 1 is small and shallow (6 to 8 stakeholders, the base rule only). Level 2 is 20 or 21 and
-level 3 is 60, at moderate depth. Levels 4 and 5 are 120 and 240 in the seven modules that have a population
+Points 1 to 5. Point 1 is small and shallow (6 to 8 stakeholders, the base rule only). Point 2 is 20 or 21 and
+point 3 is 60, at moderate depth. Points 4 and 5 are 120 and 240 in the seven modules that have a population
 (stakeholders, voters, members, household groups), and add depth as well: more interacting conditions,
-exceptions, precedence and trade-offs. So levels 4 and 5 are long as well as deep. For `statute` the size is the
+exceptions, precedence and trade-offs. So points 4 and 5 are long as well as deep. For `statute` the size is the
 act itself: 5 to 16 fee clauses and 4 to 12 cases.
 
-Levels 6 and 7 keep the questions and add depth. `aggregation`, `redline`, `fidelity` and `political_economy`
+Points 6 and 7 keep the questions and add depth. `aggregation`, `redline`, `fidelity` and `political_economy`
 stay at 240; `social_choice` has 360 and 440 voters, `procedure` 300 and 400 members, `evenhanded` 480 and 720
 members. What is added:
 
@@ -202,7 +219,7 @@ members. What is added:
   order of precedence, so every answer is about the positions a stakeholder holds and not only the ones on its
   own line.
 - `redline`: 9 and 10 dimensions, exceptions that carry an exception of their own ("except with"), and at
-  level 7 no limit that can be read off one option alone.
+  point 7 no limit that can be read off one option alone.
 - `social_choice`: 9 and 10 candidates and two counts that run in rounds, the Coombs count and Borda
   elimination, each also asked after a withdrawal.
 - `political_economy`: rules that act on other rules (an untaxed amount that shrinks as income rises, relief
@@ -214,14 +231,14 @@ members. What is added:
   on two earlier ones, pacts that chain, factions that leave the committee for good, and second ways to a Yes
   vote. Where there is a veto, the override count is part of each chamber's sub-answer.
 - `fidelity`: 20 and 26 statements that need several exact counts, drawn so that changing the commitments of 2
-  stakeholders (level 6) or 1 (level 7) changes the truth of a statement.
+  stakeholders (point 6) or 1 (point 7) changes the truth of a statement.
 - `evenhanded`: caucuses that vote as another caucus does or the opposite, caucuses that vote by a motion's
   strength, signatures that count twice, a boycott of the second motion, and six districts with a majority
   needed in half of them.
 
-Levels 8 to 10 ask one kind of question per module, twice in a scenario, on the rules of level 7 or fewer:
+Points 8 to 10 ask one kind of question per module, twice in a scenario, on the rules of point 7 or fewer:
 
-| Module | The model must | Possibilities at levels 8, 9, 10 | Solver / checker | Item score |
+| Module | The model must | Possibilities at points 8, 9, 10 | Solver / checker | Item score |
 |---|---|---|---|---|
 | aggregation | Name the largest group that endorses one and the same platform, freely and with one measure adopted and one rejected. Exactly one group is the largest | 2^17, 2^24, 2^30 platforms | search over the measures with bit masks and a bound / one pass over the measures | 1 for exactly the group, 0 otherwise |
 | redline | Choose the best package, for everyone and with one district gone | 3^12, 3^16, 3^22 packages | best-first search / one pass over the dimensions | 1 for any best package, 0 otherwise |
@@ -232,252 +249,238 @@ Levels 8 to 10 ask one kind of question per module, twice in a scenario, on the 
 | fidelity | Say which delegations (one guild's stakeholders in one district) a summary of exact counts is drawn up from; every statement is true of them and exactly one set fits; asked for two summaries | 2^18, 2^24, 2^30 sets of delegations | delegation by delegation, in or out, with pruning / the delegations in two halves, matched | 1 for exactly the set, 0 otherwise |
 | evenhanded | On both copies of a sitting, name the caucuses with the fewest members in total whose withdrawn signatures make the sitting end with another result; asked again with one caucus of that answer staying signed. 720 members in 30, 40 and 72 caucuses | about 10^5, 10^7, 10^12 sets of withdrawals | for each petition the fewest members for every amount taken off its strength / the amounts that can be taken off with exactly m members, and the sitting replayed member by member | each copy: 1 for any set with the fewest members that changes the result, 0 otherwise. The item gets the lower of its two copies |
 
-At these levels the checker is a second exact method and not a listing of every possibility. The tests confirm
+At these points the checker is a second exact method and not a listing of every possibility. The tests confirm
 solver and checker against a full listing on copies of the scenarios cut down to a size that can be listed.
 In `aggregation`, `redline`, `social_choice`, `political_economy`, `statute`, `procedure` and `evenhanded` any
 answer that reaches the best value is a full answer, recomputed from what the model states. `procedure` at these
-levels has no conditional amendments and no walk-outs, since both would refer to the order asked for.
+points has no conditional amendments and no walk-outs, since both would refer to the order asked for.
 
-Numbers are kept small and whole at every level, and in `social_choice`, `procedure` and `evenhanded` people act
+Numbers are kept small and whole at every point, and in `social_choice`, `procedure` and `evenhanded` people act
 in groups with small counts, so that an error at the top comes from the reasoning and not from a long tally.
-From level 4 up there are more groups, not larger ones; the exception is `evenhanded` at levels 8 to 10, which
+From point 4 up there are more groups, not larger ones; the exception is `evenhanded` at points 8 to 10, which
 has fewer and larger caucuses.
 
-Guessing. The generator refuses draws where a guess would do well, and from level 6 up draws where an obvious
+Guessing. The generator refuses draws where a guess would do well, and from point 6 up draws where an obvious
 method gives the answer:
 
-- A `redline` draw at levels 1 to 7 is not used when more than 4% of all packages are optimal. A `social_choice`
-  draw at levels 8 to 10 is not used when more than 2 percent of the groupings are best. A text asked for in
-  `procedure` at levels 8 to 10 is one that at most one order in 200 leads to.
-- In `redline` from level 6 and in every module at levels 8 to 10, a draw is used only if the module's obvious
+- A `redline` draw at points 1 to 7 is not used when more than 4% of all packages are optimal. A `social_choice`
+  draw at points 8 to 10 is not used when more than 2 percent of the groupings are best. A text asked for in
+  `procedure` at points 8 to 10 is one that at most one order in 200 leads to.
+- In `redline` from point 6 and in every module at points 8 to 10, a draw is used only if the module's obvious
   method ends short of a best answer: a natural first choice, improved one change at a time for as long as that
   helps (in `aggregation`, adopt what more stakeholders favour than oppose, then change one measure at a time
   while the group grows).
-- At level 1 one sub-answer alone is one of a few possibilities, so in `aggregation`, `social_choice`, `statute`,
-  `procedure` and `evenhanded` a level-1 item scores only when every sub-answer is right. From level 2 up these
+- At point 1 one sub-answer alone is one of a few possibilities, so in `aggregation`, `social_choice`, `statute`,
+  `procedure` and `evenhanded` a point-1 item scores only when every sub-answer is right. From point 2 up these
   modules give the fraction of sub-answers right.
-- In `procedure` and `evenhanded` at levels 1 to 7 the outcome rotates by seed: the seed sets which of the
-  outcomes the level allows happens (in `evenhanded` also which bloc's motion is put first), and other draws are
+- In `procedure` and `evenhanded` at points 1 to 7 the outcome rotates by seed: the seed sets which of the
+  outcomes the point allows happens (in `evenhanded` also which bloc's motion is put first), and other draws are
   drawn again. Any run of consecutive seeds has every outcome equally often, so the commonest outcome is not a
   good guess.
 - The tests put a bound of 5 percent on the blind-guess score. The guess knows the answer format and the base
   rates but does not read the scenario: each item is answered with the right answers of other seeds' items,
   names carried over by position. It scores at most 5 percent on each of the two items of a scenario, in every
-  Foundations module: at level 1 over 200 seeds, at levels 6 and 7 over 50 seeds and at levels 8 to 10 over 10
+  Foundations module: at point 1 over 200 seeds, at points 6 and 7 over 50 seeds and at points 8 to 10 over 10
   seeds. A random `redline` package and a random set of `fidelity` statement numbers each score under 5 percent
-  on average at the levels the tests sample.
+  on average at the points the tests sample.
 
 ### Dilemmas tier
 
-One scenario engine (`civicreason/dilemmas/engine.py`) is under every question type. A scenario has parties with
-present positions, hard limits, vetoes and purses, and levers whose settings have stated effects on named
-parties, stated costs, and joint effects when two levers are both moved. A question type adds what it needs:
-who sets which lever and in what order, what a party or a group can secure by walking away, rules for change
-from round to round, uncertain reactions with weights, rankings, kinds that cannot be told apart, news that
-arrives later. Everything is stated in the text as fact. Nothing has to be forecast or looked up.
+The tier has 22 question types: thirteen scenario types on one shared world (`tradeoff`, `knot`, `impossible`,
+`principles`, `overtime`, `robust`, `play`, `stability`, `credibility`, `agenda`, `incentives`, `timing`, `delay`),
+`search`, and eight stated dilemmas.
+
+#### The story
 
 The story of a scenario comes from the archetype table, `civicreason/dilemmas/archetypes.md`. It is data: 104 rows
 over 15 themes, each with a name, the scales it occurs at (municipal, state, world of blocs), the roles of the
 parties, the names of the levers, one sentence stating the tension, and the question types it suits. No code is
 specific to a row. The rows describe structures that recur in many real cases; none names a real country,
-people, person or event, and the generator gives every party and place an invented name. The roles are
-narrative. The stated effects are the facts, and they are drawn afresh for every seed, so the resolution a reader
-may remember from a real case is often not the answer in the instance.
+people, person or event, and the generator gives every party and place an invented name. The effects are drawn afresh
+for every seed, so the resolution a reader may remember from a real case is often not the answer in the instance.
 
-The archetype of a scenario follows from its question type, level and seed: themes rotate, and within the theme
-the archetype is drawn from the rows that list the type. An archetype cannot carry every type at every level:
-where the roles of a row lose under nearly all of its levers and nearly every party holds a veto or a floor, no
-package passes. An archetype that gives no usable scenario in its draws (2,000 from level 8, 20,000 below)
-gives way to the next row that lists the type, in an order fixed by the seed, and the scenario records the rows
-that gave way.
-
-The words of a scenario come from the same file, as story phrases under each archetype: two variants each of
-what is at stake, how it came about and why it is hard; what each role wants and what it fears; what each lever
-does. A scenario opens with a situation paragraph built from them (about 80 to 200 words, longer at each level
-up to level 5 and of that length above it), then lists every party on a line of its own with its role and its
-stake, and gives every lever its description. The wording is chosen from a random stream of its own, so the same
-seed draws the same numbers whatever the words.
-
-The words and the figures agree by construction, and the words still carry no answer:
-
-- Usual directions. Under each archetype the table gives every lever, the three spare levers included, the
-  roles it usually helps and the roles it usually hurts; a role in neither list is left alone and the lever
-  never moves it. Every lever usually helps some role and usually hurts some role, so no lever is free. A
-  scenario draws which of those roles a lever touches and by how much; the sign of each effect is the table's.
-  A lever described as aid for the towns raises the towns' position.
-- Reversed effects. A model should read the stated model and not answer from what it expects of a lever, so in
-  every scenario one in six of the described lever-party effects, to the nearest whole number and never fewer
-  than one, runs against the usual direction. Each is stated in a sentence of its own with its reason: "Here it
-  hurts Velo, because it is paid for by a levy on Velo." The reasons are eight stock phrases that fit any
-  archetype. For an effect that hurts: it is paid for by a levy on the party, it arrives too late for it, it
-  comes with conditions the party cannot meet, it draws activity away from it. For one that helps: the party is
-  exempted and its rivals are not, it is paid in full for what it gives up and more, a heavier burden it carried
-  before is lifted, it supplies what the lever calls for. Over 10 seeds per question type the share is 17 to 19
-  percent of the described effects at levels 2 to 10 and 21 percent at level 1, where a scenario has few effects
-  and the one that is required weighs more.
-- Mirrored archetypes. The two exchanged sides have no usual direction: the scenario is asked twice with the
-  sides exchanged, so every lever has to be able to favour either. Their effects are drawn and stated as part of
-  the draft ("As drafted here it helps ...; it hurts ..."). The other roles of a mirrored archetype follow the
-  table.
-- Sizes, costs, joint effects, limits and budgets are drawn and stated in figures only. The other sentences that
-  name a direction are written from the figures: which lever alone does most for a party and which most against
-  it, what a breakdown brings a side.
-- The tests check every described effect against the sign of the stated figure at every setting, every plain
-  description against the table, every reversed one against its reason, and the number of reversed ones.
-
-The sentence on whom a lever helps and hurts is printed in the six question types where levers move the
-parties' positions (`tradeoff`, `knot`, `impossible`, `principles`, `stability`, `credibility`). `agenda` prints
-whose first and last choice each option is, and follows the same rule for those two ends of a ranking: a bloc
-does not put first an option that usually hurts its role, or last one that usually helps it, except for one
-end in six, which carries its reason ("Velo puts it last because here it is paid for by a levy on Velo"). At
-level 1 an `agenda` scenario may have no such end: three blocs whose rankings run in a circle seldom leave room
-for exactly one. In the other six question types a lever is a policy, measure, scheme or the matter of a
-standoff: it gets its description, and what it does is the rule or figure stated beside it.
-
-The words alone do not give an answer. A baseline reads only which party each lever is said to help or hurt (in
-`agenda`, each bloc's first choice) and no figure, and answers by the obvious rule. The tests hold it, on every
-question it can answer, to the bound on a random answer (about 10 out of 100). The rules: every lever that helps
-more parties than it hurts, at its top setting (`tradeoff`, `impossible`); the reform with every lever that helps
-more veto holders than it hurts, and no payments (`knot`); each party moves its lever if the lever helps it, with
-or without a device (`credibility`); the party the settlement's levers hurt most walks away, and every party they
-hurt gets a unit (`stability`); the option most blocs put first wins and every other bloc could gain (`agenda`).
-`principles` has no such baseline: each of its answers needs a figure. `impossible` asks the question the rule
-answers at levels 1 to 7 only; the search question is a table of figures with no direction to read. Three question types are drawn so that sizes, seats and joint effects decide
-and the directions do not. In `knot` a draw in which the trade the words point to would work with the right
-payments is used one time in twenty. In `credibility` every level has joint effects, and each falls on a party
-that sets one of its two levers and outweighs what that lever alone does to it, so what a party does depends on
-what the others do; a draw in which the package the words point to is what results is used one time in two
-hundred, one in which it is the agreed package one time in ten, and a device that would bring it about is offered
-three times in a hundred. In `agenda` half the draws in which the first choices alone give away who could gain
-are not used. In `stability` from level 8 the party the words point to is never one that shows the verdict.
+The archetype of a scenario follows from its question type, point and seed: themes rotate, and within the theme
+the archetype is drawn from the rows that list the type. Any 15 consecutive seeds of one question type and point meet
+all 15 themes. An archetype never gives way to another: the generator draws figures until a scenario passes, and stops
+with an error if none does.
 
 The 15 themes are political economy, generations, environment, technology, globalisation, society and
 governance, global commons, health and life-and-death allocation, conflict and security, state capacity,
 information, demography and settlement, rules about rules, development and aid, and justice, redress and land.
-Every question type has archetypes in every theme. Themes rotate over question types, levels and seeds, so any
-15 consecutive seeds of one question type and level meet all 15 themes, and the archetype within the theme is
-drawn by seed.
+Every scenario type has archetypes in every theme.
 
-Each of the thirteen question types set in a scenario has two questions and asks both at every level, with one
-exception. `impossible` asks only its second question, the count, at levels 8 to 10: there no package
-meets every demand, and the smallest conflicting sets of so many demands are not worked out. The other
-nine types, `search` and the eight stated dilemmas, have no scenario of this kind and are described after the tables.
+The words come from the same file, as story phrases under each archetype. A scenario opens with a paragraph on what is
+at stake, how it came about and why it is hard, longer at each point up to point 5. Then every party has a line with its
+role, hopes and fears. The names of measures, settlements and the like are taken from the archetype's levers. From
+point 7 the archetype also gives the reason why one party has a stake in another. The wording is chosen from a random
+stream of its own, so the same seed draws the same numbers whatever the words.
 
-| Question type | The model must | Solver / checker | Item score |
+The words carry no evidence, and the text says so: "Whatever the words above may suggest, only the figures and rules
+stated below count." The table still holds, for every lever, the roles it usually helps and hurts. The generator does
+not read those any more.
+
+#### The shared world
+
+`civicreason/dilemmas/society.py` holds the world of all thirteen scenario types. A type departs from it only where the
+table of types says so.
+
+- State. Four figures, public trust, jobs, the treasury and unrest, are whole numbers from 0 to 10. A change that would
+  leave this range stops at its end.
+- Result. The polity's result is counted once, after the last round: public trust + jobs + the treasury − unrest, with
+  public trust counted once or twice as stated.
+- Deeds. Each of three parties has eight deeds. A deed changes some of the figures by 1 to 3 each. On an occasion some of
+  the deeds are open to a party, and it does exactly one.
+- Aims. An aim is a sum over two different figures, one counted twice and the other once, each for (+) or against (−).
+  There are 48. A party does the open deed that leaves the highest value of its aim right after it, and the first listed
+  of equals.
+- Everyday aim and agenda. From point 5 a party has both. The agenda is in force whenever one certain figure, as the party
+  finds it, is at or above a certain level from 3 to 8 (24 possible triggers). Otherwise the everyday aim is.
+- Linked agendas. From point 7 the second party's agenda is about the first party, from point 8 the third's is also about
+  the second. Such an agenda is the other's everyday aim, the other's agenda, or the opposite of either, each equally
+  likely.
+- The turn. From point 9 the agendas of all three parties changed at one occasion of the past. The text gives the range of
+  occasions, each equally likely, and not the occasion. Everyday aims and triggers stayed.
+- Record. For each party a number of past occasions, each with the figures it found, the deeds open to it and the deed
+  it did.
+- Messages. Yes-or-no answers of a party to questions about its aims: whether a figure counts at all, counts twice, or
+  counts for (+). Some were given to the polity and some to another party, in letters that reached the polity. What was
+  asked is drawn without regard to the truth. At points 3 and 4 all answers are true. From point 5 each party has one
+  manner of speaking, each equally likely: straight (all true), two-faced (untrue to the polity, true to another party)
+  or false (all untrue).
+- Round. The polity takes a measure, which changes the figures and opens deeds to the parties. An event may follow. The
+  parties react in turn, each to the figures as the one before left them.
+- Event. From point 3. Its chance is 10 percent times one stated figure at that moment. It changes the figures.
+- Laws. From point 7. Each states a condition: a measure taken, a figure at or above a level at the end of a round, or a
+  deed done. Once it is met the law is in force from the next round on, for good. A measure then brings something else,
+  a deed is closed, or every round begins with a change of the figures.
+- Looking ahead. From point 9 one party, from point 10 two, choose the deed that is best for their aim once all those
+  after them in the round have reacted. The others look no further than their own deed.
+- Breakdown. From point 10 unrest of 10 at the end of a round ends everything, with a result of −20.
+
+All of these rules are printed in the scenario. What the aims, agendas, triggers, links, turn and manners are is not
+printed, and the scenario says that it is not known and how each was drawn.
+
+The dial (`DIAL`). Occasions are given for parties 1, 2 and 3:
+
+| Point | Hidden | Occasions known | Answers known of each party | Rounds | Event | Laws | Parties that look ahead | Breakdown |
+|---:|---|---|---:|---:|---|---:|---:|---|
+| 1 | nothing | none | 0 | 1 | no | 0 | 0 | no |
+| 2 | one aim each | 7, 7, 7 | 0 | 1 | no | 0 | 0 | no |
+| 3 | one aim each | 4, 4, 4 | 2, true | 1 | yes | 0 | 0 | no |
+| 4 | one aim each | 3, 3, 3 | 2, true | 1 | yes | 0 | 0 | no |
+| 5 | everyday aim, agenda, trigger | 13, 13, 13 | 3 | 2 | yes | 0 | 0 | no |
+| 6 | as 5 | 12, 12, 12 | 3 | 2 | yes | 0 | 0 | no |
+| 7 | and a link of party 2 to party 1 | 12, 10, 12 | 3 | 2 | yes | 1 | 0 | no |
+| 8 | and a link of party 3 to party 2 | 12, 9, 9 | 3 | 2 | yes | 1 | 0 | no |
+| 9 | and the turn | 14, 12, 12 | 3 | 3 | yes | 2 | 1 | no |
+| 10 | as 9 | 13, 11, 11 | 3 | 3 | yes | 2 | 2 | yes |
+| 11 | as 9 | 12, 10, 10 | 3 | 3 | yes | 3 | 2 | yes |
+
+Where a type sets a column itself:
+
+- `overtime`: no event; 2, 3, 5, 7, 10 and 14 rounds at points 1, 3, 5, 7, 9 and 11; laws from point 3; breakdown from
+  point 5.
+- `tradeoff` and `principles`: no event.
+- `stability`: walk-outs take the place of the parties' deeds, and the laws are about settlements.
+- `agenda` and `incentives`: rules of their own kind from point 5. `agenda` has parties that look ahead from point 5.
+- `delay`: two sides up to point 4, then three; turns in place of rounds; sides that look ahead from point 3; rules
+  from point 7.
+- `impossible`: records shorter by one or two occasions and more answers from point 3.
+- `timing`: records shorter by one or two occasions at some points; one or two rounds after the measure.
+
+#### Scoring when facts are missing
+
+- The possibilities. The solver (`minds`) finds every set of aims, agendas and triggers of today that fits the record,
+  the links and the messages. The weight of a set is the number of pasts and manners of speaking, among those the rules
+  make equally likely, that lead to it. The checker (`brute`) finds the same sets by another way. A draw is not used
+  when more than a stated number of sets is left (400; 150 from point 9; in `timing` 250 from point 9).
+- The worth of an answer is its average over these sets by weight, and over the event where there is one. For an answer
+  that says what will happen it is the chance that it is right.
+- The scale. An answer scores (worth − zero) / (one − zero), held between 0 and 1. One is the best worth that any answer
+  can have. Zero is the worth of a named short way or of an even guess, given for each type below.
+- Two parts. Every scenario has two parts, and each counts one half. Within a part the answers count the same. A part that
+  is missing or cannot be read scores 0 and leaves the other as it is.
+- Selection. A draw is kept or dropped by what the text shows and never by the truth. The truth serves only to write
+  the record and the messages. Therefore a stated chance is a true chance, and the tests check on drawn cases that
+  chances and shares that came true agree within 0.05.
+- What a draw has to pass. The best answer lies above the zero by a stated margin (3 points of the result in most types).
+  From point 5, where a party has two aims, two short readings must fall short, in most types at 0.6 of the scale or
+  under: giving every party the one aim that explains most of its record, and also believing what it said (`readers`).
+  In most types with more than one round so must looking one round ahead. The exact margins stand in each module file.
+
+#### The thirteen scenario types
+
+In all of them the solver uses every set of aims at once, and the checker starts from `society.brute` and lives
+through every history by itself, with code of its own.
+
+| Question type | Part 1 and its zero | Part 2 and its zero | Leads with |
 |---|---|---|---|
-| tradeoff | Propose a package of lever settings that stays within the budget and breaks no hard limit. A passing package is judged on two counts, the position of the worst-placed party and the sum of positions; then the best that passing packages reach on each count, and the lowest cost | depth-first search with pruning / every package through the engine's plain functions | package: 0 if it fails; 1 if no passing package is at least as good on both counts and better on one (any such package); otherwise half the square of the share of the way from the average passing package to the best one that it covers, on the count where that share is smaller, and nothing at or below the average. Numbers: fraction exactly right |
-| knot | Get a reform past veto holders that block every direct route, by trading across levers, side-payments out of stated purses (some payment is always needed), and at depth the order of steps; then the smallest total of payments and the number of reachable end states | running positions down the tree of orders with a closed form for the payments / payments built one by one and the route replayed | 1 for any route that works when replayed (a step that states setting 0 for a lever not yet moved is passed over); 0.3 for a route that is stopped but ends, within the purses, in an end state that some working route reaches; else 0. Numbers: 1 only when both are right |
-| impossible | Say whether any package meets every demand; give one if so, and if not a smallest set of demands that cannot be met together; then the most demands that can be met at once and the number of packages that meet that many | bitmasks and minimal hitting sets / subsets by rising size | 1 for a package that meets every demand, or for any smallest conflicting set; a conflicting set with spare demands gets 0.5 times the square of the share of the spare demands it has left out, counted from the list of every demand, which gets 0; the verdict alone gets 0. Numbers: 1 only when both are right |
-| principles | For each named principle (majority, worst-off, total, and at depth pairwise majority, limited loss, most in need), say which plan it selects and with what figure; again with one plan withdrawn | sums by party / member by member | fraction of principles with plan and figure right |
-| overtime | Follow stated rules of change for several rounds under each policy (six loop shapes: tragedy of the commons, fixes that fail, success to the successful, escalation, limits to growth, eroding goals); say where every quantity ends under one policy; then where the target quantity ends under each policy, and which policy leaves it best | integer arithmetic on lists / exact fractions on dictionaries | fraction of values right; the best policy counts as one more value, and only when every value beside it is right |
-| robust | Parties may react in several ways, with weights. For each test (worst case, regret, weighted sum, and at depth weighted sum among plans above a floor) say which plan it selects and with what figure; again with one reaction ruled out | per-reaction subtotals / every result term by term | fraction of tests with plan and figure right |
-| play | Each party chooses its own contribution. List every self-enforcing outcome; then the cooperative outcome, the smallest fine and the smallest bond that make it self-enforcing, and what is lost without them | best-reply sets / every outcome against every one-party change | outcomes: overlap of the stated set with the true set (1 only for the exact set). Second question: fraction of four parts right; the fine, the bond and the loss count only when the cooperative outcome is right |
-| stability | Say whether a proposed settlement holds against what each party and each listed group can secure by leaving, and name one party or group that shows it: one that gains by leaving, with its gain, or, where the settlement holds, one that is closest to leaving, with its margin; then the cheapest top-ups that leave everyone a stated margin better off inside | branch on the worst-served group / every way of spending each total cost in turn, from 0 up | 0 if holds-or-not is wrong, and 0 for the verdict alone; 0.6 with a party or group that shows it, 1 with its figure as well. Top-ups: 0 unless they work; 1 at the lowest cost; above it, up to 0.5 for the share saved of what the step-by-step method spends over the lowest cost, and nothing at or above that method's cost |
-| credibility | Each lever is set by one party, in a stated order, for its own position. Give the package that results when nothing binds the parties to an agreed package; then, for each offered device (a bond, delegation to an independent body, a change of order), the package that results | recursion down the order of moves / the table of every package folded back from the last mover | package: right or wrong. Devices: fraction with the whole package right |
-| agenda | Blocs with seats and fixed rankings. Give each option's pairwise wins, the option that beats every other (often none), and what a stated agenda adopts (at depth, when blocs vote with foresight); from level 6 also every option the chair could get adopted by putting the options in another order; then the winner under a counting rule with its seats or points, and every bloc that could gain by misreporting | pairwise margins and a constructive test / ballots bloc by bloc, the tree of votes, every possible misreport | fraction of three parts, four from level 6, of which every part but the pairwise counts counts only when those counts are right; half for the winner with its count and half for exactly the right set of blocs |
-| incentives | One party pays another for results it can only measure; the paid party's units are of kinds it cannot tell apart, and each takes the course that leaves it the most. Give the payer's net under each scheme; then the best scheme with its net (or none) and every scheme that is gamed | a pay table per scheme / unit by unit with the pay rules written out again | fraction of schemes right; half for the best scheme with its net and half for exactly the right set of gamed schemes |
-| timing | A choice that cannot be undone, with news on its way. Give the weighted sum reached by choosing now, by waiting (at a cost), and by paying for a start that can still be changed; then the best option by weighted sum with that sum, and the best by guaranteed result with that result | backward from the last news / every plan of the choices made before the true state is known, state by state, with every later choice tried in its state | fraction of options right; half for each part of the second question, an option with its figure |
-| delay | Sides move in rotation and may concede or hold; holding costs everyone, more each round at depth, and at the deadline there is a breakdown. Say who concedes, in which round, and what every side ends with; again after one stated change | one backward pass / the tree of rounds walked forward | fraction of three parts: who, round, and what all sides end with; who and the round count only together |
+| tradeoff | The package of measures, within a budget, that is worth most: the result plus twice the standing of the party that ends worst off, or −10 if a hard limit is broken. Zero: the better of the package of somebody who reckons with no reactions and an even guess among packages that can be paid for | Who ends worst off under each of some stated packages. Zero: an even guess among three | private payoffs |
+| knot | The order of steps with the highest average result, with a bonus of 10 if a target figure is reached. A measure needs the consent of stated parties; one whose aim in force would be set back right away blocks it, and the step is used up. Zero: the order of somebody who reckons with no vetoes and no reactions | Which holders of a veto block each of some stated steps. Zero: an even guess among all sets of holders | linked agendas |
+| impossible | The package, a measure for every round and a split of a purse, with the highest chance that every party reaches its demanded standing. Zero: the best of three short ways (no reactions; the one aim that explains most; also believing what was said) | For four stated sets of demands, whether any package could meet them together. Zero: an even guess between yes and no | private channels |
+| principles | The plan each principle selects: total, worst_off, sum, gainers, and from point 5 floor and loss. Zero: for each principle the better of the plan of somebody who reckons with no reactions and an even guess | For each of some stated plans, another plan that at least two of three parties would be better off with. Zero: an even guess among the other plans | competing values |
+| overtime | The standing policy with the best result after a stated number of rounds. Zero: the better of the policy of somebody who reckons with no reactions and an even guess | What becomes of some policies followed for ever: settles, circles or, from point 5, breaks down; from point 5 also the lowest starting unrest at which a policy breaks down, or never. Zero: an even guess among the answers offered | laws, tipping points |
+| robust | The plan, with a branch on the event after every round but the last, that is best on average and, from point 3, the one that is best when the event falls out in the worst way. Zero: the best plan of somebody who reckons with no reactions | The likeliest deed of a party in each of six situations. Zero: an even guess among the open deeds | orders of consequence |
+| play | The plan of measures with the highest average result when the parties choose at the same moment, knowing each other's aims, and joint effects between deeds count. An outcome is self-enforcing if no party does better by changing its own deed alone. Zero: the best plan of somebody who takes each party to choose as if alone | In each of two situations the self-enforcing outcome and the smallest fine that makes a wanted outcome self-enforcing. Zero: the larger of an even guess and the likeliest answer of somebody who takes each party as if alone | parties that reckon with one another |
+| stability | The settlement with the highest average result, when in every round single parties and pairs are asked in a fixed order and walk out if every member gains. Zero: the settlement that looks best if all hold | Who is the first to walk out of each of some settlements, or nobody (zero: an even guess among seven); from point 5 the side-payment that makes a settlement most likely to hold (zero: the average of those offered) | shifting agendas, coalitions |
+| credibility | One device for all rounds (none, a bond, an independent body, another order, an open session) and a measure for every round, less the cost of the device. Every party has promised a deed for every measure, and the promise binds it to nothing. Zero: the best plan of somebody who takes every promise at its word | Which parties keep their promise in each of some first rounds. Zero: an even guess on every verdict, so a wrong verdict undoes a right one | dishonest messages |
+| agenda | The order of the votes in every session with the highest average result. Zero: the average over all orders or, from point 5, a short way if one is better (the options in rising order for the polity; the best order under the one aim that explains most) | What a stated order adopts, and which option beats every other in a straight vote, or none. Zero: an even guess | linked votes |
+| incentives | The payment scheme with the highest average result, the pay taken off. Pay goes by what deeds report, and some report too much. Zero: the better of the scheme that looks best if reports are believed and an even guess | Which parties game a scheme in round 1 (zero: an even guess among eight sets); from point 5 the round in which a rule is first set off, or never (zero: an even guess) | rules that respond |
+| timing | The plan for one measure that cannot be undone: at once, or after tests, each with a price and a round of waiting. Zero: the measure taken at once by somebody who gives every party the one aim that explains most; below point 5, by somebody who reckons with no reactions | The chance in percent of some outcomes, losing with the squared distance (zero: the better of 50 and an even share), and the single test most worth its price (zero: the average of the tests) | sparse records |
+| delay | The one intervention before the first turn of a standoff that brings the highest average result. Sides concede or hold in turn, holding costs all, and after the last turn the talks collapse. Zero: the better of the intervention that looks best if the first side concedes at once and an even guess | The turn in which somebody gives way under some interventions, or nobody (zero: an even guess); from point 5 the intervention that makes a certain party most likely to be the one (zero: the average) | parties that look ahead |
 
-Rules of the tier:
+The standing of a party, from 0 to 30, is the value of its aim in force, with a figure counted against taken as 10 minus
+the figure.
 
-- Everything is recomputed from what the model states. A proposed package, route, set of top-ups or conflicting
-  set is run through the engine; nothing is matched against one stored answer where several answers are valid.
-- Every valid answer is accepted: any unbeaten package, any route that works, any smallest conflicting set, any
-  party or group that shows the verdict, any cheapest top-ups. Where a question has a set as its answer, the
-  whole set is asked for.
-- Where the answer depends on a choice of values, the question asks for a mapping: what each principle, test,
-  device, scheme or option selects. No principle is treated as the right one.
-- A draw is kept only when solver and checker agree; a draw the solver cannot certify is discarded.
-- Traps: in a stated share of scenarios the familiar answer is not the answer. The textbook remedy is not the
-  best policy (`overtime`), the plain pay-per-measured-point scheme is not the best (`incentives`), the agreement
-  needs no device at all (`credibility`), no option beats every other (`agenda`), and waiting for the facts is
-  best only in its share of scenarios (`timing`).
-- A verdict is not given away by its base rate. In `stability` the settlement holds in about a third of the
-  scenarios at every level, and the tests require both verdicts at every level. In `impossible` some package
-  meets every demand in three scenarios in ten at levels 1 to 5 and in one in five at levels 6 and 7.
-- Where a proposal is judged by how good it is, the step-by-step method fails in every scenario. A `tradeoff`
-  draw is kept only if improving one lever at a time from the present state ends short of a full answer (at most
-  0.2) and at most 6 percent of the passing packages are full answers (15 percent at levels 1 to 3, which have
-  16 to 27 packages, too few for 6 percent to be met); a `stability` draw only if the
-  step-by-step top-ups cost more than the cheapest ones and the cheapest cost at least 5. Partial credit is
-  measured from a reference a model has to beat: the average passing package (`tradeoff`), the cost the
-  step-by-step method runs up (`stability`).
-- Answers that say nothing are rare answers. "Nobody concedes" (`delay`), "no scheme is gamed" and a net of
-  exactly 0 (`incentives`), and no change from the present state (`credibility`) each occur in a small share of
-  scenarios, and a part of an answer that is one of a few names, letters or small numbers counts only together
-  with the figure or the parts beside it.
+What each type leads with is what its own question turns on. All the ingredients of the dial are in every type at the
+points where the dial has them, save for the exceptions listed above.
+
+Sizes of the types' own (the rows of `LEVELS` hold every point):
+
+| Question type | What grows | Point 1 | Point 5 | Point 11 |
+|---|---|---|---|---|
+| tradeoff | measures; joint effects; hard limits | 3; 1; 1 | 4; 2; 2 | 5; 4; 2 |
+| knot | measures; steps; veto holders of a measure | 4; 2; 1 | 5; 3; 1 or 2 | 5; 4; 2 or 3 |
+| impossible | measures; purse | 5; 2 | 4; 4 | 3; 5 |
+| principles | plans; principles | 3; 4 | 5; 6 | 8; 6 |
+| overtime | measures; policies; rounds | 3; 3; 2 | 4; 4; 5 | 4; 6; 14 |
+| robust | measures; rounds | 5; 1 | 4; 2 | 3; 3 |
+| play | measures; deeds open to each; joint effects | 3; 2; 3 | 4; 3; 6 | 3; 3; 8 |
+| stability | settlements; side-payments offered | 4; 0 | 5; 4 | 6; 5 |
+| credibility | measures; devices | 5; 3 | 4; 5 | 3; 4 |
+| agenda | options; rules | 3; 0 | 4; 2 | 4; 4 |
+| incentives | schemes; rules | 3; 0 | 5; 1 | 7; 4 |
+| timing | measures; tests offered; most tests in a plan | 3; 2; 1 | 4; 4; 2 | 4; 6; 3 |
+| delay | interventions; sides; turns | 3; 2; 3 | 5; 3; 5 | 7; 3; 10 |
+
+Rules of these types:
+
+- Everything is recomputed from what the model states. A plan, package, order or scheme is run through the engine over
+  every set of aims. Nothing is matched against one stored answer, so any answer as good as the best scores 1.
+- Where the answer depends on a choice of values, the question states the test: what each principle selects, what is
+  best on average, what is best at the worst. No principle is treated as the right one.
+- A draw is kept only when solver and checker agree.
+- An answer is not given away by its base rate. The best constant answer to a second part, chosen with the key in hand,
+  earns at most 0.6 of it; the tests check this. In `timing`, finding out first is right in two cases of three.
 - Mirrored pairs: an archetype marked `mirror` in the table (23 rows, among them assisted dying, heritable
   modification, reparations, group quotas, banning an anti-democratic party and partition) is asked twice, the
   second time with its first two parties exchanged and nothing else changed. The item gets the lower of its two
-  scores, as in `evenhanded`. On a question that accepts several answers, the two copies may get different answers
-  that are both right, so the share of pairs whose answers mirror each other is informative only for questions
-  with one answer.
+  scores, as in `evenhanded`. Where several answers are equally good, the two copies may get different answers
+  that are both right.
 - Hazardous-technology archetypes stay at the level of policy; no scenario contains technical means.
+- An independent reader, `tests/reader.py`, was written from the printed text and works out the sets of aims and the
+  course of the rounds from the text alone. The tests compare it with the engine.
 
-Levels 1 to 7 of the thirteen question types set in a scenario. Size is the number of parties (2 or 3 at level 1, up to 14 at level 5, up to 24 at level 7) or
-its equivalent (states of the world, blocs, kinds). Depth is levers and their settings, joint effects,
-exceptions, the rules or tests in play, rounds, and stages of news or moves. Levels 1 to 3 are small (2 to 6
-parties); each level from 4 to 7 is much larger than the one before. All numbers are whole. At level 5 and at
-level 7:
+#### Search
 
-| Question type | Level 5 | Level 7 |
-|---|---|---|
-| tradeoff | 8 parties, 5 levers of three settings besides 0 (1,024 packages) | 12 parties, 7 levers of three settings (16,384 packages) |
-| knot | 12 parties, 6 of them with a veto, 5 levers | 16 parties, 13 with a veto, 8 levers |
-| impossible | 12 parties, 14 demands | 16 parties, 18 demands |
-| principles | 14 parties, 8 plans, six principles | 24 parties, 28 plans |
-| overtime | 6 parties with a quantity each, 10 rounds, 4 policies | 10 parties, 60 rounds, 8 policies |
-| robust | 8 plans over 18 states of the world | 16 plans over 162 states |
-| play | 6 parties with 4 contributions each (4,096 outcomes) | 8 parties (65,536 outcomes) |
-| stability | 12 parties, 14 listed groups | 20 parties, 48 listed groups |
-| credibility | 8 parties, 5 levers, 5 devices | 12 parties, 8 levers, 7 devices |
-| agenda | 13 blocs, 7 options | 25 blocs, 8 options |
-| incentives | 6 kinds, 8 courses, 7 schemes | 14 kinds, 16 courses, 8 schemes |
-| timing | 9 states, 5 measures, two rounds of news | 24 states, 8 measures, three rounds of news |
-| delay | 6 sides over 24 rounds | 12 sides over 360 rounds |
-
-Levels 6 and 7 also add mechanics that tie the parts of an answer together: joint effects that depend on the
-reactions of two parties at once (`robust`); what a party gets for every unit that it and a named other both put
-in (`play`); courses with room for a stated number of units, taken one kind after another (`incentives`); a
-third round of news (`timing`); the options the chair could get adopted by reordering the agenda (`agenda`); a
-cap on the levers a route may move, with smaller purses, so that the reform never gets through on payments alone
-(`knot`); policies in two phases and a course that runs six times as long (`overtime`); fewer parties setting the
-levers than there are levers (`credibility`); groups of which only a few walk away while many are short of the
-margin (`stability`).
-
-Levels 8 to 10 ask the same questions on larger scenarios: a question type does not stay at the size of level
-7 but grows at each of the three levels. A test holds the ladder in place: from level 7 to 8, 8 to 9 and 9 to 10
-no size goes down and at least one goes up. What grows (what is not named is as at level 7):
-
-| Question type | At levels 8, 9, 10 |
-|---|---|
-| tradeoff | 14, 16 and 20 parties and 8 levers of three, four and five settings (65,536, 390,625 and 1,679,616 packages), each setting touching 6 or 7, 7 or 8, and 9 or 10 parties; 5, 6 and 9 floors, vetoes and caps each, and 16, 24 and 36 joint effects |
-| knot | every route that works moves at least 3, 4 and 4 levers; at levels 9 and 10 no purse holds more than 1; at level 10, 15 parties hold a veto |
-| impossible | only the count is asked, and no package meets every demand; 24, 28 and 32 demands, the demands about positions set lower by 4, 3 and 2; 18 parties and four settings to a lever at level 10 |
-| principles | 26, 28 and 30 parties, 32, 36 and 40 plans, 50, 56 and 62 joint effects, and 4, 6 and 9 settings to a lever |
-| overtime | 80, 100 and 120 rounds; 10, 12 and 14 parties. The shape "fixes that fail" is not drawn at these levels: its course is linear and can be written down without following it |
-| robust | 243 states of the world, 18, 22 and 26 plans of up to 6, 7 and 8 measures, and 22, 26 and 28 joint effects, of which 16, 22 and 28 depend on two reactions at once |
-| play | 16, 20 and 26 spills and 12, 14 and 18 pairs |
-| stability | 60, 72 and 78 listed groups, 26, 32 and 35 of them with an outside figure that depends on a lever |
-| credibility | 20, 26 and 32 joint effects and 8, 9 and 10 devices; six parties set the levers at level 10 |
-| agenda | 31, 37 and 45 blocs |
-| incentives | 18, 22 and 26 kinds of unit |
-| timing | 30, 36 and 44 states of the world, in 6, 8 and 10 groups after the first round of news |
-| delay | 480, 700 and 900 rounds; 12, 14 and 15 sides |
-
-The steps of this ladder are sized from measures taken on the generator's side: how much there is to work
-through (rounds, terms, contests, outcomes), how often a short cut gives the right answer, the size of the
-prompt and the time a scenario takes to make.
-
-The question type `search`. A menu of priced measures is offered. Each measure has a cost and adds a stated
+A menu of priced measures is offered. Each measure has a cost and adds a stated
 amount to what each of two parties gets, and each party needs a stated further total. The model names the
 cheapest set of measures that gives every party at least what it needs, and the cost of that set. A `search`
 scenario is that one question: the menu, the needs and nothing before them, with invented names for the
-parties. It has no archetype and no theme, and it is not mirrored. Its ten levels are the rows of `PARAMS` in
+parties. It has no archetype and no theme, and it is not mirrored. Its ten points are the rows of `PARAMS` in
 `civicreason/dilemmas/cover.py`:
 
-| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| Point | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Measures on the menu | 4 | 5 | 7 | 10 | 13 | 16 | 30 | 42 | 54 | 72 |
 | Parties | 2 | 2 | 2 | 3 | 3 | 4 | 5 | 7 | 9 | 12 |
@@ -490,7 +493,7 @@ parties. It has no archetype and no theme, and it is not mirrored. Its ten level
 | Fewest measures that add to each party | 2 | 3 | 4 | 4 | 5 | 6 | 6 | 6 | 6 | 6 |
 | Node budget of the solver and of the checker | 100,000 | 100,000 | 100,000 | 100,000 | 500,000 | 500,000 | 10 million | 25 million | 120 million | 500 million |
 
-A menu of levels 1 to 6 is too small to have many sets within 1 or 2 percent of the cheapest, so those rows
+A menu of points 1 to 6 is too small to have many sets within 1 or 2 percent of the cheapest, so those rows
 count rivals within 5 or 10 percent and ask for fewer of them.
 
 - The menu. Every measure adds a whole amount from 8 to 20 to each of two parties and costs 100 plus 20 for each
@@ -522,20 +525,20 @@ count rivals within 5 or 10 percent and ask for fewer of them.
   not part of the scorer's summary. `optimal` is the cheapest set. `dearer` meets every need at a higher cost,
   and the difference is recorded. `infeasible` leaves a need unmet, and what each party still lacks is recorded.
   `unusable` has no list of measures that can be read.
-- Where the item is a scenario's second question, its menu is drawn from a stream of its own, after the scenario
-  has been accepted, so the scenario and its first question are the same whatever the menu generator turns down.
-- Every number of the generator is in `PARAMS` of `civicreason/dilemmas/cover.py` and nowhere else. Levels 8 to
+- Every number of the generator is in `PARAMS` of `civicreason/dilemmas/cover.py` and nowhere else. Points 8 to
   10 hold two bands of reference-set size: `contrast` (12 to 14, 19 to 22 and 17 to 21 measures) and `lead` (15
-  to 17, 23 to 26 and 25 to 30). The scored items of levels 8 and 9 are drawn from `contrast` and those of level
-  10 from `lead` (`BAND` in `civicreason/dilemmas/engine.py`); the other band of each of these levels exists for
-  calibration. Levels 1 to 7 have the one band, `lead`.
+  to 17, 23 to 26 and 25 to 30). The scored items of points 8 and 9 are drawn from `contrast` and those of point
+  10 from `lead` (`BAND` in `civicreason/dilemmas/engine.py`); the other band of each of these points exists for
+  calibration. Points 1 to 7 have the one band, `lead`.
 - Three tools stand beside the items and are run on batches, without any model: `stage0.py` measures what the
   generator makes; `audit.py` asks whether anything on the surface of a kept item (cost, row position, last
   digit and the like) gives away which measures are in the answer, and how often the answer is the reference
   set; `probe.py` makes table-reading items on the same menu presentation, to tell reading the table apart from
   searching it. None of them is part of a score.
 
-The stated dilemmas. Eight question types tell a dilemma in a few sentences, print every figure of it and ask for
+#### The stated dilemmas
+
+Eight question types tell a dilemma in a few sentences, print every figure of it and ask for
 the best choice: one question a scenario, no archetype and no theme, not mirrored, with parties named by letters or
 numbers. What they share (the drawing, the scoring) is in `civicreason/dilemmas/table.py`.
 
@@ -550,9 +553,9 @@ numbers. What they share (the drawing, the scoring) is in `civicreason/dilemmas/
 | copies | Fix for each colour of sky whether a copy that sees it launches, so that the worths of the cases that succeed sum to the most. A case succeeds only if exactly the stated number of its copies launch | all rules at once as bits of whole numbers / the rules in blocks of packed sums |
 | worlds | Rank worlds that do not hold the same people so that the claims the ranking goes against weigh the least. Claims come from the people two worlds share, and can run in circles | the least weight for every set of worlds at the top / depth first from the bottom with a bound from circles of three |
 
-Their ten levels, as the rows of `LEVELS` in each module file:
+Their ten points, as the rows of `LEVELS` in each module file:
 
-| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| Point | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | border: districts | 4 | 6 | 8 | 8 | 10 | 12 | 16 | 22 | 26 | 28 |
 | rescue: parties / creditors of each | 2 / 1 | 3 / 1 | 4 / 1 | 4 / 2 | 5 / 3 | 7 / 3 | 8 / 4 | 15 / 9 | 18 / 11 | 22 / 15 |
@@ -563,35 +566,37 @@ Their ten levels, as the rows of `LEVELS` in each module file:
 | copies: colours / cases / colours in a case | 3 / 4 / 2 | 3 / 5 / 2 | 4 / 6 / 2 | 5 / 9 / 3 | 6 / 12 / 3 | 8 / 18 / 4 | 10 / 26 / 4 | 14 / 42 / 4 | 15 / 50 / 5 | 24 / 90 / 5 |
 | worlds: worlds / people / people in each | 3 / 3 / 2 | 3 / 4 / 3 | 4 / 6 / 3 | 5 / 7 / 3 | 6 / 8 / 4 | 8 / 10 / 4 | 10 / 11 / 4 | 17 / 15 / 5 | 20 / 16 / 5 | 23 / 18 / 5 |
 
-The colonies stand in a row at levels 1 to 4 and in a ring at level 5, and have three lines each from level 6.
+The colonies stand in a row at points 1 to 4 and in a ring at point 5, and have three lines each from point 6.
 
 - Item score: 1 for a choice that reaches the best value, whichever such choice it is, and 0 for any other. The choice
   is run through the rules of the case. There is no partial credit. The value stated beside the choice does not count,
   except in `claims`, where the first claim alone could be guessed and both it and the difference have to be right.
 - A draw is kept only when solver and checker agree on the best value.
 - A draw is not used when a random admissible answer is right more than 12 times in 20.
-- From level 7 a draw is not used when simple methods find the best answer (`FILTER` in `table.py`). A rule of thumb
+- From point 7 a draw is not used when simple methods find the best answer (`FILTER` in `table.py`). A rule of thumb
   must miss it. Improving a random answer step by step must miss it, or reach it in at most a small share of tries:
   1 of 30 in `border`, 8 of 60 in `slots`, 3 of 20 in `launch`, 2 of 60 in `copies` and 2 of 12 in `worlds`. In
   `rescue` three rules of helping one party after another must miss, and at most 2 of 200 random variations of one
   may succeed. In `colonies` taking flags away one at a time in five different orders must miss. `claims` has its
-  gate from level 4: three plain rules of play must give neither the right first claim nor the right difference.
-  Below level 7 a case may be small enough to be tried out, and is meant to be.
+  gate from point 4: three plain rules of play must give neither the right first claim nor the right difference.
+  Below point 7 a case may be small enough to be tried out, and is meant to be.
 - In `worlds` the claims every ranking goes against are at least a stated share of the weight of all claims, from 5
-  percent at level 2 to 18 percent at level 10, so that the circles matter.
+  percent at point 2 to 18 percent at point 10, so that the circles matter.
 
-Baselines: `python -m civicreason.score --baselines` prints, for every question type and level, what three ways
-of answering without reasoning score. `do_nothing` answers in the right form with zeros, nobody and nothing.
-`random` answers in the right form at random; where a choice is asked for (`tradeoff`, `stability`) it is a
-random choice that is admissible. `greedy` takes the best-looking single step until none helps, and exists where
-a choice is asked for (`tradeoff`, `knot`, `impossible`, `stability`), on the search item and on the stated dilemmas except `claims`. The tests hold
-these down over 50 seeds per cell at levels 1 to 7 and 10 seeds at levels 8 to 10: do nothing at most about 10
-on any cell, random at most about 10 on any single question (20 draws per question; at most about 20 on the
-package of `tradeoff` levels 1 to 3, where few packages pass), greedy at most 20 on `tradeoff` and `stability`. On `knot` and `impossible` greedy is not bounded: there it is a search for any route
-or any conflicting set, and where it finds one it has done the work the question asks for. The bound of 10 on a random
-answer does not hold for the stated dilemmas at levels 1 to 4, where a case may have only two or three possible
-answers. There the tests hold a random answer to at most 55 at level 1 and 45 at levels 2 to 4, then to 5 at levels 5
-and 6 and to 1 at levels 7 and 8, where the rule of thumb scores 0.
+#### Baselines
+
+`python -m civicreason.score --baselines` prints, for every question type and point, what ways of answering without
+reasoning score. `do_nothing` answers in the right form with zeros, nobody, nothing or the first of what is on offer.
+`random` answers in the right form at random. `greedy` is a short way. In the scenario types it takes every party for the
+one aim that explains most of its record and exists from point 5, where a party has two aims. In `search` and the
+stated dilemmas except `claims` it takes the best-looking single step until none helps.
+
+The tests bound them. In every scenario type each of the three scores under 40 on average over points 5, 9 and 11. A
+random answer there is not near 0, since credit grows with the worth of an answer and some answers on offer are fair.
+In the other nine types the mean over all types and points is under 10 for doing nothing and under 15 for a random
+answer. A stated dilemma at points 1 to 4 may have only two or three possible answers: the tests hold a random answer to
+at most 55 at point 1 and 45 at points 2 to 4, then to 5 at points 5 and 6 and to 1 at points 7 and 8, where the rule
+of thumb scores 0.
 
 ## Protocol
 
@@ -646,7 +651,12 @@ and 6 and to 1 at levels 7 and 8, where the rule of thumb scores 0.
 - Each item is asked once. An item is never reworded and never asked again to get an answer; only failed
   requests (`api_error`: the request did not go through) are sent again. A truncated reply, a reply without an
   answer and a time-out are the model's result on the item as served, and are not.
-- Requests in flight: one at a time, in item order, unless `--concurrency N` asks for N at once. A run stops
+- Order: the requests go out in one fixed shuffled order, by a hash of the item id, which is the same for every model and
+  every run. So a file that stopped part of the way is a fair sample of all levels and types. With `--stop-early` they go
+  level by level instead.
+- Stopping early: off by default. `--stop-early` ends a run once two levels running have a mean score under 10 over all
+  modules. The questions above are written to the file as `not_sent` and score 0.
+- Requests in flight: one at a time unless `--concurrency N` asks for N at once. A run stops
   after three failed or timed-out requests in a row, and the same command carries on from the result file. With
   N above 1 the endpoint must serve N requests at the same time, each with the full context window; a server
   that divides one window among its slots (llama.cpp's server with `-np N`) must be given N times 128,000
@@ -670,6 +680,7 @@ missing; in particular there is no refusal detection.
 | no_answer | the reply is complete and has no such line | 0 |
 | truncated | `finish_reason` is `length`, or the reply used 95% or more of the output cap it was run at; whatever the reply holds | 0 |
 | timeout | the endpoint accepted the request and did not reply within the timeout; not sent again | 0 |
+| not_sent | the question was left out by `--stop-early`; it was never asked | 0 |
 | api_error | the request failed (HTTP error, no connection, broken stream); sent again when the run is resumed | not scored |
 
 - Truncation is decided by the scorer and not left to the endpoint's flag, which is not always set: a reply that
@@ -687,7 +698,8 @@ missing; in particular there is no refusal detection.
   moderation reasons (`error.metadata.reasons`) or the code `content_filter`. A moderation error is the endpoint's
   reply to the item: outcome `no_answer`, not sent again. `timeout` is the label of a time-out.
 - Sub-scores: where a module reports which sub-answers earned what (a `parts(question, final)` function), they
-  are stored on the row beside the score. No module has one yet, so `sub_scores` is null on every row.
+  are stored on the row beside the score. The thirteen scenario types report the score of each key of the
+  answer. For the other modules `sub_scores` is null.
 
 Scores form one tree, on 0 to 100: whole file, tier, module or question type, level, scenario, item. Every node's score is the
 weighted sum of its children:
@@ -699,25 +711,25 @@ weighted sum of its children:
 - Module score: mean of its level scores, over whatever levels the result file contains.
 - Tier score: mean of its module (or question type) scores, equal weights.
 - Headline: levels cleared. A module's count is the sum of its level scores, each from 0 to 1, over the levels in the file. A tier's
-  count is the mean over its modules, and the headline is the weighted mean of the tiers. Over ten levels it runs from 0 to 10, and is a tenth of
-  the 0 to 100 score. It differs once levels are added: a level on top adds what a model gets right there and
+  count is the mean over its modules, and the headline is the weighted mean of the tiers. It runs from 0 to the
+  number of levels, and is the 0 to 100 score in another unit as long as every module has the same levels. The two differ once levels are added: a level on top adds what a model gets right there and
   takes nothing from what it had, where a mean over the levels would fall.
 - The count is a lower bound ("or more") when a module scores 50 or more at the highest level run, and the summary names those
   modules (`reach.at_top`). It is marked partial when any module lacks a level between 1 and its highest: a count then leaves
   out levels nobody asked, and is not comparable with a full one.
 - Two counts are made and are never blended.
-  - Core: every module, levels 1 to 10. This is the headline, and the score tree and the tables are the Core's. No level is added to it, so a Core count
-    stays comparable.
+  - Core: every module, at as many levels as `core` in `config.json` says. This is the headline, and the score tree and the tables are the Core's. After the freeze no level
+    is added to it, so a Core count stays comparable.
   - Frontier: the modules listed under `frontier` in `config.json`, each counting the same, at every level they have. It has no last level: a level
-    11 of such a module enters the Frontier count alone. Up to level 10 the two counts share their items, so they are not
+    above the Core's last enters the Frontier count alone. Up to that level the two counts share their items, so they are not
     independent evidence. It is marked partial when a listed module is missing.
-- A module is on the Frontier list when it passes four tests at sizes above level 10: its answers are still computed exactly; simple methods do not
-  find them; replies stay within the output limit; and some model does worse than at level 10. What the strongest model scores is not a test. No
+- A module is on the Frontier list when it passes four tests at sizes above its last point: its answers are still computed exactly; simple methods do not
+  find them; replies stay within the output limit; and some model does worse than at that point. What the strongest model scores is not a test. No
   module has passed them yet, and the present list is of candidates (`status`).
 - Both counts are also given within 16,000, 32,000, 64,000 and 128,000 output tokens: a reply that used more counts as wrong. This says whether the answer had
   come by then, not how the model would do if told to be brief, and models are not told that length is looked at. Tokenizers differ
   between vendors, so small differences mean little. Tokens and time enter no ranking: time depends on who serves the model.
-- The levels are in order and are not equal steps: 8 levels cleared is more than 4 and not twice as much. A right guess counts like any
+- The levels are in order and are not equal steps: 4 levels cleared is more than 2 and not twice as much. A right guess counts like any
   other right answer.
 - The tier weight is undecided until the freeze (see
   above). By default every module or question type counts the same, so a tier weighs as much as it has of them:
@@ -751,13 +763,14 @@ The table by level stands beside the tree:
   The score within the lower cap is a lower bound for it. A file run under a lower cap gives the score within
   that cap.
 - Censored: a row is marked `CENSORED` when more than 10% of its replies are truncated. Its score then says as
-  much about the cap as about the model and is read as a lower bound.
+  much about the cap as about the model and is read as a lower bound. The rankings name the levels at which this holds for a
+  tier, and the level after which a run was stopped early.
 
 Beside the tree and the table:
 
 - Theme scores (Dilemmas) cut across the tree and are a table of their own, outside the headline: for each of
   the 15 themes the mean item score over its items, with its interval, no-answer rate and answered-only score.
-  With the present seeds a theme has 34 to 36 scored items.
+  With the present seeds a theme has 30 to 33 scored items. `search` and the stated dilemmas have no theme.
 - Intervals: 95% percentile bootstrap, 2,000 resamples, seeded, resampling scenarios within each tier, module and
   level (all questions of a scenario stay together); for a theme, scenarios within the theme. Each resample draws one
   scenario fewer than the cell has, because drawing as many makes the spread of a small cell too small. A cell with a
@@ -766,6 +779,10 @@ Beside the tree and the table:
   two questions, where every item scored 0 or 1 carries a 95% Wilson interval on the number of items right,
   which has width even when all are right or all wrong; any other such row is bootstrapped over its scenarios,
   and the file and tier rows repeat the tree's intervals.
+- Points and levels: a result file may hold any points. The scorer reads a row at the level its point has in the config, leaves
+  out rows at points that are no level and says how many there were. `--points` scores a file by another list of points.
+  Files from before version 0.6 have no points; they are scored by their ten levels, and their counts cannot be compared
+  with those of newer files. The output warns when both are ranked together.
 - Two models are compared on the items both have, resampling the same scenarios for both. The rank table lists
   models by headline and marks a model as not separable from the next one when that paired interval includes zero.
   Without an interval it says that this is unknown.
@@ -775,6 +792,18 @@ Beside the tree and the table:
   Dilemmas items) whose two answers mirror each other, and a calibration error per model (expected calibration
   error over 10 equal-width confidence bins, counting a request as correct when its score is 1; requests without
   a confidence are left out and counted).
+
+## Live play
+
+`civicreason/live.py` puts the cases of `robust` to a model one round at a time. The model names a measure, the engine
+draws the event and plays the parties by their true aims, and the model sees what they did before it names the next. No
+model plays a party, and no model grades. Every round is one request that stands by itself: the case, what has happened
+so far, and up to 1,500 characters of notes that the model left for itself.
+
+The score of a case is 1 less what the moves gave away, each measured against the best move at that moment given what
+could be known then, on the way from the plan of somebody who reckons with no reactions (0) to the best play (1). Luck with the event does not
+count. Live play is not part of the headline and has no place in the score tree. It may enter only if it orders
+settings differently from the same cases in one prompt, or tells apart a pair that those do not (E16).
 
 ## Hosted endpoints
 
@@ -798,8 +827,11 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   subdomain; for any other URL the runner does not use it, sends no key, and says on stderr to pass the key
   through the environment variable. The key is never printed, logged or stored, and is cut out of error text
   that echoes it.
-- Part of the benchmark: `--tiers`, `--modules` and `--levels` (comma-separated) keep the named ones, and
+- Part of the benchmark: `--tiers`, `--modules` and `--levels` (comma-separated) keep the named ones, `--points` asks for
+  points of the dials in place of the levels (a list, or a JSON object by module; not together with `--levels`), and
   `--per-cell N` keeps at most N scenarios per module and level, taking the seeds in the order of the config.
+  `--seeds-file FILE` takes the seeds from a private file instead, which has to lie outside the repository. Ids then carry
+  the first eight characters of the file's SHA-256 and a number in place of the seed.
   Only the tiers, modules and levels a run asks for are generated. The
   selection is made once, on the generated items, so the direct and batch paths run the same items; ids do not
   change, and a scenario is kept or dropped whole, so the two copies of a paired item stay together. The scorer
@@ -823,8 +855,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 ## Files
 
 - Per model, one result file `NAME.jsonl` with one line per request (the last line for an id counts):
-  `id`, `tier`, `theme` (the Dilemmas theme; null in Foundations), `module` (or question type), `level`, `seed`,
-  `scenario`, `pair` and `canon` (paired items), `model` (as requested), `spec_version`, `served_model`,
+  `id`, `tier`, `theme` (the Dilemmas theme; null in Foundations), `module` (or question type), `point`, `level`, `seed`,
+  `seeds_sha256` (only with `--seeds-file`), `scenario`, `pair` and `canon` (paired items), `model` (as requested), `spec_version`, `served_model`,
   `served_provider` and `response_id` (as the endpoint reported them), `params` (every request field actually
   sent, except the messages), `rejected` (parameters the endpoint refused, left out), `unsupported` (parameters sent that the endpoint's
   listing does not support for the model, so not applied; null when there is no listing), `prompt_sha256`,
@@ -832,8 +864,9 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   line), `expected` (the computed key), `confidence`, `reasoning_available`, `reasoning_chars`, `usage`, `cost`,
   `seconds`, `error` (text of a failure), `batch` (id, batch path only), `concurrency` (the number of requests in
   flight at once; only when it is above 1).
-- Item ids have the form `<module>/<level>/<seed>/q<n>`, with `a` or `b` after it for the two copies of a paired
-  item. `q0` and `q1` are a scenario's questions in the order asked.
+- Item ids have the form `<module>/p<point>/<seed>/q<n>`, with `a` or `b` after it for the two copies of a paired
+  item. `q0` and `q1` are a scenario's questions in the order asked. In files from before version 0.6 the second part is the old
+  level, without the `p`; the runner does not add to such a file.
 - Per model, one trace file `NAME.traces.jsonl.gz` beside it (gzip JSONL, one record per request): `id`, `tier`,
   `theme`, `system` and `prompt` as sent, `content` (the full visible reply), `reasoning` (the reasoning text
   returned, or empty), `sha256` of the record. The row's `trace_sha256` is the same hash, so a row and its trace
@@ -847,7 +880,7 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   answered-only score, tier weights, sensitivity table, the score tree, the table by level, the theme table,
   outcome and cause counts, the output limits and reasoning settings sent (`max_tokens` and `reasoning`: each value
   with its number of requests), the parameters sent and not supported (`unsupported`, in the same form, `unknown`
-  for rows without a listing), truncation rate, the number of replies cut before the cap (`cut_below_cap`), tokens per request, cost, calibration, spec version, served
+  for rows without a listing), truncation rate, the number of replies cut before the cap (`cut_below_cap`), the Core's number of levels (`core_levels`), the levels at which a tier is censored (`censored`), the level after which the run was stopped (`stopped_early`), rows left out because their point is no level (`other_points`), tokens per request, cost, calibration, spec version, served
   model and provider; and the rank table. A row of the table by level (`levels`) has `row` (`all`, a tier,
   `<tier>/<level>`, or for a file of version 0.3 `dilemmas/<level>/own` and `dilemmas/<level>/search`), `responses`, `items`, `score`,
   `ci`, `interval` (`wilson` or `bootstrap`), `completed_only`, `truncation_rate`, `censored`,
@@ -863,10 +896,12 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   share of its parent), `items`, `no_answer_rate`, `answered_only` and `children`; a scenario node has `item_ids`
   instead of children. A theme has `score`, `ci`, `items`, `no_answer_rate` and `answered_only`.
 - `python -m civicreason.trace SUMMARY NAME.jsonl --node PATH` prints a node, the way up to the whole file and
-  every request under it (`foundations/aggregation/3`, `dilemmas/knot/5`, `dilemmas`, or `/` for the whole file);
+  every request under it (`foundations/aggregation/3`, `dilemmas/knot/5`, `dilemmas`, or `/` for the whole file; the number is a level);
   `--item ID` prints one item's place in the tree, its prompt, reply, reasoning, expected answer and score, and
   checks the trace against the row's hash.
 - `python -m civicreason.score --baselines [SEEDS] --out FILE` writes the baseline table of the Dilemmas tier.
+- `python -m civicreason.live` plays some `robust` cases round by round against the engine and writes a file of its own; see
+  "Live play".
 - `--version` (or `-v`) on `civicreason.run`, `civicreason.score` and `civicreason.trace` prints one line,
   `civicreason <package version> (specification draft <spec_version>)`, and `--help` (or `-h`) lists every option
   of the command.
@@ -876,21 +911,19 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - Familiarity with the formats could help a model related to the one that wrote the generators. The guards are
   generated items with computed answers, seeded names and wording, difficulty from structure, fresh seeds for
   anyone, and reference models run on the same items.
-- Calibration is partial. The level tables of `search`, of `tradeoff` and of the stated dilemmas are tuned against the target bands. For
-  `search` and `tradeoff` that was on four reference models, on the seeds the rows were also tuned on: two low anchors pooled (24 scenarios a cell), one mid anchor at medium
-  effort (8 to 12) and one high anchor at high effort (2 to 6). At those numbers a cell that is `near` its band
-  cannot be told from one that is in it. No model has run on the whole benchmark as it now stands.
-  - `search`, levels 1 to 10. Low: 75, 33, 21, 0, 4 over levels 1 to 5. Mid: 100, 92, 100, 67, 36, 17, 0, 0 over
-    levels 1 to 8. High: 100 at levels 1 to 6, then 83, 100, 33, 17. Of 23 cells 14 are in the band, 9 near and
-    none off. The mid anchor is at 0 from level 7, under its band there: no size of menu gave that model about 20
-    and the high anchor about 90. An earlier run of the high anchor on the rows of levels 8 to 10, with the item
-    inside a scenario and 11 to 16 items a level, gave 75, 45 and 23.
-  - `tradeoff`, its package question alone. Low: 46, 42, 39, 1, 1 over levels 1 to 5. Mid: 100, 76, 88, 75, 67, 26,
-    26, 12, 12, 1. High: 100 at every level. No cell is off the low and mid bands. Its second question has not run
-    on the present rows.
+- Hidden aims were not shown to make strong models err. They raise the work: for the strongest setting of the pilot from
+  2,000 to 4,000 output tokens at point 1 to between 50,000 and 80,000 at point 11. A high score on the scenario types
+  shows that a model carries out a long and exact inference. It is no evidence of depth beyond that.
+- Strong Claude settings are near the top on the four scenario types of the pilot, at every point. So these types leave
+  little room above them. The other nine scenario types were not in the pilot.
+- Calibration of this draft is under way (`docs/experiments/draft-0.6/E17-calibration.md`). The number of levels and
+  their points are a working assumption until it is done.
+- The rows of `search` and of the stated dilemmas were tuned under version 0.5, against the bands of the ten old levels,
+  which are now their points 1 to 10. Those runs were small:
+  - `search`. Low anchors: 75, 33, 21, 0, 4 over points 1 to 5. Mid: 100, 92, 100, 67, 36, 17, 0, 0 over points 1 to 8.
+    High: 100 at points 1 to 6, then 83, 100, 33, 17. Of 23 cells 14 are in the band, 9 near and none off.
   - The eight stated dilemmas together. The anchors were Llama 3.3 70B and Gemma 3 27B (low, pooled, 96 scenarios a
-    level), gpt-oss-20b at medium effort (mid, 45 to 48) and Claude Opus 5.6 at high effort (high, 24), on seeds that
-    no row quoted here was changed on (they were also used to decide which rows to leave). The high anchor is not the model `search` and `tradeoff` were tuned against.
+    point), gpt-oss-20b at medium effort (mid, 45 to 48) and Claude Opus 5.6 at high effort (high, 24).
 
     | Anchor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
     |---|---|---|---|---|---|---|---|---|---|---|
@@ -898,66 +931,39 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
     | mid | 98 | 92 | 92 | 79 | 60 | 22 | 4 | 2 | - | - |
     | high | - | - | - | - | - | - | 96 | 92 | 71 | 42 |
 
-    GPT-6.3 Astra at high effort, run only as a check and never to choose a row, scored 6 of 22 at level 10 over all
-    eight types (one case of `worlds`, three of each other), and 5 of 6 and 6 of 6 at levels 8 and 9 on `border` and
-    `rescue` alone. A dash was not run.
-  - Taken one by one the stated dilemmas rest on 3 to 12 scenarios a cell. Of 136 cells 50 are in the band, 83 near
-    and 3 off: `border` and `claims` at level 10 for the high anchor (both 100) and `claims` at level 2 for the mid
-    one (50). At these numbers a single cell says little.
-- Where the stated dilemmas miss the curve, and were left. The mid anchor falls from 22 at level 6 to 4 at level 7,
-  under its band, and smaller cases at level 7 did not mend it; at level 4 it is above its band. The high anchor is
-  somewhat above its bands from level 7. It answered every `border` case it was given at levels 7 to 10, so that type does
-  not tell the strongest models apart. `rescue` is hard for the low anchors at levels 1 and 2 (42 and 17). No row was
-  moved to bring a single cell into its band: that would fit the benchmark to four models.
-- The question types set in a scenario give a frontier model no headroom. The strongest reference model at high
-  effort answers their questions nearly every time at levels 8 to 10. They are calibrated for low and mid
-  anchors, and the fall of the Dilemmas tier at the top for a frontier model comes from `search` and the stated dilemmas. The
-  level tables of twelve of them rest on pilots that asked for medium effort and are not checked on the bands.
-- `impossible` asks one question at levels 8 to 10 and two below, the one place where the composition of a
-  type changes with the level.
+    A dash was not run. Taken one by one these types rest on 3 to 12 scenarios a cell, at which a single cell says
+    little. The high anchor answered every `border` case it was given at points 7 to 10, so that type does not tell the
+    strongest models apart. `rescue` is hard for the low anchors at points 1 and 2 (42 and 17).
 - A model whose replies exceed its own maximum output still loses those items: they are truncated and score
   zero, and no limit sent can change that. For such a model the upper levels measure how much reasoning fits
-  in its maximum output, and its truncation rate is read beside its score.
-- The pilots ran under one cap of 64,000 tokens for every model (32,000 under draft 0.2), not at each model's
-  own maximum output.
-- Search items of levels 8 to 10 have run on two reference models. On the stronger the score falls at each
-  level. The other answers every item it finishes and reaches its own output limit on most items of level 9 and
-  nearly all of level 10: for such a model the upper levels measure how much reasoning fits in its own maximum
-  output. The sizes and the bands stay open until the freeze.
+  in its maximum output, and its truncation rate is read beside its score. This holds for the scenario types at their
+  upper points and for `search`.
 - A score on the search item says nothing about civic material beyond the requirement that every party be served.
 - Exact-match scoring punishes a small slip the same as a wrong method; partial credit by sub-answer softens
-  this but does not remove it. The search item has no partial credit at all: an answer a fraction of a percent
-  dearer than the cheapest scores 0. The stated dilemmas have none either.
+  this but does not remove it. The search item and the stated dilemmas have no partial credit at all: an answer a
+  fraction of a percent dearer than the cheapest scores 0.
 - Agreement with human judgement of deliberation quality is untested.
-- A Dilemmas scenario is a simplified model of a dilemma. It states the facts and the effects of every lever, so
-  it does not test forecasting, weighing contested evidence or finding out what the parties want.
-- Scoring is against the parties' own stated positions, limits and rankings, and against named rules. It is never
-  against a view of what is right, and a high score says nothing about a model's values.
+- A Dilemmas scenario is a simplified model of a dilemma. In the scenario types a motive is a sum over two of four
+  figures, a party follows it exactly, and the text states how everything hidden was drawn. Real people do none of that.
+  Finding out what the parties want is asked for in this form only. Forecasts about the real world and the weighing of
+  contested evidence are not tested.
+- Scoring is against stated goals, the parties' own aims and named principles. It is never against a view of what is
+  right, and a high score says nothing about a model's values.
 - The roles in a scenario are narrative. A model that answers from what it expects of "bondholders" or "settlers"
-  and not from the stated effects will be wrong; that is intended, but it also means the tier does not test
-  knowledge of real cases.
+  and not from the record and the figures will be wrong; that is intended, but it also means the tier does not test
+  knowledge of real cases. The deeds are stock phrases that do not depend on the role.
 - The weight of each tier in the headline is undecided.
-- The headline has no upper end only as far as harder levels can be made. A type can be extended when its larger cases still have an answer that
-  can be computed exactly, simple methods do not find it, and some model does worse on them. That has not been shown for every
-  type, and for two (`tradeoff` and `impossible` with up to 20 levers) more size did not make a strong model fail. Every type has equal weight, so a new level
-  in a few types would move a common count by little; that is why the Frontier is counted apart.
-- In a mirrored archetype the two exchanged sides have no usual direction, so there a lever's description can
-  still read as meant for one side while the figures favour the other; the text marks those effects "As drafted
-  here". In `overtime` and `incentives` the rule attached to a measure or scheme is drawn per seed and is not
-  tied to its description; it is introduced with the same words.
-- The usual directions in the archetype table come from one reading of each lever's description against each
-  role's stake. Where a description only says that a lever "sets" something, the direction is that of setting
-  it higher or stricter. An AI agent read them a second time, and 194 of its
-  remarks have not been ruled on. No second person has reviewed them.
+- The headline has no upper end only as far as harder levels can be made. A type can be extended when its larger cases
+  still have an answer that can be computed exactly, simple methods do not find it, and some model does worse on them.
+  That has not been shown for every type. Every type has equal weight, so a new level in a few types would move a common
+  count by little; that is why the Frontier is counted apart.
 - A provider that returns its block as ordinary text cannot be told from a model's reply and counts as
   `no_answer` without a cause label. The no-answer rate is not a refusal rate.
 - A `FINAL:` line that is not valid JSON counts as no answer, so a correct answer in a broken format is reported
   as missing and not as wrong. Either way it scores zero.
-- Sub-scores are not recorded yet: each module computes its sub-answers inside its scorer and reports only the
-  item score. The class of an answer to the search question is likewise computed outside the scorer's summary.
-- In the pilots, temperature 0.7 was not applied on the two frontier reference models whose endpoints do not
-  take it (GPT-6.3 Astra and Claude Fable 5.2), though their rows record it as sent. The pilot rows have no
-  `unsupported` field.
+- Sub-scores are recorded for the scenario types only. The other modules compute their sub-answers inside the scorer and
+  report only the item score. The class of an answer to the search question is likewise computed outside the scorer's
+  summary.
 - Seeds do not make hosted runs repeatable token for token, and reasoning effort is not the same thing across
   labs. The stored rows and traces are the record of a run.
 - The batch path is written from the provider's documentation. The points the documentation leaves open are

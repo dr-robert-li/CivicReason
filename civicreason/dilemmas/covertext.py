@@ -1,4 +1,4 @@
-"""The covering search of Dilemmas levels 8 to 10 as the model reads it and as it is scored.
+"""The covering search of the question type `search` as the model reads it and as it is scored.
 
 An instance is {"cost": [...], "moves": [[[figure, amount], [figure, amount]], ...], "need": [...]}, counted from
 0; one figure belongs to one party. Here: the menu table, the question, the score (exactly the cheapest set, or

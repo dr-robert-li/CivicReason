@@ -74,7 +74,8 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   of a run is in proportion to the number. Fewer scenarios give coarser and more volatile scores: a level's
   score moves more from one draw of scenarios to the next, and a real difference between two levels or two
   models can fail to show. The figures below come from one 2024-era reference model on Dilemmas levels 1 to 3
-  with twelve scenarios per question type and level (a calibration run under draft 0.3, 1,120 requests), where
+  with twelve scenarios per question type and level (a calibration run under draft 0.3, with the questions and levels of
+  that time, 1,120 requests), where
   the tier score fell by about 9 points from each level to the next (95% intervals -14.9 to -3.2 and -13.8 to
   -3.7). Scenarios were drawn again from the twelve, 4,000 times at each size; the columns are for the step from
   level 1 to level 2.
@@ -113,8 +114,8 @@ measurement, as a guide to what to expect:
 - Setup: llama.cpp's server (build b13186, CUDA) on one machine with 128 GB of memory shared by the CPU and the
   GPU (NVIDIA GB10). The model is Muse-Glimmer-30B (`meta-models/Muse-Glimmer-30B`), 30 billion parameters, as
   the `Q4_K_M` file of `bartowski/Muse-Glimmer-30B-GGUF`, 17 GB, with all layers on the GPU and 128,000 tokens
-  of window for every slot. The requests are the benchmark's own, from levels 1 to 5, at the benchmark's
-  temperature.
+  of window for every slot. The requests are the benchmark's own, from levels 1 to 5 of a version before 0.6, at the
+  benchmark's temperature.
 - Method: the server was started with `-np N -c N x 128000` and every slot was kept busy for six minutes. The
   tokens are the server's own count of what it generated. The figure for one slot comes from 28 minutes of an
   ordinary run on the same server.
@@ -171,16 +172,33 @@ python -m civicreason.run --url https://openrouter.ai/api/v1 --model author/name
   setting: set the data policy on your account. The batch path follows the provider's documentation; the points
   the documentation leaves open are marked `guess:` in `civicreason/batch.py`.
 
+## Live play
+
+```
+python -m civicreason.live --url http://127.0.0.1:8080/v1 --model my-model --out results/my-model.live.jsonl
+```
+
+This plays cases of `robust` round by round. The model names a measure, sees whether the event happened and what each party
+did, and goes on from there. The engine plays the parties; no model plays a part or grades. Every round is one request
+that stands on its own, with the case, what has happened so far and up to 1,500 characters of notes the model left
+itself, so any endpoint will do and a run can be resumed.
+
+- `--points 5,7,9,11` and `--seeds 7001,7002` choose the cases. `--effort`, `--max-tokens` and `--concurrency` are as you
+  would expect.
+- A game scores 1 less what its moves gave away, on the way from the plan of somebody who reckons with no reactions (0) to
+  the best play (1). A lucky event earns nothing.
+- The command prints the scores itself. The result is not part of the headline, and the file is not one for `civicreason.score`.
+
 ## Check your setup
 
 Without any model:
 
 ```
 python -m civicreason.run --demo      # runner and scorer against a fake local server
-python -m civicreason.run --sizes     # how long the prompts are
+python -m civicreason.run --sizes     # how long the prompts are (makes every scenario, which takes some minutes)
 python -m civicreason.run --samples civicreason/samples   # write readable samples
 ```
 
 `-h` on `civicreason.run`, `civicreason.score` or `civicreason.trace` lists every option of the command, with
-usage examples. `-v` (or `--version`) prints the version of the package and the specification draft it runs, for
-example `civicreason 0.5.0 (specification draft 0.5)`.
+usage examples, and so does `-h` on `civicreason.live`. `-v` (or `--version`) on the first three prints the version of the
+package and the specification draft it runs.

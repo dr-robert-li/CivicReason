@@ -3,7 +3,7 @@
     python -m civicreason.trace SUMMARY RUN_FILE --node foundations/aggregation/3   # the items under a score node
     python -m civicreason.trace SUMMARY RUN_FILE --node dilemmas/knot               # a question type of the Dilemmas tier
     python -m civicreason.trace SUMMARY RUN_FILE --node /                           # the whole file
-    python -m civicreason.trace SUMMARY RUN_FILE --item aggregation/3/101/q0        # one item: prompt, reply, reasoning, key, score
+    python -m civicreason.trace SUMMARY RUN_FILE --item aggregation/p3/101/q0       # one item: prompt, reply, reasoning, key, score
 
 SUMMARY is the JSON written by `civicreason.score --out`; RUN_FILE is one result file written by `civicreason.run`.
 The traces of NAME.jsonl are beside it in NAME.traces.jsonl.gz: gzip JSONL, one record per request with the item id,

@@ -71,6 +71,16 @@ A type that fails 1 is reworked once and tested on new seeds. A failure of 2 or 
 
 **Duplicates.** As in [E9](../calibration/E9-full-baseline.md): flagged, not removed; that is the owner's decision.
 
+## Where the types as built depart from this design
+
+Noted when all 13 were done. The design above is left as it was written.
+
+- No event in `overtime`, `tradeoff` and `principles`; in `knot` and `delay` it can happen only once, before the first step or turn.
+- `overtime` has more rounds than the dial, laws from point 3 and the breakdown from point 5. `delay`, `agenda` and `incentives` have rules of their own in place of the shared laws, `stability` laws about walk-outs.
+- `impossible` and `timing` have shorter records and more answers of the parties. `play` and `credibility` keep fewer sets of aims open, for speed.
+- Linked agendas start at point 7 in every type, so also in `knot`, which was to lead with them.
+- That the two short readings of the record (each party has a single aim; everybody tells the truth) fail is made sure from point 5 up only. Below that only the reader who reckons with no reactions is held off, or an even guess.
+
 ## Checks without models, before the pilot
 
 - **An independent reader.** `tests/reader.py` was written from the printed text alone and works out from it every set of aims that fits, with its weight, and plays the rounds. On its first 495 scenarios of `robust` it agreed with the engine only after it was told how to take two sentences; read literally, they gave other chances in 17 of 66 scenarios at points 9 to 11. The text was at fault (an agenda may by chance be the same as the everyday aim, and may come out the same when it is drawn anew), and it now says so, with eleven smaller changes of wording. Since then the reader takes the text literally: 220 of 220 new scenarios of `robust` agree, and the aims in 72 of 72 scenarios of six types.

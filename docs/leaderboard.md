@@ -1,5 +1,9 @@
 # Pilot leaderboard, levels 1 to 5
 
+**These results are of version 0.5 or older: they were made under drafts 0.2 and 0.3. They cannot be compared with results
+of version 0.6,** in which thirteen question types ask other questions and the levels are others. "Level" on this page means
+one of the ten levels of that time.
+
 **This is an illustrative pilot and not a result of the benchmark.** The runs below were made to calibrate
 specification draft 0.3. They cover levels 1 to 5 only: no model has yet been run in full on levels 6 to 10,
 which is where the benchmark is built to hold strong models apart. Every run used one scenario for each module
