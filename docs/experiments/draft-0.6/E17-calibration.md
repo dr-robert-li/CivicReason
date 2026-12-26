@@ -30,3 +30,17 @@ Each choice of levels is a list of points. Six levels: points 1, 3, 5, 7, 9, 11 
 ## Live play
 
 `robust` cases of set A at points 5, 7, 9 and 11 plus seeds 7102 and 7103 at the same points, live (`civicreason.live`) and in one prompt, Opus high, Sonnet low and Haiku low. The rule is that of E16.
+
+### Result of live play (2026-12-26)
+
+The same 12 cases, one game and one single prompt each (`runs/d06/live.py`; ranges are 95%, over cases).
+
+| Setting | One prompt | Live | Live less one prompt | Tokens a case, one prompt / live |
+|---|---:|---:|---:|---:|
+| Opus 5.6 high | 100.0 | 99.5 | -0.5 (-1.5 to 0) | 63k / 52k |
+| Sonnet 5.6 low | 70.8 | 73.8 | 3 (-15 to 20) | 87k / 57k |
+| Haiku 5.5 low | 17.9 | 27.8 | 10 (-10 to 32) | 1k / 6k |
+
+- The order is the same and all three pairs are told apart both ways. By the rule **live play stays outside the headline**; it ships as a separate test (`python -m civicreason.live`).
+- Seen on the side, with no rule behind it: 3 of Sonnet's 14 single prompts were cut at 128,000 tokens, none of its 30 live requests, as a game spreads the work over the rounds.
+- Limits: one type, 12 cases, three settings far apart. A difference between live and one prompt of up to some 20 points for a middle setting would not have been seen.
