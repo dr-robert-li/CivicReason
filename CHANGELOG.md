@@ -7,7 +7,16 @@ Figures marked "pilot" come from calibration runs made under a draft: one scenar
 question alone, on a few reference models. They are the reasons for a change and are not results of the
 benchmark.
 
-## Unreleased (towards draft 0.6)
+## 0.5.1 (specification draft 0.5), 2026-12-26
+
+The questions, their seeds and their ids are those of 0.5.0, so result files made with 0.5.0 can be scored again with this version. What changed is how they are scored, and the record.
+
+Record
+
+- `docs/experiments/` is the experiment log: every calibration run and test from the first commit on, with the rules written before the answers were read, and what failed.
+- The first run on all 30 modules at all ten levels, one scenario a cell, by ten configurations from an 8B model to Claude Opus 5.6
+  ([E9](docs/experiments/calibration/E9-full-baseline.md)). It is a pilot and no result of the benchmark. The three rules set for the new headline are met.
+  `docs/leaderboard.md` and the README show it in place of the draft 0.3 pilot, which stays below it.
 
 Scoring
 
@@ -22,7 +31,7 @@ Scoring
 
 - Intervals are wider. A bootstrap resample draws one scenario fewer than a cell has. Drawing as many made the spread too small: in a
   simulation of two equal models they were called separable in 15% of cases at two scenarios a cell and 7.5% at six, where 5% is
-  meant; now in 3.5 to 5%. Scores do not change. Intervals printed before this, those of the pilot leaderboard among
+  meant; now in 3.5 to 5%. Scores do not change. Intervals printed before this, those of the older pilot leaderboard among
   them, are too narrow.
 - No interval is given when some module and level has one scenario; the report says `n/a`, and does not say whether models are separable. Such a
   file used to get an interval of no width, so any two models with different scores looked separable.

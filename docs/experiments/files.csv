@@ -12,6 +12,7 @@ runs/base/gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,584,486,30,1 2 3 
 runs/base/gemma-4-26b-a4b-thinking-128k.jsonl,gemma-4-26b-a4b,None,0.5,80,44,6,1 2 3 4 5 6 7 8 9 10,541,5338808f33efeff2
 runs/base/gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,584,262,30,1 2 3 4 5 6 7 8 9 10,541,750ba853113a6c2e
 runs/base/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,584,557,30,1 2 3 4 5 6 7 8 9 10,541,674183407a4e7372
+runs/base/qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.5,584,310,30,1 2 3 4 5 6 7 8 9 10,541,6ee5d4663edec6ed
 runs/curve/astra-search.jsonl,openai/gpt-6.3-astra,high,0.4,24,24,1,1 2 3 4 5 6 7,501 502 503 504 505 506,9672220ebcaecc89
 runs/curve/astra-search23.jsonl,openai/gpt-6.3-astra,high,0.4,6,6,1,2 3,501 502 503,acaf0bc56a874058
 runs/curve/astra-search67.jsonl,openai/gpt-6.3-astra,high,0.4,12,12,1,6 7,501 502 503 504 505 506,7d87459863eec73e

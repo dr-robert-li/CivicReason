@@ -10,7 +10,7 @@ A benchmark of civic reasoning for language models. Every question is generated 
 answer is computed by a solver and confirmed by a second, independent computation. Nobody wrote the questions or
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
-**Status: pre-release `v0.5.0` (specification draft 0.5).** The benchmark runs from end to end, but its levels
+**Status: pre-release `v0.5.1` (specification draft 0.5).** The benchmark runs from end to end, but its levels
 are still being calibrated, the specification is not frozen and no scores are published as results. The
 [pilot leaderboard](#pilot-leaderboard) below is illustrative. Results from this draft are not comparable with
 later versions. Draft 0.4 had 14 Dilemmas question types and 2,562 questions; what changed is
@@ -31,7 +31,7 @@ in the [changelog](CHANGELOG.md). The first release proper is 1.0, the frozen sp
 ## Quick start
 
 ```
-git clone --branch v0.5.0 https://github.com/dr-robert-li/CivicReason
+git clone --branch v0.5.1 https://github.com/dr-robert-li/CivicReason
 cd CivicReason
 python -m civicreason.run --demo
 python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out results/my-model.jsonl
@@ -68,7 +68,7 @@ The top levels are built with room for models stronger than today's.
 - The headline is levels cleared: the shares right at each level, added up from level 1. It has a 95% interval, and says "or more" where a
   model is still right half of the time at the top level. Harder levels can be added without changing what earlier levels gave.
   A second count, the Frontier, covers the few question types meant to go on past level 10 and is never blended with the first.
-  (`v0.5.0` prints a 0 to 100 score as its headline.) There is no pass mark: the benchmark ranks.
+  (`v0.5.0` printed a 0 to 100 score as its headline.) There is no pass mark: the benchmark ranks.
 - An item with no usable answer scores zero, whatever the reason. A reply that ran out of tokens has not answered.
 - In Dilemmas, where more than one answer can be valid, any valid answer scores in full: a proposal is run through
   the scenario's own rules and is not compared with one stored answer.
@@ -80,32 +80,26 @@ Every column and label of the output is explained in [docs/scoring.md](docs/scor
 
 ## Pilot leaderboard
 
-Pilot leaderboard showing model's score to level 5. The runs were made under draft 0.3 and are not comparable
-with this draft. Intervals, tiers, levels 1 to 4 and the settings of every run are in
-[docs/leaderboard.md](docs/leaderboard.md).
+Ten configurations on all 30 modules and all ten levels of draft 0.5, one scenario for each module and level. It is illustrative and not a result of the benchmark.
+Tiers, levels, token budgets and the settings of every run are in [docs/leaderboard.md](docs/leaderboard.md), with an older pilot of 17 models up to level 5.
 
-| Rank | Model | Level 5 score |
-|---:|---|---:|
-| 1 | `google/gemini-4-neon` †‡ | 96.9 |
-| 2 | `anthropic/claude-fable-5.2` † | 96.8 |
-| 3 | `openai/gpt-6.3-astra` † | 93.1 |
-| 4 | `thinkingmachines/Inkling-2-Mini` | 81.6 |
-| 5 | `Qwen/Qwen4-35B-A3B` | 78.8 |
-| 6 | `meta-models/Muse-Glimmer-30B` | 78.1 |
-| 7 | `ricursiveai/Ripple-65B-Preview` | 77.5 |
-| 8 | `google/gemini-3-flash-preview` † | 74.0 |
-| 9 | `openai/gpt-oss-20b` | 15.1 |
-| 10 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 |
-| 11 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 |
-| 12 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 |
-| 13 | `swiss-ai/Apertus-v1.5-8B` | 2.1 |
-| 14 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 |
-| 15 | `ai21labs/AI21-Jamba2-Mini` | 1.5 |
-| 16 | `arcee-ai/Trinity-Mini` | 0.7 |
-| 17 | `mistralai/mistral-nemo` † | 0.5 |
+![Share right by level for ten configurations](docs/experiments/calibration/E9-by-level.svg)
 
-† run under draft 0.2 (32,000-token cap, part of the items different). ‡ run on part of the Dilemmas questions.
-Some models were run from a 4-bit file or by a provider that serves 4 bits, not at full precision.
+| Rank | Model | Setting | Levels cleared, of 10 (95% range) | Within 32,000 tokens |
+|---:|---|---|---|---:|
+| 1 | `anthropic/claude-opus-5.6` | high | 9.69 (9.51 to 9.86) | 9.04 |
+| 2 | `anthropic/claude-opus-5.6` | low | 9.31 (9.12 to 9.51) | 9.25 |
+| 2 | `anthropic/claude-sonnet-5.6` | high | 9.31 (9.13 to 9.49) | 8.46 |
+| 2 | `anthropic/claude-fable-5.2` | high | 9.26 (9.09 to 9.43) | 8.13 |
+| 5 | `anthropic/claude-sonnet-5.6` | low | 8.86 (8.66 to 9.05) | 8.68 |
+| 6 | `anthropic/claude-haiku-5.5` | low | 7.29 (7.05 to 7.53) | 5.99 |
+| 7 | `Qwen/Qwen4-35B-A3B` ‡ | server default | 4.59 (4.32 to 4.87) | 4.59 |
+| 8 | `google/gemma-4-26B-A4B-it` ‡ | thinking | 3.18 (2.91 to 3.45) | 3.18 |
+| 9 | `google/gemma-4-26B-A4B-it` ‡ | no thinking | 2.81 (2.50 to 3.11) | 2.81 |
+| 10 | `ibm-granite/granite-4.1-8b` ‡ | none | 1.05 (0.83 to 1.26) | 1.05 |
+
+Entries that share a rank cannot be told apart. ‡ Run with a limit of 32,000 output tokens (128,000 for the others) and partly from 4-bit files; use the last column to compare them
+with the Claude models. The Claude models were run through the Claude Code command line, not the API.
 
 ## Documentation
 
@@ -114,7 +108,7 @@ Some models were run from a 4-bit file or by a provider that serves 4 bits, not 
 | [docs/running.md](docs/running.md) | every runner option: keys, hosted models, cost caps, batches, partial runs, traces |
 | [docs/scoring.md](docs/scoring.md) | the scorer, tier weights, baselines, traces of a score, how to read each table |
 | [docs/dilemmas.md](docs/dilemmas.md) | the 22 question types, the scenarios, the search question and the stated dilemmas |
-| [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard in full: intervals, tiers, levels 1 to 5, how each run was made |
+| [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard in full: ranges, tiers, levels 1 to 10, token budgets, how each run was made; the older pilot to level 5 |
 | [docs/experiments/](docs/experiments/) | the experiment log: what was tried while the benchmark was built, and what was decided |
 | [docs/development.md](docs/development.md) | changing the difficulty, and the tests |
 | [civicreason/SPEC.md](civicreason/SPEC.md) | the full rules: what is fixed, what is open until 1.0, known limits |

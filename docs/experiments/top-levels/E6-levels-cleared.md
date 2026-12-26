@@ -1,4 +1,4 @@
-# E6. Levels cleared as the headline (2026-12-24, waiting for data)
+# E6. Levels cleared as the headline (2026-12-24, answered 2026-12-26)
 
 - Why: thirteen Dilemmas types are answered nearly every time by the strongest models at levels 8 to 10. Removing those levels, or
   weighting others more, would fit the benchmark to a target that is itself a choice, and again for each new model. In stored runs the same levels
@@ -19,3 +19,8 @@
 ## What it cannot show
 
 A sum does not separate two models that get everything right. Only harder cases do that, and whether each type has any is a separate question.
+
+## Result (2026-12-26)
+
+All three rules are met on the ten configurations of [E9](../calibration/E9-full-baseline.md): every type falls from levels 1 to 5 to levels 6 to 10, levels 9 and 10 add at most 0.12 to a configuration that is under 10 at level 8, and
+none of the 42 pairs told apart turns at other tier weights or with a type left out. The headline stays levels cleared, as one number.

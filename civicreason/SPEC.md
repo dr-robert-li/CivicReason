@@ -879,7 +879,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - Calibration is partial. The level tables of `search`, of `tradeoff` and of the stated dilemmas are tuned against the target bands. For
   `search` and `tradeoff` that was on four reference models, on the seeds the rows were also tuned on: two low anchors pooled (24 scenarios a cell), one mid anchor at medium
   effort (8 to 12) and one high anchor at high effort (2 to 6). At those numbers a cell that is `near` its band
-  cannot be told from one that is in it. No model has run on the whole benchmark as it now stands.
+  cannot be told from one that is in it. Ten configurations have run on the whole benchmark, at one
+  scenario per module and level (`docs/experiments/calibration/E9-full-baseline.md`); no model has at six.
   - `search`, levels 1 to 10. Low: 75, 33, 21, 0, 4 over levels 1 to 5. Mid: 100, 92, 100, 67, 36, 17, 0, 0 over
     levels 1 to 8. High: 100 at levels 1 to 6, then 83, 100, 33, 17. Of 23 cells 14 are in the band, 9 near and
     none off. The mid anchor is at 0 from level 7, under its band there: no size of menu gave that model about 20

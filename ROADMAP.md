@@ -16,8 +16,8 @@ What the freeze has to settle, which is the list the specification keeps open:
   at its ten levels, and numbers for the aim of shape (scores fall from level to level; level 10
   leaves room above the strongest reference model). Calibration is partial: `search`, `tradeoff`
   and the eight stated dilemmas have been set against target bands (what is still off is under "Known limits" in the
-  specification), the other modules and types have not, and no model has run on the
-  whole benchmark as it now stands.
+  specification), the other modules and types have not. Ten configurations have run on the whole benchmark at one
+  scenario per module and level (`docs/experiments/calibration/E9-full-baseline.md`).
 - The weight of each tier in the headline.
 - Which modules are on the Frontier list. The eight there are candidates; each has to pass the four tests in the specification.
 - The scored seed set. The seeds in `config.json` are placeholders; their number, six scenarios per module and
@@ -32,11 +32,11 @@ Aim: run the benchmark on a small set of current models, proprietary and open-we
 this repository as a chart of score by level for each model, with the table by level beside it. The point is to
 show the shape of the scale, from models that leave the lower levels to models that are stopped by the top ones.
 
-Status: not started. To be taken up again after the work this benchmark was built for is finished.
+Status: not started. A pilot of ten configurations with such a chart is in [docs/leaderboard.md](docs/leaderboard.md). To be taken up again after the work this benchmark was built for is finished.
 
 ### What it costs
 
-The figures are estimates in US dollars for one scenario per module and level, which is 489 requests per model,
+The figures are estimates in US dollars for one scenario per module and level, which was 489 requests per model when they were made (584 in draft 0.5),
 through one hosted provider at the prices it listed on 2026-12-15 (batch prices where it has them). The
 full benchmark has six scenarios per module and level and costs six times as much.
 

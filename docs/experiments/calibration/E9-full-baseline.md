@@ -1,4 +1,4 @@
-# E9. All 30 modules at all ten levels (2026-12-24, running)
+# E9. All 30 modules at all ten levels (2026-12-24 to 26)
 
 - Question: how do models of different strength do on the whole benchmark, on one set of items? No model has run on all of it since draft 0.3.
 - Run: one scenario a cell, seed 541, not used before; 574 requests a model; items as in v0.5.0. Claude models through the local bridge: Haiku 5.5 low,
@@ -24,8 +24,7 @@
 ## Progress, 2026-12-24 (interim; no rule has been applied yet)
 
 - Complete, 584 requests each: Haiku 5.5 low, Sonnet 5.6 low and high, Opus 5.6 low and high. (The number of requests was given as 574 above; it is 584.)
-- Fable 5.2 high stopped at 191 usable answers, nearly all in the Foundations: the subscription's limit for Fable was reached. It resets on 26 December at 17:00
-  (Brisbane). The four refused requests are recorded as errors and are asked again on a resume. Its partial score is not to be read.
+- Fable 5.2 high stopped at 191 usable answers, nearly all in the Foundations: the subscription's limit for Fable was reached. It resets on 26 December. The four refused requests are recorded as errors and are asked again on a resume. Its partial score is not to be read.
 - granite-4.1-8b is running, at about 59 tokens a second over 12 replies at once. The other local models wait for it.
 - Fault found in the scorer: with one scenario a cell the interval had no width (Opus high "9.69 [9.69, 9.69]"), and every pair with different scores was called
   separable. The scorer now gives no interval for such a file.
@@ -69,3 +68,37 @@ All pairs are separable by this method on both counts, except Opus low and Sonne
 - Checked at 350 of 584 answers (2026-12-25, 20:36): the limit of 32,000 holds Gemma with thinking down more than the first 41 answers suggested. Of the 270 replies asked at that limit 155 were cut, and only about 41
   of those were repeating themselves (the end of the reply compresses better than that of any finished one); the rest were still reasoning. On the same 350 requests it
   is right on 120.2 and with thinking off on 111.5; at levels 8 to 10, 88 of 97 replies were cut. Its score is to be read as levels cleared within 32,000 tokens, not as what it can do without a limit. The run goes on unchanged.
+
+## Result, 2026-12-26: all ten configurations complete
+
+584 answers each, no error left. `runs/tools/baseline.py` applies the rules; its output is `runs/base/result.txt`. Draft 0.6 has other scenario types and other levels, so these figures are the record of v0.5 and cannot be compared with later ones.
+
+![Share right by level](E9-by-level.svg)
+
+| Setting | Core, levels cleared (95% range) | Within 32,000 tokens | Frontier candidates of 0.5 | Replies cut |
+|---|---|---:|---|---:|
+| Opus 5.6 high | 9.69 (9.51 to 9.86) | 9.04 | 8.88 (8.23 to 9.52) | 0.3% |
+| Opus 5.6 low | 9.31 (9.12 to 9.51) | 9.25 | 7.88 (7.23 to 8.52) | 0.0% |
+| Sonnet 5.6 high | 9.31 (9.13 to 9.49) | 8.46 | 7.62 (6.98 to 8.27) | 0.7% |
+| Fable 5.2 high | 9.26 (9.09 to 9.43) | 8.13 | 7.75 (7.15 to 8.35) | 3.1% |
+| Sonnet 5.6 low | 8.86 (8.66 to 9.05) | 8.68 | 6.75 (6.15 to 7.35) | 0.0% |
+| Haiku 5.5 low | 7.29 (7.05 to 7.53) | 5.99 | 5.75 (5.26 to 6.24) | 2.9% |
+| Qwen4 35B A3B, limit 32,000 | 4.59 (4.32 to 4.87) | 4.59 | 4.50 (3.81 to 5.19) | 46.9% |
+| Gemma 4 26B A4B, thinking, limit 32,000 | 3.18 (2.91 to 3.45) | 3.18 | 3.62 (2.98 to 4.27) | 55.1% |
+| Gemma 4 26B A4B, no thinking, limit 32,000 | 2.81 (2.50 to 3.11) | 2.81 | 3.12 (2.39 to 3.86) | 16.6% |
+| Granite 4.1 8B, limit 32,000 | 1.05 (0.83 to 1.26) | 1.05 | 1.25 (0.76 to 1.74) | 1.9% |
+
+- 42 of 45 pairs are told apart on the Core. Opus low, Sonnet high and Fable high are not told apart from one another. On the Frontier count neither are Qwen4 and Gemma with thinking, nor the two Gemma settings.
+- To set Claude beside the local models use the column for 32,000 tokens. Scores of Qwen4 and of Gemma with thinking are lower bounds: about half of their replies were cut. "Within 32,000" does not say how a model would do if it were told to be brief.
+- Within 32,000 tokens low effort counts more than high effort for both Opus and Sonnet (by 0.2 levels; no range was worked out for this).
+
+**The rules:**
+
+| Rule | Outcome |
+|---|---|
+| E6, 1. Order of levels | Met by all 30 types |
+| E6, 2. Adding levels | Met. Four configurations are under 10 at level 8; levels 9 and 10 raise them by 0.00 to 0.12, the limit is 0.2 |
+| E6, 3. Order of models | Met. None of the 42 pairs turns at tier weights of 0.3, 0.5 or 0.7, or with any one type left out |
+| E9, 2. Level 8 of the stated dilemmas | The rows are left. Five configurations are at 40 or more at level 7, one of them (Sonnet low) is under 15 at level 8 |
+| E9, 3. Duplicates | **The rule does not discriminate.** By it all 30 modules are candidates. Ten configurations from an 8B model to Opus 5.6 are so far apart that nearly every module puts them in the same order, and no single module of 30 can turn a pair. Nothing is removed on this ground; a test for duplicates needs models close to one another |
+| E9, 4. Saturated Foundations | None: the local models are far below 90 on all eight. For the five strongest settings all but `aggregation` are at 90 or more at levels 6 to 10 |

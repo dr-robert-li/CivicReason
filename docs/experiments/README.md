@@ -12,10 +12,10 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E3](calibration/E3-weak-models-lowest-levels.md) | is `rescue` too hard at the lowest levels? | yes for small models, for one insight they lack; left |
 | [E4](top-levels/E4-many-yes-no-levers.md) | do many yes/no levers keep the scenario types hard? | no, dropped |
 | [E5](top-levels/E5-border-three-states.md) | do three states make `border` hard? | dropped |
-| [E6](top-levels/E6-levels-cleared.md) | does a count of levels cleared hold up as the headline? | rule written, waiting for the full baseline |
+| [E6](top-levels/E6-levels-cleared.md) | does a count of levels cleared hold up as the headline? | yes: all three rules met on ten configurations |
 | [E7](top-levels/E7-room-above-level-10.md) | can the stated dilemmas grow past level 10? | little room with the present solvers |
 | [E8](top-levels/E8-core-and-frontier.md) | one count or two, and does time belong in it? | two counts; tokens beside them, no time |
-| [E9](calibration/E9-full-baseline.md) | how do models do on the whole benchmark? | running |
+| [E9](calibration/E9-full-baseline.md) | how do models do on the whole benchmark? | complete: ten configurations from 1.05 to 9.69 levels, 42 of 45 pairs told apart; chart by level |
 | [E10](top-levels/E10-depth-and-breadth.md) | do levels 8 to 10 get deeper, or only larger? | mostly larger; depth to be added and tested |
 | [E11](top-levels/E11-does-depth-count.md) | is a deeper case harder than a larger one? | not with these rules: 78% right without, 83% with |
 | [E12](top-levels/E12-worst-case.md) | is an answer that must hold in the worst case harder, at the same size? | no: 98% right without, 93% with, replies three times as long |
