@@ -18,7 +18,7 @@ What the freeze has to settle, which is the list the specification keeps open:
   four of them have been through a pilot ([E16](docs/experiments/draft-0.6/E16-design.md)). What is known to be off is
   under "Known limits" in the specification.
 - The weight of each tier in the headline.
-- Which modules are on the Frontier list. The eight there are candidates; each has to pass the four tests in the specification.
+- Which modules are on the Frontier list. Five passed the four tests on three scenarios each; `claims` and `launch` are candidates. More scenarios have to confirm it.
 - The scored seed set. The seeds in `config.json` are placeholders; six scenarios per module and
   level is the working assumption and may change with the number of levels.
 - Rows and wording of the archetype table. The usual direction of each lever for each role is no

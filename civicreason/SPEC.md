@@ -724,8 +724,9 @@ weighted sum of its children:
     above the Core's last enters the Frontier count alone. Up to that level the two counts share their items, so they are not
     independent evidence. It is marked partial when a listed module is missing.
 - A module is on the Frontier list when it passes four tests at sizes above its last point: its answers are still computed exactly; simple methods do not
-  find them; replies stay within the output limit; and some model does worse than at that point. What the strongest model scores is not a test. No
-  module has passed them yet, and the present list is of candidates (`status`).
+  find them; replies stay within the output limit; and some model does worse than at that point. What the strongest model scores is not a test. Five
+  passed them on few scenarios (`border`, `rescue`, `slots`, `copies`, `worlds`; `docs/experiments/draft-0.6/E18-frontier-entry.md`), so the list is provisional (`status`).
+  `claims` and `launch` failed the last test alone and stay `candidates`, which count nothing. `search` and `colonies` ran into the output limit.
 - Both counts are also given within 16,000, 32,000, 64,000 and 128,000 output tokens: a reply that used more counts as wrong. This says whether the answer had
   come by then, not how the model would do if told to be brief, and models are not told that length is looked at. Tokenizers differ
   between vendors, so small differences mean little. Tokens and time enter no ranking: time depends on who serves the model.

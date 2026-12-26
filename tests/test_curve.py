@@ -38,11 +38,11 @@ def test_a_cell_is_in_near_or_off():
 
 
 def test_table_pools_the_files_of_an_anchor_and_can_keep_one_question(tmp_path, capsys):
-    a = _file(tmp_path / "a.jsonl", "search", {1: [1, 1, 0, 1], 8: [0, 0, 0, 0]})
-    b = _file(tmp_path / "b.jsonl", "search", {1: [1, 0, 1, 1]})
+    a = _file(tmp_path / "a.jsonl", "rescue", {1: [1, 1, 0, 1], 8: [0, 0, 0, 0]})
+    b = _file(tmp_path / "b.jsonl", "rescue", {1: [1, 0, 1, 1]})
     low = {(r["module"], r["level"]): r for r in curve.table({"low": [a, b]})}
-    assert low[("search", 1)]["n"] == 8 and low[("search", 1)]["score"] == 75.0 and low[("search", 1)]["verdict"] == "in"
-    assert low[("search", 8)]["n"] == 4 and low[("search", 8)]["verdict"] == "in"
+    assert low[("rescue", 1)]["n"] == 8 and low[("rescue", 1)]["score"] == 75.0 and low[("rescue", 1)]["verdict"] == "in"
+    assert low[("rescue", 8)]["n"] == 4 and low[("rescue", 8)]["verdict"] == "in"
     two = _file(tmp_path / "t.jsonl", "tradeoff", {9: [1, 0, 0, 0, 1, 0, 1, 0]}, questions=2)  # the first question right every time, the second 3 times of 8
     assert curve.table({"high": [two]})[0]["score"] == 68.8 and curve.table({"high": [two]}, question=1)[0]["score"] == 37.5
     assert curve.table({"high": [two]}, question=0)[0]["verdict"] == "off" and curve.table({"high": [two]}, question=1)[0]["verdict"] == "near"
@@ -65,13 +65,13 @@ def test_levels_cleared_adds_up_and_a_new_level_leaves_old_counts_alone(tmp_path
     """The headline is the sum of the shares right by level. A level added on top adds nothing for a model that fails it, and does not dilute."""
     from civicreason import score
     marks = {1: [1, 1], 2: [1, 0], 3: [0, 0]}
-    s = score.summarize(score.load(_file(tmp_path / "a.jsonl", "search", marks)), resamples=50)
+    s = score.summarize(score.load(_file(tmp_path / "a.jsonl", "rescue", marks)), resamples=50)
     assert s["headline"] == 1.5 and s["score"] == 50.0 and s["reach"] == {"levels": [1, 3], "from_level_1": True, "modules": 1, "at_top": []}
-    more = score.summarize(score.load(_file(tmp_path / "b.jsonl", "search", {**marks, 4: [0, 0]})), resamples=50)
+    more = score.summarize(score.load(_file(tmp_path / "b.jsonl", "rescue", {**marks, 4: [0, 0]})), resamples=50)
     assert more["headline"] == 1.5 and more["score"] == 37.5
-    top = score.load(_file(tmp_path / "c.jsonl", "search", {1: [1, 1], 2: [1, 1]}))
-    assert score.summarize(top, resamples=50)["reach"]["at_top"] == ["search"] and "OR MORE" in score.render(*score.rank({"m": top}, resamples=50))
-    part = score.load(_file(tmp_path / "d.jsonl", "search", {5: [1, 1], 6: [0, 0]}))
+    top = score.load(_file(tmp_path / "c.jsonl", "rescue", {1: [1, 1], 2: [1, 1]}))
+    assert score.summarize(top, resamples=50)["reach"]["at_top"] == ["rescue"] and "OR MORE" in score.render(*score.rank({"m": top}, resamples=50))
+    part = score.load(_file(tmp_path / "d.jsonl", "rescue", {5: [1, 1], 6: [0, 0]}))
     assert not score.summarize(part, resamples=50)["reach"]["from_level_1"] and "PARTIAL" in score.render(*score.rank({"m": part}, resamples=50))
 
 
@@ -80,11 +80,11 @@ def test_core_and_frontier_are_counted_apart(tmp_path):
     from civicreason import run, score
     assert set(score.CONFIG["frontier"]["modules"]) <= {name for _, name, _ in score.modules()} and run.CONFIG["core"]["levels"] == 6
     ten = {level: [1, 1] if level < 10 else [1, 0] for level in range(1, 11)}
-    rows = score.load(_file(tmp_path / "a.jsonl", "search", ten)) | score.load(_file(tmp_path / "b.jsonl", "knot", ten))
-    more = rows | score.load(_file(tmp_path / "c.jsonl", "search", {11: [1, 0]}))
+    rows = score.load(_file(tmp_path / "a.jsonl", "rescue", ten)) | score.load(_file(tmp_path / "b.jsonl", "knot", ten))
+    more = rows | score.load(_file(tmp_path / "c.jsonl", "rescue", {11: [1, 0]}))
     a, b = score.summarize(rows, resamples=50), score.summarize(more, resamples=50)
     assert a["headline"] == b["headline"] == 9.5 and a["tree"] == b["tree"] and a["levels"] == b["levels"] and b["requests"] == a["requests"] + 2
-    assert a["frontier"]["levels"] == 9.5 and b["frontier"]["levels"] == 10.0 and list(b["frontier"]["modules"]) == ["search"] and "knot" not in b["frontier"]["missing"]
+    assert a["frontier"]["levels"] == 9.5 and b["frontier"]["levels"] == 10.0 and list(b["frontier"]["modules"]) == ["rescue"] and "knot" not in b["frontier"]["missing"]
     table, sums = score.rank({"low": rows, "more": more}, resamples=50)
     assert [r["frontier"]["rank"] for r in table] == [2, 1] and table[0]["headline"] == table[1]["headline"] and "FRONTIER" in score.render(table, sums)
     only = score.load(tmp_path / "b.jsonl")
@@ -94,7 +94,7 @@ def test_core_and_frontier_are_counted_apart(tmp_path):
 def test_levels_cleared_within_a_budget(tmp_path):
     """A right answer that used more than the budget does not count; a reply cut at a lower limit leaves the larger budgets unknown."""
     from civicreason import score
-    rows = score.load(_file(tmp_path / "a.jsonl", "search", {1: [1], 2: [1], 3: [1]}))
+    rows = score.load(_file(tmp_path / "a.jsonl", "rescue", {1: [1], 2: [1], 3: [1]}))
     for r, used in zip(rows.values(), (1000, 20000, 50000)):
         r.update(usage={"completion_tokens": used}, params={"max_tokens": 128000}, finish_reason="stop")
     s = score.summarize(rows, resamples=50)
@@ -128,19 +128,19 @@ def test_one_file_of_points_under_any_choice_of_levels(tmp_path, capsys):
         with pytest.raises(ValueError):
             score.choice(bad)
     # a Frontier module may have a level past the Core's last; it is in the Frontier's count alone
-    path = _dial(tmp_path / "f.jsonl", "search", {p: [1, 1] for p in (1, 2, 3, 5, 7, 10, 11)})
-    s = score.summarize(score.load(path, score.choice('{"search": [1, 2, 3, 5, 7, 10, 11]}')), resamples=50)
+    path = _dial(tmp_path / "f.jsonl", "rescue", {p: [1, 1] for p in (1, 2, 3, 5, 7, 10, 11)})
+    s = score.summarize(score.load(path, score.choice('{"rescue": [1, 2, 3, 5, 7, 10, 11]}')), resamples=50)
     assert s["headline"] == 6.0 and s["frontier"]["levels"] == 7.0
     # rows from before version 0.6: as they were run, or by points when points are named; and never compared with new ones without a warning
-    old = _file(tmp_path / "o.jsonl", "search", {lv: [1, 1] for lv in range(1, 11)})
+    old = _file(tmp_path / "o.jsonl", "rescue", {lv: [1, 1] for lv in range(1, 11)})
     assert score.summarize(score.load(old), resamples=50)["headline"] == 10.0 and score.summarize(score.load(old, score.choice("1,2,3,5,7,10")), resamples=50)["headline"] == 6.0
     assert "do not have the same levels" in score.render(*score.rank({"old": score.load(old), "new": score.load(path)}, resamples=50))
 
 
 def test_scores_that_rest_on_cut_replies_are_marked(tmp_path, capsys):
     from civicreason import score
-    a = _dial(tmp_path / "a.jsonl", "search", {1: [1] * 10, 2: [1] * 9 + [0], 3: [1] * 8 + [0] * 2}, cut=(2, 3))
-    b = _dial(tmp_path / "b.jsonl", "search", {1: [1] * 10, 2: [1] * 9 + [0], 3: [1] * 8 + [0] * 2})
+    a = _dial(tmp_path / "a.jsonl", "rescue", {1: [1] * 10, 2: [1] * 9 + [0], 3: [1] * 8 + [0] * 2}, cut=(2, 3))
+    b = _dial(tmp_path / "b.jsonl", "rescue", {1: [1] * 10, 2: [1] * 9 + [0], 3: [1] * 8 + [0] * 2})
     table, sums = score.rank({"a": score.load(a), "b": score.load(b)}, resamples=50)
     assert [r["censored"] for r in table] == [[3], []] == [r["frontier"]["censored"] for r in table], "one in ten is not over 10%"
     text = score.render(table, sums)
@@ -154,7 +154,7 @@ def test_scores_that_rest_on_cut_replies_are_marked(tmp_path, capsys):
     assert "*" not in capsys.readouterr().out
     deep = _dial(tmp_path / "d.jsonl", "robust", {11: [0, 0, 0, 0]})
     assert [(r["level"], r["band"]) for r in curve.table({"high": [deep]})] == [(6, [20, 40])], "level 6 has the band of the old level 10"
-    old = _file(tmp_path / "o.jsonl", "search", {1: [1]})
+    old = _file(tmp_path / "o.jsonl", "rescue", {1: [1]})
     try:
         curve.table({"high": [a, old]})
         assert False, "files with different levels were pooled"

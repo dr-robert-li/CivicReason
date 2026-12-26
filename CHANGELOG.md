@@ -61,7 +61,7 @@ Scoring
   added and stops at 100; the sum does neither. It is marked "or more" when modules score 50 or more at their highest level, and
   partial when levels from 1 up are missing. The 0 to 100 score stays beside it (`score`), and in the tree and all tables. In a summary file `headline` has changed its meaning.
 - Two counts, never blended: the Core (every module at as many levels as `core` in `config.json` says; the headline) and the Frontier (modules that are to go on past the Core's last level, listed in
-  `config.json`). The eight on the list are candidates until they pass the four tests in the specification.
+  `config.json`). Five modules are on the list, provisionally: `border`, `rescue`, `slots`, `copies` and `worlds` passed the four tests of the specification on few scenarios. `claims` and `launch` are candidates.
 - Levels cleared are also given within 16,000, 32,000, 64,000 and 128,000 output tokens. Neither tokens nor time enters a ranking.
 - The target bands no longer decide what is kept: a level stays when it is harder than the one below it for some model.
 - Intervals are wider. A bootstrap resample draws one scenario fewer than a cell has. Drawing as many made the spread too small: in a
