@@ -27,8 +27,8 @@ from civicreason.dilemmas import society as so
 NAME = "timing"
 _ROWS = {  # measures, rounds after the measure, tests on offer, most tests in a plan, outcomes asked for, occasions left out of each party's record (this type is about sparse records)
     1: (3, 1, 2, 1, 2, (0, 0, 0)), 2: (4, 1, 3, 1, 2, (1, 1, 1)), 3: (4, 1, 3, 1, 2, (1, 1, 1)), 4: (5, 1, 4, 2, 3, (0, 0, 0)), 5: (4, 1, 4, 2, 3, (1, 1, 1)), 6: (5, 1, 5, 2, 3, (1, 1, 1)),
-    7: (4, 2, 5, 2, 3, (0, 1, 1)), 8: (4, 2, 5, 2, 3, (0, 1, 1)), 9: (4, 2, 5, 3, 3, (0, 2, 2)), 10: (4, 2, 6, 3, 3, (0, 2, 2)), 11: (4, 2, 6, 3, 3, (0, 1, 1))}
-LEVELS = {x: dict(z, cap=400 if x < 9 else 250, **dict(zip(("k", "rounds", "tests", "most", "ask", "cut"), _ROWS[x]))) for x, z in so.DIAL.items()}
+    7: (4, 1, 5, 2, 3, (0, 1, 1)), 8: (4, 1, 5, 2, 3, (0, 1, 1)), 9: (3, 1, 3, 2, 2, (0, 1, 1)), 10: (3, 1, 3, 2, 2, (0, 1, 1)), 11: (3, 1, 3, 2, 2, (0, 1, 1))}
+LEVELS = {x: dict(z, cap=400 if x < 9 else 100, **dict(zip(("k", "rounds", "tests", "most", "ask", "cut"), _ROWS[x]))) for x, z in so.LEAN.items()}
 
 
 # ---- tests ----
@@ -179,7 +179,7 @@ def _case(w):
 # ---- which cases are kept ----
 
 def draw(rng, level, arch):
-    w = so.people(rng, arch, level)
+    w = so.people(rng, arch, level, dial=so.LEAN)
     z = w["z"] = dict(LEVELS[level])
     w["record"] = [r[:len(r) - c] for r, c in zip(w["record"], z["cut"])]
     z["rows"] = [len(r) for r in w["record"]]

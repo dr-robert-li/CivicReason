@@ -21,8 +21,8 @@ from civicreason.dilemmas import society as so
 
 NAME = "credibility"
 # devices: on offer, "none" among them. ask: situations in the second part, three verdicts each. most: sets of aims a case may leave open.
-# Every device is worked out for each of them and over all rounds, so with three rounds both are fewer.
-LEVELS = {x: dict(z, devices=n, ask=2 if x < 5 else 3, most=40 if z["rounds"] == 3 else 100) for (x, z), n in zip(so.DIAL.items(), (3, 3, 4, 4, 5, 5, 5, 5, 4, 4, 4))}
+# Every device is worked out for each of them and over all rounds, so where the records are hardest to read all three are fewer.
+LEVELS = {x: dict(z, devices=n, ask=3 if 4 < x < 9 else 2, most=100 if x < 9 else 40) for (x, z), n in zip(so.LEAN.items(), (3, 3, 4, 4, 5, 5, 5, 5, 3, 3, 3))}
 COST = {"bond": (1, 1), "body": (2, 4), "order": (1, 1), "session": (1, 2)}
 NONE = {"kind": "none", "cost": 0}
 
@@ -125,7 +125,7 @@ def _devices(rng, w, n, plain):
 
 
 def draw(rng, level, arch):
-    w = so.people(rng, arch, level)
+    w = so.people(rng, arch, level, dial=so.LEAN)
     H, row = so.known(w), LEVELS[level]
     if H is None or len(H) > row["most"]:
         return None

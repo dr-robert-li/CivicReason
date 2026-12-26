@@ -72,6 +72,8 @@ class Reader:
             raise ValueError("whose agenda is about whom?")
         m = re.search(r"At one of the occasions from (\d+) to (\d+) \(each equally likely\) things turned", text)
         self.turns = range(int(m[1]), int(m[2]) + 1) if m else [None]
+        if not m and (m := re.search(r"At occasion (\d+) things turned", text)):
+            self.turns = [int(m[1])]
         if m and set(re.findall(r"(\S+)'s agenda was drawn anew from all possible aims \(by chance it may have come out the same\)", text)) != set(self.parties) - set(self.link):
             raise ValueError("what became of the agendas?")
         self._told()

@@ -73,6 +73,22 @@ E17 says what happens to a type that fails rule 1, not rule 2. The same is done 
 - Then all six Claude settings answer the five types at the points changed on a new seed, 7111. A type that is still at 10% or more is reported as not fitting, and is not reworked again.
 - The number of levels is decided after that, with the local models, whose answers the rule asks for as well.
 
+**Sizes chosen**, by the tokens of Opus low on trial seeds 8401 to 8414 (`runs/d06/lean*.py`; two to four scenarios a point). Mean of points 9 to 11, in thousands:
+
+| Type | Set A | As reworked | What was taken out |
+|---|---:|---:|---|
+| `robust` | 62 | 38 | two rounds for three; three deeds open to a party for four; one new situation a party for two |
+| `play` | 60 | 37 | two rounds for three; from point 5 up fewer joint effects (4 or 5 for 6 to 8) and four measures at most |
+| `credibility` | 53 | 38 | two rounds for three; three devices for four; two situations for three |
+| `overtime` | 45 | 40 | 9 to 11 rounds for 10 to 14; five policies for six |
+| `timing` | 55 | 36 | from point 7 up one round after the measure for two; from point 9 up three measures, three tests, plans of two tests, at most 100 sets of aims left open |
+
+- In all five, from point 9 up, the records are shorter (12, 10, 10 occasions) and **the text says at which occasion things turned**. That was the one step that helped `robust` and `timing` much. The agendas still turn, and what they turned into has still to be found out.
+- `timing` had first been given one round only from point 9 up. A test that nothing on the dial goes back caught it, and points 7 and 8 were changed as well.
+- No model was asked for scores in choosing. The five types pass the checks without models again: 165 of 165 fresh cases agree between solver, checker and the reader of the text. The other eight types, and the points not named, give the same text, questions and answers as before (122 of 122 scenarios).
+- Cases of the test: points 9 to 11 of `robust`, `credibility` and `overtime`, 5 to 11 of `play`, 7 to 11 of `timing`; seed 7111, 21 scenarios, 25 items, `runs/d06/calA2.pkl`, sha256 `2aae963d729b32bd`.
+- The [live play result](#result-of-live-play-2026-12-26) was made with `robust` as it was before.
+
 ## Live play
 
 `robust` cases of set A at points 5, 7, 9 and 11 plus seeds 7102 and 7103 at the same points, live (`civicreason.live`) and in one prompt, Opus high, Sonnet low and Haiku low. The rule is that of E16.

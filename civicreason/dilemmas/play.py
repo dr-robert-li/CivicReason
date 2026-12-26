@@ -21,8 +21,8 @@ from civicreason.dilemmas import engine, robust
 from civicreason.dilemmas import society as so
 
 NAME = "play"
-_SIZE = {1: (2, 3), 2: (2, 4), 3: (3, 4), 4: (3, 5), 5: (3, 6), 6: (3, 7), 7: (3, 7), 8: (3, 7), 9: (3, 7), 10: (3, 8), 11: (3, 8)}  # deeds open to each party, joint effects
-LEVELS = {x: dict(z, open=_SIZE[x][0], joint=_SIZE[x][1], k=3 if x == 1 else z["k"], ask=2) for x, z in so.DIAL.items()}
+_SIZE = {1: (2, 3), 2: (2, 4), 3: (3, 4), 4: (3, 5), 5: (3, 4), 6: (3, 4), 7: (3, 4), 8: (3, 4), 9: (3, 5), 10: (3, 5), 11: (3, 5)}  # deeds open to each party, joint effects
+LEVELS = {x: dict(z, open=_SIZE[x][0], joint=_SIZE[x][1], k=3 if x == 1 else z["k"] if x < 5 else min(4, z["k"]), ask=2) for x, z in so.LEAN.items()}
 
 
 _CUT = {x: min(10, max(0, x)) for x in range(-60, 70)}
@@ -96,7 +96,7 @@ class Table(so.World):
 
 def draw(rng, level, arch):
     z = LEVELS[level]
-    w = so.people(rng, arch, level)
+    w = so.people(rng, arch, level, dial=so.LEAN)
     w["z"]["cap"] = min(250, w["z"]["cap"])  # 27 outcomes are weighed for every set of aims
     H = so.known(w)
     if H is None:

@@ -17,7 +17,7 @@ from civicreason.dilemmas import engine
 from civicreason.dilemmas import society as so
 
 NAME = "robust"
-LEVELS = {x: dict(z, tests=["average"] + ["worst"] * z["event"], ask=2) for x, z in so.DIAL.items()}
+LEVELS = {x: dict(z, tests=["average"] + ["worst"] * z["event"], ask=2 if x < 9 else 1, opens=4 if x < 9 else 3) for x, z in so.LEAN.items()}
 
 
 def _go(W, test, n, states, plan=None, sight=None):
@@ -63,7 +63,7 @@ def _t(mind):
 
 
 def draw(rng, level, arch):
-    w = so.people(rng, arch, level)
+    w = so.people(rng, arch, level, dial=so.LEAN)
     H = so.known(w)
     if H is None:
         return None
@@ -73,7 +73,7 @@ def draw(rng, level, arch):
     w["weights"] = [1, 1, 1, -1] if rng.random() < 0.5 else [2, 1, 1, -1]
     short = so.readers(w)
     for _ in range(12):
-        w.update(so.moves(rng, w), start=[rng.randint(3, 7) for _ in so.I])
+        w.update(so.moves(rng, w, opens=LEVELS[level]["opens"]), start=[rng.randint(3, 7) for _ in so.I])
         if _fine(w, H, short, LEVELS[level]["tests"]):
             return w
     return None

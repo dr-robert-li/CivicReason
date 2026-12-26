@@ -43,6 +43,8 @@ DIAL[8] = {**DIAL[7], "hide": 4, "rows": (12, 9, 9), "laws": 1, "k": 5}
 DIAL[9] = {**DIAL[8], "rows": (14, 12, 12), "turn": True, "rounds": 3, "laws": 2, "ahead": 1, "k": 3, "cap": 150}
 DIAL[10] = {**DIAL[9], "rows": (13, 11, 11), "ahead": 2, "tip": True}
 DIAL[11] = {**DIAL[10], "rows": (12, 10, 10), "laws": 3}
+# for the types that took too much working at the top (E17): the same ingredients, but fewer rounds, shorter records, and it is said when things turned
+LEAN = {x: {**z, **({"rounds": 2, "window": 1, "rows": (12, 10, 10)} if x > 8 else {})} for x, z in DIAL.items()}
 TURN = {14: range(6, 11), 13: range(5, 10), 12: range(5, 9)}  # by the longest record: the first occasion with the new agendas is one of these
 
 DEEDS = [("calls its people out on the streets", (-1, 0, -1, 1)), ("moves its money abroad", (0, -1, -1, 0)), ("signs a quiet side agreement", (-1, 1, 0, -1)), ("goes to court", (0, -1, -1, -1)),
@@ -97,14 +99,21 @@ def does(w, p, s, open_, mind):
 
 # ---- who the parties are, and what is known of them ----
 
-def people(rng, arch, x, parties=3):
+def span(z):
+    """The occasions at which things may have turned: all that the length of the record allows, or as many in the middle of them as the dial says."""
+    r = TURN[max(z["rows"])]
+    n = z.get("window", len(r))
+    return r[(len(r) - n) // 2:][:n]
+
+
+def people(rng, arch, x, parties=3, dial=DIAL):
     """A frame with parties, their deeds, a record and what they said. The truth is under "truth" and must not steer what is kept."""
-    z = dict(DIAL[x])
+    z = dict(dial[x])
     w = engine.frame(rng, arch, parties, 8)
     ds = rng.sample(DEEDS, 24)
     w.update(x=x, z=z, deeds=[[n for n, _ in ds[8 * p:8 * p + 8]] for p in range(3)], effects=[[[s * rng.randint(1, 3) for s in sg] for _, sg in ds[8 * p:8 * p + 8]] for p in range(3)])
-    hide, span = z["hide"], TURN.get(max(z["rows"]))
-    w["turn"] = rng.choice(list(span)) if z["turn"] else 0
+    hide = z["hide"]
+    w["turn"] = rng.choice(list(span(z))) if z["turn"] else 0
     truth, was = [], []
     for p in range(3):
         own = rng.choice(AIMS)
@@ -193,7 +202,7 @@ def minds(w, links=True, cap=None):
             return None
         return sorted(((a[1] * b[1] * c[1], (a[0], b[0], c[0])) for a, b, c in product(*each)), key=lambda y: y[1])
     total = Counter()
-    for turn in (TURN[max(w["z"]["rows"])] if w["z"]["turn"] else (0,)):
+    for turn in (span(w["z"]) if w["z"]["turn"] else (0,)):
         out = {((), None): 1}
         for p in range(3):
             by, tied, keep = _fits(w["record"][p], w["effects"][p], turn), links and linked(hide, p), links and linked(hide, p + 1)
@@ -261,7 +270,7 @@ def brute(w):
             if n:
                 got[tuple((AIMS[a], AIMS[a], (0, 0)) for a in h)] += n
         return sorted(((n, h) for h, n in got.items()), key=lambda y: y[1])
-    for turn in (TURN[max(z["rows"])] if z["turn"] else [None]):
+    for turn in (span(z) if z["turn"] else [None]):
         def lives(p, pairs):
             """(own, old, new, trigger, ways of speaking) for party p, the agendas being one of `pairs`, each as often as it can come about."""
             rows = w["record"][p]
@@ -566,15 +575,15 @@ def tell(w, now):
         t = lambda p, q: (f"{w['links'][p - 1].format(a=P[0], b=P[1], c=P[2])}, and {P[p]}'s agenda is about {P[q]}: it is either exactly {P[q]}'s everyday aim, or exactly {P[q]}'s agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.")
         out += [t(p, p - 1) for p in (1, 2) if linked(L, p)]
         if z["turn"]:
-            span, about = TURN[max(z["rows"])], [P[p] for p in (1, 2) if linked(L, p)]
-            out += [f"The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from {span[0]} to {span[-1]} (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. "
+            when, about = span(z), [P[p] for p in (1, 2) if linked(L, p)]
+            out += [f"The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. {f'At one of the occasions from {when[0]} to {when[-1]} (each equally likely)' if len(when) > 1 else f'At occasion {when[0]}'} things turned for all three parties at once, and from that occasion on they had new agendas. "
                     + ", and ".join([f"{P[p]}'s agenda was drawn anew from all possible aims (by chance it may have come out the same)" for p in range(3) if not linked(L, p)] + ([f"for {' and '.join(about)} it was settled anew which of the four {'their agendas are' if len(about) > 1 else 'its agenda is'}, counted from the aims the other party has from then on (this too may come out as before)"] if about else []))
                     + ". So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below."]
     if L == 0:
         return out + ["", "What the parties want is known:"] + [f"- {P[p]}: its aim is {total(m[0])}." for p, m in enumerate(w["truth"])]
     if w.get("told"):
         out += ["", "What the parties want today is known:"] + [f"- {P[p]}: its {'aim' if L < 2 else 'everyday aim'} is {total(a)}" + ("" if L < 2 else f"; its agenda is {total(g)}, in force whenever {FIGURES[f]} is {t} or more") + "." for p, (a, g, (f, t)) in enumerate(w["truth"])]
-    hidden = "what the parties want" + ("" if L < 2 else ", nor when an agenda is in force") + (", nor when things turned" if z["turn"] else "") + (", nor who tells the truth" if z["lies"] else "")
+    hidden = "what the parties want" + ("" if L < 2 else ", nor when an agenda is in force") + (", nor when things turned" if z["turn"] and len(span(z)) > 1 else "") + (", nor who tells the truth" if z["lies"] else "")
     out += [] if w.get("told") else ["", f"Nobody has told {w['polity']} {hidden}. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were."]
     out += ["", "The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it."]
     for p in range(3):

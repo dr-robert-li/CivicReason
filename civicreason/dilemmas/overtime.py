@@ -22,9 +22,9 @@ from civicreason.dilemmas import society as so
 NAME = "overtime"
 _ROWS = {  # rounds, policies on offer, measures, laws, fates asked for, whether a tipping point is asked for (and unrest at 10 ends the world)
     1: (2, 3, 3, 0, 2, False), 2: (3, 3, 3, 0, 2, False), 3: (3, 4, 4, 1, 2, False), 4: (4, 4, 4, 1, 2, False), 5: (5, 4, 4, 2, 2, True), 6: (6, 5, 4, 2, 2, True),
-    7: (7, 5, 4, 2, 3, True), 8: (8, 5, 4, 3, 3, True), 9: (10, 6, 4, 3, 3, True), 10: (12, 6, 4, 4, 3, True), 11: (14, 6, 4, 4, 3, True)}
+    7: (7, 5, 4, 2, 3, True), 8: (8, 5, 4, 3, 3, True), 9: (9, 5, 4, 3, 3, True), 10: (10, 5, 4, 4, 3, True), 11: (11, 5, 4, 4, 3, True)}
 SOON = {1: 4, 2: 8}  # at the first points the long run asked for has shown itself after so many rounds
-LEVELS = {x: dict(z, event=False, **dict(zip(("rounds", "policies", "k", "laws", "ask", "tip"), _ROWS[x]))) for x, z in so.DIAL.items()}
+LEVELS = {x: dict(z, event=False, **dict(zip(("rounds", "policies", "k", "laws", "ask", "tip"), _ROWS[x]))) for x, z in so.LEAN.items()}
 FATES = ["settles", "circles", "breaks down"]
 STARTS = [str(u) for u in range(11)] + ["never"]
 
@@ -116,7 +116,7 @@ def _top(c, order):
 # ---- which cases are kept ----
 
 def draw(rng, level, arch):
-    w = so.people(rng, arch, level)
+    w = so.people(rng, arch, level, dial=so.LEAN)
     z = w["z"] = dict(LEVELS[level])
     H = so.known(w)
     if H is None:
