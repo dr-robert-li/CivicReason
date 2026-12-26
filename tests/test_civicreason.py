@@ -303,7 +303,7 @@ def test_module(module, level):
                 assert mod.score(q, junk) < 1
         texts.add(sc["text"] + sc["questions"][0].get("text", "") + sc["questions"][0]["q"])
     assert len(texts) == len(_seeds(level)), "two seeds gave the same text"
-    again = mod.make(0, level)
+    again = mod.make.__wrapped__(0, level)  # made anew, not the shared copy (conftest.py)
     assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
 
 
@@ -632,26 +632,32 @@ def test_baselines(capsys):
     assert score.baselines(seeds=2) == score.baselines(seeds=2), "baselines are deterministic"
 
 
-def test_prompt_sizes(capsys):
-    """Every prompt leaves room for the 64,000-token reply cap in the 128,000-token window the benchmark asks for; the table is printed with -s."""
-    table = run.sizes()
-    with capsys.disabled():
-        print("\nestimated prompt tokens (characters / 3.5), largest of the config seeds")
-        for m in MODULES:
-            print(f"  {m:<18}" + "".join(f"{table[(m, lv)]:>8}" for _, lv in CELLS if _ == m))
-    assert max(table.values()) < 30000
+def _only(module, levels=None):
+    """The config with one module, and with some levels of it."""
+    tier = TIER[module]
+    return dict(run.CONFIG, tiers={tier: dict(run.CONFIG["tiers"][tier], modules=[module])}, **({"levels": levels} if levels else {}))
 
 
-def test_same_items_in_another_process():
+@pytest.mark.parametrize("module,level", CELLS)
+def test_prompt_sizes(module, level):
+    """Every prompt leaves room for the 64,000-token reply cap in the 128,000-token window the benchmark asks for; the sizes are printed with -s."""
+    table = run.sizes(_only(module, [level]))
+    print(f"{module} {level}: {table[module, level]} estimated prompt tokens (characters / 3.5), largest of the config seeds")
+    assert list(table) == [(module, level)] and table[module, level] < 30000
+
+
+@pytest.mark.parametrize("hashseed", ["1", "2"])
+@pytest.mark.parametrize("module", MODULES)
+def test_same_items_in_another_process(module, hashseed):
     """Generation does not depend on hash randomisation, set order or anything else that changes between runs."""
     import hashlib
     import subprocess
-    code = ("import hashlib; from civicreason import run; "
-            "print(hashlib.sha256(''.join(i['id'] + i['prompt'] for i in run.build_items(seeds=[0, 1])).encode()).hexdigest())")
-    here = hashlib.sha256("".join(i["id"] + i["prompt"] for i in run.build_items(seeds=[0, 1])).encode()).hexdigest()
-    for hashseed in ("1", "2"):
-        out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT.parent, env={"PYTHONHASHSEED": hashseed, "PATH": ""})
-        assert out.stdout.strip() == here, out.stderr
+    cfg = _only(module)
+    code = ("import hashlib, json, sys; from civicreason import run; "
+            "print(hashlib.sha256(''.join(i['id'] + i['prompt'] for i in run.build_items(json.loads(sys.argv[1]), seeds=[0, 1])).encode()).hexdigest())")
+    here = hashlib.sha256("".join(i["id"] + i["prompt"] for i in run.build_items(cfg, seeds=[0, 1])).encode()).hexdigest()
+    out = subprocess.run([sys.executable, "-c", code, json.dumps(cfg)], capture_output=True, text=True, cwd=ROOT.parent, env={"PYTHONHASHSEED": hashseed, "PATH": ""})
+    assert out.stdout.strip() == here, out.stderr
 
 
 def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):

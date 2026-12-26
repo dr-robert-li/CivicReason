@@ -19,7 +19,10 @@ badly on it.
 ## Tests
 
 ```
-python -m pytest tests -q
+python -m pytest tests -q -n 14 --dist load --maxschedchunk 1
 ```
+
+`-n` is the number of processor cores to use and needs `pytest-xdist`; without the options everything runs on one core, which takes hours. A scenario is made once
+per run and shared between the tests (`tests/conftest.py`).
 
 `pytest` is needed only for the tests, not to run the benchmark.
