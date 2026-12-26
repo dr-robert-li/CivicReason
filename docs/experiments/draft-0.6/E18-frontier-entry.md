@@ -10,3 +10,26 @@ Each type gets one larger size, called point 11 here. It is kept outside the pac
 4. **Somebody does worse.** Over seeds 7301 to 7303, at least one of the two settings is at least 15 below its own score at point 10 on the same seeds.
 
 Settings for 3 and 4: Claude Opus 5.6 at high and at low effort. Three scenarios a cell are few: a type that fails 4 is "not shown", not "shown not to". A type that passes all four is on the list; a type that fails 1, 2 or 3 is off it; a type that fails only 4 stays a candidate.
+
+## Made before any model was asked (2026-12-26)
+
+Tests 1 and 2, seeds 8801 to 8810, no model. Random, do-nothing and greedy earn 0 in every type; `claims` has no greedy method in the package, and its draw already turns down cases that one of three rules of thumb solves.
+
+| Type | Point 10 | Point 11 | Seconds a scenario, mean (slowest) | Solver = checker | More to search |
+|---|---|---|---:|---:|---|
+| `search` | 72 measures, 12 figures | 96 measures, 16 figures, closeness 0.5% for 1% | 83 (199) | 10/10 | 8.8 times (nodes, measured) |
+| `border` | 28 districts | 32 | 50 (59) | 10/10 | 15 times |
+| `rescue` | 22 parties | 23 | 72 (144) | 10/10 | 2 |
+| `claims` | 14 claims | 16 | 65 (109) | 10/10 | 8.5 |
+| `slots` | 11 networks | 13 | 21 (37) | 10/10 | 156 |
+| `launch` | 14 | 19 | 30 (57) | 10/10 | 32 |
+| `colonies` | 20 | 26 | 63 (80) | 10/10 | 64 |
+| `copies` | 24 | 27 | 64 (67) | 10/10 | 8 |
+| `worlds` | 23 | 25 | 71 (129) | 10/10 | 4 |
+
+- "More to search" is the size of the space, except for `search`.
+- All nine pass tests 1 and 2. `slots` was first made with 14 networks: 110 s on the ten test seeds, but 129 s with the three frozen seeds counted. It was made smaller before any model saw a case.
+- The sizes of `search`, `rescue` and `worlds` were partly tuned on some of the test seeds, so their times lean to the good side.
+- `border` can go no further: there are 32 letters for its districts.
+- Quicker solvers were needed. On 180 scenarios at point 10 they give the same text, questions and answers as those of the package.
+- Cases: `runs/d06/beyond.pkl`, 54 items, sha256 `0a1cbad0c5b70460861f645852f4a06f2c15e8ef0dfb457645c9b6e60caecdd8`.
