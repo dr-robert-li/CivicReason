@@ -89,7 +89,7 @@ Noted when all 13 were done. The design above is left as it was written.
 
 ## The pilot as run
 
-Cases were made once and frozen, seeds 6001 to 6003, all 11 points: `robust`, `overtime` and `stability` at commit `457b4d4` (sha256 of the file `c9e9f48664c1b63b`), `credibility` later as a set of its own. Settings: Claude Opus 5.6 at high and low effort, Sonnet 5.6 and Haiku 5.5 at low effort, 128,000 output tokens. The told twins go to the two Opus settings. A twin is left out where reckoning with no reactions happens to be best for the true aims, as nothing could then be scored (10 of 63). Two copies of a mirrored case count as one, at the lower score. The analysis was written before the results were read.
+Cases were made once and frozen, seeds 6001 to 6003, all 11 points: `robust`, `overtime` and `stability` at commit `5381da6` (sha256 of the file `c9e9f48664c1b63b`), `credibility` later as a set of its own. Settings: Claude Opus 5.6 at high and low effort, Sonnet 5.6 and Haiku 5.5 at low effort, 128,000 output tokens. The told twins go to the two Opus settings. A twin is left out where reckoning with no reactions happens to be best for the true aims, as nothing could then be scored (10 of 63). Two copies of a mirrored case count as one, at the lower score. The analysis was written before the results were read.
 
 ## Result of the pilot
 

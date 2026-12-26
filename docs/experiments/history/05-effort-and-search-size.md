@@ -54,7 +54,7 @@ Part of the [history](README.md). [R] marks a figure recomputed from stored rows
 
   Of Fable's 29 search replies 28 were cut: 27 at 128,000 tokens, and one that ended by itself at 127,496 under the 95 percent rule. The
   changelog counts the 27. Every reply it finished was right.
-- Decided by the maintainer: running into the model's own limit counts as not answering. The larger menus were adopted (`1e64c32`). The Fable run was stopped early,
+- Decided by the maintainer: running into the model's own limit counts as not answering. The larger menus were adopted (`91d8e70`). The Fable run was stopped early,
   because the result was not going to change.
 - Where choosing and judging mix: the menus were chosen with an eye on this model and judged on the seed that had shown the old ones to be too
   easy. There is no set-aside seed. H27 gives six fresh items a level, with 100, 33, 17.

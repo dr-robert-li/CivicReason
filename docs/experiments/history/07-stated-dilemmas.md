@@ -63,7 +63,7 @@ outcome of the calibration are in [E1](../calibration/E1-stated-dilemmas.md). Th
   | Gemma 3 27B | 50 | 33 | 19 | 6 | - | - | - |
   | gpt-oss-20b | 83 | 81 | 77 | 58 | 30 | 15 | 2 |
 
-- Decided: the first ten-level rows (`bd2d6f2`). One of the eight types here was the charter, later dropped.
+- Decided: the first ten-level rows (`da29ac7`). One of the eight types here was the charter, later dropped.
 
 ## H32. Rounds of calibration (2026-12-23)
 
@@ -72,7 +72,7 @@ outcome of the calibration are in [E1](../calibration/E1-stated-dilemmas.md). Th
 
   | Round | Files in `runs/frontier/` | Seeds | Anchor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
   |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-  | first rows (`bd2d6f2`) | `cal-*` | 501-506 | low | 59 | 42 | 17 | 1 | 1 | | | | | |
+  | first rows (`da29ac7`) | `cal-*` | 501-506 | low | 59 | 42 | 17 | 1 | 1 | | | | | |
   | | | | mid | 96 | 98 | 83 | 67 | 40 | 22 | 4 | 0 | | |
   | | | | high | | | | | | | | 79 | 58 | 54 |
   | chosen rows | `final-*` | 501-509 | low | 80 | 45 | 20 | 5 | 4 | | | | | |
@@ -87,11 +87,11 @@ outcome of the calibration are in [E1](../calibration/E1-stated-dilemmas.md). Th
 
   By cell: 56 in band, 67 near and 5 off of 128 in the first round; 50, 83 and 3 of 136 in the quoted one.
 - What changed between the rounds:
-  - After the first: smaller low rows in `rescue`, `claims` and `colonies`, larger rows at level 10 in `rescue`, `claims`, `copies` and `worlds` (`be10d31`). Draws that a
-    random answer solves more than 12 times in 20 are thrown away (`3bfa4eb`).
+  - After the first: smaller low rows in `rescue`, `claims` and `colonies`, larger rows at level 10 in `rescue`, `claims`, `copies` and `worlds` (`021fcce`). Draws that a
+    random answer solves more than 12 times in 20 are thrown away (`899bc5b`).
   - During the second: smaller level 10 rows of `launch` and `copies` gave 4 of 6 and 3 of 6 where the larger gave 1 of 6 each, and the larger were put back [R].
     A change to `colonies` gave 6 of 6 and was put back as noise. `border` with 26, 30 and 32 districts gave 8 of 9 and was put back [R].
-  - After the set-aside seeds: level 7 was made smaller in all eight types, `rescue` 1 and 2, `copies` 1 and `colonies` 1 draw from more cases (`40e0b38`). These rows were
+  - After the set-aside seeds: level 7 was made smaller in all eight types, `rescue` 1 and 2, `copies` 1 and `colonies` 1 draw from more cases (`5bba384`). These rows were
     run on seeds 521 to 526.
 - **The set-aside seeds were used once to choose.** The script that ran them (`runs/frontier/holdout.sh`, 23 December, 14:56) says that no row is changed on the
   strength of them. Three hours later `holdout2.sh` ran the rows changed "after the first held-out runs". Level 7 moved because the mid anchor had 0 of 48 there. The
@@ -112,7 +112,7 @@ outcome of the calibration are in [E1](../calibration/E1-stated-dilemmas.md). Th
 - Guessing: at level 1 there may be only two possible answers, so a random valid answer can be right about half the time. The tests allow 55% at level 1, 45% at
   levels 2 to 4 and 5% at levels 5 and 6. Partial credit does not exist in these types.
 - A test of the random baseline failed on 2 hits in 100 draws. Over 12,000 draws the rate was 0.52% against a bound of 1% [S: working notes of the time]. The test
-  now draws 1,000 (`40e0b38`).
+  now draws 1,000 (`5bba384`).
 - Keys: solver and checker agreed in a timing run of 240 cases, and a full listing of answers at levels 1 to 5 agreed for all eight types [S: working notes of the time].
   The outputs of these checks are not stored.
 - Planned and not done: a second question for each type, to be kept only if it added something. No run of it is stored. The types ask one question at v0.5.0.
@@ -128,4 +128,4 @@ outcome of the calibration are in [E1](../calibration/E1-stated-dilemmas.md). Th
 - Went wrong: the budget ran out, so six types have no Astra result below level 10, and `worlds` has one.
 - Where choosing and judging mix: none of these results chose a row. Seeds 501 to 503 had been used to choose rows on the other model.
 - Not shown: a fall from level 7 to 10 on this model for six of the eight types. The lower limit of a 95% interval on 6 of 22 is about 13%, the upper about 48%.
-- Outcome: v0.5.0 (`ad78975`, `655113b`): 3,042 scored items in 3,441 requests, and 22 types in the Dilemmas tier.
+- Outcome: v0.5.0 (`cb54556`, `ffb7a9f`): 3,042 scored items in 3,441 requests, and 22 types in the Dilemmas tier.

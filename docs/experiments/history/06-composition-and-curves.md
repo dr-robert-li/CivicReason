@@ -26,7 +26,7 @@ Part of the [history](README.md). [R] marks a figure recomputed from stored rows
   | DeepSeek chat v3 (0324) | not run | 89, 78 | not run |
 
   The changelog gives 35 for Llama at level 1 and 93 and 78 for GPT-4.1 mini, because the script of the time counted failed requests as 0.
-- Decided by the maintainer: 16 packages at level 1 and 27 at level 2. The row of 9 was turned down as too steep a change. Adopted in `1e64c32`.
+- Decided by the maintainer: 16 packages at level 1 and 27 at level 2. The row of 9 was turned down as too steep a change. Adopted in `91d8e70`.
 - Went wrong: the runner generated the whole benchmark before dropping what a narrow run did not ask for. Fixed in draft 0.4.
 - **Chosen and judged on the same data.** The adopted row was picked on seeds 201 to 224 and is quoted from them. The changelog calls them fresh, which
   is true of earlier runs only. The second batch (225 to 248) tested the looser 16-package row, not the adopted one. It fell from 36 to 32.
@@ -66,7 +66,7 @@ Part of the [history](README.md). [R] marks a figure recomputed from stored rows
 
 - Found while reading H24: gpt-oss-20b lists every lever in a route, with setting 0 for those it leaves alone. The scorer took such a step as invalid.
 - Checked: 15 route answers at levels 1 and 2. Scored again with the present scorer, 10 of the 13 that had 0 are right [R; all 15 keys unchanged].
-- Fixed: a step that sets an unmoved lever to 0 is passed over (`265edea`).
+- Fixed: a step that sets an unmoved lever to 0 is passed over (`69a85b1`).
 - What it touches: the H24 table keeps the scores of the time. With the fix gpt-oss-20b has 84 and 79 at levels 1 and 2, not 70 and 68, and nothing
   else changes at levels 1 to 7 for the three cheaper models [R]. The pilot leaderboard was not scored again. Whether its rows are affected is not recorded.
 
@@ -74,7 +74,7 @@ Part of the [history](README.md). [R] marks a figure recomputed from stored rows
 
 - Problem: "scores fall from level to level" cannot be tested. A target needs numbers and named models.
 - Decided by the maintainer: a band of scores for each level and three tiers of model, stored in `civicreason/config.json` and
-  checked by `python -m civicreason.curve` (`5313c20`):
+  checked by `python -m civicreason.curve` (`c9f162e`):
 
   | Anchor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
   |---|---|---|---|---|---|---|---|---|---|---|
@@ -130,7 +130,7 @@ Part of the [history](README.md). [R] marks a figure recomputed from stored rows
 - Found: no. The item inside a scenario also measures whether a model keeps two problems apart, which cost weaker models 25 to 40
   points at some levels and the strongest nothing at levels 1 to 9 (H27). And a type that pairs a question such a model always answers with the search
   cannot fall below 50 for it: the one high cell off its band is that one.
-- Decided by the maintainer: `tradeoff` asks two questions of its own again, and the search is asked in `search` alone (`9cf64ea`). New hard types would have to
+- Decided by the maintainer: `tradeoff` asks two questions of its own again, and the search is asked in `search` alone (`759e37f`). New hard types would have to
   carry the top (H29).
 - Went wrong: v0.4.0 was tagged at 22:16 on 22 December with a composition that was undone at 00:18. No results were published under it.
 - Not shown: the second question of `tradeoff` has not been run on the present rows.
