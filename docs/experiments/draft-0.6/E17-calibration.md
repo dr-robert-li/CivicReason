@@ -27,6 +27,52 @@ Each choice of levels is a list of points. Six levels: points 1, 3, 5, 7, 9, 11 
 - Then by E16: add a level if there is a cliff in six, or if six do not tell apart a pair that the full grid does; drop one if every pair stays apart and in order and there is no cliff; if both, add; otherwise six stay. If several choices qualify, the one that tells most pairs apart is taken, and among equals the one with the fewest tokens.
 - **Confirmation**: the choice made on A has to hold on B by the same rule. If it does not, six levels stay.
 
+## Set A, result for the types (2026-12-26)
+
+1,050 answers, no request error. Counted by reply, as the rule says (`runs/d06/cal.py` counts by case, which gives the same verdicts).
+
+| Type | Falls by | Replies cut | Verdict |
+|---|---:|---:|---|
+| tradeoff | 69 | 5.1% | passes |
+| knot | 60 | 4.2% | passes |
+| impossible | 27 | 5.2% | passes |
+| principles | 68 | 7.1% | passes |
+| overtime | 79 | **12.5%** | does not fit |
+| robust | 96 | **17.8%** | does not fit |
+| play | 84 | **22.2%** | does not fit |
+| stability | 47 | 1.3% | passes |
+| credibility | 81 | **15.5%** | does not fit |
+| agenda | 74 | 7.8% | passes |
+| incentives | 63 | 9.1% | passes, just |
+| timing | 83 | **11.1%** | does not fit |
+| delay | 84 | 2.4% | passes |
+
+No type is at the floor on level 1.
+
+**What the falls are made of.** This was looked at after the fact, and it matters more than the verdicts:
+
+| Setting | Mean of the replies that were finished | Replies cut, of 175 |
+|---|---:|---:|
+| Opus 5.6 high | 99.9 | 0 |
+| Opus 5.6 low | 99.5 | 0 |
+| Sonnet 5.6 high | 100.0 | 47 |
+| Sonnet 5.6 low | 99.3 | 16 |
+| Fable 5.2 high | 99.8 | 34 |
+| Haiku 5.5 low | 43.2 | 0 |
+
+- The five stronger settings hardly ever finish with a wrong answer. Where they fall, they run out of tokens. The scenario types of draft 0.6 therefore set these settings apart by **how much working they need**, not by mistakes in reasoning. This agrees with E11 to E16, and the draft must say so.
+- Haiku writes about 20,000 tokens on points 3 and 4 and about 1,000 from point 5 up. In the replies read, it says that it cannot work the case out and guesses. Its fall is one of giving up.
+- Tokens hardly go with the number of sets of aims left open. They go up fourfold at point 5 (agendas, long records, two rounds) and double at point 9 (agendas that turn at an unknown time, three rounds). On the pairs of the pilot more than half of them go into reading the record, the rest into playing the rounds forward.
+
+### Rework of the five types that do not fit
+
+E17 says what happens to a type that fails rule 1, not rule 2. The same is done here: one rework, then new seeds. What was fixed before any change was made:
+
+- Only volume is taken out, no ingredient: the occasions at which things may have turned are fewer, and fewer rounds are played. `play` is also made smaller at points 5 to 8. The other eight types stay exactly as they are.
+- Sizes are chosen by the number of tokens Opus low needs on trial seeds, **not by scores**: at most 40,000 on average over points 9 to 11, about what the types that pass need. Trial seeds are not used again.
+- Then all six Claude settings answer the five types at the points changed on a new seed, 7111. A type that is still at 10% or more is reported as not fitting, and is not reworked again.
+- The number of levels is decided after that, with the local models, whose answers the rule asks for as well.
+
 ## Live play
 
 `robust` cases of set A at points 5, 7, 9 and 11 plus seeds 7102 and 7103 at the same points, live (`civicreason.live`) and in one prompt, Opus high, Sonnet low and Haiku low. The rule is that of E16.
