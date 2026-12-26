@@ -89,6 +89,24 @@ E17 says what happens to a type that fails rule 1, not rule 2. The same is done 
 - Cases of the test: points 9 to 11 of `robust`, `credibility` and `overtime`, 5 to 11 of `play`, 7 to 11 of `timing`; seed 7111, 21 scenarios, 25 items, `runs/d06/calA2.pkl`, sha256 `2aae963d729b32bd`.
 - The [live play result](#result-of-live-play-2026-12-26) was made with `robust` as it was before.
 
+### Result of the rework (2026-12-26)
+
+150 answers on seed 7111, no request error. The new cells take the place of the old ones; the rules are applied to the whole type as before.
+
+| Type | Falls by | Replies cut, before | After | Verdict |
+|---|---:|---:|---:|---|
+| `overtime` | 79 | 12.5% | 9% | passes, just |
+| `robust` | 69 | 17.8% | 6% | passes |
+| `credibility` | 33 | 15.5% | 3% | passes |
+| `timing` | 44 | 11.1% | 2% | passes |
+| `play` | 58 | 22.2% | **17%** | **does not fit** |
+
+- `play` is reported as not fitting and is not reworked again, as laid down. All its cut replies are from Sonnet 5.6 and Fable 5.2, from point 5 up. A low score of such a setting on `play` says that it ran out of tokens.
+- What set A showed holds on the new cases: every reply that Opus, Sonnet and Fable finished scores 97 or more, and Haiku guesses (13.5 on average, about 1,000 tokens a reply).
+- Of the 26 cut replies 12 are Sonnet's at high effort, 10 Fable's and 4 Sonnet's at low effort.
+
+**Set B is made now**, before the number of levels is read off set A, because the local models have still to answer set A and B holds every point whatever the choice is. The cases of all types are final. Its answers are not looked at until the choice made on A stands on this page.
+
 ## Live play
 
 `robust` cases of set A at points 5, 7, 9 and 11 plus seeds 7102 and 7103 at the same points, live (`civicreason.live`) and in one prompt, Opus high, Sonnet low and Haiku low. The rule is that of E16.
