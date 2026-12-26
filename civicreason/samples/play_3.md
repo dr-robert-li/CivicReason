@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Beilerk (rich polities): wants to see what remains protected; fears paying without being sure of what it gets.
 - Stenaem (rural households): aims to have land, work and a road; dreads being fenced out in the name of nature.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 4, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 7, the treasury 3, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Prylaek: A1 it publishes the minutes (public trust +2, unrest +3); A2 it goes to court (jobs −2, the treasury −1, unrest −1); A3 it sells land to the public (public trust −2, the treasury +1, unrest −3); A4 it closes a site (jobs −1, the treasury +1, unrest +3); A5 it signs a quiet side agreement (public trust −2, jobs +2, unrest −3); A6 it lobbies for a tax on imports (public trust −3, jobs +3, the treasury +3); A7 it puts its projects on hold (public trust −3, jobs −3, the treasury +1); A8 it pays a bonus to its own people (public trust −2, jobs +3, the treasury −3).
@@ -84,23 +84,21 @@ When all three choose at once. The rule above for how a party chooses holds for 
 - If none is, each party does the deed that would leave the highest value of its aim if the two others did nothing (the first listed of equals), and these three deeds bring what is said above, joint effects included.
 
 Joint effects, on top of what the two deeds bring by themselves:
-- A2 together with B6: public trust −3, the treasury −3.
-- A2 together with B8: the treasury +2, unrest −2.
-- A2 together with C4: the treasury +4, unrest −3.
-- A5 together with B2: the treasury −3, unrest −2.
-- A6 together with C2: public trust +2, unrest −3.
-- B8 together with C4: jobs +4, unrest −2.
+- A1 together with C4: public trust +2, unrest +3.
+- A3 together with C8: the treasury +4, unrest −2.
+- A6 together with C3: public trust −3, unrest +3.
+- B3 together with C2: jobs −4, the treasury −2.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Byvehaesk takes exactly one of the measures below. A measure may be taken again in a later round.
-2. It may happen that a scandal breaks. The chance is 10 percent times the figure for unrest at that moment. If it happens: public trust −1, unrest +3.
+2. It may happen that the harvest fails. The chance is 10 percent times the figure for public trust at that moment. If it happens: jobs −1, the treasury −1, unrest +1.
 3. Prylaek, Beilerk and Stenaem choose at the same moment, each one of the deeds that the measure opens to it, and what they do is settled as described above. No party looks beyond the round.
 
 Measures:
-- M1 (independent review, light): public trust −1, jobs +1, the treasury −2, unrest −3. Opens to Prylaek A3, A4, A7; to Beilerk B1, B5, B8; to Stenaem C1, C4, C8.
-- M2 (export preference, strong): public trust −2, jobs −2, the treasury +1, unrest −1. Opens to Prylaek A1, A2, A3; to Beilerk B4, B5, B6; to Stenaem C1, C2, C5.
-- M3 (sunset review, full): public trust −3, jobs −2, unrest −3. Opens to Prylaek A2, A6, A8; to Beilerk B3, B6, B8; to Stenaem C2, C4, C7.
-- M4 (independent review, strong): public trust +1, the treasury +1. Opens to Prylaek A4, A5, A8; to Beilerk B2, B4, B7; to Stenaem C1, C4, C6.
+- M1 (compensation transfers, full): public trust −1, the treasury +3, unrest −3. Opens to Prylaek A3, A4, A8; to Beilerk B2, B3, B8; to Stenaem C2, C5, C8.
+- M2 (conservation duty, light): public trust −1, jobs +2, unrest −2. Opens to Prylaek A1, A5, A6; to Beilerk B3, B5, B7; to Stenaem C1, C3, C8.
+- M3 (compensation transfers, moderate): public trust +3, jobs −2, the treasury −3, unrest −1. Opens to Prylaek A1, A3, A8; to Beilerk B1, B3, B7; to Stenaem C3, C4, C8.
+- M4 (clean technology grant, full): public trust +1, jobs −3, unrest −2. Opens to Prylaek A3, A6, A8; to Beilerk B3, B5, B8; to Stenaem C1, C2, C3.
 
 The result is counted once, after the last round: 2 × public trust + jobs + the treasury − unrest, in grasoux.
 ```
@@ -110,10 +108,10 @@ The result is counted once, after the last round: 2 × public trust + jobs + the
 ```
 Question. (1) Byvehaesk sees after each round whether the event happened, and may choose the next measure accordingly; it settles the plan beforehand and does not use what the parties did. A plan names the measure for the first round, and what to do in the rounds left if the event happened in that round (yes) and if it did not (no). Which plan has the highest average result, the event being as likely as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what the choice brings, so a good one that is not the best earns part.
 (2) Take each of these situations by itself: the figures are those that the parties find right before their deeds, all three choose at once, the joint effects hold, and no other rule is in force. Outcome: which outcome is self-enforcing (the one listed first if there are several, "none" if there is none)? Fine: suppose that every party that does another deed than the one it has in the wanted outcome has x taken off the value of its aim. What is the smallest whole number x, 0 or more, that makes the wanted outcome self-enforcing? Give the likeliest answer to each.
-a) public trust 1, jobs 2, the treasury 2, unrest 6. Open: A2, A5, A7; B2, B6, B8; C1, C6, C8. Wanted: A5, B6, C8.
-b) public trust 2, jobs 7, the treasury 8, unrest 1. Open: A4, A6, A8; B4, B5, B6; C2, C4, C5. Wanted: A6, B6, C2.
+a) public trust 8, jobs 4, the treasury 4, unrest 9. Open: A6, A7, A8; B1, B3, B5; C1, C2, C3. Wanted: A6, B1, C2.
+b) public trust 1, jobs 9, the treasury 7, unrest 1. Open: A2, A4, A5; B3, B4, B7; C2, C5, C6. Wanted: A4, B7, C2.
 A plan for one round is just "M<number>"; a plan for more rounds is {"do": "M<number>", "yes": <plan for the rounds left>, "no": <plan for the rounds left>}.
 The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": <plan>, "next": [<a>, <b>]}, where each of the 2 situations is {"outcome": ["A<number>", "B<number>", "C<number>"] or "none", "fine": <number>}.
 ```
 
-Computed answer: `FINAL: {"plan": {"do": "M2", "yes": "M2", "no": "M2"}, "next": [{"outcome": ["A7", "B2", "C8"], "fine": 3}, {"outcome": ["A6", "B5", "C2"], "fine": 1}]}`
+Computed answer: `FINAL: {"plan": {"do": "M3", "yes": "M1", "no": "M1"}, "next": [{"outcome": ["A7", "B3", "C2"], "fine": 7}, {"outcome": ["A4", "B3", "C2"], "fine": 2}]}`

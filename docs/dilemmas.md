@@ -46,7 +46,7 @@ except where a type is said to differ.
 - **Agendas and triggers.** From the middle of the dial a party has two aims: an everyday aim, and an agenda that takes
   its place whenever a certain figure is at or above a certain level. Figure and level are hidden too. Further up, a
   party's agenda is about another party: it is exactly one of the other's two aims, or the opposite of one. At the top
-  all agendas changed at some unknown time in the past, so an old ally may now be an opponent.
+  all agendas changed at some time in the past, in most types an unknown one, so an old ally may now be an opponent.
 - **Records.** The text lists occasions from the past: the figures as the party found them, the deeds that were open
   to it, and what it did.
 - **Messages and manners of speaking.** The text lists what a party said when asked about its aims, always a yes or a
@@ -117,9 +117,10 @@ new or changed:
 | 11 | the same | 12, 10, 10 | 3 | 3 | three laws |
 
 A type also has sizes of its own that rise with the dial, such as the number of measures on offer. Some types set a few
-of the columns above themselves: `overtime`, `tradeoff` and `principles` have no event, `overtime` runs for 2 to 14
+of the columns above themselves: `overtime`, `tradeoff` and `principles` have no event, `overtime` runs for 2 to 11
 rounds and has laws from point 3, `delay`, `agenda` and `incentives` have rules of their own kind, and `impossible` and
-`timing` give shorter records.
+`timing` give shorter records. From point 9 up `robust`, `play`, `credibility`, `overtime` and `timing` have two rounds (`overtime` more, `timing` one), records of 12, 10
+and 10 occasions, and the text says when the agendas turned. With the full table their cases took so much working that too many replies ran into the output limit.
 
 ## The thirteen types
 

@@ -28,6 +28,8 @@ Composition
   parties that react. The change goes in for realism. It is not claimed that hidden aims make cases harder for strong
   models; the pilot did not show it (`docs/experiments/draft-0.6/E16-design.md`).
 - A scenario of these types is one question in two parts, answered in one reply. It used to be two questions.
+- Five of the thirteen (`robust`, `play`, `credibility`, `overtime`, `timing`) have smaller cases at the top points than the rest, after 11 to 22 percent of the
+  replies to them ran into the output limit in calibration (`docs/experiments/draft-0.6/E17-calibration.md`).
 - The old scenarios, with levers whose effects on every party were stated, are gone. With them went the reversed effects
   (one in six) and an archetype giving way to another.
 - The other 17 modules and types are as in 0.5.

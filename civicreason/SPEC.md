@@ -84,6 +84,9 @@ Two things that this does not show, from the pilot of the draft (`docs/experimen
   pairs each. No claim is made that the hidden aims measure depth of reasoning.
 - On the four types of the pilot (`robust`, `overtime`, `stability`, `credibility`) strong Claude settings are near the
   top at every point. These types separated weaker settings from stronger ones.
+- Calibration on all thirteen scenario types says the same more sharply (`docs/experiments/draft-0.6/E17-calibration.md`). In its first set, the replies that
+  Claude Opus 5.6, Sonnet 5.6 and Fable 5.2 finished scored 99 to 100 on average; what they lost, they lost by running into the output limit. Among strong
+  models these thirteen types measure how much working an answer takes, not mistakes. Strong models do finish with wrong answers in `search` and the eight stated dilemmas.
 
 At the upper points of the other types the work is to find a best choice, or the one choice that fits, among more
 possibilities than can be tried one by one. In Foundations points 8 to 10 the choice is made in the module's own
@@ -339,7 +342,7 @@ table of types says so.
   the second. Such an agenda is the other's everyday aim, the other's agenda, or the opposite of either, each equally
   likely.
 - The turn. From point 9 the agendas of all three parties changed at one occasion of the past. The text gives the range of
-  occasions, each equally likely, and not the occasion. Everyday aims and triggers stayed.
+  occasions, each equally likely, and not the occasion; in the five types of the lean dial it names the occasion. Everyday aims and triggers stayed.
 - Record. For each party a number of past occasions, each with the figures it found, the deeds open to it and the deed
   it did.
 - Messages. Yes-or-no answers of a party to questions about its aims: whether a figure counts at all, counts twice, or
@@ -376,9 +379,13 @@ The dial (`DIAL`). Occasions are given for parties 1, 2 and 3:
 | 10 | as 9 | 13, 11, 11 | 3 | 3 | yes | 2 | 2 | yes |
 | 11 | as 9 | 12, 10, 10 | 3 | 3 | yes | 3 | 2 | yes |
 
+The lean dial (`LEAN`) is the same up to point 8. `robust`, `play`, `credibility`, `overtime` and `timing` use it, as their cases took so much
+working at the top that too many replies ran into the output limit (`docs/experiments/draft-0.6/E17-calibration.md`). From point 9 it has two
+rounds, 12, 10 and 10 occasions, and the text names the occasion of the turn. Everything else is as in the table.
+
 Where a type sets a column itself:
 
-- `overtime`: no event; 2, 3, 5, 7, 10 and 14 rounds at points 1, 3, 5, 7, 9 and 11; laws from point 3; breakdown from
+- `overtime`: no event; 2, 3, 5, 7, 9 and 11 rounds at points 1, 3, 5, 7, 9 and 11; laws from point 3; breakdown from
   point 5.
 - `tradeoff` and `principles`: no event.
 - `stability`: walk-outs take the place of the parties' deeds, and the laws are about settlements.
@@ -386,7 +393,7 @@ Where a type sets a column itself:
 - `delay`: two sides up to point 4, then three; turns in place of rounds; sides that look ahead from point 3; rules
   from point 7.
 - `impossible`: records shorter by one or two occasions and more answers from point 3.
-- `timing`: records shorter by one or two occasions at some points; one or two rounds after the measure.
+- `timing`: records shorter by one or two occasions at some points; one round after the measure.
 
 #### Scoring when facts are missing
 
@@ -443,14 +450,14 @@ Sizes of the types' own (the rows of `LEVELS` hold every point):
 | knot | measures; steps; veto holders of a measure | 4; 2; 1 | 5; 3; 1 or 2 | 5; 4; 2 or 3 |
 | impossible | measures; purse | 5; 2 | 4; 4 | 3; 5 |
 | principles | plans; principles | 3; 4 | 5; 6 | 8; 6 |
-| overtime | measures; policies; rounds | 3; 3; 2 | 4; 4; 5 | 4; 6; 14 |
-| robust | measures; rounds | 5; 1 | 4; 2 | 3; 3 |
-| play | measures; deeds open to each; joint effects | 3; 2; 3 | 4; 3; 6 | 3; 3; 8 |
+| overtime | measures; policies; rounds | 3; 3; 2 | 4; 4; 5 | 4; 5; 11 |
+| robust | measures; rounds; deeds open to each | 5; 1; 4 | 4; 2; 4 | 3; 2; 3 |
+| play | measures; deeds open to each; joint effects | 3; 2; 3 | 4; 3; 4 | 3; 3; 5 |
 | stability | settlements; side-payments offered | 4; 0 | 5; 4 | 6; 5 |
-| credibility | measures; devices | 5; 3 | 4; 5 | 3; 4 |
+| credibility | measures; devices | 5; 3 | 4; 5 | 3; 3 |
 | agenda | options; rules | 3; 0 | 4; 2 | 4; 4 |
 | incentives | schemes; rules | 3; 0 | 5; 1 | 7; 4 |
-| timing | measures; tests offered; most tests in a plan | 3; 2; 1 | 4; 4; 2 | 4; 6; 3 |
+| timing | measures; tests offered; most tests in a plan | 3; 2; 1 | 4; 4; 2 | 3; 3; 2 |
 | delay | interventions; sides; turns | 3; 2; 3 | 5; 3; 5 | 7; 3; 10 |
 
 Rules of these types:
