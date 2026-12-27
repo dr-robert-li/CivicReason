@@ -21,9 +21,9 @@ from civicreason.dilemmas import engine
 from civicreason.dilemmas import society as so
 
 NAME = "impossible"
-# purse: units for side-payments. talk: answers known of each party beyond those of the dial. cut: occasions left out at the end of each record
+# near: the largest share of all packages that may earn 90 or more. purse: units for side-payments. talk: answers known of each party beyond those of the dial. cut: occasions left out at the end of each record
 _ROWS = {1: (2, 0, 0), 2: (2, 0, 0), 3: (3, 2, 1), 4: (3, 2, 1), 5: (4, 3, 2), 6: (4, 3, 2), 7: (4, 3, 2), 8: (4, 3, 2), 9: (5, 3, 2), 10: (5, 3, 2), 11: (5, 3, 2)}
-LEVELS = {x: dict(so.DIAL[x], purse=p, talk=t, cut=c, ask=4) for x, (p, t, c) in _ROWS.items()}
+LEVELS = {x: dict(so.DIAL[x], purse=p, talk=t, cut=c, ask=4, near=Fraction(1, 4) if x < 5 else Fraction(1, 20)) for x, (p, t, c) in _ROWS.items()}
 OVER = 99  # what every party falls short of once public order has broken down: more than any purse
 SETS = [(0, 1), (0, 2), (1, 2), (0, 1, 2)]
 
@@ -167,12 +167,18 @@ def draw(rng, level, arch):
     w["purse"], short = row["purse"], list(so.readers(w).values())
     for _ in range(8):
         w.update(so.moves(rng, w), start=[rng.randint(3, 7) for _ in so.I])
-        if _fine(rng, w, H, short, row["ask"], arch["lot"]):
+        if _fine(rng, w, H, short, row["ask"], arch["lot"], row["near"]):
             return w
     return None
 
 
-def _fine(rng, w, H, readers, ask, lot):
+def _near(w, short, zero, one):
+    """The share of all packages that earn 90 or more: where it is large, almost any package will do and nothing has to be worked out."""
+    good = [so.share(_met(c, pay), zero, one) >= Fraction(9, 10) for c in short.values() for pay in _splits(w["purse"])]
+    return Fraction(sum(good), len(good))
+
+
+def _fine(rng, w, H, readers, ask, lot, near):
     """Whether the choice matters and short cuts fail. The demands are set by what is known of the parties and never by what is true: each is a standing that comes up fairly often."""
     W, calm = so.World(w), _calm(w)
     ends, blind, seem = _ends(w, H, W), _ends(calm, H), [_ends(w, r) for r in readers]
@@ -192,7 +198,7 @@ def _fine(rng, w, H, readers, ask, lot):
         picks = [_pick(w, _short(w, r))[1:] for r in [blind] + seem]
         worth = [_met(short[ms], pay) for ms, pay in picks]
         zero = max(worth)
-        if one - zero < Fraction(1, 4) or zero > one * Fraction(3, 5):
+        if one - zero < Fraction(1, 4) or zero > one * Fraction(3, 5) or _near(w, short, zero, one) > near:
             continue
         w["cases"] = _cases(rng, _table(w, H, W), [_table(w, r) for r in readers] + ([_table(calm, H)] if readers else []), w, ask, lot)
         if w["cases"] is None:

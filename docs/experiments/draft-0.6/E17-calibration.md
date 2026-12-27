@@ -134,6 +134,15 @@ The four local settings have answered set A and the reworked cells (174 answers 
 - `play` still does not fit (17% cut), as reported above.
 - The two local settings that think are cut at 32,000 tokens in 61% (Qwen4) and 63% (Gemma) of their replies, on the scenario types nearly always from point 2 up. Their scores there say that they ran out of tokens, and little else.
 
+### Rework of `impossible` (written before any model was asked)
+
+- **What was wrong**, found without models on 326 new cases (`runs/d06/tight.py`): the type sometimes takes a case in which almost any package will do. In the case of set A at point 11, 15% of all packages earn 90 or more and a random package earns 42 on average; the median of new cases is 0.5%, the mean of a random package 9. At point 6 it was 12.5%. Granite got full marks at point 11 with the same measure three times.
+- **What is changed**: a draw is thrown away if more than one package in 20 earns 90 or more (one in 4 at points 1 to 4, where there are few packages). Nothing else: the dial, the text and the scoring stay.
+- **What was tried and not taken**: giving no credit for part 2 until more than half of its answers are right. On the answers of set A the type would still have failed (8 for 9), so it would not have dealt with the cause.
+- Without models: 99 of 99 cases agree between solver and checker.
+- **Test**: all 11 points on seeds 7121, 7122 and 7123, three scenarios a point and not one, as the failure came from single cases; all ten settings. The rules for a type are applied to these cases alone. If `impossible` fails again, it is reported so and not reworked again.
+- **Set B**: with seed 7201 the rework changes the cases at points 1, 6 and 11. Those are asked again, and the new answers take the place of the old in set B. The choice of five levels, made above, is not made again: whether it also comes out of set A with the new cases is reported beside it.
+
 ## Live play
 
 `robust` cases of set A at points 5, 7, 9 and 11 plus seeds 7102 and 7103 at the same points, live (`civicreason.live`) and in one prompt, Opus high, Sonnet low and Haiku low. The rule is that of E16.
