@@ -107,6 +107,33 @@ E17 says what happens to a type that fails rule 1, not rule 2. The same is done 
 
 **Set B is made now**, before the number of levels is read off set A, because the local models have still to answer set A and B holds every point whatever the choice is. The cases of all types are final. Its answers are not looked at until the choice made on A stands on this page.
 
+## Set A, all ten settings, and the choice of levels (2026-12-27)
+
+The four local settings have answered set A and the reworked cells (174 answers each, 32,000 output tokens). The rules above are applied to all ten settings. No answer of set B has been looked at; this section is committed first.
+
+**Number of levels.** The budget is what six levels cost at six scenarios a cell. 45 pairs of settings.
+
+| Levels | Scenarios a cell for the budget | Pairs told apart | Cliffs | Lost against six |
+|---|---:|---:|---:|---|
+| full grid | 3.1 | 44 | 0 | Sonnet low / Fable |
+| **six** | 6.0 | 45 | 0 | |
+| six less level 1 | 6.2 | 44 | 0 | Qwen4 / Gemma plain |
+| six less level 2 | 6.4 | 45 | 0 | |
+| six less level 3 | 7.0 | 45 | 0 | |
+| six less level 4 | 7.6 | 45 | 0 | |
+| **six less level 5** | 8.1 | 45 | 0 | |
+| six less level 6 | 8.4 | 43 | 0 | Sonnet low / Fable, Gemma with thinking / plain |
+| six and one more, five ways | 4.6 to 5.7 | 44 or 45 | 0 | Sonnet low / Fable in two of them |
+
+- No choice turns the order of a pair. Six levels have no cliff and lose nothing the full grid has, so no level is added. Four choices of five levels keep every pair; the one with the fewest tokens is six less level 5.
+- **The choice made on A: five levels**, points 1, 3, 5, 7, 11 of the scenario types and 1, 2, 3, 5, 10 of the others. By the rule it has to hold on set B; if it does not, six stay.
+
+**Types, with the local settings in.** Rule 1 counts the settings at 10 to 90 on a type, and there are more of them now.
+
+- **`impossible` fails rule 1**: it falls by 9, where 15 is asked for. With the Claude settings alone it had passed (27). The other twelve fall by 24 to 58.
+- `play` still does not fit (17% cut), as reported above.
+- The two local settings that think are cut at 32,000 tokens in 61% (Qwen4) and 63% (Gemma) of their replies, on the scenario types nearly always from point 2 up. Their scores there say that they ran out of tokens, and little else.
+
 ## Live play
 
 `robust` cases of set A at points 5, 7, 9 and 11 plus seeds 7102 and 7103 at the same points, live (`civicreason.live`) and in one prompt, Opus high, Sonnet low and Haiku low. The rule is that of E16.
