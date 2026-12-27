@@ -160,3 +160,21 @@ The same 12 cases, one game and one single prompt each (`runs/d06/live.py`; rang
 - The order is the same and all three pairs are told apart both ways. By the rule **live play stays outside the headline**; it ships as a separate test (`python -m civicreason.live`).
 - Seen on the side, with no rule behind it: 3 of Sonnet's 14 single prompts were cut at 128,000 tokens, none of its 30 live requests, as a game spreads the work over the rounds.
 - Limits: one type, 12 cases, three settings far apart. A difference between live and one prompt of up to some 20 points for a middle setting would not have been seen.
+
+## Why Opus 5.6 is above Fable 5.2 (looked at after the choice on set A; describes, decides nothing)
+
+The order is the expected one: Opus 5.6 is the newer generation. No rule here assumed an order of the two. The gap is made of answers that were cut off, not of
+wrong ones. Set A, 444 questions each, the mean over questions (not the headline):
+
+| setting | mean | cut off at 128,000 tokens | mean of the answered ones | median tokens |
+|---|---|---|---|---|
+| Opus 5.6 high | 97.8 | 2 | 98.3 | 7,253 |
+| Opus 5.6 low | 95.3 | 0 | 95.3 | 5,795 |
+| Fable 5.2 high | 89.9 | 40 | 98.8 | 14,706 |
+
+- On the 404 questions that Opus high and Fable both answered, Opus was better on 1 and Fable on 2 (mean gap 0.2 points, in Fable's favour). The whole gap of 7.9
+  points comes from the cut answers, 32 of the 40 at points 9 to 11.
+- Read it as "Opus gets there within the limit", not as "Fable reasons worse": with both near 98 on what they answered, set A cannot tell which reasons better.
+  Which questions get answered is itself not random, so the 98.8 is not a score to compare.
+- Of the 40, 35 were ended by the limit. The other 5 had finished with 124,325 to 127,858 tokens and count as cut by the rule of the scorer (95% of the limit);
+  at least 2 of them were right. Counting all 5 as right would add 1.1 points and leave the order as it is. The rule was not changed.
