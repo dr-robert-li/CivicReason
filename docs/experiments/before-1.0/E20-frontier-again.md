@@ -28,3 +28,27 @@ All four met: the type is on the list, and the word provisional goes for it. Onl
 
 224 scenarios (`runs/e20/make.py`), `runs/e20/cases.pkl`, sha256 `8038493224483928a999582a4a80bad151f3fbc60bfb5ad65ab2a96388460eb9`. Solver and checker agree on all. Random answers and the greedy method earn 0 on every type (`claims` has no greedy method).
 A scenario at point 11 takes 34 to 105 seconds to make on average, the slowest 198. Tests 1 and 2 are met by all seven.
+
+## Result (2026-12-30)
+
+448 replies, no request errors. `launch` had a mean of 22 at point 10, so point 11 was asked. Mean score of Opus, 16 scenarios a cell; "both" is 32 replies a point.
+
+| Type | High, 10 to 11 | Low, 10 to 11 | Both, 10 to 11 | Falls by | Cut at 11 | Verdict |
+|---|---:|---:|---:|---:|---:|---|
+| `claims` | 56 to 19 | 25 to 12 | 41 to 16 | 25 | 0 of 32 | on the list (was a candidate) |
+| `slots` | 38 to 0 | 12 to 6 | 25 to 3 | 22 | 1 of 32 | stays on the list |
+| `worlds` | 88 to 62 | 31 to 19 | 59 to 41 | 19 | 0 of 32 | stays on the list |
+| `launch` | 25 to 6 | 19 to 0 | 22 to 3 | 19 | 0 of 32 | on the list (was a candidate) |
+| `border` | 100 to 94 | 94 to 75 | 97 to 84 | 12 | 0 of 32 | candidate (was on the list) |
+| `rescue` | 38 to 25 | 19 to 12 | 28 to 19 | 9 | 0 of 32 | candidate (was on the list) |
+| `copies` | 31 to 38 | 0 to 25 | 16 to 31 | -16 | 0 of 32 | candidate (was on the list) |
+
+Rules 1 to 3 are met by all seven; rule 4 decides. The list is now `slots`, `worlds`, `claims`, `launch`, and the word provisional goes.
+
+What this does and does not say:
+
+- Three of the five types that passed on three scenarios did not pass on sixteen. The doubt that led to this test was right.
+- Failing rule 4 is not proof that a type gets no harder. A true fall of 10 to 15 would usually fail it, and `border` and `rescue` may have one. `copies` gave no sign of one.
+- Rule 4 lets a type with no true fall through in up to 13% of draws, so one wrong entry among the seven is possible. The falls of `worlds` and `launch` are nearest the line.
+- One model at two efforts was asked, and both efforts had the same scenarios. That another model does worse too is not shown.
+- `slots` and `launch` are at 3 at point 11. There is no room left for a point 12 to be harder for Opus.

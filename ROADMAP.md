@@ -19,7 +19,7 @@ What the freeze has to settle, which is the list the specification keeps open:
   tell levels apart least.
 - The weight of each tier in the headline. Decided on 2026-12-30: every module and question type counts the same, because that is the weighting easiest to
   explain. The scorer has worked this way all along.
-- Which modules are on the Frontier list. Five passed the four tests on three scenarios each; `claims` and `launch` are candidates. More scenarios have to confirm it.
+- Which modules are on the Frontier list. Settled on 16 scenarios a point ([E20](docs/experiments/before-1.0/E20-frontier-again.md)): `slots`, `worlds`, `claims` and `launch`; `border`, `rescue` and `copies` are candidates.
 - The scored seed set. The seeds in `config.json` are placeholders; six scenarios per module and
   level is the working assumption.
 - Rows and wording of the archetype table. The usual direction of each lever for each role is no

@@ -26,7 +26,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E17](draft-0.6/E17-calibration.md) | Calibration of the 30 types and the number of levels, on two sets of cases; live play | six levels stay: five, chosen on set A, did not hold on set B. Six types reworked, `play` still does not fit; live play stays apart. The two sets agree within 2 points for nine of ten settings |
 | [E18](draft-0.6/E18-frontier-entry.md) | Which of nine types may go on past the last level | Five on the list, provisionally; two candidates; `search` and `colonies` off |
 | [E19](before-1.0/E19-play-again.md) | Can `play` be made to fit the output limit? | rules laid down |
-| [E20](before-1.0/E20-frontier-again.md) | Does the Frontier list hold on 16 scenarios a cell? | rules laid down |
+| [E20](before-1.0/E20-frontier-again.md) | Does the Frontier list hold on 16 scenarios a cell? | In part: `slots` and `worlds` stay, `claims` and `launch` come on, `border`, `rescue` and `copies` go back to candidates |
 | [E21](before-1.0/E21-two-readers.md) | Do 100 questions read in one way only? Two readers: GPT-6.3 Astra, then the maintainer | rules laid down |
 
 ## Rules for an entry

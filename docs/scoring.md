@@ -92,7 +92,7 @@ counts cannot be compared with those of newer files; the output warns when both 
   under "at the top".
 - "PARTIAL": not every level from 1 up was run, so the count is not comparable with a full one.
 - CORE and FRONTIER: two rankings that are never blended. The Core is every module at as many levels as `core` in the config says, and is the headline. The Frontier is the few
-  modules meant to go on past the Core's last level, at every level they have. Its list is provisional for now: five modules that passed the four tests of the specification on few scenarios. The two share their items up to that level.
+  modules meant to go on past the Core's last level, at every level they have. It has four modules, which passed the four tests of the specification on 16 scenarios a point. The two share their items up to that level.
 - "CENSORED at level 5, 6" in a ranking line: at these levels more than 10% of a tier's replies were cut at the output
   limit. They count as wrong, so the score is a lower bound: with more room the model might have done better.
 - "stopped early at level 4" in a ranking line: the run was made with `--stop-early` and ended after two levels running with a mean score
