@@ -17,7 +17,8 @@ What the freeze has to settle, which is the list the specification keeps open:
   were tried on two sets of cases ([E17](docs/experiments/draft-0.6/E17-calibration.md)). `search` and the eight stated dilemmas were set against target
   bands under version 0.5. What is known to be off is under "Known limits" in the specification: `play` is cut too often, and `delay` and `impossible`
   tell levels apart least.
-- The weight of each tier in the headline.
+- The weight of each tier in the headline. Decided on 2026-12-30: every module and question type counts the same, because that is the weighting easiest to
+  explain. The scorer has worked this way all along.
 - Which modules are on the Frontier list. Five passed the four tests on three scenarios each; `claims` and `launch` are candidates. More scenarios have to confirm it.
 - The scored seed set. The seeds in `config.json` are placeholders; six scenarios per module and
   level is the working assumption.
@@ -72,7 +73,7 @@ not cover. With too little headroom a run still completes, in small batches one 
 
 - The specification says that no result is published under a draft, and allows calibration runs to be shown in a
   table labelled as an illustrative pilot (`docs/leaderboard.md` is the first). The demonstration is either
-  labelled in the same way, or waits for the specification to be frozen at 1.0 (tier weights and the scored seed
+  labelled in the same way, or waits for the specification to be frozen at 1.0 (the scored seed
   set decided) and is its first result.
 - Which of the low-cost models are released as open weights has not been checked. It has to be before any is
   labelled that way.

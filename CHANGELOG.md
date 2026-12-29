@@ -7,6 +7,10 @@ Figures marked "pilot" come from calibration runs made under a draft: one scenar
 question alone, on a few reference models. They are the reasons for a change and are not results of the
 benchmark.
 
+## Unreleased
+
+- Decided: every module and question type counts the same in the headline. It was the default and was listed as open. No score changes.
+
 ## 0.6.0 (specification draft 0.6), 2026-12-29
 
 For results made before

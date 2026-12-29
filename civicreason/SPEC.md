@@ -34,7 +34,10 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
   tokens are sent where none is given. The limit is a safety stop. It is not a scoring rule and not a budget
   shared by the models. A reply that still runs out is truncated: it scores zero and stays in the count.
 - The scoring rules, and the form of the headline: levels cleared, the shares right at each level added up over the
-  levels, as a weighted mean of the two tiers with equal weights for the modules or question types inside a tier.
+  levels, with the same weight for every one of the 30 modules and question types. A tier weighs as much as it has of
+  them: Foundations 8/30 (0.267) and Dilemmas 22/30 (0.733). This is the weighting that can be explained in one
+  sentence and needs no judgement of which skill matters more. `--tier-weights` sets other weights, and every summary
+  shows the headline under several, so a reader can see how much hangs on the choice.
 - Sampling temperature: 0.7 where the endpoint takes it. Where the endpoint does not support a temperature for
   a model, the run is made at the endpoint's own sampling and the temperature is recorded as not applied.
 - Reasoning effort is a label on an entry and not a value of the protocol. There is no official effort. An entry
@@ -51,10 +54,6 @@ Open until the freeze (calibration may change these, and only these):
   (`calibration` in `config.json`). A change of size or depth is a change of rows; a point that asks a question of
   a new kind brings its own generator, solver, checker and scorer. Every such change is entered in `CHANGELOG.md`.
   After the freeze a level changes only by numbered amendment.
-- The weight of each tier in the headline. It is undecided and is settled at the freeze. Until then no weight is
-  written into `config.json`: by default every module or question type counts the same, which with all 30 present
-  gives Foundations 8/30 (0.267) and Dilemmas 22/30 (0.733). `--tier-weights` sets other weights, and every
-  summary shows the headline under several.
 - The scored seed set (the seeds in `config.json` are placeholders; the scored set is fixed at the freeze). Six
   scenarios per module and level is the working assumption.
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
@@ -739,8 +738,7 @@ weighted sum of its children:
   between vendors, so small differences mean little. Tokens and time enter no ranking: time depends on who serves the model.
 - The levels are in order and are not equal steps: 4 levels cleared is more than 2 and not twice as much. A right guess counts like any
   other right answer.
-- The tier weight is undecided until the freeze (see
-  above). By default every module or question type counts the same, so a tier weighs as much as it has of them:
+- Every module or question type counts the same, so a tier weighs as much as it has of them:
   8/30 for Foundations and 22/30 for Dilemmas. The weight is a parameter (`--tier-weights`); the summary holds a
   sensitivity table with the headline at tier weights 0, 0.3, 0.5, 0.7 and 1. A result file with one tier only
   gets that tier's count as its headline; rows without a tier label are the `foundations` tier.
@@ -969,7 +967,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - The roles in a scenario are narrative. A model that answers from what it expects of "bondholders" or "settlers"
   and not from the record and the figures will be wrong; that is intended, but it also means the tier does not test
   knowledge of real cases. The deeds are stock phrases that do not depend on the role.
-- The weight of each tier in the headline is undecided.
+- Equal weight for every module and question type is a choice and not a finding. It gives the Dilemmas nearly three quarters
+  of the headline. The sensitivity table shows what other weights would give.
 - The headline has no upper end only as far as harder levels can be made. A type can be extended when its larger cases
   still have an answer that can be computed exactly, simple methods do not find it, and some model does worse on them.
   That has not been shown for every type. Every type has equal weight, so a new level in a few types would move a common
