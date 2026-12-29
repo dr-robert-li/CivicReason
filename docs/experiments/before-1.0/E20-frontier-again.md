@@ -23,3 +23,8 @@ a setting that is right half of the time would still seem to fall by 15 or more 
    draws; with a true fall of 30 it is passed in more than 90%.
 
 All four met: the type is on the list, and the word provisional goes for it. Only 4 not met: it is a candidate, also when it is on the list now. 1, 2 or 3 not met: it is off. The three scenarios of E18 are not added in.
+
+## Made before any model was asked (2026-12-30)
+
+224 scenarios (`runs/e20/make.py`), `runs/e20/cases.pkl`, sha256 `8038493224483928a999582a4a80bad151f3fbc60bfb5ad65ab2a96388460eb9`. Solver and checker agree on all. Random answers and the greedy method earn 0 on every type (`claims` has no greedy method).
+A scenario at point 11 takes 34 to 105 seconds to make on average, the slowest 198. Tests 1 and 2 are met by all seven.
