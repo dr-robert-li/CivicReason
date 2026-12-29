@@ -178,3 +178,57 @@ wrong ones. Set A, 444 questions each, the mean over questions (not the headline
   Which questions get answered is itself not random, so the 98.8 is not a score to compare.
 - Of the 40, 35 were ended by the limit. The other 5 had finished with 124,325 to 127,858 tokens and count as cut by the rule of the scorer (95% of the limit);
   at least 2 of them were right. Counting all 5 as right would add 1.1 points and leave the order as it is. The rule was not changed.
+
+## Results of the last runs: `impossible` again, and set B (2026-12-29)
+
+All ten settings, 444 answers each on set B and 48 each on the reworked `impossible`, no request error left (`runs/d06/cal.py T`, `cal.py B`). The rules above were
+applied as written. Set B was read after the choice on set A had been committed.
+
+**`impossible` passes** on its own test (seeds 7121 to 7123, 11 points, three scenarios each): it falls by 35 where 15 are asked for, and 8.3% of the Claude replies
+are cut (22 of 264). Limits: the two weakest settings that do not think stay near 30 at every point, which is about what a guess earns, so the type does not
+tell weak models apart.
+
+**Number of levels: six stay.** Five levels, as chosen on set A, do not hold on set B.
+
+| Levels, on set B | Pairs told apart | Cliffs | Lost against the full grid |
+|---|---:|---:|---|
+| full grid | 45 | 0 | |
+| **six** | 44 | 0 | Gemma with thinking / plain |
+| **six less level 5 (chosen on A)** | 44 | 0 | Gemma with thinking / plain |
+| six less level 1, 3 or 4 | 45 | 0 | |
+| six less level 2 | 44 | 0 | Gemma with thinking / plain |
+| six less level 6 | 43 | 0 | Opus high / low, Gemma with thinking / plain |
+| six and one more, five ways | 44 or 45 | 0 | Gemma with thinking / plain in four of them |
+
+- On set B a pair is lost that the full grid tells apart. By the rule that asks for a level to be added, not dropped, so the choice of five is not confirmed.
+  Without level 5 the two Gemma settings even change places (2.5 points one way on A, 0.3 the other way on B).
+- It could be said for five that they lose nothing *against six* on set B. That reading was not taken: the rule compares with the full grid as well.
+- Other choices of five would have passed on B. They were not the choice made on A, and B may only confirm, so they are not taken up.
+- With the new cases of `impossible` in set A, five levels less level 5 are not the choice either: they tell 44 of 45 pairs apart with each of the three seeds.
+- **Six levels: points 1, 3, 5, 7, 9, 11 of the scenario types and 1, 2, 3, 5, 7, 10 of the others**, as the draft had assumed. Six were not shown to be better than
+  every other choice; no other choice was shown to hold.
+
+**How well the two sets agree** (`runs/d06/both.py`, looked at after the rules; six levels, 0 to 100):
+
+| Setting | A | B |
+|---|---:|---:|
+| Opus 5.6 high | 97.2 | 97.1 |
+| Opus 5.6 low | 95.1 | 95.5 |
+| Sonnet 5.6 low | 89.2 | 90.2 |
+| Fable 5.2 high | 91.4 | 86.7 |
+| Sonnet 5.6 high | 85.7 | 84.2 |
+| Haiku 5.5 low | 59.5 | 58.9 |
+| Qwen4 35B | 37.0 | 37.4 |
+| Gemma 4 26B, plain | 32.5 | 30.7 |
+| Gemma 4 26B, thinking | 29.8 | 29.3 |
+| Granite 4.1 8B | 19.5 | 19.0 |
+
+- Nine settings differ by less than 2 points between two sets with no case in common, Fable by 4.7. One pair of 45 changes places: Fable and Sonnet low.
+- **"Told apart" in the tables above is a forecast** for the size of the benchmark, made from a difference seen with one scenario a cell. The forecast called Fable
+  and Sonnet low apart on both sets, in opposite directions, so it is too sure of close pairs. With the errors of the scenarios really asked, sets A and B
+  together tell 43 of 45 pairs apart with six levels (not: Fable / Sonnet low, the two Gemma settings), and 41 with five.
+- Sonnet does better at low effort than at high, on both sets: at high effort it is cut at 128,000 tokens in 12% of the replies, at low effort in 2%.
+
+**Types on set B**, one scenario a cell, listed as a check and with no rule behind it. Eleven of 13 fall by 15 or more, by 16 to 62. `delay` falls by 14.6 and
+`impossible` by 13.9, just under. `play` is cut in 19% of the Claude replies and does not fit, as before. Neither `delay` nor `impossible` is reworked: `delay` passed on
+set A, `impossible` on the test laid down for it with three times the cases. Both are the weakest of the 13 at telling levels apart.
