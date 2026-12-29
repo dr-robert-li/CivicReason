@@ -229,6 +229,20 @@ tell weak models apart.
   together tell 43 of 45 pairs apart with six levels (not: Fable / Sonnet low, the two Gemma settings), and 41 with five.
 - Sonnet does better at low effort than at high, on both sets: at high effort it is cut at 128,000 tokens in 12% of the replies, at low effort in 2%.
 
+**Where the Claude settings lose their points** (`runs/d06/loss.py`, looked at last, with no rule behind it; six levels, all 30 modules):
+
+| Setting | Lost of 100, A / B | In cut replies, A / B | In finished replies of the scenario types, A / B | In finished replies elsewhere, A / B |
+|---|---:|---:|---:|---:|
+| Opus 5.6 high | 2.8 / 2.9 | 39% / 0% | 1% / 2% | 59% / 98% |
+| Opus 5.6 low | 4.9 / 4.5 | 0% / 0% | 2% / 7% | 98% / 93% |
+| Sonnet 5.6 low | 10.8 / 9.8 | 20% / 17% | 3% / 1% | 77% / 82% |
+| Fable 5.2 high | 8.6 / 13.3 | 94% / 85% | 0% / 3% | 6% / 11% |
+| Sonnet 5.6 high | 14.3 / 15.8 | 76% / 76% | 0% / 0% | 24% / 25% |
+| Haiku 5.5 low | 40.5 / 41.1 | 0% / 3% | 62% / 61% | 38% / 37% |
+
+- So running out of tokens explains Fable and Sonnet at high effort, and not Opus. What Opus gets wrong is nearly all in modules that state everything: `search` and the stated dilemmas.
+- The scenario types tell Haiku, which finishes and is wrong, from the five stronger settings, which finish and are right or do not finish.
+
 **Types on set B**, one scenario a cell, listed as a check and with no rule behind it. Eleven of 13 fall by 15 or more, by 16 to 62. `delay` falls by 14.6 and
 `impossible` by 13.9, just under. `play` is cut in 19% of the Claude replies and does not fit, as before. Neither `delay` nor `impossible` is reworked: `delay` passed on
 set A, `impossible` on the test laid down for it with three times the cases. Both are the weakest of the 13 at telling levels apart.

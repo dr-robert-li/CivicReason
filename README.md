@@ -10,12 +10,12 @@ A benchmark of civic reasoning for language models. Every question is generated 
 answer is computed by a solver and confirmed by a second, independent computation. Nobody wrote the questions or
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
-**Status: draft 0.6 of the specification.** The benchmark runs from end to end and its six levels have been
+**Status: pre-release `v0.6.0` (specification draft 0.6).** The benchmark runs from end to end and its six levels have been
 calibrated, but the specification is not frozen and no scores are published as results. The
 [pilot leaderboard](#pilot-leaderboard) below is illustrative. Results from this draft are not comparable with
 earlier or later versions. Draft 0.6 rebuilds thirteen of the question types and changes what a level is; see the
-[changelog](CHANGELOG.md). The last tagged pre-release is `v0.5.1`. The first release proper is 1.0, the frozen
-specification.
+[changelog](CHANGELOG.md). Draft 0.5 stays available under the tag `v0.5.1`. The first release proper is 1.0, the
+frozen specification.
 
 ## At a glance
 
@@ -77,6 +77,9 @@ one point of the dial. The levels are listed in `civicreason/config.json`.
 - On those four types strong Claude settings are near the top at every point. The types separated weaker models from
   stronger ones. How the pilot was run and what it found is in
   [E16](docs/experiments/draft-0.6/E16-design.md).
+- When the strongest settings finish a scenario they are nearly always right. What sets them apart there is how many replies
+  ran out of tokens, so for them these types measure how much work a model needs more than mistakes in reasoning. `play` is
+  cut most often. Opus 5.6 is hardly cut at all; nearly all the points it loses are in `search` and the eight short dilemmas. See [E17](docs/experiments/draft-0.6/E17-calibration.md) and "Known limits" in the [specification](civicreason/SPEC.md).
 
 ## Reading a result
 

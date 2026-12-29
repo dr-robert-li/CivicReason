@@ -8,7 +8,7 @@ benchmark is now is in [civicreason/SPEC.md](civicreason/SPEC.md).
 Aim: fix the specification and tag it 1.0, the first version under which results are published and compared.
 Until then drafts are tagged as pre-releases (`v0.3.0` is the first) and may still change.
 
-Status: not started. Calibration of draft 0.6, which comes before it, is under way
+Status: not started. Calibration of draft 0.6, which comes before it, is done
 ([E17](docs/experiments/draft-0.6/E17-calibration.md)).
 
 What the freeze has to settle, which is the list the specification keeps open:

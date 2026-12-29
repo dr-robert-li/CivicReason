@@ -7,7 +7,7 @@ Figures marked "pilot" come from calibration runs made under a draft: one scenar
 question alone, on a few reference models. They are the reasons for a change and are not results of the
 benchmark.
 
-## 0.6 (draft)
+## 0.6.0 (specification draft 0.6), 2026-12-29
 
 For results made before
 
@@ -53,6 +53,26 @@ Running
 - `--seeds-file` takes the seeds from a private file outside the repository. Ids then do not show the seeds.
 - `python -m civicreason.live` plays `robust` cases round by round against the engine. It is not part of the headline.
 - `tests/reader.py` works out scenarios from the printed text alone, and the tests compare it with the engine.
+
+Scoring
+
+- In the scenario types an answer is worth what it brings on average over every set of aims that fits what is known. 0 is
+  a named short way or an even guess, 1 the best that can be known. Credit in between grows with the worth. No case is
+  kept or dropped by looking at the truth.
+- `sub_scores` is filled for the scenario types.
+- The rankings mark a model as `CENSORED` at the levels where more than 10% of a tier's replies were cut at the output limit,
+  and say where a run was stopped early.
+- The headline is still levels cleared, now of 6 and not of 10. The Core has as many levels as `core` in `config.json` says.
+- Five modules are on the Frontier list, provisionally: `border`, `rescue`, `slots`, `copies` and `worlds` passed the four tests of the specification
+  on few scenarios. `claims` and `launch` are candidates. In 0.5.1 all eight on the list were candidates.
+
+Record
+
+- Ten configurations, from an 8B model to Claude Opus 5.6, answered all 30 modules on two sets of cases. Nine of the ten headlines differ by less than 2 points of 100
+  between the sets, that of Fable 5.2 by 4.7. The second set is the pilot leaderboard in `docs/leaderboard.md` and the README, from 1.14 to 5.83 levels
+  cleared of 6. It is no result of the benchmark. The pilots of drafts 0.5 and 0.3 stay below it.
+- Known to be off: `play` is cut too often at the output limit, and `delay` and `impossible` tell the levels apart least (see "Known limits" in the specification).
+
 ## 0.5.1 (specification draft 0.5), 2026-12-26
 
 The questions, their seeds and their ids are those of 0.5.0, so result files made with 0.5.0 can be scored again with this version. What changed is how they are scored, and the record.
@@ -66,19 +86,15 @@ Record
 
 Scoring
 
-- In the scenario types an answer is worth what it brings on average over every set of aims that fits what is known. 0 is
-  a named short way or an even guess, 1 the best that can be known. Credit in between grows with the worth. No case is
-  kept or dropped by looking at the truth.
-- `sub_scores` is filled for the scenario types.
-- The rankings mark a model as `CENSORED` at the levels where more than 10% of a tier's replies were cut at the output limit,
-  and say where a run was stopped early.
 - The headline is levels cleared, the shares right at each level added up over the levels, and no longer a mean on 0 to 100. A mean falls when a harder level is
   added and stops at 100; the sum does neither. It is marked "or more" when modules score 50 or more at their highest level, and
   partial when levels from 1 up are missing. The 0 to 100 score stays beside it (`score`), and in the tree and all tables. In a summary file `headline` has changed its meaning.
-- Two counts, never blended: the Core (every module at as many levels as `core` in `config.json` says; the headline) and the Frontier (modules that are to go on past the Core's last level, listed in
-  `config.json`). Five modules are on the list, provisionally: `border`, `rescue`, `slots`, `copies` and `worlds` passed the four tests of the specification on few scenarios. `claims` and `launch` are candidates.
+  On a full ten-level run the order of models is the same under both.
+- Two counts, never blended: the Core (every module, levels 1 to 10; the headline) and the Frontier (modules that are to go on past level 10, listed in
+  `config.json`). The eight on the list are candidates until they pass the four tests in the specification.
 - Levels cleared are also given within 16,000, 32,000, 64,000 and 128,000 output tokens. Neither tokens nor time enters a ranking.
 - The target bands no longer decide what is kept: a level stays when it is harder than the one below it for some model.
+
 - Intervals are wider. A bootstrap resample draws one scenario fewer than a cell has. Drawing as many made the spread too small: in a
   simulation of two equal models they were called separable in 15% of cases at two scenarios a cell and 7.5% at six, where 5% is
   meant; now in 3.5 to 5%. Scores do not change. Intervals printed before this, those of the older pilot leaderboard among

@@ -27,7 +27,8 @@ models up to level 5 under draft 0.3. None of the three can be compared with ano
 - One scenario for each module and level was run, so single cells are not precise. The ranges take neighbouring points of the dial as two draws of one cell, which is too
   wide rather than too narrow. On another set of cases nine of the ten headlines differed by less than 2 points of 100, Fable's by 4.7
   ([log](experiments/draft-0.6/E17-calibration.md)).
-- Sonnet and Fable lose most of their points at high effort to replies that were cut at 128,000 tokens, not to wrong answers.
+- Sonnet and Fable lose most of their points at high effort to replies that were cut at 128,000 tokens: 76 and 85% of what they lose. Opus at both efforts and Sonnet at
+  low effort lose 82 to 98% of theirs in finished replies outside the thirteen scenario types, mostly in `search` and the eight short dilemmas.
 - ‡ Run on our own machine with a limit of 32,000 output tokens. More than half of the replies of Qwen4 and of Gemma with thinking were cut, so their scores are lower
   bounds. To set them beside the Claude models use the column for 32,000.
 
@@ -50,6 +51,7 @@ Share right by level, all 30 modules:
 |---|---|
 | Sample | set B of the calibration: one scenario for each module and level, seed 7201. No request errors were left. The points that are no level were run too and are not counted here |
 | Models | run as in the pilot of draft 0.5, see [there](#how-the-runs-were-made) |
+| Code | the questions and the scorer of `v0.6.0` |
 | When | 26 to 29 December 2026 |
 
 ## All ten levels, draft 0.5
