@@ -76,3 +76,29 @@ That is not the doing of the smaller size. On the old one their finished replies
 - The types do tell Haiku and the local models from the strong ones, and from one another.
 - What the 101 cut replies would have said is not known.
 - Taking out cuts, as here, is right and makes this plainer: it raises Sonnet and Fable and lowers nobody. What to do about it is a question for the maintainer before 1.0.
+
+## The verdict (2026-12-30, all ten settings)
+
+360 replies, no request errors. **All four rules are met; size A goes in.**
+
+| Setting | Mean, all points | Points 1 to 3 | Points 9 to 11 | Cut, of 36 |
+|---|---:|---:|---:|---:|
+| Opus 5.6 low | 100.0 | 100.0 | 100.0 | 0 |
+| Opus 5.6 high | 99.8 | 99.2 | 100.0 | 0 |
+| Sonnet 5.6 low | 99.6 | 100.0 | 100.0 | 0 |
+| Fable 5.2 high | 97.0 | 100.0 | 100.0 | 1 |
+| Sonnet 5.6 high † | 78.4 | 100.0 | 98.6 | 7 |
+| Haiku 5.5 low † | 24.0 | 67.5 | 3.3 | 0 |
+| Granite 4.1 8B † | 10.7 | 22.9 | 3.4 | 0 |
+| Gemma 4, no thinking | 3.9 | 13.7 | 0.0 | 10 |
+| Gemma 4, thinking | 1.9 | 1.4 | 0.0 | 28 |
+| Qwen4 35B | 0.0 | 0.0 | 0.0 | 36 |
+
+- **Falls:** over the three settings at 10 to 90 (†), from 63.5 to 35.1, by 28.4 (15 asked). The fall is Haiku's and Granite's. Sonnet at high effort is in the band only because replies at points 5 to 8 were cut, and it does not fall.
+- **Fits:** 8 of 216 Claude replies cut, 3.7%.
+- **Floors:** level 1 is far from the floor: five settings have 100.
+- `play` now tells Haiku, Granite and the rest from the strong settings, and does not tell the strong settings apart except by cut replies.
+- Every reply of Qwen4 and 28 of 36 of Gemma with thinking ran out at 32,000 tokens. Their marks say nothing about their reasoning on `play`.
+
+**Next, as laid down:** points 5 to 11 of set B (seed 7201) are asked again with all ten settings. `runs/e19/changed.py` shows that these and no other questions of `play` differ from the stored ones, in the prompt or the right answer.
+The new answers take the place of the old ones in the pilot leaderboard whatever they are.
