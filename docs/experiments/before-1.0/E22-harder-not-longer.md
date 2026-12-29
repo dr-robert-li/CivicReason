@@ -47,3 +47,8 @@ All met: the form is worked out for the other types that have an order in them, 
 if it meets them, the choice is hard and what does not fit is reading hidden aims and searching together, and the maintainer decides what to give up. Nothing goes into the benchmark from this trial itself.
 
 What it cannot show: whether it works for all 13 types. Those that ask for a package have no room this way (table above). And cases are chosen so that the short ways fail, as for the stated types; that makes hard cases, not typical ones.
+
+## The cases (2026-12-30, before any model was asked)
+
+48 cases, `runs/e22/cases.pkl` (`make.py`), sha256 `e64c9dad194b7cf9e31878add323103a29a9ed3c68bd9a9e37ad613f3169873d`. Solver and checker agree on all 48. The longest text of `hid` has 14,883 characters on `knot` (15,673 today at point 11) and 13,749 on `robust` (14,420), so the first part of
+rule 3 is met. What short ways earn on average, `hid`: 20 orders kept in hand 0.01 (`knot`) and 0.28 (`robust`), the best of three swap searches 0.54 and 0.60; on `small` 0.75 and 0.80, 1.0 and 0.70.
