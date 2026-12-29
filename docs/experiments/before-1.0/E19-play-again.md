@@ -102,3 +102,18 @@ That is not the doing of the smaller size. On the old one their finished replies
 
 **Next, as laid down:** points 5 to 11 of set B (seed 7201) are asked again with all ten settings. `runs/e19/changed.py` shows that these and no other questions of `play` differ from the stored ones, in the prompt or the right answer.
 The new answers take the place of the old ones in the pilot leaderboard whatever they are.
+
+## The pilot cells, Claude half (2026-12-30; the local models are still being asked)
+
+Replies cut at points 5 to 11, by size and set of cases:
+
+| | Old size, set B | Old size, set A | New size, the test | New size, set B |
+|---|---:|---:|---:|---:|
+| Sonnet 5.6 high | 8 of 9 | 6 of 9 | 7 of 24 | 7 of 9 |
+| Fable 5.2 high | 7 of 9 | 6 of 9 | 1 of 24 | 3 of 9 |
+| Sonnet 5.6 low | 0 of 9 | 2 of 9 | 0 of 24 | 0 of 9 |
+| Opus high, Opus low, Haiku | 0 of 27 | 0 of 27 | 0 of 72 | 0 of 27 |
+| All six | 27.8% | 25.9% | 5.6% | **18.5%** |
+
+- The test was read by its rule, on its own cases, and passed; the size stays. But set B is cut three times as often as the test, so the test was a lucky draw or set B is a hard one. The two together: 18 of 198 at points 5 to 11, 9.1%, just under the mark, against 27% before.
+- The new size is clearly cut less than the old. It does not fit Sonnet at high effort: 14 of its 33 replies at these points are cut. The specification has to say so and not only "fits".
