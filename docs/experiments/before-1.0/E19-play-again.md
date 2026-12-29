@@ -1,0 +1,45 @@
+# E19: `play` made to fit
+
+Written on 2026-12-30 before any case was made or any model asked.
+
+## Why again
+
+[E17](../draft-0.6/E17-calibration.md) laid down that `play` is reworked once and then reported as it is. It was reported: 17 to 19% of the replies of the Claude settings are cut
+at 128,000 tokens, where under 10% was asked for. A low score on it can mean a reply that ran out of tokens. Before the freeze this was put to the maintainer, who chose one more
+rework and one more test over freezing it so. This is a change of the earlier rule and is marked as one.
+
+What the answers of E17 show (`runs/d06/e19_look.py`; tokens and cuts, all from the sets already read):
+
+- Every cut reply is from Sonnet 5.6 or Fable 5.2, from point 5 up. Up to point 4 none takes more than 57,000 tokens.
+- On the same points and records the other scenario types take about 55,000 tokens on average over the Claude settings, `play` about 75,000. The record is the same, so what is too much is the
+  part that is its own: three deeds open to each of three parties make 27 outcomes, weighed for each measure, event and set of aims.
+- In E17 the size was chosen by the tokens of Opus at low effort. Opus needs far fewer than Sonnet and Fable, so that did not show the problem. Here it is chosen by the two settings that are cut.
+
+## The change
+
+Only volume is taken out, from point 5 up, no ingredient. Points 1 to 4 stay. Three sizes, each smaller than the one before:
+
+| Size | Deeds open to each party | Outcomes | Measures at most | Situations asked in part 2 |
+|---|---:|---:|---:|---:|
+| now | 3 | 27 | 4 | 2 |
+| A | 2 | 8 | 4 | 2 |
+| B | 2 | 8 | 3 | 2 |
+| C | 2 | 8 | 3 | 1 |
+
+One mistake is put right with it: the worth of an even guess at an outcome was 1 in 28 at every point, which is right only for 27 outcomes and "none". It becomes one in the number of
+outcomes and one. This touches the partial credit at points 1 and 2, where two deeds are open.
+
+**Choosing the size.** Points 5, 7, 9 and 11, seeds 8601 and 8602, all three sizes, Sonnet 5.6 and Fable 5.2 at high effort: 16 replies a size. The largest size with at most 3 of 16 replies cut is
+taken. A and B make the same cases at points 9 and 11, where there are three measures already; these are asked once and count for both. Scores are not read in choosing. If none has, the change is dropped and `play` stays as it is, reported as not fitting. The seeds are not used again.
+
+## The test
+
+All 11 points on seeds 7421, 7422 and 7423, all ten settings, Claude at 128,000 output tokens and the local models at 32,000. The rules for a type are those of E17, applied to these cases alone:
+
+1. **Falls.** Over the settings at 10 to 90 on the type, points 9 to 11 at least 15 below points 1 to 3.
+2. **Fits.** Under 10% of the replies of the six Claude settings cut, over the 11 points. Listed beside it: the share cut over points 5 to 11 alone, and points where a setting has more than half cut.
+3. **Floors.** Not every setting under 10 at level 1.
+4. The tests of the code: solver against checker and against the reader of the text, and simple methods below the marks that `tests/` sets.
+
+If 1 and 2 are met the new size goes in, and the changed points of set B (seed 7201) are asked again so that the pilot leaderboard shows the benchmark as it is. If 2 fails again the smaller size still
+goes in when it is cut less than now, is reported as not fitting, and there is no third rework. If 1 fails the change is dropped.

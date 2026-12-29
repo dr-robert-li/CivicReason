@@ -1,0 +1,25 @@
+# E20: the Frontier list on more scenarios
+
+Written on 2026-12-30 before any case was made or any model asked.
+
+## Why again
+
+[E18](../draft-0.6/E18-frontier-entry.md) put five types on the list on three scenarios a cell. One scenario of three lost by one setting was enough to pass its test 4. If a type were no harder at all at the larger size,
+a setting that is right half of the time would still seem to fall by 15 or more in about a third of draws. So passing said little, and the list was called provisional.
+
+## What is run
+
+- The five on the list, `border`, `rescue`, `slots`, `copies`, `worlds`, and the two candidates, `claims` and `launch`. `search` and `colonies` failed test 3 and are not asked again.
+- Points 10 and 11 as made for E18 (`runs/d06/beyond.py`, unchanged), new seeds 7501 to 7516: 16 scenarios a cell.
+- Claude Opus 5.6 at high and at low effort, as in E18, 128,000 output tokens. The local models are not asked: at point 10 all four have 0 on all seven types (set B), and a setting at 0 cannot do worse.
+- `launch` is asked at point 10 first. Both settings had 0 there. If the mean of both is again under 15, it cannot fall by 15, point 11 is not asked, and it stays a candidate.
+
+## Rules
+
+1. **Exact.** Solver and checker agree on every scenario.
+2. **Simple methods fail.** Random, do-nothing and the greedy method of the type earn under 40 on average.
+3. **Fits.** Under 10% of the replies at point 11 cut, over both settings.
+4. **Somebody does worse.** The mean of both settings, 32 replies a point, is at least 15 lower at point 11 than at point 10. Both settings count together, not the better looking of the two. With no true fall this is passed in at most 13% of
+   draws; with a true fall of 30 it is passed in more than 90%.
+
+All four met: the type is on the list, and the word provisional goes for it. Only 4 not met: it is a candidate, also when it is on the list now. 1, 2 or 3 not met: it is off. The three scenarios of E18 are not added in.

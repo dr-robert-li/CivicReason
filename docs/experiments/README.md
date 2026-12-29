@@ -25,6 +25,8 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E16](draft-0.6/E16-design.md) | Draft 0.6: a shared world with hidden, linked and shifting aims, dishonest messages, laws that respond and tipping points, for all 13 scenario types; six levels as the working assumption | pilot of four types meets its rules: scores fall, settings are 63 points apart, 1.9% of replies cut. Opus stays above 98: hidden aims cost it 0.3 to 1.6 points, so no claim of depth |
 | [E17](draft-0.6/E17-calibration.md) | Calibration of the 30 types and the number of levels, on two sets of cases; live play | six levels stay: five, chosen on set A, did not hold on set B. Six types reworked, `play` still does not fit; live play stays apart. The two sets agree within 2 points for nine of ten settings |
 | [E18](draft-0.6/E18-frontier-entry.md) | Which of nine types may go on past the last level | Five on the list, provisionally; two candidates; `search` and `colonies` off |
+| [E19](before-1.0/E19-play-again.md) | Can `play` be made to fit the output limit? | rules laid down |
+| [E20](before-1.0/E20-frontier-again.md) | Does the Frontier list hold on 16 scenarios a cell? | rules laid down |
 
 ## Rules for an entry
 
