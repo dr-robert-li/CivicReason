@@ -37,3 +37,16 @@ Astra called three of the first five spoilt questions clear. Held against the co
 
 Rule 1 cannot be read off such questions. It is kept, with the same mark of 7 in 10, but for **ten new spoilt questions, for each of which it is worked out by code beforehand that the other reading gives another answer on that very question**. The
 first ten are reported and count for nothing. This change was made after seeing answers and is marked as such.
+
+## What Astra found (2026-12-30)
+
+All 97 questions were read (those of `play` are still to come), for 4.04 USD with the ten spoilt ones. **39 clear, 12 clumsy, 46 ambiguous.** Of the first ten spoilt questions it called six ambiguous and four clear; as said above, that counts for nothing.
+
+- 24 of the 46 rest only on sentences that all 13 scenario types share: whether the hidden aims of the parties are independent, whether levels and figures are whole numbers, and what counts when several answers are equally good.
+- The other places belong to one type each. Every place was held against the code (`runs/e21/build.py`): 24 wordings to settle, and a rest of 9 remarks that change nothing.
+- Four wordings are defects. `aggregation` at level 6 asks for "the largest such group" while the sentence that says which group stands in the other question. `agenda` does not say that rules set off by a straight vote are left out. `delay` does not say that
+  the event still happens when a settlement is imposed. `principles` does not say that a breakdown counts −10, not −20, under the floor rule.
+
+**Not done yet:** rule 2 also asks whether the other reading gives another answer on that very question. That was worked out only for `launch` (it does not change the best order, and none of 213 stored answers used it).
+
+The maintainer now has the wordings, the readings of the code and all 97 questions on a private review page. No wording has been changed.
