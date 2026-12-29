@@ -76,3 +76,9 @@ Rule 1 holds as laid down: at least 7 of the 10 have to be called `ambiguous` **
 - `border`: the text no longer said that both states get equally many districts. Astra called it clear. What is left can be read consistently as "of any size", so this is less a gap than another rule.
 
 With ten questions the 95% interval runs from 49% to 94%. A `clear` is therefore a fair sign and no proof, and the 39 clear questions still need the second reader.
+
+## The three questions of `play` (2026-12-30, after E19)
+
+They waited for the smaller size of `play` ([E19](E19-play-again.md)): `runs/e21/play.pkl`, points 1, 7 and 9, seed 7601, sha256 begins `2abca67ea4e5d6c0`; 0.12 USD. One clear, two ambiguous. **All 100 together: 40 clear, 12 clumsy, 48 ambiguous**, 24 of the 48 only through the shared sentences.
+
+Both ambiguous ones name two of the shared sentences (independent aims, whole numbers) and one of `play` itself: "Give the likeliest answer to each" can mean the likeliest outcome and the likeliest fine, each by itself, or the likeliest pair. The scorer takes each by itself. That makes 25 wordings to settle. The review page now holds all 100 questions.

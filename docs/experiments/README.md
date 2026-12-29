@@ -27,7 +27,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E18](draft-0.6/E18-frontier-entry.md) | Which of nine types may go on past the last level | Five on the list, provisionally; two candidates; `search` and `colonies` off |
 | [E19](before-1.0/E19-play-again.md) | Can `play` be made to fit the output limit? | Yes: two deeds open to each party in place of three; 3.7% of the Claude replies cut (was 17 to 19%). Strong settings are near 100 on it |
 | [E20](before-1.0/E20-frontier-again.md) | Does the Frontier list hold on 16 scenarios a cell? | In part: `slots` and `worlds` stay, `claims` and `launch` come on, `border`, `rescue` and `copies` go back to candidates |
-| [E21](before-1.0/E21-two-readers.md) | Do 100 questions read in one way only? Two readers: GPT-6.3 Astra, then the maintainer | rules laid down |
+| [E21](before-1.0/E21-two-readers.md) | Do 100 questions read in one way only? Two readers: GPT-6.3 Astra, then the maintainer | Astra has read all 100: 40 clear, 12 clumsy, 48 ambiguous, half of these through three sentences the scenario types share. The maintainer reads next |
 | [E22](before-1.0/E22-harder-not-longer.md) | Can the top of the scenario types be made harder without being longer? | rules laid down |
 
 ## Rules for an entry
