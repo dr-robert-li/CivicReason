@@ -57,3 +57,22 @@ of 90,000 to 128,000 tokens lie close to the limit on all three. The replies of 
 
 **Cases of the test**, made before any model saw one: all 11 points, seeds 7421 to 7423, 33 scenarios, 36 items, `runs/e19/test.pkl`, sha256 `05a63ae6bc168b1066b61854dafdc7c35cdb12249ffc9c7bfb625b318df7f425`. Without models: solver and checker agree on 220 of 220 other
 fresh scenarios (seeds 8621 to 8640), and random answers, doing nothing and the greedy method earn 0 at every point.
+
+## The Claude half of the test (2026-12-30, the local models are still being asked)
+
+**Rule 2 is met.** 8 of 216 replies of the six Claude settings are cut, 3.7% (over points 5 to 11 alone: 8 of 144, 5.6%). Seven of the eight are from Sonnet at high effort, one from Fable. Sonnet at high effort has more than half cut at one point, 8.
+Rule 1 is read when all ten settings are in (`runs/e19/result.py`).
+
+**What this shows beside the rules** (`runs/e19/ceiling.py`, looked at after the fact, no rule behind it). With the cuts gone, the five settings above Haiku earn 99.7 on `play` at points 9 to 11: its hardest questions are no longer hard for them.
+That is not the doing of the smaller size. On the old one their finished replies earned 100 as well, and it is the same on all 13 scenario types (sets A and B of E17, points 9 to 11, those five settings):
+
+| | Replies | Cut | Finished | Mean of the finished |
+|---|---:|---:|---:|---:|
+| 13 scenario types | 470 | 101 | 369 | 99.5 |
+| 9 types that state everything (`search` and the stated dilemmas, set B) | 90 | 14 | 76 | 28.9 |
+
+- For these five settings the falls that E17 found on the scenario types come from replies cut at 128,000 tokens and hardly at all from wrong answers. Opus, which is never cut there, does not fall. E17 said where the points are lost; it did not say that this leaves
+  the upper points of these types without any power to tell strong models apart.
+- The types do tell Haiku and the local models from the strong ones, and from one another.
+- What the 101 cut replies would have said is not known.
+- Taking out cuts, as here, is right and makes this plainer: it raises Sonnet and Fable and lowers nobody. What to do about it is a question for the maintainer before 1.0.
