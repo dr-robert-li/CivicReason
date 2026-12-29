@@ -5,8 +5,6 @@ A scenario is made once a run and shared by all tests, also between the workers 
 import ast
 import functools
 import json
-import os
-import pickle
 import random
 import re
 import sys
@@ -244,31 +242,9 @@ def test_theme_scores():
 
 # ---- modules: generated items, solver against independent checker, scoring ----
 
-MAKE = {name: mod.make for name, mod in MODS.items()}
-STORE = []
-
-
-@pytest.fixture(scope="module", autouse=True)
-def shared(tmp_path_factory):
-    """Keeps the scenarios of one run on disk, where all workers find them, and has the runner and the scorer take them from there too."""
-    base = tmp_path_factory.getbasetemp()
-    STORE[:] = [base.parent if "PYTEST_XDIST_WORKER" in os.environ else base]
-    with pytest.MonkeyPatch.context() as m:
-        for name, mod in MODS.items():
-            m.setattr(mod, "make", lambda seed, level, archetype=None, name=name: MAKE[name](seed, level, archetype) if archetype else _scenario(name, level, seed))
-        yield
-
-
 @functools.lru_cache(maxsize=None)
 def _scenario(module, level, seed):
-    at = STORE[0] / f"{module}-{level}-{seed}.pickle"
-    if at.exists():
-        return pickle.loads(at.read_bytes())
-    sc = MAKE[module](seed, level)
-    part = at.with_suffix(f".{os.getpid()}")
-    part.write_bytes(pickle.dumps(sc))
-    part.replace(at)
-    return sc
+    return MODS[module].make(seed, level)  # made once per run and shared by all workers (conftest.py)
 
 
 def _all(module):

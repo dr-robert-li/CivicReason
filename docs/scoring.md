@@ -62,7 +62,7 @@ same. The zero of every type is in [dilemmas.md](dilemmas.md). A row's `sub_scor
 ## Levels and points
 
 Every module makes its scenarios at the points of a dial: point 1 is the easiest, and the last is 10 for some modules
-and 11 for others. The benchmark's levels are chosen points, six for now. `points` in `civicreason/config.json` lists them
+and 11 for others. The benchmark's levels are chosen points, six in all. `points` in `civicreason/config.json` lists them
 for every module: 1, 3, 5, 7, 9, 11 for the 13 scenario types and 1, 2, 3, 5, 7, 10 for the others. Level n is the
 n-th point of the list. Ids name the point and not the level: `robust/p7/101/q0` is question 0 of the scenario
 that `robust` makes at point 7 from seed 101.

@@ -12,6 +12,7 @@ runs/base/gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,584,486,30,1 2 3 
 runs/base/gemma-4-26b-a4b-thinking-128k.jsonl,gemma-4-26b-a4b,None,0.5,80,44,6,1 2 3 4 5 6 7 8 9 10,541,5338808f33efeff2
 runs/base/gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,584,262,30,1 2 3 4 5 6 7 8 9 10,541,750ba853113a6c2e
 runs/base/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,584,557,30,1 2 3 4 5 6 7 8 9 10,541,674183407a4e7372
+runs/base/qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.5,584,310,30,1 2 3 4 5 6 7 8 9 10,541,6ee5d4663edec6ed
 runs/curve/astra-search.jsonl,openai/gpt-6.3-astra,high,0.4,24,24,1,1 2 3 4 5 6 7,501 502 503 504 505 506,9672220ebcaecc89
 runs/curve/astra-search23.jsonl,openai/gpt-6.3-astra,high,0.4,6,6,1,2 3,501 502 503,acaf0bc56a874058
 runs/curve/astra-search67.jsonl,openai/gpt-6.3-astra,high,0.4,12,12,1,6 7,501 502 503 504 505 506,7d87459863eec73e
@@ -41,6 +42,76 @@ runs/curve/oss20-tradeoff-q0only.jsonl,openai/gpt-oss-20b,medium,0.4,63,62,1,1 2
 runs/curve/oss20-tradeoff.jsonl,openai/gpt-oss-20b,medium,0.4,124,122,1,1 2 3 4 5 6 7 8 9 10,501 502 503 504 505 506,f31374ab2c453503
 runs/curve/oss20-tradeoff2.jsonl,openai/gpt-oss-20b,medium,0.4,124,122,1,1 2 3 4 5 6 7,501 502 503 504 505 506 507 508,2c7407bf370dfd7c
 runs/curve/oss20-tradeoff3.jsonl,openai/gpt-oss-20b,medium,0.4,96,95,1,2 3 8 9 10,501 502 503 504 505 506 507 508,71d33daf9e7b49aa
+runs/d06/beyond-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,54,45,9,,7301 7302 7303,f10b578fa73ef797
+runs/d06/beyond-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,54,53,9,,7301 7302 7303,4b1297085c771ab7
+runs/d06/calA-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,175,141,13,,7101,c315af3b01529616
+runs/d06/calA-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,175,175,13,,7101,48d9ae4f9f60af9d
+runs/d06/calA-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,175,175,13,,7101,d4d5a3986e08495b
+runs/d06/calA-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,175,175,13,,7101,06ae9d9ea3cef6c2
+runs/d06/calA-claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,175,128,13,,7101,45079b36479caabb
+runs/d06/calA-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,175,159,13,,7101,cb8a53fe78427a99
+runs/d06/calA-gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,149,135,13,,7101,6260b79d43feb198
+runs/d06/calA-gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,149,29,13,,7101,541487c89d4af8d3
+runs/d06/calA-granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,149,149,13,,7101,a8ea1144f4a882c5
+runs/d06/calA-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.5,149,15,13,,7101,653d423caf2a3a32
+runs/d06/calA2-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,25,15,5,,7111,be5a7bc4274b2304
+runs/d06/calA2-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,25,25,5,,7111,b025f777e16a6403
+runs/d06/calA2-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,25,25,5,,7111,b05b1a3e022d0672
+runs/d06/calA2-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,25,25,5,,7111,f4b9c220b00919f9
+runs/d06/calA2-claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,25,13,5,,7111,2170a9d428c96f16
+runs/d06/calA2-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,25,21,5,,7111,f961fed0428cc4cd
+runs/d06/calA2-gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,25,21,5,,7111,6d7fe7d3f71f14d4
+runs/d06/calA2-gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,25,2,5,,7111,a50077e8e011a832
+runs/d06/calA2-granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,25,24,5,,7111,14037bfe5a458489
+runs/d06/calA2-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.5,25,0,5,,7111,c376ac0bd8ac018a
+runs/d06/calB-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,444,399,30,1 2 3 4 5 6,7201,e90acd4ae7799580
+runs/d06/calB-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,444,439,30,1 2 3 4 5 6,7201,801eccc37e6ddb40
+runs/d06/calB-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,444,444,30,1 2 3 4 5 6,7201,18b11b026cf2cdfe
+runs/d06/calB-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,444,444,30,1 2 3 4 5 6,7201,eac31c6f0739aa3c
+runs/d06/calB-claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,444,407,30,1 2 3 4 5 6,7201,bcbd1841adda5c30
+runs/d06/calB-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,444,440,30,1 2 3 4 5 6,7201,f9af6279e3f617d1
+runs/d06/calB-gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,444,348,30,1 2 3 4 5 6,7201,1910ed33de6526a9
+runs/d06/calB-gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,444,145,30,1 2 3 4 5 6,7201,4caa69bab5505e7d
+runs/d06/calB-granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,444,432,30,1 2 3 4 5 6,7201,3a4effb67ade2560
+runs/d06/calB-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.5,444,145,30,1 2 3 4 5 6,7201,a289869ef4b4ea2e
+runs/d06/calCB-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,8,4,1,1 6,7201,47435994400874a2
+runs/d06/calCB-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,4,4,1,1 6,7201,ebfebfda4dbb0f86
+runs/d06/calCB-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,4,4,1,1 6,7201,6650b14e97d8cd5e
+runs/d06/calCB-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,4,4,1,1 6,7201,be4be92273bbcacc
+runs/d06/calCB-claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,4,4,1,1 6,7201,3e0cbd21661c402c
+runs/d06/calCB-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,4,4,1,1 6,7201,3401d166ff576845
+runs/d06/calCB-gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,4,3,1,1 6,7201,ff6292ea349ff1ce
+runs/d06/calCB-gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,4,3,1,1 6,7201,ae52d62578cfdc89
+runs/d06/calCB-granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,4,4,1,1 6,7201,5557ecf5e30caf61
+runs/d06/calCB-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.5,4,1,1,1 6,7201,2cdf0f2ddf1db980
+runs/d06/calCT-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.5,47,36,1,1 2 3 4 5 6,7121 7122 7123,d1aef3787741c8da
+runs/d06/calCT-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,44,44,1,1 2 3 4 5 6,7121 7122 7123,5ac2a8d3a42c1050
+runs/d06/calCT-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,45,44,1,1 2 3 4 5 6,7121 7122 7123,2afcf7ca9e3eb95a
+runs/d06/calCT-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,44,44,1,1 2 3 4 5 6,7121 7122 7123,0cc2613eae1cba6a
+runs/d06/calCT-claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,44,31,1,1 2 3 4 5 6,7121 7122 7123,d34010261fa3006a
+runs/d06/calCT-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,44,43,1,1 2 3 4 5 6,7121 7122 7123,a6401e1f5e631188
+runs/d06/calCT-gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.5,44,38,1,1 2 3 4 5 6,7121 7122 7123,3b3db3a7d24a97f3
+runs/d06/calCT-gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.5,44,5,1,1 2 3 4 5 6,7121 7122 7123,14474434dcd1daf1
+runs/d06/calCT-granite-4.1-8b.jsonl,granite-4.1-8b,None,0.5,44,43,1,1 2 3 4 5 6,7121 7122 7123,60fd08a876ea3d43
+runs/d06/calCT-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.5,44,3,1,1 2 3 4 5 6,7121 7122 7123,936d01a50864b63a
+runs/d06/lean-opus-low.jsonl,claude-opus-5-6,low,0.5,154,154,5,,8401 8402 8403 8404,48df413e73c87a1f
+runs/d06/leanF-opus-low.jsonl,claude-opus-5-6,low,0.5,45,45,5,,8405 8406,4ce4c81aebc8f23c
+runs/d06/leanG-opus-low.jsonl,claude-opus-5-6,low,0.5,29,29,2,,8407 8408 8409 8410,55c10539b056ac80
+runs/d06/leanH-opus-low.jsonl,claude-opus-5-6,low,0.5,14,14,1,,8411 8412 8413 8414,af55e53dab42a6e0
+runs/d06/live-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,30,30,1,3 4 5 6,7101 7102 7103,8967e41d3079688b
+runs/d06/live-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,30,30,1,3 4 5 6,7101 7102 7103,492d6625d1a0553f
+runs/d06/live-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,30,30,1,3 4 5 6,7101 7102 7103,2434b58a718b0f41
+runs/d06/live-one-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,8,8,1,,7102 7103,1a17085bca9b62b1
+runs/d06/live-one-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,8,8,1,,7102 7103,c4c4f8f04ce39cf6
+runs/d06/live-one-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,8,8,1,,7102 7103,2e78dd2c6a7d30ef
+runs/d06/pilot-a-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,119,119,3,,6001 6002 6003,6e76189869f1af1b
+runs/d06/pilot-a-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,172,172,6,,6001 6002 6003,1e784bf0bab98d4c
+runs/d06/pilot-a-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,172,172,6,,6001 6002 6003,a77329413a1917ae
+runs/d06/pilot-a-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,119,108,3,,6001 6002 6003,c31dcff6f75ec12f
+runs/d06/pilot-b-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.5,39,39,1,,6001 6002 6003,89baaf8292961ba6
+runs/d06/pilot-b-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,52,52,2,,6001 6002 6003,eac6bc0f0af82ae8
+runs/d06/pilot-b-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,52,52,2,,6001 6002 6003,9f9befe56a7be04b
+runs/d06/pilot-b-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.5,39,38,1,,6001 6002 6003,5817a9d68864c133
 runs/depth/claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.5,72,69,6,7 9,701 702 703 704 705 706,807d7c7eab2d0edb
 runs/depth/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.5,72,71,6,7 9,701 702 703 704 705 706,3dca803cd6574060
 runs/depth/claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.5,72,72,6,7 9,701 702 703 704 705 706,4b863138fc125f68

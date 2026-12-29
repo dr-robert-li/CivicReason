@@ -45,7 +45,7 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
 Open until the freeze (calibration may change these, and only these):
 
 - The levels: which points of each dial are levels and how many there are (`points` and `core` in `config.json`).
-  Six is the working assumption and calibration may change it. Also the rows of `LEVELS` at the top of each module
+  Calibration tried fewer and more, and six stayed. Also the rows of `LEVELS` at the top of each module
   file, one row per point; the dial of the shared world (`DIAL` in `civicreason/dilemmas/society.py`); the parameter
   table of the search item (`PARAMS` in `civicreason/dilemmas/cover.py`); and the target bands of calibration
   (`calibration` in `config.json`). A change of size or depth is a change of rows; a point that asks a question of
@@ -56,7 +56,7 @@ Open until the freeze (calibration may change these, and only these):
   gives Foundations 8/30 (0.267) and Dilemmas 22/30 (0.733). `--tier-weights` sets other weights, and every
   summary shows the headline under several.
 - The scored seed set (the seeds in `config.json` are placeholders; the scored set is fixed at the freeze). Six
-  scenarios per module and level is the working assumption; the number may change together with the number of levels.
+  scenarios per module and level is the working assumption.
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
   corrected and rows added.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
@@ -924,8 +924,17 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   shows that a model carries out a long and exact inference. It is no evidence of depth beyond that.
 - Strong Claude settings are near the top on the four scenario types of the pilot, at every point. So these types leave
   little room above them. The other nine scenario types were not in the pilot.
-- Calibration of this draft is under way (`docs/experiments/draft-0.6/E17-calibration.md`). The number of levels and
-  their points are a working assumption until it is done.
+- Calibration of this draft: ten settings, from an 8B model to Claude Opus 5.6, answered all 30 types at all their points on two sets of cases, one
+  scenario a cell and set (`docs/experiments/draft-0.6/E17-calibration.md`). No model has run at the six scenarios a cell of the benchmark.
+  - Six levels stay. Five, chosen on the first set, did not hold on the second. Six were not shown to be better than every other choice.
+  - With six levels the headlines of the two sets differ by less than 2 points of 100 for nine settings, and by 4.7 for Fable 5.2. Together they tell 43 of 45
+    pairs apart. Fable 5.2 and Sonnet 5.6 at low effort change places between the sets.
+- `play` does not fit: 17 to 19% of the replies of the Claude settings are cut at 128,000 tokens. A low score on it can mean a reply that ran out of tokens.
+- `delay` and `impossible` tell the levels apart least. On the second set they fell by 14.6 and 13.9 points from points 1 to 3 to points 9 to 11, where 15
+  was asked for; `delay` passed on the first set, and `impossible`, reworked, by 35 on three scenarios a point. Models that guess get about 30 on
+  `impossible` at every point.
+- The strongest settings hardly ever finish a scenario with a wrong answer. Among them the scenario types measure how much work a model needs within its output
+  limit, more than mistakes in reasoning.
 - The rows of `search` and of the stated dilemmas were tuned under version 0.5, against the bands of the ten old levels,
   which are now their points 1 to 10. Those runs were small:
   - `search`. Low anchors: 75, 33, 21, 0, 4 over points 1 to 5. Mid: 100, 92, 100, 67, 36, 17, 0, 0 over points 1 to 8.

@@ -13,14 +13,14 @@ Status: not started. Calibration of draft 0.6, which comes before it, is under w
 
 What the freeze has to settle, which is the list the specification keeps open:
 
-- The levels: how many there are, which points of each dial they are, and the rows behind the points. `search` and the
-  eight stated dilemmas were set against target bands under version 0.5. The thirteen scenario types were rebuilt in 0.6;
-  four of them have been through a pilot ([E16](docs/experiments/draft-0.6/E16-design.md)). What is known to be off is
-  under "Known limits" in the specification.
+- The levels: which points of each dial they are, and the rows behind the points. Calibration of 0.6 is done: there are six levels, after fewer and more
+  were tried on two sets of cases ([E17](docs/experiments/draft-0.6/E17-calibration.md)). `search` and the eight stated dilemmas were set against target
+  bands under version 0.5. What is known to be off is under "Known limits" in the specification: `play` is cut too often, and `delay` and `impossible`
+  tell levels apart least.
 - The weight of each tier in the headline.
 - Which modules are on the Frontier list. Five passed the four tests on three scenarios each; `claims` and `launch` are candidates. More scenarios have to confirm it.
 - The scored seed set. The seeds in `config.json` are placeholders; six scenarios per module and
-  level is the working assumption and may change with the number of levels.
+  level is the working assumption.
 - Rows and wording of the archetype table. The usual direction of each lever for each role is no
   longer read by the generator; it can go.
 
@@ -32,7 +32,7 @@ Aim: run the benchmark on a small set of current models, proprietary and open-we
 this repository as a chart of score by level for each model, with the table by level beside it. The point is to
 show the shape of the scale, from models that leave the lower levels to models that are stopped by the top ones.
 
-Status: not started. To be taken up again after the work this benchmark was built for is finished.
+Status: not started. A pilot of ten configurations with such a chart is in [docs/leaderboard.md](docs/leaderboard.md). To be taken up again after the work this benchmark was built for is finished.
 
 ### What it costs
 

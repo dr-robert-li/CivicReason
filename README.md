@@ -10,11 +10,11 @@ A benchmark of civic reasoning for language models. Every question is generated 
 answer is computed by a solver and confirmed by a second, independent computation. Nobody wrote the questions or
 the answers by hand, so there is nothing to memorise and no answer key to audit.
 
-**Status: draft 0.6 of the specification.** The benchmark runs from end to end, but its levels are still being
-calibrated, the specification is not frozen and no scores are published as results. The
-[pilot leaderboard](#pilot-leaderboard) below is older and illustrative. Results from this draft are not comparable with
+**Status: draft 0.6 of the specification.** The benchmark runs from end to end and its six levels have been
+calibrated, but the specification is not frozen and no scores are published as results. The
+[pilot leaderboard](#pilot-leaderboard) below is illustrative. Results from this draft are not comparable with
 earlier or later versions. Draft 0.6 rebuilds thirteen of the question types and changes what a level is; see the
-[changelog](CHANGELOG.md). The last tagged pre-release is `v0.5.0`. The first release proper is 1.0, the frozen
+[changelog](CHANGELOG.md). The last tagged pre-release is `v0.5.1`. The first release proper is 1.0, the frozen
 specification.
 
 ## At a glance
@@ -22,7 +22,7 @@ specification.
 | | |
 |---|---|
 | Tiers | Foundations (8 modules) and Dilemmas (22 question types) |
-| Levels | 6 in every module and question type, as a working assumption; calibration may change the number |
+| Levels | 6 in every module and question type; calibration on two sets of cases tried fewer and more, and six stayed |
 | Size | 1,368 scored questions in 1,526 requests (six scenarios per module and level; `--per-cell N` runs fewer, with coarser scores) |
 | Prompts | up to about 19,400 tokens |
 | Replies | up to the model's own maximum output, thinking and answer together (128,000 tokens sent where none is given) |
@@ -96,32 +96,26 @@ Every column and label of the output is explained in [docs/scoring.md](docs/scor
 
 ## Pilot leaderboard
 
-Pilot leaderboard showing model's score to level 5. The runs were made under drafts 0.2 and 0.3, when
-the questions and the levels were others. They cannot be compared with this draft. Intervals, tiers, levels 1 to 4 and the settings of every run are in
-[docs/leaderboard.md](docs/leaderboard.md).
+Ten configurations on all 30 modules at the six levels of draft 0.6, one scenario for each module and level. It is illustrative and not a result of the benchmark.
+Tiers, levels and the settings of every run are in [docs/leaderboard.md](docs/leaderboard.md), with the older pilots of drafts 0.5 and 0.3, which cannot be compared with this one.
 
-| Rank | Model | Level 5 score |
-|---:|---|---:|
-| 1 | `google/gemini-4-neon` †‡ | 96.9 |
-| 2 | `anthropic/claude-fable-5.2` † | 96.8 |
-| 3 | `openai/gpt-6.3-astra` † | 93.1 |
-| 4 | `thinkingmachines/Inkling-2-Mini` | 81.6 |
-| 5 | `Qwen/Qwen4-35B-A3B` | 78.8 |
-| 6 | `meta-models/Muse-Glimmer-30B` | 78.1 |
-| 7 | `ricursiveai/Ripple-65B-Preview` | 77.5 |
-| 8 | `google/gemini-3-flash-preview` † | 74.0 |
-| 9 | `openai/gpt-oss-20b` | 15.1 |
-| 10 | `allenai/Olmo-3.1-32B-Instruct` | 9.9 |
-| 11 | `tiiuae/Falcon-H1-34B-Instruct` | 4.9 |
-| 12 | `meta-llama/llama-3.1-8b-instruct` † | 2.7 |
-| 13 | `swiss-ai/Apertus-v1.5-8B` | 2.1 |
-| 14 | `meta-llama/llama-3.3-70b-instruct` † | 2.1 |
-| 15 | `ai21labs/AI21-Jamba2-Mini` | 1.5 |
-| 16 | `arcee-ai/Trinity-Mini` | 0.7 |
-| 17 | `mistralai/mistral-nemo` † | 0.5 |
+![Share right by level for ten configurations](docs/experiments/draft-0.6/E17-by-level.svg)
 
-† run under draft 0.2 (32,000-token cap, part of the items different). ‡ run on part of the Dilemmas questions.
-Some models were run from a 4-bit file or by a provider that serves 4 bits, not at full precision.
+| Rank | Model | Setting | Levels cleared, of 6 (95% range) | Within 32,000 tokens |
+|---:|---|---|---|---:|
+| 1 | `anthropic/claude-opus-5.6` | high | 5.83 (5.71 to 5.95) | 4.18 |
+| 1 | `anthropic/claude-opus-5.6` | low | 5.73 (5.59 to 5.87) | 4.68 |
+| 3 | `anthropic/claude-sonnet-5.6` | low | 5.41 (5.24 to 5.57) | 3.71 |
+| 3 | `anthropic/claude-fable-5.2` | high | 5.20 (5.00 to 5.41) | 3.61 |
+| 3 | `anthropic/claude-sonnet-5.6` | high | 5.05 (4.83 to 5.27) | 3.73 |
+| 6 | `anthropic/claude-haiku-5.5` | low | 3.53 (3.30 to 3.77) | 3.23 |
+| 7 | `Qwen/Qwen4-35B-A3B` ‡ | server default | 2.25 (2.05 to 2.44) | 2.25 |
+| 8 | `google/gemma-4-26B-A4B-it` ‡ | no thinking | 1.84 (1.63 to 2.06) | 1.84 |
+| 8 | `google/gemma-4-26B-A4B-it` ‡ | thinking | 1.76 (1.53 to 1.98) | 1.76 |
+| 10 | `ibm-granite/granite-4.1-8b` ‡ | none | 1.14 (0.97 to 1.31) | 1.14 |
+
+Entries that cannot be told apart from one with a better rank share its rank. ‡ Run with a limit of 32,000 output tokens (128,000 for the others) and partly from 4-bit files; use
+the last column to compare them with the Claude models. The Claude models were run through the Claude Code command line, not the API.
 
 ## Documentation
 
@@ -130,7 +124,7 @@ Some models were run from a 4-bit file or by a provider that serves 4 bits, not 
 | [docs/running.md](docs/running.md) | every runner option: keys, hosted models, cost caps, batches, partial runs, traces, live play |
 | [docs/scoring.md](docs/scoring.md) | the scorer, tier weights, baselines, traces of a score, how to read each table |
 | [docs/dilemmas.md](docs/dilemmas.md) | the 22 question types, the shared world of the scenarios, how answers are scored when facts are missing |
-| [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard of drafts 0.2 and 0.3 in full: intervals, tiers, levels 1 to 5, how each run was made |
+| [docs/leaderboard.md](docs/leaderboard.md) | the pilot leaderboard in full: ranges, tiers, levels, how each run was made; the older pilots of drafts 0.5 and 0.3 |
 | [docs/experiments/](docs/experiments/) | the experiment log: what was tried while the benchmark was built, and what was decided |
 | [docs/development.md](docs/development.md) | changing the difficulty, and the tests |
 | [civicreason/SPEC.md](civicreason/SPEC.md) | the full rules: what is fixed, what is open until 1.0, known limits |

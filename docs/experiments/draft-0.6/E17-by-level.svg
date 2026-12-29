@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 530" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Share right by level for ten configurations, draft 0.6">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" fill="#1f1f1f" text-anchor="start" font-weight="600">Where each model stops: share right by level, CivicReason draft 0.6</text>
+<text x="20" y="54" font-size="13" fill="#5c5c5c" text-anchor="start" font-weight="400">Percent right over all 30 modules, one scenario per module and level (pilot). Single cells are not precise.</text>
+<text x="478.0" y="84" font-size="12" fill="#5c5c5c" text-anchor="middle" font-weight="400">Level</text>
+<text x="718" y="84" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">Levels cleared</text>
+<text x="718" y="104" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">of 6 (95% range)</text>
+<text x="297.0" y="104" font-size="13" fill="#5c5c5c" text-anchor="middle" font-weight="400">1</text>
+<text x="369.0" y="104" font-size="13" fill="#5c5c5c" text-anchor="middle" font-weight="400">2</text>
+<text x="441.0" y="104" font-size="13" fill="#5c5c5c" text-anchor="middle" font-weight="400">3</text>
+<text x="513.0" y="104" font-size="13" fill="#5c5c5c" text-anchor="middle" font-weight="400">4</text>
+<text x="585.0" y="104" font-size="13" fill="#5c5c5c" text-anchor="middle" font-weight="400">5</text>
+<text x="657.0" y="104" font-size="13" fill="#5c5c5c" text-anchor="middle" font-weight="400">6</text>
+<text x="250" y="139" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Claude Opus 5.6, high effort</text>
+<rect x="262" y="118" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="297.0" y="139" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="334" y="118" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="369.0" y="139" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="406" y="118" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="441.0" y="139" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="478" y="118" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="513.0" y="139" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="550" y="118" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="585.0" y="139" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">97</text>
+<rect x="622" y="118" width="70" height="32" rx="4" fill="#0f4a96"/>
+<text x="657.0" y="139" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">87</text>
+<text x="718" y="139" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">5.83</text>
+<text x="756" y="139" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(5.71 to 5.95)</text>
+<text x="250" y="173" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Claude Opus 5.6, low effort</text>
+<rect x="262" y="152" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="297.0" y="173" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="334" y="152" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="369.0" y="173" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="406" y="152" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="441.0" y="173" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="478" y="152" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="513.0" y="173" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">97</text>
+<rect x="550" y="152" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="585.0" y="173" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="622" y="152" width="70" height="32" rx="4" fill="#1b64be"/>
+<text x="657.0" y="173" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">77</text>
+<text x="718" y="173" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">5.73</text>
+<text x="756" y="173" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(5.59 to 5.87)</text>
+<text x="250" y="207" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Claude Sonnet 5.6, low effort</text>
+<rect x="262" y="186" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="297.0" y="207" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="334" y="186" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="369.0" y="207" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="406" y="186" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="441.0" y="207" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">97</text>
+<rect x="478" y="186" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="513.0" y="207" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">98</text>
+<rect x="550" y="186" width="70" height="32" rx="4" fill="#0f4a96"/>
+<text x="585.0" y="207" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">86</text>
+<rect x="622" y="186" width="70" height="32" rx="4" fill="#257de0"/>
+<text x="657.0" y="207" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">60</text>
+<text x="718" y="207" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">5.41</text>
+<text x="756" y="207" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(5.24 to 5.57)</text>
+<text x="250" y="241" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Claude Fable 5.2, high effort</text>
+<rect x="262" y="220" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="297.0" y="241" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="334" y="220" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="369.0" y="241" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="406" y="220" width="70" height="32" rx="4" fill="#0f4a96"/>
+<text x="441.0" y="241" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">92</text>
+<rect x="478" y="220" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="513.0" y="241" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">98</text>
+<rect x="550" y="220" width="70" height="32" rx="4" fill="#1757ac"/>
+<text x="585.0" y="241" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">81*</text>
+<rect x="622" y="220" width="70" height="32" rx="4" fill="#338ced"/>
+<text x="657.0" y="241" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">50*</text>
+<text x="718" y="241" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">5.20</text>
+<text x="756" y="241" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(5.00 to 5.41)</text>
+<text x="250" y="275" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Claude Sonnet 5.6, high effort</text>
+<rect x="262" y="254" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="297.0" y="275" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="334" y="254" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="369.0" y="275" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="406" y="254" width="70" height="32" rx="4" fill="#0f4a96"/>
+<text x="441.0" y="275" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">90</text>
+<rect x="478" y="254" width="70" height="32" rx="4" fill="#0f4a96"/>
+<text x="513.0" y="275" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">92</text>
+<rect x="550" y="254" width="70" height="32" rx="4" fill="#1b64be"/>
+<text x="585.0" y="275" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">73*</text>
+<rect x="622" y="254" width="70" height="32" rx="4" fill="#338ced"/>
+<text x="657.0" y="275" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">50*</text>
+<text x="718" y="275" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">5.05</text>
+<text x="756" y="275" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(4.83 to 5.27)</text>
+<text x="250" y="309" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Claude Haiku 5.5, low effort</text>
+<rect x="262" y="288" width="70" height="32" rx="4" fill="#0e3d7e"/>
+<text x="297.0" y="309" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">95</text>
+<rect x="334" y="288" width="70" height="32" rx="4" fill="#1757ac"/>
+<text x="369.0" y="309" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">81</text>
+<rect x="406" y="288" width="70" height="32" rx="4" fill="#2370cd"/>
+<text x="441.0" y="309" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">68</text>
+<rect x="478" y="288" width="70" height="32" rx="4" fill="#257de0"/>
+<text x="513.0" y="309" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">54</text>
+<rect x="550" y="288" width="70" height="32" rx="4" fill="#84b9f3"/>
+<text x="585.0" y="309" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">31</text>
+<rect x="622" y="288" width="70" height="32" rx="4" fill="#84b9f3"/>
+<text x="657.0" y="309" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">25</text>
+<text x="718" y="309" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">3.53</text>
+<text x="756" y="309" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(3.30 to 3.77)</text>
+<text x="250" y="343" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Qwen4 35B A3B †</text>
+<rect x="262" y="322" width="70" height="32" rx="4" fill="#0f4a96"/>
+<text x="297.0" y="343" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">89</text>
+<rect x="334" y="322" width="70" height="32" rx="4" fill="#257de0"/>
+<text x="369.0" y="343" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">57*</text>
+<rect x="406" y="322" width="70" height="32" rx="4" fill="#338ced"/>
+<text x="441.0" y="343" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">51*</text>
+<rect x="478" y="322" width="70" height="32" rx="4" fill="#84b9f3"/>
+<text x="513.0" y="343" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">26*</text>
+<rect x="550" y="322" width="70" height="32" rx="4" fill="#cce3fd"/>
+<text x="585.0" y="343" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">0*</text>
+<rect x="622" y="322" width="70" height="32" rx="4" fill="#cce3fd"/>
+<text x="657.0" y="343" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">2*</text>
+<text x="718" y="343" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">2.25</text>
+<text x="756" y="343" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(2.05 to 2.44)</text>
+<text x="250" y="377" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Gemma 4 26B A4B, no thinking †</text>
+<rect x="262" y="356" width="70" height="32" rx="4" fill="#2370cd"/>
+<text x="297.0" y="377" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">67</text>
+<rect x="334" y="356" width="70" height="32" rx="4" fill="#257de0"/>
+<text x="369.0" y="377" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">58</text>
+<rect x="406" y="356" width="70" height="32" rx="4" fill="#6aabf1"/>
+<text x="441.0" y="377" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">37*</text>
+<rect x="478" y="356" width="70" height="32" rx="4" fill="#cce3fd"/>
+<text x="513.0" y="377" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">6*</text>
+<rect x="550" y="356" width="70" height="32" rx="4" fill="#b6d5f8"/>
+<text x="585.0" y="377" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">11*</text>
+<rect x="622" y="356" width="70" height="32" rx="4" fill="#cce3fd"/>
+<text x="657.0" y="377" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">6*</text>
+<text x="718" y="377" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">1.84</text>
+<text x="756" y="377" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(1.63 to 2.06)</text>
+<text x="250" y="411" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Gemma 4 26B A4B, thinking †</text>
+<rect x="262" y="390" width="70" height="32" rx="4" fill="#1b64be"/>
+<text x="297.0" y="411" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">71*</text>
+<rect x="334" y="390" width="70" height="32" rx="4" fill="#338ced"/>
+<text x="369.0" y="411" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">50*</text>
+<rect x="406" y="390" width="70" height="32" rx="4" fill="#519ced"/>
+<text x="441.0" y="411" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">42*</text>
+<rect x="478" y="390" width="70" height="32" rx="4" fill="#b6d5f8"/>
+<text x="513.0" y="411" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">12*</text>
+<rect x="550" y="390" width="70" height="32" rx="4" fill="#cce3fd"/>
+<text x="585.0" y="411" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">0*</text>
+<rect x="622" y="390" width="70" height="32" rx="4" fill="#cce3fd"/>
+<text x="657.0" y="411" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">1*</text>
+<text x="718" y="411" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">1.76</text>
+<text x="756" y="411" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(1.53 to 1.98)</text>
+<text x="250" y="445" font-size="13" fill="#1f1f1f" text-anchor="end" font-weight="400">Granite 4.1 8B †</text>
+<rect x="262" y="424" width="70" height="32" rx="4" fill="#519ced"/>
+<text x="297.0" y="445" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">43</text>
+<rect x="334" y="424" width="70" height="32" rx="4" fill="#84b9f3"/>
+<text x="369.0" y="445" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">25</text>
+<rect x="406" y="424" width="70" height="32" rx="4" fill="#9dc8f7"/>
+<text x="441.0" y="445" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">16</text>
+<rect x="478" y="424" width="70" height="32" rx="4" fill="#b6d5f8"/>
+<text x="513.0" y="445" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">8</text>
+<rect x="550" y="424" width="70" height="32" rx="4" fill="#b6d5f8"/>
+<text x="585.0" y="445" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">11</text>
+<rect x="622" y="424" width="70" height="32" rx="4" fill="#b6d5f8"/>
+<text x="657.0" y="445" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="400">10</text>
+<text x="718" y="445" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="600">1.14</text>
+<text x="756" y="445" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">(0.97 to 1.31)</text>
+<text x="20" y="482" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">* More than 10% of the replies at this level were cut off at the output limit, so the score is a lower bound.</text>
+<text x="20" y="501" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="400">† Limit of 32,000 output tokens; 128,000 for Claude.</text>
+</svg>

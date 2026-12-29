@@ -232,3 +232,11 @@ tell weak models apart.
 **Types on set B**, one scenario a cell, listed as a check and with no rule behind it. Eleven of 13 fall by 15 or more, by 16 to 62. `delay` falls by 14.6 and
 `impossible` by 13.9, just under. `play` is cut in 19% of the Claude replies and does not fit, as before. Neither `delay` nor `impossible` is reworked: `delay` passed on
 set A, `impossible` on the test laid down for it with three times the cases. Both are the weakest of the 13 at telling levels apart.
+
+## Final checks of the draft (2026-12-29)
+
+- All 673 tests pass (`python -m pytest tests -n 14 --dist load --maxschedchunk 1`, 6 minutes), solver against checker on every type and point among them.
+- The final code makes the very questions the models were asked: prompt hash and computed answer agree for 4,880 of 4,880 answers, on all 488 questions of set B
+  and of the test of `impossible`.
+- All 180 samples were made again. One differs from before, `impossible` at level 3, as its rework changes that case.
+- The scorer of the draft gives the headlines of set B that the calibration script worked out, for all ten settings, to 0.006 of a level.

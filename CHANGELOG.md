@@ -30,6 +30,7 @@ Composition
 - A scenario of these types is one question in two parts, answered in one reply. It used to be two questions.
 - Five of the thirteen (`robust`, `play`, `credibility`, `overtime`, `timing`) have smaller cases at the top points than the rest, after 11 to 22 percent of the
   replies to them ran into the output limit in calibration (`docs/experiments/draft-0.6/E17-calibration.md`).
+- `impossible` throws away a case in which almost any package of measures would do.
 - The old scenarios, with levers whose effects on every party were stated, are gone. With them went the reversed effects
   (one in six) and an archetype giving way to another.
 - The other 17 modules and types are as in 0.5.
@@ -37,7 +38,9 @@ Composition
 Levels
 
 - A level is now a point of a dial. The scenario types have points 1 to 11; the others keep their ten old levels as points
-  1 to 10. `points` in `config.json` says which points are levels. There are six for now, and calibration may change that.
+  1 to 10. `points` in `config.json` says which points are levels. There are six. Calibration on two sets of
+  cases tried fewer and more: five levels did not hold on the second set, so six stay
+  (`docs/experiments/draft-0.6/E17-calibration.md`).
 - With six levels a full run has 1,368 scored items in 1,526 requests (3,042 in 3,441 before).
 - Item ids name the point: `robust/p7/101/q0`. Rows have a new field `point`.
 
@@ -50,6 +53,16 @@ Running
 - `--seeds-file` takes the seeds from a private file outside the repository. Ids then do not show the seeds.
 - `python -m civicreason.live` plays `robust` cases round by round against the engine. It is not part of the headline.
 - `tests/reader.py` works out scenarios from the printed text alone, and the tests compare it with the engine.
+## 0.5.1 (specification draft 0.5), 2026-12-26
+
+The questions, their seeds and their ids are those of 0.5.0, so result files made with 0.5.0 can be scored again with this version. What changed is how they are scored, and the record.
+
+Record
+
+- `docs/experiments/` is the experiment log: every calibration run and test from the first commit on, with the rules written before the answers were read, and what failed.
+- The first run on all 30 modules at all ten levels, one scenario a cell, by ten configurations from an 8B model to Claude Opus 5.6
+  ([E9](docs/experiments/calibration/E9-full-baseline.md)). It is a pilot and no result of the benchmark. The three rules set for the new headline are met.
+  `docs/leaderboard.md` and the README show it in place of the draft 0.3 pilot, which stays below it.
 
 Scoring
 
@@ -68,7 +81,7 @@ Scoring
 - The target bands no longer decide what is kept: a level stays when it is harder than the one below it for some model.
 - Intervals are wider. A bootstrap resample draws one scenario fewer than a cell has. Drawing as many made the spread too small: in a
   simulation of two equal models they were called separable in 15% of cases at two scenarios a cell and 7.5% at six, where 5% is
-  meant; now in 3.5 to 5%. Scores do not change. Intervals printed before this, those of the pilot leaderboard among
+  meant; now in 3.5 to 5%. Scores do not change. Intervals printed before this, those of the older pilot leaderboard among
   them, are too narrow.
 - No interval is given when some module and level has one scenario; the report says `n/a`, and does not say whether models are separable. Such a
   file used to get an interval of no width, so any two models with different scores looked separable.

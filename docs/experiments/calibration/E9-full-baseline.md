@@ -24,8 +24,7 @@
 ## Progress, 2026-12-24 (interim; no rule has been applied yet)
 
 - Complete, 584 requests each: Haiku 5.5 low, Sonnet 5.6 low and high, Opus 5.6 low and high. (The number of requests was given as 574 above; it is 584.)
-- Fable 5.2 high stopped at 191 usable answers, nearly all in the Foundations: the subscription's limit for Fable was reached. It resets on 26 December at 17:00
-  (Brisbane). The four refused requests are recorded as errors and are asked again on a resume. Its partial score is not to be read.
+- Fable 5.2 high stopped at 191 usable answers, nearly all in the Foundations: the subscription's limit for Fable was reached. It resets on 26 December. The four refused requests are recorded as errors and are asked again on a resume. Its partial score is not to be read.
 - granite-4.1-8b is running, at about 59 tokens a second over 12 replies at once. The other local models wait for it.
 - Fault found in the scorer: with one scenario a cell the interval had no width (Opus high "9.69 [9.69, 9.69]"), and every pair with different scores was called
   separable. The scorer now gives no interval for such a file.
