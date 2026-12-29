@@ -69,3 +69,10 @@ The maintainer now has the wordings, the readings of the code and all 97 questio
 | `evenhanded` | 3 | the stronger or the weaker motion first |
 
 Rule 1 holds as laid down: at least 7 of the 10 have to be called `ambiguous` **with the place that was spoilt among those named**. Otherwise a `clear` of Astra counts for nothing.
+
+**Result: 8 of 10, so rule 1 is met.** Astra called eight of them ambiguous and named the spoilt place in each (0.29 USD). Two were missed:
+
+- `tradeoff`: the text no longer said what a broken hard limit costs. Astra found one clumsy phrase elsewhere and nothing here: a plain miss.
+- `border`: the text no longer said that both states get equally many districts. Astra called it clear. What is left can be read consistently as "of any size", so this is less a gap than another rule.
+
+With ten questions the 95% interval runs from 49% to 94%. A `clear` is therefore a fair sign and no proof, and the 39 clear questions still need the second reader.
