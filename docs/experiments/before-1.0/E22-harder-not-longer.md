@@ -52,3 +52,24 @@ What it cannot show: whether it works for all 13 types. Those that ask for a pac
 
 48 cases, `runs/e22/cases.pkl` (`make.py`), sha256 `e64c9dad194b7cf9e31878add323103a29a9ed3c68bd9a9e37ad613f3169873d`. Solver and checker agree on all 48. The longest text of `hid` has 14,883 characters on `knot` (15,673 today at point 11) and 13,749 on `robust` (14,420), so the first part of
 rule 3 is met. What short ways earn on average, `hid`: 20 orders kept in hand 0.01 (`knot`) and 0.28 (`robust`), the best of three swap searches 0.54 and 0.60; on `small` 0.75 and 0.80, 1.0 and 0.70.
+
+## Opus 5.6 at high and low effort (96 replies, 2026-12-30, written before the other settings were asked)
+
+Mean score of the finished replies, with the median output in thousands of tokens (`runs/e22/result.py`):
+
+| Setting | Type | `small` | `hid` | `told` |
+|---|---|---:|---:|---:|
+| high | `knot` | 99 (50k) | 90 (71k) | 99 (42k) |
+| high | `robust` | 100 (61k) | 72 (117k), 3 of 8 cut | 87 (83k) |
+| low | `knot` | 100 (39k) | 71 (42k) | 87 (26k) |
+| low | `robust` | 97 (42k) | 35 (57k) | 79 (34k) |
+
+| Rule | `hid` | |
+|---|---|---|
+| 1. at most 80, at most 3 of 32 cut | 66.4; 3 of 32 | met, the cuts just |
+| 2. at least 15 below `small` | 32.6 | met |
+| 3. output at most 1.5 times today's | 1.39 (`knot` 1.64 and 1.19, `robust` 1.67 and 1.06) | met |
+
+This is the first of six ideas under which finished replies of Opus are wrong this often. Two things speak against joy: at high effort Opus still earns 90 on `knot`, with full marks on 6 of 8; and on `robust` it needs 117k of the 128k tokens, so there it is close to a question of length after all.
+
+`told` misses rule 1 (88.1) and rule 2 (10.8 below `small`). It can therefore no longer stand in for `hid`, whatever the other settings do, and they are asked `hid` alone: 16 cases each. Rules 4 and 5 look at nothing else.
