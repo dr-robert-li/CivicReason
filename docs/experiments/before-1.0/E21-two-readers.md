@@ -26,3 +26,14 @@ quotes the place, gives both readings, and says what it would change. Verdict: `
 3. The maintainer decides for each question: fine, reword, or remove. Only that decision counts.
 4. A wording is repaired for the whole type, not for the one question. The answers must stay the same. The type then gets three new questions, read again by both.
 5. Reported: how many of the 100 the maintainer finds ambiguous, with a 95% interval, and how often the two readers agree.
+
+## The spoilt questions were partly badly made (2026-12-30, after 60 of 107 were read)
+
+Astra called three of the first five spoilt questions clear. Held against the code, it was right each time, and the fault was in the making:
+
+- `social_choice`, the rule for ties taken out: there is no tie on that question, so nothing hangs on it.
+- `worlds`, the rule for equal sums taken out: a claim between equal sums would weigh 0, so the rule never changes an answer.
+- `fidelity`, the clause on conditional support taken out: the sentence before it ("only the measures the record says so for") still settles it.
+
+Rule 1 cannot be read off such questions. It is kept, with the same mark of 7 in 10, but for **ten new spoilt questions, for each of which it is worked out by code beforehand that the other reading gives another answer on that very question**. The
+first ten are reported and count for nothing. This change was made after seeing answers and is marked as such.
