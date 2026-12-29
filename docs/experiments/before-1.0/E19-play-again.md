@@ -43,3 +43,17 @@ All 11 points on seeds 7421, 7422 and 7423, all ten settings, Claude at 128,000 
 
 If 1 and 2 are met the new size goes in, and the changed points of set B (seed 7201) are asked again so that the pilot leaderboard shows the benchmark as it is. If 2 fails again the smaller size still
 goes in when it is cut less than now, is reported as not fitting, and there is no third rework. If 1 fails the change is dropped.
+
+## The size chosen (2026-12-30)
+
+| Size | Sonnet 5.6 high, cut | Fable 5.2 high, cut | Both |
+|---|---:|---:|---:|
+| **A** | 1 of 9 | 0 of 9 | **1 of 18** |
+| B | 3 of 9 | 1 of 9 | 4 of 18 |
+| C | 3 of 9 | 0 of 8 | 3 of 17, one still open |
+
+Size A is the largest with at most 3 cut and is taken; what is still open on C cannot change that. (Mirrored copies make 18 replies of 8 scenarios; the mark of 3 was kept.) B and C are not worse because they are smaller: the counts are small, and replies
+of 90,000 to 128,000 tokens lie close to the limit on all three. The replies of Sonnet at size A took 90,000 to 128,000 tokens, those of Fable 70,000 to 114,000. So the margin is thin, and the test may still fail.
+
+**Cases of the test**, made before any model saw one: all 11 points, seeds 7421 to 7423, 33 scenarios, 36 items, `runs/e19/test.pkl`, sha256 `05a63ae6bc168b1066b61854dafdc7c35cdb12249ffc9c7bfb625b318df7f425`. Without models: solver and checker agree on 220 of 220 other
+fresh scenarios (seeds 8621 to 8640), and random answers, doing nothing and the greedy method earn 0 at every point.

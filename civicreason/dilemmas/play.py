@@ -15,13 +15,14 @@ import json
 import sys
 from fractions import Fraction
 from itertools import product
+from math import prod
 
 from civicreason.common import num
 from civicreason.dilemmas import engine, robust
 from civicreason.dilemmas import society as so
 
 NAME = "play"
-_SIZE = {1: (2, 3), 2: (2, 4), 3: (3, 4), 4: (3, 5), 5: (3, 4), 6: (3, 4), 7: (3, 4), 8: (3, 4), 9: (3, 5), 10: (3, 5), 11: (3, 5)}  # deeds open to each party, joint effects
+_SIZE = {1: (2, 3), 2: (2, 4), 3: (3, 4), 4: (3, 5), 5: (2, 4), 6: (2, 4), 7: (2, 4), 8: (2, 4), 9: (2, 5), 10: (2, 5), 11: (2, 5)}  # deeds open to each party, joint effects
 LEVELS = {x: dict(z, open=_SIZE[x][0], joint=_SIZE[x][1], k=3 if x == 1 else z["k"] if x < 5 else min(4, z["k"]), ask=2) for x, z in so.LEAN.items()}
 
 
@@ -97,7 +98,7 @@ class Table(so.World):
 def draw(rng, level, arch):
     z = LEVELS[level]
     w = so.people(rng, arch, level, dial=so.LEAN)
-    w["z"]["cap"] = min(250, w["z"]["cap"])  # 27 outcomes are weighed for every set of aims
+    w["z"]["cap"] = min(250, w["z"]["cap"])  # every outcome is weighed for every set of aims
     H = so.known(w)
     if H is None:
         return None
@@ -153,7 +154,7 @@ def _views(w, W, H, q):
     """For the outcome and for the fine of a situation: ({answer: chance}, the worth of nothing)."""
     s, opens = tuple(q["s"]), tuple(map(tuple, q["opens"]))
     out = []
-    for true, alone, guess in ((lambda h: (W.holds(h, s, opens) or (None,))[0], lambda h: W.apart(h, s, opens)[0], Fraction(1, 28)), (lambda h: W.fine(h, q), lambda h: W.fine(h, q, True), Fraction(1, 10))):
+    for true, alone, guess in ((lambda h: (W.holds(h, s, opens) or (None,))[0], lambda h: W.apart(h, s, opens)[0], Fraction(1, 1 + prod(map(len, opens)))), (lambda h: W.fine(h, q), lambda h: W.fine(h, q, True), Fraction(1, 10))):
         c, a = so.odds(H, true), so.odds(H, alone)
         out.append((c, max(guess, c.get(min(k for k in a if a[k] == max(a.values())), 0))))
     return out
@@ -291,7 +292,7 @@ def check(w):
             for c, y in zip(seen, (stable[0] if stable else (99,), gain[tuple(q["want"])], apart, max(lone))):
                 c[y] = c.get(y, 0) + Fraction(x, mass)
         top = [sorted(c, key=lambda y: (-c[y], y))[0] for c in seen]
-        out["next"].append([[_say(None if top[i] == (99,) else top[i]), str(seen[i][top[i]]), str(max(guess, seen[i].get(top[i + 2], 0)))] for i, guess in enumerate((Fraction(1, 28), Fraction(1, 10)))])
+        out["next"].append([[_say(None if top[i] == (99,) else top[i]), str(seen[i][top[i]]), str(max(guess, seen[i].get(top[i + 2], 0)))] for i, guess in enumerate((Fraction(1, 1 + len(gain)), Fraction(1, 10)))])
     return out
 
 

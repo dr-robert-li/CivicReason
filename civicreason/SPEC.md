@@ -451,7 +451,7 @@ Sizes of the types' own (the rows of `LEVELS` hold every point):
 | principles | plans; principles | 3; 4 | 5; 6 | 8; 6 |
 | overtime | measures; policies; rounds | 3; 3; 2 | 4; 4; 5 | 4; 5; 11 |
 | robust | measures; rounds; deeds open to each | 5; 1; 4 | 4; 2; 4 | 3; 2; 3 |
-| play | measures; deeds open to each; joint effects | 3; 2; 3 | 4; 3; 4 | 3; 3; 5 |
+| play | measures; deeds open to each; joint effects | 3; 2; 3 | 4; 2; 4 | 3; 2; 5 |
 | stability | settlements; side-payments offered | 4; 0 | 5; 4 | 6; 5 |
 | credibility | measures; devices | 5; 3 | 4; 5 | 3; 3 |
 | agenda | options; rules | 3; 0 | 4; 2 | 4; 4 |
