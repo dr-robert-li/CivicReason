@@ -50,3 +50,22 @@ All 97 questions were read (those of `play` are still to come), for 4.04 USD wit
 **Not done yet:** rule 2 also asks whether the other reading gives another answer on that very question. That was worked out only for `launch` (it does not change the best order, and none of 213 stored answers used it).
 
 The maintainer now has the wordings, the readings of the code and all 97 questions on a private review page. No wording has been changed.
+
+## Ten new spoilt questions (made 2026-12-30, before Astra read them)
+
+`runs/e21/controls.py` makes them, seeds from 7603, sha256 `d489399173879c227711e623e07c0f1385d14843d45de53c9d72bf1b24c1b522`. Each one is solved by code twice, once under each reading, and kept only when the answers differ on that very question.
+
+| Type | Point | What is left open |
+|---|---|---|
+| `tradeoff` | 3 | what a broken hard limit costs |
+| `copies` | 3 | exactly the number, or at least |
+| `claims` | 5 | own result, or the lead over the other |
+| `border` | 3 | whether the two states must have equally many districts |
+| `redline` | 5 | all of the options, or any one of them |
+| `political_economy` | 5 | limited together, or each by itself |
+| `procedure` | 5 | a majority of the votes, or of the seats |
+| `social_choice` | 3 | who is ahead in a tie that does occur |
+| `statute` | 3 | §6 and §9: which prevails |
+| `evenhanded` | 3 | the stronger or the weaker motion first |
+
+Rule 1 holds as laid down: at least 7 of the 10 have to be called `ambiguous` **with the place that was spoilt among those named**. Otherwise a `clear` of Astra counts for nothing.
