@@ -91,3 +91,12 @@ What can be reported is Astra's count before the repair, 48 of 100 (95% interval
 - The 25 wordings are in the code, for the whole type each. Where the accepted words speak of something that a case does not have, that part is left out: the exception for an agenda about another party appears only where there is one, "Step 2 still takes place" only where there is an event.
 - **No answer changed.** `runs/e21/same.py` makes every type at its six levels with two seeds under the old and the new code: 360 scenarios, 510 questions, the same answer and key in all 510, and every key scores in full. The text of 298 is another. All 673 tests pass; the reader in the tests, which works the aims out from the text alone, needed two of its patterns changed.
 - Rule 4: three new questions for each of the 22 repaired types, 66 in all (`runs/e21/again.py`, seeds from 7621, sha256 begins `ecc48e21ab954b1b`), where possible such that the type's own repaired sentence is in them. Astra reads them now, the maintainer after it.
+
+### What Astra found in the 66 new questions (2026-12-30, 2.42 USD)
+
+21 clear, 37 clumsy, **8 ambiguous, 12%** (95% interval 6 to 22). In the first round the same 22 types had 48 ambiguous of 74, 65%; the other eight types had none of 26. Every place was held against the code again (`runs/e21/build2.py`).
+
+- Seven of the eight are about sentences of a single type that had not been touched. In the first round it had not raised any of these seven as changing an answer; it had called the one of `aggregation` clumsy, and on the one of `knot` it had asked only about ties. They are: what a tie between two ends means (`agenda`), whether a platform may adopt all or none (`aggregation`), two lists of the costs of holding and what "instead" replaces (`delay`), what the other deeds report (`incentives`),
+  "for all of them together" (`knot`), "not large and established" (`statute`), how exact a percentage must be (`timing`). The eighth is a sentence of the first repair: in `launch` it now says when work finishes, and not that the next can start on that day.
+- 24 of the 66 name one more shared sentence, "Those that are left are as likely as they were", as clumsy with one possible reading.
+- That makes ten more wordings, with the maintainer for a decision together with the 66 questions. Nothing is changed until then.
