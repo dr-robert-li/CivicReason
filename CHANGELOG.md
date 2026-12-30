@@ -19,6 +19,7 @@ benchmark.
   Ten more wordings followed after the first reader had gone through 66 new questions, again without a change to any answer.
 - A reply that finished is scored, however close to the output limit it came. Before, a reply that had used 95% of its limit counted as truncated even if it had ended by itself with an answer. Only a reply the endpoint stopped for length
   is truncated now. In a result file written under 0.6.0 or earlier such replies are stored with a score of 0 and stay at 0 until they are scored again ([log](docs/experiments/before-1.0/E23-finished-is-finished.md)).
+- The runner makes the scenarios on all cores. On one, the whole benchmark took 42 minutes before the first request was sent; twelve take five. The questions are the same.
 
 ## 0.6.0 (specification draft 0.6), 2026-12-29
 

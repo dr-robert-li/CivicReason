@@ -31,6 +31,8 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
 - Slow models can take over an hour per question. Replies are read as a stream, so `--timeout` (default six
   hours) is the longest wait for the next piece of a reply, not for the whole reply. A request the server took
   and then left unanswered for that long is a `timeout`: it scores zero and is not asked again.
+- Before the first request every scenario of the run is made, on all cores: about 40 minutes of processor time for the whole
+  benchmark, five minutes on twelve cores. A resumed run does it again.
 - `--concurrency N` keeps N requests in flight at once (default 1: one request at a time). A local
   server can generate for several requests at close to the cost of one, and a slow model otherwise takes days
   over the benchmark. The server has to serve N requests at the same time, each with the full window of 128,000
@@ -195,7 +197,7 @@ Without any model:
 
 ```
 python -m civicreason.run --demo      # runner and scorer against a fake local server
-python -m civicreason.run --sizes     # how long the prompts are (makes every scenario, which takes some minutes)
+python -m civicreason.run --sizes     # how long the prompts are (makes every scenario first, see above)
 python -m civicreason.run --samples civicreason/samples   # write readable samples
 ```
 

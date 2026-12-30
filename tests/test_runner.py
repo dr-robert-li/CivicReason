@@ -243,7 +243,7 @@ def test_output_limit_is_sent_stored_and_shown(stub, tmp_path, monkeypatch, caps
         monkeypatch.delenv(name, raising=False)
     monkeypatch.chdir(tmp_path)  # no .env here
     assert run.CONFIG["max_tokens"] == 128000 and run.options(max_tokens=32000, reasoning_effort="low") == {"reasoning": {"effort": "low"}, "max_tokens": 32000}
-    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right", "wrong"]))
+    monkeypatch.setattr(run, "build_items", lambda *a: _items(["right", "wrong"]))
     run.main(["--url", stub.url, "--model", "m", "--out", "full.jsonl", "--timeout", "10", "--reasoning-effort", "low"])
     text = capsys.readouterr().out
     assert stub.seen[-1]["max_tokens"] == 128000 and 'settings: output limit sent 128000; reasoning {"effort": "low"}' in text and "BELOW" not in text
@@ -428,7 +428,7 @@ def test_key_from_environment_or_file(stub, tmp_path, monkeypatch, capsys):
     assert run.api_key("FAKE_KEY", keyfile, home) == "sk-env-second", "the environment comes before the file"
     monkeypatch.setenv("FAKE_KEY", KEY)
     assert run.api_key("FAKE_KEY", keyfile, home) == KEY
-    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right", "flaky"]))
+    monkeypatch.setattr(run, "build_items", lambda *a: _items(["right", "flaky"]))
     run.main(["--url", stub.url, "--model", "m", "--out", "runs/m.jsonl", "--key-env", "FAKE_KEY", "--provider-only", "a,b", "--no-fallbacks",
               "--reasoning-effort", "low", "--max-cost", "9", "--timeout", "10"])
     io = capsys.readouterr()
@@ -450,7 +450,7 @@ def test_key_from_a_file_goes_to_openrouter_only(stub, tmp_path, monkeypatch, ca
         assert run.api_key(url=url) is None, url
         err = capsys.readouterr().err
         assert "OPENROUTER_API_KEY" in err and "environment variable" in err and KEY not in err
-    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right"]))
+    monkeypatch.setattr(run, "build_items", lambda *a: _items(["right"]))
     args = ["--url", stub.url, "--model", "m", "--timeout", "10", "--out"]
     run.main(args + ["runs/file.jsonl"])
     io = capsys.readouterr()
@@ -567,6 +567,20 @@ def test_the_order_is_shuffled_and_the_same_for_any_part(stub, tmp_path, monkeyp
     assert [json.loads(line)["id"] for line in (tmp_path / "a.jsonl").read_text().splitlines()] == part
     run.main(flags + ["b.jsonl", "--batch", "--batch-poll", "0"])
     assert [r["custom_id"].replace("-", "/") for r in json.loads(stub.submitted[0])["requests"]] == part
+
+
+def test_several_processes_make_the_same_items(monkeypatch):
+    cfg = _only("redline", "procedure")  # 60 scenarios, the least that is shared out
+    one, many = run.build_items(cfg), run.build_items(cfg, workers=2)
+    plain = lambda its: [{k: v for k, v in it.items() if not callable(v)} for it in its]
+    assert plain(one) == plain(many) and all(it["score"](it["expected"]) == 1 for it in many)
+    from civicreason.modules import procedure
+    def broken(seed, point):
+        raise ValueError(f"seed {seed}")
+    monkeypatch.setattr(procedure, "make", broken)
+    with pytest.raises(RuntimeError) as e:
+        run.build_items({**cfg, "seeds_sha256": "ab" * 32}, [2 ** 70 + n for n in range(6)], workers=2)
+    assert str(2 ** 70)[:12] not in str(e.value) and e.value.__suppress_context__, "an error in another process does not show an unpublished seed either"
 
 
 def _dial(cases):

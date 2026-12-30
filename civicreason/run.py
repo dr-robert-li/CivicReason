@@ -27,7 +27,9 @@ Standard library only.
 """
 import argparse
 import hashlib
+import importlib
 import json
+import multiprocessing
 import os
 import re
 import sys
@@ -49,13 +51,19 @@ CONFIDENCE = ("Just before that last line, write one line of the form CONFIDENCE
               "answer is fully correct.")
 
 
-def build_items(cfg=CONFIG, seeds=None):
+def _make(job):
+    module, seed, point = job
+    return importlib.import_module(module).make(seed, point)
+
+
+def build_items(cfg=CONFIG, seeds=None, workers=1):
     """Every request of the benchmark, generated from the seeds. Scenario text first, question last. Each module is made at the points of its dial
     that are its levels; cfg["levels"] keeps some of the levels, and cfg["only"] (a score.choice) names points instead, whose level is None where they are none.
     An id names the point: robust/p7/101/q0. With cfg["seeds_sha256"] the seeds are unpublished: ids and rows have the first figures of that hash and
     the number of the seed in its list in place of the seed (robust/p7/1f2e3d4c_3/q0), so files made from different lists never share an id.
-    A module that defines parts(question, final) gets its sub-scores recorded with every answer."""
-    out, cells, missing, sha = [], [], [], cfg.get("seeds_sha256")
+    A module that defines parts(question, final) gets its sub-scores recorded with every answer.
+    workers processes make the scenarios, which takes most of an hour on one for the whole benchmark; the items are the same with any number."""
+    cells, missing, sha = [], [], cfg.get("seeds_sha256")
     for tier, name, mod in score.modules(cfg):
         for point in score.points_of(name, cfg.get("only") or cfg["points"]):
             level = score.level_of(name, point, cfg["points"])
@@ -65,11 +73,21 @@ def build_items(cfg=CONFIG, seeds=None):
                     missing.append(f"{name} {point} (it has {min(mod.LEVELS)} to {max(mod.LEVELS)})")
     if missing:
         raise ValueError(f"points that are not on the dial of their module: {', '.join(missing)}. Change \"points\" in config.json, leave the module out with --modules, or name other points with --points")
+    jobs = [(mod, seed, point) for tier, _, mod, _, point in cells for seed in seeds or cfg["tiers"][tier]["seeds"]]
+    if workers > 1 and len(jobs) >= 60:  # fewer are not worth the processes
+        with multiprocessing.Pool(workers) as pool:
+            return _items(cells, cfg, seeds, sha, pool.imap(_make, [(mod.__name__, seed, point) for mod, seed, point in jobs]))
+    return _items(cells, cfg, seeds, sha, (mod.make(seed, point) for mod, seed, point in jobs))
+
+
+def _items(cells, cfg, seeds, sha, made):
+    """The requests of build_items; `made` gives the scenarios in the order of the cells and their seeds."""
+    out = []
     for tier, name, mod, level, point in cells:
         for n, seed in enumerate(seeds or cfg["tiers"][tier]["seeds"], 1):
             shown = f"{sha[:8]}_{n}" if sha else seed
             try:
-                sc = mod.make(seed, point)
+                sc = next(made)
             except Exception as e:
                 if not sha:
                     raise
@@ -493,7 +511,7 @@ def run_early(items, send, out, model, cfg=CONFIG):
 def sizes(cfg=CONFIG):
     """Largest prompt per module and level, in estimated tokens (characters / 3.5)."""
     table = {}
-    for it in build_items(cfg):
+    for it in build_items(cfg, workers=os.cpu_count() or 1):
         key = (it["module"], it["level"])
         table[key] = max(table.get(key, 0), round(len(cfg["system"] + it["prompt"]) / 3.5))
     return table
@@ -650,7 +668,7 @@ def main(argv=None):
               "tiers": {t: {**v, "modules": [m for m in v["modules"] if not names(args.modules) or m in names(args.modules)]}
                         for t, v in CONFIG["tiers"].items() if not names(args.tiers) or t in names(args.tiers)}}
     try:
-        its = shuffled(subset(build_items(wanted, seeds), names(args.tiers), names(args.modules), wanted["levels"], args.per_cell))
+        its = shuffled(subset(build_items(wanted, seeds, os.cpu_count() or 1), names(args.tiers), names(args.modules), wanted["levels"], args.per_cell))
     except ValueError as e:
         ap.error(str(e))
     if not its:
