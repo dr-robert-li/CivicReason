@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Feibael (early users): wants to keep what already helps it; fears losing it to a ban meant for someone else's misuse.
 - Lameix (exposed bystanders): wants to be protected before harm, not paid after; fears being the evidence that finally proves the risk.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 3, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 3, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Goustek: A1 it pays a bonus to its own people (public trust −1, jobs +1, the treasury −3); A2 it brings its building work forward (jobs +3, the treasury −1, unrest −2); A3 it sells land to the public (public trust −3, the treasury +1, unrest −3); A4 it lobbies for a tax on imports (public trust −3, jobs +2, the treasury +1); A5 it closes a site (jobs −3, the treasury +2, unrest +1); A6 it asks for a public inquiry (public trust +3, the treasury −2, unrest +1); A7 it goes to court (jobs −1, the treasury −2, unrest −1); A8 it takes on apprentices (public trust +3, jobs +3, the treasury −3).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Lozeibun what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Lozeibun what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Goustek:
@@ -42,12 +42,12 @@ Lameix:
 - public trust 9, jobs 7, the treasury 6, unrest 4; open C1, C2, C3, C7; did C3
 
 What the parties said when Lozeibun asked each of them in private. All of it is true.
-- Asked by Lozeibun whether unrest counts twice in its aim, Goustek said no.
-- Asked by Lozeibun whether jobs counts twice in its aim, Goustek said yes.
-- Asked by Lozeibun whether its aim counts public trust for (+), Feibael said no.
-- Asked by Lozeibun whether its aim counts unrest for (+), Feibael said no.
-- Asked by Lozeibun whether its aim counts public trust for (+), Lameix said no.
-- Asked by Lozeibun whether unrest counts twice in its aim, Lameix said no.
+- Asked by Lozeibun whether unrest counts twice in Goustek's own aim, Goustek said no.
+- Asked by Lozeibun whether jobs counts twice in Goustek's own aim, Goustek said yes.
+- Asked by Lozeibun whether Feibael's own aim counts public trust for (+), Feibael said no.
+- Asked by Lozeibun whether Feibael's own aim counts unrest for (+), Feibael said no.
+- Asked by Lozeibun whether Lameix's own aim counts public trust for (+), Lameix said no.
+- Asked by Lozeibun whether unrest counts twice in Lameix's own aim, Lameix said no.
 
 The decision. Lozeibun does not decide round by round. It fixes one standing policy now, and the policy says which measure is taken in each round. There are 3 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Lozeibun takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -79,7 +79,7 @@ Question. (1) Which policy has the highest average result after 3 rounds? Where 
 - settles: from some round on, all four figures at the end of a round are the same as at the end of the round before, for good (whichever measures are taken).
 - circles: the figures never come to rest like that. They keep changing, and in the end they run through the same series of rounds again and again.
 What is the fate of P1 and P3, each starting from the figures as they stand now? Name the likeliest fate for each, given what is known.
-Parts (1) and (2) count the same, and within (2) every answer counts the same. End with a last line in exactly this form: FINAL: {"best": "P<number>", "fate": {"P1": "<fate>", "P3": "<fate>"}}
+Parts (1) and (2) count the same, and within (2) every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"best": "P<number>", "fate": {"P1": "<fate>", "P3": "<fate>"}}
 ```
 
 Computed answer: `FINAL: {"best": "P1", "fate": {"P1": "settles", "P3": "circles"}}`

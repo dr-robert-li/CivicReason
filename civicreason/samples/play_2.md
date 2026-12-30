@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Zefem (titled owners): hopes to see its property rights upheld; worries about occupation being turned into ownership.
 - Paesteth (council): hopes to have a city it can plan and serve; worries about encouraging the next wave of settlement.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 7, the treasury 4, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 7, the treasury 4, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Skouleirk: A1 it opens its books (public trust +2, the treasury +2); A2 it moves its money abroad (jobs −3, the treasury −2); A3 it lends its own staff (public trust +3, jobs −3, the treasury +2); A4 it signs a quiet side agreement (public trust −3, jobs +1, unrest −2); A5 it calls its people out on the streets (public trust −1, the treasury −1, unrest +3); A6 it asks for a public inquiry (public trust +3, the treasury −3, unrest +1); A7 it holds open meetings (public trust +3, unrest −3); A8 it cuts its overtime (public trust +3, jobs −1, unrest +2).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Heskoutu what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Heskoutu what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Skouleirk:
@@ -42,12 +42,12 @@ Paesteth:
 - public trust 1, jobs 6, the treasury 8, unrest 5; open C1, C2, C6, C8; did C2
 
 What the parties said when Heskoutu asked each of them in private. All of it is true.
-- Asked by Heskoutu whether its aim counts jobs for (+), Skouleirk said no.
-- Asked by Heskoutu whether the treasury counts at all in its aim, Skouleirk said no.
-- Asked by Heskoutu whether its aim counts jobs for (+), Zefem said no.
-- Asked by Heskoutu whether unrest counts twice in its aim, Zefem said no.
-- Asked by Heskoutu whether its aim counts public trust for (+), Paesteth said no.
-- Asked by Heskoutu whether public trust counts twice in its aim, Paesteth said no.
+- Asked by Heskoutu whether Skouleirk's own aim counts jobs for (+), Skouleirk said no.
+- Asked by Heskoutu whether the treasury counts at all in Skouleirk's own aim, Skouleirk said no.
+- Asked by Heskoutu whether Zefem's own aim counts jobs for (+), Zefem said no.
+- Asked by Heskoutu whether unrest counts twice in Zefem's own aim, Zefem said no.
+- Asked by Heskoutu whether Paesteth's own aim counts public trust for (+), Paesteth said no.
+- Asked by Heskoutu whether public trust counts twice in Paesteth's own aim, Paesteth said no.
 
 When all three choose at once. The rule above for how a party chooses holds for a party that acts by itself. In everything that follows the three parties act at the same moment, and each knows what the others want. An outcome is one open deed for each party. What it brings: the changes of the three deeds, and of every joint effect below whose two deeds are both in the outcome, are added up; the sum is put on the figures as they stood before the deeds, and only then does a figure stop at 0 or 10. A party judges an outcome by the value of its aim on the figures the outcome leaves. An outcome is self-enforcing if no party would get a strictly higher value by changing its own deed alone to another one open to it.
 - If one outcome is self-enforcing, it happens. If several are, the one listed first happens: the one with the lowest number for Skouleirk's deed, among those the lowest for Zefem's, then the lowest for Paesteth's.
@@ -78,10 +78,10 @@ The result is counted once, after the last round: 2 × public trust + jobs + the
 
 ```
 Question. (1) Which measure has the highest average result, the event being as likely as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what the choice brings, so a good one that is not the best earns part.
-(2) Take each of these situations by itself: the figures are those that the parties find right before their deeds, all three choose at once, the joint effects hold, and no other rule is in force. Outcome: which outcome is self-enforcing (the one listed first if there are several, "none" if there is none)? Fine: suppose that every party that does another deed than the one it has in the wanted outcome has x taken off the value of its aim. What is the smallest whole number x, 0 or more, that makes the wanted outcome self-enforcing? Give the likeliest answer to each.
+(2) Take each of these situations by itself: the figures are those that the parties find right before their deeds, all three choose at once, the joint effects hold, and no other rule is in force. Outcome: which outcome is self-enforcing (the one listed first if there are several, "none" if there is none)? Fine: suppose that every party that does another deed than the one it has in the wanted outcome has x taken off the value of its aim. What is the smallest whole number x, 0 or more, that makes the wanted outcome self-enforcing? Give the likeliest outcome and, separately, the likeliest fine; they need not go together.
 a) public trust 2, jobs 7, the treasury 5, unrest 8. Open: A2, A5, A8; B3, B5, B7; C3, C4, C8. Wanted: A8, B3, C3.
 b) public trust 1, jobs 9, the treasury 8, unrest 8. Open: A1, A6, A8; B1, B5, B7; C1, C3, C7. Wanted: A1, B1, C3.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": "M<number>", "next": [<a>, <b>]}, where each of the 2 situations is {"outcome": ["A<number>", "B<number>", "C<number>"] or "none", "fine": <number>}.
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": "M<number>", "next": [<a>, <b>]}, where each of the 2 situations is {"outcome": ["A<number>", "B<number>", "C<number>"] or "none", "fine": <number>}.
 ```
 
 Computed answer: `FINAL: {"plan": "M1", "next": [{"outcome": ["A8", "B7", "C4"], "fine": 5}, {"outcome": ["A1", "B5", "C7"], "fine": 5}]}`

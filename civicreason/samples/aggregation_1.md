@@ -33,7 +33,7 @@ Computed answer: `FINAL: {"a": [7], "b": [], "c": [2, 3, 6, 7]}`
 ## Question 2
 
 ```
-Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest such group if the platform must adopt the Listeith Reserve and must reject the Teiskix Accord?
+Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest group that endorses one and the same platform, if that platform must adopt the Listeith Reserve and must reject the Teiskix Accord?
 In each case exactly one group is the largest. Give each answer as a list of stakeholder numbers (the numbers that start the lines above).
 End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}
 ```

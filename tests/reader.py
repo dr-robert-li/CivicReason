@@ -53,7 +53,7 @@ class Reader:
     def __init__(self, text, whole=True):
         """whole: the decision must be worded as in `robust`; otherwise each of rounds, event, end, result, order, ahead, measures and laws is None where the text has none or words it in another way."""
         self.text, self.whole = text, whole
-        self.start = numbers(find(r"told by four figures, each from 0 to 10: (.*?)\.", text)[1])
+        self.start = numbers(find(r"told by four figures, each a whole number from 0 to 10: (.*?)\.", text)[1])
         self.parties = re.findall(r"^- (.+?) \(", text.split("The parties (")[1].split("\n\n")[0], re.M)
         self.deeds, self.owner = {}, {}
         for line in text.split("What each party can do.")[1].split("\n\n")[0].split("\n")[1:]:
@@ -65,7 +65,7 @@ class Reader:
             raise ValueError("how many aims?")
         self.levels = range(0)
         if self.two:
-            lo, hi = map(int, find(r"\(a level from (\d+) to (\d+)\)", text).groups())
+            lo, hi = map(int, find(r"\(a whole number from (\d+) to (\d+)\)", text).groups())
             self.levels = range(lo, hi + 1)
         self.link = {b: a for b, a in re.findall(r"^.*, and (.+?)'s agenda is about (.+?): it is either exactly", text, re.M)}
         if len(self.link) != text.count(": it is either exactly") or not set(self.link) | set(self.link.values()) <= set(self.parties):

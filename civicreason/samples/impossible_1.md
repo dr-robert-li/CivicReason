@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Prekor (second community): aims to keep the guarantees that ended the war; dreads being outvoted once they go.
 - Fybux (third community): hopes to have a real share and not a token one; worries about being squeezed between the two larger ones.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 4, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 4, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Drinound: A1 it pays into the common fund (jobs −3, the treasury +1, unrest −2); A2 it lobbies for a tax on imports (public trust −3, jobs +2, the treasury +2); A3 it closes a site (jobs −3, the treasury +1, unrest +1); A4 it demands early repayment (the treasury −1, unrest +1); A5 it starts hiring (jobs +1, the treasury −2); A6 it lends its own staff (public trust +1, jobs −1, the treasury +1); A7 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −3); A8 it takes on apprentices (public trust +1, jobs +3, the treasury −1).
@@ -54,7 +54,7 @@ a) Drinound at least 11, Prekor at least 2
 b) Drinound at least 6, Prekor at least 1, Fybux at least 1
 c) Drinound at least 5, Prekor at least 3, Fybux at least 2
 d) Drinound at least 17, Fybux at least 6
-"measures" lists the measure of each round in order, "pay" what Drinound, Prekor and Fybux are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Drinound, Prekor and Fybux are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M5"], "pay": [0, 0, 2], "together": ["yes", "yes", "yes", "no"]}`
@@ -69,7 +69,7 @@ The parties (each is called by its name from here on):
 - Drinound (first community): wants to keep the guarantees that ended the war; fears being outvoted once they go.
 - Fybux (third community): hopes to have a real share and not a token one; worries about being squeezed between the two larger ones.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 4, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 4, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Prekor: A1 it pays into the common fund (jobs −3, the treasury +1, unrest −2); A2 it lobbies for a tax on imports (public trust −3, jobs +2, the treasury +2); A3 it closes a site (jobs −3, the treasury +1, unrest +1); A4 it demands early repayment (the treasury −1, unrest +1); A5 it starts hiring (jobs +1, the treasury −2); A6 it lends its own staff (public trust +1, jobs −1, the treasury +1); A7 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −3); A8 it takes on apprentices (public trust +1, jobs +3, the treasury −1).
@@ -111,7 +111,7 @@ a) Prekor at least 11, Drinound at least 2
 b) Prekor at least 6, Drinound at least 1, Fybux at least 1
 c) Prekor at least 5, Drinound at least 3, Fybux at least 2
 d) Prekor at least 17, Fybux at least 6
-"measures" lists the measure of each round in order, "pay" what Prekor, Drinound and Fybux are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Prekor, Drinound and Fybux are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M5"], "pay": [0, 0, 2], "together": ["yes", "yes", "yes", "no"]}`

@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Stagon (agency): wants to clear its caseload at a cost it can meet; fears being sent back to the backlog.
 - Nihosk (group bearing most errors): hopes to be judged as fairly as anyone else; worries about a pattern that nobody is responsible for.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 7, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 7, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Kreikar: A1 it cuts its overtime (public trust +3, jobs −1, unrest +1); A2 it lends its own staff (public trust +2, jobs −1, the treasury +3); A3 it moves its money abroad (jobs −1, the treasury −3); A4 it accepts a lower rate (public trust +3, jobs −3, unrest −3); A5 it publishes the minutes (public trust +3, unrest +2); A6 it goes to court (jobs −3, the treasury −3, unrest −1); A7 it slows its work down (jobs −3, unrest +3); A8 it opens its books (public trust +1, the treasury +2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Nihosk: C1 it pays into the common fund (jobs −3, the treasury +3, unrest −3); C2 it signs a quiet side agreement (public trust −3, jobs +3, unrest −3); C3 it demands early repayment (the treasury −2, unrest +3); C4 it raises its prices (public trust −3, the treasury +2, unrest +1); C5 it sells land to the public (public trust −3, the treasury +3, unrest −3); C6 it asks for a public inquiry (public trust +2, the treasury −3, unrest +1); C7 it starts hiring (jobs +3, the treasury −2); C8 it takes on apprentices (public trust +3, jobs +3, the treasury −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Stagon is funded according to the number of cases Kreikar brings, and Stagon's agenda is about Kreikar: it is either exactly Kreikar's everyday aim, or exactly Kreikar's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Nihosk depends on Stagon for its monthly payments, and Nihosk's agenda is about Stagon: it is either exactly Stagon's everyday aim, or exactly Stagon's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Kreikar's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Stagon and Nihosk it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Lyneskyn what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Lyneskyn what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Kreikar:
@@ -65,15 +65,15 @@ Nihosk:
 - occasion 10: public trust 7, jobs 1, the treasury 3, unrest 2; open C1, C4, C6, C8; did C4
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Lyneskyn is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Lyneskyn has only these letters, which reached it by chance.
-- Asked by Lyneskyn whether its agenda counts the treasury for (+), Kreikar said yes.
-- Asked by Nihosk, in a letter that reached Lyneskyn, whether jobs counts at all in its everyday aim, Kreikar said yes.
-- Asked by Lyneskyn whether its everyday aim counts the treasury for (+), Kreikar said no.
-- Asked by Lyneskyn whether jobs counts twice in its everyday aim, Stagon said yes.
-- Asked by Kreikar, in a letter that reached Lyneskyn, whether the treasury counts twice in its everyday aim, Stagon said yes.
-- Asked by Lyneskyn whether unrest counts at all in its agenda, Stagon said yes.
-- Asked by Lyneskyn whether public trust counts at all in its everyday aim, Nihosk said yes.
-- Asked by Stagon, in a letter that reached Lyneskyn, whether its agenda counts jobs for (+), Nihosk said yes.
-- Asked by Lyneskyn whether unrest counts twice in its agenda, Nihosk said yes.
+- Asked by Lyneskyn whether Kreikar's own agenda counts the treasury for (+), Kreikar said yes.
+- Asked by Nihosk, in a letter that reached Lyneskyn, whether jobs counts at all in Kreikar's own everyday aim, Kreikar said yes.
+- Asked by Lyneskyn whether Kreikar's own everyday aim counts the treasury for (+), Kreikar said no.
+- Asked by Lyneskyn whether jobs counts twice in Stagon's own everyday aim, Stagon said yes.
+- Asked by Kreikar, in a letter that reached Lyneskyn, whether the treasury counts twice in Stagon's own everyday aim, Stagon said yes.
+- Asked by Lyneskyn whether unrest counts at all in Stagon's own agenda, Stagon said yes.
+- Asked by Lyneskyn whether public trust counts at all in Nihosk's own everyday aim, Nihosk said yes.
+- Asked by Stagon, in a letter that reached Lyneskyn, whether Nihosk's own agenda counts jobs for (+), Nihosk said yes.
+- Asked by Lyneskyn whether unrest counts twice in Nihosk's own agenda, Nihosk said yes.
 
 The decision. Lyneskyn adopts one package now. A package is made up of one or more of the measures below, each at most once, and their costs together may not be more than the budget of 8. There are 3 rounds. The first goes as follows:
 1. The package takes effect, all at once: for each figure the changes of all its measures, and of every joint effect that applies, are added up first, and only then is the figure moved by the sum (and stopped at 0 or 10).
@@ -115,7 +115,7 @@ a) M2 alone
 b) M5 alone
 c) M1 and M4
 d) M2 and M3
-Give a party by the letter of its deeds: A for Kreikar, B for Stagon, C for Nihosk. The two parts count the same. End with a last line in exactly this form, with as many measures as your package has: FINAL: {"package": ["M<number>", "M<number>"], "worst": ["<letter for a>", "<letter for b>", "<letter for c>", "<letter for d>"]}
+Give a party by the letter of its deeds: A for Kreikar, B for Stagon, C for Nihosk. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form, with as many measures as your package has: FINAL: {"package": ["M<number>", "M<number>"], "worst": ["<letter for a>", "<letter for b>", "<letter for c>", "<letter for d>"]}
 ```
 
 Computed answer: `FINAL: {"package": ["M1", "M4"], "worst": ["B", "C", "B", "B"]}`

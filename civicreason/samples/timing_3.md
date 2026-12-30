@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Daedourk (newcomer): hopes to reach customers without asking its rival's leave; worries about being delayed until its money runs out.
 - Sobrei (existing customers): wants to have service that keeps working through the change; fears being stranded on a system nobody maintains.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 3, the treasury 7, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 3, the treasury 7, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Hithand: A1 it raises its prices (public trust −3, the treasury +1, unrest +1); A2 it puts its projects on hold (public trust −3, jobs −1, the treasury +1); A3 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −1); A4 it lends its own staff (public trust +2, jobs −3, the treasury +2); A5 it calls its people out on the streets (public trust −2, the treasury −1, unrest +2); A6 it asks for a public inquiry (public trust +3, the treasury −3, unrest +3); A7 it accepts a lower rate (public trust +2, jobs −2, unrest −2); A8 it takes on apprentices (public trust +3, jobs +1, the treasury −3).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Sobrei: C1 it goes to court (jobs −2, the treasury −1, unrest −2); C2 it holds open meetings (public trust +1, unrest −3); C3 it moves its money abroad (jobs −2, the treasury −2); C4 it brings its building work forward (jobs +3, the treasury −2, unrest −1); C5 it cuts its overtime (public trust +2, jobs −1, unrest +3); C6 it sells land to the public (public trust −2, the treasury +3, unrest −2); C7 it starts hiring (jobs +2, the treasury −1); C8 it publishes the minutes (public trust +3, unrest +3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Narotan what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Narotan what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Hithand:
@@ -66,15 +66,15 @@ Sobrei:
 - public trust 9, jobs 9, the treasury 5, unrest 4; open C4, C5, C7, C8; did C5
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Narotan is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Narotan has only these letters, which reached it by chance.
-- Asked by Narotan whether its everyday aim counts the treasury for (+), Hithand said no.
-- Asked by Sobrei, in a letter that reached Narotan, whether the treasury counts twice in its everyday aim, Hithand said no.
-- Asked by Narotan whether unrest counts at all in its agenda, Hithand said no.
-- Asked by Narotan whether public trust counts twice in its everyday aim, Daedourk said no.
-- Asked by Sobrei, in a letter that reached Narotan, whether the treasury counts at all in its everyday aim, Daedourk said yes.
-- Asked by Narotan whether public trust counts at all in its agenda, Daedourk said no.
-- Asked by Narotan whether jobs counts at all in its everyday aim, Sobrei said no.
-- Asked by Daedourk, in a letter that reached Narotan, whether the treasury counts twice in its everyday aim, Sobrei said no.
-- Asked by Narotan whether the treasury counts twice in its agenda, Sobrei said no.
+- Asked by Narotan whether Hithand's own everyday aim counts the treasury for (+), Hithand said no.
+- Asked by Sobrei, in a letter that reached Narotan, whether the treasury counts twice in Hithand's own everyday aim, Hithand said no.
+- Asked by Narotan whether unrest counts at all in Hithand's own agenda, Hithand said no.
+- Asked by Narotan whether public trust counts twice in Daedourk's own everyday aim, Daedourk said no.
+- Asked by Sobrei, in a letter that reached Narotan, whether the treasury counts at all in Daedourk's own everyday aim, Daedourk said yes.
+- Asked by Narotan whether public trust counts at all in Daedourk's own agenda, Daedourk said no.
+- Asked by Narotan whether jobs counts at all in Sobrei's own everyday aim, Sobrei said no.
+- Asked by Daedourk, in a letter that reached Narotan, whether the treasury counts twice in Sobrei's own everyday aim, Sobrei said no.
+- Asked by Narotan whether the treasury counts twice in Sobrei's own agenda, Sobrei said no.
 
 The decision. Narotan takes one of the measures below, once and for all. It may take it now, or first find out more by holding tests, one after the other, none twice and at most two in all, deciding after each outcome how to go on.
 
@@ -109,7 +109,7 @@ a) Daedourk does B2 in T3.
 b) Daedourk does B8 in T4.
 c) Daedourk does B5 in T1, if T2 was held before and Daedourk does B3 in T2.
 Then suppose that Narotan has to hold exactly one test, now, and then takes the measure that is best on average for its outcome. Which test gives the highest average result, its price taken off?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>, <number for c>], "test": "T<number>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>, <number for c>], "test": "T<number>"}
 ```
 
 Computed answer: `FINAL: {"plan": {"test": "T4", "then": {"B3": "M3", "B8": "M2"}}, "percent": [11, 67, 67], "test": "T4"}`

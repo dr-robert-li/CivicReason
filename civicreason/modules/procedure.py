@@ -481,6 +481,7 @@ def render(data):
                 if "chain" not in data else
                 " A faction in a pact votes Yes only if the stated conditions of its pact partner hold as well as its own; pacts carry on down the line, so "
                 "where the partner is itself in a pact, the conditions of that pact's partner must hold too, and so on.")
+        how += " A pact binds only the faction whose line names it, not the partner."
     steps.append(how)
     lines += [f"{i}. {s}" for i, s in enumerate(steps, 1)]
     lines += ["", "Amendments:"]

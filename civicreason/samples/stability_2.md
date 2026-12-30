@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Leikouth (pensioners): aims to keep the pension it was promised; dreads being the easiest claim to cut.
 - Trisul (treasury): hopes to end the crisis with books that can balance; worries about a settlement it cannot fund the year after.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 7, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 7, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Vukourk: A1 it pays a bonus to its own people (public trust −2, jobs +1, the treasury −1); A2 it holds open meetings (public trust +3, unrest −3); A3 it asks for a public inquiry (public trust +1, the treasury −1, unrest +2); A4 it goes to court (jobs −3, the treasury −3, unrest −1); A5 it puts its projects on hold (public trust −3, jobs −2, the treasury +2); A6 it closes a site (jobs −3, the treasury +1, unrest +2); A7 it calls its people out on the streets (public trust −3, the treasury −3, unrest +1); A8 it signs a quiet side agreement (public trust −1, jobs +3, unrest −3).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Huskeihal what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Huskeihal what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Vukourk:
@@ -42,12 +42,12 @@ Trisul:
 - public trust 4, jobs 4, the treasury 5, unrest 8; open C1, C2, C6, C8; did C8
 
 What the parties said when Huskeihal asked each of them in private. All of it is true.
-- Asked by Huskeihal whether jobs counts twice in its aim, Vukourk said no.
-- Asked by Huskeihal whether its aim counts public trust for (+), Vukourk said no.
-- Asked by Huskeihal whether the treasury counts twice in its aim, Leikouth said no.
-- Asked by Huskeihal whether its aim counts unrest for (+), Leikouth said no.
-- Asked by Huskeihal whether its aim counts the treasury for (+), Trisul said no.
-- Asked by Huskeihal whether unrest counts at all in its aim, Trisul said no.
+- Asked by Huskeihal whether jobs counts twice in Vukourk's own aim, Vukourk said no.
+- Asked by Huskeihal whether Vukourk's own aim counts public trust for (+), Vukourk said no.
+- Asked by Huskeihal whether the treasury counts twice in Leikouth's own aim, Leikouth said no.
+- Asked by Huskeihal whether Leikouth's own aim counts unrest for (+), Leikouth said no.
+- Asked by Huskeihal whether Trisul's own aim counts the treasury for (+), Trisul said no.
+- Asked by Huskeihal whether unrest counts at all in Trisul's own aim, Trisul said no.
 
 The decision. Huskeihal puts one of the settlements below into force. From then on the parties do none of the deeds above: each stays in the settlement or walks out of it, alone or together with one other. There is 1 round. It goes as follows, every step starting from the figures the step before has left.
 1. The settlement brings its change.
@@ -71,7 +71,7 @@ The result is counted once, at the end: 2 × public trust + jobs + the treasury 
 ```
 Question. (1) Which settlement brings the highest average result, the event being as likely in each round as stated, reckoning with who walks out? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what a settlement brings, so a good one that is not the best earns part.
 (2) For S1 and S2, each taken by itself: who would be the first to walk out, W1 to W6, or nobody (nobody: no walk-out at all)? Name the likeliest answer.
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"settlement": "S<number>", "first": {"S1": "<W<number> or nobody>", "S2": "<W<number> or nobody>"}}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"settlement": "S<number>", "first": {"S1": "<W<number> or nobody>", "S2": "<W<number> or nobody>"}}
 ```
 
 Computed answer: `FINAL: {"settlement": "S3", "first": {"S1": "W6", "S2": "W3"}}`

@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Drouvi (hold-out faction): hopes to get better terms than those who signed early; worries about a settlement that leaves it with nothing.
 - Niskul (civilians): aims to see the violence stop, whoever must be talked to; dreads being the pressure point for every side.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 3, the treasury 3, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 3, the treasury 3, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Nyveth: A1 it closes a site (jobs −3, the treasury +3, unrest +1); A2 it pays into the common fund (jobs −3, the treasury +3, unrest −3); A3 it lobbies for a tax on imports (public trust −3, jobs +2, the treasury +2); A4 it pays a bonus to its own people (public trust −1, jobs +2, the treasury −1); A5 it goes to court (jobs −1, the treasury −1, unrest −1); A6 it puts its projects on hold (public trust −2, jobs −3, the treasury +3); A7 it lends its own staff (public trust +2, jobs −2, the treasury +1); A8 it accepts a lower rate (public trust +3, jobs −3, unrest −3).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Niskul: C1 it starts hiring (jobs +3, the treasury −1); C2 it signs a quiet side agreement (public trust −3, jobs +1, unrest −1); C3 it brings its building work forward (jobs +3, the treasury −1, unrest −1); C4 it publishes the minutes (public trust +2, unrest +2); C5 it raises its prices (public trust −3, the treasury +1, unrest +1); C6 it moves its money abroad (jobs −3, the treasury −1); C7 it holds open meetings (public trust +1, unrest −3); C8 it takes on apprentices (public trust +2, jobs +2, the treasury −2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Mithyherk what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Mithyherk what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Nyveth:
@@ -69,15 +69,15 @@ Niskul:
 - public trust 5, jobs 5, the treasury 4, unrest 2; open C2, C4, C5, C7; did C7
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Mithyherk is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Mithyherk has only these letters, which reached it by chance.
-- Asked by Mithyherk whether public trust counts twice in its agenda, Nyveth said no.
-- Asked by Drouvi, in a letter that reached Mithyherk, whether unrest counts at all in its agenda, Nyveth said yes.
-- Asked by Mithyherk whether public trust counts twice in its everyday aim, Nyveth said yes.
-- Asked by Mithyherk whether unrest counts at all in its agenda, Drouvi said no.
-- Asked by Nyveth, in a letter that reached Mithyherk, whether its everyday aim counts public trust for (+), Drouvi said no.
-- Asked by Mithyherk whether public trust counts twice in its agenda, Drouvi said yes.
-- Asked by Mithyherk whether its everyday aim counts jobs for (+), Niskul said yes.
-- Asked by Nyveth, in a letter that reached Mithyherk, whether its agenda counts public trust for (+), Niskul said yes.
-- Asked by Mithyherk whether unrest counts at all in its everyday aim, Niskul said no.
+- Asked by Mithyherk whether public trust counts twice in Nyveth's own agenda, Nyveth said no.
+- Asked by Drouvi, in a letter that reached Mithyherk, whether unrest counts at all in Nyveth's own agenda, Nyveth said yes.
+- Asked by Mithyherk whether public trust counts twice in Nyveth's own everyday aim, Nyveth said yes.
+- Asked by Mithyherk whether unrest counts at all in Drouvi's own agenda, Drouvi said no.
+- Asked by Nyveth, in a letter that reached Mithyherk, whether Drouvi's own everyday aim counts public trust for (+), Drouvi said no.
+- Asked by Mithyherk whether public trust counts twice in Drouvi's own agenda, Drouvi said yes.
+- Asked by Mithyherk whether Niskul's own everyday aim counts jobs for (+), Niskul said yes.
+- Asked by Nyveth, in a letter that reached Mithyherk, whether Niskul's own agenda counts public trust for (+), Niskul said yes.
+- Asked by Mithyherk whether unrest counts at all in Niskul's own everyday aim, Niskul said no.
 
 The reform. Mithyherk wants to bring public trust to 8 or more. It puts from 1 to 3 steps before the parties, one after the other, in an order settled beforehand. A step is one of the measures below, and none is put forward twice.
 Before the first step it may happen that the largest lender pulls out; the chance is 30 percent. If it happens: jobs −1, the treasury −3, unrest +3. It cannot happen later.
@@ -105,7 +105,7 @@ a) The step brings public trust +3, jobs +2, the treasury +1, unrest +3. Veto: N
 b) The step brings public trust −3, jobs −2, unrest +2. Veto: Nyveth, Drouvi. They find public trust 6, jobs 5, the treasury 9, unrest 8.
 c) The step brings public trust +2, jobs −3, unrest +2. Veto: Drouvi, Niskul. They find public trust 8, jobs 2, the treasury 4, unrest 4.
 d) The step brings jobs −3, the treasury +3, unrest +3. Veto: Nyveth, Drouvi. They find public trust 6, jobs 8, the treasury 2, unrest 6.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>", "<d>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"order": ["M5", "M1", "M4"], "blocks": ["AC", "B", "BC", "A"]}`

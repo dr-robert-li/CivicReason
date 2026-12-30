@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Veinil (sponsoring ministry): wants to see its project built; fears a review that kills it after years of work.
 - Breipaesk (taxpayers): wants to get value for a very large sum; fears a bill that doubles after it is too late to stop.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 6, the treasury 7, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 6, the treasury 7, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Trodyn: A1 it takes on apprentices (public trust +2, jobs +2, the treasury −1); A2 it publishes the minutes (public trust +3, unrest +1); A3 it goes to court (jobs −1, the treasury −1, unrest −1); A4 it brings its building work forward (jobs +2, the treasury −1, unrest −2); A5 it holds open meetings (public trust +3, unrest −2); A6 it cuts its overtime (public trust +1, jobs −3, unrest +2); A7 it puts its projects on hold (public trust −3, jobs −1, the treasury +2); A8 it pays a bonus to its own people (public trust −3, jobs +3, the treasury −2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Breipaesk: C1 it demands early repayment (the treasury −1, unrest +3); C2 it lobbies for a tax on imports (public trust −3, jobs +1, the treasury +1); C3 it calls its people out on the streets (public trust −2, the treasury −3, unrest +3); C4 it opens its books (public trust +3, the treasury +1); C5 it hands out relief (public trust +3, the treasury −3, unrest −2); C6 it sells land to the public (public trust −2, the treasury +3, unrest −1); C7 it raises its prices (public trust −2, the treasury +3, unrest +3); C8 it moves its money abroad (jobs −1, the treasury −3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Veinil takes its cost estimates and engineers from Trodyn, and Veinil's agenda is about Trodyn: it is either exactly Trodyn's everyday aim, or exactly Trodyn's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Breipaesk pays for the whole budget of Veinil, and Breipaesk's agenda is about Veinil: it is either exactly Veinil's everyday aim, or exactly Veinil's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At occasion 6 things turned for all three parties at once, and from that occasion on they had new agendas. Trodyn's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Veinil and Breipaesk it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Tysypreim what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Tysypreim what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Trodyn:
@@ -63,22 +63,22 @@ Breipaesk:
 - occasion 9: public trust 9, jobs 9, the treasury 2, unrest 7; open C2, C3, C4, C5; did C3
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Tysypreim is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Tysypreim has only these letters, which reached it by chance.
-- Asked by Tysypreim whether its agenda counts the treasury for (+), Trodyn said no.
-- Asked by Breipaesk, in a letter that reached Tysypreim, whether public trust counts at all in its agenda, Trodyn said yes.
-- Asked by Tysypreim whether unrest counts twice in its agenda, Trodyn said yes.
-- Asked by Tysypreim whether the treasury counts at all in its everyday aim, Veinil said yes.
-- Asked by Breipaesk, in a letter that reached Tysypreim, whether its everyday aim counts unrest for (+), Veinil said yes.
-- Asked by Tysypreim whether unrest counts twice in its agenda, Veinil said yes.
-- Asked by Tysypreim whether the treasury counts twice in its everyday aim, Breipaesk said no.
-- Asked by Trodyn, in a letter that reached Tysypreim, whether its agenda counts the treasury for (+), Breipaesk said no.
-- Asked by Tysypreim whether public trust counts twice in its agenda, Breipaesk said yes.
+- Asked by Tysypreim whether Trodyn's own agenda counts the treasury for (+), Trodyn said no.
+- Asked by Breipaesk, in a letter that reached Tysypreim, whether public trust counts at all in Trodyn's own agenda, Trodyn said yes.
+- Asked by Tysypreim whether unrest counts twice in Trodyn's own agenda, Trodyn said yes.
+- Asked by Tysypreim whether the treasury counts at all in Veinil's own everyday aim, Veinil said yes.
+- Asked by Breipaesk, in a letter that reached Tysypreim, whether Veinil's own everyday aim counts unrest for (+), Veinil said yes.
+- Asked by Tysypreim whether unrest counts twice in Veinil's own agenda, Veinil said yes.
+- Asked by Tysypreim whether the treasury counts twice in Breipaesk's own everyday aim, Breipaesk said no.
+- Asked by Trodyn, in a letter that reached Tysypreim, whether Breipaesk's own agenda counts the treasury for (+), Breipaesk said no.
+- Asked by Tysypreim whether public trust counts twice in Breipaesk's own agenda, Breipaesk said yes.
 
 The decision. Tysypreim takes one of the measures below, once and for all. It may take it now, or first find out more by holding tests, one after the other, none twice and at most two in all, deciding after each outcome how to go on.
 
 Tests. In a trial a party is put before a made-up situation, alone and with nobody after it: it finds the figures stated and does one of the deeds stated as open, chosen as always, by its aims as they are today. A question is put in private, and the party answers yes or no, in its manner of speaking. Tests change none of the real figures, do not count as something done for the rules below and are not touched by them. No party acts differently because it is tested.
 Every test has a price, which comes off the result, and takes one round of waiting: Tysypreim holds the test and learns the outcome, and then the figures change by themselves: public trust +1, the treasury −1, unrest −1. In such a round no measure is taken, no party does a deed and no event happens.
 - T1 (price 2): trial of Trodyn, which finds public trust 4, jobs 6, the treasury 4, unrest 1; open A1, A5, A7.
-- T2 (price 2): question to Trodyn: whether unrest counts at all in its everyday aim.
+- T2 (price 2): question to Trodyn: whether unrest counts at all in Trodyn's own everyday aim.
 - T3 (price 2): trial of Breipaesk, which finds public trust 9, jobs 2, the treasury 3, unrest 6; open C4, C8.
 
 The measure. Tysypreim takes it as soon as it holds no further test, starting from the figures as they then stand. There is 1 round. Each round goes as follows, every step starting from the figures the step before has left.
@@ -110,7 +110,7 @@ Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<ou
 a) Trodyn says no in T2.
 b) Trodyn does A5 in T1.
 Then suppose that Tysypreim has to hold exactly one test, now, and then takes the measure that is best on average for its outcome. Which test gives the highest average result, its price taken off?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
 ```
 
 Computed answer: `FINAL: {"plan": "M3", "percent": [69, 6], "test": "T3"}`

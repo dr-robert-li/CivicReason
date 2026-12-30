@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Keimein (distant rich states): aims to help without opening an unlimited commitment; dreads arrivals it cannot plan for.
 - Mutroul (displaced people): aims to be safe and able to work and settle somewhere; dreads years in camps with no status and no end.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 6, the treasury 7, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 6, the treasury 7, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Grezand: A1 it opens its books (public trust +3, the treasury +3); A2 it pays a bonus to its own people (public trust −1, jobs +2, the treasury −2); A3 it calls its people out on the streets (public trust −1, the treasury −3, unrest +2); A4 it lends its own staff (public trust +2, jobs −2, the treasury +3); A5 it signs a quiet side agreement (public trust −3, jobs +2, unrest −3); A6 it puts its projects on hold (public trust −1, jobs −2, the treasury +1); A7 it hands out relief (public trust +1, the treasury −2, unrest −1); A8 it goes to court (jobs −1, the treasury −1, unrest −3).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Tufeidrork what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Tufeidrork what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Grezand:
@@ -42,12 +42,12 @@ Mutroul:
 - public trust 2, jobs 4, the treasury 4, unrest 6; open C2, C3, C4, C6; did C2
 
 What the parties said when Tufeidrork asked each of them in private. All of it is true.
-- Asked by Tufeidrork whether jobs counts at all in its aim, Grezand said no.
-- Asked by Tufeidrork whether unrest counts at all in its aim, Grezand said yes.
-- Asked by Tufeidrork whether the treasury counts twice in its aim, Keimein said no.
-- Asked by Tufeidrork whether its aim counts unrest for (+), Keimein said no.
-- Asked by Tufeidrork whether public trust counts twice in its aim, Mutroul said yes.
-- Asked by Tufeidrork whether its aim counts jobs for (+), Mutroul said yes.
+- Asked by Tufeidrork whether jobs counts at all in Grezand's own aim, Grezand said no.
+- Asked by Tufeidrork whether unrest counts at all in Grezand's own aim, Grezand said yes.
+- Asked by Tufeidrork whether the treasury counts twice in Keimein's own aim, Keimein said no.
+- Asked by Tufeidrork whether Keimein's own aim counts unrest for (+), Keimein said no.
+- Asked by Tufeidrork whether public trust counts twice in Mutroul's own aim, Mutroul said yes.
+- Asked by Tufeidrork whether Mutroul's own aim counts jobs for (+), Mutroul said yes.
 
 The reform. Tufeidrork wants to bring the treasury to 8 or more. It puts from 1 to 2 steps before the parties, one after the other, in an order settled beforehand. A step is one of the measures below, and none is put forward twice.
 Before the first step it may happen that a scandal breaks; the chance is 70 percent. If it happens: public trust −3, unrest +1. It cannot happen later.
@@ -75,7 +75,7 @@ Question. (1) Which steps should Tufeidrork put forward, and in which order, for
 a) The step brings public trust +1, jobs −2, the treasury −2. Veto: Grezand, Mutroul. They find public trust 5, jobs 5, the treasury 8, unrest 3.
 b) The step brings public trust −3, jobs +2, unrest −3. Veto: Keimein, Mutroul. They find public trust 5, jobs 9, the treasury 9, unrest 1.
 c) The step brings public trust −2, the treasury −2, unrest −2. Veto: Grezand, Keimein. They find public trust 8, jobs 3, the treasury 3, unrest 5.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>"]}
 ```
 
 Computed answer: `FINAL: {"order": ["M6", "M2"], "blocks": ["nobody", "BC", "A"]}`

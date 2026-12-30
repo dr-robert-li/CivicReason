@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Drakol (agency): hopes to clear its caseload at a cost it can meet; worries about being sent back to the backlog.
 - Keidrul (group bearing most errors): wants to be judged as fairly as anyone else; fears a pattern that nobody is responsible for.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 4, the treasury 3, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 4, the treasury 3, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Zekouk: A1 it takes on apprentices (public trust +1, jobs +2, the treasury −1); A2 it publishes the minutes (public trust +2, unrest +3); A3 it sells land to the public (public trust −1, the treasury +1, unrest −2); A4 it lobbies for a tax on imports (public trust −1, jobs +2, the treasury +2); A5 it pays a bonus to its own people (public trust −3, jobs +3, the treasury −3); A6 it holds open meetings (public trust +1, unrest −2); A7 it starts hiring (jobs +2, the treasury −1); A8 it accepts a lower rate (public trust +1, jobs −1, unrest −1).
@@ -56,7 +56,7 @@ The result is counted once, at the end: 2 × public trust + jobs + the treasury 
 ```
 Question. (1) Which scheme brings the highest result after the cost of pay? Credit grows with what a scheme brings, so a good one that is not the best may earn part.
 (2) Under S3: which parties game the scheme in round 1? Give every one that does; there may be none.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S3": [<names of parties, or nothing>]}}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S3": [<names of parties, or nothing>]}}
 ```
 
 Computed answer: `FINAL: {"scheme": "S1", "gamed": {"S3": ["Drakol", "Keidrul"]}}`

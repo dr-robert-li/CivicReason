@@ -457,16 +457,16 @@ def _where(data, tests):
     parts = []
     for t in tests:
         if t[0] == "kind":
-            parts.append("operates " + listing([f"a {data['kinds'][k]}" for k in t[1]], "or"))
+            parts.append("operates " + "either " * (len(t[1]) > 1) + listing([f"a {data['kinds'][k]}" for k in t[1]], "or"))
         elif t[0] == "district":
-            parts.append("is registered in " + listing([data["districts"][d] for d in t[1]], "or"))
+            parts.append("is registered in " + "either " * (len(t[1]) > 1) + listing([data["districts"][d] for d in t[1]], "or"))
         elif t[0] == "term":
             parts.append(("is " if t[2] else "is not ") + data["terms"][t[1]]["name"])
         elif t[0] not in ("large", "est"):
             parts.append(data[t[0]][0 if t[1] else 1])
         else:
             parts.append(("is " if t[1] else "is not ") + {"large": "large", "est": "established"}[t[0]])
-    return "Where the holder " + listing(parts)
+    return "Where the holder " + (", and also ".join(parts) if any(" either " in x for x in parts) else listing(parts))
 
 
 def _adjective(data, name, want):
@@ -502,7 +502,9 @@ def render(data):
         general += " Every surcharge that applies is added" + (f", but the surcharges on one fee never total more than {data['cap']}." if data["cap"] else ".")
     if any("bar" in c for c in data["clauses"]):
         general += (" A section that does not apply to holders to whom another section applies gives way only where that other section does apply, "
-                    "which it does not where it gives way itself.")
+                    "which it does not where it gives way itself. A section that loses under the Precedence list still applies for this purpose.")
+    if any(c["type"] == "add" for c in data["clauses"]) and any(c["type"] not in ("add", "halve") and c["value"] == 0 for c in data["clauses"]):
+        general += " An exemption that does not prevail has no effect, and surcharges are then added as usual."
     lines += ["", general, ""]
     by_winner = {}
     for hi, lo in data["prevails"]:
@@ -514,7 +516,7 @@ def render(data):
         return "\n".join(lines)
     lines += ["", "Cases:"]
     for i, e in enumerate(data["cases"], 1):
-        lines.append(f"Case {i}. {e['name']} operates a {data['kinds'][e['kind']]} of {e['size']} {data['unit'][:-1] if e['size'] == 1 else data['unit']}, registered in {data['districts'][e['district']]} "
+        lines.append(f"Case {i}. {e['name']} operates a {data['kinds'][e['kind']]} of {e['size']} {data['unit'][:-1] if e['size'] == 1 else data['unit']} and has been registered in {data['districts'][e['district']]} "
                      f"for {e['years']} year{'' if e['years'] == 1 else 's'}; {data['seal'][0 if e['seal'] else 1]}; {data['night'][0 if e['night'] else 1]}.")
     return "\n".join(lines)
 

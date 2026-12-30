@@ -14,6 +14,8 @@ benchmark.
   laid down, and `claims` and `launch` did. The Core and the headline do not change; a Frontier count made before cannot be compared with one made now.
 - `play` opens two deeds to each party in place of three from point 5 up (levels 3 to 6), and the worth of an even guess in its second part follows from that. 27% of the Claude
   replies at those points were cut at the output limit; now 9% are, most of them of Sonnet 5.6 at high effort. Answers to `play` at levels 3 to 6 made under 0.6.0 cannot be compared with new ones.
+- 25 wordings in 22 question types say more exactly what the program does. Two readers, GPT-6.3 Astra and the maintainer, went through 100 questions ([log](docs/experiments/before-1.0/E21-two-readers.md)). No correct answer changes. Four of the 25 were defects,
+  where the text left the answer open: `aggregation` at level 6, `agenda` from level 3, `delay` where a settlement is imposed, `principles` at level 6. Answers made under 0.6.0 were given to the old words.
 
 ## 0.6.0 (specification draft 0.6), 2026-12-29
 

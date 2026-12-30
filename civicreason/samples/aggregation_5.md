@@ -279,7 +279,7 @@ Computed answer: `FINAL: {"a": [16, 18, 21, 28, 29, 59, 64, 66, 70, 111, 113, 12
 ## Question 2
 
 ```
-Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest such group if the platform must adopt the Broulaen Tariff and must reject the Prunen Bond?
+Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest group that endorses one and the same platform, if that platform must adopt the Broulaen Tariff and must reject the Prunen Bond?
 In each case exactly one group is the largest. Give each answer as a list of stakeholder numbers (the numbers that start the lines above).
 End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}
 ```

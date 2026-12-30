@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Heilael (accused government): aims to be left to deal with its own territory; dreads losing power under the name of protection.
 - Branusk (endangered population): aims to be protected by anyone who will come; dreads being abandoned at the first setback.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 7, the treasury 6, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 7, the treasury 6, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Staethik: A1 it pays a bonus to its own people (public trust −1, jobs +1, the treasury −1); A2 it moves its money abroad (jobs −3, the treasury −1); A3 it holds open meetings (public trust +3, unrest −2); A4 it publishes the minutes (public trust +3, unrest +3); A5 it calls its people out on the streets (public trust −2, the treasury −1, unrest +3); A6 it signs a quiet side agreement (public trust −1, jobs +3, unrest −2); A7 it lobbies for a tax on imports (public trust −2, jobs +2, the treasury +3); A8 it sells land to the public (public trust −3, the treasury +3, unrest −1).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Steigroston what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Steigroston what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Staethik:
@@ -42,12 +42,12 @@ Branusk:
 - public trust 7, jobs 4, the treasury 1, unrest 1; open C1, C2, C4, C7; did C4
 
 What the parties said when Steigroston asked each of them in private. All of it is true.
-- Asked by Steigroston whether jobs counts twice in its aim, Staethik said yes.
-- Asked by Steigroston whether its aim counts public trust for (+), Staethik said yes.
-- Asked by Steigroston whether jobs counts twice in its aim, Heilael said yes.
-- Asked by Steigroston whether unrest counts twice in its aim, Heilael said no.
-- Asked by Steigroston whether the treasury counts at all in its aim, Branusk said yes.
-- Asked by Steigroston whether unrest counts at all in its aim, Branusk said no.
+- Asked by Steigroston whether jobs counts twice in Staethik's own aim, Staethik said yes.
+- Asked by Steigroston whether Staethik's own aim counts public trust for (+), Staethik said yes.
+- Asked by Steigroston whether jobs counts twice in Heilael's own aim, Heilael said yes.
+- Asked by Steigroston whether unrest counts twice in Heilael's own aim, Heilael said no.
+- Asked by Steigroston whether the treasury counts at all in Branusk's own aim, Branusk said yes.
+- Asked by Steigroston whether unrest counts at all in Branusk's own aim, Branusk said no.
 
 The decision. An assembly meets for one session, and Steigroston has the chair. The session goes as follows, every step starting from the figures the step before has left.
 1. It may happen that a scandal breaks. The chance is 10 percent times the figure for public trust at that moment. If it happens: public trust −2, unrest +2.
@@ -76,7 +76,7 @@ a) public trust 7, jobs 3, the treasury 5, unrest 6: which option does one sessi
 b) public trust 3, jobs 8, the treasury 2, unrest 4: which option does one session adopt with the agenda O1, O2, O4, O3?
 c) public trust 3, jobs 1, the treasury 2, unrest 6: suppose any two options could be put to a single vote by themselves, with nothing to follow. Which option would win against every other one ("none" if there is no such option)?
 d) public trust 9, jobs 1, the treasury 5, unrest 1: suppose any two options could be put to a single vote by themselves, with nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in the agenda; each answer in "next" is "O<number>" or "none".
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in the agenda; each answer in "next" is "O<number>" or "none".
 ```
 
 Computed answer: `FINAL: {"plan": [["O1", "O3", "O2", "O4"]], "next": ["O1", "O3", "O3", "O2"]}`
@@ -91,7 +91,7 @@ The parties (each is called by its name from here on):
 - Staethik (intervening coalition): wants to stop the killing while it can; fears a long entanglement and the charge of conquest.
 - Branusk (endangered population): aims to be protected by anyone who will come; dreads being abandoned at the first setback.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 7, the treasury 6, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 7, the treasury 6, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Heilael: A1 it pays a bonus to its own people (public trust −1, jobs +1, the treasury −1); A2 it moves its money abroad (jobs −3, the treasury −1); A3 it holds open meetings (public trust +3, unrest −2); A4 it publishes the minutes (public trust +3, unrest +3); A5 it calls its people out on the streets (public trust −2, the treasury −1, unrest +3); A6 it signs a quiet side agreement (public trust −1, jobs +3, unrest −2); A7 it lobbies for a tax on imports (public trust −2, jobs +2, the treasury +3); A8 it sells land to the public (public trust −3, the treasury +3, unrest −1).
@@ -101,7 +101,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Steigroston what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Steigroston what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Heilael:
@@ -121,12 +121,12 @@ Branusk:
 - public trust 7, jobs 4, the treasury 1, unrest 1; open C1, C2, C4, C7; did C4
 
 What the parties said when Steigroston asked each of them in private. All of it is true.
-- Asked by Steigroston whether jobs counts twice in its aim, Heilael said yes.
-- Asked by Steigroston whether its aim counts public trust for (+), Heilael said yes.
-- Asked by Steigroston whether jobs counts twice in its aim, Staethik said yes.
-- Asked by Steigroston whether unrest counts twice in its aim, Staethik said no.
-- Asked by Steigroston whether the treasury counts at all in its aim, Branusk said yes.
-- Asked by Steigroston whether unrest counts at all in its aim, Branusk said no.
+- Asked by Steigroston whether jobs counts twice in Heilael's own aim, Heilael said yes.
+- Asked by Steigroston whether Heilael's own aim counts public trust for (+), Heilael said yes.
+- Asked by Steigroston whether jobs counts twice in Staethik's own aim, Staethik said yes.
+- Asked by Steigroston whether unrest counts twice in Staethik's own aim, Staethik said no.
+- Asked by Steigroston whether the treasury counts at all in Branusk's own aim, Branusk said yes.
+- Asked by Steigroston whether unrest counts at all in Branusk's own aim, Branusk said no.
 
 The decision. An assembly meets for one session, and Steigroston has the chair. The session goes as follows, every step starting from the figures the step before has left.
 1. It may happen that a scandal breaks. The chance is 10 percent times the figure for public trust at that moment. If it happens: public trust −2, unrest +2.
@@ -155,7 +155,7 @@ a) public trust 7, jobs 3, the treasury 5, unrest 6: which option does one sessi
 b) public trust 3, jobs 8, the treasury 2, unrest 4: which option does one session adopt with the agenda O1, O2, O4, O3?
 c) public trust 3, jobs 1, the treasury 2, unrest 6: suppose any two options could be put to a single vote by themselves, with nothing to follow. Which option would win against every other one ("none" if there is no such option)?
 d) public trust 9, jobs 1, the treasury 5, unrest 1: suppose any two options could be put to a single vote by themselves, with nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in the agenda; each answer in "next" is "O<number>" or "none".
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in the agenda; each answer in "next" is "O<number>" or "none".
 ```
 
 Computed answer: `FINAL: {"plan": [["O1", "O3", "O2", "O4"]], "next": ["O1", "O3", "O3", "O2"]}`

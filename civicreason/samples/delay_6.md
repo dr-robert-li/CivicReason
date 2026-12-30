@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Stokrel (recipient government): wants to have the money without the instructions; fears reforms that cost it its supporters.
 - Toupoth (poor households of the recipient): hopes to get the help that is meant for it; worries about being the hostage in someone else's bargain.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 4, the treasury 6, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 4, the treasury 6, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Kraenark: A1 it pays into the common fund (jobs −3, the treasury +1, unrest −3); A2 it starts hiring (jobs +1, the treasury −3); A3 it slows its work down (jobs −3, unrest +1); A4 it asks for a public inquiry (public trust +3, the treasury −3, unrest +3); A5 it signs a quiet side agreement (public trust −2, jobs +1, unrest −3); A6 it puts its projects on hold (public trust −1, jobs −3, the treasury +1); A7 it pays a bonus to its own people (public trust −1, jobs +3, the treasury −2); A8 it cuts its overtime (public trust +3, jobs −3, unrest +3).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Toupoth: C1 it closes a site (jobs −3, the treasury +3, unrest +2); C2 it opens its books (public trust +3, the treasury +3); C3 it takes on apprentices (public trust +1, jobs +1, the treasury −3); C4 it publishes the minutes (public trust +1, unrest +1); C5 it raises its prices (public trust −1, the treasury +2, unrest +1); C6 it brings its building work forward (jobs +2, the treasury −1, unrest −3); C7 it lends its own staff (public trust +1, jobs −2, the treasury +1); C8 it hands out relief (public trust +2, the treasury −2, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Stokrel meets a third of its budget with money from Kraenark, and Stokrel's agenda is about Kraenark: it is either exactly Kraenark's everyday aim, or exactly Kraenark's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Toupoth gets its food cards and clinic passes from Stokrel, and Toupoth's agenda is about Stokrel: it is either exactly Stokrel's everyday aim, or exactly Stokrel's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Kraenark's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Stokrel and Toupoth it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Hutraemu what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Hutraemu what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Kraenark:
@@ -65,15 +65,15 @@ Toupoth:
 - occasion 10: public trust 9, jobs 7, the treasury 4, unrest 5; open C1, C2, C3, C5; did C3
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Hutraemu is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Hutraemu has only these letters, which reached it by chance.
-- Asked by Hutraemu whether its agenda counts jobs for (+), Kraenark said yes.
-- Asked by Stokrel, in a letter that reached Hutraemu, whether public trust counts at all in its agenda, Kraenark said yes.
-- Asked by Hutraemu whether public trust counts twice in its agenda, Kraenark said no.
-- Asked by Hutraemu whether jobs counts twice in its agenda, Stokrel said yes.
-- Asked by Kraenark, in a letter that reached Hutraemu, whether its everyday aim counts public trust for (+), Stokrel said yes.
-- Asked by Hutraemu whether its everyday aim counts unrest for (+), Stokrel said yes.
-- Asked by Hutraemu whether jobs counts twice in its everyday aim, Toupoth said yes.
-- Asked by Kraenark, in a letter that reached Hutraemu, whether its everyday aim counts public trust for (+), Toupoth said no.
-- Asked by Hutraemu whether unrest counts twice in its everyday aim, Toupoth said no.
+- Asked by Hutraemu whether Kraenark's own agenda counts jobs for (+), Kraenark said yes.
+- Asked by Stokrel, in a letter that reached Hutraemu, whether public trust counts at all in Kraenark's own agenda, Kraenark said yes.
+- Asked by Hutraemu whether public trust counts twice in Kraenark's own agenda, Kraenark said no.
+- Asked by Hutraemu whether jobs counts twice in Stokrel's own agenda, Stokrel said yes.
+- Asked by Kraenark, in a letter that reached Hutraemu, whether Stokrel's own everyday aim counts public trust for (+), Stokrel said yes.
+- Asked by Hutraemu whether Stokrel's own everyday aim counts unrest for (+), Stokrel said yes.
+- Asked by Hutraemu whether jobs counts twice in Toupoth's own everyday aim, Toupoth said yes.
+- Asked by Kraenark, in a letter that reached Hutraemu, whether Toupoth's own everyday aim counts public trust for (+), Toupoth said no.
+- Asked by Hutraemu whether unrest counts twice in Toupoth's own everyday aim, Toupoth said no.
 
 The decision. Toupoth, Kraenark and Stokrel are in a standoff over conditions (sets what the recipient must do in return for the aid): one of them has to give way. From now on the parties do none of the deeds above. Before the first turn Hutraemu makes exactly one of the interventions below. Every step starts from the figures the step before has left.
 1. The intervention is made, and what it changes right now is changed.
@@ -84,12 +84,12 @@ The decision. Toupoth, Kraenark and Stokrel are in a standoff over conditions (s
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: public trust −2, the treasury −2, unrest +1.
 - If unrest stands at 10 at the end of a turn that was held, public order breaks down: the standoff is over, nobody has given way, there is no collapse of the talks on top, and the result is −20 whatever the other figures are.
 
-How a side decides. In its turn it compares two sets of figures, by the value of its aim (for both the aim in force as its turn finds the figures, after any change with which the turn begins): those right after its own concession, and those it expects if it holds. It concedes only if the first is higher; if they are equal it holds.
+How a side decides. In its turn it compares two sets of figures, by the value of its aim (for both the aim in force as its turn finds the figures, after any change with which the turn begins): those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
 Toupoth, Kraenark and Stokrel look ahead: knowing the other sides' aims, agendas and triggers and how each of them decides, each works out how the standoff will really end if it holds now, and expects the figures at that end (after a breakdown of public order: the figures as they stand then).
 
 Rules that come into force through what is done. Each is out of force at the start; once its condition is met at the end of a turn it is in force from then on, for good, also for a collapse that follows at once. A side that looks ahead foresees them.
 - Once Stokrel has held for the first time, every turn begins, before the side to move decides, with this change: public trust +1, jobs +1.
-- Once public trust stands at 6 or more at the end of a turn, a concession by Toupoth brings, whatever the intervention: public trust −3, jobs +3, the treasury +3.
+- Once public trust stands at 6 or more at the end of a turn, a concession by Toupoth brings, instead of anything said before and whatever the intervention: public trust −3, jobs +3, the treasury +3.
 - Once Toupoth has held for the first time, a collapse of the talks brings, instead: jobs +1, the treasury −1, unrest +1.
 
 Interventions. Whatever is not mentioned stays as described.
@@ -97,7 +97,7 @@ Interventions. Whatever is not mentioned stays as described.
 - I2: move the deadline. The standoff runs for at most 7 turns, not 10. Price, right now: jobs −1.
 - I3: move the deadline. The standoff runs for at most 9 turns, not 10. Price, right now: unrest +1.
 - I4: change what holding costs. Holding brings, instead: jobs −1, unrest +1 in turns 1 to 3, and public trust −2, jobs −1, unrest +1 in every turn from turn 4 on. Price, right now: the treasury −1.
-- I5: impose a settlement. Right now: public trust −2, jobs −2, the treasury −3, unrest +3. The standoff is over before the first turn, and nobody gives way.
+- I5: impose a settlement. Right now: public trust −2, jobs −2, the treasury −3, unrest +3. Step 2 still takes place. Then the standoff is over, before the first turn, and nobody gives way.
 - I6: change the terms for Stokrel. If Stokrel concedes, that brings, instead: public trust +2, jobs +2, unrest +3. Price, right now: jobs −1.
 - I7: change what holding costs. Holding brings, instead: public trust −2, unrest +1 in turns 1 to 3, and jobs −2, the treasury −1, unrest +1 in every turn from turn 4 on. Price, right now: jobs −1.
 
@@ -109,8 +109,8 @@ The result is counted once, at the end of the standoff: public trust + jobs + th
 ```
 Question. (1) Which intervention brings the highest average result, the event being as likely as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what an intervention brings, so a good one that is not the best may earn part.
 (2) Under I6 and I7, each taken by itself: in which turn does a side give way? Give the number of the turn, or 0 if nobody gives way. Name the likeliest answer.
-And which of the interventions makes it most likely that Kraenark is the side that gives way, in whatever turn?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I6": <number>, "I7": <number>}, "gives way": "I<number>"}
+And which of all the interventions listed above makes it most likely that Kraenark is the side that gives way, in whatever turn?
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I6": <number>, "I7": <number>}, "gives way": "I<number>"}
 ```
 
 Computed answer: `FINAL: {"intervention": "I1", "turn": {"I6": 2, "I7": 0}, "gives way": "I6"}`

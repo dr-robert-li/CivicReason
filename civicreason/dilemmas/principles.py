@@ -216,7 +216,7 @@ def _rule_text(w, rule):
             "worst_off": f"the plan under which the lowest of the three standings {end} is highest.",
             "sum": f"the plan with the highest sum of the three standings {end}.",
             "gainers": f"the plan under which the most parties gain. A party gains if its standing {end} is higher than its standing now.",
-            "floor": f"the plan with the highest result for {w['polity']}, but a plan counts as −{-LOW} if {end} public trust, jobs or the treasury is below {f} or unrest is above {10 - f}.",
+            "floor": f"the plan with the highest result for {w['polity']}, but a plan counts as −{-LOW} if {end} public trust, jobs or the treasury is below {f} or unrest is above {10 - f}." + (f" This holds after a breakdown as well, in place of the −{-OVER}." if w["tip"] else ""),
             "loss": f"the plan under which the largest loss is smallest. A party's loss is its standing now minus its standing {end}; if no party has a loss above 0, the largest loss is 0."}[rule]
 
 

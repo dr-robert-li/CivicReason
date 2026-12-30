@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Droufi (younger voters): hopes to have its vote count for something; worries about decades of living under choices made by others.
 - Hinas (young people without a vote): aims to be heard before it is of age; dreads being the subject of every plan and party to none.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 4, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 4, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Drougor: A1 it accepts a lower rate (public trust +3, jobs −1, unrest −1); A2 it raises its prices (public trust −1, the treasury +1, unrest +2); A3 it goes to court (jobs −1, the treasury −1, unrest −3); A4 it cuts its overtime (public trust +2, jobs −1, unrest +3); A5 it puts its projects on hold (public trust −2, jobs −3, the treasury +3); A6 it pays into the common fund (jobs −3, the treasury +1, unrest −3); A7 it moves its money abroad (jobs −1, the treasury −1); A8 it lends its own staff (public trust +1, jobs −3, the treasury +1).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Hinas: C1 it calls its people out on the streets (public trust −3, the treasury −1, unrest +1); C2 it takes on apprentices (public trust +1, jobs +1, the treasury −3); C3 it demands early repayment (the treasury −3, unrest +2); C4 it asks for a public inquiry (public trust +1, the treasury −2, unrest +1); C5 it starts hiring (jobs +1, the treasury −2); C6 it sells land to the public (public trust −2, the treasury +3, unrest −2); C7 it signs a quiet side agreement (public trust −1, jobs +3, unrest −2); C8 it closes a site (jobs −2, the treasury +2, unrest +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Droufi lives for the most part in houses that belong to Drougor, and Droufi's agenda is about Drougor: it is either exactly Drougor's everyday aim, or exactly Drougor's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Hinas goes to the schools and clubs that Droufi has just left, and Hinas's agenda is about Droufi: it is either exactly Droufi's everyday aim, or exactly Droufi's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 6 to 10 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Drougor's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Droufi and Hinas it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Brouprulith what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Brouprulith what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Drougor:
@@ -65,24 +65,24 @@ Hinas:
 - occasion 10: public trust 3, jobs 2, the treasury 1, unrest 5; open C2, C3, C5, C6; did C2
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Brouprulith is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Brouprulith has only these letters, which reached it by chance.
-- Asked by Brouprulith whether jobs counts at all in its everyday aim, Drougor said no.
-- Asked by Hinas, in a letter that reached Brouprulith, whether its everyday aim counts the treasury for (+), Drougor said no.
-- Asked by Brouprulith whether jobs counts twice in its agenda, Drougor said yes.
-- Asked by Hinas, in a letter that reached Brouprulith, whether its agenda counts public trust for (+), Drougor said yes.
-- Asked by Brouprulith whether the treasury counts twice in its everyday aim, Drougor said no.
-- Asked by Droufi, in a letter that reached Brouprulith, whether its agenda counts unrest for (+), Drougor said yes.
-- Asked by Brouprulith whether jobs counts at all in its everyday aim, Droufi said no.
-- Asked by Hinas, in a letter that reached Brouprulith, whether the treasury counts at all in its everyday aim, Droufi said yes.
-- Asked by Brouprulith whether its agenda counts jobs for (+), Droufi said no.
-- Asked by Drougor, in a letter that reached Brouprulith, whether its everyday aim counts unrest for (+), Droufi said no.
-- Asked by Brouprulith whether public trust counts at all in its everyday aim, Droufi said yes.
-- Asked by Drougor, in a letter that reached Brouprulith, whether public trust counts at all in its agenda, Droufi said yes.
-- Asked by Brouprulith whether public trust counts at all in its agenda, Hinas said no.
-- Asked by Droufi, in a letter that reached Brouprulith, whether its agenda counts the treasury for (+), Hinas said yes.
-- Asked by Brouprulith whether jobs counts at all in its agenda, Hinas said yes.
-- Asked by Droufi, in a letter that reached Brouprulith, whether its agenda counts unrest for (+), Hinas said yes.
-- Asked by Brouprulith whether public trust counts at all in its everyday aim, Hinas said no.
-- Asked by Droufi, in a letter that reached Brouprulith, whether the treasury counts at all in its agenda, Hinas said no.
+- Asked by Brouprulith whether jobs counts at all in Drougor's own everyday aim, Drougor said no.
+- Asked by Hinas, in a letter that reached Brouprulith, whether Drougor's own everyday aim counts the treasury for (+), Drougor said no.
+- Asked by Brouprulith whether jobs counts twice in Drougor's own agenda, Drougor said yes.
+- Asked by Hinas, in a letter that reached Brouprulith, whether Drougor's own agenda counts public trust for (+), Drougor said yes.
+- Asked by Brouprulith whether the treasury counts twice in Drougor's own everyday aim, Drougor said no.
+- Asked by Droufi, in a letter that reached Brouprulith, whether Drougor's own agenda counts unrest for (+), Drougor said yes.
+- Asked by Brouprulith whether jobs counts at all in Droufi's own everyday aim, Droufi said no.
+- Asked by Hinas, in a letter that reached Brouprulith, whether the treasury counts at all in Droufi's own everyday aim, Droufi said yes.
+- Asked by Brouprulith whether Droufi's own agenda counts jobs for (+), Droufi said no.
+- Asked by Drougor, in a letter that reached Brouprulith, whether Droufi's own everyday aim counts unrest for (+), Droufi said no.
+- Asked by Brouprulith whether public trust counts at all in Droufi's own everyday aim, Droufi said yes.
+- Asked by Drougor, in a letter that reached Brouprulith, whether public trust counts at all in Droufi's own agenda, Droufi said yes.
+- Asked by Brouprulith whether public trust counts at all in Hinas's own agenda, Hinas said no.
+- Asked by Droufi, in a letter that reached Brouprulith, whether Hinas's own agenda counts the treasury for (+), Hinas said yes.
+- Asked by Brouprulith whether jobs counts at all in Hinas's own agenda, Hinas said yes.
+- Asked by Droufi, in a letter that reached Brouprulith, whether Hinas's own agenda counts unrest for (+), Hinas said yes.
+- Asked by Brouprulith whether public trust counts at all in Hinas's own everyday aim, Hinas said no.
+- Asked by Droufi, in a letter that reached Brouprulith, whether the treasury counts at all in Hinas's own agenda, Hinas said no.
 
 The package. There are 3 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Brouprulith takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -109,12 +109,12 @@ A package is a measure for each of the 3 rounds and the split of the purse, all 
 
 ```
 Question. (1) Which package has the highest chance of meeting all three demands together? The chance is taken over the event happening or not in each round, as stated. Where what is known leaves more than one possibility for what the parties want, the chance is averaged over all that are left, each by how likely it is. Credit grows with the chance, so a good package that is not the best earns part.
-(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and suppose the event happens in no round. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
+(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and leave out the event altogether, whatever its chance would be. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
 a) Droufi at least 7, Hinas at least 1
 b) Drougor at least 2, Droufi at least 1
 c) Droufi at least 1, Hinas at least 9
 d) Drougor at least 24, Droufi at least 4
-"measures" lists the measure of each round in order, "pay" what Drougor, Droufi and Hinas are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Drougor, Droufi and Hinas are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M2", "M3", "M2"], "pay": [0, 0, 5], "together": ["yes", "yes", "yes", "no"]}`

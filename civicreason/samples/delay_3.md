@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Leisund (maker): hopes to earn what it says its research cost and risked; worries about having its discovery taken at a price set by the buyer.
 - Beteis (other patients in the system): wants to keep the services it relies on; fears paying for the cure with its own care.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 3, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 3, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Mypeirk: A1 it sells land to the public (public trust −2, the treasury +1, unrest −3); A2 it signs a quiet side agreement (public trust −1, jobs +2, unrest −2); A3 it asks for a public inquiry (public trust +3, the treasury −1, unrest +2); A4 it moves its money abroad (jobs −3, the treasury −3); A5 it demands early repayment (the treasury −3, unrest +2); A6 it publishes the minutes (public trust +3, unrest +2); A7 it accepts a lower rate (public trust +2, jobs −3, unrest −1); A8 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −1).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Beteis: C1 it calls its people out on the streets (public trust −3, the treasury −3, unrest +1); C2 it starts hiring (jobs +2, the treasury −1); C3 it lends its own staff (public trust +3, jobs −2, the treasury +2); C4 it closes a site (jobs −3, the treasury +3, unrest +2); C5 it raises its prices (public trust −3, the treasury +3, unrest +1); C6 it cuts its overtime (public trust +2, jobs −2, unrest +3); C7 it slows its work down (jobs −3, unrest +1); C8 it takes on apprentices (public trust +2, jobs +1, the treasury −2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Grileikrein what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Grileikrein what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Mypeirk:
@@ -69,15 +69,15 @@ Beteis:
 - public trust 2, jobs 1, the treasury 2, unrest 9; open C1, C3, C5, C8; did C3
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Grileikrein is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Grileikrein has only these letters, which reached it by chance.
-- Asked by Grileikrein whether its everyday aim counts jobs for (+), Mypeirk said no.
-- Asked by Leisund, in a letter that reached Grileikrein, whether public trust counts at all in its everyday aim, Mypeirk said yes.
-- Asked by Grileikrein whether its everyday aim counts unrest for (+), Mypeirk said yes.
-- Asked by Grileikrein whether unrest counts at all in its agenda, Leisund said no.
-- Asked by Beteis, in a letter that reached Grileikrein, whether its agenda counts public trust for (+), Leisund said no.
-- Asked by Grileikrein whether unrest counts at all in its everyday aim, Leisund said yes.
-- Asked by Grileikrein whether its agenda counts unrest for (+), Beteis said yes.
-- Asked by Leisund, in a letter that reached Grileikrein, whether the treasury counts at all in its agenda, Beteis said no.
-- Asked by Grileikrein whether its everyday aim counts public trust for (+), Beteis said yes.
+- Asked by Grileikrein whether Mypeirk's own everyday aim counts jobs for (+), Mypeirk said no.
+- Asked by Leisund, in a letter that reached Grileikrein, whether public trust counts at all in Mypeirk's own everyday aim, Mypeirk said yes.
+- Asked by Grileikrein whether Mypeirk's own everyday aim counts unrest for (+), Mypeirk said yes.
+- Asked by Grileikrein whether unrest counts at all in Leisund's own agenda, Leisund said no.
+- Asked by Beteis, in a letter that reached Grileikrein, whether Leisund's own agenda counts public trust for (+), Leisund said no.
+- Asked by Grileikrein whether unrest counts at all in Leisund's own everyday aim, Leisund said yes.
+- Asked by Grileikrein whether Beteis's own agenda counts unrest for (+), Beteis said yes.
+- Asked by Leisund, in a letter that reached Grileikrein, whether the treasury counts at all in Beteis's own agenda, Beteis said no.
+- Asked by Grileikrein whether Beteis's own everyday aim counts public trust for (+), Beteis said yes.
 
 The decision. Leisund, Mypeirk and Beteis are in a standoff over price cap (a ceiling on what the fund will pay): one of them has to give way. From now on the parties do none of the deeds above. Before the first turn Grileikrein makes exactly one of the interventions below. Every step starts from the figures the step before has left.
 1. The intervention is made, and what it changes right now is changed.
@@ -87,12 +87,12 @@ The decision. Leisund, Mypeirk and Beteis are in a standoff over price cap (a ce
 - If it holds, the turn is lost, and that brings: unrest +1 in turns 1 to 2, and jobs −1, unrest +1 in every turn from turn 3 on.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: public trust −2, the treasury −1, unrest +1.
 
-How a side decides. In its turn it compares two sets of figures, by the value of its aim (for both the aim in force as its turn finds the figures): those right after its own concession, and those it expects if it holds. It concedes only if the first is higher; if they are equal it holds.
+How a side decides. In its turn it compares two sets of figures, by the value of its aim (for both the aim in force as its turn finds the figures): those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
 Mypeirk expects that after holding the next side concedes in the next turn: the figures as they stand, then the change of holding in this turn, then the change of the next side's concession. In the last turn it reckons with the change of holding and then the collapse. It thinks of nothing else that may come.
 Leisund and Beteis look ahead: knowing the other sides' aims, agendas and triggers and how each of them decides, each works out how the standoff will really end if it holds now, and expects the figures at that end.
 
 Interventions. Whatever is not mentioned stays as described.
-- I1: impose a settlement. Right now: jobs −2, the treasury +2, unrest +2. The standoff is over before the first turn, and nobody gives way.
+- I1: impose a settlement. Right now: jobs −2, the treasury +2, unrest +2. Step 2 still takes place. Then the standoff is over, before the first turn, and nobody gives way.
 - I2: send Mypeirk an adviser. Mypeirk then looks ahead as well. Price, right now: the treasury −1.
 - I3: change what holding costs. Holding brings, instead: public trust −1 in every turn. Price, right now: jobs −1.
 - I4: send Mypeirk an adviser. Mypeirk then looks ahead as well. Price, right now: public trust −1.
@@ -106,8 +106,8 @@ The result is counted once, at the end of the standoff: public trust + jobs + th
 ```
 Question. (1) Which intervention brings the highest average result, the event being as likely as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what an intervention brings, so a good one that is not the best may earn part.
 (2) Under I2 and I5, each taken by itself: in which turn does a side give way? Give the number of the turn, or 0 if nobody gives way. Name the likeliest answer.
-And which of the interventions makes it most likely that Leisund is the side that gives way, in whatever turn?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I2": <number>, "I5": <number>}, "gives way": "I<number>"}
+And which of all the interventions listed above makes it most likely that Leisund is the side that gives way, in whatever turn?
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I2": <number>, "I5": <number>}, "gives way": "I<number>"}
 ```
 
 Computed answer: `FINAL: {"intervention": "I5", "turn": {"I2": 4, "I5": 1}, "gives way": "I5"}`

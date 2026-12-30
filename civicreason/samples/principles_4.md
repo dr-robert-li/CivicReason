@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Prasand (new firms): hopes to grow without being held back to spare its rivals; worries about paying for the decline of those it replaced.
 - Brothei (mill towns): wants to keep a reason for people to stay; fears becoming a place that the young leave.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 4, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 4, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Drifound: A1 it moves its money abroad (jobs −3, the treasury −3); A2 it hands out relief (public trust +2, the treasury −1, unrest −2); A3 it puts its projects on hold (public trust −3, jobs −2, the treasury +2); A4 it holds open meetings (public trust +2, unrest −1); A5 it brings its building work forward (jobs +1, the treasury −1, unrest −2); A6 it publishes the minutes (public trust +3, unrest +3); A7 it closes a site (jobs −1, the treasury +1, unrest +3); A8 it demands early repayment (the treasury −2, unrest +2).
@@ -20,10 +20,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Brothei: C1 it lends its own staff (public trust +3, jobs −2, the treasury +2); C2 it starts hiring (jobs +1, the treasury −3); C3 it slows its work down (jobs −1, unrest +2); C4 it calls its people out on the streets (public trust −3, the treasury −1, unrest +1); C5 it raises its prices (public trust −3, the treasury +1, unrest +2); C6 it lobbies for a tax on imports (public trust −3, jobs +1, the treasury +2); C7 it opens its books (public trust +1, the treasury +3); C8 it pays into the common fund (jobs −3, the treasury +2, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Prasand hires many of its engineers and foremen from Drifound, and Prasand's agenda is about Drifound: it is either exactly Drifound's everyday aim, or exactly Drifound's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Sasavesk what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Sasavesk what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Drifound:
@@ -65,15 +65,15 @@ Brothei:
 - public trust 7, jobs 1, the treasury 1, unrest 3; open C1, C2, C4, C7; did C7
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Sasavesk is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Sasavesk has only these letters, which reached it by chance.
-- Asked by Sasavesk whether jobs counts at all in its everyday aim, Drifound said no.
-- Asked by Brothei, in a letter that reached Sasavesk, whether unrest counts at all in its agenda, Drifound said yes.
-- Asked by Sasavesk whether jobs counts at all in its agenda, Drifound said no.
-- Asked by Sasavesk whether the treasury counts twice in its agenda, Prasand said no.
-- Asked by Drifound, in a letter that reached Sasavesk, whether its agenda counts jobs for (+), Prasand said no.
-- Asked by Sasavesk whether the treasury counts at all in its everyday aim, Prasand said no.
-- Asked by Sasavesk whether its agenda counts unrest for (+), Brothei said no.
-- Asked by Prasand, in a letter that reached Sasavesk, whether jobs counts at all in its agenda, Brothei said yes.
-- Asked by Sasavesk whether unrest counts twice in its agenda, Brothei said no.
+- Asked by Sasavesk whether jobs counts at all in Drifound's own everyday aim, Drifound said no.
+- Asked by Brothei, in a letter that reached Sasavesk, whether unrest counts at all in Drifound's own agenda, Drifound said yes.
+- Asked by Sasavesk whether jobs counts at all in Drifound's own agenda, Drifound said no.
+- Asked by Sasavesk whether the treasury counts twice in Prasand's own agenda, Prasand said no.
+- Asked by Drifound, in a letter that reached Sasavesk, whether Prasand's own agenda counts jobs for (+), Prasand said no.
+- Asked by Sasavesk whether the treasury counts at all in Prasand's own everyday aim, Prasand said no.
+- Asked by Sasavesk whether Brothei's own agenda counts unrest for (+), Brothei said no.
+- Asked by Prasand, in a letter that reached Sasavesk, whether jobs counts at all in Brothei's own agenda, Brothei said yes.
+- Asked by Sasavesk whether unrest counts twice in Brothei's own agenda, Brothei said no.
 
 The decision. Sasavesk adopts one of the plans on the table and carries it out. A plan says which measure is taken in each round. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Sasavesk takes the measure that the plan names for this round.
@@ -112,7 +112,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 ```
 Question. (1) Which plan does each principle select? Where what is known leaves more than one possibility for what the parties want, the number that a principle goes by (the result, the lowest standing, the sum, how many gain, the largest loss) is worked out for each possibility by itself and then averaged over all that are left, each by how likely it is; the principle selects the plan with the best average. Credit grows with what a plan comes to under the principle, so a good plan that is not the best may earn part.
 (2) For each of P2, P5 and P6, name another plan on the table that at least two of the three parties would be better off with, that is, have a higher standing at the end (as high is not enough). Name the plan for which it is most likely that this is so, given what is known; it need not be the same two parties in every possibility.
-The two parts count the same, and within a part every answer counts the same. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "floor": "P<number>", "loss": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P5>", "<plan rather than P6>"]}
+The two parts count the same, and within a part every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "floor": "P<number>", "loss": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P5>", "<plan rather than P6>"]}
 ```
 
 Computed answer: `FINAL: {"total": "P4", "worst_off": "P6", "sum": "P4", "gainers": "P3", "floor": "P6", "loss": "P2", "rather": ["P4", "P6", "P2"]}`

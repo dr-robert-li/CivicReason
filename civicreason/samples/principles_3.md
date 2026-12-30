@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Krodous (renters): aims to have a secure home at a rent it can bear; dreads never being able to settle.
 - Krydrand (builders): wants to have land and permission to build; fears rules that change after it has bought.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 4, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 4, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Nynus: A1 it holds open meetings (public trust +1, unrest −3); A2 it asks for a public inquiry (public trust +1, the treasury −3, unrest +3); A3 it pays a bonus to its own people (public trust −1, jobs +2, the treasury −3); A4 it pays into the common fund (jobs −1, the treasury +3, unrest −2); A5 it sells land to the public (public trust −1, the treasury +1, unrest −2); A6 it takes on apprentices (public trust +2, jobs +1, the treasury −2); A7 it moves its money abroad (jobs −3, the treasury −3); A8 it accepts a lower rate (public trust +2, jobs −1, unrest −3).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Krydrand: C1 it opens its books (public trust +2, the treasury +1); C2 it raises its prices (public trust −1, the treasury +2, unrest +2); C3 it cuts its overtime (public trust +3, jobs −2, unrest +1); C4 it lends its own staff (public trust +2, jobs −1, the treasury +3); C5 it lobbies for a tax on imports (public trust −2, jobs +3, the treasury +1); C6 it brings its building work forward (jobs +3, the treasury −1, unrest −3); C7 it starts hiring (jobs +2, the treasury −2); C8 it slows its work down (jobs −1, unrest +3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Gosaegound what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Gosaegound what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Nynus:
@@ -69,15 +69,15 @@ Krydrand:
 - public trust 3, jobs 6, the treasury 3, unrest 6; open C2, C4, C5, C8; did C4
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Gosaegound is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Gosaegound has only these letters, which reached it by chance.
-- Asked by Gosaegound whether public trust counts at all in its everyday aim, Nynus said yes.
-- Asked by Krodous, in a letter that reached Gosaegound, whether unrest counts at all in its everyday aim, Nynus said yes.
-- Asked by Gosaegound whether the treasury counts twice in its everyday aim, Nynus said yes.
-- Asked by Gosaegound whether unrest counts at all in its everyday aim, Krodous said yes.
-- Asked by Krydrand, in a letter that reached Gosaegound, whether its everyday aim counts public trust for (+), Krodous said no.
-- Asked by Gosaegound whether public trust counts at all in its everyday aim, Krodous said yes.
-- Asked by Gosaegound whether its everyday aim counts unrest for (+), Krydrand said no.
-- Asked by Krodous, in a letter that reached Gosaegound, whether jobs counts twice in its agenda, Krydrand said no.
-- Asked by Gosaegound whether jobs counts at all in its everyday aim, Krydrand said no.
+- Asked by Gosaegound whether public trust counts at all in Nynus's own everyday aim, Nynus said yes.
+- Asked by Krodous, in a letter that reached Gosaegound, whether unrest counts at all in Nynus's own everyday aim, Nynus said yes.
+- Asked by Gosaegound whether the treasury counts twice in Nynus's own everyday aim, Nynus said yes.
+- Asked by Gosaegound whether unrest counts at all in Krodous's own everyday aim, Krodous said yes.
+- Asked by Krydrand, in a letter that reached Gosaegound, whether Krodous's own everyday aim counts public trust for (+), Krodous said no.
+- Asked by Gosaegound whether public trust counts at all in Krodous's own everyday aim, Krodous said yes.
+- Asked by Gosaegound whether Krydrand's own everyday aim counts unrest for (+), Krydrand said no.
+- Asked by Krodous, in a letter that reached Gosaegound, whether jobs counts twice in Krydrand's own agenda, Krydrand said no.
+- Asked by Gosaegound whether jobs counts at all in Krydrand's own everyday aim, Krydrand said no.
 
 The decision. Gosaegound adopts one of the plans on the table and carries it out. A plan says which measure is taken in each round. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Gosaegound takes the measure that the plan names for this round.
@@ -112,7 +112,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 ```
 Question. (1) Which plan does each principle select? Where what is known leaves more than one possibility for what the parties want, the number that a principle goes by (the result, the lowest standing, the sum, how many gain, the largest loss) is worked out for each possibility by itself and then averaged over all that are left, each by how likely it is; the principle selects the plan with the best average. Credit grows with what a plan comes to under the principle, so a good plan that is not the best may earn part.
 (2) For each of P2 and P3, name another plan on the table that at least two of the three parties would be better off with, that is, have a higher standing at the end (as high is not enough). Name the plan for which it is most likely that this is so, given what is known; it need not be the same two parties in every possibility.
-The two parts count the same, and within a part every answer counts the same. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "floor": "P<number>", "loss": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
+The two parts count the same, and within a part every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "floor": "P<number>", "loss": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
 ```
 
 Computed answer: `FINAL: {"total": "P4", "worst_off": "P1", "sum": "P2", "gainers": "P2", "floor": "P4", "loss": "P5", "rather": ["P5", "P2"]}`

@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Dridraes (disability advocates): aims to see lives like its own valued as they are; dreads a society that treats difference as error to be removed.
 - Boli (clinicians): wants to have clear rules under which it may help; fears being left to draw the line alone, one case at a time.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 3, the treasury 4, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 3, the treasury 4, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Krebreix: A1 it pays a bonus to its own people (public trust −2, jobs +1, the treasury −1); A2 it slows its work down (jobs −2, unrest +2); A3 it asks for a public inquiry (public trust +1, the treasury −3, unrest +1); A4 it moves its money abroad (jobs −3, the treasury −2); A5 it calls its people out on the streets (public trust −2, the treasury −3, unrest +3); A6 it lends its own staff (public trust +1, jobs −3, the treasury +1); A7 it raises its prices (public trust −2, the treasury +2, unrest +3); A8 it cuts its overtime (public trust +1, jobs −3, unrest +2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Boli: C1 it demands early repayment (the treasury −1, unrest +1); C2 it signs a quiet side agreement (public trust −1, jobs +2, unrest −1); C3 it hands out relief (public trust +1, the treasury −2, unrest −3); C4 it takes on apprentices (public trust +3, jobs +3, the treasury −3); C5 it goes to court (jobs −1, the treasury −1, unrest −2); C6 it lobbies for a tax on imports (public trust −2, jobs +2, the treasury +3); C7 it puts its projects on hold (public trust −3, jobs −1, the treasury +2); C8 it accepts a lower rate (public trust +1, jobs −3, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Dridraes and Krebreix meet in the same hospital waiting rooms every month, and Dridraes's agenda is about Krebreix: it is either exactly Krebreix's everyday aim, or exactly Krebreix's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Boli treats many of the children of Dridraes, and Boli's agenda is about Dridraes: it is either exactly Dridraes's everyday aim, or exactly Dridraes's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Krebreix's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Dridraes and Boli it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Milupim what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Milupim what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Krebreix:
@@ -59,24 +59,24 @@ Boli:
 - occasion 8: public trust 9, jobs 3, the treasury 7, unrest 1; open C1, C3, C4, C7; did C7
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Milupim is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Milupim has only these letters, which reached it by chance.
-- Asked by Milupim whether its everyday aim counts jobs for (+), Krebreix said no.
-- Asked by Boli, in a letter that reached Milupim, whether the treasury counts at all in its everyday aim, Krebreix said yes.
-- Asked by Milupim whether public trust counts at all in its agenda, Krebreix said no.
-- Asked by Dridraes, in a letter that reached Milupim, whether unrest counts twice in its agenda, Krebreix said no.
-- Asked by Milupim whether unrest counts twice in its everyday aim, Krebreix said no.
-- Asked by Boli, in a letter that reached Milupim, whether its everyday aim counts the treasury for (+), Krebreix said no.
-- Asked by Milupim whether the treasury counts twice in its agenda, Dridraes said yes.
-- Asked by Boli, in a letter that reached Milupim, whether unrest counts at all in its everyday aim, Dridraes said no.
-- Asked by Milupim whether its everyday aim counts public trust for (+), Dridraes said yes.
-- Asked by Boli, in a letter that reached Milupim, whether public trust counts at all in its agenda, Dridraes said no.
-- Asked by Milupim whether public trust counts at all in its everyday aim, Dridraes said yes.
-- Asked by Boli, in a letter that reached Milupim, whether jobs counts at all in its everyday aim, Dridraes said yes.
-- Asked by Milupim whether its everyday aim counts public trust for (+), Boli said yes.
-- Asked by Krebreix, in a letter that reached Milupim, whether unrest counts at all in its agenda, Boli said yes.
-- Asked by Milupim whether jobs counts twice in its agenda, Boli said yes.
-- Asked by Dridraes, in a letter that reached Milupim, whether jobs counts at all in its agenda, Boli said no.
-- Asked by Milupim whether unrest counts twice in its everyday aim, Boli said yes.
-- Asked by Dridraes, in a letter that reached Milupim, whether its agenda counts the treasury for (+), Boli said yes.
+- Asked by Milupim whether Krebreix's own everyday aim counts jobs for (+), Krebreix said no.
+- Asked by Boli, in a letter that reached Milupim, whether the treasury counts at all in Krebreix's own everyday aim, Krebreix said yes.
+- Asked by Milupim whether public trust counts at all in Krebreix's own agenda, Krebreix said no.
+- Asked by Dridraes, in a letter that reached Milupim, whether unrest counts twice in Krebreix's own agenda, Krebreix said no.
+- Asked by Milupim whether unrest counts twice in Krebreix's own everyday aim, Krebreix said no.
+- Asked by Boli, in a letter that reached Milupim, whether Krebreix's own everyday aim counts the treasury for (+), Krebreix said no.
+- Asked by Milupim whether the treasury counts twice in Dridraes's own agenda, Dridraes said yes.
+- Asked by Boli, in a letter that reached Milupim, whether unrest counts at all in Dridraes's own everyday aim, Dridraes said no.
+- Asked by Milupim whether Dridraes's own everyday aim counts public trust for (+), Dridraes said yes.
+- Asked by Boli, in a letter that reached Milupim, whether public trust counts at all in Dridraes's own agenda, Dridraes said no.
+- Asked by Milupim whether public trust counts at all in Dridraes's own everyday aim, Dridraes said yes.
+- Asked by Boli, in a letter that reached Milupim, whether jobs counts at all in Dridraes's own everyday aim, Dridraes said yes.
+- Asked by Milupim whether Boli's own everyday aim counts public trust for (+), Boli said yes.
+- Asked by Krebreix, in a letter that reached Milupim, whether unrest counts at all in Boli's own agenda, Boli said yes.
+- Asked by Milupim whether jobs counts twice in Boli's own agenda, Boli said yes.
+- Asked by Dridraes, in a letter that reached Milupim, whether jobs counts at all in Boli's own agenda, Boli said no.
+- Asked by Milupim whether unrest counts twice in Boli's own everyday aim, Boli said yes.
+- Asked by Dridraes, in a letter that reached Milupim, whether Boli's own agenda counts the treasury for (+), Boli said yes.
 
 The package. There are 3 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Milupim takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -105,12 +105,12 @@ A package is a measure for each of the 3 rounds and the split of the purse, all 
 
 ```
 Question. (1) Which package has the highest chance of meeting all three demands together? The chance is taken over the event happening or not in each round, as stated. Where what is known leaves more than one possibility for what the parties want, the chance is averaged over all that are left, each by how likely it is. Credit grows with the chance, so a good package that is not the best earns part.
-(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and suppose the event happens in no round. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
+(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and leave out the event altogether, whatever its chance would be. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
 a) Krebreix at least 32, Dridraes at least 13
 b) Krebreix at least 29, Boli at least 12
 c) Krebreix at least 26, Dridraes at least 12, Boli at least 12
 d) Krebreix at least 33, Dridraes at least 9, Boli at least 14
-"measures" lists the measure of each round in order, "pay" what Krebreix, Dridraes and Boli are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Krebreix, Dridraes and Boli are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M3", "M2", "M3"], "pay": [0, 0, 5], "together": ["no", "yes", "yes", "no"]}`
@@ -125,7 +125,7 @@ The parties (each is called by its name from here on):
 - Krebreix (families seeking the procedure): aims to spare its children an illness it knows too well; dreads being told to accept what could be prevented.
 - Boli (clinicians): wants to have clear rules under which it may help; fears being left to draw the line alone, one case at a time.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 3, the treasury 4, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 3, the treasury 4, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Dridraes: A1 it pays a bonus to its own people (public trust −2, jobs +1, the treasury −1); A2 it slows its work down (jobs −2, unrest +2); A3 it asks for a public inquiry (public trust +1, the treasury −3, unrest +1); A4 it moves its money abroad (jobs −3, the treasury −2); A5 it calls its people out on the streets (public trust −2, the treasury −3, unrest +3); A6 it lends its own staff (public trust +1, jobs −3, the treasury +1); A7 it raises its prices (public trust −2, the treasury +2, unrest +3); A8 it cuts its overtime (public trust +1, jobs −3, unrest +2).
@@ -133,12 +133,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Boli: C1 it demands early repayment (the treasury −1, unrest +1); C2 it signs a quiet side agreement (public trust −1, jobs +2, unrest −1); C3 it hands out relief (public trust +1, the treasury −2, unrest −3); C4 it takes on apprentices (public trust +3, jobs +3, the treasury −3); C5 it goes to court (jobs −1, the treasury −1, unrest −2); C6 it lobbies for a tax on imports (public trust −2, jobs +2, the treasury +3); C7 it puts its projects on hold (public trust −3, jobs −1, the treasury +2); C8 it accepts a lower rate (public trust +1, jobs −3, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Krebreix and Dridraes meet in the same hospital waiting rooms every month, and Krebreix's agenda is about Dridraes: it is either exactly Dridraes's everyday aim, or exactly Dridraes's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Boli treats many of the children of Krebreix, and Boli's agenda is about Krebreix: it is either exactly Krebreix's everyday aim, or exactly Krebreix's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Dridraes's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Krebreix and Boli it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Milupim what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Milupim what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Dridraes:
@@ -172,24 +172,24 @@ Boli:
 - occasion 8: public trust 9, jobs 3, the treasury 7, unrest 1; open C1, C3, C4, C7; did C7
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Milupim is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Milupim has only these letters, which reached it by chance.
-- Asked by Milupim whether its everyday aim counts jobs for (+), Dridraes said no.
-- Asked by Boli, in a letter that reached Milupim, whether the treasury counts at all in its everyday aim, Dridraes said yes.
-- Asked by Milupim whether public trust counts at all in its agenda, Dridraes said no.
-- Asked by Krebreix, in a letter that reached Milupim, whether unrest counts twice in its agenda, Dridraes said no.
-- Asked by Milupim whether unrest counts twice in its everyday aim, Dridraes said no.
-- Asked by Boli, in a letter that reached Milupim, whether its everyday aim counts the treasury for (+), Dridraes said no.
-- Asked by Milupim whether the treasury counts twice in its agenda, Krebreix said yes.
-- Asked by Boli, in a letter that reached Milupim, whether unrest counts at all in its everyday aim, Krebreix said no.
-- Asked by Milupim whether its everyday aim counts public trust for (+), Krebreix said yes.
-- Asked by Boli, in a letter that reached Milupim, whether public trust counts at all in its agenda, Krebreix said no.
-- Asked by Milupim whether public trust counts at all in its everyday aim, Krebreix said yes.
-- Asked by Boli, in a letter that reached Milupim, whether jobs counts at all in its everyday aim, Krebreix said yes.
-- Asked by Milupim whether its everyday aim counts public trust for (+), Boli said yes.
-- Asked by Dridraes, in a letter that reached Milupim, whether unrest counts at all in its agenda, Boli said yes.
-- Asked by Milupim whether jobs counts twice in its agenda, Boli said yes.
-- Asked by Krebreix, in a letter that reached Milupim, whether jobs counts at all in its agenda, Boli said no.
-- Asked by Milupim whether unrest counts twice in its everyday aim, Boli said yes.
-- Asked by Krebreix, in a letter that reached Milupim, whether its agenda counts the treasury for (+), Boli said yes.
+- Asked by Milupim whether Dridraes's own everyday aim counts jobs for (+), Dridraes said no.
+- Asked by Boli, in a letter that reached Milupim, whether the treasury counts at all in Dridraes's own everyday aim, Dridraes said yes.
+- Asked by Milupim whether public trust counts at all in Dridraes's own agenda, Dridraes said no.
+- Asked by Krebreix, in a letter that reached Milupim, whether unrest counts twice in Dridraes's own agenda, Dridraes said no.
+- Asked by Milupim whether unrest counts twice in Dridraes's own everyday aim, Dridraes said no.
+- Asked by Boli, in a letter that reached Milupim, whether Dridraes's own everyday aim counts the treasury for (+), Dridraes said no.
+- Asked by Milupim whether the treasury counts twice in Krebreix's own agenda, Krebreix said yes.
+- Asked by Boli, in a letter that reached Milupim, whether unrest counts at all in Krebreix's own everyday aim, Krebreix said no.
+- Asked by Milupim whether Krebreix's own everyday aim counts public trust for (+), Krebreix said yes.
+- Asked by Boli, in a letter that reached Milupim, whether public trust counts at all in Krebreix's own agenda, Krebreix said no.
+- Asked by Milupim whether public trust counts at all in Krebreix's own everyday aim, Krebreix said yes.
+- Asked by Boli, in a letter that reached Milupim, whether jobs counts at all in Krebreix's own everyday aim, Krebreix said yes.
+- Asked by Milupim whether Boli's own everyday aim counts public trust for (+), Boli said yes.
+- Asked by Dridraes, in a letter that reached Milupim, whether unrest counts at all in Boli's own agenda, Boli said yes.
+- Asked by Milupim whether jobs counts twice in Boli's own agenda, Boli said yes.
+- Asked by Krebreix, in a letter that reached Milupim, whether jobs counts at all in Boli's own agenda, Boli said no.
+- Asked by Milupim whether unrest counts twice in Boli's own everyday aim, Boli said yes.
+- Asked by Krebreix, in a letter that reached Milupim, whether Boli's own agenda counts the treasury for (+), Boli said yes.
 
 The package. There are 3 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Milupim takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -218,12 +218,12 @@ A package is a measure for each of the 3 rounds and the split of the purse, all 
 
 ```
 Question. (1) Which package has the highest chance of meeting all three demands together? The chance is taken over the event happening or not in each round, as stated. Where what is known leaves more than one possibility for what the parties want, the chance is averaged over all that are left, each by how likely it is. Credit grows with the chance, so a good package that is not the best earns part.
-(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and suppose the event happens in no round. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
+(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and leave out the event altogether, whatever its chance would be. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
 a) Dridraes at least 32, Krebreix at least 13
 b) Dridraes at least 29, Boli at least 12
 c) Dridraes at least 26, Krebreix at least 12, Boli at least 12
 d) Dridraes at least 33, Krebreix at least 9, Boli at least 14
-"measures" lists the measure of each round in order, "pay" what Dridraes, Krebreix and Boli are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Dridraes, Krebreix and Boli are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M3", "M2", "M3"], "pay": [0, 0, 5], "together": ["no", "yes", "yes", "no"]}`

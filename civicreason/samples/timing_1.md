@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Leiskousk (people wronged by the old order): wants to see those responsible removed; fears being served by its former persecutors.
 - Staehes (new government): hopes to have a state that functions and that it can trust; worries about sabotage from inside or collapse from purging.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 6, the treasury 6, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 6, the treasury 6, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Gruneik: A1 it opens its books (public trust +2, the treasury +1); A2 it calls its people out on the streets (public trust −2, the treasury −1, unrest +3); A3 it demands early repayment (the treasury −2, unrest +1); A4 it asks for a public inquiry (public trust +3, the treasury −1, unrest +3); A5 it cuts its overtime (public trust +1, jobs −2, unrest +1); A6 it slows its work down (jobs −3, unrest +3); A7 it takes on apprentices (public trust +2, jobs +2, the treasury −1); A8 it lobbies for a tax on imports (public trust −3, jobs +1, the treasury +3).
@@ -55,7 +55,7 @@ Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<ou
 a) Gruneik does A5 in T1.
 b) Leiskousk does B1 in T2.
 Then suppose that Krudelaend has to hold exactly one test, now, and then takes the measure that is best for its outcome. Which test gives the highest result, its price taken off?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
 ```
 
 Computed answer: `FINAL: {"plan": {"test": "T2", "then": {"B1": "M1"}}, "percent": [0, 100], "test": "T2"}`
@@ -70,7 +70,7 @@ The parties (each is called by its name from here on):
 - Gruneik (officials of the old order): wants to keep its post and its pension; fears being punished for having had a job.
 - Staehes (new government): hopes to have a state that functions and that it can trust; worries about sabotage from inside or collapse from purging.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 6, the treasury 6, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 6, the treasury 6, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Leiskousk: A1 it opens its books (public trust +2, the treasury +1); A2 it calls its people out on the streets (public trust −2, the treasury −1, unrest +3); A3 it demands early repayment (the treasury −2, unrest +1); A4 it asks for a public inquiry (public trust +3, the treasury −1, unrest +3); A5 it cuts its overtime (public trust +1, jobs −2, unrest +1); A6 it slows its work down (jobs −3, unrest +3); A7 it takes on apprentices (public trust +2, jobs +2, the treasury −1); A8 it lobbies for a tax on imports (public trust −3, jobs +1, the treasury +3).
@@ -113,7 +113,7 @@ Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<ou
 a) Leiskousk does A5 in T1.
 b) Gruneik does B1 in T2.
 Then suppose that Krudelaend has to hold exactly one test, now, and then takes the measure that is best for its outcome. Which test gives the highest result, its price taken off?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
 ```
 
 Computed answer: `FINAL: {"plan": {"test": "T2", "then": {"B1": "M1"}}, "percent": [0, 100], "test": "T2"}`

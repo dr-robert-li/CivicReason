@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Tenaend (agency): wants to clear its caseload at a cost it can meet; fears being sent back to the backlog.
 - Hodax (group bearing most errors): hopes to be judged as fairly as anyone else; worries about a pattern that nobody is responsible for.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 7, the treasury 3, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 7, the treasury 3, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Prynusk: A1 it puts its projects on hold (public trust −2, jobs −2, the treasury +3); A2 it starts hiring (jobs +1, the treasury −2); A3 it takes on apprentices (public trust +3, jobs +1, the treasury −2); A4 it accepts a lower rate (public trust +3, jobs −2, unrest −1); A5 it closes a site (jobs −3, the treasury +1, unrest +3); A6 it lends its own staff (public trust +2, jobs −3, the treasury +3); A7 it slows its work down (jobs −1, unrest +3); A8 it opens its books (public trust +2, the treasury +1).
@@ -20,10 +20,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Hodax: C1 it sells land to the public (public trust −2, the treasury +2, unrest −2); C2 it asks for a public inquiry (public trust +2, the treasury −1, unrest +1); C3 it hands out relief (public trust +2, the treasury −1, unrest −3); C4 it signs a quiet side agreement (public trust −3, jobs +1, unrest −1); C5 it goes to court (jobs −3, the treasury −3, unrest −3); C6 it raises its prices (public trust −2, the treasury +1, unrest +2); C7 it moves its money abroad (jobs −3, the treasury −2); C8 it holds open meetings (public trust +3, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Tenaend is funded according to the number of cases Prynusk brings, and Tenaend's agenda is about Prynusk: it is either exactly Prynusk's everyday aim, or exactly Prynusk's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Miskoneil what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Miskoneil what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Prynusk:
@@ -65,15 +65,15 @@ Hodax:
 - public trust 3, jobs 2, the treasury 5, unrest 7; open C1, C2, C3, C6; did C1
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Miskoneil is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Miskoneil has only these letters, which reached it by chance.
-- Asked by Miskoneil whether jobs counts at all in its everyday aim, Prynusk said yes.
-- Asked by Tenaend, in a letter that reached Miskoneil, whether its agenda counts public trust for (+), Prynusk said no.
-- Asked by Miskoneil whether its everyday aim counts the treasury for (+), Prynusk said yes.
-- Asked by Miskoneil whether its agenda counts the treasury for (+), Tenaend said no.
-- Asked by Prynusk, in a letter that reached Miskoneil, whether unrest counts twice in its agenda, Tenaend said yes.
-- Asked by Miskoneil whether its everyday aim counts the treasury for (+), Tenaend said no.
-- Asked by Miskoneil whether public trust counts twice in its everyday aim, Hodax said yes.
-- Asked by Tenaend, in a letter that reached Miskoneil, whether its everyday aim counts public trust for (+), Hodax said yes.
-- Asked by Miskoneil whether the treasury counts twice in its everyday aim, Hodax said yes.
+- Asked by Miskoneil whether jobs counts at all in Prynusk's own everyday aim, Prynusk said yes.
+- Asked by Tenaend, in a letter that reached Miskoneil, whether Prynusk's own agenda counts public trust for (+), Prynusk said no.
+- Asked by Miskoneil whether Prynusk's own everyday aim counts the treasury for (+), Prynusk said yes.
+- Asked by Miskoneil whether Tenaend's own agenda counts the treasury for (+), Tenaend said no.
+- Asked by Prynusk, in a letter that reached Miskoneil, whether unrest counts twice in Tenaend's own agenda, Tenaend said yes.
+- Asked by Miskoneil whether Tenaend's own everyday aim counts the treasury for (+), Tenaend said no.
+- Asked by Miskoneil whether public trust counts twice in Hodax's own everyday aim, Hodax said yes.
+- Asked by Tenaend, in a letter that reached Miskoneil, whether Hodax's own everyday aim counts public trust for (+), Hodax said yes.
+- Asked by Miskoneil whether the treasury counts twice in Hodax's own everyday aim, Hodax said yes.
 
 The reform. Miskoneil wants to bring unrest to 2 or less. It puts from 1 to 3 steps before the parties, one after the other, in an order settled beforehand. A step is one of the measures below, and none is put forward twice.
 Before the first step it may happen that the largest lender pulls out; the chance is 70 percent. If it happens: jobs −1, the treasury −1, unrest +1. It cannot happen later.
@@ -105,7 +105,7 @@ a) The step brings public trust +2, jobs +1, the treasury +2, unrest −1. Veto:
 b) The step brings public trust +2. Veto: Prynusk, Hodax. They find public trust 1, jobs 6, the treasury 9, unrest 7.
 c) The step brings public trust +3, unrest +1. Veto: Prynusk, Tenaend. They find public trust 3, jobs 7, the treasury 8, unrest 7.
 d) The step brings public trust +1, jobs −1, the treasury −2, unrest +2. Veto: Tenaend, Hodax. They find public trust 5, jobs 8, the treasury 5, unrest 2.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>", "<d>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"order": ["M1", "M5", "M4"], "blocks": ["nobody", "AC", "AB", "BC"]}`

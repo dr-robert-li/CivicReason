@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Thystam (poor households): wants to get help when it needs it; fears losing the patron and gaining only a waiting list.
 - Thuzind (reformers): wants to see public help given by rule and not by favour; fears reforms that hurt the very people they are for.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 6, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 6, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Dinar: A1 it goes to court (jobs −2, the treasury −2, unrest −3); A2 it asks for a public inquiry (public trust +3, the treasury −3, unrest +3); A3 it pays a bonus to its own people (public trust −2, jobs +1, the treasury −3); A4 it accepts a lower rate (public trust +2, jobs −2, unrest −2); A5 it starts hiring (jobs +3, the treasury −2); A6 it moves its money abroad (jobs −2, the treasury −3); A7 it hands out relief (public trust +3, the treasury −2, unrest −3); A8 it opens its books (public trust +3, the treasury +3).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Thuzind: C1 it demands early repayment (the treasury −3, unrest +3); C2 it holds open meetings (public trust +1, unrest −3); C3 it takes on apprentices (public trust +3, jobs +2, the treasury −2); C4 it publishes the minutes (public trust +3, unrest +2); C5 it brings its building work forward (jobs +3, the treasury −2, unrest −1); C6 it puts its projects on hold (public trust −3, jobs −3, the treasury +3); C7 it slows its work down (jobs −1, unrest +3); C8 it calls its people out on the streets (public trust −2, the treasury −2, unrest +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Thystam gets its coal, school places and permits through Dinar, and Thystam's agenda is about Dinar: it is either exactly Dinar's everyday aim, or exactly Dinar's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Thuzind holds its legal advice evenings in the neighbourhoods of Thystam, and Thuzind's agenda is about Thystam: it is either exactly Thystam's everyday aim, or exactly Thystam's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At occasion 6 things turned for all three parties at once, and from that occasion on they had new agendas. Dinar's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Thystam and Thuzind it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Trouvigy what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Trouvigy what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Dinar:
@@ -65,15 +65,15 @@ Thuzind:
 - occasion 10: public trust 9, jobs 2, the treasury 9, unrest 3; open C1, C2, C6, C8; did C2
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Trouvigy is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Trouvigy has only these letters, which reached it by chance.
-- Asked by Trouvigy whether public trust counts twice in its everyday aim, Dinar said no.
-- Asked by Thystam, in a letter that reached Trouvigy, whether its everyday aim counts jobs for (+), Dinar said yes.
-- Asked by Trouvigy whether its everyday aim counts unrest for (+), Dinar said yes.
-- Asked by Trouvigy whether the treasury counts twice in its everyday aim, Thystam said yes.
-- Asked by Dinar, in a letter that reached Trouvigy, whether its agenda counts unrest for (+), Thystam said no.
-- Asked by Trouvigy whether its everyday aim counts unrest for (+), Thystam said no.
-- Asked by Trouvigy whether public trust counts twice in its agenda, Thuzind said yes.
-- Asked by Dinar, in a letter that reached Trouvigy, whether jobs counts twice in its everyday aim, Thuzind said yes.
-- Asked by Trouvigy whether its agenda counts the treasury for (+), Thuzind said no.
+- Asked by Trouvigy whether public trust counts twice in Dinar's own everyday aim, Dinar said no.
+- Asked by Thystam, in a letter that reached Trouvigy, whether Dinar's own everyday aim counts jobs for (+), Dinar said yes.
+- Asked by Trouvigy whether Dinar's own everyday aim counts unrest for (+), Dinar said yes.
+- Asked by Trouvigy whether the treasury counts twice in Thystam's own everyday aim, Thystam said yes.
+- Asked by Dinar, in a letter that reached Trouvigy, whether Thystam's own agenda counts unrest for (+), Thystam said no.
+- Asked by Trouvigy whether Thystam's own everyday aim counts unrest for (+), Thystam said no.
+- Asked by Trouvigy whether public trust counts twice in Thuzind's own agenda, Thuzind said yes.
+- Asked by Dinar, in a letter that reached Trouvigy, whether jobs counts twice in Thuzind's own everyday aim, Thuzind said yes.
+- Asked by Trouvigy whether Thuzind's own agenda counts the treasury for (+), Thuzind said no.
 
 The decision. Trouvigy does not decide round by round. It fixes one standing policy now, and the policy says which measure is taken in each round. There are 9 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Trouvigy takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -111,7 +111,7 @@ Question. (1) Which policy has the highest average result after 9 rounds? Where 
 - breaks down: at the end of some round, however late, unrest stands at 10 and public order breaks down.
 What is the fate of P1, P3 and P4, each starting from the figures as they stand now? Name the likeliest fate for each, given what is known.
 And the tipping point of P5: suppose unrest stood at another figure now, with the other three figures as stated. What is the lowest starting figure for unrest, from 0 to 10, with which P5 breaks down if followed for ever? Only the end of a round counts, so a start at 10 is not yet a breakdown; and a policy that breaks down from one figure need not do so from every higher one. If it breaks down from none of them, the answer is "never". Name the likeliest, given what is known.
-Parts (1) and (2) count the same, and within (2) every answer counts the same. End with a last line in exactly this form: FINAL: {"best": "P<number>", "fate": {"P1": "<fate>", "P3": "<fate>", "P4": "<fate>"}, "tipping": "<number or never>"}
+Parts (1) and (2) count the same, and within (2) every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"best": "P<number>", "fate": {"P1": "<fate>", "P3": "<fate>", "P4": "<fate>"}, "tipping": "<number or never>"}
 ```
 
 Computed answer: `FINAL: {"best": "P5", "fate": {"P1": "breaks down", "P3": "settles", "P4": "breaks down"}, "tipping": "6"}`

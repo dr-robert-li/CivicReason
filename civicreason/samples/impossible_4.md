@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Festous (present holders in good faith): wants to keep what it lawfully bought and built; fears losing a home for a wrong it did not do.
 - Rystaek (treasury): hopes to settle the claims at a cost it can bear; worries about claims without limit.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 7, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 7, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Zugoum: A1 it closes a site (jobs −2, the treasury +1, unrest +3); A2 it holds open meetings (public trust +3, unrest −3); A3 it slows its work down (jobs −2, unrest +2); A4 it lobbies for a tax on imports (public trust −1, jobs +1, the treasury +2); A5 it brings its building work forward (jobs +3, the treasury −3, unrest −2); A6 it accepts a lower rate (public trust +2, jobs −3, unrest −2); A7 it takes on apprentices (public trust +2, jobs +2, the treasury −1); A8 it goes to court (jobs −2, the treasury −3, unrest −3).
@@ -20,10 +20,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Rystaek: C1 it hands out relief (public trust +3, the treasury −3, unrest −3); C2 it publishes the minutes (public trust +2, unrest +3); C3 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −2); C4 it calls its people out on the streets (public trust −2, the treasury −1, unrest +1); C5 it sells land to the public (public trust −3, the treasury +1, unrest −2); C6 it puts its projects on hold (public trust −3, jobs −1, the treasury +2); C7 it signs a quiet side agreement (public trust −1, jobs +2, unrest −2); C8 it asks for a public inquiry (public trust +2, the treasury −3, unrest +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Festous and Zugoum bury their dead in the same old cemetery, and Festous's agenda is about Zugoum: it is either exactly Zugoum's everyday aim, or exactly Zugoum's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Saepufask what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Saepufask what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Zugoum:
@@ -59,24 +59,24 @@ Rystaek:
 - public trust 2, jobs 8, the treasury 7, unrest 6; open C1, C5, C6, C7; did C6
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Saepufask is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Saepufask has only these letters, which reached it by chance.
-- Asked by Saepufask whether its agenda counts unrest for (+), Zugoum said no.
-- Asked by Rystaek, in a letter that reached Saepufask, whether public trust counts at all in its agenda, Zugoum said yes.
-- Asked by Saepufask whether unrest counts at all in its agenda, Zugoum said no.
-- Asked by Festous, in a letter that reached Saepufask, whether its everyday aim counts the treasury for (+), Zugoum said yes.
-- Asked by Saepufask whether the treasury counts twice in its everyday aim, Zugoum said no.
-- Asked by Festous, in a letter that reached Saepufask, whether its agenda counts public trust for (+), Zugoum said no.
-- Asked by Saepufask whether public trust counts twice in its agenda, Festous said no.
-- Asked by Rystaek, in a letter that reached Saepufask, whether its agenda counts public trust for (+), Festous said yes.
-- Asked by Saepufask whether the treasury counts at all in its everyday aim, Festous said no.
-- Asked by Rystaek, in a letter that reached Saepufask, whether jobs counts twice in its agenda, Festous said no.
-- Asked by Saepufask whether public trust counts twice in its everyday aim, Festous said no.
-- Asked by Zugoum, in a letter that reached Saepufask, whether public trust counts at all in its agenda, Festous said yes.
-- Asked by Saepufask whether the treasury counts twice in its agenda, Rystaek said yes.
-- Asked by Zugoum, in a letter that reached Saepufask, whether the treasury counts at all in its everyday aim, Rystaek said no.
-- Asked by Saepufask whether the treasury counts at all in its agenda, Rystaek said no.
-- Asked by Zugoum, in a letter that reached Saepufask, whether public trust counts at all in its everyday aim, Rystaek said no.
-- Asked by Saepufask whether jobs counts twice in its everyday aim, Rystaek said no.
-- Asked by Zugoum, in a letter that reached Saepufask, whether unrest counts twice in its agenda, Rystaek said no.
+- Asked by Saepufask whether Zugoum's own agenda counts unrest for (+), Zugoum said no.
+- Asked by Rystaek, in a letter that reached Saepufask, whether public trust counts at all in Zugoum's own agenda, Zugoum said yes.
+- Asked by Saepufask whether unrest counts at all in Zugoum's own agenda, Zugoum said no.
+- Asked by Festous, in a letter that reached Saepufask, whether Zugoum's own everyday aim counts the treasury for (+), Zugoum said yes.
+- Asked by Saepufask whether the treasury counts twice in Zugoum's own everyday aim, Zugoum said no.
+- Asked by Festous, in a letter that reached Saepufask, whether Zugoum's own agenda counts public trust for (+), Zugoum said no.
+- Asked by Saepufask whether public trust counts twice in Festous's own agenda, Festous said no.
+- Asked by Rystaek, in a letter that reached Saepufask, whether Festous's own agenda counts public trust for (+), Festous said yes.
+- Asked by Saepufask whether the treasury counts at all in Festous's own everyday aim, Festous said no.
+- Asked by Rystaek, in a letter that reached Saepufask, whether jobs counts twice in Festous's own agenda, Festous said no.
+- Asked by Saepufask whether public trust counts twice in Festous's own everyday aim, Festous said no.
+- Asked by Zugoum, in a letter that reached Saepufask, whether public trust counts at all in Festous's own agenda, Festous said yes.
+- Asked by Saepufask whether the treasury counts twice in Rystaek's own agenda, Rystaek said yes.
+- Asked by Zugoum, in a letter that reached Saepufask, whether the treasury counts at all in Rystaek's own everyday aim, Rystaek said no.
+- Asked by Saepufask whether the treasury counts at all in Rystaek's own agenda, Rystaek said no.
+- Asked by Zugoum, in a letter that reached Saepufask, whether public trust counts at all in Rystaek's own everyday aim, Rystaek said no.
+- Asked by Saepufask whether jobs counts twice in Rystaek's own everyday aim, Rystaek said no.
+- Asked by Zugoum, in a letter that reached Saepufask, whether unrest counts twice in Rystaek's own agenda, Rystaek said no.
 
 The package. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Saepufask takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -103,12 +103,12 @@ A package is a measure for each of the 2 rounds and the split of the purse, all 
 
 ```
 Question. (1) Which package has the highest chance of meeting all three demands together? The chance is taken over the event happening or not in each round, as stated. Where what is known leaves more than one possibility for what the parties want, the chance is averaged over all that are left, each by how likely it is. Credit grows with the chance, so a good package that is not the best earns part.
-(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and suppose the event happens in no round. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
+(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and leave out the event altogether, whatever its chance would be. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
 a) Zugoum at least 23, Festous at least 13, Rystaek at least 1
 b) Zugoum at least 23, Festous at least 18, Rystaek at least 3
 c) Zugoum at least 20, Festous at least 18, Rystaek at least 5
 d) Zugoum at least 19, Festous at least 1, Rystaek at least 1
-"measures" lists the measure of each round in order, "pay" what Zugoum, Festous and Rystaek are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Zugoum, Festous and Rystaek are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M1", "M1"], "pay": [0, 2, 2], "together": ["yes", "no", "no", "yes"]}`
@@ -123,7 +123,7 @@ The parties (each is called by its name from here on):
 - Zugoum (descendants of the dispossessed): hopes to have the land back, or a real acknowledgement; worries about being paid off and told that the matter is closed.
 - Rystaek (treasury): hopes to settle the claims at a cost it can bear; worries about claims without limit.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 7, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 7, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Festous: A1 it closes a site (jobs −2, the treasury +1, unrest +3); A2 it holds open meetings (public trust +3, unrest −3); A3 it slows its work down (jobs −2, unrest +2); A4 it lobbies for a tax on imports (public trust −1, jobs +1, the treasury +2); A5 it brings its building work forward (jobs +3, the treasury −3, unrest −2); A6 it accepts a lower rate (public trust +2, jobs −3, unrest −2); A7 it takes on apprentices (public trust +2, jobs +2, the treasury −1); A8 it goes to court (jobs −2, the treasury −3, unrest −3).
@@ -131,10 +131,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Rystaek: C1 it hands out relief (public trust +3, the treasury −3, unrest −3); C2 it publishes the minutes (public trust +2, unrest +3); C3 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −2); C4 it calls its people out on the streets (public trust −2, the treasury −1, unrest +1); C5 it sells land to the public (public trust −3, the treasury +1, unrest −2); C6 it puts its projects on hold (public trust −3, jobs −1, the treasury +2); C7 it signs a quiet side agreement (public trust −1, jobs +2, unrest −2); C8 it asks for a public inquiry (public trust +2, the treasury −3, unrest +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Zugoum and Festous bury their dead in the same old cemetery, and Zugoum's agenda is about Festous: it is either exactly Festous's everyday aim, or exactly Festous's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Saepufask what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Saepufask what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Festous:
@@ -170,24 +170,24 @@ Rystaek:
 - public trust 2, jobs 8, the treasury 7, unrest 6; open C1, C5, C6, C7; did C6
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Saepufask is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Saepufask has only these letters, which reached it by chance.
-- Asked by Saepufask whether its agenda counts unrest for (+), Festous said no.
-- Asked by Rystaek, in a letter that reached Saepufask, whether public trust counts at all in its agenda, Festous said yes.
-- Asked by Saepufask whether unrest counts at all in its agenda, Festous said no.
-- Asked by Zugoum, in a letter that reached Saepufask, whether its everyday aim counts the treasury for (+), Festous said yes.
-- Asked by Saepufask whether the treasury counts twice in its everyday aim, Festous said no.
-- Asked by Zugoum, in a letter that reached Saepufask, whether its agenda counts public trust for (+), Festous said no.
-- Asked by Saepufask whether public trust counts twice in its agenda, Zugoum said no.
-- Asked by Rystaek, in a letter that reached Saepufask, whether its agenda counts public trust for (+), Zugoum said yes.
-- Asked by Saepufask whether the treasury counts at all in its everyday aim, Zugoum said no.
-- Asked by Rystaek, in a letter that reached Saepufask, whether jobs counts twice in its agenda, Zugoum said no.
-- Asked by Saepufask whether public trust counts twice in its everyday aim, Zugoum said no.
-- Asked by Festous, in a letter that reached Saepufask, whether public trust counts at all in its agenda, Zugoum said yes.
-- Asked by Saepufask whether the treasury counts twice in its agenda, Rystaek said yes.
-- Asked by Festous, in a letter that reached Saepufask, whether the treasury counts at all in its everyday aim, Rystaek said no.
-- Asked by Saepufask whether the treasury counts at all in its agenda, Rystaek said no.
-- Asked by Festous, in a letter that reached Saepufask, whether public trust counts at all in its everyday aim, Rystaek said no.
-- Asked by Saepufask whether jobs counts twice in its everyday aim, Rystaek said no.
-- Asked by Festous, in a letter that reached Saepufask, whether unrest counts twice in its agenda, Rystaek said no.
+- Asked by Saepufask whether Festous's own agenda counts unrest for (+), Festous said no.
+- Asked by Rystaek, in a letter that reached Saepufask, whether public trust counts at all in Festous's own agenda, Festous said yes.
+- Asked by Saepufask whether unrest counts at all in Festous's own agenda, Festous said no.
+- Asked by Zugoum, in a letter that reached Saepufask, whether Festous's own everyday aim counts the treasury for (+), Festous said yes.
+- Asked by Saepufask whether the treasury counts twice in Festous's own everyday aim, Festous said no.
+- Asked by Zugoum, in a letter that reached Saepufask, whether Festous's own agenda counts public trust for (+), Festous said no.
+- Asked by Saepufask whether public trust counts twice in Zugoum's own agenda, Zugoum said no.
+- Asked by Rystaek, in a letter that reached Saepufask, whether Zugoum's own agenda counts public trust for (+), Zugoum said yes.
+- Asked by Saepufask whether the treasury counts at all in Zugoum's own everyday aim, Zugoum said no.
+- Asked by Rystaek, in a letter that reached Saepufask, whether jobs counts twice in Zugoum's own agenda, Zugoum said no.
+- Asked by Saepufask whether public trust counts twice in Zugoum's own everyday aim, Zugoum said no.
+- Asked by Festous, in a letter that reached Saepufask, whether public trust counts at all in Zugoum's own agenda, Zugoum said yes.
+- Asked by Saepufask whether the treasury counts twice in Rystaek's own agenda, Rystaek said yes.
+- Asked by Festous, in a letter that reached Saepufask, whether the treasury counts at all in Rystaek's own everyday aim, Rystaek said no.
+- Asked by Saepufask whether the treasury counts at all in Rystaek's own agenda, Rystaek said no.
+- Asked by Festous, in a letter that reached Saepufask, whether public trust counts at all in Rystaek's own everyday aim, Rystaek said no.
+- Asked by Saepufask whether jobs counts twice in Rystaek's own everyday aim, Rystaek said no.
+- Asked by Festous, in a letter that reached Saepufask, whether unrest counts twice in Rystaek's own agenda, Rystaek said no.
 
 The package. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Saepufask takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -214,12 +214,12 @@ A package is a measure for each of the 2 rounds and the split of the purse, all 
 
 ```
 Question. (1) Which package has the highest chance of meeting all three demands together? The chance is taken over the event happening or not in each round, as stated. Where what is known leaves more than one possibility for what the parties want, the chance is averaged over all that are left, each by how likely it is. Credit grows with the chance, so a good package that is not the best earns part.
-(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and suppose the event happens in no round. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
+(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and leave out the event altogether, whatever its chance would be. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
 a) Festous at least 23, Zugoum at least 13, Rystaek at least 1
 b) Festous at least 23, Zugoum at least 18, Rystaek at least 3
 c) Festous at least 20, Zugoum at least 18, Rystaek at least 5
 d) Festous at least 19, Zugoum at least 1, Rystaek at least 1
-"measures" lists the measure of each round in order, "pay" what Festous, Zugoum and Rystaek are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Festous, Zugoum and Rystaek are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M1", "M1"], "pay": [0, 2, 2], "together": ["yes", "no", "no", "yes"]}`

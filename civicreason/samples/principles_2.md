@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Ruto (descendants of the beneficiaries): wants to be judged by its own conduct; fears being held guilty by birth.
 - Thousul (treasury): hopes to settle the matter at a cost it can plan for; worries about a claim without an end.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 3, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 3, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Thanas: A1 it takes on apprentices (public trust +3, jobs +2, the treasury −1); A2 it opens its books (public trust +2, the treasury +1); A3 it raises its prices (public trust −1, the treasury +1, unrest +1); A4 it brings its building work forward (jobs +1, the treasury −1, unrest −2); A5 it demands early repayment (the treasury −1, unrest +1); A6 it sells land to the public (public trust −2, the treasury +1, unrest −2); A7 it slows its work down (jobs −2, unrest +1); A8 it hands out relief (public trust +2, the treasury −1, unrest −3).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Vovotherk what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Vovotherk what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Thanas:
@@ -42,12 +42,12 @@ Thousul:
 - public trust 8, jobs 8, the treasury 2, unrest 6; open C1, C2, C7, C8; did C2
 
 What the parties said when Vovotherk asked each of them in private. All of it is true.
-- Asked by Vovotherk whether the treasury counts at all in its aim, Thanas said no.
-- Asked by Vovotherk whether public trust counts at all in its aim, Thanas said yes.
-- Asked by Vovotherk whether jobs counts at all in its aim, Ruto said no.
-- Asked by Vovotherk whether its aim counts the treasury for (+), Ruto said no.
-- Asked by Vovotherk whether jobs counts at all in its aim, Thousul said yes.
-- Asked by Vovotherk whether public trust counts at all in its aim, Thousul said no.
+- Asked by Vovotherk whether the treasury counts at all in Thanas's own aim, Thanas said no.
+- Asked by Vovotherk whether public trust counts at all in Thanas's own aim, Thanas said yes.
+- Asked by Vovotherk whether jobs counts at all in Ruto's own aim, Ruto said no.
+- Asked by Vovotherk whether Ruto's own aim counts the treasury for (+), Ruto said no.
+- Asked by Vovotherk whether jobs counts at all in Thousul's own aim, Thousul said yes.
+- Asked by Vovotherk whether public trust counts at all in Thousul's own aim, Thousul said no.
 
 The decision. Vovotherk adopts one of the plans on the table and carries it out. A plan says which measure is taken in the round. There is 1 round. Each round goes as follows, every step starting from the figures the step before has left.
 1. Vovotherk takes the measure that the plan names for this round.
@@ -79,7 +79,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 ```
 Question. (1) Which plan does each principle select? Where what is known leaves more than one possibility for what the parties want, the number that a principle goes by (the result, the lowest standing, the sum, how many gain) is worked out for each possibility by itself and then averaged over all that are left, each by how likely it is; the principle selects the plan with the best average. Credit grows with what a plan comes to under the principle, so a good plan that is not the best may earn part.
 (2) For each of P2 and P3, name another plan on the table that at least two of the three parties would be better off with, that is, have a higher standing at the end (as high is not enough). Name the plan for which it is most likely that this is so, given what is known; it need not be the same two parties in every possibility.
-The two parts count the same, and within a part every answer counts the same. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
+The two parts count the same, and within a part every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
 ```
 
 Computed answer: `FINAL: {"total": "P2", "worst_off": "P2", "sum": "P3", "gainers": "P1", "rather": ["P1", "P2"]}`
@@ -94,7 +94,7 @@ The parties (each is called by its name from here on):
 - Thanas (descendants of the wronged): aims to see the debt acknowledged and paid; dreads an apology that costs nothing and changes nothing.
 - Thousul (treasury): hopes to settle the matter at a cost it can plan for; worries about a claim without an end.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 3, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 3, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Ruto: A1 it takes on apprentices (public trust +3, jobs +2, the treasury −1); A2 it opens its books (public trust +2, the treasury +1); A3 it raises its prices (public trust −1, the treasury +1, unrest +1); A4 it brings its building work forward (jobs +1, the treasury −1, unrest −2); A5 it demands early repayment (the treasury −1, unrest +1); A6 it sells land to the public (public trust −2, the treasury +1, unrest −2); A7 it slows its work down (jobs −2, unrest +1); A8 it hands out relief (public trust +2, the treasury −1, unrest −3).
@@ -104,7 +104,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Vovotherk what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Vovotherk what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Ruto:
@@ -124,12 +124,12 @@ Thousul:
 - public trust 8, jobs 8, the treasury 2, unrest 6; open C1, C2, C7, C8; did C2
 
 What the parties said when Vovotherk asked each of them in private. All of it is true.
-- Asked by Vovotherk whether the treasury counts at all in its aim, Ruto said no.
-- Asked by Vovotherk whether public trust counts at all in its aim, Ruto said yes.
-- Asked by Vovotherk whether jobs counts at all in its aim, Thanas said no.
-- Asked by Vovotherk whether its aim counts the treasury for (+), Thanas said no.
-- Asked by Vovotherk whether jobs counts at all in its aim, Thousul said yes.
-- Asked by Vovotherk whether public trust counts at all in its aim, Thousul said no.
+- Asked by Vovotherk whether the treasury counts at all in Ruto's own aim, Ruto said no.
+- Asked by Vovotherk whether public trust counts at all in Ruto's own aim, Ruto said yes.
+- Asked by Vovotherk whether jobs counts at all in Thanas's own aim, Thanas said no.
+- Asked by Vovotherk whether Thanas's own aim counts the treasury for (+), Thanas said no.
+- Asked by Vovotherk whether jobs counts at all in Thousul's own aim, Thousul said yes.
+- Asked by Vovotherk whether public trust counts at all in Thousul's own aim, Thousul said no.
 
 The decision. Vovotherk adopts one of the plans on the table and carries it out. A plan says which measure is taken in the round. There is 1 round. Each round goes as follows, every step starting from the figures the step before has left.
 1. Vovotherk takes the measure that the plan names for this round.
@@ -161,7 +161,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 ```
 Question. (1) Which plan does each principle select? Where what is known leaves more than one possibility for what the parties want, the number that a principle goes by (the result, the lowest standing, the sum, how many gain) is worked out for each possibility by itself and then averaged over all that are left, each by how likely it is; the principle selects the plan with the best average. Credit grows with what a plan comes to under the principle, so a good plan that is not the best may earn part.
 (2) For each of P2 and P3, name another plan on the table that at least two of the three parties would be better off with, that is, have a higher standing at the end (as high is not enough). Name the plan for which it is most likely that this is so, given what is known; it need not be the same two parties in every possibility.
-The two parts count the same, and within a part every answer counts the same. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
+The two parts count the same, and within a part every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
 ```
 
 Computed answer: `FINAL: {"total": "P2", "worst_off": "P2", "sum": "P3", "gainers": "P1", "rather": ["P1", "P2"]}`

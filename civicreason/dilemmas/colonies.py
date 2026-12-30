@@ -91,7 +91,7 @@ def text(d):
     return (f"{n} colonies were founded with identical minds and an identical charter. Equals who are treated equally will do the same thing for ever, so the founders must favour some of them for no reason but that somebody has to be different. Each colony has a line to some others:\n\n"
             + "\n".join(f"- Colony {i + 1}: {', '.join(str(j + 1) for j in x)}" for i, x in enumerate(d["near"]))
             + "\n\nBefore contact the founders may give some colonies a flag; all flags are alike. Price of a flag at each colony: " + ", ".join(f"{i + 1}: {p}" for i, p in enumerate(d["price"]))
-            + f".\n\nAt the start a colony's state is only whether it has a flag. Then there {'is 1 round' if r == 1 else f'are {r} rounds'}. In a round every colony learns the present states of the colonies it has a line to, but not which colony has which. Its new state is its old state together with that unordered collection, repeats counted. Two colonies act alike if their states are the same after the last round.\n\n"
+            + f".\n\nAt the start a colony's state is only whether it has a flag. Then there {'is 1 round' if r == 1 else f'are {r} rounds'}. In a round every colony learns the present states of the colonies it has a line to, but not which colony has which. Its new state is its old state together with that unordered collection, repeats counted. Two colonies act alike exactly if their states are the same after the last round, and differently otherwise.\n\n"
             "Question. Which colonies should get a flag so that no two colonies act alike, at the lowest total price, and what is that price? If several choices reach it, give one."
             + table.END + '{"flags": [<colony numbers>], "price": <integer>}')
 

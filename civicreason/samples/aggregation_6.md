@@ -265,7 +265,7 @@ Computed answer: `FINAL: {"a": [4, 8, 9, 10, 12, 13, 14, 15, 17, 20, 28, 33, 35,
 ## Question 2
 
 ```
-Question. Which stakeholders make up the largest such group if the platform must adopt the Brustor Reserve and must reject the Laskoul Levy?
+Question. Which stakeholders make up the largest group that endorses one and the same platform, if that platform must adopt the Brustor Reserve and must reject the Laskoul Levy?
 Exactly one group is the largest. Give it as a list of stakeholder numbers (the numbers that start the lines above).
 End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...]}
 ```

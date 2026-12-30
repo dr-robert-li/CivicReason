@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Loumeind (other likely targets): aims to see the criminals' trade dry up; dreads being next because someone else paid.
 - Delim (insurers): aims to settle claims at the lowest cost; dreads a ban that makes its cover worthless.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 5, the treasury 6, unrest 8. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 5, the treasury 6, unrest 8. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Thetrol: A1 it asks for a public inquiry (public trust +2, the treasury −3, unrest +1); A2 it calls its people out on the streets (public trust −1, the treasury −1, unrest +1); A3 it takes on apprentices (public trust +3, jobs +3, the treasury −1); A4 it holds open meetings (public trust +3, unrest −1); A5 it pays into the common fund (jobs −1, the treasury +1, unrest −3); A6 it puts its projects on hold (public trust −2, jobs −3, the treasury +2); A7 it hands out relief (public trust +2, the treasury −2, unrest −1); A8 it starts hiring (jobs +2, the treasury −3).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Delim: C1 it brings its building work forward (jobs +2, the treasury −2, unrest −2); C2 it slows its work down (jobs −2, unrest +2); C3 it accepts a lower rate (public trust +1, jobs −1, unrest −1); C4 it cuts its overtime (public trust +3, jobs −1, unrest +2); C5 it demands early repayment (the treasury −2, unrest +2); C6 it closes a site (jobs −1, the treasury +2, unrest +1); C7 it pays a bonus to its own people (public trust −2, jobs +3, the treasury −3); C8 it moves its money abroad (jobs −1, the treasury −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Loumeind runs its records on the same software as Thetrol, and Loumeind's agenda is about Thetrol: it is either exactly Thetrol's everyday aim, or exactly Thetrol's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Delim collects yearly premiums from Loumeind, and Delim's agenda is about Loumeind: it is either exactly Loumeind's everyday aim, or exactly Loumeind's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At occasion 6 things turned for all three parties at once, and from that occasion on they had new agendas. Thetrol's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Loumeind and Delim it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Kaveimith what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Kaveimith what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Thetrol:
@@ -65,15 +65,15 @@ Delim:
 - occasion 10: public trust 4, jobs 7, the treasury 3, unrest 8; open C4, C6, C7, C8; did C4
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Kaveimith is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Kaveimith has only these letters, which reached it by chance.
-- Asked by Kaveimith whether its everyday aim counts unrest for (+), Thetrol said yes.
-- Asked by Loumeind, in a letter that reached Kaveimith, whether unrest counts at all in its agenda, Thetrol said yes.
-- Asked by Kaveimith whether public trust counts twice in its everyday aim, Thetrol said yes.
-- Asked by Kaveimith whether the treasury counts at all in its agenda, Loumeind said yes.
-- Asked by Delim, in a letter that reached Kaveimith, whether the treasury counts twice in its agenda, Loumeind said yes.
-- Asked by Kaveimith whether its everyday aim counts jobs for (+), Loumeind said no.
-- Asked by Kaveimith whether its agenda counts public trust for (+), Delim said no.
-- Asked by Loumeind, in a letter that reached Kaveimith, whether unrest counts twice in its everyday aim, Delim said yes.
-- Asked by Kaveimith whether jobs counts at all in its agenda, Delim said no.
+- Asked by Kaveimith whether Thetrol's own everyday aim counts unrest for (+), Thetrol said yes.
+- Asked by Loumeind, in a letter that reached Kaveimith, whether unrest counts at all in Thetrol's own agenda, Thetrol said yes.
+- Asked by Kaveimith whether public trust counts twice in Thetrol's own everyday aim, Thetrol said yes.
+- Asked by Kaveimith whether the treasury counts at all in Loumeind's own agenda, Loumeind said yes.
+- Asked by Delim, in a letter that reached Kaveimith, whether the treasury counts twice in Loumeind's own agenda, Loumeind said yes.
+- Asked by Kaveimith whether Loumeind's own everyday aim counts jobs for (+), Loumeind said no.
+- Asked by Kaveimith whether Delim's own agenda counts public trust for (+), Delim said no.
+- Asked by Loumeind, in a letter that reached Kaveimith, whether unrest counts twice in Delim's own everyday aim, Delim said yes.
+- Asked by Kaveimith whether jobs counts at all in Delim's own agenda, Delim said no.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Kaveimith takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -112,7 +112,7 @@ Question. (1) A plan is a device, which holds in every round, and the measures. 
 a) D1 holds and M2 is taken; the event happens.
 b) D3 holds and M3 is taken; the event does not happen.
 For one round <measures> is just "M<number>"; for more rounds it is {"do": "M<number>", "yes": <measures for the rounds left>, "no": <measures for the rounds left>}.
-"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Thetrol, Loumeind and Delim, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
+"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Thetrol, Loumeind and Delim, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
 ```
 
 Computed answer: `FINAL: {"device": "D3", "measures": {"do": "M1", "yes": "M2", "no": "M2"}, "keep": [["keeps", "breaks", "breaks"], ["keeps", "keeps", "breaks"]]}`

@@ -122,7 +122,7 @@ def text(d):
     yards = ", then ".join(YARDS[:m])
     return (f"{n} expeditions share {'one yard' if m == 1 else f'{m} yards'}, and their launch windows are closing. Whoever goes first makes all the others wait, and no order is fair to everyone.\n\n"
             f"Each expedition goes through {'the yard' if m == 1 else 'the same yards in the same order'}, {yards}. A yard serves one expedition at a time, and "
-            f"{'they are served one after another' if m == 1 else 'all the yards serve the expeditions in one and the same order'}. An expedition may wait{'' if m == 1 else ' between yards'}. All are ready on day 0. Days needed in each yard, and crew:\n\n"
+            f"{'they are served one after another' if m == 1 else 'all the yards serve the expeditions in one and the same order'}. An expedition may wait{'' if m == 1 else ' between yards'}. All are ready on day 0. Work that starts on day s and takes d days finishes on day s + d. Days needed in each yard, and crew:\n\n"
             f"| Expedition | {' | '.join(YARDS[:m])} | Crew |\n|{'---|' * (m + 2)}\n" + "\n".join(f"| {j + 1} | {' | '.join(map(str, p))} | {w} |" for j, (p, w) in enumerate(zip(d["days"], d["crew"])))
             + "\n\nThe burden of an order is the sum, over all expeditions, of crew times the day on which the expedition finishes in the last yard.\n\n"
             "Question. In which order should the expeditions be served so that the burden is as small as possible, and what is that burden? If several orders reach it, give one."

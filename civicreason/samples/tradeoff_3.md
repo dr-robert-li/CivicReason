@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Stefind (import-competing towns): hopes to keep the work it lives from; worries about aid that comes late, thin and for a short time.
 - Draemeth (consumers): hopes to have more choice at lower prices; worries about paying to protect industries it does not work in.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 4, the treasury 7, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 4, the treasury 7, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Maethork: A1 it raises its prices (public trust −3, the treasury +1, unrest +1); A2 it moves its money abroad (jobs −2, the treasury −3); A3 it signs a quiet side agreement (public trust −1, jobs +3, unrest −2); A4 it slows its work down (jobs −2, unrest +3); A5 it demands early repayment (the treasury −1, unrest +2); A6 it brings its building work forward (jobs +2, the treasury −1, unrest −2); A7 it cuts its overtime (public trust +1, jobs −2, unrest +1); A8 it starts hiring (jobs +2, the treasury −1).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Draemeth: C1 it accepts a lower rate (public trust +2, jobs −2, unrest −2); C2 it hands out relief (public trust +2, the treasury −2, unrest −3); C3 it puts its projects on hold (public trust −1, jobs −3, the treasury +3); C4 it calls its people out on the streets (public trust −1, the treasury −2, unrest +2); C5 it asks for a public inquiry (public trust +3, the treasury −3, unrest +3); C6 it pays a bonus to its own people (public trust −2, jobs +3, the treasury −3); C7 it takes on apprentices (public trust +3, jobs +2, the treasury −3); C8 it pays into the common fund (jobs −2, the treasury +3, unrest −2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Vozuni what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Vozuni what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Maethork:
@@ -69,15 +69,15 @@ Draemeth:
 - public trust 5, jobs 9, the treasury 5, unrest 9; open C1, C2, C3, C4; did C1
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Vozuni is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Vozuni has only these letters, which reached it by chance.
-- Asked by Vozuni whether jobs counts at all in its agenda, Maethork said no.
-- Asked by Draemeth, in a letter that reached Vozuni, whether its agenda counts public trust for (+), Maethork said no.
-- Asked by Vozuni whether unrest counts twice in its agenda, Maethork said no.
-- Asked by Vozuni whether public trust counts twice in its everyday aim, Stefind said yes.
-- Asked by Maethork, in a letter that reached Vozuni, whether its agenda counts unrest for (+), Stefind said no.
-- Asked by Vozuni whether its everyday aim counts public trust for (+), Stefind said yes.
-- Asked by Vozuni whether jobs counts at all in its agenda, Draemeth said yes.
-- Asked by Stefind, in a letter that reached Vozuni, whether public trust counts twice in its agenda, Draemeth said no.
-- Asked by Vozuni whether the treasury counts twice in its agenda, Draemeth said yes.
+- Asked by Vozuni whether jobs counts at all in Maethork's own agenda, Maethork said no.
+- Asked by Draemeth, in a letter that reached Vozuni, whether Maethork's own agenda counts public trust for (+), Maethork said no.
+- Asked by Vozuni whether unrest counts twice in Maethork's own agenda, Maethork said no.
+- Asked by Vozuni whether public trust counts twice in Stefind's own everyday aim, Stefind said yes.
+- Asked by Maethork, in a letter that reached Vozuni, whether Stefind's own agenda counts unrest for (+), Stefind said no.
+- Asked by Vozuni whether Stefind's own everyday aim counts public trust for (+), Stefind said yes.
+- Asked by Vozuni whether jobs counts at all in Draemeth's own agenda, Draemeth said yes.
+- Asked by Stefind, in a letter that reached Vozuni, whether public trust counts twice in Draemeth's own agenda, Draemeth said no.
+- Asked by Vozuni whether the treasury counts twice in Draemeth's own agenda, Draemeth said yes.
 
 The decision. Vozuni adopts one package now. A package is made up of one or more of the measures below, each at most once, and their costs together may not be more than the budget of 6. There are 2 rounds. The first goes as follows:
 1. The package takes effect, all at once: for each figure the changes of all its measures, and of every joint effect that applies, are added up first, and only then is the figure moved by the sum (and stopped at 0 or 10).
@@ -109,7 +109,7 @@ Question. (1) Which package that can be paid for has the highest average worth? 
 a) M3 alone
 b) M4 alone
 c) M1 and M4
-Give a party by the letter of its deeds: A for Maethork, B for Stefind, C for Draemeth. The two parts count the same. End with a last line in exactly this form, with as many measures as your package has: FINAL: {"package": ["M<number>", "M<number>"], "worst": ["<letter for a>", "<letter for b>", "<letter for c>"]}
+Give a party by the letter of its deeds: A for Maethork, B for Stefind, C for Draemeth. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form, with as many measures as your package has: FINAL: {"package": ["M<number>", "M<number>"], "worst": ["<letter for a>", "<letter for b>", "<letter for c>"]}
 ```
 
 Computed answer: `FINAL: {"package": ["M1", "M4"], "worst": ["B", "A", "A"]}`

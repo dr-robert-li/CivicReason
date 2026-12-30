@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Stodrond (childless taxpayers): aims to pay only its fair share; dreads a levy for a service it does not use.
 - Depum (teachers): wants to be paid and staffed well enough to teach properly; fears being handed more pupils and more blame.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 4, the treasury 5, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 4, the treasury 5, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Rylae: A1 it publishes the minutes (public trust +2, unrest +2); A2 it holds open meetings (public trust +2, unrest −2); A3 it brings its building work forward (jobs +2, the treasury −1, unrest −2); A4 it signs a quiet side agreement (public trust −1, jobs +1, unrest −1); A5 it asks for a public inquiry (public trust +2, the treasury −2, unrest +2); A6 it pays into the common fund (jobs −2, the treasury +3, unrest −2); A7 it pays a bonus to its own people (public trust −2, jobs +2, the treasury −1); A8 it cuts its overtime (public trust +2, jobs −1, unrest +3).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Reskaebral what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Reskaebral what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Rylae:
@@ -39,12 +39,12 @@ Depum:
 - public trust 6, jobs 3, the treasury 4, unrest 2; open C1, C2, C6, C8; did C2
 
 What the parties said when Reskaebral asked each of them in private. All of it is true.
-- Asked by Reskaebral whether its aim counts the treasury for (+), Rylae said no.
-- Asked by Reskaebral whether jobs counts twice in its aim, Rylae said no.
-- Asked by Reskaebral whether the treasury counts twice in its aim, Stodrond said yes.
-- Asked by Reskaebral whether the treasury counts at all in its aim, Stodrond said yes.
-- Asked by Reskaebral whether jobs counts twice in its aim, Depum said no.
-- Asked by Reskaebral whether its aim counts the treasury for (+), Depum said yes.
+- Asked by Reskaebral whether Rylae's own aim counts the treasury for (+), Rylae said no.
+- Asked by Reskaebral whether jobs counts twice in Rylae's own aim, Rylae said no.
+- Asked by Reskaebral whether the treasury counts twice in Stodrond's own aim, Stodrond said yes.
+- Asked by Reskaebral whether the treasury counts at all in Stodrond's own aim, Stodrond said yes.
+- Asked by Reskaebral whether jobs counts twice in Depum's own aim, Depum said no.
+- Asked by Reskaebral whether Depum's own aim counts the treasury for (+), Depum said yes.
 
 The decision. Reskaebral takes one of the measures below, once and for all. It may take it now, or first find out more by holding one of the tests below, and choose the measure by the outcome.
 
@@ -77,7 +77,7 @@ Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<ou
 a) Depum does C4 in T1.
 b) Rylae does A2 in T2.
 Then suppose that Reskaebral has to hold exactly one test, now, and then takes the measure that is best on average for its outcome. Which test gives the highest average result, its price taken off?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
 ```
 
 Computed answer: `FINAL: {"plan": {"test": "T3", "then": {"A2": "M4", "A3": "M1", "A5": "M4"}}, "percent": [83, 17], "test": "T3"}`

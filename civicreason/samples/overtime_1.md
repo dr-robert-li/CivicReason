@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Zaeskourk (young adults): wants to inherit a polity that works; fears paying twice, for the old debts and for the repairs.
 - Kouvax (trustee for future residents): aims to keep later generations from being handed the bill; dreads being heard politely and outvoted.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 6, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 6, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Mouvak: A1 it pays into the common fund (jobs −2, the treasury +2, unrest −2); A2 it calls its people out on the streets (public trust −3, the treasury −3, unrest +1); A3 it opens its books (public trust +1, the treasury +1); A4 it brings its building work forward (jobs +3, the treasury −1, unrest −3); A5 it puts its projects on hold (public trust −3, jobs −3, the treasury +1); A6 it demands early repayment (the treasury −1, unrest +1); A7 it goes to court (jobs −3, the treasury −3, unrest −1); A8 it takes on apprentices (public trust +2, jobs +1, the treasury −1).
@@ -52,7 +52,7 @@ Question. (1) Which policy has the highest result after 2 rounds? Credit grows w
 - settles: from some round on, all four figures at the end of a round are the same as at the end of the round before, for good (whichever measures are taken).
 - circles: the figures never come to rest like that. They keep changing, and in the end they run through the same series of rounds again and again.
 What is the fate of P2 and P3, each starting from the figures as they stand now?
-Parts (1) and (2) count the same, and within (2) every answer counts the same. End with a last line in exactly this form: FINAL: {"best": "P<number>", "fate": {"P2": "<fate>", "P3": "<fate>"}}
+Parts (1) and (2) count the same, and within (2) every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"best": "P<number>", "fate": {"P2": "<fate>", "P3": "<fate>"}}
 ```
 
 Computed answer: `FINAL: {"best": "P2", "fate": {"P2": "circles", "P3": "settles"}}`

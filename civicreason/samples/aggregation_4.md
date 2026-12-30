@@ -265,7 +265,7 @@ Computed answer: `FINAL: {"a": [4, 15, 48, 67, 73, 86, 172, 174, 194, 206, 233],
 ## Question 2
 
 ```
-Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest such group if the platform must adopt the Thepreirk Tariff and must reject the Kydrul Compact?
+Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? (b) Which stakeholders make up the largest group that endorses one and the same platform, if that platform must adopt the Thepreirk Tariff and must reject the Kydrul Compact?
 In each case exactly one group is the largest. Give each answer as a list of stakeholder numbers (the numbers that start the lines above).
 End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}
 ```

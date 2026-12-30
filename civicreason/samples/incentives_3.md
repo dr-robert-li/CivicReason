@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Kryhym (unlicensed suppliers): hopes to keep the trade it controls; worries about being undercut by lawful sellers.
 - Dreithath (licensed suppliers): hopes to sell lawfully at a profit; worries about rules so tight that the street stays cheaper.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 7, the treasury 3, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 7, the treasury 3, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Prestik: A1 it raises its prices (public trust −1, the treasury +1, unrest +2); A2 it lends its own staff (public trust +2, jobs −1, the treasury +1); A3 it lobbies for a tax on imports (public trust −3, jobs +1, the treasury +2); A4 it calls its people out on the streets (public trust −1, the treasury −1, unrest +1); A5 it takes on apprentices (public trust +2, jobs +3, the treasury −2); A6 it slows its work down (jobs −2, unrest +1); A7 it starts hiring (jobs +2, the treasury −2); A8 it closes a site (jobs −3, the treasury +2, unrest +2).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Dreithath: C1 it asks for a public inquiry (public trust +2, the treasury −3, unrest +2); C2 it holds open meetings (public trust +3, unrest −2); C3 it demands early repayment (the treasury −3, unrest +1); C4 it hands out relief (public trust +2, the treasury −2, unrest −1); C5 it moves its money abroad (jobs −2, the treasury −3); C6 it publishes the minutes (public trust +3, unrest +2); C7 it pays a bonus to its own people (public trust −1, jobs +3, the treasury −2); C8 it opens its books (public trust +3, the treasury +1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Traegusir what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Traegusir what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Prestik:
@@ -69,15 +69,15 @@ Dreithath:
 - public trust 9, jobs 4, the treasury 7, unrest 1; open C1, C3, C4, C6; did C3
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Traegusir is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Traegusir has only these letters, which reached it by chance.
-- Asked by Traegusir whether its agenda counts public trust for (+), Prestik said no.
-- Asked by Kryhym, in a letter that reached Traegusir, whether jobs counts at all in its agenda, Prestik said yes.
-- Asked by Traegusir whether unrest counts at all in its everyday aim, Prestik said yes.
-- Asked by Traegusir whether jobs counts twice in its agenda, Kryhym said no.
-- Asked by Dreithath, in a letter that reached Traegusir, whether its everyday aim counts public trust for (+), Kryhym said no.
-- Asked by Traegusir whether its everyday aim counts unrest for (+), Kryhym said no.
-- Asked by Traegusir whether the treasury counts at all in its agenda, Dreithath said no.
-- Asked by Prestik, in a letter that reached Traegusir, whether the treasury counts at all in its everyday aim, Dreithath said yes.
-- Asked by Traegusir whether the treasury counts twice in its agenda, Dreithath said no.
+- Asked by Traegusir whether Prestik's own agenda counts public trust for (+), Prestik said no.
+- Asked by Kryhym, in a letter that reached Traegusir, whether jobs counts at all in Prestik's own agenda, Prestik said yes.
+- Asked by Traegusir whether unrest counts at all in Prestik's own everyday aim, Prestik said yes.
+- Asked by Traegusir whether jobs counts twice in Kryhym's own agenda, Kryhym said no.
+- Asked by Dreithath, in a letter that reached Traegusir, whether Kryhym's own everyday aim counts public trust for (+), Kryhym said no.
+- Asked by Traegusir whether Kryhym's own everyday aim counts unrest for (+), Kryhym said no.
+- Asked by Traegusir whether the treasury counts at all in Dreithath's own agenda, Dreithath said no.
+- Asked by Prestik, in a letter that reached Traegusir, whether the treasury counts at all in Dreithath's own everyday aim, Dreithath said yes.
+- Asked by Traegusir whether the treasury counts twice in Dreithath's own agenda, Dreithath said no.
 
 The decision. Traegusir wants public trust to rise and offers the parties pay for it. It puts one of the schemes below into force, and the scheme stays in force in every round.
 Pay goes by reports. Every deed comes with a report of how much it changes public trust. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of public trust than the true one:
@@ -116,7 +116,7 @@ The result is counted once, after the last round: 2 × public trust + jobs + the
 Question. (1) Which scheme brings the highest average result after the cost of pay, the event being as likely in each round as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what a scheme brings, so a good one that is not the best may earn part.
 (2) Under S2 and S5, each taken by itself: which parties game the scheme in round 1? Give every one that does; there may be none. Name the likeliest answer; it counts as a whole, by the chance that exactly these parties do.
 And under S5: in which round is the condition of R1 met for the first time, from 1 to 2, or never (within these 2 rounds)? Name the likeliest answer.
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S2": [<names of parties, or nothing>], "S5": [<names of parties, or nothing>]}, "round": "<number or never>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S2": [<names of parties, or nothing>], "S5": [<names of parties, or nothing>]}, "round": "<number or never>"}
 ```
 
 Computed answer: `FINAL: {"scheme": "S3", "gamed": {"S2": ["Kryhym"], "S5": []}, "round": "2"}`

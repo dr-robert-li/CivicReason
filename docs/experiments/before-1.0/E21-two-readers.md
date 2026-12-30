@@ -82,3 +82,12 @@ With ten questions the 95% interval runs from 49% to 94%. A `clear` is therefore
 They waited for the smaller size of `play` ([E19](E19-play-again.md)): `runs/e21/play.pkl`, points 1, 7 and 9, seed 7601, sha256 begins `2abca67ea4e5d6c0`; 0.12 USD. One clear, two ambiguous. **All 100 together: 40 clear, 12 clumsy, 48 ambiguous**, 24 of the 48 only through the shared sentences.
 
 Both ambiguous ones name two of the shared sentences (independent aims, whole numbers) and one of `play` itself: "Give the likeliest answer to each" can mean the likeliest outcome and the likeliest fine, each by itself, or the likeliest pair. The scorer takes each by itself. That makes 25 wordings to settle. The review page now holds all 100 questions.
+
+## The maintainer's decision and the repair (2026-12-30)
+
+The maintainer reviewed the page and accepted the suggestions, all 25, in one message and without marks for single questions. So rule 5 can be met only in part: how many of the 100 the maintainer finds ambiguous, and how often the two readers agree, cannot be told.
+What can be reported is Astra's count before the repair, 48 of 100 (95% interval 38 to 58), and its count on new questions after it.
+
+- The 25 wordings are in the code, for the whole type each. Where the accepted words speak of something that a case does not have, that part is left out: the exception for an agenda about another party appears only where there is one, "Step 2 still takes place" only where there is an event.
+- **No answer changed.** `runs/e21/same.py` makes every type at its six levels with two seeds under the old and the new code: 360 scenarios, 510 questions, the same answer and key in all 510, and every key scores in full. The text of 298 is another. All 673 tests pass; the reader in the tests, which works the aims out from the text alone, needed two of its patterns changed.
+- Rule 4: three new questions for each of the 22 repaired types, 66 in all (`runs/e21/again.py`, seeds from 7621, sha256 begins `ecc48e21ab954b1b`), where possible such that the type's own repaired sentence is in them. Astra reads them now, the maintainer after it.

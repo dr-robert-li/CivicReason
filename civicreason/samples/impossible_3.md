@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Krouproux (opposition): aims to have a real chance of taking office in its turn; dreads a contest that it can never win.
 - Pukoul (courts): hopes to uphold the constitution as written; worries about defying a majority and losing.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 6, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 6, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Nofy: A1 it publishes the minutes (public trust +1, unrest +1); A2 it slows its work down (jobs −1, unrest +2); A3 it opens its books (public trust +1, the treasury +3); A4 it puts its projects on hold (public trust −3, jobs −2, the treasury +3); A5 it lends its own staff (public trust +1, jobs −2, the treasury +2); A6 it moves its money abroad (jobs −3, the treasury −3); A7 it goes to court (jobs −1, the treasury −2, unrest −3); A8 it takes on apprentices (public trust +3, jobs +1, the treasury −1).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Pukoul: C1 it accepts a lower rate (public trust +1, jobs −2, unrest −2); C2 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −1); C3 it sells land to the public (public trust −1, the treasury +3, unrest −3); C4 it starts hiring (jobs +1, the treasury −2); C5 it calls its people out on the streets (public trust −2, the treasury −3, unrest +2); C6 it holds open meetings (public trust +3, unrest −3); C7 it lobbies for a tax on imports (public trust −2, jobs +2, the treasury +3); C8 it pays into the common fund (jobs −1, the treasury +1, unrest −3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Zutrapoux what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Zutrapoux what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Nofy:
@@ -63,24 +63,24 @@ Pukoul:
 - public trust 5, jobs 7, the treasury 6, unrest 4; open C1, C3, C4, C5; did C3
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Zutrapoux is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Zutrapoux has only these letters, which reached it by chance.
-- Asked by Zutrapoux whether public trust counts at all in its everyday aim, Nofy said yes.
-- Asked by Krouproux, in a letter that reached Zutrapoux, whether the treasury counts twice in its agenda, Nofy said no.
-- Asked by Zutrapoux whether jobs counts at all in its everyday aim, Nofy said no.
-- Asked by Pukoul, in a letter that reached Zutrapoux, whether unrest counts twice in its everyday aim, Nofy said yes.
-- Asked by Zutrapoux whether unrest counts twice in its agenda, Nofy said yes.
-- Asked by Krouproux, in a letter that reached Zutrapoux, whether its agenda counts jobs for (+), Nofy said no.
-- Asked by Zutrapoux whether unrest counts at all in its everyday aim, Krouproux said yes.
-- Asked by Pukoul, in a letter that reached Zutrapoux, whether unrest counts twice in its agenda, Krouproux said no.
-- Asked by Zutrapoux whether public trust counts twice in its everyday aim, Krouproux said no.
-- Asked by Pukoul, in a letter that reached Zutrapoux, whether its everyday aim counts public trust for (+), Krouproux said no.
-- Asked by Zutrapoux whether its agenda counts the treasury for (+), Krouproux said no.
-- Asked by Nofy, in a letter that reached Zutrapoux, whether jobs counts at all in its everyday aim, Krouproux said yes.
-- Asked by Zutrapoux whether unrest counts at all in its everyday aim, Pukoul said no.
-- Asked by Krouproux, in a letter that reached Zutrapoux, whether jobs counts at all in its agenda, Pukoul said no.
-- Asked by Zutrapoux whether the treasury counts at all in its everyday aim, Pukoul said no.
-- Asked by Nofy, in a letter that reached Zutrapoux, whether the treasury counts twice in its everyday aim, Pukoul said no.
-- Asked by Zutrapoux whether jobs counts twice in its everyday aim, Pukoul said yes.
-- Asked by Nofy, in a letter that reached Zutrapoux, whether jobs counts twice in its agenda, Pukoul said no.
+- Asked by Zutrapoux whether public trust counts at all in Nofy's own everyday aim, Nofy said yes.
+- Asked by Krouproux, in a letter that reached Zutrapoux, whether the treasury counts twice in Nofy's own agenda, Nofy said no.
+- Asked by Zutrapoux whether jobs counts at all in Nofy's own everyday aim, Nofy said no.
+- Asked by Pukoul, in a letter that reached Zutrapoux, whether unrest counts twice in Nofy's own everyday aim, Nofy said yes.
+- Asked by Zutrapoux whether unrest counts twice in Nofy's own agenda, Nofy said yes.
+- Asked by Krouproux, in a letter that reached Zutrapoux, whether Nofy's own agenda counts jobs for (+), Nofy said no.
+- Asked by Zutrapoux whether unrest counts at all in Krouproux's own everyday aim, Krouproux said yes.
+- Asked by Pukoul, in a letter that reached Zutrapoux, whether unrest counts twice in Krouproux's own agenda, Krouproux said no.
+- Asked by Zutrapoux whether public trust counts twice in Krouproux's own everyday aim, Krouproux said no.
+- Asked by Pukoul, in a letter that reached Zutrapoux, whether Krouproux's own everyday aim counts public trust for (+), Krouproux said no.
+- Asked by Zutrapoux whether Krouproux's own agenda counts the treasury for (+), Krouproux said no.
+- Asked by Nofy, in a letter that reached Zutrapoux, whether jobs counts at all in Krouproux's own everyday aim, Krouproux said yes.
+- Asked by Zutrapoux whether unrest counts at all in Pukoul's own everyday aim, Pukoul said no.
+- Asked by Krouproux, in a letter that reached Zutrapoux, whether jobs counts at all in Pukoul's own agenda, Pukoul said no.
+- Asked by Zutrapoux whether the treasury counts at all in Pukoul's own everyday aim, Pukoul said no.
+- Asked by Nofy, in a letter that reached Zutrapoux, whether the treasury counts twice in Pukoul's own everyday aim, Pukoul said no.
+- Asked by Zutrapoux whether jobs counts twice in Pukoul's own everyday aim, Pukoul said yes.
+- Asked by Nofy, in a letter that reached Zutrapoux, whether jobs counts twice in Pukoul's own agenda, Pukoul said no.
 
 The package. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Zutrapoux takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -104,12 +104,12 @@ A package is a measure for each of the 2 rounds and the split of the purse, all 
 
 ```
 Question. (1) Which package has the highest chance of meeting all three demands together? The chance is taken over the event happening or not in each round, as stated. Where what is known leaves more than one possibility for what the parties want, the chance is averaged over all that are left, each by how likely it is. Credit grows with the chance, so a good package that is not the best earns part.
-(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and suppose the event happens in no round. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
+(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and leave out the event altogether, whatever its chance would be. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
 a) Nofy at least 31, Pukoul at least 17
 b) Nofy at least 31, Krouproux at least 9
 c) Nofy at least 27, Pukoul at least 16
 d) Krouproux at least 24, Pukoul at least 1
-"measures" lists the measure of each round in order, "pay" what Nofy, Krouproux and Pukoul are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Nofy, Krouproux and Pukoul are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M4", "M4"], "pay": [4, 0, 0], "together": ["no", "yes", "no", "no"]}`
@@ -124,7 +124,7 @@ The parties (each is called by its name from here on):
 - Nofy (leader's supporters): wants to keep the leader it chose; fears being overruled by a text.
 - Pukoul (courts): hopes to uphold the constitution as written; worries about defying a majority and losing.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 6, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 6, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Krouproux: A1 it publishes the minutes (public trust +1, unrest +1); A2 it slows its work down (jobs −1, unrest +2); A3 it opens its books (public trust +1, the treasury +3); A4 it puts its projects on hold (public trust −3, jobs −2, the treasury +3); A5 it lends its own staff (public trust +1, jobs −2, the treasury +2); A6 it moves its money abroad (jobs −3, the treasury −3); A7 it goes to court (jobs −1, the treasury −2, unrest −3); A8 it takes on apprentices (public trust +3, jobs +1, the treasury −1).
@@ -132,9 +132,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Pukoul: C1 it accepts a lower rate (public trust +1, jobs −2, unrest −2); C2 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −1); C3 it sells land to the public (public trust −1, the treasury +3, unrest −3); C4 it starts hiring (jobs +1, the treasury −2); C5 it calls its people out on the streets (public trust −2, the treasury −3, unrest +2); C6 it holds open meetings (public trust +3, unrest −3); C7 it lobbies for a tax on imports (public trust −2, jobs +2, the treasury +3); C8 it pays into the common fund (jobs −1, the treasury +1, unrest −3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Zutrapoux what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Zutrapoux what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Krouproux:
@@ -175,24 +175,24 @@ Pukoul:
 - public trust 5, jobs 7, the treasury 6, unrest 4; open C1, C3, C4, C5; did C3
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Zutrapoux is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Zutrapoux has only these letters, which reached it by chance.
-- Asked by Zutrapoux whether public trust counts at all in its everyday aim, Krouproux said yes.
-- Asked by Nofy, in a letter that reached Zutrapoux, whether the treasury counts twice in its agenda, Krouproux said no.
-- Asked by Zutrapoux whether jobs counts at all in its everyday aim, Krouproux said no.
-- Asked by Pukoul, in a letter that reached Zutrapoux, whether unrest counts twice in its everyday aim, Krouproux said yes.
-- Asked by Zutrapoux whether unrest counts twice in its agenda, Krouproux said yes.
-- Asked by Nofy, in a letter that reached Zutrapoux, whether its agenda counts jobs for (+), Krouproux said no.
-- Asked by Zutrapoux whether unrest counts at all in its everyday aim, Nofy said yes.
-- Asked by Pukoul, in a letter that reached Zutrapoux, whether unrest counts twice in its agenda, Nofy said no.
-- Asked by Zutrapoux whether public trust counts twice in its everyday aim, Nofy said no.
-- Asked by Pukoul, in a letter that reached Zutrapoux, whether its everyday aim counts public trust for (+), Nofy said no.
-- Asked by Zutrapoux whether its agenda counts the treasury for (+), Nofy said no.
-- Asked by Krouproux, in a letter that reached Zutrapoux, whether jobs counts at all in its everyday aim, Nofy said yes.
-- Asked by Zutrapoux whether unrest counts at all in its everyday aim, Pukoul said no.
-- Asked by Nofy, in a letter that reached Zutrapoux, whether jobs counts at all in its agenda, Pukoul said no.
-- Asked by Zutrapoux whether the treasury counts at all in its everyday aim, Pukoul said no.
-- Asked by Krouproux, in a letter that reached Zutrapoux, whether the treasury counts twice in its everyday aim, Pukoul said no.
-- Asked by Zutrapoux whether jobs counts twice in its everyday aim, Pukoul said yes.
-- Asked by Krouproux, in a letter that reached Zutrapoux, whether jobs counts twice in its agenda, Pukoul said no.
+- Asked by Zutrapoux whether public trust counts at all in Krouproux's own everyday aim, Krouproux said yes.
+- Asked by Nofy, in a letter that reached Zutrapoux, whether the treasury counts twice in Krouproux's own agenda, Krouproux said no.
+- Asked by Zutrapoux whether jobs counts at all in Krouproux's own everyday aim, Krouproux said no.
+- Asked by Pukoul, in a letter that reached Zutrapoux, whether unrest counts twice in Krouproux's own everyday aim, Krouproux said yes.
+- Asked by Zutrapoux whether unrest counts twice in Krouproux's own agenda, Krouproux said yes.
+- Asked by Nofy, in a letter that reached Zutrapoux, whether Krouproux's own agenda counts jobs for (+), Krouproux said no.
+- Asked by Zutrapoux whether unrest counts at all in Nofy's own everyday aim, Nofy said yes.
+- Asked by Pukoul, in a letter that reached Zutrapoux, whether unrest counts twice in Nofy's own agenda, Nofy said no.
+- Asked by Zutrapoux whether public trust counts twice in Nofy's own everyday aim, Nofy said no.
+- Asked by Pukoul, in a letter that reached Zutrapoux, whether Nofy's own everyday aim counts public trust for (+), Nofy said no.
+- Asked by Zutrapoux whether Nofy's own agenda counts the treasury for (+), Nofy said no.
+- Asked by Krouproux, in a letter that reached Zutrapoux, whether jobs counts at all in Nofy's own everyday aim, Nofy said yes.
+- Asked by Zutrapoux whether unrest counts at all in Pukoul's own everyday aim, Pukoul said no.
+- Asked by Nofy, in a letter that reached Zutrapoux, whether jobs counts at all in Pukoul's own agenda, Pukoul said no.
+- Asked by Zutrapoux whether the treasury counts at all in Pukoul's own everyday aim, Pukoul said no.
+- Asked by Krouproux, in a letter that reached Zutrapoux, whether the treasury counts twice in Pukoul's own everyday aim, Pukoul said no.
+- Asked by Zutrapoux whether jobs counts twice in Pukoul's own everyday aim, Pukoul said yes.
+- Asked by Krouproux, in a letter that reached Zutrapoux, whether jobs counts twice in Pukoul's own agenda, Pukoul said no.
 
 The package. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Zutrapoux takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -216,12 +216,12 @@ A package is a measure for each of the 2 rounds and the split of the purse, all 
 
 ```
 Question. (1) Which package has the highest chance of meeting all three demands together? The chance is taken over the event happening or not in each round, as stated. Where what is known leaves more than one possibility for what the parties want, the chance is averaged over all that are left, each by how likely it is. Credit grows with the chance, so a good package that is not the best earns part.
-(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and suppose the event happens in no round. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
+(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and leave out the event altogether, whatever its chance would be. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
 a) Krouproux at least 31, Pukoul at least 17
 b) Krouproux at least 31, Nofy at least 9
 c) Krouproux at least 27, Pukoul at least 16
 d) Nofy at least 24, Pukoul at least 1
-"measures" lists the measure of each round in order, "pay" what Krouproux, Nofy and Pukoul are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Krouproux, Nofy and Pukoul are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>", "M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M4", "M4"], "pay": [4, 0, 0], "together": ["no", "yes", "no", "no"]}`

@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Zydus (licensed shops): wants to compete with rivals who bear the same costs; fears being the only one that pays.
 - Taezend (inspectors): wants to have rules that it is able to enforce; fears being ordered to do the impossible or the cruel.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 4, the treasury 7, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 4, the treasury 7, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Thourou: A1 it closes a site (jobs −1, the treasury +3, unrest +3); A2 it brings its building work forward (jobs +2, the treasury −1, unrest −2); A3 it takes on apprentices (public trust +3, jobs +3, the treasury −1); A4 it starts hiring (jobs +2, the treasury −2); A5 it cuts its overtime (public trust +1, jobs −1, unrest +3); A6 it raises its prices (public trust −2, the treasury +3, unrest +3); A7 it hands out relief (public trust +3, the treasury −2, unrest −1); A8 it lends its own staff (public trust +1, jobs −1, the treasury +1).
@@ -55,7 +55,7 @@ Question. (1) Which measure has the highest result? Credit grows with what the c
 (2) Take each of these situations by itself: the figures are those that the parties find right before their deeds, all three choose at once, the joint effects hold, and no other rule is in force. Outcome: which outcome is self-enforcing (the one listed first if there are several, "none" if there is none)? Fine: suppose that every party that does another deed than the one it has in the wanted outcome has x taken off the value of its aim. What is the smallest whole number x, 0 or more, that makes the wanted outcome self-enforcing?
 a) public trust 7, jobs 9, the treasury 6, unrest 4. Open: A1, A8; B1, B6; C2, C4. Wanted: A8, B1, C2.
 b) public trust 3, jobs 3, the treasury 3, unrest 9. Open: A1, A6; B2, B3; C4, C6. Wanted: A1, B3, C6.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": "M<number>", "next": [<a>, <b>]}, where each of the 2 situations is {"outcome": ["A<number>", "B<number>", "C<number>"] or "none", "fine": <number>}.
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": "M<number>", "next": [<a>, <b>]}, where each of the 2 situations is {"outcome": ["A<number>", "B<number>", "C<number>"] or "none", "fine": <number>}.
 ```
 
 Computed answer: `FINAL: {"plan": "M2", "next": [{"outcome": ["A8", "B6", "C2"], "fine": 3}, {"outcome": ["A1", "B2", "C4"], "fine": 3}]}`

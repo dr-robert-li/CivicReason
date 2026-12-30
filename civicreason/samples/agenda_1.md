@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Kaguk (latecomers): aims to find something left when it arrives; dreads a map with every good site already taken.
 - Zoupeil (states without the means to go): wants to have a share in what is called a common heritage; fears watching it divided among others.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 7, the treasury 5, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 7, the treasury 5, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Reitreirk: A1 it sells land to the public (public trust −1, the treasury +2, unrest −2); A2 it pays a bonus to its own people (public trust −2, jobs +1, the treasury −3); A3 it brings its building work forward (jobs +2, the treasury −1, unrest −2); A4 it demands early repayment (the treasury −3, unrest +3); A5 it takes on apprentices (public trust +1, jobs +3, the treasury −1); A6 it opens its books (public trust +2, the treasury +1); A7 it raises its prices (public trust −1, the treasury +2, unrest +2); A8 it lends its own staff (public trust +3, jobs −1, the treasury +2).
@@ -51,7 +51,7 @@ a) public trust 8, jobs 5, the treasury 6, unrest 8: which option does one sessi
 b) public trust 3, jobs 9, the treasury 5, unrest 5: which option does one session adopt with the agenda O2, O3, O1?
 c) public trust 5, jobs 2, the treasury 8, unrest 9: suppose any two options could be put to a single vote by themselves, with nothing to follow. Which option would win against every other one ("none" if there is no such option)?
 d) public trust 6, jobs 3, the treasury 6, unrest 7: suppose any two options could be put to a single vote by themselves, with nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in the agenda; each answer in "next" is "O<number>" or "none".
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in the agenda; each answer in "next" is "O<number>" or "none".
 ```
 
 Computed answer: `FINAL: {"plan": [["O1", "O2", "O3"]], "next": ["O2", "O1", "O1", "none"]}`

@@ -391,7 +391,7 @@ def questions(w, ans):
     q = ["Question. (1) " + ("Which agenda" if n == 1 else f"{w['polity']} settles the agendas of all {n} sessions beforehand and does not change them afterwards. Which row of agendas, one for each session,") + " has the highest " + ("average result, the event being as likely as stated?" if w["event"] else "result?") + so.averaged(w)
          + " Credit grows with what the choice brings, so a good one that is not the best earns part.",
          "(2) Take each of these cases by itself. The figures are those that stand when the votes begin, " + ("no event follows, " if w["event"] else "") + ("and no rule is in force when the votes begin." if w["laws"] else "and everyone votes as described above.") + (" Give the likeliest answer to each." if w["z"]["hide"] else "")]
-    straight = "suppose any two options could be put to a single vote by themselves" + (", with no rule in force and nothing to follow" if w["laws"] else ", with nothing to follow") + ". Which option would win against every other one (\"none\" if there is no such option)?"
+    straight = "suppose any two options could be put to a single vote by themselves" + (". No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings" if w["laws"] else ", with nothing to follow") + ". Which option would win against every other one (\"none\" if there is no such option)?"
     for i, x in enumerate(w["next"]):
         q.append(f"{'abcdefgh'[i]}) {so.figures(x['s'])}: " + (f"which option does one session adopt with the agenda {', '.join(_say(o) for o in x['order'])}?" if x["order"] else straight))
     form = "[" + ", ".join(['"O<number>"'] * m) + "]"

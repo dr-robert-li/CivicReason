@@ -412,7 +412,7 @@ def _test_text(w, T):
     P = so.names(w)[T["party"]]
     if "open" in T:
         return f"trial of {P}, which finds {so.figures(T['s'])}; open {so.codes(T['party'], T['open'])}"
-    aim, f = "its aim" if w["z"]["hide"] < 2 else ["its everyday aim", "its agenda"][T["about"]], so.FIGURES[T["f"]]
+    aim, f = f"{P}'s own " + ("aim" if w["z"]["hide"] < 2 else ["everyday aim", "agenda"][T["about"]]), so.FIGURES[T["f"]]
     return f"question to {P}: whether " + {"counts": f"{f} counts at all in {aim}", "double": f"{f} counts twice in {aim}", "for": f"{aim} counts {f} for (+)"}[T["kind"]]
 
 

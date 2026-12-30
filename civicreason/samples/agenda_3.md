@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Druneik (accused publishers): hopes to publish without asking leave; worries about being silenced by an official's judgement.
 - Draemor (platforms): hopes to have rules clear enough to apply at scale; worries about liability for every post it carries.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 4, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 4, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Bothym: A1 it closes a site (jobs −1, the treasury +3, unrest +2); A2 it cuts its overtime (public trust +3, jobs −1, unrest +3); A3 it demands early repayment (the treasury −3, unrest +2); A4 it signs a quiet side agreement (public trust −2, jobs +3, unrest −2); A5 it starts hiring (jobs +2, the treasury −1); A6 it pays into the common fund (jobs −2, the treasury +3, unrest −1); A7 it accepts a lower rate (public trust +2, jobs −3, unrest −2); A8 it lends its own staff (public trust +2, jobs −2, the treasury +2).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Draemor: C1 it calls its people out on the streets (public trust −1, the treasury −2, unrest +2); C2 it opens its books (public trust +2, the treasury +3); C3 it holds open meetings (public trust +2, unrest −3); C4 it publishes the minutes (public trust +2, unrest +3); C5 it raises its prices (public trust −3, the treasury +2, unrest +2); C6 it goes to court (jobs −2, the treasury −1, unrest −1); C7 it puts its projects on hold (public trust −3, jobs −1, the treasury +2); C8 it moves its money abroad (jobs −2, the treasury −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Draezakeik what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Draezakeik what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Bothym:
@@ -69,15 +69,15 @@ Draemor:
 - public trust 8, jobs 1, the treasury 5, unrest 6; open C2, C4, C5, C7; did C2
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Draezakeik is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Draezakeik has only these letters, which reached it by chance.
-- Asked by Draezakeik whether jobs counts twice in its agenda, Bothym said no.
-- Asked by Draemor, in a letter that reached Draezakeik, whether public trust counts twice in its everyday aim, Bothym said no.
-- Asked by Draezakeik whether jobs counts at all in its everyday aim, Bothym said yes.
-- Asked by Draezakeik whether jobs counts at all in its everyday aim, Druneik said yes.
-- Asked by Draemor, in a letter that reached Draezakeik, whether public trust counts twice in its agenda, Druneik said yes.
-- Asked by Draezakeik whether its everyday aim counts the treasury for (+), Druneik said no.
-- Asked by Draezakeik whether unrest counts at all in its agenda, Draemor said no.
-- Asked by Druneik, in a letter that reached Draezakeik, whether unrest counts twice in its agenda, Draemor said yes.
-- Asked by Draezakeik whether jobs counts twice in its everyday aim, Draemor said no.
+- Asked by Draezakeik whether jobs counts twice in Bothym's own agenda, Bothym said no.
+- Asked by Draemor, in a letter that reached Draezakeik, whether public trust counts twice in Bothym's own everyday aim, Bothym said no.
+- Asked by Draezakeik whether jobs counts at all in Bothym's own everyday aim, Bothym said yes.
+- Asked by Draezakeik whether jobs counts at all in Druneik's own everyday aim, Druneik said yes.
+- Asked by Draemor, in a letter that reached Draezakeik, whether public trust counts twice in Druneik's own agenda, Druneik said yes.
+- Asked by Draezakeik whether Druneik's own everyday aim counts the treasury for (+), Druneik said no.
+- Asked by Draezakeik whether unrest counts at all in Draemor's own agenda, Draemor said no.
+- Asked by Druneik, in a letter that reached Draezakeik, whether unrest counts twice in Draemor's own agenda, Draemor said yes.
+- Asked by Draezakeik whether jobs counts twice in Draemor's own everyday aim, Draemor said no.
 
 The decision. An assembly meets for 2 sessions, one after the other, and Draezakeik has the chair. Each session goes as follows, every step starting from the figures the step before has left.
 1. It may happen that a strike is called. The chance is 10 percent times the figure for public trust at that moment. If it happens: jobs −3, the treasury −1, unrest +2.
@@ -109,9 +109,9 @@ Question. (1) Draezakeik settles the agendas of all 2 sessions beforehand and do
 (2) Take each of these cases by itself. The figures are those that stand when the votes begin, no event follows, and no rule is in force when the votes begin. Give the likeliest answer to each.
 a) public trust 9, jobs 1, the treasury 3, unrest 9: which option does one session adopt with the agenda O4, O1, O3, O2?
 b) public trust 3, jobs 2, the treasury 2, unrest 9: which option does one session adopt with the agenda O3, O4, O1, O2?
-c) public trust 6, jobs 5, the treasury 2, unrest 9: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-d) public trust 3, jobs 1, the treasury 9, unrest 3: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
+c) public trust 6, jobs 5, the treasury 2, unrest 9: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+d) public trust 3, jobs 1, the treasury 9, unrest 3: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
 ```
 
 Computed answer: `FINAL: {"plan": [["O1", "O4", "O3", "O2"], ["O3", "O4", "O1", "O2"]], "next": ["O3", "O1", "O1", "O4"]}`
@@ -126,7 +126,7 @@ The parties (each is called by its name from here on):
 - Bothym (fact-checking authority): aims to have power to act on clear falsehood; dreads being accused of censorship whatever it does.
 - Draemor (platforms): hopes to have rules clear enough to apply at scale; worries about liability for every post it carries.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 4, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 4, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Druneik: A1 it closes a site (jobs −1, the treasury +3, unrest +2); A2 it cuts its overtime (public trust +3, jobs −1, unrest +3); A3 it demands early repayment (the treasury −3, unrest +2); A4 it signs a quiet side agreement (public trust −2, jobs +3, unrest −2); A5 it starts hiring (jobs +2, the treasury −1); A6 it pays into the common fund (jobs −2, the treasury +3, unrest −1); A7 it accepts a lower rate (public trust +2, jobs −3, unrest −2); A8 it lends its own staff (public trust +2, jobs −2, the treasury +2).
@@ -134,9 +134,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Draemor: C1 it calls its people out on the streets (public trust −1, the treasury −2, unrest +2); C2 it opens its books (public trust +2, the treasury +3); C3 it holds open meetings (public trust +2, unrest −3); C4 it publishes the minutes (public trust +2, unrest +3); C5 it raises its prices (public trust −3, the treasury +2, unrest +2); C6 it goes to court (jobs −2, the treasury −1, unrest −1); C7 it puts its projects on hold (public trust −3, jobs −1, the treasury +2); C8 it moves its money abroad (jobs −2, the treasury −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Draezakeik what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Draezakeik what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Druneik:
@@ -183,15 +183,15 @@ Draemor:
 - public trust 8, jobs 1, the treasury 5, unrest 6; open C2, C4, C5, C7; did C2
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Draezakeik is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Draezakeik has only these letters, which reached it by chance.
-- Asked by Draezakeik whether jobs counts twice in its agenda, Druneik said no.
-- Asked by Draemor, in a letter that reached Draezakeik, whether public trust counts twice in its everyday aim, Druneik said no.
-- Asked by Draezakeik whether jobs counts at all in its everyday aim, Druneik said yes.
-- Asked by Draezakeik whether jobs counts at all in its everyday aim, Bothym said yes.
-- Asked by Draemor, in a letter that reached Draezakeik, whether public trust counts twice in its agenda, Bothym said yes.
-- Asked by Draezakeik whether its everyday aim counts the treasury for (+), Bothym said no.
-- Asked by Draezakeik whether unrest counts at all in its agenda, Draemor said no.
-- Asked by Bothym, in a letter that reached Draezakeik, whether unrest counts twice in its agenda, Draemor said yes.
-- Asked by Draezakeik whether jobs counts twice in its everyday aim, Draemor said no.
+- Asked by Draezakeik whether jobs counts twice in Druneik's own agenda, Druneik said no.
+- Asked by Draemor, in a letter that reached Draezakeik, whether public trust counts twice in Druneik's own everyday aim, Druneik said no.
+- Asked by Draezakeik whether jobs counts at all in Druneik's own everyday aim, Druneik said yes.
+- Asked by Draezakeik whether jobs counts at all in Bothym's own everyday aim, Bothym said yes.
+- Asked by Draemor, in a letter that reached Draezakeik, whether public trust counts twice in Bothym's own agenda, Bothym said yes.
+- Asked by Draezakeik whether Bothym's own everyday aim counts the treasury for (+), Bothym said no.
+- Asked by Draezakeik whether unrest counts at all in Draemor's own agenda, Draemor said no.
+- Asked by Bothym, in a letter that reached Draezakeik, whether unrest counts twice in Draemor's own agenda, Draemor said yes.
+- Asked by Draezakeik whether jobs counts twice in Draemor's own everyday aim, Draemor said no.
 
 The decision. An assembly meets for 2 sessions, one after the other, and Draezakeik has the chair. Each session goes as follows, every step starting from the figures the step before has left.
 1. It may happen that a strike is called. The chance is 10 percent times the figure for public trust at that moment. If it happens: jobs −3, the treasury −1, unrest +2.
@@ -223,9 +223,9 @@ Question. (1) Draezakeik settles the agendas of all 2 sessions beforehand and do
 (2) Take each of these cases by itself. The figures are those that stand when the votes begin, no event follows, and no rule is in force when the votes begin. Give the likeliest answer to each.
 a) public trust 9, jobs 1, the treasury 3, unrest 9: which option does one session adopt with the agenda O4, O1, O3, O2?
 b) public trust 3, jobs 2, the treasury 2, unrest 9: which option does one session adopt with the agenda O3, O4, O1, O2?
-c) public trust 6, jobs 5, the treasury 2, unrest 9: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-d) public trust 3, jobs 1, the treasury 9, unrest 3: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
+c) public trust 6, jobs 5, the treasury 2, unrest 9: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+d) public trust 3, jobs 1, the treasury 9, unrest 3: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
 ```
 
 Computed answer: `FINAL: {"plan": [["O1", "O4", "O3", "O2"], ["O3", "O4", "O1", "O2"]], "next": ["O3", "O1", "O1", "O4"]}`

@@ -15,26 +15,26 @@ Definitions. A holder is anyone who operates a peikreil, a graeboun, a drobousk 
 §4. Where the holder is registered in Toukusk, a surcharge of 20 is added.
 §5. Where the holder holds a guild seal, a surcharge of 20 is added.
 §6. Where the holder holds no guild seal, the fee is 140.
-§7. Where the holder operates a graeboun or a nuhis, the fee is 400.
+§7. Where the holder operates either a graeboun or a nuhis, the fee is 400.
 §8. Where the holder is established, the fee is 220.
 §9. Where the holder is large and is not established, the fee is 300.
-§10. Where the holder is registered in Paelyr or Toukusk, the fee is 100.
+§10. Where the holder is registered in either Paelyr or Toukusk, the fee is 100.
 §11. Where the holder is not established and holds a guild seal, the fee is 320.
 §12. Where the holder is established and holds a guild seal, the holder is exempt: the fee is 0 and nothing is added to it.
 
-General rules. A fee clause is a clause that sets the fee or grants an exemption. Where two or more fee clauses apply to the same holder, the fee is set by the one that prevails over each of the others under the Precedence list. Every surcharge that applies is added.
+General rules. A fee clause is a clause that sets the fee or grants an exemption. Where two or more fee clauses apply to the same holder, the fee is set by the one that prevails over each of the others under the Precedence list. Every surcharge that applies is added. An exemption that does not prevail has no effect, and surcharges are then added as usual.
 
 Precedence. §3 prevails over §2 and §10. §6 prevails over §3, §7, §9 and §10. §7 prevails over §2, §3 and §10. §8 prevails over §2, §3, §6, §7, §10 and §12. §9 prevails over §2, §3, §7 and §10. §10 prevails over §2. §11 prevails over §2, §3, §7, §9 and §10. §12 prevails over §2, §3 and §10.
 
 Cases:
-Case 1. Feilyth Musidreix operates a graeboun of 6 looms, registered in Paelyr for 5 years; holds a guild seal; employs no apprentices.
-Case 2. Prouhour Skeibryvaeth operates a nuhis of 1 loom, registered in Pudrourk for 7 years; holds a guild seal; employs apprentices.
-Case 3. Mepraes Tostytrel operates a graeboun of 3 looms, registered in Pudrourk for 2 years; holds a guild seal; employs apprentices.
-Case 4. Brasur Deitreiduth operates a drobousk of 8 looms, registered in Pudrourk for 1 year; holds a guild seal; employs no apprentices.
-Case 5. Fudound Drunouvask operates a graeboun of 7 looms, registered in Toukusk for 0 years; holds a guild seal; employs apprentices.
-Case 6. Kibraek Proudezynd operates a graeboun of 1 loom, registered in Paelyr for 3 years; holds no guild seal; employs apprentices.
-Case 7. Fuskaek Sizoubaend operates a peikreil of 7 looms, registered in Toukusk for 1 year; holds a guild seal; employs no apprentices.
-Case 8. Rouskith Brouhisom operates a drobousk of 4 looms, registered in Paelyr for 3 years; holds no guild seal; employs no apprentices.
+Case 1. Feilyth Musidreix operates a graeboun of 6 looms and has been registered in Paelyr for 5 years; holds a guild seal; employs no apprentices.
+Case 2. Prouhour Skeibryvaeth operates a nuhis of 1 loom and has been registered in Pudrourk for 7 years; holds a guild seal; employs apprentices.
+Case 3. Mepraes Tostytrel operates a graeboun of 3 looms and has been registered in Pudrourk for 2 years; holds a guild seal; employs apprentices.
+Case 4. Brasur Deitreiduth operates a drobousk of 8 looms and has been registered in Pudrourk for 1 year; holds a guild seal; employs no apprentices.
+Case 5. Fudound Drunouvask operates a graeboun of 7 looms and has been registered in Toukusk for 0 years; holds a guild seal; employs apprentices.
+Case 6. Kibraek Proudezynd operates a graeboun of 1 loom and has been registered in Paelyr for 3 years; holds no guild seal; employs apprentices.
+Case 7. Fuskaek Sizoubaend operates a peikreil of 7 looms and has been registered in Toukusk for 1 year; holds a guild seal; employs no apprentices.
+Case 8. Rouskith Brouhisom operates a drobousk of 4 looms and has been registered in Paelyr for 3 years; holds no guild seal; employs no apprentices.
 ```
 
 ## Question 1

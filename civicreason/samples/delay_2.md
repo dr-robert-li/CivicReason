@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Stydra (remainder): aims to have a say in the break-up of what it belongs to; dreads losing territory, assets and neighbours by a vote it had no part in.
 - Stutou (minority inside the region): hopes to stay within the polity it identifies with; worries about being carried out against its will.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 5, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 5, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Bruherk: A1 it pays into the common fund (jobs −3, the treasury +3, unrest −1); A2 it raises its prices (public trust −1, the treasury +1, unrest +3); A3 it brings its building work forward (jobs +1, the treasury −1, unrest −1); A4 it pays a bonus to its own people (public trust −1, jobs +2, the treasury −1); A5 it holds open meetings (public trust +3, unrest −3); A6 it puts its projects on hold (public trust −3, jobs −3, the treasury +1); A7 it cuts its overtime (public trust +3, jobs −2, unrest +2); A8 it goes to court (jobs −2, the treasury −3, unrest −1).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Tribrubri what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Tribrubri what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Bruherk:
@@ -42,12 +42,12 @@ Stutou:
 - public trust 6, jobs 6, the treasury 3, unrest 2; open C2, C6, C7, C8; did C7
 
 What the parties said when Tribrubri asked each of them in private. All of it is true.
-- Asked by Tribrubri whether its aim counts jobs for (+), Bruherk said no.
-- Asked by Tribrubri whether jobs counts twice in its aim, Bruherk said no.
-- Asked by Tribrubri whether unrest counts twice in its aim, Stydra said yes.
-- Asked by Tribrubri whether unrest counts at all in its aim, Stydra said yes.
-- Asked by Tribrubri whether unrest counts at all in its aim, Stutou said yes.
-- Asked by Tribrubri whether public trust counts twice in its aim, Stutou said no.
+- Asked by Tribrubri whether Bruherk's own aim counts jobs for (+), Bruherk said no.
+- Asked by Tribrubri whether jobs counts twice in Bruherk's own aim, Bruherk said no.
+- Asked by Tribrubri whether unrest counts twice in Stydra's own aim, Stydra said yes.
+- Asked by Tribrubri whether unrest counts at all in Stydra's own aim, Stydra said yes.
+- Asked by Tribrubri whether unrest counts at all in Stutou's own aim, Stutou said yes.
+- Asked by Tribrubri whether public trust counts twice in Stutou's own aim, Stutou said no.
 
 The decision. Stydra and Bruherk are in a standoff over vote threshold (sets the share of votes needed for the decision to count): one of them has to give way. From now on the parties do none of the deeds above, and Stutou takes no part. Before the first turn Tribrubri makes exactly one of the interventions below. Every step starts from the figures the step before has left.
 1. The intervention is made, and what it changes right now is changed.
@@ -57,7 +57,7 @@ The decision. Stydra and Bruherk are in a standoff over vote threshold (sets the
 - If it holds, the turn is lost, and that brings: public trust −1 in turn 1, and the treasury −1, unrest +1 in every turn from turn 2 on.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: jobs −3, the treasury −3, unrest +1.
 
-How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes only if the first is higher; if they are equal it holds.
+How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
 Stydra expects that after holding the next side concedes in the next turn: the figures as they stand, then the change of holding in this turn, then the change of the next side's concession. In the last turn it reckons with the change of holding and then the collapse. It thinks of nothing else that may come.
 Bruherk looks ahead: knowing the other side's aim and how it decides, it works out how the standoff will really end if it holds now, and expects the figures at that end.
 
@@ -75,7 +75,7 @@ The result is counted once, at the end of the standoff: 2 × public trust + jobs
 ```
 Question. (1) Which intervention brings the highest average result, the event being as likely as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what an intervention brings, so a good one that is not the best may earn part.
 (2) Under I1 and I3, each taken by itself: in which turn does a side give way? Give the number of the turn, or 0 if nobody gives way. Name the likeliest answer.
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I1": <number>, "I3": <number>}}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I1": <number>, "I3": <number>}}
 ```
 
 Computed answer: `FINAL: {"intervention": "I4", "turn": {"I1": 0, "I3": 1}}`
@@ -90,7 +90,7 @@ The parties (each is called by its name from here on):
 - Bruherk (leaving region): aims to decide its own future by its own vote; dreads a rule that lets others hold it in.
 - Stutou (minority inside the region): hopes to stay within the polity it identifies with; worries about being carried out against its will.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 5, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 5, the treasury 4, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Stydra: A1 it pays into the common fund (jobs −3, the treasury +3, unrest −1); A2 it raises its prices (public trust −1, the treasury +1, unrest +3); A3 it brings its building work forward (jobs +1, the treasury −1, unrest −1); A4 it pays a bonus to its own people (public trust −1, jobs +2, the treasury −1); A5 it holds open meetings (public trust +3, unrest −3); A6 it puts its projects on hold (public trust −3, jobs −3, the treasury +1); A7 it cuts its overtime (public trust +3, jobs −2, unrest +2); A8 it goes to court (jobs −2, the treasury −3, unrest −1).
@@ -100,7 +100,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Tribrubri what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Tribrubri what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Stydra:
@@ -120,12 +120,12 @@ Stutou:
 - public trust 6, jobs 6, the treasury 3, unrest 2; open C2, C6, C7, C8; did C7
 
 What the parties said when Tribrubri asked each of them in private. All of it is true.
-- Asked by Tribrubri whether its aim counts jobs for (+), Stydra said no.
-- Asked by Tribrubri whether jobs counts twice in its aim, Stydra said no.
-- Asked by Tribrubri whether unrest counts twice in its aim, Bruherk said yes.
-- Asked by Tribrubri whether unrest counts at all in its aim, Bruherk said yes.
-- Asked by Tribrubri whether unrest counts at all in its aim, Stutou said yes.
-- Asked by Tribrubri whether public trust counts twice in its aim, Stutou said no.
+- Asked by Tribrubri whether Stydra's own aim counts jobs for (+), Stydra said no.
+- Asked by Tribrubri whether jobs counts twice in Stydra's own aim, Stydra said no.
+- Asked by Tribrubri whether unrest counts twice in Bruherk's own aim, Bruherk said yes.
+- Asked by Tribrubri whether unrest counts at all in Bruherk's own aim, Bruherk said yes.
+- Asked by Tribrubri whether unrest counts at all in Stutou's own aim, Stutou said yes.
+- Asked by Tribrubri whether public trust counts twice in Stutou's own aim, Stutou said no.
 
 The decision. Bruherk and Stydra are in a standoff over vote threshold (sets the share of votes needed for the decision to count): one of them has to give way. From now on the parties do none of the deeds above, and Stutou takes no part. Before the first turn Tribrubri makes exactly one of the interventions below. Every step starts from the figures the step before has left.
 1. The intervention is made, and what it changes right now is changed.
@@ -135,7 +135,7 @@ The decision. Bruherk and Stydra are in a standoff over vote threshold (sets the
 - If it holds, the turn is lost, and that brings: public trust −1 in turn 1, and the treasury −1, unrest +1 in every turn from turn 2 on.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: jobs −3, the treasury −3, unrest +1.
 
-How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes only if the first is higher; if they are equal it holds.
+How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
 Bruherk expects that after holding the next side concedes in the next turn: the figures as they stand, then the change of holding in this turn, then the change of the next side's concession. In the last turn it reckons with the change of holding and then the collapse. It thinks of nothing else that may come.
 Stydra looks ahead: knowing the other side's aim and how it decides, it works out how the standoff will really end if it holds now, and expects the figures at that end.
 
@@ -153,7 +153,7 @@ The result is counted once, at the end of the standoff: 2 × public trust + jobs
 ```
 Question. (1) Which intervention brings the highest average result, the event being as likely as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what an intervention brings, so a good one that is not the best may earn part.
 (2) Under I1 and I3, each taken by itself: in which turn does a side give way? Give the number of the turn, or 0 if nobody gives way. Name the likeliest answer.
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I1": <number>, "I3": <number>}}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I1": <number>, "I3": <number>}}
 ```
 
 Computed answer: `FINAL: {"intervention": "I4", "turn": {"I1": 0, "I3": 1}}`

@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Pigraes (refusing households): aims to decide for itself and its children; dreads being forced, or shut out of school and work.
 - Gruskal (vulnerable residents): wants to be safe among its neighbours; fears paying with its health for the choices of others.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 7, the treasury 6, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 7, the treasury 6, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Daegrerk: A1 it asks for a public inquiry (public trust +1, the treasury −3, unrest +3); A2 it holds open meetings (public trust +1, unrest −3); A3 it opens its books (public trust +1, the treasury +2); A4 it pays into the common fund (jobs −2, the treasury +1, unrest −2); A5 it starts hiring (jobs +1, the treasury −1); A6 it accepts a lower rate (public trust +2, jobs −1, unrest −1); A7 it lends its own staff (public trust +3, jobs −2, the treasury +2); A8 it goes to court (jobs −1, the treasury −1, unrest −1).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Fybogrand what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Fybogrand what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Daegrerk:
@@ -42,12 +42,12 @@ Gruskal:
 - public trust 5, jobs 4, the treasury 1, unrest 9; open C1, C4, C6, C8; did C6
 
 What the parties said when Fybogrand asked each of them in private. All of it is true.
-- Asked by Fybogrand whether the treasury counts twice in its aim, Daegrerk said no.
-- Asked by Fybogrand whether its aim counts jobs for (+), Daegrerk said yes.
-- Asked by Fybogrand whether the treasury counts at all in its aim, Pigraes said yes.
-- Asked by Fybogrand whether jobs counts at all in its aim, Pigraes said no.
-- Asked by Fybogrand whether the treasury counts at all in its aim, Gruskal said no.
-- Asked by Fybogrand whether its aim counts unrest for (+), Gruskal said no.
+- Asked by Fybogrand whether the treasury counts twice in Daegrerk's own aim, Daegrerk said no.
+- Asked by Fybogrand whether Daegrerk's own aim counts jobs for (+), Daegrerk said yes.
+- Asked by Fybogrand whether the treasury counts at all in Pigraes's own aim, Pigraes said yes.
+- Asked by Fybogrand whether jobs counts at all in Pigraes's own aim, Pigraes said no.
+- Asked by Fybogrand whether the treasury counts at all in Gruskal's own aim, Gruskal said no.
+- Asked by Fybogrand whether Gruskal's own aim counts unrest for (+), Gruskal said no.
 
 The decision. There is 1 round. Each round goes as follows, every step starting from the figures the step before has left.
 1. Fybogrand takes exactly one of the measures below.
@@ -75,7 +75,7 @@ c) Pigraes finds public trust 8, jobs 1, the treasury 3, unrest 9; open B1, B3, 
 d) Daegrerk finds public trust 1, jobs 7, the treasury 6, unrest 2; open A1, A2, A3, A7
 e) Pigraes finds public trust 3, jobs 4, the treasury 7, unrest 2; open B1, B4, B7, B8
 f) Daegrerk finds public trust 2, jobs 5, the treasury 6, unrest 8; open A2, A4, A5, A7
-The two parts count the same. End with a last line in exactly this form: FINAL: {"average": "M<number>", "worst": "M<number>", "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"average": "M<number>", "worst": "M<number>", "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
 ```
 
 Computed answer: `FINAL: {"average": "M2", "worst": "M2", "next": ["C6", "C6", "B6", "A2", "B8", "A2"]}`
@@ -90,7 +90,7 @@ The parties (each is called by its name from here on):
 - Daegrerk (health office): wants to bring coverage back to a safe level; fears a backlash that lowers trust in everything it does.
 - Gruskal (vulnerable residents): wants to be safe among its neighbours; fears paying with its health for the choices of others.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 7, the treasury 6, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 7, the treasury 6, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Pigraes: A1 it asks for a public inquiry (public trust +1, the treasury −3, unrest +3); A2 it holds open meetings (public trust +1, unrest −3); A3 it opens its books (public trust +1, the treasury +2); A4 it pays into the common fund (jobs −2, the treasury +1, unrest −2); A5 it starts hiring (jobs +1, the treasury −1); A6 it accepts a lower rate (public trust +2, jobs −1, unrest −1); A7 it lends its own staff (public trust +3, jobs −2, the treasury +2); A8 it goes to court (jobs −1, the treasury −1, unrest −1).
@@ -100,7 +100,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Fybogrand what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Fybogrand what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Pigraes:
@@ -120,12 +120,12 @@ Gruskal:
 - public trust 5, jobs 4, the treasury 1, unrest 9; open C1, C4, C6, C8; did C6
 
 What the parties said when Fybogrand asked each of them in private. All of it is true.
-- Asked by Fybogrand whether the treasury counts twice in its aim, Pigraes said no.
-- Asked by Fybogrand whether its aim counts jobs for (+), Pigraes said yes.
-- Asked by Fybogrand whether the treasury counts at all in its aim, Daegrerk said yes.
-- Asked by Fybogrand whether jobs counts at all in its aim, Daegrerk said no.
-- Asked by Fybogrand whether the treasury counts at all in its aim, Gruskal said no.
-- Asked by Fybogrand whether its aim counts unrest for (+), Gruskal said no.
+- Asked by Fybogrand whether the treasury counts twice in Pigraes's own aim, Pigraes said no.
+- Asked by Fybogrand whether Pigraes's own aim counts jobs for (+), Pigraes said yes.
+- Asked by Fybogrand whether the treasury counts at all in Daegrerk's own aim, Daegrerk said yes.
+- Asked by Fybogrand whether jobs counts at all in Daegrerk's own aim, Daegrerk said no.
+- Asked by Fybogrand whether the treasury counts at all in Gruskal's own aim, Gruskal said no.
+- Asked by Fybogrand whether Gruskal's own aim counts unrest for (+), Gruskal said no.
 
 The decision. There is 1 round. Each round goes as follows, every step starting from the figures the step before has left.
 1. Fybogrand takes exactly one of the measures below.
@@ -153,7 +153,7 @@ c) Daegrerk finds public trust 8, jobs 1, the treasury 3, unrest 9; open B1, B3,
 d) Pigraes finds public trust 1, jobs 7, the treasury 6, unrest 2; open A1, A2, A3, A7
 e) Daegrerk finds public trust 3, jobs 4, the treasury 7, unrest 2; open B1, B4, B7, B8
 f) Pigraes finds public trust 2, jobs 5, the treasury 6, unrest 8; open A2, A4, A5, A7
-The two parts count the same. End with a last line in exactly this form: FINAL: {"average": "M<number>", "worst": "M<number>", "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"average": "M<number>", "worst": "M<number>", "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
 ```
 
 Computed answer: `FINAL: {"average": "M2", "worst": "M2", "next": ["C6", "C6", "B6", "A2", "B8", "A2"]}`

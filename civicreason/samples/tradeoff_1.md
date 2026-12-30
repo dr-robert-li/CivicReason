@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Laestous (landlords): hopes to earn a return on what it owns; worries about rules that make letting not worth the trouble.
 - Peikein (newcomers): wants to find a place at all; fears a system that protects only those already inside.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 4, the treasury 5, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 4, the treasury 5, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Byteim: A1 it asks for a public inquiry (public trust +1, the treasury −2, unrest +3); A2 it puts its projects on hold (public trust −3, jobs −1, the treasury +3); A3 it closes a site (jobs −1, the treasury +3, unrest +1); A4 it signs a quiet side agreement (public trust −1, jobs +2, unrest −1); A5 it pays into the common fund (jobs −2, the treasury +2, unrest −2); A6 it holds open meetings (public trust +2, unrest −2); A7 it starts hiring (jobs +3, the treasury −1); A8 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −3).
@@ -53,7 +53,7 @@ Question. (1) Which package that can be paid for has the highest worth? Credit g
 (2) Which party would be worst off after the round, that is, have the lowest standing, if Groroudei adopted each of these packages instead? Go by the figures as they are then, also where a hard limit is broken. If two or three parties share the lowest standing, the answer is the first of them in the order Byteim, Laestous, Peikein.
 a) M1 alone
 b) M1 and M3
-Give a party by the letter of its deeds: A for Byteim, B for Laestous, C for Peikein. The two parts count the same. End with a last line in exactly this form, with as many measures as your package has: FINAL: {"package": ["M<number>", "M<number>"], "worst": ["<letter for a>", "<letter for b>"]}
+Give a party by the letter of its deeds: A for Byteim, B for Laestous, C for Peikein. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form, with as many measures as your package has: FINAL: {"package": ["M<number>", "M<number>"], "worst": ["<letter for a>", "<letter for b>"]}
 ```
 
 Computed answer: `FINAL: {"package": ["M1", "M3"], "worst": ["A", "B"]}`

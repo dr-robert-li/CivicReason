@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Dire (families who stay): wants to have a good school close to home; fears being left in one that others have fled.
 - Prisku (popular schools): aims to keep the conditions that made it succeed; dreads being reshaped by quota.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 3, the treasury 4, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 3, the treasury 4, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Mofes: A1 it closes a site (jobs −1, the treasury +1, unrest +2); A2 it cuts its overtime (public trust +2, jobs −1, unrest +1); A3 it publishes the minutes (public trust +3, unrest +3); A4 it accepts a lower rate (public trust +2, jobs −3, unrest −3); A5 it starts hiring (jobs +1, the treasury −2); A6 it raises its prices (public trust −3, the treasury +2, unrest +1); A7 it signs a quiet side agreement (public trust −3, jobs +3, unrest −1); A8 it lobbies for a tax on imports (public trust −3, jobs +2, the treasury +2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Prisku: C1 it pays into the common fund (jobs −2, the treasury +3, unrest −1); C2 it sells land to the public (public trust −2, the treasury +2, unrest −1); C3 it goes to court (jobs −2, the treasury −3, unrest −1); C4 it lends its own staff (public trust +1, jobs −2, the treasury +3); C5 it opens its books (public trust +3, the treasury +3); C6 it moves its money abroad (jobs −2, the treasury −1); C7 it puts its projects on hold (public trust −2, jobs −3, the treasury +1); C8 it hands out relief (public trust +1, the treasury −3, unrest −3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Dire shares car journeys and childminders with Mofes, and Dire's agenda is about Mofes: it is either exactly Mofes's everyday aim, or exactly Mofes's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Prisku lends its sports hall and laboratories to the children of Dire, and Prisku's agenda is about Dire: it is either exactly Dire's everyday aim, or exactly Dire's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Mofes's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Dire and Prisku it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Pousaebys what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Pousaebys what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Mofes:
@@ -65,15 +65,15 @@ Prisku:
 - occasion 10: public trust 8, jobs 5, the treasury 3, unrest 9; open C1, C6, C7, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Pousaebys is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Pousaebys has only these letters, which reached it by chance.
-- Asked by Pousaebys whether its agenda counts jobs for (+), Mofes said yes.
-- Asked by Prisku, in a letter that reached Pousaebys, whether its everyday aim counts jobs for (+), Mofes said yes.
-- Asked by Pousaebys whether unrest counts at all in its agenda, Mofes said no.
-- Asked by Pousaebys whether its agenda counts public trust for (+), Dire said yes.
-- Asked by Mofes, in a letter that reached Pousaebys, whether its everyday aim counts jobs for (+), Dire said yes.
-- Asked by Pousaebys whether jobs counts at all in its agenda, Dire said no.
-- Asked by Pousaebys whether its everyday aim counts jobs for (+), Prisku said no.
-- Asked by Dire, in a letter that reached Pousaebys, whether unrest counts at all in its agenda, Prisku said no.
-- Asked by Pousaebys whether the treasury counts twice in its everyday aim, Prisku said no.
+- Asked by Pousaebys whether Mofes's own agenda counts jobs for (+), Mofes said yes.
+- Asked by Prisku, in a letter that reached Pousaebys, whether Mofes's own everyday aim counts jobs for (+), Mofes said yes.
+- Asked by Pousaebys whether unrest counts at all in Mofes's own agenda, Mofes said no.
+- Asked by Pousaebys whether Dire's own agenda counts public trust for (+), Dire said yes.
+- Asked by Mofes, in a letter that reached Pousaebys, whether Dire's own everyday aim counts jobs for (+), Dire said yes.
+- Asked by Pousaebys whether jobs counts at all in Dire's own agenda, Dire said no.
+- Asked by Pousaebys whether Prisku's own everyday aim counts jobs for (+), Prisku said no.
+- Asked by Dire, in a letter that reached Pousaebys, whether unrest counts at all in Prisku's own agenda, Prisku said no.
+- Asked by Pousaebys whether the treasury counts twice in Prisku's own everyday aim, Prisku said no.
 
 The decision. Pousaebys wants jobs to rise and offers the parties pay for it. It puts one of the schemes below into force, and the scheme stays in force in every round.
 Pay goes by reports. Every deed comes with a report of how much it changes jobs. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of jobs than the true one:
@@ -120,7 +120,7 @@ The result is counted once, after the last round: public trust + 2 × jobs + the
 Question. (1) Which scheme brings the highest average result after the cost of pay, the event being as likely in each round as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what a scheme brings, so a good one that is not the best may earn part.
 (2) Under S5 and S6, each taken by itself: which parties game the scheme in round 1? Give every one that does; there may be none. Name the likeliest answer; it counts as a whole, by the chance that exactly these parties do.
 And under S4: in which round is the condition of R1 met for the first time, from 1 to 3, or never (within these 3 rounds)? Name the likeliest answer.
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S5": [<names of parties, or nothing>], "S6": [<names of parties, or nothing>]}, "round": "<number or never>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S5": [<names of parties, or nothing>], "S6": [<names of parties, or nothing>]}, "round": "<number or never>"}
 ```
 
 Computed answer: `FINAL: {"scheme": "S2", "gamed": {"S5": [], "S6": ["Mofes", "Dire", "Prisku"]}, "round": "never"}`

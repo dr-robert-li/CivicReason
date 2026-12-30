@@ -353,7 +353,7 @@ def _questions(data, answer):
           f"For (a) and (b) {count}. " + numbers + ", or an empty list if there is nobody.\n"
           'End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...], "c": [...]}')
     q2 = ("Question. (a) Over all possible platforms, which stakeholders make up the largest group that endorses one and the same platform? "
-          f"(b) Which stakeholders make up the largest such group if the platform must adopt {ms[ask['must']]} and must reject {ms[ask['mustnot']]}?\n"
+          f"(b) Which stakeholders make up the largest group that endorses one and the same platform, if that platform must adopt {ms[ask['must']]} and must reject {ms[ask['mustnot']]}?\n"
           "In each case exactly one group is the largest. " + numbers + ".\n"
           'End with a last line in exactly this form: FINAL: {"a": [<stakeholder number>, ...], "b": [...]}')
     whole = LEVELS[data["level"]].get("whole", False)

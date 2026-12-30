@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Thivour (wage earners): hopes to stop carrying a growing share of the bill; worries about losing its work if capital goes.
 - Krokex (treasury): aims to fund its services from a base that holds; dreads a base that leaves when taxed.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 7, the treasury 4, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 7, the treasury 4, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Troukroul: A1 it raises its prices (public trust −1, the treasury +2, unrest +1); A2 it demands early repayment (the treasury −1, unrest +1); A3 it brings its building work forward (jobs +2, the treasury −1, unrest −3); A4 it opens its books (public trust +2, the treasury +3); A5 it cuts its overtime (public trust +3, jobs −3, unrest +3); A6 it sells land to the public (public trust −3, the treasury +3, unrest −3); A7 it signs a quiet side agreement (public trust −2, jobs +3, unrest −1); A8 it holds open meetings (public trust +3, unrest −2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Krokex: C1 it slows its work down (jobs −1, unrest +3); C2 it hands out relief (public trust +1, the treasury −2, unrest −2); C3 it closes a site (jobs −2, the treasury +1, unrest +3); C4 it lends its own staff (public trust +3, jobs −1, the treasury +3); C5 it calls its people out on the streets (public trust −2, the treasury −3, unrest +3); C6 it pays into the common fund (jobs −2, the treasury +1, unrest −1); C7 it lobbies for a tax on imports (public trust −2, jobs +2, the treasury +2); C8 it accepts a lower rate (public trust +1, jobs −3, unrest −2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Thivour works in plants that were built with money from Troukroul, and Thivour's agenda is about Troukroul: it is either exactly Troukroul's everyday aim, or exactly Troukroul's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Krokex withholds its income tax directly from the pay of Thivour, and Krokex's agenda is about Thivour: it is either exactly Thivour's everyday aim, or exactly Thivour's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At occasion 6 things turned for all three parties at once, and from that occasion on they had new agendas. Troukroul's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Thivour and Krokex it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Zeibokreisk what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Zeibokreisk what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Troukroul:
@@ -65,15 +65,15 @@ Krokex:
 - occasion 10: public trust 5, jobs 2, the treasury 3, unrest 1; open C1, C3, C6, C8; did C6
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Zeibokreisk is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Zeibokreisk has only these letters, which reached it by chance.
-- Asked by Zeibokreisk whether public trust counts twice in its everyday aim, Troukroul said yes.
-- Asked by Krokex, in a letter that reached Zeibokreisk, whether unrest counts at all in its agenda, Troukroul said yes.
-- Asked by Zeibokreisk whether its everyday aim counts unrest for (+), Troukroul said yes.
-- Asked by Zeibokreisk whether public trust counts at all in its everyday aim, Thivour said no.
-- Asked by Krokex, in a letter that reached Zeibokreisk, whether unrest counts at all in its agenda, Thivour said no.
-- Asked by Zeibokreisk whether its everyday aim counts unrest for (+), Thivour said yes.
-- Asked by Zeibokreisk whether its agenda counts public trust for (+), Krokex said yes.
-- Asked by Troukroul, in a letter that reached Zeibokreisk, whether its agenda counts unrest for (+), Krokex said no.
-- Asked by Zeibokreisk whether the treasury counts twice in its agenda, Krokex said yes.
+- Asked by Zeibokreisk whether public trust counts twice in Troukroul's own everyday aim, Troukroul said yes.
+- Asked by Krokex, in a letter that reached Zeibokreisk, whether unrest counts at all in Troukroul's own agenda, Troukroul said yes.
+- Asked by Zeibokreisk whether Troukroul's own everyday aim counts unrest for (+), Troukroul said yes.
+- Asked by Zeibokreisk whether public trust counts at all in Thivour's own everyday aim, Thivour said no.
+- Asked by Krokex, in a letter that reached Zeibokreisk, whether unrest counts at all in Thivour's own agenda, Thivour said no.
+- Asked by Zeibokreisk whether Thivour's own everyday aim counts unrest for (+), Thivour said yes.
+- Asked by Zeibokreisk whether Krokex's own agenda counts public trust for (+), Krokex said yes.
+- Asked by Troukroul, in a letter that reached Zeibokreisk, whether Krokex's own agenda counts unrest for (+), Krokex said no.
+- Asked by Zeibokreisk whether the treasury counts twice in Krokex's own agenda, Krokex said yes.
 
 When all three choose at once. The rule above for how a party chooses holds for a party that acts by itself. In everything that follows the three parties act at the same moment, and each knows what the others want. An outcome is one open deed for each party. What it brings: the changes of the three deeds, and of every joint effect below whose two deeds are both in the outcome, are added up; the sum is put on the figures as they stood before the deeds, and only then does a figure stop at 0 or 10. A party judges an outcome by the value of its aim on the figures the outcome leaves; which of its two aims is in force is settled by the figures before the deeds. An outcome is self-enforcing if no party would get a strictly higher value by changing its own deed alone to another one open to it.
 - If one outcome is self-enforcing, it happens. If several are, the one listed first happens: the one with the lowest number for Troukroul's deed, among those the lowest for Thivour's, then the lowest for Krokex's.
@@ -109,11 +109,11 @@ The result is counted once, after the last round: 2 × public trust + jobs + the
 
 ```
 Question. (1) Zeibokreisk sees after each round whether the event happened, and may choose the next measure accordingly; it settles the plan beforehand and does not use what the parties did. A plan names the measure for the first round, and what to do in the rounds left if the event happened in that round (yes) and if it did not (no). Which plan has the highest average result, the event being as likely as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what the choice brings, so a good one that is not the best earns part.
-(2) Take each of these situations by itself: the figures are those that the parties find right before their deeds, all three choose at once, the joint effects hold, and no other rule is in force. Outcome: which outcome is self-enforcing (the one listed first if there are several, "none" if there is none)? Fine: suppose that every party that does another deed than the one it has in the wanted outcome has x taken off the value of its aim. What is the smallest whole number x, 0 or more, that makes the wanted outcome self-enforcing? Give the likeliest answer to each.
+(2) Take each of these situations by itself: the figures are those that the parties find right before their deeds, all three choose at once, the joint effects hold, and no other rule is in force. Outcome: which outcome is self-enforcing (the one listed first if there are several, "none" if there is none)? Fine: suppose that every party that does another deed than the one it has in the wanted outcome has x taken off the value of its aim. What is the smallest whole number x, 0 or more, that makes the wanted outcome self-enforcing? Give the likeliest outcome and, separately, the likeliest fine; they need not go together.
 a) public trust 3, jobs 7, the treasury 1, unrest 6. Open: A6, A8; B2, B3; C2, C8. Wanted: A8, B2, C2.
 b) public trust 1, jobs 2, the treasury 6, unrest 1. Open: A2, A8; B2, B7; C2, C6. Wanted: A8, B2, C2.
 A plan for one round is just "M<number>"; a plan for more rounds is {"do": "M<number>", "yes": <plan for the rounds left>, "no": <plan for the rounds left>}.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": <plan>, "next": [<a>, <b>]}, where each of the 2 situations is {"outcome": ["A<number>", "B<number>", "C<number>"] or "none", "fine": <number>}.
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": <plan>, "next": [<a>, <b>]}, where each of the 2 situations is {"outcome": ["A<number>", "B<number>", "C<number>"] or "none", "fine": <number>}.
 ```
 
 Computed answer: `FINAL: {"plan": {"do": "M2", "yes": "M2", "no": "M2"}, "next": [{"outcome": ["A6", "B3", "C8"], "fine": 2}, {"outcome": ["A8", "B2", "C6"], "fine": 1}]}`

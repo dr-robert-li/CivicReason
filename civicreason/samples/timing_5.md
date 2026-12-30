@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Tuhan (livestock keepers): aims to keep its animals healthy and its costs down; dreads a ban that its competitors elsewhere escape.
 - Vegi (drug makers): aims to earn a return on new medicines; dreads being asked to invent drugs it may not sell.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 7, the treasury 4, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 7, the treasury 4, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Badux: A1 it pays into the common fund (jobs −3, the treasury +2, unrest −2); A2 it brings its building work forward (jobs +1, the treasury −3, unrest −1); A3 it asks for a public inquiry (public trust +1, the treasury −3, unrest +3); A4 it lends its own staff (public trust +3, jobs −2, the treasury +2); A5 it hands out relief (public trust +1, the treasury −3, unrest −2); A6 it publishes the minutes (public trust +3, unrest +3); A7 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −2); A8 it slows its work down (jobs −3, unrest +3).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Vegi: C1 it lobbies for a tax on imports (public trust −1, jobs +2, the treasury +3); C2 it opens its books (public trust +3, the treasury +2); C3 it puts its projects on hold (public trust −2, jobs −2, the treasury +3); C4 it signs a quiet side agreement (public trust −3, jobs +1, unrest −1); C5 it cuts its overtime (public trust +3, jobs −3, unrest +2); C6 it closes a site (jobs −1, the treasury +2, unrest +3); C7 it holds open meetings (public trust +2, unrest −3); C8 it goes to court (jobs −3, the treasury −1, unrest −2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Tuhan supplies the kitchens of Badux with meat and milk, and Tuhan's agenda is about Badux: it is either exactly Badux's everyday aim, or exactly Badux's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Vegi sells the larger part of its output to Tuhan, and Vegi's agenda is about Tuhan: it is either exactly Tuhan's everyday aim, or exactly Tuhan's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At occasion 6 things turned for all three parties at once, and from that occasion on they had new agendas. Badux's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Tuhan and Vegi it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Stybrastaeth what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Stybrastaeth what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Badux:
@@ -63,23 +63,23 @@ Vegi:
 - occasion 9: public trust 6, jobs 2, the treasury 4, unrest 8; open C3, C5, C6, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Stybrastaeth is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Stybrastaeth has only these letters, which reached it by chance.
-- Asked by Stybrastaeth whether jobs counts at all in its everyday aim, Badux said yes.
-- Asked by Tuhan, in a letter that reached Stybrastaeth, whether the treasury counts twice in its everyday aim, Badux said yes.
-- Asked by Stybrastaeth whether public trust counts at all in its agenda, Badux said no.
-- Asked by Stybrastaeth whether public trust counts at all in its everyday aim, Tuhan said yes.
-- Asked by Vegi, in a letter that reached Stybrastaeth, whether jobs counts twice in its agenda, Tuhan said no.
-- Asked by Stybrastaeth whether the treasury counts at all in its agenda, Tuhan said yes.
-- Asked by Stybrastaeth whether its agenda counts jobs for (+), Vegi said no.
-- Asked by Tuhan, in a letter that reached Stybrastaeth, whether jobs counts twice in its agenda, Vegi said yes.
-- Asked by Stybrastaeth whether the treasury counts at all in its everyday aim, Vegi said yes.
+- Asked by Stybrastaeth whether jobs counts at all in Badux's own everyday aim, Badux said yes.
+- Asked by Tuhan, in a letter that reached Stybrastaeth, whether the treasury counts twice in Badux's own everyday aim, Badux said yes.
+- Asked by Stybrastaeth whether public trust counts at all in Badux's own agenda, Badux said no.
+- Asked by Stybrastaeth whether public trust counts at all in Tuhan's own everyday aim, Tuhan said yes.
+- Asked by Vegi, in a letter that reached Stybrastaeth, whether jobs counts twice in Tuhan's own agenda, Tuhan said no.
+- Asked by Stybrastaeth whether the treasury counts at all in Tuhan's own agenda, Tuhan said yes.
+- Asked by Stybrastaeth whether Vegi's own agenda counts jobs for (+), Vegi said no.
+- Asked by Tuhan, in a letter that reached Stybrastaeth, whether jobs counts twice in Vegi's own agenda, Vegi said yes.
+- Asked by Stybrastaeth whether the treasury counts at all in Vegi's own everyday aim, Vegi said yes.
 
 The decision. Stybrastaeth takes one of the measures below, once and for all. It may take it now, or first find out more by holding tests, one after the other, none twice and at most two in all, deciding after each outcome how to go on.
 
 Tests. In a trial a party is put before a made-up situation, alone and with nobody after it: it finds the figures stated and does one of the deeds stated as open, chosen as always, by its aims as they are today. A question is put in private, and the party answers yes or no, in its manner of speaking. Tests change none of the real figures, do not count as something done for the rules below and are not touched by them. No party acts differently because it is tested.
 Every test has a price, which comes off the result, and takes one round of waiting: Stybrastaeth holds the test and learns the outcome, and then the figures change by themselves: jobs +1, the treasury −1, unrest −1. In such a round no measure is taken, no party does a deed and no event happens.
 - T1 (price 3): trial of Tuhan, which finds public trust 6, jobs 2, the treasury 6, unrest 7; open B3, B6, B8.
-- T2 (price 1): question to Tuhan: whether unrest counts at all in its agenda.
-- T3 (price 1): question to Badux: whether public trust counts twice in its agenda.
+- T2 (price 1): question to Tuhan: whether unrest counts at all in Tuhan's own agenda.
+- T3 (price 1): question to Badux: whether public trust counts twice in Badux's own agenda.
 
 The measure. Stybrastaeth takes it as soon as it holds no further test, starting from the figures as they then stand. There is 1 round. Each round goes as follows, every step starting from the figures the step before has left.
 1. The measure brings its change.
@@ -108,7 +108,7 @@ Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<ou
 a) Tuhan says yes in T2.
 b) Tuhan does B3 in T1.
 Then suppose that Stybrastaeth has to hold exactly one test, now, and then takes the measure that is best on average for its outcome. Which test gives the highest average result, its price taken off?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>], "test": "T<number>"}
 ```
 
 Computed answer: `FINAL: {"plan": {"test": "T3", "then": {"no": {"test": "T2", "then": {"no": "M3", "yes": "M3"}}, "yes": "M2"}}, "percent": [20, 80], "test": "T3"}`

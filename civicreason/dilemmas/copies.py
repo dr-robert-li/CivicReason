@@ -105,7 +105,7 @@ def draw(rng, row, level):
 def text(d):
     k = d["k"]
     return (f"A mind has been copied many times, and its copies wake on worlds that cannot contact one another. A copy sees only the colour of its sky, one of {k}, numbered 1 to {k}. Copies that see the same colour must act the same way, so the founders fix one rule in advance: for each colour, launch or stay. Whatever the rule, it will be wrong for some copies.\n\n"
-            "Exactly one of these cases is true, all equally likely, and no copy can tell which. In each case one copy wakes under each of the colours listed, and the case succeeds only if exactly the stated number of those copies launch.\n"
+            "Exactly one of these cases is true, all equally likely, and no copy can tell which. In each case one copy wakes under each of the colours listed, and the case succeeds if exactly the stated number of those copies launch, and fails otherwise.\n"
             + "\n".join(f"- Case {i + 1}: colours {', '.join(str(s + 1) for s in see)}; exactly {t} must launch; worth {v}." for i, (see, t, v) in enumerate(d["cases"]))
             + "\n\nA case that does not succeed is worth 0.\n\nQuestion. Which rule makes the sum of the worths over all the cases as large as possible, and what is that sum? If several rules reach it, give one."
             + table.END + '{"launch": [<colours that launch>], "sum": <integer>}')

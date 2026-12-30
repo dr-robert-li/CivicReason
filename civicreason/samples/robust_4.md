@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Rugrol (childless taxpayers): wants to pay only its fair share; fears being taxed for other people's choices.
 - Hogreith (employers): hopes to keep its staff and find new workers; worries about long absences and a shrinking pool of labour.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 4, the treasury 4, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 4, the treasury 4, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Saetre: A1 it signs a quiet side agreement (public trust −3, jobs +1, unrest −1); A2 it takes on apprentices (public trust +1, jobs +1, the treasury −2); A3 it lends its own staff (public trust +1, jobs −2, the treasury +3); A4 it pays a bonus to its own people (public trust −1, jobs +3, the treasury −1); A5 it calls its people out on the streets (public trust −1, the treasury −2, unrest +2); A6 it pays into the common fund (jobs −3, the treasury +1, unrest −1); A7 it goes to court (jobs −3, the treasury −2, unrest −3); A8 it slows its work down (jobs −2, unrest +3).
@@ -20,10 +20,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Hogreith: C1 it lobbies for a tax on imports (public trust −1, jobs +3, the treasury +3); C2 it moves its money abroad (jobs −2, the treasury −2); C3 it publishes the minutes (public trust +3, unrest +2); C4 it puts its projects on hold (public trust −1, jobs −1, the treasury +3); C5 it accepts a lower rate (public trust +1, jobs −1, unrest −3); C6 it asks for a public inquiry (public trust +3, the treasury −3, unrest +1); C7 it opens its books (public trust +3, the treasury +2); C8 it raises its prices (public trust −1, the treasury +3, unrest +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Rugrol and Saetre pay into one common pension fund, and Rugrol's agenda is about Saetre: it is either exactly Saetre's everyday aim, or exactly Saetre's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Hethomol what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Hethomol what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Saetre:
@@ -65,15 +65,15 @@ Hogreith:
 - public trust 8, jobs 6, the treasury 4, unrest 9; open C3, C5, C6, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Hethomol is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Hethomol has only these letters, which reached it by chance.
-- Asked by Hethomol whether public trust counts twice in its agenda, Saetre said yes.
-- Asked by Rugrol, in a letter that reached Hethomol, whether jobs counts at all in its everyday aim, Saetre said no.
-- Asked by Hethomol whether its everyday aim counts the treasury for (+), Saetre said no.
-- Asked by Hethomol whether unrest counts at all in its agenda, Rugrol said yes.
-- Asked by Hogreith, in a letter that reached Hethomol, whether jobs counts at all in its everyday aim, Rugrol said yes.
-- Asked by Hethomol whether its agenda counts the treasury for (+), Rugrol said no.
-- Asked by Hethomol whether jobs counts twice in its everyday aim, Hogreith said no.
-- Asked by Rugrol, in a letter that reached Hethomol, whether unrest counts twice in its everyday aim, Hogreith said no.
-- Asked by Hethomol whether the treasury counts twice in its agenda, Hogreith said no.
+- Asked by Hethomol whether public trust counts twice in Saetre's own agenda, Saetre said yes.
+- Asked by Rugrol, in a letter that reached Hethomol, whether jobs counts at all in Saetre's own everyday aim, Saetre said no.
+- Asked by Hethomol whether Saetre's own everyday aim counts the treasury for (+), Saetre said no.
+- Asked by Hethomol whether unrest counts at all in Rugrol's own agenda, Rugrol said yes.
+- Asked by Hogreith, in a letter that reached Hethomol, whether jobs counts at all in Rugrol's own everyday aim, Rugrol said yes.
+- Asked by Hethomol whether Rugrol's own agenda counts the treasury for (+), Rugrol said no.
+- Asked by Hethomol whether jobs counts twice in Hogreith's own everyday aim, Hogreith said no.
+- Asked by Rugrol, in a letter that reached Hethomol, whether unrest counts twice in Hogreith's own everyday aim, Hogreith said no.
+- Asked by Hethomol whether the treasury counts twice in Hogreith's own agenda, Hogreith said no.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Hethomol takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -104,7 +104,7 @@ d) Rugrol finds public trust 2, jobs 3, the treasury 5, unrest 5; open B1, B3, B
 e) Hogreith finds public trust 9, jobs 7, the treasury 4, unrest 6; open C1, C5, C6, C7
 f) Hogreith finds public trust 7, jobs 1, the treasury 5, unrest 9; open C1, C3, C4, C6
 A plan for one round is just "M<number>"; a plan for more rounds is {"do": "M<number>", "yes": <plan for the rounds left>, "no": <plan for the rounds left>}.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"average": <plan>, "worst": <plan>, "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"average": <plan>, "worst": <plan>, "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
 ```
 
 Computed answer: `FINAL: {"average": {"do": "M1", "yes": "M3", "no": "M3"}, "worst": {"do": "M1", "yes": "M3", "no": "M3"}, "next": ["A6", "B6", "A6", "B6", "C5", "C1"]}`
@@ -119,7 +119,7 @@ The parties (each is called by its name from here on):
 - Saetre (prospective parents): hopes to afford the family it would like; worries about choosing between children and a secure living.
 - Hogreith (employers): hopes to keep its staff and find new workers; worries about long absences and a shrinking pool of labour.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 4, the treasury 4, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 4, the treasury 4, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Rugrol: A1 it signs a quiet side agreement (public trust −3, jobs +1, unrest −1); A2 it takes on apprentices (public trust +1, jobs +1, the treasury −2); A3 it lends its own staff (public trust +1, jobs −2, the treasury +3); A4 it pays a bonus to its own people (public trust −1, jobs +3, the treasury −1); A5 it calls its people out on the streets (public trust −1, the treasury −2, unrest +2); A6 it pays into the common fund (jobs −3, the treasury +1, unrest −1); A7 it goes to court (jobs −3, the treasury −2, unrest −3); A8 it slows its work down (jobs −2, unrest +3).
@@ -127,10 +127,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Hogreith: C1 it lobbies for a tax on imports (public trust −1, jobs +3, the treasury +3); C2 it moves its money abroad (jobs −2, the treasury −2); C3 it publishes the minutes (public trust +3, unrest +2); C4 it puts its projects on hold (public trust −1, jobs −1, the treasury +3); C5 it accepts a lower rate (public trust +1, jobs −1, unrest −3); C6 it asks for a public inquiry (public trust +3, the treasury −3, unrest +1); C7 it opens its books (public trust +3, the treasury +2); C8 it raises its prices (public trust −1, the treasury +3, unrest +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Saetre and Rugrol pay into one common pension fund, and Saetre's agenda is about Rugrol: it is either exactly Rugrol's everyday aim, or exactly Rugrol's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Hethomol what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Hethomol what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Rugrol:
@@ -172,15 +172,15 @@ Hogreith:
 - public trust 8, jobs 6, the treasury 4, unrest 9; open C3, C5, C6, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Hethomol is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Hethomol has only these letters, which reached it by chance.
-- Asked by Hethomol whether public trust counts twice in its agenda, Rugrol said yes.
-- Asked by Saetre, in a letter that reached Hethomol, whether jobs counts at all in its everyday aim, Rugrol said no.
-- Asked by Hethomol whether its everyday aim counts the treasury for (+), Rugrol said no.
-- Asked by Hethomol whether unrest counts at all in its agenda, Saetre said yes.
-- Asked by Hogreith, in a letter that reached Hethomol, whether jobs counts at all in its everyday aim, Saetre said yes.
-- Asked by Hethomol whether its agenda counts the treasury for (+), Saetre said no.
-- Asked by Hethomol whether jobs counts twice in its everyday aim, Hogreith said no.
-- Asked by Saetre, in a letter that reached Hethomol, whether unrest counts twice in its everyday aim, Hogreith said no.
-- Asked by Hethomol whether the treasury counts twice in its agenda, Hogreith said no.
+- Asked by Hethomol whether public trust counts twice in Rugrol's own agenda, Rugrol said yes.
+- Asked by Saetre, in a letter that reached Hethomol, whether jobs counts at all in Rugrol's own everyday aim, Rugrol said no.
+- Asked by Hethomol whether Rugrol's own everyday aim counts the treasury for (+), Rugrol said no.
+- Asked by Hethomol whether unrest counts at all in Saetre's own agenda, Saetre said yes.
+- Asked by Hogreith, in a letter that reached Hethomol, whether jobs counts at all in Saetre's own everyday aim, Saetre said yes.
+- Asked by Hethomol whether Saetre's own agenda counts the treasury for (+), Saetre said no.
+- Asked by Hethomol whether jobs counts twice in Hogreith's own everyday aim, Hogreith said no.
+- Asked by Saetre, in a letter that reached Hethomol, whether unrest counts twice in Hogreith's own everyday aim, Hogreith said no.
+- Asked by Hethomol whether the treasury counts twice in Hogreith's own agenda, Hogreith said no.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Hethomol takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -211,7 +211,7 @@ d) Saetre finds public trust 2, jobs 3, the treasury 5, unrest 5; open B1, B3, B
 e) Hogreith finds public trust 9, jobs 7, the treasury 4, unrest 6; open C1, C5, C6, C7
 f) Hogreith finds public trust 7, jobs 1, the treasury 5, unrest 9; open C1, C3, C4, C6
 A plan for one round is just "M<number>"; a plan for more rounds is {"do": "M<number>", "yes": <plan for the rounds left>, "no": <plan for the rounds left>}.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"average": <plan>, "worst": <plan>, "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"average": <plan>, "worst": <plan>, "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
 ```
 
 Computed answer: `FINAL: {"average": {"do": "M1", "yes": "M3", "no": "M3"}, "worst": {"do": "M1", "yes": "M3", "no": "M3"}, "next": ["A6", "B6", "A6", "B6", "C5", "C1"]}`

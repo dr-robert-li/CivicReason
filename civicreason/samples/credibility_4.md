@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Baemal (victims' associations): wants to see the truth told and the guilty answer; fears a peace that is built on forgetting.
 - Fubreith (new government): hopes to keep the peace and its own standing; worries about a choice between renewed war and lasting bitterness.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 3, the treasury 3, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 3, the treasury 3, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Zegra: A1 it takes on apprentices (public trust +2, jobs +2, the treasury −2); A2 it brings its building work forward (jobs +1, the treasury −1, unrest −2); A3 it moves its money abroad (jobs −1, the treasury −3); A4 it slows its work down (jobs −2, unrest +3); A5 it holds open meetings (public trust +2, unrest −3); A6 it lends its own staff (public trust +3, jobs −1, the treasury +3); A7 it puts its projects on hold (public trust −2, jobs −1, the treasury +3); A8 it publishes the minutes (public trust +2, unrest +3).
@@ -20,10 +20,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Fubreith: C1 it signs a quiet side agreement (public trust −3, jobs +1, unrest −1); C2 it accepts a lower rate (public trust +2, jobs −1, unrest −3); C3 it opens its books (public trust +1, the treasury +1); C4 it closes a site (jobs −2, the treasury +1, unrest +2); C5 it raises its prices (public trust −2, the treasury +3, unrest +1); C6 it goes to court (jobs −3, the treasury −2, unrest −3); C7 it starts hiring (jobs +1, the treasury −1); C8 it demands early repayment (the treasury −2, unrest +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Baemal and Zegra come from the same valleys and villages, and Baemal's agenda is about Zegra: it is either exactly Zegra's everyday aim, or exactly Zegra's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Zadrafax what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Zadrafax what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Zegra:
@@ -65,15 +65,15 @@ Fubreith:
 - public trust 9, jobs 4, the treasury 2, unrest 6; open C2, C3, C5, C6; did C6
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Zadrafax is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Zadrafax has only these letters, which reached it by chance.
-- Asked by Zadrafax whether its agenda counts jobs for (+), Zegra said yes.
-- Asked by Fubreith, in a letter that reached Zadrafax, whether its everyday aim counts unrest for (+), Zegra said no.
-- Asked by Zadrafax whether unrest counts twice in its everyday aim, Zegra said no.
-- Asked by Zadrafax whether jobs counts twice in its everyday aim, Baemal said no.
-- Asked by Fubreith, in a letter that reached Zadrafax, whether the treasury counts twice in its agenda, Baemal said no.
-- Asked by Zadrafax whether unrest counts twice in its agenda, Baemal said yes.
-- Asked by Zadrafax whether public trust counts at all in its agenda, Fubreith said yes.
-- Asked by Baemal, in a letter that reached Zadrafax, whether unrest counts at all in its everyday aim, Fubreith said no.
-- Asked by Zadrafax whether unrest counts at all in its agenda, Fubreith said no.
+- Asked by Zadrafax whether Zegra's own agenda counts jobs for (+), Zegra said yes.
+- Asked by Fubreith, in a letter that reached Zadrafax, whether Zegra's own everyday aim counts unrest for (+), Zegra said no.
+- Asked by Zadrafax whether unrest counts twice in Zegra's own everyday aim, Zegra said no.
+- Asked by Zadrafax whether jobs counts twice in Baemal's own everyday aim, Baemal said no.
+- Asked by Fubreith, in a letter that reached Zadrafax, whether the treasury counts twice in Baemal's own agenda, Baemal said no.
+- Asked by Zadrafax whether unrest counts twice in Baemal's own agenda, Baemal said yes.
+- Asked by Zadrafax whether public trust counts at all in Fubreith's own agenda, Fubreith said yes.
+- Asked by Baemal, in a letter that reached Zadrafax, whether unrest counts at all in Fubreith's own everyday aim, Fubreith said no.
+- Asked by Zadrafax whether unrest counts at all in Fubreith's own agenda, Fubreith said no.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Zadrafax takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -115,7 +115,7 @@ a) D1 holds and M3 is taken; the event happens.
 b) D5 holds and M2 is taken; the event happens.
 c) D2 holds and M1 is taken; the event happens.
 For one round <measures> is just "M<number>"; for more rounds it is {"do": "M<number>", "yes": <measures for the rounds left>, "no": <measures for the rounds left>}.
-"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Zegra, Baemal and Fubreith, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
+"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Zegra, Baemal and Fubreith, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
 ```
 
 Computed answer: `FINAL: {"device": "D5", "measures": {"do": "M2", "yes": "M2", "no": "M2"}, "keep": [["breaks", "breaks", "breaks"], ["keeps", "keeps", "breaks"], ["breaks", "keeps", "breaks"]]}`
@@ -130,7 +130,7 @@ The parties (each is called by its name from here on):
 - Zegra (former commanders): wants to have a guarantee against prosecution; fears laying down arms and then being tried.
 - Fubreith (new government): hopes to keep the peace and its own standing; worries about a choice between renewed war and lasting bitterness.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 3, the treasury 3, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 3, the treasury 3, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Baemal: A1 it takes on apprentices (public trust +2, jobs +2, the treasury −2); A2 it brings its building work forward (jobs +1, the treasury −1, unrest −2); A3 it moves its money abroad (jobs −1, the treasury −3); A4 it slows its work down (jobs −2, unrest +3); A5 it holds open meetings (public trust +2, unrest −3); A6 it lends its own staff (public trust +3, jobs −1, the treasury +3); A7 it puts its projects on hold (public trust −2, jobs −1, the treasury +3); A8 it publishes the minutes (public trust +2, unrest +3).
@@ -138,10 +138,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Fubreith: C1 it signs a quiet side agreement (public trust −3, jobs +1, unrest −1); C2 it accepts a lower rate (public trust +2, jobs −1, unrest −3); C3 it opens its books (public trust +1, the treasury +1); C4 it closes a site (jobs −2, the treasury +1, unrest +2); C5 it raises its prices (public trust −2, the treasury +3, unrest +1); C6 it goes to court (jobs −3, the treasury −2, unrest −3); C7 it starts hiring (jobs +1, the treasury −1); C8 it demands early repayment (the treasury −2, unrest +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Zegra and Baemal come from the same valleys and villages, and Zegra's agenda is about Baemal: it is either exactly Baemal's everyday aim, or exactly Baemal's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Zadrafax what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Zadrafax what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Baemal:
@@ -183,15 +183,15 @@ Fubreith:
 - public trust 9, jobs 4, the treasury 2, unrest 6; open C2, C3, C5, C6; did C6
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Zadrafax is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Zadrafax has only these letters, which reached it by chance.
-- Asked by Zadrafax whether its agenda counts jobs for (+), Baemal said yes.
-- Asked by Fubreith, in a letter that reached Zadrafax, whether its everyday aim counts unrest for (+), Baemal said no.
-- Asked by Zadrafax whether unrest counts twice in its everyday aim, Baemal said no.
-- Asked by Zadrafax whether jobs counts twice in its everyday aim, Zegra said no.
-- Asked by Fubreith, in a letter that reached Zadrafax, whether the treasury counts twice in its agenda, Zegra said no.
-- Asked by Zadrafax whether unrest counts twice in its agenda, Zegra said yes.
-- Asked by Zadrafax whether public trust counts at all in its agenda, Fubreith said yes.
-- Asked by Zegra, in a letter that reached Zadrafax, whether unrest counts at all in its everyday aim, Fubreith said no.
-- Asked by Zadrafax whether unrest counts at all in its agenda, Fubreith said no.
+- Asked by Zadrafax whether Baemal's own agenda counts jobs for (+), Baemal said yes.
+- Asked by Fubreith, in a letter that reached Zadrafax, whether Baemal's own everyday aim counts unrest for (+), Baemal said no.
+- Asked by Zadrafax whether unrest counts twice in Baemal's own everyday aim, Baemal said no.
+- Asked by Zadrafax whether jobs counts twice in Zegra's own everyday aim, Zegra said no.
+- Asked by Fubreith, in a letter that reached Zadrafax, whether the treasury counts twice in Zegra's own agenda, Zegra said no.
+- Asked by Zadrafax whether unrest counts twice in Zegra's own agenda, Zegra said yes.
+- Asked by Zadrafax whether public trust counts at all in Fubreith's own agenda, Fubreith said yes.
+- Asked by Zegra, in a letter that reached Zadrafax, whether unrest counts at all in Fubreith's own everyday aim, Fubreith said no.
+- Asked by Zadrafax whether unrest counts at all in Fubreith's own agenda, Fubreith said no.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Zadrafax takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -233,7 +233,7 @@ a) D1 holds and M3 is taken; the event happens.
 b) D5 holds and M2 is taken; the event happens.
 c) D2 holds and M1 is taken; the event happens.
 For one round <measures> is just "M<number>"; for more rounds it is {"do": "M<number>", "yes": <measures for the rounds left>, "no": <measures for the rounds left>}.
-"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Baemal, Zegra and Fubreith, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
+"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Baemal, Zegra and Fubreith, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
 ```
 
 Computed answer: `FINAL: {"device": "D5", "measures": {"do": "M2", "yes": "M2", "no": "M2"}, "keep": [["breaks", "breaks", "breaks"], ["keeps", "keeps", "breaks"], ["breaks", "keeps", "breaks"]]}`

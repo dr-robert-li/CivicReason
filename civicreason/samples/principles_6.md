@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Rupeil (family carers): wants to have help and some life of its own; fears years of unpaid work with no end and no relief.
 - Baelix (taxpayers): hopes to pay for a system it may one day need at a fair price; worries about an open bill for other families' inheritances.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 5, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 5, the treasury 3, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Kraedoum: A1 it opens its books (public trust +3, the treasury +3); A2 it puts its projects on hold (public trust −2, jobs −2, the treasury +1); A3 it moves its money abroad (jobs −2, the treasury −2); A4 it cuts its overtime (public trust +2, jobs −3, unrest +3); A5 it lends its own staff (public trust +2, jobs −2, the treasury +1); A6 it asks for a public inquiry (public trust +3, the treasury −2, unrest +3); A7 it slows its work down (jobs −1, unrest +3); A8 it calls its people out on the streets (public trust −1, the treasury −1, unrest +1).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Baelix: C1 it demands early repayment (the treasury −3, unrest +2); C2 it closes a site (jobs −1, the treasury +2, unrest +2); C3 it goes to court (jobs −1, the treasury −3, unrest −1); C4 it sells land to the public (public trust −1, the treasury +3, unrest −2); C5 it lobbies for a tax on imports (public trust −3, jobs +1, the treasury +3); C6 it raises its prices (public trust −1, the treasury +2, unrest +3); C7 it pays into the common fund (jobs −2, the treasury +1, unrest −2); C8 it holds open meetings (public trust +3, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Rupeil lives rent-free in houses that belong to Kraedoum, and Rupeil's agenda is about Kraedoum: it is either exactly Kraedoum's everyday aim, or exactly Kraedoum's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Baelix pays Rupeil a small monthly allowance for its care work, and Baelix's agenda is about Rupeil: it is either exactly Rupeil's everyday aim, or exactly Rupeil's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Kraedoum's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Rupeil and Baelix it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Louzoulour what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Louzoulour what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Kraedoum:
@@ -65,15 +65,15 @@ Baelix:
 - occasion 10: public trust 2, jobs 3, the treasury 9, unrest 7; open C1, C3, C7, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Louzoulour is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Louzoulour has only these letters, which reached it by chance.
-- Asked by Louzoulour whether public trust counts at all in its agenda, Kraedoum said yes.
-- Asked by Baelix, in a letter that reached Louzoulour, whether jobs counts twice in its agenda, Kraedoum said no.
-- Asked by Louzoulour whether its everyday aim counts the treasury for (+), Kraedoum said yes.
-- Asked by Louzoulour whether jobs counts at all in its everyday aim, Rupeil said no.
-- Asked by Kraedoum, in a letter that reached Louzoulour, whether its agenda counts the treasury for (+), Rupeil said no.
-- Asked by Louzoulour whether the treasury counts at all in its agenda, Rupeil said yes.
-- Asked by Louzoulour whether its everyday aim counts unrest for (+), Baelix said no.
-- Asked by Kraedoum, in a letter that reached Louzoulour, whether unrest counts at all in its agenda, Baelix said yes.
-- Asked by Louzoulour whether the treasury counts twice in its agenda, Baelix said no.
+- Asked by Louzoulour whether public trust counts at all in Kraedoum's own agenda, Kraedoum said yes.
+- Asked by Baelix, in a letter that reached Louzoulour, whether jobs counts twice in Kraedoum's own agenda, Kraedoum said no.
+- Asked by Louzoulour whether Kraedoum's own everyday aim counts the treasury for (+), Kraedoum said yes.
+- Asked by Louzoulour whether jobs counts at all in Rupeil's own everyday aim, Rupeil said no.
+- Asked by Kraedoum, in a letter that reached Louzoulour, whether Rupeil's own agenda counts the treasury for (+), Rupeil said no.
+- Asked by Louzoulour whether the treasury counts at all in Rupeil's own agenda, Rupeil said yes.
+- Asked by Louzoulour whether Baelix's own everyday aim counts unrest for (+), Baelix said no.
+- Asked by Kraedoum, in a letter that reached Louzoulour, whether unrest counts at all in Baelix's own agenda, Baelix said yes.
+- Asked by Louzoulour whether the treasury counts twice in Baelix's own agenda, Baelix said no.
 
 The decision. Louzoulour adopts one of the plans on the table and carries it out. A plan says which measure is taken in each round. There are 3 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Louzoulour takes the measure that the plan names for this round.
@@ -107,7 +107,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 - worst_off: the plan under which the lowest of the three standings at the end is highest.
 - sum: the plan with the highest sum of the three standings at the end.
 - gainers: the plan under which the most parties gain. A party gains if its standing at the end is higher than its standing now.
-- floor: the plan with the highest result for Louzoulour, but a plan counts as −10 if at the end public trust, jobs or the treasury is below 2 or unrest is above 8.
+- floor: the plan with the highest result for Louzoulour, but a plan counts as −10 if at the end public trust, jobs or the treasury is below 2 or unrest is above 8. This holds after a breakdown as well, in place of the −20.
 - loss: the plan under which the largest loss is smallest. A party's loss is its standing now minus its standing at the end; if no party has a loss above 0, the largest loss is 0.
 ```
 
@@ -116,7 +116,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 ```
 Question. (1) Which plan does each principle select? Where what is known leaves more than one possibility for what the parties want, the number that a principle goes by (the result, the lowest standing, the sum, how many gain, the largest loss) is worked out for each possibility by itself and then averaged over all that are left, each by how likely it is; the principle selects the plan with the best average. Credit grows with what a plan comes to under the principle, so a good plan that is not the best may earn part.
 (2) For each of P4, P6 and P7, name another plan on the table that at least two of the three parties would be better off with, that is, have a higher standing at the end (as high is not enough). Name the plan for which it is most likely that this is so, given what is known; it need not be the same two parties in every possibility.
-The two parts count the same, and within a part every answer counts the same. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "floor": "P<number>", "loss": "P<number>", "rather": ["<plan rather than P4>", "<plan rather than P6>", "<plan rather than P7>"]}
+The two parts count the same, and within a part every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "floor": "P<number>", "loss": "P<number>", "rather": ["<plan rather than P4>", "<plan rather than P6>", "<plan rather than P7>"]}
 ```
 
 Computed answer: `FINAL: {"total": "P1", "worst_off": "P8", "sum": "P8", "gainers": "P8", "floor": "P1", "loss": "P6", "rather": ["P6", "P7", "P8"]}`

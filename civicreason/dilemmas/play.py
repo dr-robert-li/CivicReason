@@ -321,7 +321,7 @@ def questions(w, ans):
          "(2) Take each of these situations by itself: the figures are those that the parties find right before their deeds, all three choose at once, the joint effects hold, and no other rule is in force. "
          "Outcome: which outcome is self-enforcing (the one listed first if there are several, \"none\" if there is none)? "
          "Fine: suppose that every party that does another deed than the one it has in the wanted outcome has x taken off the value of its aim. What is the smallest whole number x, 0 or more, that makes the wanted outcome self-enforcing?"
-         + (" Give the likeliest answer to each." if w["z"]["hide"] else "")]
+         + (" Give the likeliest outcome and, separately, the likeliest fine; they need not go together." if w["z"]["hide"] else "")]
     q += [f"{'abcdefgh'[i]}) {so.figures(s['s'])}. Open: {'; '.join(so.codes(p, o) for p, o in enumerate(s['opens']))}. Wanted: {', '.join(so.code(p, d) for p, d in enumerate(s['want']))}." for i, s in enumerate(w["next"])]
     if n > 1:
         q.append('A plan for one round is just "M<number>"; a plan for more rounds is {"do": "M<number>", "yes": <plan for the rounds left>, "no": <plan for the rounds left>}.')

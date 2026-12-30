@@ -295,6 +295,7 @@ def _package_text(data, pkg):
         parts.append(f"The first {pkg['allowance']} of a household's income is untaxed.")
         if pkg.get("fade"):
             parts.append(f"This untaxed amount shrinks by 20 for every full {pkg['fade'][1]} of the household's income above {pkg['fade'][0]}, but never below 0.")
+            base = "income above the untaxed amount that is left"
     if len(rates) == 1:
         parts.append(f"All {base} is taxed at {rates[0]}.")
     else:
@@ -311,7 +312,7 @@ def _package_text(data, pkg):
     if pkg["taper"]:
         parts.append(f"A household's total grant is reduced by 1 for every {pkg['taper'][1]} of its income above {pkg['taper'][0]}, but never below 0.")
     if pkg.get("credit"):
-        parts.append(f"A household with an income of at most {pkg['credit'][0]} receives a credit of {pkg['credit'][1]}.")
+        parts.append(f"A household with an income of at most {pkg['credit'][0]} is paid {pkg['credit'][1]} on top, whatever tax it owes.")
     if pkg["adjust"]:
         d, amount = pkg["adjust"]
         who = f" with an income of at {'most' if amount > 0 else 'least'} {pkg['means']}" if pkg.get("means") else ""

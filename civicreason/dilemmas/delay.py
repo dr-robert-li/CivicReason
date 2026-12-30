@@ -336,7 +336,7 @@ def _option_text(w, O):
     if kind == "none":
         return "do nothing. No figure changes now, and the standoff runs as described."
     if kind == "settle":
-        return f"impose a settlement. Right now: {so.change(O['now'])}. The standoff is over before the first turn, and nobody gives way."
+        return f"impose a settlement. Right now: {so.change(O['now'])}. {'Step 2 still takes place. Then the standoff is over, before the first turn, and nobody gives way.' if w['event'] else 'The standoff is over before the first turn, and nobody gives way.'}"
     return {"turns": lambda: f"move the deadline. The standoff runs for at most {to} turns, not {w['turns']}.", "order": lambda: f"change the order. The sides move in the order {', '.join(P[p] for p in to)}, and then round again.",
             "hold": lambda: f"change what holding costs. Holding brings, instead: {_hold(w, to)}.", "give": lambda: f"change the terms for {P[O['side']]}. If {P[O['side']]} concedes, that brings, instead: {so.change(to)}.",
             "look": lambda: f"send {P[O['side']]} an adviser. {P[O['side']]} then looks ahead as well."}[kind]() + f" Price, right now: {so.change(O['now'])}."
@@ -345,7 +345,7 @@ def _option_text(w, O):
 def _law(w, x):
     P, (kind, *a), (then, *b) = so.names(w), x["when"], x["then"]
     first = f"Once {P[a[0]]} has held {'for the first time' if a[1] == 1 else 'twice'}" if kind == "held" else f"Once {so.FIGURES[a[0]]} stands at {a[1]} or more at the end of a turn"
-    return f"- {first}, " + {"drift": lambda: f"every turn begins, before the side to move decides, with this change: {so.change(b[0])}.", "give": lambda: f"a concession by {P[b[0]]} brings, whatever the intervention: {so.change(b[1])}.",
+    return f"- {first}, " + {"drift": lambda: f"every turn begins, before the side to move decides, with this change: {so.change(b[0])}.", "give": lambda: f"a concession by {P[b[0]]} brings, instead of anything said before and whatever the intervention: {so.change(b[1])}.",
                              "collapse": lambda: f"a collapse of the talks brings, instead: {so.change(b[0])}."}[then]()
 
 
@@ -365,7 +365,7 @@ def render(w):
     if w["tip"]:
         out.append("- If unrest stands at 10 at the end of a turn that was held, public order breaks down: the standoff is over, nobody has given way, there is no collapse of the talks on top, and the result is −20 whatever the other figures are.")
     out += ["", "How a side decides. In its turn it compares two sets of figures, by the value of its aim" + (" (for both the aim in force as its turn finds the figures" + (", after any change with which the turn begins)" if w["laws"] else ")") if z["hide"] > 1 else "")
-            + ": those right after its own concession, and those it expects if it holds. It concedes only if the first is higher; if they are equal it holds."]
+            + ": those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise."]
     if short:
         out.append(f"{_and(short)} {'expects' if len(short) == 1 else 'expect'} that after holding the next side concedes in the next turn: the figures as they stand, then the change of holding in this turn, then the change of the next side's concession. In the last turn "
                    f"{'it reckons' if len(short) == 1 else 'they reckon'} with the change of holding and then the collapse. {'It thinks' if len(short) == 1 else 'They think'} of nothing else that may come.")  # where there are rules, all sides look ahead
@@ -383,7 +383,7 @@ def questions(w, ans):
     q = [f"Question. (1) Which intervention brings the highest {'' if sure else 'average '}result{', the event being as likely as stated' if w['event'] else ''}?{so.averaged(w)} Credit grows with what an intervention brings, so a good one that is not the best may earn part.",
          f"(2) Under {_and(asked)}{', each taken by itself' if len(asked) > 1 else ''}: in which turn does a side give way? Give the number of the turn, or 0 if nobody gives way." + ("" if sure else " Name the likeliest answer.")]
     if w["push"] is not None:
-        q.append(f"And which of the interventions makes it most likely that {P[w['push']]} is the side that gives way, in whatever turn?")
+        q.append(f"And which of all the interventions listed above makes it most likely that {P[w['push']]} is the side that gives way, in whatever turn?")
     n = len(asked) + (w["push"] is not None)
     q.append("The two parts count the same" + (", and so do the questions within (2)" if n > 1 else "") + '. End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {' + ", ".join(f'"{x}": <number>' for x in asked) + "}"
              + (f', "gives way": "I<number>"' if w["push"] is not None else "") + "}")
