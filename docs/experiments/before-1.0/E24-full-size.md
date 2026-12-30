@@ -27,3 +27,12 @@ whether six scenarios give a headline as precise as the pilot suggests. It is a 
 
 Reported without a rule: time, tokens and what the run would cost at list price; the spread of the headline with one to five scenarios; how well stated confidence matches.
 How high either model scores is not a criterion.
+
+## Progress, 2026-12-30, 20:35 (interim; Granite is still running)
+
+- **Before the start.** The full benchmark is 1,080 scenarios and 1,526 requests. Making the scenarios took 42 minutes of processor time, which the ordinary command spent on one core before its first request. On twelve cores it is five minutes, and the
+  runner now uses all cores (commit `67ca0ee`). This run reads scenarios made that way from the frozen code; every correct answer scores in full.
+- **Opus is complete:** 1,526 of 1,526 on record in 2 hours 49 minutes, without a stop or an error, one reply cut. Headline 5.74 (5.70 to 5.78); the pilot had 5.73. The rules are applied when both settings are complete.
+- **Change to the run: Granite at 28 requests at once from its second turn, not 40.** In the first turn the server's memory for running replies (276,000 tokens) was full after about 40 minutes. The server then sets
+  requests aside and works out their text again, and its speed fell from about 150 tokens a second to between 25 and 120. Answers are not touched by this, only time. The turn is not stopped, since a stop would drop the longest replies and give them a second try.
+  The change was made after 398 of Granite's outcomes had been counted (390 answered, 8 without an answer); its scores had not been looked at.
