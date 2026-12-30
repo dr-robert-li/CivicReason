@@ -90,3 +90,5 @@ This is the first of six ideas under which finished replies of Opus are wrong th
 - What was learned: a choice among 40,320 orders does make strong settings err, which no earlier idea did. Opus and Sonnet at low effort, which are not cut at all, are wrong often and are told far apart (53 and 25). But the settings that think longest run out before they have an answer, and Sonnet at high effort would stand below Sonnet at low effort.
   Within 128,000 tokens this form is harder and longer.
 - A size between 5 and 8 measures was not tried. The rules allow no second try where the idea fails; here it worked and did not fit, which they leave to the maintainer.
+
+**Note of 2026-12-30:** replies that had finished with 95% or more of the limit used counted as cut when this was written. They have since been scored ([E23](E23-finished-is-finished.md)). On `hid` 27 of 96 replies were really cut, 28%, and rule 4 is still not met. All 16 cases: Opus at high effort 74 (was 67), Fable 26 (was 9), the others as above. The verdict stays.

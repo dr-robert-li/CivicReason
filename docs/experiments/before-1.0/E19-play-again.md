@@ -135,3 +135,5 @@ Mean over points 5 to 11 of set B, nine scenarios a setting, before and after:
 
 In the pilot leaderboard the headline of Fable goes from 5.20 to 5.24 and that of Sonnet at high effort from 5.05 to 5.08; no other headline changes in its second decimal, no rank changes, and the same 41 of 45 pairs are told apart. Over the six levels `play` is now cut as often as `knot` and `agenda` (13.9% of the Claude replies each); before it was alone at the top with 19.4%.
 Table and chart: `runs/d06/pilot.py` ([chart](E19-by-level.svg)); with `--old-play`, `runs/d06/cal.py` reads the old cells.
+
+**Note of 2026-12-30:** replies that had finished with 95% or more of the limit used counted as cut when this was written. They have since been scored ([E23](E23-finished-is-finished.md)). In the test 6 of 216 Claude replies were really cut, 2.8%; at points 5 to 11 of the test and set B together 14 of 198, 7.1%, of which 13 are from Sonnet at high effort. Both rules stay met.

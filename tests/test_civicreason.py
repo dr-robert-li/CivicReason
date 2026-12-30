@@ -70,8 +70,6 @@ def test_outcomes():
     assert score.classify("FINAL: 5", "stop", is4)[1:] == ("answered", 0.0)
     assert score.classify("FINAL: 4", "stop", lambda a: 0.5)[1:] == ("answered", 0.5)
     assert score.classify("FINAL: 4", "length", is4) == ("4", "truncated", 0.0)  # cut for length: truncated whatever it holds
-    assert score.classify("FINAL: 4", "stop", is4, used=30400, cap=32000)[1:] == ("truncated", 0.0)  # at 95% of the cap, flag or no flag
-    assert score.classify("FINAL: 4", "stop", is4, used=30399, cap=32000)[1:] == ("answered", 1.0)
     assert score.classify("FINAL: 4", "content_filter", is4)[1:] == ("answered", 1.0)  # a finish reason is a label, never a score
     assert score.classify("four", "stop", is4)[1:] == ("no_answer", 0.0)
     assert score.classify("four", "content_filter", is4)[1:] == ("no_answer", 0.0)

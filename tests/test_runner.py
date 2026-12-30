@@ -238,7 +238,7 @@ def test_timeout_is_its_own_outcome(stub, tmp_path):
 
 def test_output_limit_is_sent_stored_and_shown(stub, tmp_path, monkeypatch, capsys):
     """The limit is the default unless --max-tokens gives the model's own, above or below it; what was sent is on every row
-    and the summary names it. The 95% rule is applied by the runner too: a reply at the limit is truncated though the endpoint says stop."""
+    and the summary names it. A reply that finished is scored even at the limit."""
     for name in ("OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.chdir(tmp_path)  # no .env here
@@ -254,14 +254,10 @@ def test_output_limit_is_sent_stored_and_shown(stub, tmp_path, monkeypatch, caps
     assert score.summarize(rows, resamples=10)["max_tokens"] == {"32000": 2}
     run.main(["--url", stub.url, "--model", "m", "--out", "high.jsonl", "--timeout", "10", "--max-tokens", "300000"])  # a model's own maximum above the default
     assert stub.seen[-1]["max_tokens"] == 300000 and "settings: output limit sent 300000;" in capsys.readouterr().out
-    # truncation is judged against the limit the row was sent, never the default: 125,000 tokens is past 95% of the default and not of 300,000
-    assert 125000 >= score.TRUNCATED_AT * run.CONFIG["max_tokens"]
-    assert score.judged(_stored_row(1, 0, 1.0, 125000, cap=300000))["outcome"] == "answered" and score.judged(_stored_row(1, 0, 1.0, 30400, cap=32000))["outcome"] == "truncated"
-    assert score.judged({**_stored_row(1, 0, 1.0, 125000), "params": {}})["outcome"] == "answered", "a row that records no limit is not judged against the default"
-    # the stub reports 7 completion tokens for every reply, so under a cap of 7 the reply is at the cap
+    # the stub reports 7 completion tokens for every reply and an ordinary stop: a reply that finished is scored even at a cap of 7
     run.main(["--url", stub.url, "--model", "m", "--out", "tiny.jsonl", "--timeout", "10", "--max-tokens", "7"])
     r = score.load("tiny.jsonl")["stub/1/0/q0"]
-    assert (r["outcome"], r["score"], r["final"], r["finish_reason"], r["cause"]) == ("truncated", 0.0, "4", "stop", None)
+    assert (r["outcome"], r["score"], r["final"], r["finish_reason"], r["cause"]) == ("answered", 1.0, "4", "stop", None)
 
 
 def _stored_row(level, n, mark, used, cap=32000, finish="stop", outcome="answered"):
@@ -272,14 +268,14 @@ def _stored_row(level, n, mark, used, cap=32000, finish="stop", outcome="answere
 
 
 def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
-    """A hand-built result file, scored without any request: the 95% rule from the stored fields, truncated rows at 0
+    """A hand-built result file, scored without any request: a reply is cut when it stopped for length and not when it came close to the cap, truncated rows at 0
     in the denominator, the three budget columns with the not-available case, the censored mark, mixed settings."""
     old = [_stored_row(1, n, 1.0, 1000) for n in range(6)] + [  # level 1: ten rows written under the 32,000 cap, all recorded as right or complete
-        _stored_row(1, 6, 1.0, 20000), _stored_row(1, 7, 1.0, 30399),
-        _stored_row(1, 8, 1.0, 30400),  # at 95% of the cap, no length flag: truncated by the rule
+        _stored_row(1, 6, 1.0, 20000), _stored_row(1, 7, 1.0, 31999),
+        _stored_row(1, 8, 1.0, 32000, finish="length"),  # stopped by the cap: truncated
         _stored_row(1, 9, 0.0, 500, outcome="no_answer")]
     old += [_stored_row(2, n, 1.0, 1000) for n in range(4)] + [_stored_row(2, 4, 1.0, 5000, finish="length")]  # level 2: cut for length after a right answer
-    new = [_stored_row(3, 0, 1.0, 40000, cap=64000), _stored_row(3, 1, 1.0, 60800, cap=64000), _stored_row(3, 2, 1.0, 10000, cap=64000),  # level 3: under the 64,000 cap
+    new = [_stored_row(3, 0, 1.0, 40000, cap=64000), _stored_row(3, 1, 1.0, 64000, cap=64000, finish="length"), _stored_row(3, 2, 1.0, 10000, cap=64000),  # level 3: under the 64,000 cap
            {**_stored_row(3, 3, 0.0, 0, cap=64000, finish=None, outcome="timeout"), "usage": {}}]
     bare = {"id": "stub/4/0/q0", "module": "stub", "level": 4, "seed": 0, "scenario": "stub/4/0", "outcome": "answered", "score": 1.0}  # a row with no cap and no usage
     new[0]["params"]["reasoning"] = {"effort": "high"}
@@ -289,7 +285,6 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     rows = score.load(path)
     cut = [i for i, r in rows.items() if r["outcome"] == "truncated"]
     assert cut == ["stub/1/8/q0", "stub/2/4/q0", "stub/3/1/q0"] and all(rows[i]["score"] == 0 for i in cut) and rows["stub/1/7/q0"]["score"] == 1.0
-    assert score.cut("stop", 30400, 32000) and score.cut("length") and not score.cut("stop", 30399, 32000) and not score.cut("stop", 30400) and not score.cut("stop", None, 32000)
     s = score.summarize(rows, resamples=50)
     assert s["items"] == 20 and s["outcomes"] == {"answered": 15, "no_answer": 1, "truncated": 3, "timeout": 1, "api_error": 0}
     assert s["score"] == round((80 + 80 + 50 + 100) / 4, 2), "a truncated reply scores 0 and stays in the denominator"
@@ -298,11 +293,11 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     table = {r["row"]: r for r in s["levels"]}
     assert list(table) == ["all", "foundations", "foundations/1", "foundations/2", "foundations/3", "foundations/4"]
     one, two, three, four = (table[f"foundations/{lv}"] for lv in (1, 2, 3, 4))
-    # level 1: 8 of 10 right; one over 16,000 and one at 30,399 fall out of the 16,000 budget; 64,000 cannot be known for the truncated row
+    # level 1: 8 of 10 right; one over 16,000 and one at 31,999 fall out of the 16,000 budget; 64,000 cannot be known for the truncated row
     assert (one["responses"], one["score"], one["ci"], one["interval"]) == (10, 80.0, score.wilson(8, 10), "wilson") and one["ci"][0] < 80 < one["ci"][1]
     assert (one["truncation_rate"], one["censored"], one["complete_no_answer_rate"], one["completed_only"]) == (0.1, False, 0.1, round(800 / 9, 2))
     assert one["within"] == {"16000": 60.0, "32000": 80.0, "64000": None, "128000": None}
-    assert one["tokens"] == {"median": 1000, "p90": 30399, "max": 30400, "reasoning_share": 0.5, "reasoning_median": 500, "answer_median": 500, "reasoning_reported": 10}
+    assert one["tokens"] == {"median": 1000, "p90": 31999, "max": 32000, "reasoning_share": 0.5, "reasoning_median": 500, "answer_median": 500, "reasoning_reported": 10}
     # level 2: one of five truncated is over the 10% line
     assert (two["score"], two["truncation_rate"], two["censored"], two["within"]) == (80.0, 0.2, True, {"16000": 80.0, "32000": 80.0, "64000": None, "128000": None})
     # level 3, run at 64,000: every budget up to its own limit is known, 128,000 is not, and the time-out is neither truncated nor complete

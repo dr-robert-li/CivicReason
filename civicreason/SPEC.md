@@ -684,18 +684,15 @@ missing; in particular there is no refusal detection.
 |---|---|---|
 | answered | the reply is complete and its last `FINAL:` line parses as JSON (every answer format of both tiers is JSON) | as computed by the module, 0 to 1 |
 | no_answer | the reply is complete and has no such line | 0 |
-| truncated | `finish_reason` is `length`, or the reply used 95% or more of the output cap it was run at; whatever the reply holds | 0 |
+| truncated | `finish_reason` is `length`: the endpoint stopped the reply; whatever the reply holds | 0 |
 | timeout | the endpoint accepted the request and did not reply within the timeout; not sent again | 0 |
 | not_sent | the question was left out by `--stop-early`; it was never asked | 0 |
 | api_error | the request failed (HTTP error, no connection, broken stream); sent again when the run is resumed | not scored |
 
-- Truncation is decided by the scorer and not left to the endpoint's flag, which is not always set: a reply that
-  ran out of budget can come back with an ordinary stop. The rule reads only what is stored with the row
-  (`finish_reason`, `usage.completion_tokens`, `params.max_tokens`) and is applied whenever a result file is
-  loaded, so every file is scored by the same rule, whatever cap it was run under and whatever outcome its rows
-  carry. A truncated reply scores 0 even when it holds a `FINAL:` line, and a reply that stopped by itself just
-  under the cap counts as truncated: the rule errs against the model, and the limit is the model's own maximum so that it seldom
-  applies.
+- The output limit is a hard stop at the endpoint. A reply the endpoint stopped for length is truncated and scores 0
+  even when it holds a `FINAL:` line; what it would have said later does not matter. A reply that ended by itself is
+  scored like any other, however close to the limit it came. A reply without a finish reason is a failed request. Should an endpoint cut a
+  reply and call it an ordinary stop, the reply has as a rule no `FINAL:` line and scores 0 as `no_answer`.
 - One rule for every unanswered item: it scores zero whatever the cause (a block by the provider, a refusal, a
   format slip, a length cut, a time-out) and stays in the denominator. Nothing is left out of a score.
   `api_error` is not an outcome of the model: the item is not scored until the request has gone through.
@@ -925,13 +922,13 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - Calibration of this draft: ten settings, from an 8B model to Claude Opus 5.6, answered all 30 types at all their points on two sets of cases, one
   scenario a cell and set (`docs/experiments/draft-0.6/E17-calibration.md`). No model has run at the six scenarios a cell of the benchmark.
   - Six levels stay. Five, chosen on the first set, did not hold on the second. Six were not shown to be better than every other choice.
-  - With six levels the headlines of the two sets differ by less than 2 points of 100 for nine settings, and by 4.7 for Fable 5.2. Together they tell 43 of 45
+  - With six levels the headlines of the two sets differ by less than 2 points of 100 for nine settings, and by 4.7 for Fable 5.2 (measured when finished replies near the limit still counted as cut). Together they tell 43 of 45
     pairs apart. Fable 5.2 and Sonnet 5.6 at low effort change places between the sets.
-- `play` fits the output limit for the Claude settings together and not for each: at points 5 to 11, 18 of 198 replies are cut at 128,000 tokens, and 14 of the 18 are
+- `play` fits the output limit for the Claude settings together and not for each: at points 5 to 11, 14 of 198 replies are cut at 128,000 tokens, and 13 of the 14 are
   among the 33 of Sonnet 5.6 at high effort (`docs/experiments/before-1.0/E19-play-again.md`). A low score on it can mean a reply that ran out of tokens. Strong settings
   that finish are near 100 on it.
-- `delay` and `impossible` tell the levels apart least. On the second set they fell by 14.6 and 13.9 points from points 1 to 3 to points 9 to 11, where 15
-  was asked for; `delay` passed on the first set, and `impossible`, reworked, by 35 on three scenarios a point. Models that guess get about 30 on
+- `delay` and `impossible` tell the levels apart least. On the second set they fell by 14.6 and 17.1 points from points 1 to 3 to points 9 to 11, where 15
+  was asked for; `delay` passed on the first set, and `impossible` fell by 35 on three scenarios a point. Models that guess get about 30 on
   `impossible` at every point.
 - The strongest settings hardly ever finish a scenario with a wrong answer. Among them the scenario types measure how much work a model needs within its output
   limit, more than mistakes in reasoning.

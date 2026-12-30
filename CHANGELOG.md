@@ -13,9 +13,11 @@ benchmark.
 - The Frontier list is `slots`, `worlds`, `claims` and `launch`. Asked again on 16 scenarios a point, `border`, `rescue` and `copies` did not get harder above their last point by the margin
   laid down, and `claims` and `launch` did. The Core and the headline do not change; a Frontier count made before cannot be compared with one made now.
 - `play` opens two deeds to each party in place of three from point 5 up (levels 3 to 6), and the worth of an even guess in its second part follows from that. 27% of the Claude
-  replies at those points were cut at the output limit; now 9% are, most of them of Sonnet 5.6 at high effort. Answers to `play` at levels 3 to 6 made under 0.6.0 cannot be compared with new ones.
+  replies at those points were cut at the output limit; now 7% are, nearly all of them of Sonnet 5.6 at high effort. Answers to `play` at levels 3 to 6 made under 0.6.0 cannot be compared with new ones.
 - 25 wordings in 22 question types say more exactly what the program does. Two readers, GPT-6.3 Astra and the maintainer, went through 100 questions ([log](docs/experiments/before-1.0/E21-two-readers.md)). No correct answer changes. Four of the 25 were defects,
   where the text left the answer open: `aggregation` at level 6, `agenda` from level 3, `delay` where a settlement is imposed, `principles` at level 6. Answers made under 0.6.0 were given to the old words.
+- A reply that finished is scored, however close to the output limit it came. Before, a reply that had used 95% of its limit counted as truncated even if it had ended by itself with an answer. Only a reply the endpoint stopped for length
+  is truncated now. In a result file written under 0.6.0 or earlier such replies are stored with a score of 0 and stay at 0 until they are scored again ([log](docs/experiments/before-1.0/E23-finished-is-finished.md)).
 
 ## 0.6.0 (specification draft 0.6), 2026-12-29
 

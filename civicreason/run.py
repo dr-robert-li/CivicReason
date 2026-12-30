@@ -359,11 +359,10 @@ def record(out, it, model, cfg, params, rejected=(), reply=None, error=None, sec
     """Write one request's trace record, then its result row -> the row. `reply` None is a failed request (api_error).
     `missing` is what `unsupported` gave for the run; the row keeps the ones this request carried.
     The cause label says what the endpoint signalled (length, content_filter, moderation) or that the request timed
-    out; truncation is decided by score.cut from the finish reason, the tokens used and the cap sent in `params`."""
+    out; `length` is a truncated reply."""
     r = reply or {}
     content, reasoning, finish, usage = r.get("content") or "", r.get("reasoning") or "", r.get("finish_reason"), r.get("usage") or {}
-    final, outcome, s = score.classify(content, finish, it["score"], None if reply is not None else error or "no reply",
-                                       usage.get("completion_tokens"), params.get("max_tokens"))
+    final, outcome, s = score.classify(content, finish, it["score"], None if reply is not None else error or "no reply")
     if r.get("cause") == "timeout":
         outcome = "timeout"
     if score.cut_short({"finish_reason": finish, "usage": usage, "params": params}):
