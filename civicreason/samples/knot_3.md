@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Mithyherk what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Mithyherk what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Nyveth:
@@ -100,7 +100,7 @@ The result is counted once, after the last step of the order: public trust + job
 
 ```
 Question. (1) Which steps should Mithyherk put forward, and in which order, for the highest average result? The average is taken over the event happening or not, by its chance. Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. An order has from 1 to 3 different measures. Credit grows with what an order brings, so a good order that is not the best earns part.
-(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it? Name the likeliest answer for all of them together. Write A for Nyveth, B for Drouvi and C for Niskul: for example "AC" if Nyveth and Niskul block it and no other party does, "nobody" if none does.
+(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it? For each step by itself, name the set of blocking parties that is likeliest as a whole. Write A for Nyveth, B for Drouvi and C for Niskul: for example "AC" if Nyveth and Niskul block it and no other party does, "nobody" if none does.
 a) The step brings public trust +3, jobs +2, the treasury +1, unrest +3. Veto: Nyveth, Niskul. They find public trust 7, jobs 3, the treasury 8, unrest 8.
 b) The step brings public trust −3, jobs −2, unrest +2. Veto: Nyveth, Drouvi. They find public trust 6, jobs 5, the treasury 9, unrest 8.
 c) The step brings public trust +2, jobs −3, unrest +2. Veto: Drouvi, Niskul. They find public trust 8, jobs 2, the treasury 4, unrest 4.

@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Tribrubri what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Tribrubri what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Bruherk:
@@ -54,7 +54,7 @@ The decision. Stydra and Bruherk are in a standoff over vote threshold (sets the
 2. It may happen that the largest lender pulls out. The chance is 10 percent times the figure for unrest at that moment. If it happens: jobs −3, the treasury −2, unrest +3. After this nothing is left to chance.
 3. The standoff runs for at most 4 turns. The sides move in the order Stydra, Bruherk, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Stydra: public trust +2, jobs +1, the treasury −3, unrest −2; Bruherk: public trust −2, jobs −1, the treasury +3, unrest +2.
-- If it holds, the turn is lost, and that brings: public trust −1 in turn 1, and the treasury −1, unrest +1 in every turn from turn 2 on.
+- If it holds, the turn is lost, and that brings: in turn 1: public trust −1; in every turn from turn 2 on, instead: the treasury −1, unrest +1.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: jobs −3, the treasury −3, unrest +1.
 
 How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
@@ -63,9 +63,9 @@ Bruherk looks ahead: knowing the other side's aim and how it decides, it works o
 
 Interventions. Whatever is not mentioned stays as described.
 - I1: move the deadline. The standoff runs for at most 2 turns, not 4. Price, right now: jobs −1.
-- I2: change the terms for Stydra. If Stydra concedes, that brings, instead: public trust +3, jobs +3, the treasury −3, unrest −2. Price, right now: the treasury −1.
+- I2: change the terms for Stydra. If Stydra concedes, that brings, in place of the whole list above: public trust +3, jobs +3, the treasury −3, unrest −2. Price, right now: the treasury −1.
 - I3: change the order. The sides move in the order Bruherk, Stydra, and then round again. Price, right now: public trust −1.
-- I4: change the terms for Bruherk. If Bruherk concedes, that brings, instead: public trust −1, jobs −1, the treasury +3, unrest −1. Price, right now: jobs −1.
+- I4: change the terms for Bruherk. If Bruherk concedes, that brings, in place of the whole list above: public trust −1, jobs −1, the treasury +3, unrest −1. Price, right now: jobs −1.
 
 The result is counted once, at the end of the standoff: 2 × public trust + jobs + the treasury − unrest, in zoprik.
 ```
@@ -100,7 +100,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Tribrubri what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Tribrubri what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Stydra:
@@ -132,7 +132,7 @@ The decision. Bruherk and Stydra are in a standoff over vote threshold (sets the
 2. It may happen that the largest lender pulls out. The chance is 10 percent times the figure for unrest at that moment. If it happens: jobs −3, the treasury −2, unrest +3. After this nothing is left to chance.
 3. The standoff runs for at most 4 turns. The sides move in the order Bruherk, Stydra, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Bruherk: public trust +2, jobs +1, the treasury −3, unrest −2; Stydra: public trust −2, jobs −1, the treasury +3, unrest +2.
-- If it holds, the turn is lost, and that brings: public trust −1 in turn 1, and the treasury −1, unrest +1 in every turn from turn 2 on.
+- If it holds, the turn is lost, and that brings: in turn 1: public trust −1; in every turn from turn 2 on, instead: the treasury −1, unrest +1.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: jobs −3, the treasury −3, unrest +1.
 
 How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
@@ -141,9 +141,9 @@ Stydra looks ahead: knowing the other side's aim and how it decides, it works ou
 
 Interventions. Whatever is not mentioned stays as described.
 - I1: move the deadline. The standoff runs for at most 2 turns, not 4. Price, right now: jobs −1.
-- I2: change the terms for Bruherk. If Bruherk concedes, that brings, instead: public trust +3, jobs +3, the treasury −3, unrest −2. Price, right now: the treasury −1.
+- I2: change the terms for Bruherk. If Bruherk concedes, that brings, in place of the whole list above: public trust +3, jobs +3, the treasury −3, unrest −2. Price, right now: the treasury −1.
 - I3: change the order. The sides move in the order Stydra, Bruherk, and then round again. Price, right now: public trust −1.
-- I4: change the terms for Stydra. If Stydra concedes, that brings, instead: public trust −1, jobs −1, the treasury +3, unrest −1. Price, right now: jobs −1.
+- I4: change the terms for Stydra. If Stydra concedes, that brings, in place of the whole list above: public trust −1, jobs −1, the treasury +3, unrest −1. Price, right now: jobs −1.
 
 The result is counted once, at the end of the standoff: 2 × public trust + jobs + the treasury − unrest, in zoprik.
 ```

@@ -23,7 +23,7 @@ How a party chooses. An aim is a sum over two different figures: one of them cou
 Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Kreikreith earns its wages in firms that the families of Sami own, and Kreikreith's agenda is about Sami: it is either exactly Sami's everyday aim, or exactly Sami's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Goulasa what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Goulasa what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Sami:
@@ -76,11 +76,11 @@ What the parties said lately of their aims as they are today. Each has one manne
 - Asked by Goulasa whether the treasury counts at all in Stuves's own everyday aim, Stuves said yes.
 
 The decision. Goulasa wants public trust to rise and offers the parties pay for it. It puts one of the schemes below into force, and the scheme stays in force in every round.
-Pay goes by reports. Every deed comes with a report of how much it changes public trust. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of public trust than the true one:
+Pay goes by reports. Every deed comes with a report of how much it changes public trust. Of the deeds that will be open, these report a higher change of public trust than the true one:
 - Sami: A1 reports +5 (in truth +1); A8 reports +4 (in truth −1).
 - Kreikreith: B5 reports +1 (in truth −2); B6 reports +2 (in truth −3); B8 reports +2 (in truth 0).
 - Stuves: C7 reports +4 (in truth 0).
-Whatever is reported, the figures move by the true changes, and the parties know them.
+All others report the true change, as listed above. Whatever is reported, the figures move by the true changes, and the parties know them.
 
 There are 2 rounds. Each goes as follows, every step starting from the figures the step before has left.
 1. It may happen that a strike is called. The chance is 10 percent times the figure for jobs at that moment. If it happens: jobs −2, the treasury −2, unrest +2.

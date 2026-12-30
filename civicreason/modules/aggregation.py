@@ -310,7 +310,7 @@ def check(data):
 def render(data):
     w, ms = data["words"], data["measures"]
     has_conds = any(p["conds"] for p in data["people"])
-    rules = ("A platform adopts some of the measures and rejects all the others. A stakeholder endorses a platform when it adopts "
+    rules = ("A platform adopts any of the measures, possibly all or none, and rejects all the others. A stakeholder endorses a platform when it adopts "
              f"every measure the stakeholder {w['sup']} and rejects every measure the stakeholder {w['opp']}")
     if has_conds:
         rules += (", and breaks none of the stakeholder's conditions. A condition on a measure X is broken only by a platform that adopts X "

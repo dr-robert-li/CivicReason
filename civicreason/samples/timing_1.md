@@ -51,7 +51,7 @@ The result is counted once, after the last round: 2 × public trust + jobs + the
 ```
 Question. (1) What should Krudelaend do? A plan is a measure, or a test with what to do next for each outcome, which is again a plan (here a measure). Which plan has the highest result, prices taken off? Credit grows with what a plan brings, so a good plan that is not the best may earn part.
 Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<outcome>": <plan>, ...}}; an outcome is the deed done (such as "A1"), "yes" or "no". Outcomes that what is known rules out may be left out; if any other is missing, the plan earns nothing.
-(2) By what is known now, how likely is each of these, in percent from 0 to 100?
+(2) By what is known now, how likely is each of these, in percent from 0 to 100? A figure within one point of the right one counts in full.
 a) Gruneik does A5 in T1.
 b) Leiskousk does B1 in T2.
 Then suppose that Krudelaend has to hold exactly one test, now, and then takes the measure that is best for its outcome. Which test gives the highest result, its price taken off?
@@ -109,7 +109,7 @@ The result is counted once, after the last round: 2 × public trust + jobs + the
 ```
 Question. (1) What should Krudelaend do? A plan is a measure, or a test with what to do next for each outcome, which is again a plan (here a measure). Which plan has the highest result, prices taken off? Credit grows with what a plan brings, so a good plan that is not the best may earn part.
 Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<outcome>": <plan>, ...}}; an outcome is the deed done (such as "A1"), "yes" or "no". Outcomes that what is known rules out may be left out; if any other is missing, the plan earns nothing.
-(2) By what is known now, how likely is each of these, in percent from 0 to 100?
+(2) By what is known now, how likely is each of these, in percent from 0 to 100? A figure within one point of the right one counts in full.
 a) Leiskousk does A5 in T1.
 b) Gruneik does B1 in T2.
 Then suppose that Krudelaend has to hold exactly one test, now, and then takes the measure that is best for its outcome. Which test gives the highest result, its price taken off?

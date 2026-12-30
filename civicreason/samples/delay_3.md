@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Grileikrein what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Grileikrein what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Mypeirk:
@@ -84,7 +84,7 @@ The decision. Leisund, Mypeirk and Beteis are in a standoff over price cap (a ce
 2. It may happen that the harvest fails. The chance is 10 percent times the figure for the treasury at that moment. If it happens: jobs −3, the treasury −2, unrest +3. After this nothing is left to chance.
 3. The standoff runs for at most 5 turns. The sides move in the order Leisund, Mypeirk, Beteis, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Leisund: public trust +2, the treasury +3, unrest −1; Mypeirk: public trust −2, jobs +3, the treasury −3, unrest +1; Beteis: public trust +3, jobs +3, unrest −2.
-- If it holds, the turn is lost, and that brings: unrest +1 in turns 1 to 2, and jobs −1, unrest +1 in every turn from turn 3 on.
+- If it holds, the turn is lost, and that brings: in turns 1 to 2: unrest +1; in every turn from turn 3 on, instead: jobs −1, unrest +1.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: public trust −2, the treasury −1, unrest +1.
 
 How a side decides. In its turn it compares two sets of figures, by the value of its aim (for both the aim in force as its turn finds the figures): those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.

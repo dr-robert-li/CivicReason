@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Geitoufurk what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Geitoufurk what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Vyrim:
@@ -50,11 +50,11 @@ What the parties said when Geitoufurk asked each of them in private. All of it i
 - Asked by Geitoufurk whether jobs counts twice in Vogun's own aim, Vogun said no.
 
 The decision. Geitoufurk wants jobs to rise and offers the parties pay for it. It puts one of the schemes below into force.
-Pay goes by reports. Every deed comes with a report of how much it changes jobs. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of jobs than the true one:
+Pay goes by reports. Every deed comes with a report of how much it changes jobs. Of the deeds that will be open, these report a higher change of jobs than the true one:
 - Vyrim: A2 reports +3 (in truth +2).
 - Sketreind: B1 reports +1 (in truth 0); B7 reports +3 (in truth −3).
 - Vogun: C2 reports +3 (in truth +2); C8 reports +4 (in truth −2).
-Whatever is reported, the figures move by the true changes, and the parties know them.
+All others report the true change, as listed above. Whatever is reported, the figures move by the true changes, and the parties know them.
 
 There is 1 round. It goes as follows, every step starting from the figures the step before has left.
 1. It may happen that a strike is called. The chance is 10 percent times the figure for public trust at that moment. If it happens: jobs −2, the treasury −2, unrest +3.

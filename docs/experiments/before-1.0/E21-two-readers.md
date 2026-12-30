@@ -100,3 +100,11 @@ What can be reported is Astra's count before the repair, 48 of 100 (95% interval
   "for all of them together" (`knot`), "not large and established" (`statute`), how exact a percentage must be (`timing`). The eighth is a sentence of the first repair: in `launch` it now says when work finishes, and not that the next can start on that day.
 - 24 of the 66 name one more shared sentence, "Those that are left are as likely as they were", as clumsy with one possible reading.
 - That makes ten more wordings, with the maintainer for a decision together with the 66 questions. Nothing is changed until then.
+
+### The second repair (2026-12-30)
+
+The maintainer accepted all ten wordings, again in one message and without marks for the 66 questions. They are in the code for the whole type each. In `incentives` the new sentence stands after the list of the untrue reports and not before it, so that the list still follows the words that announce it.
+
+- **No answer changed.** `runs/e21/same.py`, old code against new, seeds 9101 and 9102: 360 scenarios, 515 questions, the same answer and key in all, and every key scores in full. The text of 214 is another.
+- For `timing` it was checked that a figure 0.9 off the right one does count in full, as the text now says (12 cases, all of them).
+- There is no third round. What is known is Astra's count before the ten wordings, 8 of 66; how many would be ambiguous after them has not been measured. E21 is closed.

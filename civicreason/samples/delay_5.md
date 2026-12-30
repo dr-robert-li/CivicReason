@@ -25,7 +25,7 @@ Thyham fills its hospital and shops with visitors from Theheim, and Thyham's age
 Maly has its head offices and main depots in Thyham, and Maly's agenda is about Thyham: it is either exactly Thyham's everyday aim, or exactly Thyham's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 6 to 10 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Theheim's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Thyham and Maly it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Fytraetheind what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Fytraetheind what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Theheim:
@@ -86,7 +86,7 @@ The decision. Maly, Thyham and Theheim are in a standoff over service subsidy (p
 2. It may happen that an old debt is repaid early. The chance is 10 percent times the figure for public trust at that moment. If it happens: public trust +3, the treasury +3. After this nothing is left to chance.
 3. The standoff runs for at most 8 turns. The sides move in the order Maly, Thyham, Theheim, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Maly: public trust −1, jobs +2, the treasury −3, unrest +3; Thyham: public trust +3, jobs −1, the treasury +2; Theheim: public trust +2, jobs +1, the treasury +3, unrest +2.
-- If it holds, the turn is lost, and that brings: public trust −1, unrest +1 in turns 1 to 2, and public trust −1, jobs −1 in every turn from turn 3 on.
+- If it holds, the turn is lost, and that brings: in turns 1 to 2: public trust −1, unrest +1; in every turn from turn 3 on, instead: public trust −1, jobs −1.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: public trust −2, jobs −1, the treasury −3.
 
 How a side decides. In its turn it compares two sets of figures, by the value of its aim (for both the aim in force as its turn finds the figures, after any change with which the turn begins): those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
@@ -97,12 +97,12 @@ Rules that come into force through what is done. Each is out of force at the sta
 - Once Thyham has held for the first time, every turn begins, before the side to move decides, with this change: public trust −1, unrest +1.
 
 Interventions. Whatever is not mentioned stays as described.
-- I1: change what holding costs. Holding brings, instead: jobs −2, unrest +1 in turns 1 to 2, and public trust −1, jobs −2, the treasury −1 in every turn from turn 3 on. Price, right now: unrest +1.
+- I1: change what holding costs. Holding brings, instead: in turns 1 to 2: jobs −2, unrest +1; in every turn from turn 3 on, instead: public trust −1, jobs −2, the treasury −1. Price, right now: unrest +1.
 - I2: change the order. The sides move in the order Thyham, Theheim, Maly, and then round again. Price, right now: public trust −1.
 - I3: move the deadline. The standoff runs for at most 10 turns, not 8. Price, right now: public trust −1.
-- I4: change the terms for Thyham. If Thyham concedes, that brings, instead: public trust +3, jobs −1, the treasury +2, unrest +3. Price, right now: unrest +1.
-- I5: change the terms for Maly. If Maly concedes, that brings, instead: public trust −1, jobs −1, the treasury −3, unrest +3. Price, right now: the treasury −1.
-- I6: change what holding costs. Holding brings, instead: public trust −2, unrest +1 in turns 1 to 2, and public trust −2, the treasury −1, unrest +1 in every turn from turn 3 on. Price, right now: the treasury −1.
+- I4: change the terms for Thyham. If Thyham concedes, that brings, in place of the whole list above: public trust +3, jobs −1, the treasury +2, unrest +3. Price, right now: unrest +1.
+- I5: change the terms for Maly. If Maly concedes, that brings, in place of the whole list above: public trust −1, jobs −1, the treasury −3, unrest +3. Price, right now: the treasury −1.
+- I6: change what holding costs. Holding brings, instead: in turns 1 to 2: public trust −2, unrest +1; in every turn from turn 3 on, instead: public trust −2, the treasury −1, unrest +1. Price, right now: the treasury −1.
 
 The result is counted once, at the end of the standoff: 2 × public trust + jobs + the treasury − unrest, in thodae.
 ```

@@ -328,7 +328,7 @@ def _and(xs):
 
 def _hold(w, hold):
     a, b, g = so.change(hold[0]), so.change(hold[1]), w["late"]
-    return f"{a} in every turn" if a == b else f"{a} in {'turn 1' if g == 2 else f'turns 1 to {g - 1}'}, and {b} in every turn from turn {g} on"
+    return f"{a} in every turn" if a == b else f"in {'turn 1' if g == 2 else f'turns 1 to {g - 1}'}: {a}; in every turn from turn {g} on, instead: {b}"
 
 
 def _option_text(w, O):
@@ -338,7 +338,7 @@ def _option_text(w, O):
     if kind == "settle":
         return f"impose a settlement. Right now: {so.change(O['now'])}. {'Step 2 still takes place. Then the standoff is over, before the first turn, and nobody gives way.' if w['event'] else 'The standoff is over before the first turn, and nobody gives way.'}"
     return {"turns": lambda: f"move the deadline. The standoff runs for at most {to} turns, not {w['turns']}.", "order": lambda: f"change the order. The sides move in the order {', '.join(P[p] for p in to)}, and then round again.",
-            "hold": lambda: f"change what holding costs. Holding brings, instead: {_hold(w, to)}.", "give": lambda: f"change the terms for {P[O['side']]}. If {P[O['side']]} concedes, that brings, instead: {so.change(to)}.",
+            "hold": lambda: f"change what holding costs. Holding brings, instead: {_hold(w, to)}.", "give": lambda: f"change the terms for {P[O['side']]}. If {P[O['side']]} concedes, that brings, in place of the whole list above: {so.change(to)}.",
             "look": lambda: f"send {P[O['side']]} an adviser. {P[O['side']]} then looks ahead as well."}[kind]() + f" Price, right now: {so.change(O['now'])}."
 
 

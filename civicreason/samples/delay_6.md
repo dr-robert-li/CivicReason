@@ -25,7 +25,7 @@ Stokrel meets a third of its budget with money from Kraenark, and Stokrel's agen
 Toupoth gets its food cards and clinic passes from Stokrel, and Toupoth's agenda is about Stokrel: it is either exactly Stokrel's everyday aim, or exactly Stokrel's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Kraenark's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Stokrel and Toupoth it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Hutraemu what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Hutraemu what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Kraenark:
@@ -80,7 +80,7 @@ The decision. Toupoth, Kraenark and Stokrel are in a standoff over conditions (s
 2. It may happen that a scandal breaks. The chance is 10 percent times the figure for the treasury at that moment. If it happens: public trust −3, unrest +2. After this nothing is left to chance.
 3. The standoff runs for at most 10 turns. The sides move in the order Toupoth, Kraenark, Stokrel, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Toupoth: public trust −3, jobs +3, unrest +1; Kraenark: public trust −1, jobs +1, the treasury +2, unrest +3; Stokrel: public trust −1, jobs +2, unrest +2.
-- If it holds, the turn is lost, and that brings: public trust −1, the treasury −1 in turns 1 to 3, and public trust −1, unrest +1 in every turn from turn 4 on.
+- If it holds, the turn is lost, and that brings: in turns 1 to 3: public trust −1, the treasury −1; in every turn from turn 4 on, instead: public trust −1, unrest +1.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: public trust −2, the treasury −2, unrest +1.
 - If unrest stands at 10 at the end of a turn that was held, public order breaks down: the standoff is over, nobody has given way, there is no collapse of the talks on top, and the result is −20 whatever the other figures are.
 
@@ -93,13 +93,13 @@ Rules that come into force through what is done. Each is out of force at the sta
 - Once Toupoth has held for the first time, a collapse of the talks brings, instead: jobs +1, the treasury −1, unrest +1.
 
 Interventions. Whatever is not mentioned stays as described.
-- I1: change the terms for Stokrel. If Stokrel concedes, that brings, instead: jobs +1, unrest +2. Price, right now: unrest +1.
+- I1: change the terms for Stokrel. If Stokrel concedes, that brings, in place of the whole list above: jobs +1, unrest +2. Price, right now: unrest +1.
 - I2: move the deadline. The standoff runs for at most 7 turns, not 10. Price, right now: jobs −1.
 - I3: move the deadline. The standoff runs for at most 9 turns, not 10. Price, right now: unrest +1.
-- I4: change what holding costs. Holding brings, instead: jobs −1, unrest +1 in turns 1 to 3, and public trust −2, jobs −1, unrest +1 in every turn from turn 4 on. Price, right now: the treasury −1.
+- I4: change what holding costs. Holding brings, instead: in turns 1 to 3: jobs −1, unrest +1; in every turn from turn 4 on, instead: public trust −2, jobs −1, unrest +1. Price, right now: the treasury −1.
 - I5: impose a settlement. Right now: public trust −2, jobs −2, the treasury −3, unrest +3. Step 2 still takes place. Then the standoff is over, before the first turn, and nobody gives way.
-- I6: change the terms for Stokrel. If Stokrel concedes, that brings, instead: public trust +2, jobs +2, unrest +3. Price, right now: jobs −1.
-- I7: change what holding costs. Holding brings, instead: public trust −2, unrest +1 in turns 1 to 3, and jobs −2, the treasury −1, unrest +1 in every turn from turn 4 on. Price, right now: jobs −1.
+- I6: change the terms for Stokrel. If Stokrel concedes, that brings, in place of the whole list above: public trust +2, jobs +2, unrest +3. Price, right now: jobs −1.
+- I7: change what holding costs. Holding brings, instead: in turns 1 to 3: public trust −2, unrest +1; in every turn from turn 4 on, instead: jobs −2, the treasury −1, unrest +1. Price, right now: jobs −1.
 
 The result is counted once, at the end of the standoff: public trust + jobs + the treasury − unrest, in lotin.
 ```

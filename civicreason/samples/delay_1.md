@@ -31,7 +31,7 @@ The decision. Dylousk and Naesux are in a standoff over open standard (a common 
 1. The intervention is made, and what it changes right now is changed.
 2. The standoff runs for at most 3 turns. The sides move in the order Dylousk, Naesux, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Dylousk: public trust +1, jobs −3, the treasury +2, unrest −1; Naesux: jobs +3, the treasury +1, unrest +3.
-- If it holds, the turn is lost, and that brings: unrest +1 in turn 1, and public trust −2, jobs −2 in every turn from turn 2 on.
+- If it holds, the turn is lost, and that brings: in turn 1: unrest +1; in every turn from turn 2 on, instead: public trust −2, jobs −2.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: public trust −3, jobs −3, unrest +1.
 
 How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
@@ -39,8 +39,8 @@ Dylousk and Naesux expect that after holding the next side concedes in the next 
 
 Interventions. Whatever is not mentioned stays as described.
 - I1: change the order. The sides move in the order Naesux, Dylousk, and then round again. Price, right now: unrest +1.
-- I2: change the terms for Naesux. If Naesux concedes, that brings, instead: public trust −1, jobs +3, the treasury +1, unrest +2. Price, right now: public trust −1.
-- I3: change the terms for Naesux. If Naesux concedes, that brings, instead: public trust −1, jobs +3, the treasury −1, unrest +3. Price, right now: unrest +1.
+- I2: change the terms for Naesux. If Naesux concedes, that brings, in place of the whole list above: public trust −1, jobs +3, the treasury +1, unrest +2. Price, right now: public trust −1.
+- I3: change the terms for Naesux. If Naesux concedes, that brings, in place of the whole list above: public trust −1, jobs +3, the treasury −1, unrest +3. Price, right now: unrest +1.
 
 The result is counted once, at the end of the standoff: public trust + jobs + the treasury − unrest, in vugusk.
 ```

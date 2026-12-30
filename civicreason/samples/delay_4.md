@@ -23,7 +23,7 @@ How a party chooses. An aim is a sum over two different figures: one of them cou
 Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Skousim and Priprou recruit from the same few streets, and Skousim's agenda is about Priprou: it is either exactly Priprou's everyday aim, or exactly Priprou's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Brepasaem what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Brepasaem what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Priprou:
@@ -80,7 +80,7 @@ The decision. Priprou, Skousim and Drazy are in a standoff over truce (an agreed
 2. It may happen that a strike is called. The chance is 10 percent times the figure for unrest at that moment. If it happens: jobs −1, the treasury −2, unrest +2. After this nothing is left to chance.
 3. The standoff runs for at most 6 turns. The sides move in the order Priprou, Skousim, Drazy, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Priprou: public trust −1, jobs −2, the treasury +2; Skousim: jobs −2, the treasury +2, unrest +1; Drazy: public trust −2, jobs −3, the treasury +1, unrest −3.
-- If it holds, the turn is lost, and that brings: public trust −1, jobs −1 in turns 1 to 3, and jobs −2, unrest +1 in every turn from turn 4 on.
+- If it holds, the turn is lost, and that brings: in turns 1 to 3: public trust −1, jobs −1; in every turn from turn 4 on, instead: jobs −2, unrest +1.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: jobs −1, the treasury −3, unrest +1.
 
 How a side decides. In its turn it compares two sets of figures, by the value of its aim (for both the aim in force as its turn finds the figures, after any change with which the turn begins): those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
@@ -91,10 +91,10 @@ Rules that come into force through what is done. Each is out of force at the sta
 
 Interventions. Whatever is not mentioned stays as described.
 - I1: move the deadline. The standoff runs for at most 4 turns, not 6. Price, right now: public trust −1.
-- I2: change what holding costs. Holding brings, instead: jobs −1, unrest +1 in turns 1 to 3, and public trust −1, jobs −2, the treasury −1 in every turn from turn 4 on. Price, right now: public trust −1.
-- I3: change what holding costs. Holding brings, instead: public trust −2, jobs −2 in turns 1 to 3, and jobs −2, the treasury −1, unrest +1 in every turn from turn 4 on. Price, right now: unrest +1.
-- I4: change the terms for Skousim. If Skousim concedes, that brings, instead: jobs +1, the treasury +2, unrest +2. Price, right now: public trust −1.
-- I5: change the terms for Priprou. If Priprou concedes, that brings, instead: public trust −2, jobs −2, the treasury +1. Price, right now: public trust −1.
+- I2: change what holding costs. Holding brings, instead: in turns 1 to 3: jobs −1, unrest +1; in every turn from turn 4 on, instead: public trust −1, jobs −2, the treasury −1. Price, right now: public trust −1.
+- I3: change what holding costs. Holding brings, instead: in turns 1 to 3: public trust −2, jobs −2; in every turn from turn 4 on, instead: jobs −2, the treasury −1, unrest +1. Price, right now: unrest +1.
+- I4: change the terms for Skousim. If Skousim concedes, that brings, in place of the whole list above: jobs +1, the treasury +2, unrest +2. Price, right now: public trust −1.
+- I5: change the terms for Priprou. If Priprou concedes, that brings, in place of the whole list above: public trust −2, jobs −2, the treasury +1. Price, right now: public trust −1.
 
 The result is counted once, at the end of the standoff: 2 × public trust + jobs + the treasury − unrest, in greihurk.
 ```
@@ -131,7 +131,7 @@ How a party chooses. An aim is a sum over two different figures: one of them cou
 Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Priprou and Skousim recruit from the same few streets, and Priprou's agenda is about Skousim: it is either exactly Skousim's everyday aim, or exactly Skousim's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Brepasaem what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Brepasaem what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Skousim:
@@ -188,7 +188,7 @@ The decision. Skousim, Priprou and Drazy are in a standoff over truce (an agreed
 2. It may happen that a strike is called. The chance is 10 percent times the figure for unrest at that moment. If it happens: jobs −1, the treasury −2, unrest +2. After this nothing is left to chance.
 3. The standoff runs for at most 6 turns. The sides move in the order Skousim, Priprou, Drazy, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Skousim: public trust −1, jobs −2, the treasury +2; Priprou: jobs −2, the treasury +2, unrest +1; Drazy: public trust −2, jobs −3, the treasury +1, unrest −3.
-- If it holds, the turn is lost, and that brings: public trust −1, jobs −1 in turns 1 to 3, and jobs −2, unrest +1 in every turn from turn 4 on.
+- If it holds, the turn is lost, and that brings: in turns 1 to 3: public trust −1, jobs −1; in every turn from turn 4 on, instead: jobs −2, unrest +1.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: jobs −1, the treasury −3, unrest +1.
 
 How a side decides. In its turn it compares two sets of figures, by the value of its aim (for both the aim in force as its turn finds the figures, after any change with which the turn begins): those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
@@ -199,10 +199,10 @@ Rules that come into force through what is done. Each is out of force at the sta
 
 Interventions. Whatever is not mentioned stays as described.
 - I1: move the deadline. The standoff runs for at most 4 turns, not 6. Price, right now: public trust −1.
-- I2: change what holding costs. Holding brings, instead: jobs −1, unrest +1 in turns 1 to 3, and public trust −1, jobs −2, the treasury −1 in every turn from turn 4 on. Price, right now: public trust −1.
-- I3: change what holding costs. Holding brings, instead: public trust −2, jobs −2 in turns 1 to 3, and jobs −2, the treasury −1, unrest +1 in every turn from turn 4 on. Price, right now: unrest +1.
-- I4: change the terms for Priprou. If Priprou concedes, that brings, instead: jobs +1, the treasury +2, unrest +2. Price, right now: public trust −1.
-- I5: change the terms for Skousim. If Skousim concedes, that brings, instead: public trust −2, jobs −2, the treasury +1. Price, right now: public trust −1.
+- I2: change what holding costs. Holding brings, instead: in turns 1 to 3: jobs −1, unrest +1; in every turn from turn 4 on, instead: public trust −1, jobs −2, the treasury −1. Price, right now: public trust −1.
+- I3: change what holding costs. Holding brings, instead: in turns 1 to 3: public trust −2, jobs −2; in every turn from turn 4 on, instead: jobs −2, the treasury −1, unrest +1. Price, right now: unrest +1.
+- I4: change the terms for Priprou. If Priprou concedes, that brings, in place of the whole list above: jobs +1, the treasury +2, unrest +2. Price, right now: public trust −1.
+- I5: change the terms for Skousim. If Skousim concedes, that brings, in place of the whole list above: public trust −2, jobs −2, the treasury +1. Price, right now: public trust −1.
 
 The result is counted once, at the end of the standoff: 2 × public trust + jobs + the treasury − unrest, in greihurk.
 ```

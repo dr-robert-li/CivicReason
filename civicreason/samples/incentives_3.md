@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Traegusir what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Traegusir what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Prestik:
@@ -80,11 +80,11 @@ What the parties said lately of their aims as they are today. Each has one manne
 - Asked by Traegusir whether the treasury counts twice in Dreithath's own agenda, Dreithath said no.
 
 The decision. Traegusir wants public trust to rise and offers the parties pay for it. It puts one of the schemes below into force, and the scheme stays in force in every round.
-Pay goes by reports. Every deed comes with a report of how much it changes public trust. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of public trust than the true one:
+Pay goes by reports. Every deed comes with a report of how much it changes public trust. Of the deeds that will be open, these report a higher change of public trust than the true one:
 - Prestik: A4 reports +1 (in truth −1); A5 reports +5 (in truth +2); A7 reports +4 (in truth 0); A8 reports +1 (in truth 0).
 - Kryhym: B3 reports +3 (in truth +2); B6 reports +1 (in truth 0).
 - Dreithath: C3 reports +3 (in truth 0); C7 reports +3 (in truth −1).
-Whatever is reported, the figures move by the true changes, and the parties know them.
+All others report the true change, as listed above. Whatever is reported, the figures move by the true changes, and the parties know them.
 
 There are 2 rounds. Each goes as follows, every step starting from the figures the step before has left.
 1. It may happen that an old debt is repaid early. The chance is 10 percent times the figure for unrest at that moment. If it happens: public trust +2, the treasury +2.

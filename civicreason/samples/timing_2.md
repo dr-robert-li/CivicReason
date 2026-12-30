@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Reskaebral what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Reskaebral what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Rylae:
@@ -73,7 +73,7 @@ The result is counted once, after the last round: 2 × public trust + jobs + the
 ```
 Question. (1) What should Reskaebral do? A plan is a measure, or a test with what to do next for each outcome, which is again a plan (here a measure). Which plan has the highest average result, prices taken off, the event being as likely in each round as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what a plan brings, so a good plan that is not the best may earn part.
 Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<outcome>": <plan>, ...}}; an outcome is the deed done (such as "A1"), "yes" or "no". Outcomes that what is known rules out may be left out; if any other is missing, the plan earns nothing.
-(2) By what is known now, how likely is each of these, in percent from 0 to 100? A figure earns more the nearer it is to the right one, and nothing if it is no nearer than a blind guess.
+(2) By what is known now, how likely is each of these, in percent from 0 to 100? A figure within one point of the right one counts in full. A figure earns more the nearer it is to the right one, and nothing if it is no nearer than a blind guess.
 a) Depum does C4 in T1.
 b) Rylae does A2 in T2.
 Then suppose that Reskaebral has to hold exactly one test, now, and then takes the measure that is best on average for its outcome. Which test gives the highest average result, its price taken off?

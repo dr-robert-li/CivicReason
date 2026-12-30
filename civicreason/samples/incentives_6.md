@@ -25,7 +25,7 @@ Dire shares car journeys and childminders with Mofes, and Dire's agenda is about
 Prisku lends its sports hall and laboratories to the children of Dire, and Prisku's agenda is about Dire: it is either exactly Dire's everyday aim, or exactly Dire's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Mofes's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Dire and Prisku it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Pousaebys what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Pousaebys what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Mofes:
@@ -76,11 +76,11 @@ What the parties said lately of their aims as they are today. Each has one manne
 - Asked by Pousaebys whether the treasury counts twice in Prisku's own everyday aim, Prisku said no.
 
 The decision. Pousaebys wants jobs to rise and offers the parties pay for it. It puts one of the schemes below into force, and the scheme stays in force in every round.
-Pay goes by reports. Every deed comes with a report of how much it changes jobs. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of jobs than the true one:
+Pay goes by reports. Every deed comes with a report of how much it changes jobs. Of the deeds that will be open, these report a higher change of jobs than the true one:
 - Mofes: A2 reports +3 (in truth −1); A7 reports +6 (in truth +3).
 - Dire: B5 reports +2 (in truth 0); B7 reports +1 (in truth −3).
 - Prisku: C2 reports +4 (in truth 0); C3 reports +1 (in truth −2); C4 reports +1 (in truth −2); C6 reports +4 (in truth −2).
-Whatever is reported, the figures move by the true changes, and the parties know them.
+All others report the true change, as listed above. Whatever is reported, the figures move by the true changes, and the parties know them.
 
 There are 3 rounds. Each goes as follows, every step starting from the figures the step before has left.
 1. It may happen that an old debt is repaid early. The chance is 10 percent times the figure for the treasury at that moment. If it happens: public trust +1, the treasury +3.

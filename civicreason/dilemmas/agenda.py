@@ -376,7 +376,7 @@ def render(w):
             + ("" if w["z"]["hide"] < 2 else ". The same figures settle which of its two aims is in force, for the whole session") + "." + ("" if look == 3 else f" {'It' if look == 0 else 'A party that does not look ahead'} votes for the one of the two options that it judges higher; of two equals, for the one with the lower number.")]
     if look:
         out.append(f"- {who} look{'s' if look == 1 else ''} ahead. {'It knows' if look == 1 else 'They know'} what the others want, how everyone votes, and the rest of the agenda. In every vote {'it' if look == 1 else 'each of them'} works out which option the session adopts in the end if the one option wins this vote, and which if the other wins, "
-                   "and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two with the lower number. Nobody looks beyond the session." + (" The other parties do not look ahead." if look < 2 else " The other party does not look ahead." if look == 2 else ""))
+                   "and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two options now being voted on that has the lower number. Nobody looks beyond the session." + (" The other parties do not look ahead." if look < 2 else " The other party does not look ahead." if look == 2 else ""))
     if len(w["votes"]) > 3:
         out.append(f"- The delegates of {w['polity']} do not look ahead. They vote for the one of the two options that comes first in this list: {', '.join(_say(o) for o in w['list'])}.")
     if w["laws"]:

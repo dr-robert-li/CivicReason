@@ -23,7 +23,7 @@ How a party chooses. An aim is a sum over two different figures: one of them cou
 Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Tenaend is funded according to the number of cases Prynusk brings, and Tenaend's agenda is about Prynusk: it is either exactly Prynusk's everyday aim, or exactly Prynusk's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Miskoneil what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Miskoneil what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Prynusk:
@@ -100,7 +100,7 @@ The result is counted once, after the last step of the order: 2 × public trust 
 
 ```
 Question. (1) Which steps should Miskoneil put forward, and in which order, for the highest average result? The average is taken over the event happening or not, by its chance. Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. An order has from 1 to 3 different measures. Credit grows with what an order brings, so a good order that is not the best earns part.
-(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it? Name the likeliest answer for all of them together. Write A for Prynusk, B for Tenaend and C for Hodax: for example "AC" if Prynusk and Hodax block it and no other party does, "nobody" if none does.
+(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it? For each step by itself, name the set of blocking parties that is likeliest as a whole. Write A for Prynusk, B for Tenaend and C for Hodax: for example "AC" if Prynusk and Hodax block it and no other party does, "nobody" if none does.
 a) The step brings public trust +2, jobs +1, the treasury +2, unrest −1. Veto: Prynusk, Tenaend. They find public trust 6, jobs 7, the treasury 9, unrest 9.
 b) The step brings public trust +2. Veto: Prynusk, Hodax. They find public trust 1, jobs 6, the treasury 9, unrest 7.
 c) The step brings public trust +3, unrest +1. Veto: Prynusk, Tenaend. They find public trust 3, jobs 7, the treasury 8, unrest 7.

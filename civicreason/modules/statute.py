@@ -479,7 +479,7 @@ def render(data):
     cur = data["currency"]
     defs = [f"A holder is anyone who operates {listing([f'a {k}' for k in data['kinds']], 'or')}.",
             f"\"Large\" means of {data['large']} {data['unit']} or more.", f"\"Established\" means registered for {data['est']} years or more."]
-    defs += [f"\"{t['name'].capitalize()}\" means {listing(_adjective(data, a, v) for a, v in t['atoms'])}." for t in data["terms"]]
+    defs += [f"\"{t['name'].capitalize()}\" means {listing(_adjective(data, a, v) for a, v in sorted(t['atoms'], key=lambda x: not x[1]))}." for t in data["terms"]]
     lines = [f"The {data['act']} of {data['polity']}. All fees are yearly, in {cur}.", "", "Definitions. " + " ".join(defs), "",
              f"§1. The standard fee is {data['standard']}. It applies only where no other fee clause applies."]
     for c in data["clauses"]:

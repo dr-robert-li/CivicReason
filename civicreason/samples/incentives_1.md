@@ -28,11 +28,11 @@ What the parties want is known:
 - Keidrul: its aim is public trust − 2 × the treasury.
 
 The decision. Batuthous wants public trust to rise and offers the parties pay for it. It puts one of the schemes below into force.
-Pay goes by reports. Every deed comes with a report of how much it changes public trust. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of public trust than the true one:
+Pay goes by reports. Every deed comes with a report of how much it changes public trust. Of the deeds that will be open, these report a higher change of public trust than the true one:
 - Zekouk: none.
 - Drakol: B5 reports +4 (in truth −3); B6 reports +2 (in truth +1).
 - Keidrul: C3 reports +1 (in truth 0); C8 reports +5 (in truth +3).
-Whatever is reported, the figures move by the true changes, and the parties know them.
+All others report the true change, as listed above. Whatever is reported, the figures move by the true changes, and the parties know them.
 
 There is 1 round. It goes as follows, every step starting from the figures the step before has left.
 1. Zekouk, then Drakol, then Keidrul each do one of the deeds open to them.
