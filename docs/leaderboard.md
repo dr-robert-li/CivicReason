@@ -6,28 +6,29 @@ models up to level 5 under draft 0.3. None of the three can be compared with ano
 
 ## Six levels, draft 0.6
 
-![Share right by level for ten configurations](experiments/draft-0.6/E17-by-level.svg)
+![Share right by level for ten configurations](experiments/before-1.0/E19-by-level.svg)
 
 | Rank | Model | Setting | Levels cleared, of 6 (95% range) | Foundations | Dilemmas | Within 32,000 tokens | Replies cut |
 |---:|---|---|---|---:|---:|---:|---:|
 | 1 | `anthropic/claude-opus-5.6` | high | 5.83 (5.71 to 5.95) | 6.00 | 5.77 | 4.18 | 0.0% |
-| 1 | `anthropic/claude-opus-5.6` | low | 5.73 (5.59 to 5.87) | 5.93 | 5.66 | 4.68 | 0.0% |
+| 1 | `anthropic/claude-opus-5.6` | low | 5.73 (5.59 to 5.87) | 5.93 | 5.66 | 4.75 | 0.0% |
 | 3 | `anthropic/claude-sonnet-5.6` | low | 5.41 (5.24 to 5.57) | 5.93 | 5.22 | 3.71 | 1.2% |
-| 3 | `anthropic/claude-fable-5.2` | high | 5.20 (5.00 to 5.41) | 5.87 | 4.96 | 3.61 | 9.4% |
-| 3 | `anthropic/claude-sonnet-5.6` | high | 5.05 (4.83 to 5.27) | 5.93 | 4.73 | 3.73 | 9.8% |
-| 6 | `anthropic/claude-haiku-5.5` | low | 3.53 (3.30 to 3.77) | 4.60 | 3.15 | 3.23 | 0.8% |
+| 3 | `anthropic/claude-fable-5.2` | high | 5.24 (5.03 to 5.44) | 5.87 | 5.01 | 3.61 | 9.0% |
+| 3 | `anthropic/claude-sonnet-5.6` | high | 5.08 (4.86 to 5.30) | 5.93 | 4.77 | 3.73 | 9.8% |
+| 6 | `anthropic/claude-haiku-5.5` | low | 3.53 (3.30 to 3.77) | 4.60 | 3.14 | 3.23 | 0.8% |
 | 7 | `Qwen/Qwen4-35B-A3B` ‡ | server default | 2.25 (2.05 to 2.44) | 3.21 | 1.90 | 2.25 | 56.6% |
-| 8 | `google/gemma-4-26B-A4B-it` ‡ | no thinking | 1.84 (1.63 to 2.06) | 2.24 | 1.70 | 1.84 | 18.0% |
-| 8 | `google/gemma-4-26B-A4B-it` ‡ | thinking | 1.76 (1.53 to 1.98) | 2.47 | 1.50 | 1.76 | 57.8% |
+| 8 | `google/gemma-4-26B-A4B-it` ‡ | no thinking | 1.84 (1.63 to 2.05) | 2.24 | 1.69 | 1.84 | 17.2% |
+| 8 | `google/gemma-4-26B-A4B-it` ‡ | thinking | 1.76 (1.53 to 1.99) | 2.47 | 1.50 | 1.76 | 56.6% |
 | 10 | `ibm-granite/granite-4.1-8b` ‡ | none | 1.14 (0.97 to 1.31) | 0.60 | 1.34 | 1.14 | 0.4% |
 
 - Levels cleared is the headline: the shares right at each level, added up over the levels ([scoring.md](scoring.md)). The columns for the tiers are in the same unit.
 - Models that cannot be told apart from one with a better rank share its rank. Four pairs of the 45 are not told apart: Opus high and low, Sonnet low and Fable, Fable and
   Sonnet high, the two Gemma settings. Sonnet at low effort is told apart from Sonnet at high effort although both share rank 3 with Fable.
 - One scenario for each module and level was run, so single cells are not precise. The ranges take neighbouring points of the dial as two draws of one cell, which is too
-  wide rather than too narrow. On another set of cases nine of the ten headlines differed by less than 2 points of 100, Fable's by 4.7
+  wide rather than too narrow. On another set of cases nine of the ten headlines differed by less than 2 points of 100, Fable's by 4.7,
+  both sets with `play` at its old size
   ([log](experiments/draft-0.6/E17-calibration.md)).
-- Sonnet and Fable lose most of their points at high effort to replies that were cut at 128,000 tokens: 76 and 85% of what they lose. Opus at both efforts and Sonnet at
+- Sonnet and Fable lose most of their points at high effort to replies that were cut at 128,000 tokens: 74 and 85% of what they lose. Opus at both efforts and Sonnet at
   low effort lose 82 to 98% of theirs in finished replies outside the thirteen scenario types, mostly in `search` and the eight short dilemmas.
 - ‡ Run on our own machine with a limit of 32,000 output tokens. More than half of the replies of Qwen4 and of Gemma with thinking were cut, so their scores are lower
   bounds. To set them beside the Claude models use the column for 32,000.
@@ -39,20 +40,20 @@ Share right by level, all 30 modules:
 | `anthropic/claude-opus-5.6` | high | 100 | 100 | 100 | 100 | 97 | 87 |
 | `anthropic/claude-opus-5.6` | low | 100 | 100 | 100 | 97 | 100 | 77 |
 | `anthropic/claude-sonnet-5.6` | low | 100 | 100 | 97 | 98 | 86 | 60 |
-| `anthropic/claude-fable-5.2` | high | 100 | 100 | 92 | 98 | 81 | 50 |
-| `anthropic/claude-sonnet-5.6` | high | 100 | 100 | 90 | 92 | 73 | 50 |
-| `anthropic/claude-haiku-5.5` | low | 95 | 81 | 68 | 54 | 31 | 25 |
+| `anthropic/claude-fable-5.2` | high | 100 | 100 | 92 | 98 | 81 | 53 |
+| `anthropic/claude-sonnet-5.6` | high | 100 | 100 | 90 | 92 | 73 | 53 |
+| `anthropic/claude-haiku-5.5` | low | 95 | 81 | 68 | 54 | 31 | 24 |
 | `Qwen/Qwen4-35B-A3B` | server default | 89 | 57 | 51 | 26 | 0 | 2 |
-| `google/gemma-4-26B-A4B-it` | no thinking | 67 | 58 | 37 | 6 | 11 | 6 |
-| `google/gemma-4-26B-A4B-it` | thinking | 71 | 50 | 42 | 12 | 0 | 1 |
-| `ibm-granite/granite-4.1-8b` | none | 43 | 25 | 16 | 8 | 11 | 10 |
+| `google/gemma-4-26B-A4B-it` | no thinking | 67 | 58 | 35 | 6 | 11 | 6 |
+| `google/gemma-4-26B-A4B-it` | thinking | 71 | 50 | 42 | 12 | 1 | 1 |
+| `ibm-granite/granite-4.1-8b` | none | 43 | 25 | 16 | 8 | 11 | 11 |
 
 | | |
 |---|---|
 | Sample | set B of the calibration: one scenario for each module and level, seed 7201. No request errors were left. The points that are no level were run too and are not counted here |
 | Models | run as in the pilot of draft 0.5, see [there](#how-the-runs-were-made) |
-| Code | the questions and the scorer of `v0.6.0` |
-| When | 26 to 29 December 2026 |
+| Code | the questions and the scorer of `v0.6.0`, except `play` at levels 3 to 6: its cases were made smaller after that release and asked again, and the new answers took the place of the old ones as laid down before they were read ([log](experiments/before-1.0/E19-play-again.md)). No headline moved by more than 0.04 and no rank changed |
+| When | 26 to 30 December 2026 |
 
 ## All ten levels, draft 0.5
 

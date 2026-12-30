@@ -927,7 +927,9 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   - Six levels stay. Five, chosen on the first set, did not hold on the second. Six were not shown to be better than every other choice.
   - With six levels the headlines of the two sets differ by less than 2 points of 100 for nine settings, and by 4.7 for Fable 5.2. Together they tell 43 of 45
     pairs apart. Fable 5.2 and Sonnet 5.6 at low effort change places between the sets.
-- `play` does not fit: 17 to 19% of the replies of the Claude settings are cut at 128,000 tokens. A low score on it can mean a reply that ran out of tokens.
+- `play` fits the output limit for the Claude settings together and not for each: at points 5 to 11, 18 of 198 replies are cut at 128,000 tokens, and 14 of the 18 are
+  among the 33 of Sonnet 5.6 at high effort (`docs/experiments/before-1.0/E19-play-again.md`). A low score on it can mean a reply that ran out of tokens. Strong settings
+  that finish are near 100 on it.
 - `delay` and `impossible` tell the levels apart least. On the second set they fell by 14.6 and 13.9 points from points 1 to 3 to points 9 to 11, where 15
   was asked for; `delay` passed on the first set, and `impossible`, reworked, by 35 on three scenarios a point. Models that guess get about 30 on
   `impossible` at every point.

@@ -103,7 +103,7 @@ That is not the doing of the smaller size. On the old one their finished replies
 **Next, as laid down:** points 5 to 11 of set B (seed 7201) are asked again with all ten settings. `runs/e19/changed.py` shows that these and no other questions of `play` differ from the stored ones, in the prompt or the right answer.
 The new answers take the place of the old ones in the pilot leaderboard whatever they are.
 
-## The pilot cells, Claude half (2026-12-30; the local models are still being asked)
+## The pilot cells, Claude half (2026-12-30)
 
 Replies cut at points 5 to 11, by size and set of cases:
 
@@ -117,3 +117,21 @@ Replies cut at points 5 to 11, by size and set of cases:
 
 - The test was read by its rule, on its own cases, and passed; the size stays. But set B is cut three times as often as the test, so the test was a lucky draw or set B is a hard one. The two together: 18 of 198 at points 5 to 11, 9.1%, just under the mark, against 27% before.
 - The new size is clearly cut less than the old. It does not fit Sonnet at high effort: 14 of its 33 replies at these points are cut. The specification has to say so and not only "fits".
+
+## The pilot cells, all ten settings (2026-12-30)
+
+Mean over points 5 to 11 of set B, nine scenarios a setting, before and after:
+
+| Setting | Old size | New size | Cut, old | Cut, new |
+|---|---:|---:|---:|---:|
+| Opus high, Opus low, Sonnet low | 100 | 100 | 0 of 27 | 0 of 27 |
+| Fable 5.2 high | 22.2 | 66.7 | 7 of 9 | 3 of 9 |
+| Sonnet 5.6 high | 11.1 | 22.2 | 8 of 9 | 7 of 9 |
+| Haiku 5.5 low | 8.2 | 5.0 | 0 of 9 | 0 of 9 |
+| Gemma 4, no thinking | 6.9 | 10.5 | 2 of 9 | 0 of 9 |
+| Gemma 4, thinking | 0.0 | 4.4 | 8 of 9 | 4 of 9 |
+| Granite 4.1 8B | 0.0 | 4.3 | 0 of 9 | 0 of 9 |
+| Qwen4 35B | 0.0 | 0.0 | 9 of 9 | 9 of 9 |
+
+In the pilot leaderboard the headline of Fable goes from 5.20 to 5.24 and that of Sonnet at high effort from 5.05 to 5.08; no other headline changes in its second decimal, no rank changes, and the same 41 of 45 pairs are told apart. Over the six levels `play` is now cut as often as `knot` and `agenda` (13.9% of the Claude replies each); before it was alone at the top with 19.4%.
+Table and chart: `runs/d06/pilot.py` ([chart](E19-by-level.svg)); with `--old-play`, `runs/d06/cal.py` reads the old cells.

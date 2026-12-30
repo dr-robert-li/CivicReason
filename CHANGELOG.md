@@ -12,6 +12,8 @@ benchmark.
 - Decided: every module and question type counts the same in the headline. It was the default and was listed as open. No score changes.
 - The Frontier list is `slots`, `worlds`, `claims` and `launch`. Asked again on 16 scenarios a point, `border`, `rescue` and `copies` did not get harder above their last point by the margin
   laid down, and `claims` and `launch` did. The Core and the headline do not change; a Frontier count made before cannot be compared with one made now.
+- `play` opens two deeds to each party in place of three from point 5 up (levels 3 to 6), and the worth of an even guess in its second part follows from that. 27% of the Claude
+  replies at those points were cut at the output limit; now 9% are, most of them of Sonnet 5.6 at high effort. Answers to `play` at levels 3 to 6 made under 0.6.0 cannot be compared with new ones.
 
 ## 0.6.0 (specification draft 0.6), 2026-12-29
 
