@@ -931,7 +931,9 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
   was asked for; `delay` passed on the first set, and `impossible` fell by 35 on three scenarios a point. Models that guess get about 30 on
   `impossible` at every point.
 - The strongest settings hardly ever finish a scenario with a wrong answer. Among them the scenario types measure how much work a model needs within its output
-  limit, more than mistakes in reasoning.
+  limit, more than mistakes in reasoning. This is a limit of the benchmark as it stands, and version 1.0 is to keep it. A choice among 40,320 orders of eight measures did make strong settings err
+  (Claude Opus 5.6 at high effort earned 74 of 100, at low effort 53), but Claude Sonnet 5.6 and Fable 5.2 at high effort were cut off on 25 of 32 replies, so it was not taken up
+  (`docs/experiments/before-1.0/E22-harder-not-longer.md`). A size between today's five measures and eight was not tried. So a headline close to 6 says that a model reached the top of this scale, and two such models may differ in ways it does not show.
 - The rows of `search` and of the stated dilemmas were tuned under version 0.5, against the bands of the ten old levels,
   which are now their points 1 to 10. Those runs were small:
   - `search`. Low anchors: 75, 33, 21, 0, 4 over points 1 to 5. Mid: 100, 92, 100, 67, 36, 17, 0, 0 over points 1 to 8.

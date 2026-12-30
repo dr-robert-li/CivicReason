@@ -16,7 +16,9 @@ What the freeze has to settle, which is the list the specification keeps open:
 - The levels: which points of each dial they are, and the rows behind the points. Calibration of 0.6 is done: there are six levels, after fewer and more
   were tried on two sets of cases ([E17](docs/experiments/draft-0.6/E17-calibration.md)). `search` and the eight stated dilemmas were set against target
   bands under version 0.5. What is known to be off is under "Known limits" in the specification: `play` is still cut often for Sonnet at high effort
-  ([E19](docs/experiments/before-1.0/E19-play-again.md)), and `delay` and `impossible` tell levels apart least.
+  ([E19](docs/experiments/before-1.0/E19-play-again.md)), and `delay` and `impossible` tell levels apart least. Harder top levels are not looked for before 1.0: the one form that made strong models err was too
+  long for the output limit ([E22](docs/experiments/before-1.0/E22-harder-not-longer.md)).
+- A rehearsal at full size, six scenarios for each type and level, on two settings: under way ([E24](docs/experiments/before-1.0/E24-full-size.md)).
 - The weight of each tier in the headline. Decided on 2026-12-30: every module and question type counts the same, because that is the weighting easiest to
   explain. The scorer has worked this way all along.
 - Which modules are on the Frontier list. Settled on 16 scenarios a point ([E20](docs/experiments/before-1.0/E20-frontier-again.md)): `slots`, `worlds`, `claims` and `launch`; `border`, `rescue` and `copies` are candidates.
