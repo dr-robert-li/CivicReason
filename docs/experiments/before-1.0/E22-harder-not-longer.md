@@ -73,3 +73,20 @@ Mean score of the finished replies, with the median output in thousands of token
 This is the first of six ideas under which finished replies of Opus are wrong this often. Two things speak against joy: at high effort Opus still earns 90 on `knot`, with full marks on 6 of 8; and on `robust` it needs 117k of the 128k tokens, so there it is close to a question of length after all.
 
 `told` misses rule 1 (88.1) and rule 2 (10.8 below `small`). It can therefore no longer stand in for `hid`, whatever the other settings do, and they are asked `hid` alone: 16 cases each. Rules 4 and 5 look at nothing else.
+
+## All six settings on `hid` (64 more replies, 2026-12-30)
+
+| Setting | `knot`: finished, cut | `robust`: finished, cut | All 16, a cut reply as 0 | Cut |
+|---|---|---|---:|---:|
+| Opus 5.6 high | 90, 0 of 8 | 72, 3 of 8 | 67 | 3 |
+| Opus 5.6 low | 71, 0 | 35, 0 | 53 | 0 |
+| Sonnet 5.6 low | 44, 0 | 6, 0 | 25 | 0 |
+| Sonnet 5.6 high | 88 (two replies), 6 of 8 | none finished, 8 of 8 | 11 | 14 |
+| Fable 5.2 high | 74 (two replies), 6 of 8 | none finished, 8 of 8 | 9 | 14 |
+| Haiku 5.5 low | 0, 0 | 0, 0 | 0 | 0 |
+
+- **Rule 4 is not met:** 31 of 96 replies cut, 32%, where under 10% was asked. Rule 5 is met: Haiku is 66 below Opus.
+- `told` cannot take its place, as said above. So the form **does not go into the benchmark**.
+- What was learned: a choice among 40,320 orders does make strong settings err, which no earlier idea did. Opus and Sonnet at low effort, which are not cut at all, are wrong often and are told far apart (53 and 25). But the settings that think longest run out before they have an answer, and Sonnet at high effort would stand below Sonnet at low effort.
+  Within 128,000 tokens this form is harder and longer.
+- A size between 5 and 8 measures was not tried. The rules allow no second try where the idea fails; here it worked and did not fit, which they leave to the maintainer.
