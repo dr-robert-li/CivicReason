@@ -130,7 +130,7 @@ With one hidden as level 3 the largest fall at high effort is 41, so two hidden 
 
 ### The lower cliff
 
-Qwen4 answered 42 of the easier questions of step 1. At point 1 it finished all of them, with a median of 11,000 tokens. Of the 32 or so at points 1.5 to 4.5 it finished one; all others were cut at 32,000 tokens, the limit we set for models on our own machine. Its fall from level 1 to level 2 therefore shows our limit and says nothing about whether it could have answered. The run was stopped there, and the same questions at points 2 and 3 are asked again with 100,000 tokens. That is a check on the cause, not part of the confirmation.
+Qwen4 answered 42 of the easier questions of step 1. At point 1 it finished all 9, with a median of 11,000 tokens. Of the 33 at points 1.5 to 4.5 it finished one; the other 32 were cut at 32,000 tokens, the limit we set for models on our own machine. Its fall from level 1 to level 2 therefore shows our limit and says nothing about whether it could have answered. The run was stopped there, and the same questions at points 2 and 3 are asked again with 100,000 tokens. That is a check on the cause, not part of the confirmation.
 
 ## Step 3: the confirmation, rules as set before the questions were drawn
 
