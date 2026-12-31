@@ -18,7 +18,7 @@ What the freeze has to settle, which is the list the specification keeps open:
   bands under version 0.5. What is known to be off is under "Known limits" in the specification: `play` is still cut often for Sonnet at high effort
   ([E19](docs/experiments/before-1.0/E19-play-again.md)), and `delay` and `impossible` tell levels apart least. Harder top levels are not looked for before 1.0: the one form that made strong models err was too
   long for the output limit ([E22](docs/experiments/before-1.0/E22-harder-not-longer.md)).
-- A rehearsal at full size, six scenarios for each type and level, on two settings: under way ([E24](docs/experiments/before-1.0/E24-full-size.md)).
+- A rehearsal at full size, six scenarios for each type and level, on two settings: done, all six of its rules are met and six scenarios stay ([E24](docs/experiments/before-1.0/E24-full-size.md)).
 - The weight of each tier in the headline. Decided on 2026-12-30: every module and question type counts the same, because that is the weighting easiest to
   explain. The scorer has worked this way all along.
 - Which modules are on the Frontier list. Settled on 16 scenarios a point ([E20](docs/experiments/before-1.0/E20-frontier-again.md)): `slots`, `worlds`, `claims` and `launch`; `border`, `rescue` and `copies` are candidates.
@@ -107,7 +107,7 @@ P16 are writing.
 | Id | Work | What is produced | Status |
 |---|---|---|---|
 | P1 | Freeze the specification at 1.0 (see "The freeze at 1.0") | one version for every result in the paper; no table mixes drafts | not started |
-| P2 | Choose the number of scenarios per module and level from a power calculation on the pilot's variance | a seed count at which the intervals separate the models to be ranked | done: six, from a twelve-scenario run of one reference model on Dilemmas levels 1 to 3 before version 0.6 (`docs/running.md`); to be looked at again with the number of levels |
+| P2 | Choose the number of scenarios per module and level from a power calculation on the pilot's variance | a seed count at which the intervals separate the models to be ranked | done: six, from a twelve-scenario run of one reference model on Dilemmas levels 1 to 3 before version 0.6 (`docs/running.md`); confirmed at full size under draft 0.6: ranges of 0.04 and 0.08 levels to either side ([E24](docs/experiments/before-1.0/E24-full-size.md)) |
 | P3 | Fix the run settings: output cap, reasoning effort, temperature, precision of local files; choose two or three models for the ablations of P8 | a settings table that every run follows | not started |
 | P4 | Split the seeds into a public set and a held-out set | a refreshable leaderboard and the material for P9 | not started |
 | P5 | Run all levels on the chosen models, reference and open-weight | the main results: score by level for each model, with bootstrap intervals over scenarios and a statement of which differences in rank are significant | not started |

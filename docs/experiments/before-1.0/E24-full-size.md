@@ -36,3 +36,49 @@ How high either model scores is not a criterion.
 - **Change to the run: Granite at 28 requests at once from its second turn, not 40.** In the first turn the server's memory for running replies (276,000 tokens) was full after about 40 minutes. The server then sets
   requests aside and works out their text again, and its speed fell from about 150 tokens a second to between 25 and 120. Answers are not touched by this, only time. The turn is not stopped, since a stop would drop the longest replies and give them a second try.
   The change was made after 398 of Granite's outcomes had been counted (390 answered, 8 without an answer); its scores had not been looked at.
+
+## Result, 2026-12-31: all six rules are met
+
+`runs/e24/read.py` applies the rules; it was written on 2026-12-30 while the first replies came in and before any score was looked at. 1,526 requests a setting, no stop and no error in either run.
+
+| | Opus 5.6, low effort | Granite 4.1 8B |
+|---|---:|---:|
+| Levels cleared, of 6 (95% range) | 5.74 (5.70 to 5.78) | 1.10 (1.02 to 1.18) |
+| The same in the pilot, one scenario a cell | 5.73 (5.59 to 5.87) | 1.14 (0.97 to 1.31) |
+| Foundations, Dilemmas | 5.95, 5.66 | 0.73, 1.24 |
+| Share right at levels 1 to 6 | 100, 100, 99, 99, 98, 77 | 39, 31, 18, 9, 8, 6 |
+| Replies cut, replies without an answer | 1, 0 | 16, 35 |
+| Tokens in, out (million) | 8.1, 17.8 | 5.2, 4.4 |
+| Time | 2 h 49 min, 16 at once | about 14 h on the GPU in three turns, 40 and then 28 at once |
+| At list price | 419 USD | our own machine |
+
+1. **It gets through: met.** All 1,526 requests are on record in both files, no prompt differs from the frozen one, and all 3,052 replies scored again from their stored text give the stored score.
+2. **Six are enough: met.** The ranges reach 0.04 levels to either side for Opus and 0.08 for Granite; 0.10 was allowed. Six scenarios a cell stay.
+3. **The pilot was right: met.** Differences of +0.01 (0.15 allowed) and -0.04 (0.19 allowed).
+4. **Levels get harder: met.** No level scores above the one below it, for either setting.
+5. **It fits: met.** 0.1% and 1.0% of the replies are cut.
+6. **Every type tells them apart: met** in all 30. The nearest is `copies`, 4.83 against 2.50 (range of the difference 1.6 to 3.2).
+
+Confidence: Opus states 93 on average and is fully right on 95% of its replies. Granite states 95 and is fully right on 9%.
+
+## Looked at after the results were seen
+
+Where the fall by level comes from (`runs/e24/groups.py`), share right at levels 1 to 6:
+
+| | Opus 5.6, low effort | Granite 4.1 8B |
+|---|---|---|
+| 13 scenario types | 100, 100, 99, 99, 99, 98 | 25, 23, 17, 15, 16, 15 |
+| 9 other Dilemmas | 100, 100, 100, 100, 96, 28 | 61, 50, 26, 6, 0, 0 |
+| 8 Foundations | 100, 100, 100, 96, 100, 99 | 37, 21, 9, 3, 2, 0 |
+
+- Nearly all that Opus loses it loses at level 6 of `search` and the eight stated dilemmas. The scenario types and the Foundations have no room above it, as the specification says under "Known limits".
+- On the scenario types Granite stands near a floor of about 15, made of parts of answers that a guess also earns, and falls by only 8.5 points from levels 1 and 2 to levels 5 and 6 (4.7 to 12.3). On `delay`, `principles`, `stability`, `credibility` and `tradeoff` it does not fall at all, or by a point.
+- So rule 4 is met by the average, and for these two settings the 17 other types carry it. 
+- The pilot (set B, one scenario a cell) says the same of most other settings. On the scenario types Opus at both efforts and Sonnet at low effort have 96 or more at every level; Haiku falls in steps, 96, 65, 35, 16, 19, 24; Sonnet and Fable at high effort fall
+  to 46 and 62, mostly because replies are cut; Qwen4 has 82 at level 1 and 0 above it; Gemma and Granite have 40 or less from the start. So these 13 types separate strong from weak clearly, and the levels within them say little about most settings of the pilot.
+
+## What this does not show
+
+- Nothing about settings in the middle of the table, where levels of the scenario types matter most, nor about settings that are cut often (Sonnet 5.6 and Fable 5.2 at high effort).
+- Neither the command with unpublished seeds nor a hosted provider was rehearsed.
+- The seeds are placeholders. These figures are not results of the benchmark.

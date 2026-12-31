@@ -157,6 +157,8 @@ runs/e22/claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.6,48,46,6,,7701 7702 
 runs/e22/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.6,48,48,6,,7701 7702 7703 7704 7705 7706 7707 7708,da6750735ec7615c
 runs/e22/claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.6,16,2,2,,7701 7702 7703 7704 7705 7706 7707 7708,bac13964fd135108
 runs/e22/claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.6,16,16,2,,7701 7702 7703 7704 7705 7706 7707 7708,444fc7d2775287a5
+runs/e24/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.6,1526,1525,30,1 2 3 4 5 6,101 102 103 104 105 106,af1edb998a34b08b
+runs/e24/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.6,1526,1475,30,1 2 3 4 5 6,101 102 103 104 105 106,750effa0b5dedbb3
 runs/easier/dschat-c16t.jsonl,deepseek/deepseek-chat-v3-0324,None,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,c9c04394f193426d
 runs/easier/dschat-l2-27.jsonl,deepseek/deepseek-chat-v3-0324,None,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,063bb38252eaad1b
 runs/easier/gemma3-c16t.jsonl,google/gemma-3-27b-it,None,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,8d7c5b90add37410

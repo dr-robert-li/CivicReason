@@ -30,7 +30,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E21](before-1.0/E21-two-readers.md) | Do 100 questions read in one way only? Two readers: GPT-6.3 Astra, then the maintainer | Astra has read all 100: 40 clear, 12 clumsy, 48 ambiguous, half of these through three sentences the scenario types share. The maintainer accepted 25 new wordings; no answer changed. Of 66 new questions 8 were ambiguous (12%); ten more wordings were accepted, again without a change to an answer. Closed |
 | [E22](before-1.0/E22-harder-not-longer.md) | Can the top of the scenario types be made harder without being longer? | Harder, yes: Opus averages 67 on what it finishes. But Sonnet and Fable at high effort are cut on 25 of 32, so it does not go in |
 | [E23](before-1.0/E23-finished-is-finished.md) | Does the 95% rule for cut replies do any good? | No: it caught no reply that was really cut and set 47 finished ones to 0. It is dropped, the 47 are scored; no rank changes |
-| [E24](before-1.0/E24-full-size.md) | Does the benchmark run at its full size, and are six scenarios a cell enough? | rules written, running |
+| [E24](before-1.0/E24-full-size.md) | Does the benchmark run at its full size, and are six scenarios a cell enough? | Yes, both: 1,526 requests a setting without an error, all six rules met. Opus at low effort 5.74 (pilot 5.73), Granite 1.10 (1.14), ranges of 0.04 and 0.08 to either side. But the 13 scenario types hardly show the levels: Opus is near the top at every one, Granite near the floor |
 
 ## Rules for an entry
 
