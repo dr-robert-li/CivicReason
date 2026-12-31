@@ -92,3 +92,53 @@ One thing went wrong on the way. The first run of these two points stopped early
 Only levels 3 and 4 change. The scenarios of points 1, 3, 8, 9 and 11 are the same to the letter as before (checked for all 13 types on seed 9731), so earlier replies at levels 1, 2, 5 and 6 still count.
 
 **Asked now:** points 5 and 7, two scenarios for each type (seeds 9711 and 9712), Haiku 5.5 at low, medium and high, Sonnet 5.6 at low and high, Opus 5.6 at low. Read together with the earlier replies at the other four levels (pilot set B, and E25 for Haiku at medium and high). This is a trial round. The rules are judged on it to decide whether to go on, and the evidence is the confirmation on all six levels with new seeds.
+
+## Step 2, result (2026-12-31)
+
+Mean score on the 13 types; in brackets the replies cut. The point with two parties hidden (6 in the table above) was asked as well, on the same seeds; the columns for one and for three parties include seed 9701 of step 1.
+
+| Setting | Agendas, one party hidden | Two hidden | Three hidden |
+|---|---|---|---|
+| Haiku 5.5, low | 29 | 32 | 24 |
+| Haiku 5.5, medium | 67 | 55 | 43 |
+| Haiku 5.5, high | 85 (5 of 47) | 65 (8 of 32) | 44 (18 of 48) |
+| Sonnet 5.6, low | 100 | not asked | 98 |
+| Sonnet 5.6, high | 100 | not asked | 100 |
+| Opus 5.6, low | 100 | not asked | 100 |
+
+With two hidden as level 3 and three hidden as level 4, joined with the earlier replies at the other levels:
+
+| Setting | Levels 1 to 6 | Largest fall | Before |
+|---|---|---|---|
+| Haiku 5.5, low | 96 65 32 24 19 24 | 33 | 31 |
+| Haiku 5.5, medium | 95 93 55 43 26 15 | 38 | 68 |
+| Haiku 5.5, high | 96 96 65 44 23 13 | 31 | 78 |
+
+With one hidden as level 3 the largest fall at high effort is 41, so two hidden is taken. The dial that goes to the confirmation:
+
+| Point | What it adds | Level |
+|---|---|---|
+| 1 | nothing hidden | 1 |
+| 2 | one party's aim is hidden | |
+| 3 | all three aims are hidden, an event | 2 |
+| 4 | agendas; it is stated when they are in force; one party's aims are hidden; two rounds | |
+| 5 | two parties' aims are hidden | 3 |
+| 6 | three parties', with more answers from each | |
+| 7 | three parties' | 4 |
+| 8 | linked agendas, untrue answers, a law, not stated when in force | |
+| 9, 10, 11 | as before | 5, -, 6 |
+
+### The lower cliff
+
+Qwen4 answered 42 of the easier questions of step 1. At point 1 it finished all of them, with a median of 11,000 tokens. Of the 32 or so at points 1.5 to 4.5 it finished one; all others were cut at 32,000 tokens, the limit we set for models on our own machine. Its fall from level 1 to level 2 therefore shows our limit and says nothing about whether it could have answered. The run was stopped there, and the same questions at points 2 and 3 are asked again with 100,000 tokens. That is a check on the cause, not part of the confirmation.
+
+## Step 3: the confirmation, rules as set before the questions were drawn
+
+All six levels, seeds 9801 to 9803, never used before. Haiku 5.5 at low, medium and high answers three scenarios for each type and level; Sonnet 5.6 low and high, Opus 5.6 low and high, Fable 5.2 high, Granite, and Gemma without and with thinking answer the first two; Qwen4 the first one, at 32,000 tokens.
+
+The five rules above hold, with two additions made now, after step 2 and before the confirmation:
+
+- Rule 1 and rule 2 are read for the twelve settings one by one. A setting that has more than half of its replies cut at the level it falls to is reported but not counted, because that fall shows the output limit. This was added because of Qwen4, and the results are given with and without it.
+- Rule 3 is read over the ten settings of the pilot, whose replies on the other 17 types are taken from there.
+
+If a rule is missed by a setting that counts, it is a miss, however small.
