@@ -31,7 +31,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E22](before-1.0/E22-harder-not-longer.md) | Can the top of the scenario types be made harder without being longer? | Harder, yes: Opus averages 67 on what it finishes. But Sonnet and Fable at high effort are cut on 25 of 32, so it does not go in |
 | [E23](before-1.0/E23-finished-is-finished.md) | Does the 95% rule for cut replies do any good? | No: it caught no reply that was really cut and set 47 finished ones to 0. It is dropped, the 47 are scored; no rank changes |
 | [E24](before-1.0/E24-full-size.md) | Does the benchmark run at its full size, and are six scenarios a cell enough? | Yes, both: 1,526 requests a setting without an error, all six rules met. Opus at low effort 5.74 (pilot 5.73), Granite 1.10 (1.14), ranges of 0.04 and 0.08 to either side. But the 13 scenario types hardly show the levels: Opus is near the top at every one, Granite near the floor |
-| [E25](before-1.0/E25-levels-in-the-middle.md) | Do the scenario types show their levels for a setting of middling strength? | rules written, running |
+| [E25](before-1.0/E25-levels-in-the-middle.md) | Do the scenario types show their levels for a setting of middling strength? | Hardly: Haiku at medium and high effort falls off a cliff of 70 points between levels 2 and 3 and is flat after it. Point 5 adds four difficulties at once; no other choice of the present points helps |
 | [E26](before-1.0/E26-two-sets.md) | Are the public and the held-back set sound and alike? | Alike, and every scenario is sound. One easy question of `copies` is in both by chance, since a few types have only some thousands of questions at levels 1 and 2. Both sets stay |
 
 ## Rules for an entry

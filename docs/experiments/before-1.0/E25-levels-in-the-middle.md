@@ -22,3 +22,32 @@ too few settings of middling strength, or the levels of these types say little. 
 - Both settings meet all three: the levels do their work in the middle, and the known limit is worded that way.
 - One or none does: the known limit stays as it is, with these figures.
 - If a figure of rule 1 or 2 lies within 5 points of its bound, the second scenario of each cell (seed 102) is added, for both settings, once; the rules are then read on both scenarios together.
+
+## Result, 2026-12-31: one of the two settings meets the rules, and only just; the known limit stays
+
+With one scenario a cell, figures of rule 2 lay within 5 points of a bound for both settings, so the second scenario was added as laid down (187 requests a setting, now 16 at once in place of 8). No errors. `runs/e25/read.py`, written before any score was looked at.
+
+| Haiku 5.5, two scenarios a cell | Level 1 | 2 | 3 | 4 | 5 | 6 | 1. Fall | 2. Levels at 25 to 75 | 3. Cut |
+|---|---:|---:|---:|---:|---:|---:|---|---|---|
+| medium effort | 95 | 93 | 25 | 24 | 26 | 15 | 74 (67 to 80), met | 2, met by less than a point or two | 0.5%, met |
+| high effort | 96 | 96 | 18 | 22 | 23 | 13 | 78 (67 to 88), met | 0, not met | 11.2%, not met |
+| *Opus low, same questions (E24)* | 100 | 100 | 100 | 100 | 100 | 99 | | | 0% |
+| *Granite, same questions (E24)* | 21 | 26 | 14 | 18 | 12 | 13 | | | 0.5% |
+
+- It is a cliff and not steps. Between level 2 (point 3) and level 3 (point 5) the score drops by about 70 points, and from there on it is flat, not far above Granite. In effect these types have two levels for Haiku: before and after point 5.
+- **Where it comes from.** From point 4 to point 5 the dial adds four things at once: an agenda beside the everyday aim, answers that may be untrue, a second round of consequences, and a longer record. The later points add to a case that such a model has already lost.
+- **What it costs.** On these types Haiku has a mean of 43 at low effort (pilot), 46 at medium and 45 at high: three settings that the scale cannot tell apart there.
+- By the rule the known limit stays, with these figures.
+
+## Looked at afterwards: would other points of the present dial do better?
+
+The pilot settings answered all 11 points on two sets of cases. Pairs of settings told apart, of 45, at six scenarios a cell, over all 30 types (sets A and B):
+
+| Points of the scenario types | Set A | Set B |
+|---|---:|---:|
+| 1, 3, 5, 7, 9, 11 (now) | 45 | 44 |
+| 1, 2, 4, 5, 7, 11 | 44 | 43 |
+| 1, 3, 4, 5, 7, 11 | 44 | 43 |
+| 1, 2, 3, 4, 5, 11 | 43 | 41 |
+
+No. The step lies between two neighbouring points, so choosing among the points there are cannot soften it. Points between 4 and 5, which add the ingredients one after the other, would be new rows of the dial. Whether to try that before the freeze is the maintainer's decision.

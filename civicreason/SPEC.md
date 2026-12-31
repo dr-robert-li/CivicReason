@@ -925,8 +925,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - Calibration of this draft: ten settings, from an 8B model to Claude Opus 5.6, answered all 30 types at all their points on two sets of cases, one
   scenario a cell and set (`docs/experiments/draft-0.6/E17-calibration.md`). Two settings have since run at the six scenarios a cell of the benchmark
   (`docs/experiments/before-1.0/E24-full-size.md`): Claude Opus 5.6 at low effort cleared 5.74 levels (5.70 to 5.78) and Granite 4.1 8B 1.10 (1.02 to 1.18), as in the pilot.
-  - On the thirteen scenario types these two hardly show the levels: Opus has 98 or more at every level, and Granite falls from 25 to 15, which is near what guessing the parts earns. In the pilot one setting of ten,
-    Claude Haiku 5.5, fell in steps on them (96 at level 1, 35 at level 3, about 20 from level 4). The others were near the top, near the floor, or were cut off.
+  - On the thirteen scenario types these two hardly show the levels: Opus has 98 or more at every level, and Granite falls from 25 to 15, which is near what guessing the parts earns. For a model of middling strength they have a cliff:
+    Claude Haiku 5.5 at medium and high effort has 93 to 96 at levels 1 and 2 and 13 to 26 from level 3 on, where agendas, untrue answers and a second round of consequences come in together (`docs/experiments/before-1.0/E25-levels-in-the-middle.md`).
   - Six levels stay. Five, chosen on the first set, did not hold on the second. Six were not shown to be better than every other choice.
   - With six levels the headlines of the two sets differ by less than 2 points of 100 for nine settings, and by 4.7 for Fable 5.2 (measured when finished replies near the limit still counted as cut). Together they tell 43 of 45
     pairs apart. Fable 5.2 and Sonnet 5.6 at low effort change places between the sets.
