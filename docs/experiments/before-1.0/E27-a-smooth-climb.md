@@ -44,3 +44,51 @@ From step 1 a dial is laid out in which every point adds one thing, and six of i
 
 If a rule is missed, the dial is changed and asked again on new seeds; every round is written down here with what it showed. A dial that meets the rules is then confirmed once more on seeds never used before, and only that confirmation counts as evidence.
 What is judged is the fall over all settings in the middle, never the score of one model.
+
+## Step 1, result (2026-12-31)
+
+One scenario for each type and point, seed 9701; mean score. In brackets: replies cut at 128,000 tokens.
+
+| Case | Haiku low | Haiku medium | Haiku high |
+|---|---|---|---|
+| 1: aims stated | 100 | 100 | 99 |
+| 1.5: one party's aim hidden | 92 | 100 | 100 |
+| 2: all three hidden | 53 | 75 | 90 (1) |
+| 3: all three hidden, truthful answers, an event | 68 | 91 | 84 (2) |
+| 4.5: the same over two rounds | 40 | 80 | 88 (1) |
+| 5.1: agendas, one party's hidden | 24 | 49 | 33 (7) |
+| 5.2: agendas, two parties' hidden | 25 | 30 | 19 (8) |
+| 5.3: agendas, all three hidden | 27 | 19 (1) | 24 (4) |
+| 5.4: 5.1 with untrue answers | 29 | 19 (2) | 52 (6) |
+| 5: today's point 5 | 20 | 21 | 19 (4) |
+
+So the upper cliff is the agenda itself, even if only one party has a hidden one. A second round costs medium and high effort little, and untrue answers add nothing that can be seen at this size.
+
+An agenda hides three things: what it is, which figure brings it in, and at what level. So a further ingredient was tried on the same seed: **it is stated when each agenda is in force** (an addition made after the first ten points had been read).
+
+| Case | Haiku low | Haiku medium | Haiku high |
+|---|---|---|---|
+| 5.6: agendas, one party's hidden, stated when in force | 30 | 72 | 82 (2) |
+| 5.7: agendas, all three hidden, stated when in force | 16 | 42 | 46 (4) |
+
+These two lie between the points on either side of the cliff.
+
+One thing went wrong on the way. The first run of these two points stopped early in all three settings, because the local bridge to Claude took only five waiting connections. The bridge was given a longer queue and the runs were resumed; refused requests are not scored.
+
+## Step 2: the dial that is tried
+
+| Point | What it adds | Level |
+|---|---|---|
+| 1 | nothing hidden (as before) | 1 |
+| 2 | one party's aim is hidden | |
+| 3 | all three aims are hidden, an event (as before) | 2 |
+| 4 | a second round | |
+| 5 | agendas; one party's aims are hidden; stated when agendas are in force | 3 |
+| 6 | two parties' aims are hidden | |
+| 7 | all three parties' aims are hidden | 4 |
+| 8 | linked agendas, untrue answers, a law, not stated when in force (as before) | |
+| 9, 10, 11 | as before | 5, -, 6 |
+
+Only levels 3 and 4 change. The scenarios of points 1, 3, 8, 9 and 11 are the same to the letter as before (checked for all 13 types on seed 9731), so earlier replies at levels 1, 2, 5 and 6 still count.
+
+**Asked now:** points 5 and 7, two scenarios for each type (seeds 9711 and 9712), Haiku 5.5 at low, medium and high, Sonnet 5.6 at low and high, Opus 5.6 at low. Read together with the earlier replies at the other four levels (pilot set B, and E25 for Haiku at medium and high). This is a trial round. The rules are judged on it to decide whether to go on, and the evidence is the confirmation on all six levels with new seeds.
