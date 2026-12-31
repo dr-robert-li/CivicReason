@@ -142,3 +142,22 @@ The five rules above hold, with two additions made now, after step 2 and before 
 - Rule 3 is read over the ten settings of the pilot, whose replies on the other 17 types are taken from there.
 
 If a rule is missed by a setting that counts, it is a miss, however small.
+
+## Step 3, first part (2026-12-31)
+
+234 scenarios, 278 requests, frozen before anything was asked (`step3.pkl`, SHA-256 begins with `ed01a192b58dcbf6`). Complete so far:
+
+| Setting | Levels 1 to 6 | Largest fall | Levels at 20 to 80 | Replies cut |
+|---|---|---|---|---|
+| Haiku 5.5, low | 95 63 29 22 22 17 | 34 | 4 | 0 of 278 |
+| Haiku 5.5, medium | 95 90 56 45 24 19 | 35 | 3 | 1 of 278 |
+| Haiku 5.5, high | 95 91 55 53 21 20 | 36 | 3 | 39 of 278 |
+| Opus 5.6, low | 100 100 100 100 100 98 | not in the middle | | 0 of 187 |
+
+The three settings of Haiku meet rules 1 and 2 on questions never used before. At high effort 17 replies were cut at level 3 and 15 at level 4.
+
+**Not complete:** Sonnet 5.6 low and high, Opus 5.6 high and Fable 5.2 high stopped part of the way when the weekly limit of the Claude subscription was reached; it resets on 2 January 2027. Nothing is concluded from these four yet. One is open on the rules: Sonnet at high effort stands at 100 100 100 100 83 42 with 75 of 187 replies in, a fall of 42 to the last level. The last level is the same as in draft 0.6. The runs are resumed with the same questions, and the four local settings are asked meanwhile.
+
+### The lower cliff, checked
+
+Qwen4 on the questions of step 1 at points 2 and 3, with 100,000 tokens in place of 32,000 (31 requests, 5 of them cut): 59 and 71. With 32,000 tokens all 20 replies it gave at these points were cut. So its cliff after level 1 comes mostly from our output limit and not from the questions.
