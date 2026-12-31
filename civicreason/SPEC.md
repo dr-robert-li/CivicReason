@@ -54,8 +54,11 @@ Open until the freeze (calibration may change these, and only these):
   (`calibration` in `config.json`). A change of size or depth is a change of rows; a point that asks a question of
   a new kind brings its own generator, solver, checker and scorer. Every such change is entered in `CHANGELOG.md`.
   After the freeze a level changes only by numbered amendment.
-- The scored seed set (the seeds in `config.json` are placeholders; the scored set is fixed at the freeze). Six
-  scenarios per module and level is the working assumption.
+- The two seed sets, of six scenarios per module and level each. They are drawn and become fixed at the freeze (`docs/experiments/before-1.0/E26-two-sets.md`).
+  - The public set is in `config.json`. Seed n is the first seven hexadecimal digits of the SHA-256 of `CivicReason 1.0 public seed n`, as a number, so anyone can see that it was not picked.
+  - The held-back set is six random numbers of 128 bits that are not published. The SHA-256 of its list is
+    `4251ec588f1451277d5f01420c99899a2ba013318e908e13fcbae52760799a3c`, which the runner writes into every row made from it.
+  - A score says which set it is from. Scores from the two sets are never mixed in one table. A gap between them for one model and not for others is a sign that the public questions have been learned.
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
   corrected and rows added.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
@@ -930,6 +933,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - `play` fits the output limit for the Claude settings together and not for each: at points 5 to 11, 14 of 198 replies are cut at 128,000 tokens, and 13 of the 14 are
   among the 33 of Sonnet 5.6 at high effort (`docs/experiments/before-1.0/E19-play-again.md`). A low score on it can mean a reply that ran out of tokens. Strong settings
   that finish are near 100 on it.
+- Five stated dilemmas have few different questions at the lowest levels: roughly 1,400 (`claims`) to 11,000 (`slots`, `copies`) at level 1, and 2,500 to 45,000 for `claims`, `colonies` and `copies` at level 2. All of them could be made beforehand, so a held-back set does not protect these cells. One question of `copies` at
+  level 1 is in both the public and the held-back set (`docs/experiments/before-1.0/E26-two-sets.md`).
 - `delay` and `impossible` tell the levels apart least. On the second set they fell by 14.6 and 17.1 points from points 1 to 3 to points 9 to 11, where 15
   was asked for; `delay` passed on the first set, and `impossible` fell by 35 on three scenarios a point. Models that guess get about 30 on
   `impossible` at every point.

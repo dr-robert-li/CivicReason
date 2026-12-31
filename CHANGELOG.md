@@ -20,6 +20,8 @@ benchmark.
 - A reply that finished is scored, however close to the output limit it came. Before, a reply that had used 95% of its limit counted as truncated even if it had ended by itself with an answer. Only a reply the endpoint stopped for length
   is truncated now. In a result file written under 0.6.0 or earlier such replies are stored with a score of 0 and stay at 0 until they are scored again ([log](docs/experiments/before-1.0/E23-finished-is-finished.md)).
 - The runner makes the scenarios on all cores. On one, the whole benchmark took 42 minutes before the first request was sent; twelve take five. The questions are the same.
+- The seeds in `config.json` are the public set of version 1.0 and no longer placeholders. Anyone can work them out from a fixed phrase. A second set is held back, and only the hash of its list is published. The questions are other ones of the same kind;
+  scores made with the old seeds (101 to 106) are of other questions.
 
 ## 0.6.0 (specification draft 0.6), 2026-12-29
 

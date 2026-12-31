@@ -463,6 +463,14 @@ def test_key_from_a_file_goes_to_openrouter_only(stub, tmp_path, monkeypatch, ca
     assert stub.headers[-1]["authorization"] == "Bearer sk-from-the-environment" and "no key is sent" not in io.err and "sk-from" not in io.out + io.err
 
 
+FIRST = run.CONFIG["tiers"]["dilemmas"]["seeds"][0]
+
+
+def test_the_public_seeds_can_be_worked_out_by_anyone():
+    seeds = [int(hashlib.sha256(f"CivicReason 1.0 public seed {n}".encode()).hexdigest()[:7], 16) for n in range(1, 7)]
+    assert all(t["seeds"] == seeds for t in run.CONFIG["tiers"].values())
+
+
 def _only(*modules, **more):
     """The config with these modules alone, at levels 1 to 5: a scenario of the last level can take a minute to draw."""
     return {**run.CONFIG, "levels": [1, 2, 3, 4, 5], "tiers": {t: {**v, "modules": [m for m in v["modules"] if m in modules]} for t, v in run.CONFIG["tiers"].items()}, **more}
@@ -474,9 +482,9 @@ def test_subset_run_is_part_of_the_full_run_and_scores(stub, tmp_path, monkeypat
     monkeypatch.chdir(tmp_path)  # no .env here
     full = run.build_items(_only("evenhanded", "claims"))
     ids = lambda its: [i["id"] for i in its]
-    assert run.subset(full) == full and ids(run.subset(full, per_cell=1)) == [i["id"] for i in full if i["seed"] == 101], "seeds are taken in config order"
+    assert run.subset(full) == full and ids(run.subset(full, per_cell=1)) == [i["id"] for i in full if i["seed"] == FIRST], "seeds are taken in config order"
     part = run.subset(full, ["foundations", "dilemmas"], ["evenhanded", "claims"], [4, 5], 1)  # evenhanded asks every scenario twice
-    assert {(i["tier"], i["module"], i["level"], i["seed"]) for i in part} == {(t, m, lv, 101) for t, m in (("foundations", "evenhanded"), ("dilemmas", "claims")) for lv in (4, 5)}
+    assert {(i["tier"], i["module"], i["level"], i["seed"]) for i in part} == {(t, m, lv, FIRST) for t, m in (("foundations", "evenhanded"), ("dilemmas", "claims")) for lv in (4, 5)}
     assert not run.subset(full, ["dilemmas"], ["evenhanded"]) and {i["level"] for i in run.subset(full, levels=[2])} == {2}
     copies = lambda its: sorted(i["pair"] for i in its if i["pair"])
     assert copies(part) and all(copies(part).count(p) == copies(full).count(p) for p in copies(part)), "both copies of a paired item are kept"
@@ -541,7 +549,7 @@ def test_ids_name_the_point_and_a_run_can_name_points(stub, tmp_path, monkeypatc
     assert "1 rows at points of a dial that are no level here" in capsys.readouterr().out
     run.main(flags + ["--points", '{"claims": [2, 4]}'])
     rows = [json.loads(line) for line in (tmp_path / "c.jsonl").read_text().splitlines()]
-    assert {(r["id"].split("/q")[0], r["level"], r["point"]) for r in rows} == {("claims/p2/101", 2, 2), ("claims/p4/101", None, 4)} and len(rows) == len(stub.seen), "the point of the first run is not asked again"
+    assert {(r["id"].split("/q")[0], r["level"], r["point"]) for r in rows} == {(f"claims/p2/{FIRST}", 2, 2), (f"claims/p4/{FIRST}", None, 4)} and len(rows) == len(stub.seen), "the point of the first run is not asked again"
     run.main(flags + ["--levels", "2"])
     assert len(stub.seen) == len(rows), "level 2 is point 2, which is on record"
     (tmp_path / "old.jsonl").write_text(json.dumps({"id": "claims/1/101/q0", "module": "claims", "level": 1, "outcome": "answered", "score": 1.0}) + "\n")
@@ -558,8 +566,9 @@ def test_the_order_is_shuffled_and_the_same_for_any_part(stub, tmp_path, monkeyp
     for part in (run.subset(its, levels=[2, 5]), run.subset(its, modules=["evenhanded"]), run.subset(its, per_cell=2)):
         assert ids(part) == [i for i in whole if i in set(ids(part))]
     assert all((b == a[:-1] + "b") for a, b in zip(whole, whole[1:]) if a.endswith("a")), "the two copies of a paired item go together"
-    levels = [i["level"] for i in run.shuffled(its)]
-    assert all(abs(sum(lv == n for lv in levels[:len(levels) // 2]) / sum(lv == n for lv in levels) - .5) < .2 for n in range(1, 6)), "half a run has about half of every level"
+    cells = [{"id": f"{m}/p{p}/{seed}/q0", "level": lv} for t, m, _ in score.modules() for lv, p in enumerate(score.points_of(m, run.CONFIG["points"]), 1) for seed in run.CONFIG["tiers"][t]["seeds"]]
+    levels = [i["level"] for i in run.shuffled(cells)]  # every scenario of the benchmark by its id, none of them made
+    assert len(levels) == 1080 and all(abs(levels[:540].count(n) / 180 - .5) < .15 for n in range(1, 7)), "half a run has about half of every level"
     monkeypatch.chdir(tmp_path)
     part = ids(run.subset(its, modules=["claims"], levels=[1, 2], per_cell=2))
     flags = ["--url", stub.url, "--model", "m", "--timeout", "10", "--modules", "claims", "--levels", "1,2", "--per-cell", "2", "--out"]

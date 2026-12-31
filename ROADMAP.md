@@ -22,8 +22,7 @@ What the freeze has to settle, which is the list the specification keeps open:
 - The weight of each tier in the headline. Decided on 2026-12-30: every module and question type counts the same, because that is the weighting easiest to
   explain. The scorer has worked this way all along.
 - Which modules are on the Frontier list. Settled on 16 scenarios a point ([E20](docs/experiments/before-1.0/E20-frontier-again.md)): `slots`, `worlds`, `claims` and `launch`; `border`, `rescue` and `copies` are candidates.
-- The scored seed set. The seeds in `config.json` are placeholders; six scenarios per module and
-  level is the working assumption.
+- The two seed sets, public and held back, six scenarios for each module and level. Both are drawn and wait for the freeze ([E26](docs/experiments/before-1.0/E26-two-sets.md)).
 - Rows and wording of the archetype table. The usual direction of each lever for each role is no
   longer read by the generator; it can go.
 
@@ -109,7 +108,7 @@ P16 are writing.
 | P1 | Freeze the specification at 1.0 (see "The freeze at 1.0") | one version for every result in the paper; no table mixes drafts | not started |
 | P2 | Choose the number of scenarios per module and level from a power calculation on the pilot's variance | a seed count at which the intervals separate the models to be ranked | done: six, from a twelve-scenario run of one reference model on Dilemmas levels 1 to 3 before version 0.6 (`docs/running.md`); confirmed at full size under draft 0.6: ranges of 0.04 and 0.08 levels to either side ([E24](docs/experiments/before-1.0/E24-full-size.md)) |
 | P3 | Fix the run settings: output cap, reasoning effort, temperature, precision of local files; choose two or three models for the ablations of P8 | a settings table that every run follows | not started |
-| P4 | Split the seeds into a public set and a held-out set | a refreshable leaderboard and the material for P9 | not started |
+| P4 | Split the seeds into a public set and a held-out set | a refreshable leaderboard and the material for P9 | both drawn, fixed at the freeze ([E26](docs/experiments/before-1.0/E26-two-sets.md)) |
 | P5 | Run all levels on the chosen models, reference and open-weight | the main results: score by level for each model, with bootstrap intervals over scenarios and a statement of which differences in rank are significant | not started |
 | P6 | Validity. Convergent: correlate scores with published scores on established reasoning benchmarks for the same models. Predictive: relate the score to results on a downstream drafting task. Construct: show that scores fall with level and why, from an error analysis of a few hundred responses | the validity section | not started |
 | P7 | Stability: rerun a subset on other seeds and report the rank correlation between runs | the reliability section | not started |

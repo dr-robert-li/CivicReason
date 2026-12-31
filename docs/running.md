@@ -58,7 +58,7 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   run stopped. Run the same command without the option to send the rest. A run that is cut off for another reason
   is not a fair sample, since it holds only the lower levels.
 - `--extra '{"top_k": 40}'` adds fields to every request. `--seeds 7,8,9` uses other scenarios.
-- `--seeds-file PATH` uses seeds that are not to be published, such as those of a leaderboard; the ones in the config are for practice. The file
+- `--seeds-file PATH` uses seeds that are not to be published, such as the benchmark's own held-back set; the ones in the config are the public set, which anyone can run and check. The file
   holds whole numbers separated by spaces, commas or lines, and has to lie outside the repository. The result file gets the
   sha256 of the list (`seeds_sha256`), and in place of a seed its number in the list: `robust/p7/1f2e3d4c_3/q0` is the third seed of the list
   whose sha256 starts with `1f2e3d4c`. The endpoint is sent that number too, as the sampling seed. Two
