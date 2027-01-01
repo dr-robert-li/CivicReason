@@ -188,3 +188,11 @@ The four local settings and both settings of Sonnet are complete, on the same fr
 So the settings that were cut at 32,000 are asked again with the new limit: Gemma with thinking, Qwen4, and Gemma without thinking, one scenario for each type and level (seed 9801, 91 requests each), all from the start, also where the earlier reply had finished. Granite had no reply cut, its longest had 9,731 tokens, and is not asked again.
 
 Written before these replies exist: rules 1 and 2 are read on them for the three settings, in place of the replies at 32,000. The addition about cut replies stays as it is. The earlier replies stay on file and in the tables above.
+
+## Step 3, third part (2027-01-02)
+
+Opus 5.6 at high effort is complete: 100 at all six levels, 187 replies, none cut.
+
+- **Rule 3, so far.** Nine of the ten settings are complete and all 36 pairs among them are told apart. The rule asks for 43 of 45, so at most two of the nine pairs with Fable may fall short.
+- **Rule 4, so far.** Of the replies of the seven Claude settings that are complete 73 of 1,582 were cut (4.6%; 10% are allowed).
+- Fable 5.2 at high effort has 43 of 187 replies and is on hold, by decision of the maintainer. Both rules are read for good when it is complete.

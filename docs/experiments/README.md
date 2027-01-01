@@ -33,7 +33,7 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 | [E24](before-1.0/E24-full-size.md) | Does the benchmark run at its full size, and are six scenarios a cell enough? | Yes, both: 1,526 requests a setting without an error, all six rules met. Opus at low effort 5.74 (pilot 5.73), Granite 1.10 (1.14), ranges of 0.04 and 0.08 to either side. But the 13 scenario types hardly show the levels: Opus is near the top at every one, Granite near the floor |
 | [E25](before-1.0/E25-levels-in-the-middle.md) | Do the scenario types show their levels for a setting of middling strength? | Hardly: Haiku at medium and high effort falls off a cliff of 70 points between levels 2 and 3 and is flat after it. Point 5 adds four difficulties at once; no other choice of the present points helps |
 | [E26](before-1.0/E26-two-sets.md) | Are the public and the held-back set sound and alike? | Alike, and every scenario is sound. One easy question of `copies` is in both by chance, since a few types have only some thousands of questions at levels 1 and 2. Both sets stay |
-| [E27](before-1.0/E27-a-smooth-climb.md) | Can the scenario types climb as smoothly as in draft 0.5? | so far yes: every setting whose replies are not cut off climbs without a cliff; two Claude settings are still to finish |
+| [E27](before-1.0/E27-a-smooth-climb.md) | Can the scenario types climb as smoothly as in draft 0.5? | so far yes: every setting whose replies are not cut off climbs without a cliff; Fable is still to finish, and three local settings are asked again with a larger limit |
 
 ## Rules for an entry
 

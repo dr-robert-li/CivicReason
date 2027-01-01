@@ -182,11 +182,12 @@ runs/e27/step3-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.6,46,39,13,,9
 runs/e27/step3-claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.6,278,238,13,,9801 9802 9803,45bcdef632985d4a
 runs/e27/step3-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.6,278,277,13,,9801 9802 9803,b2382b3f8e85a588
 runs/e27/step3-claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.6,278,276,13,,9801 9802 9803,b329ff9f3cade72f
-runs/e27/step3-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.6,109,106,13,,9801 9802,2001e8b940d93c77
+runs/e27/step3-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.6,190,187,13,,9801 9802,5344f17e23c1617f
 runs/e27/step3-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.6,187,187,13,,9801 9802,a030b89473a48f28
 runs/e27/step3-claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.6,190,155,13,,9801 9802,d265bac6b79c84bb
 runs/e27/step3-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.6,190,186,13,,9801 9802,b51c9c54ddd8d5f8
 runs/e27/step3-gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.6,187,162,13,,9801 9802,9dd141097dcfab52
+runs/e27/step3-gemma-4-26b-a4b-thinking-128k.jsonl,gemma-4-26b-a4b,None,0.6,2,2,2,,9801,27ea46eef99bc7da
 runs/e27/step3-gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.6,187,48,13,,9801 9802,7e584c4f4c08ade5
 runs/e27/step3-granite-4.1-8b.jsonl,granite-4.1-8b,None,0.6,187,183,13,,9801 9802,01ad3957d0488ad9
 runs/e27/step3-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.6,91,12,13,,9801,a57afd709d78f2b3
