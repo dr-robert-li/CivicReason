@@ -161,6 +161,35 @@ runs/e24/claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.6,1526,1525,30,1 2 3 4 
 runs/e24/granite-4.1-8b.jsonl,granite-4.1-8b,None,0.6,1526,1475,30,1 2 3 4 5 6,101 102 103 104 105 106,750effa0b5dedbb3
 runs/e25/claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.6,187,166,13,1 2 3 4 5 6,101 102,3af96cc01d830f0f
 runs/e25/claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.6,187,186,13,1 2 3 4 5 6,101 102,85dedb01d1c65bf5
+runs/e27/check100k-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.6,31,26,13,,9701,6ebfc3031ab7aa4f
+runs/e27/step1-claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.6,153,120,13,,9701,8845b16a7c4bee45
+runs/e27/step1-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.6,153,153,13,,9701,55add180850f7777
+runs/e27/step1-claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.6,153,150,13,,9701,ff66a5ecbdd312f6
+runs/e27/step1-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.6,42,10,13,,9701,18203c86bf67ffcb
+runs/e27/step1b-claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.6,40,26,13,,9701,27d7f2e382a66be4
+runs/e27/step1b-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.6,36,32,13,,9701,bb7e1cb4e10bb59f
+runs/e27/step1b-claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.6,36,32,13,,9701,b5f96e15dc9c0c17
+runs/e27/step2-claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.6,63,46,13,,9711 9712,b7fd55b3d18cdf7d
+runs/e27/step2-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.6,63,63,13,,9711 9712,fffedff97f25c91e
+runs/e27/step2-claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.6,63,63,13,,9711 9712,4af3f95f46a9b7cc
+runs/e27/step2-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.6,63,63,13,,9711 9712,55cd9e8aed176c26
+runs/e27/step2-claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.6,63,63,13,,9711 9712,8f647656e8e7ee8f
+runs/e27/step2-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.6,63,63,13,,9711 9712,4d5b5c283c191ff8
+runs/e27/step2b-claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.6,32,24,13,,9711 9712,81413b75b1190401
+runs/e27/step2b-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.6,32,32,13,,9711 9712,a7ecfd1d0b715b71
+runs/e27/step2b-claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.6,32,32,13,,9711 9712,f19b504f06d21fc9
+runs/e27/step3-claude-fable-5-2-high.jsonl,claude-fable-5-2,high,0.6,46,39,13,,9801 9802,a8c674d8a492a942
+runs/e27/step3-claude-haiku-5-5-high.jsonl,claude-haiku-5-5,high,0.6,278,238,13,,9801 9802 9803,45bcdef632985d4a
+runs/e27/step3-claude-haiku-5-5-low.jsonl,claude-haiku-5-5,low,0.6,278,277,13,,9801 9802 9803,b2382b3f8e85a588
+runs/e27/step3-claude-haiku-5-5-medium.jsonl,claude-haiku-5-5,medium,0.6,278,276,13,,9801 9802 9803,b329ff9f3cade72f
+runs/e27/step3-claude-opus-5-6-high.jsonl,claude-opus-5-6,high,0.6,109,106,13,,9801 9802,2001e8b940d93c77
+runs/e27/step3-claude-opus-5-6-low.jsonl,claude-opus-5-6,low,0.6,187,187,13,,9801 9802,a030b89473a48f28
+runs/e27/step3-claude-sonnet-5-6-high.jsonl,claude-sonnet-5-6,high,0.6,190,155,13,,9801 9802,d265bac6b79c84bb
+runs/e27/step3-claude-sonnet-5-6-low.jsonl,claude-sonnet-5-6,low,0.6,190,186,13,,9801 9802,b51c9c54ddd8d5f8
+runs/e27/step3-gemma-4-26b-a4b-plain.jsonl,gemma-4-26b-a4b,None,0.6,187,162,13,,9801 9802,9dd141097dcfab52
+runs/e27/step3-gemma-4-26b-a4b-thinking.jsonl,gemma-4-26b-a4b,None,0.6,187,48,13,,9801 9802,7e584c4f4c08ade5
+runs/e27/step3-granite-4.1-8b.jsonl,granite-4.1-8b,None,0.6,187,183,13,,9801 9802,01ad3957d0488ad9
+runs/e27/step3-qwen4-35b-a3b.jsonl,qwen4-35b-a3b,None,0.6,91,12,13,,9801,a57afd709d78f2b3
 runs/easier/dschat-c16t.jsonl,deepseek/deepseek-chat-v3-0324,None,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,c9c04394f193426d
 runs/easier/dschat-l2-27.jsonl,deepseek/deepseek-chat-v3-0324,None,0.3,60,60,1,2,201 202 203 204 205 206 207 208 209 210 211 212,063bb38252eaad1b
 runs/easier/gemma3-c16t.jsonl,google/gemma-3-27b-it,None,0.3,56,56,1,1,201 202 203 204 205 206 207 208 209 210 211 212,8d7c5b90add37410

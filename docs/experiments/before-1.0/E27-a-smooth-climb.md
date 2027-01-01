@@ -161,3 +161,22 @@ The three settings of Haiku meet rules 1 and 2 on questions never used before. A
 ### The lower cliff, checked
 
 Qwen4 on the questions of step 1 at points 2 and 3, with 100,000 tokens in place of 32,000 (31 requests, 5 of them cut): 59 and 71. With 32,000 tokens all 20 replies it gave at these points were cut. So its cliff after level 1 comes mostly from our output limit and not from the questions.
+
+## Step 3, second part (2027-01-01)
+
+The four local settings and both settings of Sonnet are complete, on the same frozen questions.
+
+| Setting | Levels 1 to 6 | Largest fall | Levels at 20 to 80 | Replies cut, by level |
+|---|---|---|---|---|
+| Sonnet 5.6, low | 100 98 100 100 97 84 | not in the middle | | 0 0 0 0 0 1 |
+| Sonnet 5.6, high | 100 100 100 100 68 38 | 32 | 2 | 0 0 0 0 11 21 (of 32) |
+| Granite 4.1 8B | 36 24 17 18 23 14 | 12 | 3 | none |
+| Gemma 4, no thinking | 40 23 26 13 22 18 | 17 | 4 | 5 5 3 7 3 1 |
+| Gemma 4, thinking | 57 6 1 0 2 0 | 50 | 1 | 5 24 24 28 28 29 |
+| Qwen4 35B A3B | 80 0 0 0 0 0 | 80 | 1 | 2 16 15 16 15 15 (one scenario a cell) |
+
+- **Rules 1 and 2.** Of the eight settings in the middle six meet both: the three of Haiku, Sonnet at high effort, Granite, and Gemma without thinking. Gemma with thinking and Qwen4 miss both. More than half of their replies at level 2 were cut at 32,000 tokens, so by the addition made before the questions were drawn they are reported and not counted. Without that addition both rules would be missed.
+- The fall of 42 that stood for Sonnet at high effort in the first part came from 75 replies. With all 187 it is 32. Its fall at the top is for a good part the output limit as well: 21 of its 32 replies at level 6 were cut at 128,000 tokens. At low effort Sonnet has 84 there, with one reply cut.
+- **Rule 5** is met: the last level is that of draft 0.6.
+- **Rule 3** cannot be read yet. Of the ten settings eight are complete, and all 28 pairs among them are told apart. The measure uses the six levels only and gives 43 of 45 for draft 0.6, where the one of E17 gives 44. Opus 5.6 and Fable 5.2 at high effort are missing.
+- **Rule 4** is read when those two are complete.
