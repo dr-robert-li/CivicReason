@@ -180,3 +180,11 @@ The four local settings and both settings of Sonnet are complete, on the same fr
 - **Rule 5** is met: the last level is that of draft 0.6.
 - **Rule 3** cannot be read yet. Of the ten settings eight are complete, and all 28 pairs among them are told apart. The measure uses the six levels only and gives 43 of 45 for draft 0.6, where the one of E17 gives 44. Opus 5.6 and Fable 5.2 at high effort are missing.
 - **Rule 4** is read when those two are complete.
+
+### The limit for local models goes up to 128,000 (2027-01-01, decided by the maintainer)
+
+128,000 output tokens is the default of the benchmark where a model states no limit of its own. Only the scripts for our own machine had set 32,000. From now on local models get 128,000 as well, and Granite 120,000, because its window of 131,072 tokens has to hold the question too.
+
+So the settings that were cut at 32,000 are asked again with the new limit: Gemma with thinking, Qwen4, and Gemma without thinking, one scenario for each type and level (seed 9801, 91 requests each), all from the start, also where the earlier reply had finished. Granite had no reply cut, its longest had 9,731 tokens, and is not asked again.
+
+Written before these replies exist: rules 1 and 2 are read on them for the three settings, in place of the replies at 32,000. The addition about cut replies stays as it is. The earlier replies stay on file and in the tables above.
