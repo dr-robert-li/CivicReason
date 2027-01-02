@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Stavusk (civil liberty advocates): wants to keep the limits that protect the innocent; fears powers that outlive their reason.
 - Bruvou (frightened public): hopes to feel safe again soon; worries about both the next attack and what is done in its name.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 5, the treasury 3, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 5, the treasury 3, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Kefend: A1 it goes to court (jobs −2, the treasury −3, unrest −3); A2 it puts its projects on hold (public trust −2, jobs −2, the treasury +3); A3 it lends its own staff (public trust +2, jobs −1, the treasury +3); A4 it raises its prices (public trust −1, the treasury +3, unrest +1); A5 it publishes the minutes (public trust +3, unrest +3); A6 it brings its building work forward (jobs +3, the treasury −1, unrest −3); A7 it demands early repayment (the treasury −2, unrest +2); A8 it asks for a public inquiry (public trust +2, the treasury −1, unrest +1).
@@ -52,7 +52,7 @@ c) Bruvou finds public trust 5, jobs 9, the treasury 7, unrest 5; open C2, C5, C
 d) Kefend finds public trust 9, jobs 3, the treasury 5, unrest 6; open A1, A3, A5, A8
 e) Kefend finds public trust 9, jobs 3, the treasury 2, unrest 7; open A1, A5, A6, A7
 f) Stavusk finds public trust 9, jobs 3, the treasury 3, unrest 8; open B3, B5, B6, B8
-The two parts count the same. End with a last line in exactly this form: FINAL: {"average": "M<number>", "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"average": "M<number>", "next": ["<deed in a>", "<deed in b>", "<deed in c>", "<deed in d>", "<deed in e>", "<deed in f>"]}
 ```
 
 Computed answer: `FINAL: {"average": "M4", "next": ["C4", "B3", "C2", "A5", "A5", "B3"]}`

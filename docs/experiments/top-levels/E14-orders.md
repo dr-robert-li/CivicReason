@@ -1,4 +1,14 @@
-# E14. Are consequences of consequences harder than the same amount of work? (2026-12-26)
+# E14: Are consequences of consequences harder than the same amount of work?
+
+| Record | |
+|---|---|
+| Question | are consequences of consequences harder than the same amount of work? |
+| Dates | 2026-12-26 |
+| Asked | Claude Opus 5.6 at high and low effort, Haiku 5.5 low |
+| Rule set | before any result |
+| Data | `runs/orders/`, trial code |
+| Outcome | not shown (6 points, range -1 to 13); Opus has 100 at order 4 |
+| Not shown | that deep cases are harder than wide ones with as much to work out |
 
 - Question: a decision has effects, others react, the reactions have effects. Can a level be the number of rounds a plan has to look ahead, at a fixed size of case? And is that harder than a case with as much to work through and fewer rounds?
   [E11](E11-does-depth-count.md) to [E13](E13-missing-facts.md) could not tell depth from the amount of work.

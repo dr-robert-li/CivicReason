@@ -10,7 +10,7 @@ The Grybreith Carriage Act of Zothaebeirk. All fees are yearly, in prosusks.
 Definitions. A holder is anyone who operates a pupreth, a dekra, a pouvoth or a skeihex. "Large" means of 7 stalls or more. "Established" means registered for 5 years or more.
 
 §1. The standard fee is 220. It applies only where no other fee clause applies.
-§2. Where the holder operates a dekra or a pouvoth, the fee is 360.
+§2. Where the holder operates either a dekra or a pouvoth, the fee is 360.
 §3. Where the holder is registered in Lofaek, the fee is 260.
 §4. Where the holder holds no guild seal, the fee is 80.
 §5. Where the holder is not large, the fee is 340.
@@ -21,10 +21,10 @@ General rules. A fee clause is a clause that sets the fee or grants an exemption
 Precedence. §2 prevails over §3, §4 and §5. §3 prevails over §4, §5 and §6. §4 prevails over §5. §6 prevails over §4.
 
 Cases:
-Case 1. Mugi Peromousk operates a skeihex of 8 stalls, registered in Rakrouk for 5 years; holds no guild seal; trades at night.
-Case 2. Maemol Tryskager operates a pupreth of 8 stalls, registered in Lofaek for 0 years; holds a guild seal; does not trade at night.
-Case 3. Steipryn Hogreistu operates a skeihex of 10 stalls, registered in Folex for 4 years; holds no guild seal; trades at night.
-Case 4. Gistaen Puthiprouk operates a pupreth of 8 stalls, registered in Rakrouk for 7 years; holds a guild seal; trades at night.
+Case 1. Mugi Peromousk operates a skeihex of 8 stalls and has been registered in Rakrouk for 5 years; holds no guild seal; trades at night.
+Case 2. Maemol Tryskager operates a pupreth of 8 stalls and has been registered in Lofaek for 0 years; holds a guild seal; does not trade at night.
+Case 3. Steipryn Hogreistu operates a skeihex of 10 stalls and has been registered in Folex for 4 years; holds no guild seal; trades at night.
+Case 4. Gistaen Puthiprouk operates a pupreth of 8 stalls and has been registered in Rakrouk for 7 years; holds a guild seal; trades at night.
 ```
 
 ## Question 1

@@ -92,7 +92,7 @@ counts cannot be compared with those of newer files; the output warns when both 
   under "at the top".
 - "PARTIAL": not every level from 1 up was run, so the count is not comparable with a full one.
 - CORE and FRONTIER: two rankings that are never blended. The Core is every module at as many levels as `core` in the config says, and is the headline. The Frontier is the few
-  modules meant to go on past the Core's last level, at every level they have. Its list is provisional for now: five modules that passed the four tests of the specification on few scenarios. The two share their items up to that level.
+  modules meant to go on past the Core's last level, at every level they have. It has four modules, which passed the four tests of the specification on 16 scenarios a point. The two share their items up to that level.
 - "CENSORED at level 5, 6" in a ranking line: at these levels more than 10% of a tier's replies were cut at the output
   limit. They count as wrong, so the score is a lower bound: with more room the model might have done better.
 - "stopped early at level 4" in a ranking line: the run was made with `--stop-early` and ended after two levels running with a mean score
@@ -110,12 +110,10 @@ counts cannot be compared with those of newer files; the output warns when both 
 - `n/a` in place of an interval, and "SEPARABLE OR NOT: UNKNOWN", mean that some module and level has only one scenario. One
   scenario says nothing about the spread. Run two or more a cell to compare models.
 - Outcomes per request: `answered` (a complete reply with a `FINAL:` line that parses), `no_answer` (a complete
-  reply without one), `truncated` (ran out of tokens: the endpoint said so, or the reply used 95% or more of the
-  output limit it was sent; it scores zero whatever it holds and stays in the count), `timeout` (no reply within the timeout), `api_error` (the
+  reply without one), `truncated` (the endpoint stopped the reply for length; it scores zero whatever it
+  holds and stays in the count; a reply that ended by itself is scored, however close to the limit), `timeout` (no reply within the timeout), `api_error` (the
   request failed; it is sent again on the next run and is not scored). After an early stop there is also `not_sent`
-  (never asked, scored 0). The scorer applies the truncation rule
-  itself from what is stored with each row, so every result file is scored by the same rule, whatever cap it
-  was run under. An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
+  (never asked, scored 0). An unanswered item scores zero whatever the reason, and the benchmark does not guess the reason:
   there is no refusal detection. Where the endpoint itself gives a signal (cut for length, content filter,
   moderation error), it is kept as a label on the row and never changes a score.
 - No-answer rate and answered-only score: how many items had no answer, and the score over the answered items

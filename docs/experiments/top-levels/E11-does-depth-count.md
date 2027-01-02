@@ -1,4 +1,14 @@
-# E11. Is a deeper case harder than a larger one? (2026-12-25)
+# E11: Is a deeper case harder than a larger one?
+
+| Record | |
+|---|---|
+| Question | is a deeper case harder than a larger one? |
+| Dates | 2026-12-25 |
+| Asked | Claude Opus 5.6 at high and low effort, Sonnet 5.6 high |
+| Rule set | before any result |
+| Data | `runs/depth/`, trial code |
+| Outcome | not with these rules: 78% right without, 83% with |
+| Not shown | that no kind of depth is hard |
 
 - Question: does a rule that makes later steps depend on earlier ones make a case harder for strong models, without only making the reply longer? See [E10](E10-depth-and-breadth.md).
 - Cases: `rescue`, `claims` and `colonies`, at the sizes of level 7 and of level 9, six cases each on new seeds (701 to 706). Every case is asked twice with the same figures: as it is

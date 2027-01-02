@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Toudrar (neighbours): wants to tax the business that is done on its ground; fears a base that drains away year by year.
 - Vaefyx (mobile firms): hopes to go on paying as little as the law allows; worries about rules that change after it has arranged its affairs.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 5, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 5, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Dirurk: A1 it pays a bonus to its own people (public trust −1, jobs +3, the treasury −2); A2 it publishes the minutes (public trust +1, unrest +2); A3 it holds open meetings (public trust +2, unrest −3); A4 it calls its people out on the streets (public trust −3, the treasury −1, unrest +2); A5 it slows its work down (jobs −1, unrest +2); A6 it raises its prices (public trust −3, the treasury +3, unrest +1); A7 it signs a quiet side agreement (public trust −2, jobs +3, unrest −3); A8 it lends its own staff (public trust +3, jobs −3, the treasury +2).
@@ -50,7 +50,7 @@ Question. (1) Which steps should Theivizour put forward, and in which order, for
 a) The step brings public trust +3, jobs −2, the treasury +3, unrest +2. Veto: Toudrar, Vaefyx. They find public trust 3, jobs 8, the treasury 6, unrest 1.
 b) The step brings public trust +1, jobs +2, unrest +3. Veto: Dirurk, Toudrar. They find public trust 6, jobs 8, the treasury 7, unrest 3.
 c) The step brings public trust +2, jobs +3, unrest +2. Veto: Toudrar, Vaefyx. They find public trust 2, jobs 5, the treasury 8, unrest 7.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>"]}
 ```
 
 Computed answer: `FINAL: {"order": ["M1", "M3"], "blocks": ["C", "A", "nobody"]}`

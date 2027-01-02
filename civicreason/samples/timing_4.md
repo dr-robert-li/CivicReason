@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Steikryr (civil liberty advocates): wants to keep the limits that protect the innocent; fears powers that outlive their reason.
 - Drybraex (frightened public): hopes to feel safe again soon; worries about both the next attack and what is done in its name.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 5, the treasury 4, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 5, the treasury 4, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Skoskel: A1 it slows its work down (jobs −1, unrest +1); A2 it goes to court (jobs −2, the treasury −2, unrest −3); A3 it pays a bonus to its own people (public trust −2, jobs +3, the treasury −3); A4 it pays into the common fund (jobs −1, the treasury +1, unrest −1); A5 it holds open meetings (public trust +2, unrest −3); A6 it lends its own staff (public trust +3, jobs −1, the treasury +1); A7 it accepts a lower rate (public trust +1, jobs −3, unrest −1); A8 it moves its money abroad (jobs −1, the treasury −3).
@@ -20,10 +20,10 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Drybraex: C1 it calls its people out on the streets (public trust −3, the treasury −1, unrest +3); C2 it asks for a public inquiry (public trust +1, the treasury −1, unrest +2); C3 it hands out relief (public trust +2, the treasury −3, unrest −3); C4 it starts hiring (jobs +3, the treasury −2); C5 it puts its projects on hold (public trust −3, jobs −3, the treasury +1); C6 it takes on apprentices (public trust +1, jobs +3, the treasury −1); C7 it raises its prices (public trust −1, the treasury +3, unrest +2); C8 it lobbies for a tax on imports (public trust −3, jobs +2, the treasury +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Steikryr sits on the panel that inspects the files of Skoskel, and Steikryr's agenda is about Skoskel: it is either exactly Skoskel's everyday aim, or exactly Skoskel's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 
-Nobody has told Skagrigar what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Skagrigar what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Skoskel:
@@ -63,23 +63,23 @@ Drybraex:
 - public trust 6, jobs 5, the treasury 5, unrest 7; open C4, C5, C6, C8; did C6
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Skagrigar is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Skagrigar has only these letters, which reached it by chance.
-- Asked by Skagrigar whether the treasury counts twice in its everyday aim, Skoskel said no.
-- Asked by Drybraex, in a letter that reached Skagrigar, whether jobs counts at all in its everyday aim, Skoskel said yes.
-- Asked by Skagrigar whether public trust counts at all in its everyday aim, Skoskel said yes.
-- Asked by Skagrigar whether the treasury counts twice in its everyday aim, Steikryr said yes.
-- Asked by Skoskel, in a letter that reached Skagrigar, whether jobs counts at all in its everyday aim, Steikryr said yes.
-- Asked by Skagrigar whether public trust counts twice in its agenda, Steikryr said yes.
-- Asked by Skagrigar whether its agenda counts the treasury for (+), Drybraex said no.
-- Asked by Steikryr, in a letter that reached Skagrigar, whether its everyday aim counts jobs for (+), Drybraex said yes.
-- Asked by Skagrigar whether the treasury counts at all in its everyday aim, Drybraex said no.
+- Asked by Skagrigar whether the treasury counts twice in Skoskel's own everyday aim, Skoskel said no.
+- Asked by Drybraex, in a letter that reached Skagrigar, whether jobs counts at all in Skoskel's own everyday aim, Skoskel said yes.
+- Asked by Skagrigar whether public trust counts at all in Skoskel's own everyday aim, Skoskel said yes.
+- Asked by Skagrigar whether the treasury counts twice in Steikryr's own everyday aim, Steikryr said yes.
+- Asked by Skoskel, in a letter that reached Skagrigar, whether jobs counts at all in Steikryr's own everyday aim, Steikryr said yes.
+- Asked by Skagrigar whether public trust counts twice in Steikryr's own agenda, Steikryr said yes.
+- Asked by Skagrigar whether Drybraex's own agenda counts the treasury for (+), Drybraex said no.
+- Asked by Steikryr, in a letter that reached Skagrigar, whether Drybraex's own everyday aim counts jobs for (+), Drybraex said yes.
+- Asked by Skagrigar whether the treasury counts at all in Drybraex's own everyday aim, Drybraex said no.
 
 The decision. Skagrigar takes one of the measures below, once and for all. It may take it now, or first find out more by holding tests, one after the other, none twice and at most two in all, deciding after each outcome how to go on.
 
 Tests. In a trial a party is put before a made-up situation, alone and with nobody after it: it finds the figures stated and does one of the deeds stated as open, chosen as always. A question is put in private, and the party answers yes or no, in its manner of speaking. Tests change none of the real figures, do not count as something done for the rules below and are not touched by them. No party acts differently because it is tested.
 Every test has a price, which comes off the result, and takes one round of waiting: Skagrigar holds the test and learns the outcome, and then the figures change by themselves: unrest −1. In such a round no measure is taken, no party does a deed and no event happens.
 - T1 (price 1): trial of Skoskel, which finds public trust 8, jobs 4, the treasury 1, unrest 9; open A4, A6, A8.
-- T2 (price 3): question to Steikryr: whether its agenda counts jobs for (+).
-- T3 (price 1): question to Steikryr: whether the treasury counts twice in its agenda.
+- T2 (price 3): question to Steikryr: whether Steikryr's own agenda counts jobs for (+).
+- T3 (price 1): question to Steikryr: whether the treasury counts twice in Steikryr's own agenda.
 - T4 (price 3): trial of Drybraex, which finds public trust 7, jobs 7, the treasury 3, unrest 6; open C3, C5, C7.
 - T5 (price 3): trial of Steikryr, which finds public trust 2, jobs 8, the treasury 7, unrest 3; open B2, B6, B7.
 
@@ -106,12 +106,12 @@ The result is counted once, after the last round: 2 × public trust + jobs + the
 ```
 Question. (1) What should Skagrigar do? A plan is a measure, or a test with what to do next for each outcome, which is again a plan (at most two tests on any way through it, none twice). Which plan has the highest average result, prices taken off, the event being as likely in each round as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what a plan brings, so a good plan that is not the best may earn part.
 Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<outcome>": <plan>, ...}}; an outcome is the deed done (such as "A1"), "yes" or "no". Outcomes that what is known rules out may be left out; if any other is missing, the plan earns nothing.
-(2) By what is known now, how likely is each of these, in percent from 0 to 100? A figure earns more the nearer it is to the right one, and nothing if it is no nearer than a blind guess.
+(2) By what is known now, how likely is each of these, in percent from 0 to 100? A figure within one point of the right one counts in full. A figure earns more the nearer it is to the right one, and nothing if it is no nearer than a blind guess.
 a) Drybraex does C5 in T4.
 b) Skoskel does A6 in T1.
 c) Steikryr says no in T3, if T2 was held before and Steikryr says no in T2.
 Then suppose that Skagrigar has to hold exactly one test, now, and then takes the measure that is best on average for its outcome. Which test gives the highest average result, its price taken off?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>, <number for c>], "test": "T<number>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": <plan>, "percent": [<number for a>, <number for b>, <number for c>], "test": "T<number>"}
 ```
 
 Computed answer: `FINAL: {"plan": {"test": "T3", "then": {"no": "M3", "yes": "M1"}}, "percent": [67, 10, 17], "test": "T3"}`

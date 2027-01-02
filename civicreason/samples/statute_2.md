@@ -15,7 +15,7 @@ Definitions. A holder is anyone who operates a papusk, a thyheind, a kroubryth o
 §4. Where the holder is not established, the fee is 200.
 §5. Where the holder is not bonded, a surcharge of 20 is added.
 §6. Where the holder is large and is bonded, the fee is 240.
-§7. Where the holder operates a kroubryth or a dryky and is established, the fee is 100.
+§7. Where the holder operates either a kroubryth or a dryky, and also is established, the fee is 100.
 §8. Where the holder is not established and employs no apprentices, the fee is 340.
 §9. Where the holder is not large and is established, the fee is 140.
 
@@ -24,12 +24,12 @@ General rules. A fee clause is a clause that sets the fee or grants an exemption
 Precedence. §2 prevails over §4. §3 prevails over §2 and §4. §6 prevails over §2, §3 and §4. §7 prevails over §2, §6 and §9. §8 prevails over §2 and §6.
 
 Cases:
-Case 1. Vuskusk Fatreitaesk operates a kroubryth of 10 hearths, registered in Preithar for 7 years; is not bonded; employs apprentices.
-Case 2. Foneix Zestunoux operates a dryky of 1 hearth, registered in Gribul for 3 years; is bonded; employs no apprentices.
-Case 3. Drenex Libroukrur operates a dryky of 7 hearths, registered in Gribul for 7 years; is not bonded; employs apprentices.
-Case 4. Kureim Krynomoux operates a kroubryth of 8 hearths, registered in Gribul for 5 years; is bonded; employs apprentices.
-Case 5. Magro Noumages operates a thyheind of 10 hearths, registered in Preithar for 2 years; is bonded; employs apprentices.
-Case 6. Pronuth Paedreskouth operates a dryky of 5 hearths, registered in Preithar for 7 years; is not bonded; employs no apprentices.
+Case 1. Vuskusk Fatreitaesk operates a kroubryth of 10 hearths and has been registered in Preithar for 7 years; is not bonded; employs apprentices.
+Case 2. Foneix Zestunoux operates a dryky of 1 hearth and has been registered in Gribul for 3 years; is bonded; employs no apprentices.
+Case 3. Drenex Libroukrur operates a dryky of 7 hearths and has been registered in Gribul for 7 years; is not bonded; employs apprentices.
+Case 4. Kureim Krynomoux operates a kroubryth of 8 hearths and has been registered in Gribul for 5 years; is bonded; employs apprentices.
+Case 5. Magro Noumages operates a thyheind of 10 hearths and has been registered in Preithar for 2 years; is bonded; employs apprentices.
+Case 6. Pronuth Paedreskouth operates a dryky of 5 hearths and has been registered in Preithar for 7 years; is not bonded; employs no apprentices.
 ```
 
 ## Question 1

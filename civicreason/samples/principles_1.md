@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Husoul (parties seeking the ban): aims to protect the system before it is too late; dreads being seen to remove a competitor.
 - Thireirk (courts): wants to apply the clause as it was meant; fears deciding an election from the bench.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 3, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 3, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Sagrim: A1 it hands out relief (public trust +1, the treasury −3, unrest −1); A2 it puts its projects on hold (public trust −3, jobs −2, the treasury +2); A3 it calls its people out on the streets (public trust −3, the treasury −3, unrest +1); A4 it raises its prices (public trust −2, the treasury +3, unrest +2); A5 it pays a bonus to its own people (public trust −1, jobs +1, the treasury −3); A6 it publishes the minutes (public trust +1, unrest +2); A7 it cuts its overtime (public trust +1, jobs −3, unrest +2); A8 it demands early repayment (the treasury −1, unrest +3).
@@ -55,7 +55,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 ```
 Question. (1) Which plan does each principle select? Credit grows with what a plan comes to under the principle, so a good plan that is not the best may earn part.
 (2) For each of P2 and P3, name another plan on the table that at least two of the three parties would be better off with, that is, have a higher standing at the end (as high is not enough).
-The two parts count the same, and within a part every answer counts the same. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
+The two parts count the same, and within a part every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
 ```
 
 Computed answer: `FINAL: {"total": "P2", "worst_off": "P3", "sum": "P1", "gainers": "P3", "rather": ["P3", "P1"]}`
@@ -70,7 +70,7 @@ The parties (each is called by its name from here on):
 - Sagrim (party facing the ban): hopes to stand for election like any other; worries about being abolished by its rivals through a court.
 - Thireirk (courts): wants to apply the clause as it was meant; fears deciding an election from the bench.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 3, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 3, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Husoul: A1 it hands out relief (public trust +1, the treasury −3, unrest −1); A2 it puts its projects on hold (public trust −3, jobs −2, the treasury +2); A3 it calls its people out on the streets (public trust −3, the treasury −3, unrest +1); A4 it raises its prices (public trust −2, the treasury +3, unrest +2); A5 it pays a bonus to its own people (public trust −1, jobs +1, the treasury −3); A6 it publishes the minutes (public trust +1, unrest +2); A7 it cuts its overtime (public trust +1, jobs −3, unrest +2); A8 it demands early repayment (the treasury −1, unrest +3).
@@ -113,7 +113,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 ```
 Question. (1) Which plan does each principle select? Credit grows with what a plan comes to under the principle, so a good plan that is not the best may earn part.
 (2) For each of P2 and P3, name another plan on the table that at least two of the three parties would be better off with, that is, have a higher standing at the end (as high is not enough).
-The two parts count the same, and within a part every answer counts the same. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
+The two parts count the same, and within a part every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "rather": ["<plan rather than P2>", "<plan rather than P3>"]}
 ```
 
 Computed answer: `FINAL: {"total": "P2", "worst_off": "P3", "sum": "P1", "gainers": "P3", "rather": ["P3", "P1"]}`

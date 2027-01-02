@@ -253,7 +253,7 @@ def render(data):
         rules += " A limit followed by \"unless\" and a code (such as B3 unless C1) is not breached by a package that includes the option after \"unless\"."
     if any(l.get("save") for p in data["people"] for l in p["limits"]):
         rules += (" Where \"except with\" and a further code follow (such as B3 unless C1 except with D2), the option after \"except with\" cancels the "
-                  "exception: a package that includes it breaches the limit whether or not it includes the option after \"unless\".")
+                  "exception: a package that includes both it and what the limit forbids breaches the limit, whether or not it includes the option after \"unless\".")
     rules += " A stakeholder is breached when at least one of their limits is breached."
     better = "A package is better than another when it breaches fewer stakeholders."
     if any(p["veto"] for p in data["people"]):

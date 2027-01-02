@@ -1,5 +1,15 @@
 # E18: which types may go on past the last level
 
+| Record | |
+|---|---|
+| Question | Which of nine types may go on past the last level |
+| Dates | 2026-12-26 |
+| Asked | Claude Opus 5.6 at high and low effort |
+| Rule set | before any result |
+| Data | `runs/d06/`, larger cases from `beyond.py` |
+| Outcome | Five on the list, provisionally; two candidates; `search` and `colonies` off |
+| Not shown | a type that fails test 4 is not shown to get no harder: three scenarios a cell |
+
 Written before any larger case was made. The four tests are those of the specification; here they get numbers. All nine candidates are tested: `search`, `border`, `rescue`, `claims`, `slots`, `launch`, `colonies`, `copies`, `worlds`. `border` had been left off the list on its scores alone, which the specification does not allow.
 
 Each type gets one larger size, called point 11 here. It is kept outside the package (`runs/d06/beyond.py`) and is chosen without asking a model: as large as tests 1 and 2 allow, prompt under 25,000 estimated tokens, and at least a fifth larger than point 10 in what the solver has to search.

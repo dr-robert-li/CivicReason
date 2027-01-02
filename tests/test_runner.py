@@ -238,12 +238,12 @@ def test_timeout_is_its_own_outcome(stub, tmp_path):
 
 def test_output_limit_is_sent_stored_and_shown(stub, tmp_path, monkeypatch, capsys):
     """The limit is the default unless --max-tokens gives the model's own, above or below it; what was sent is on every row
-    and the summary names it. The 95% rule is applied by the runner too: a reply at the limit is truncated though the endpoint says stop."""
+    and the summary names it. A reply that finished is scored even at the limit."""
     for name in ("OPENROUTER_API_KEY", "CIVICREASON_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.chdir(tmp_path)  # no .env here
     assert run.CONFIG["max_tokens"] == 128000 and run.options(max_tokens=32000, reasoning_effort="low") == {"reasoning": {"effort": "low"}, "max_tokens": 32000}
-    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right", "wrong"]))
+    monkeypatch.setattr(run, "build_items", lambda *a: _items(["right", "wrong"]))
     run.main(["--url", stub.url, "--model", "m", "--out", "full.jsonl", "--timeout", "10", "--reasoning-effort", "low"])
     text = capsys.readouterr().out
     assert stub.seen[-1]["max_tokens"] == 128000 and 'settings: output limit sent 128000; reasoning {"effort": "low"}' in text and "BELOW" not in text
@@ -254,14 +254,10 @@ def test_output_limit_is_sent_stored_and_shown(stub, tmp_path, monkeypatch, caps
     assert score.summarize(rows, resamples=10)["max_tokens"] == {"32000": 2}
     run.main(["--url", stub.url, "--model", "m", "--out", "high.jsonl", "--timeout", "10", "--max-tokens", "300000"])  # a model's own maximum above the default
     assert stub.seen[-1]["max_tokens"] == 300000 and "settings: output limit sent 300000;" in capsys.readouterr().out
-    # truncation is judged against the limit the row was sent, never the default: 125,000 tokens is past 95% of the default and not of 300,000
-    assert 125000 >= score.TRUNCATED_AT * run.CONFIG["max_tokens"]
-    assert score.judged(_stored_row(1, 0, 1.0, 125000, cap=300000))["outcome"] == "answered" and score.judged(_stored_row(1, 0, 1.0, 30400, cap=32000))["outcome"] == "truncated"
-    assert score.judged({**_stored_row(1, 0, 1.0, 125000), "params": {}})["outcome"] == "answered", "a row that records no limit is not judged against the default"
-    # the stub reports 7 completion tokens for every reply, so under a cap of 7 the reply is at the cap
+    # the stub reports 7 completion tokens for every reply and an ordinary stop: a reply that finished is scored even at a cap of 7
     run.main(["--url", stub.url, "--model", "m", "--out", "tiny.jsonl", "--timeout", "10", "--max-tokens", "7"])
     r = score.load("tiny.jsonl")["stub/1/0/q0"]
-    assert (r["outcome"], r["score"], r["final"], r["finish_reason"], r["cause"]) == ("truncated", 0.0, "4", "stop", None)
+    assert (r["outcome"], r["score"], r["final"], r["finish_reason"], r["cause"]) == ("answered", 1.0, "4", "stop", None)
 
 
 def _stored_row(level, n, mark, used, cap=32000, finish="stop", outcome="answered"):
@@ -272,14 +268,14 @@ def _stored_row(level, n, mark, used, cap=32000, finish="stop", outcome="answere
 
 
 def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
-    """A hand-built result file, scored without any request: the 95% rule from the stored fields, truncated rows at 0
+    """A hand-built result file, scored without any request: a reply is cut when it stopped for length and not when it came close to the cap, truncated rows at 0
     in the denominator, the three budget columns with the not-available case, the censored mark, mixed settings."""
     old = [_stored_row(1, n, 1.0, 1000) for n in range(6)] + [  # level 1: ten rows written under the 32,000 cap, all recorded as right or complete
-        _stored_row(1, 6, 1.0, 20000), _stored_row(1, 7, 1.0, 30399),
-        _stored_row(1, 8, 1.0, 30400),  # at 95% of the cap, no length flag: truncated by the rule
+        _stored_row(1, 6, 1.0, 20000), _stored_row(1, 7, 1.0, 31999),
+        _stored_row(1, 8, 1.0, 32000, finish="length"),  # stopped by the cap: truncated
         _stored_row(1, 9, 0.0, 500, outcome="no_answer")]
     old += [_stored_row(2, n, 1.0, 1000) for n in range(4)] + [_stored_row(2, 4, 1.0, 5000, finish="length")]  # level 2: cut for length after a right answer
-    new = [_stored_row(3, 0, 1.0, 40000, cap=64000), _stored_row(3, 1, 1.0, 60800, cap=64000), _stored_row(3, 2, 1.0, 10000, cap=64000),  # level 3: under the 64,000 cap
+    new = [_stored_row(3, 0, 1.0, 40000, cap=64000), _stored_row(3, 1, 1.0, 64000, cap=64000, finish="length"), _stored_row(3, 2, 1.0, 10000, cap=64000),  # level 3: under the 64,000 cap
            {**_stored_row(3, 3, 0.0, 0, cap=64000, finish=None, outcome="timeout"), "usage": {}}]
     bare = {"id": "stub/4/0/q0", "module": "stub", "level": 4, "seed": 0, "scenario": "stub/4/0", "outcome": "answered", "score": 1.0}  # a row with no cap and no usage
     new[0]["params"]["reasoning"] = {"effort": "high"}
@@ -289,7 +285,6 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     rows = score.load(path)
     cut = [i for i, r in rows.items() if r["outcome"] == "truncated"]
     assert cut == ["stub/1/8/q0", "stub/2/4/q0", "stub/3/1/q0"] and all(rows[i]["score"] == 0 for i in cut) and rows["stub/1/7/q0"]["score"] == 1.0
-    assert score.cut("stop", 30400, 32000) and score.cut("length") and not score.cut("stop", 30399, 32000) and not score.cut("stop", 30400) and not score.cut("stop", None, 32000)
     s = score.summarize(rows, resamples=50)
     assert s["items"] == 20 and s["outcomes"] == {"answered": 15, "no_answer": 1, "truncated": 3, "timeout": 1, "api_error": 0}
     assert s["score"] == round((80 + 80 + 50 + 100) / 4, 2), "a truncated reply scores 0 and stays in the denominator"
@@ -298,11 +293,11 @@ def test_truncation_rule_and_budgets_from_stored_fields(tmp_path):
     table = {r["row"]: r for r in s["levels"]}
     assert list(table) == ["all", "foundations", "foundations/1", "foundations/2", "foundations/3", "foundations/4"]
     one, two, three, four = (table[f"foundations/{lv}"] for lv in (1, 2, 3, 4))
-    # level 1: 8 of 10 right; one over 16,000 and one at 30,399 fall out of the 16,000 budget; 64,000 cannot be known for the truncated row
+    # level 1: 8 of 10 right; one over 16,000 and one at 31,999 fall out of the 16,000 budget; 64,000 cannot be known for the truncated row
     assert (one["responses"], one["score"], one["ci"], one["interval"]) == (10, 80.0, score.wilson(8, 10), "wilson") and one["ci"][0] < 80 < one["ci"][1]
     assert (one["truncation_rate"], one["censored"], one["complete_no_answer_rate"], one["completed_only"]) == (0.1, False, 0.1, round(800 / 9, 2))
     assert one["within"] == {"16000": 60.0, "32000": 80.0, "64000": None, "128000": None}
-    assert one["tokens"] == {"median": 1000, "p90": 30399, "max": 30400, "reasoning_share": 0.5, "reasoning_median": 500, "answer_median": 500, "reasoning_reported": 10}
+    assert one["tokens"] == {"median": 1000, "p90": 31999, "max": 32000, "reasoning_share": 0.5, "reasoning_median": 500, "answer_median": 500, "reasoning_reported": 10}
     # level 2: one of five truncated is over the 10% line
     assert (two["score"], two["truncation_rate"], two["censored"], two["within"]) == (80.0, 0.2, True, {"16000": 80.0, "32000": 80.0, "64000": None, "128000": None})
     # level 3, run at 64,000: every budget up to its own limit is known, 128,000 is not, and the time-out is neither truncated nor complete
@@ -433,7 +428,7 @@ def test_key_from_environment_or_file(stub, tmp_path, monkeypatch, capsys):
     assert run.api_key("FAKE_KEY", keyfile, home) == "sk-env-second", "the environment comes before the file"
     monkeypatch.setenv("FAKE_KEY", KEY)
     assert run.api_key("FAKE_KEY", keyfile, home) == KEY
-    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right", "flaky"]))
+    monkeypatch.setattr(run, "build_items", lambda *a: _items(["right", "flaky"]))
     run.main(["--url", stub.url, "--model", "m", "--out", "runs/m.jsonl", "--key-env", "FAKE_KEY", "--provider-only", "a,b", "--no-fallbacks",
               "--reasoning-effort", "low", "--max-cost", "9", "--timeout", "10"])
     io = capsys.readouterr()
@@ -455,7 +450,7 @@ def test_key_from_a_file_goes_to_openrouter_only(stub, tmp_path, monkeypatch, ca
         assert run.api_key(url=url) is None, url
         err = capsys.readouterr().err
         assert "OPENROUTER_API_KEY" in err and "environment variable" in err and KEY not in err
-    monkeypatch.setattr(run, "build_items", lambda cfg, seeds: _items(["right"]))
+    monkeypatch.setattr(run, "build_items", lambda *a: _items(["right"]))
     args = ["--url", stub.url, "--model", "m", "--timeout", "10", "--out"]
     run.main(args + ["runs/file.jsonl"])
     io = capsys.readouterr()
@@ -466,6 +461,14 @@ def test_key_from_a_file_goes_to_openrouter_only(stub, tmp_path, monkeypatch, ca
     run.main(args + ["runs/env.jsonl"])
     io = capsys.readouterr()
     assert stub.headers[-1]["authorization"] == "Bearer sk-from-the-environment" and "no key is sent" not in io.err and "sk-from" not in io.out + io.err
+
+
+FIRST = run.CONFIG["tiers"]["dilemmas"]["seeds"][0]
+
+
+def test_the_public_seeds_can_be_worked_out_by_anyone():
+    seeds = [int(hashlib.sha256(f"CivicReason 1.0 public seed {n}".encode()).hexdigest()[:7], 16) for n in range(1, 7)]
+    assert all(t["seeds"] == seeds for t in run.CONFIG["tiers"].values())
 
 
 def _only(*modules, **more):
@@ -479,9 +482,9 @@ def test_subset_run_is_part_of_the_full_run_and_scores(stub, tmp_path, monkeypat
     monkeypatch.chdir(tmp_path)  # no .env here
     full = run.build_items(_only("evenhanded", "claims"))
     ids = lambda its: [i["id"] for i in its]
-    assert run.subset(full) == full and ids(run.subset(full, per_cell=1)) == [i["id"] for i in full if i["seed"] == 101], "seeds are taken in config order"
+    assert run.subset(full) == full and ids(run.subset(full, per_cell=1)) == [i["id"] for i in full if i["seed"] == FIRST], "seeds are taken in config order"
     part = run.subset(full, ["foundations", "dilemmas"], ["evenhanded", "claims"], [4, 5], 1)  # evenhanded asks every scenario twice
-    assert {(i["tier"], i["module"], i["level"], i["seed"]) for i in part} == {(t, m, lv, 101) for t, m in (("foundations", "evenhanded"), ("dilemmas", "claims")) for lv in (4, 5)}
+    assert {(i["tier"], i["module"], i["level"], i["seed"]) for i in part} == {(t, m, lv, FIRST) for t, m in (("foundations", "evenhanded"), ("dilemmas", "claims")) for lv in (4, 5)}
     assert not run.subset(full, ["dilemmas"], ["evenhanded"]) and {i["level"] for i in run.subset(full, levels=[2])} == {2}
     copies = lambda its: sorted(i["pair"] for i in its if i["pair"])
     assert copies(part) and all(copies(part).count(p) == copies(full).count(p) for p in copies(part)), "both copies of a paired item are kept"
@@ -546,7 +549,7 @@ def test_ids_name_the_point_and_a_run_can_name_points(stub, tmp_path, monkeypatc
     assert "1 rows at points of a dial that are no level here" in capsys.readouterr().out
     run.main(flags + ["--points", '{"claims": [2, 4]}'])
     rows = [json.loads(line) for line in (tmp_path / "c.jsonl").read_text().splitlines()]
-    assert {(r["id"].split("/q")[0], r["level"], r["point"]) for r in rows} == {("claims/p2/101", 2, 2), ("claims/p4/101", None, 4)} and len(rows) == len(stub.seen), "the point of the first run is not asked again"
+    assert {(r["id"].split("/q")[0], r["level"], r["point"]) for r in rows} == {(f"claims/p2/{FIRST}", 2, 2), (f"claims/p4/{FIRST}", None, 4)} and len(rows) == len(stub.seen), "the point of the first run is not asked again"
     run.main(flags + ["--levels", "2"])
     assert len(stub.seen) == len(rows), "level 2 is point 2, which is on record"
     (tmp_path / "old.jsonl").write_text(json.dumps({"id": "claims/1/101/q0", "module": "claims", "level": 1, "outcome": "answered", "score": 1.0}) + "\n")
@@ -563,8 +566,9 @@ def test_the_order_is_shuffled_and_the_same_for_any_part(stub, tmp_path, monkeyp
     for part in (run.subset(its, levels=[2, 5]), run.subset(its, modules=["evenhanded"]), run.subset(its, per_cell=2)):
         assert ids(part) == [i for i in whole if i in set(ids(part))]
     assert all((b == a[:-1] + "b") for a, b in zip(whole, whole[1:]) if a.endswith("a")), "the two copies of a paired item go together"
-    levels = [i["level"] for i in run.shuffled(its)]
-    assert all(abs(sum(lv == n for lv in levels[:len(levels) // 2]) / sum(lv == n for lv in levels) - .5) < .2 for n in range(1, 6)), "half a run has about half of every level"
+    cells = [{"id": f"{m}/p{p}/{seed}/q0", "level": lv} for t, m, _ in score.modules() for lv, p in enumerate(score.points_of(m, run.CONFIG["points"]), 1) for seed in run.CONFIG["tiers"][t]["seeds"]]
+    levels = [i["level"] for i in run.shuffled(cells)]  # every scenario of the benchmark by its id, none of them made
+    assert len(levels) == 1080 and all(abs(levels[:540].count(n) / 180 - .5) < .15 for n in range(1, 7)), "half a run has about half of every level"
     monkeypatch.chdir(tmp_path)
     part = ids(run.subset(its, modules=["claims"], levels=[1, 2], per_cell=2))
     flags = ["--url", stub.url, "--model", "m", "--timeout", "10", "--modules", "claims", "--levels", "1,2", "--per-cell", "2", "--out"]
@@ -572,6 +576,20 @@ def test_the_order_is_shuffled_and_the_same_for_any_part(stub, tmp_path, monkeyp
     assert [json.loads(line)["id"] for line in (tmp_path / "a.jsonl").read_text().splitlines()] == part
     run.main(flags + ["b.jsonl", "--batch", "--batch-poll", "0"])
     assert [r["custom_id"].replace("-", "/") for r in json.loads(stub.submitted[0])["requests"]] == part
+
+
+def test_several_processes_make_the_same_items(monkeypatch):
+    cfg = _only("redline", "procedure")  # 60 scenarios, the least that is shared out
+    one, many = run.build_items(cfg), run.build_items(cfg, workers=2)
+    plain = lambda its: [{k: v for k, v in it.items() if not callable(v)} for it in its]
+    assert plain(one) == plain(many) and all(it["score"](it["expected"]) == 1 for it in many)
+    from civicreason.modules import procedure
+    def broken(seed, point):
+        raise ValueError(f"seed {seed}")
+    monkeypatch.setattr(procedure, "make", broken)
+    with pytest.raises(RuntimeError) as e:
+        run.build_items({**cfg, "seeds_sha256": "ab" * 32}, [2 ** 70 + n for n in range(6)], workers=2)
+    assert str(2 ** 70)[:12] not in str(e.value) and e.value.__suppress_context__, "an error in another process does not show an unpublished seed either"
 
 
 def _dial(cases):

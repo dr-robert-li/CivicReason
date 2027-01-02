@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Skeivun (patients at the origin): wants to have someone there to treat it; fears wards that empty as fast as schools can fill them.
 - Staegi (employers at the destination): hopes to hire trained staff where it can find them; worries about paying for training it did not order.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 3, the treasury 8, unrest 8. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 3, the treasury 8, unrest 8. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Meigaem: A1 it starts hiring (jobs +2, the treasury −2); A2 it lobbies for a tax on imports (public trust −2, jobs +3, the treasury +3); A3 it puts its projects on hold (public trust −3, jobs −3, the treasury +1); A4 it takes on apprentices (public trust +3, jobs +2, the treasury −2); A5 it lends its own staff (public trust +1, jobs −3, the treasury +2); A6 it closes a site (jobs −2, the treasury +2, unrest +3); A7 it brings its building work forward (jobs +2, the treasury −2, unrest −3); A8 it publishes the minutes (public trust +3, unrest +3).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Brythegath what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Brythegath what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Meigaem:
@@ -42,12 +42,12 @@ Staegi:
 - public trust 7, jobs 7, the treasury 6, unrest 1; open C1, C3, C6, C7; did C1
 
 What the parties said when Brythegath asked each of them in private. All of it is true.
-- Asked by Brythegath whether public trust counts at all in its aim, Meigaem said yes.
-- Asked by Brythegath whether its aim counts the treasury for (+), Meigaem said no.
-- Asked by Brythegath whether its aim counts public trust for (+), Skeivun said no.
-- Asked by Brythegath whether jobs counts at all in its aim, Skeivun said yes.
-- Asked by Brythegath whether public trust counts twice in its aim, Staegi said no.
-- Asked by Brythegath whether its aim counts the treasury for (+), Staegi said no.
+- Asked by Brythegath whether public trust counts at all in Meigaem's own aim, Meigaem said yes.
+- Asked by Brythegath whether Meigaem's own aim counts the treasury for (+), Meigaem said no.
+- Asked by Brythegath whether Skeivun's own aim counts public trust for (+), Skeivun said no.
+- Asked by Brythegath whether jobs counts at all in Skeivun's own aim, Skeivun said yes.
+- Asked by Brythegath whether public trust counts twice in Staegi's own aim, Staegi said no.
+- Asked by Brythegath whether Staegi's own aim counts the treasury for (+), Staegi said no.
 
 The decision. There is 1 round. Each round goes as follows, every step starting from the figures the step before has left.
 1. Brythegath takes exactly one of the measures below.
@@ -85,7 +85,7 @@ Question. (1) A plan is a device and the measure taken. Which plan has the highe
 (2) Who keeps faith? In each of these cases, taken by themselves, the measure named is taken in the first round, from the figures as they stand now. Does each party do in that round the deed it promised for this measure (keeps) or another one (breaks)? Name the likelier. A wrong verdict undoes a right one, so guessing earns nothing.
 a) D3 holds and M2 is taken; the event happens.
 b) D4 holds and M4 is taken; the event happens.
-"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Meigaem, Skeivun and Staegi, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": "M<number>", "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
+"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Meigaem, Skeivun and Staegi, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": "M<number>", "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
 ```
 
 Computed answer: `FINAL: {"device": "D2", "measures": "M3", "keep": [["breaks", "breaks", "keeps"], ["keeps", "breaks", "breaks"]]}`

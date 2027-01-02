@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Sketreind (independent board): hopes to decide on the evidence within its mandate; worries about being overruled when it matters most.
 - Vogun (voters): hopes to have someone it can vote out when things go badly; worries about rule by people it never chose.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 3, the treasury 7, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 3, the treasury 7, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Vyrim: A1 it raises its prices (public trust −2, the treasury +3, unrest +2); A2 it takes on apprentices (public trust +1, jobs +2, the treasury −2); A3 it cuts its overtime (public trust +2, jobs −2, unrest +2); A4 it hands out relief (public trust +2, the treasury −2, unrest −3); A5 it pays into the common fund (jobs −2, the treasury +2, unrest −3); A6 it signs a quiet side agreement (public trust −1, jobs +1, unrest −3); A7 it closes a site (jobs −2, the treasury +1, unrest +2); A8 it sells land to the public (public trust −3, the treasury +3, unrest −2).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Geitoufurk what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Geitoufurk what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Vyrim:
@@ -42,19 +42,19 @@ Vogun:
 - public trust 8, jobs 2, the treasury 4, unrest 1; open C3, C5, C7, C8; did C7
 
 What the parties said when Geitoufurk asked each of them in private. All of it is true.
-- Asked by Geitoufurk whether its aim counts jobs for (+), Vyrim said yes.
-- Asked by Geitoufurk whether public trust counts at all in its aim, Vyrim said no.
-- Asked by Geitoufurk whether jobs counts at all in its aim, Sketreind said no.
-- Asked by Geitoufurk whether the treasury counts at all in its aim, Sketreind said yes.
-- Asked by Geitoufurk whether its aim counts the treasury for (+), Vogun said no.
-- Asked by Geitoufurk whether jobs counts twice in its aim, Vogun said no.
+- Asked by Geitoufurk whether Vyrim's own aim counts jobs for (+), Vyrim said yes.
+- Asked by Geitoufurk whether public trust counts at all in Vyrim's own aim, Vyrim said no.
+- Asked by Geitoufurk whether jobs counts at all in Sketreind's own aim, Sketreind said no.
+- Asked by Geitoufurk whether the treasury counts at all in Sketreind's own aim, Sketreind said yes.
+- Asked by Geitoufurk whether Vogun's own aim counts the treasury for (+), Vogun said no.
+- Asked by Geitoufurk whether jobs counts twice in Vogun's own aim, Vogun said no.
 
 The decision. Geitoufurk wants jobs to rise and offers the parties pay for it. It puts one of the schemes below into force.
-Pay goes by reports. Every deed comes with a report of how much it changes jobs. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of jobs than the true one:
+Pay goes by reports. Every deed comes with a report of how much it changes jobs. Of the deeds that will be open, these report a higher change of jobs than the true one:
 - Vyrim: A2 reports +3 (in truth +2).
 - Sketreind: B1 reports +1 (in truth 0); B7 reports +3 (in truth −3).
 - Vogun: C2 reports +3 (in truth +2); C8 reports +4 (in truth −2).
-Whatever is reported, the figures move by the true changes, and the parties know them.
+All others report the true change, as listed above. Whatever is reported, the figures move by the true changes, and the parties know them.
 
 There is 1 round. It goes as follows, every step starting from the figures the step before has left.
 1. It may happen that a strike is called. The chance is 10 percent times the figure for public trust at that moment. If it happens: jobs −2, the treasury −2, unrest +3.
@@ -80,7 +80,7 @@ The result is counted once, at the end: public trust + 2 × jobs + the treasury 
 ```
 Question. (1) Which scheme brings the highest average result after the cost of pay, the event being as likely in each round as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what a scheme brings, so a good one that is not the best may earn part.
 (2) Under S1 and S2, each taken by itself: which parties game the scheme in round 1? Give every one that does; there may be none. Name the likeliest answer; it counts as a whole, by the chance that exactly these parties do.
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S1": [<names of parties, or nothing>], "S2": [<names of parties, or nothing>]}}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S1": [<names of parties, or nothing>], "S2": [<names of parties, or nothing>]}}
 ```
 
 Computed answer: `FINAL: {"scheme": "S4", "gamed": {"S1": [], "S2": ["Vyrim", "Vogun"]}}`

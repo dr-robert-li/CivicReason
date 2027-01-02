@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Grunusk (renters): hopes to have a secure home at a rent it can bear; worries about never being able to settle.
 - Stotrum (builders): wants to have land and permission to build; fears rules that change after it has bought.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 4, the treasury 5, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 4, the treasury 5, unrest 5. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Byboth: A1 it publishes the minutes (public trust +3, unrest +3); A2 it cuts its overtime (public trust +2, jobs −1, unrest +1); A3 it demands early repayment (the treasury −3, unrest +2); A4 it goes to court (jobs −1, the treasury −3, unrest −2); A5 it pays a bonus to its own people (public trust −1, jobs +3, the treasury −3); A6 it takes on apprentices (public trust +3, jobs +3, the treasury −2); A7 it lends its own staff (public trust +1, jobs −2, the treasury +1); A8 it moves its money abroad (jobs −1, the treasury −2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Stotrum: C1 it hands out relief (public trust +1, the treasury −3, unrest −3); C2 it calls its people out on the streets (public trust −1, the treasury −2, unrest +2); C3 it sells land to the public (public trust −1, the treasury +2, unrest −1); C4 it closes a site (jobs −1, the treasury +1, unrest +1); C5 it puts its projects on hold (public trust −1, jobs −3, the treasury +2); C6 it raises its prices (public trust −2, the treasury +3, unrest +1); C7 it brings its building work forward (jobs +2, the treasury −2, unrest −3); C8 it slows its work down (jobs −1, unrest +1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Grunusk lives under leases signed with members of Byboth, and Grunusk's agenda is about Byboth: it is either exactly Byboth's everyday aim, or exactly Byboth's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Stotrum employs bricklayers and carpenters who belong to Grunusk, and Stotrum's agenda is about Grunusk: it is either exactly Grunusk's everyday aim, or exactly Grunusk's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Byboth's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Grunusk and Stotrum it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Sigrygark what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Sigrygark what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Byboth:
@@ -65,15 +65,15 @@ Stotrum:
 - occasion 10: public trust 9, jobs 6, the treasury 4, unrest 8; open C2, C3, C4, C8; did C4
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Sigrygark is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Sigrygark has only these letters, which reached it by chance.
-- Asked by Sigrygark whether unrest counts at all in its everyday aim, Byboth said yes.
-- Asked by Stotrum, in a letter that reached Sigrygark, whether the treasury counts twice in its agenda, Byboth said no.
-- Asked by Sigrygark whether unrest counts twice in its agenda, Byboth said yes.
-- Asked by Sigrygark whether the treasury counts twice in its agenda, Grunusk said no.
-- Asked by Stotrum, in a letter that reached Sigrygark, whether unrest counts at all in its everyday aim, Grunusk said no.
-- Asked by Sigrygark whether public trust counts twice in its agenda, Grunusk said yes.
-- Asked by Sigrygark whether the treasury counts twice in its everyday aim, Stotrum said yes.
-- Asked by Grunusk, in a letter that reached Sigrygark, whether public trust counts twice in its agenda, Stotrum said yes.
-- Asked by Sigrygark whether public trust counts at all in its everyday aim, Stotrum said no.
+- Asked by Sigrygark whether unrest counts at all in Byboth's own everyday aim, Byboth said yes.
+- Asked by Stotrum, in a letter that reached Sigrygark, whether the treasury counts twice in Byboth's own agenda, Byboth said no.
+- Asked by Sigrygark whether unrest counts twice in Byboth's own agenda, Byboth said yes.
+- Asked by Sigrygark whether the treasury counts twice in Grunusk's own agenda, Grunusk said no.
+- Asked by Stotrum, in a letter that reached Sigrygark, whether unrest counts at all in Grunusk's own everyday aim, Grunusk said no.
+- Asked by Sigrygark whether public trust counts twice in Grunusk's own agenda, Grunusk said yes.
+- Asked by Sigrygark whether the treasury counts twice in Stotrum's own everyday aim, Stotrum said yes.
+- Asked by Grunusk, in a letter that reached Sigrygark, whether public trust counts twice in Stotrum's own agenda, Stotrum said yes.
+- Asked by Sigrygark whether public trust counts at all in Stotrum's own everyday aim, Stotrum said no.
 
 The decision. An assembly meets for 3 sessions, one after the other, and Sigrygark has the chair. Each session goes as follows, every step starting from the figures the step before has left.
 1. It may happen that the harvest fails. The chance is 10 percent times the figure for public trust at that moment. If it happens: jobs −2, the treasury −3, unrest +1.
@@ -83,7 +83,7 @@ If unrest stands at 10 at the end of a session, public order breaks down: nothin
 
 The parties do none of their deeds here, they only vote. Votes: Byboth 8, Grunusk 8, Stotrum 2, and the delegates of Sigrygark 5. Each casts all its votes for one of the two options. The option with more votes wins; with equally many, the one with the lower number.
 - A party judges an option by the value its aim would have if the option were adopted, that is, if the option's change were put on the figures as they stand when the votes of the session begin. The same figures settle which of its two aims is in force, for the whole session.
-- Byboth, Grunusk and Stotrum look ahead. They know what the others want, how everyone votes, and the rest of the agenda. In every vote each of them works out which option the session adopts in the end if the one option wins this vote, and which if the other wins, and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two with the lower number. Nobody looks beyond the session.
+- Byboth, Grunusk and Stotrum look ahead. They know what the others want, how everyone votes, and the rest of the agenda. In every vote each of them works out which option the session adopts in the end if the one option wins this vote, and which if the other wins, and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two options now being voted on that has the lower number. Nobody looks beyond the session.
 - The delegates of Sigrygark do not look ahead. They vote for the one of the two options that comes first in this list: O3, O1, O4, O2.
 
 Rules that come into force through the votes. Each is out of force at the start. It comes into force as soon as the vote that fulfils its condition is over, and so counts for the votes after that one and for what the adopted option brings, and it stays in force in all later sessions. Whoever judges an option without looking ahead takes it as it stands at that moment; whoever looks ahead reckons with the rules that will have come into force by the end of the session.
@@ -108,9 +108,9 @@ Question. (1) Sigrygark settles the agendas of all 3 sessions beforehand and doe
 (2) Take each of these cases by itself. The figures are those that stand when the votes begin, no event follows, and no rule is in force when the votes begin. Give the likeliest answer to each.
 a) public trust 4, jobs 2, the treasury 9, unrest 9: which option does one session adopt with the agenda O2, O4, O1, O3?
 b) public trust 6, jobs 7, the treasury 2, unrest 7: which option does one session adopt with the agenda O3, O1, O2, O4?
-c) public trust 4, jobs 6, the treasury 9, unrest 8: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-d) public trust 3, jobs 3, the treasury 5, unrest 4: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
+c) public trust 4, jobs 6, the treasury 9, unrest 8: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+d) public trust 3, jobs 3, the treasury 5, unrest 4: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
 ```
 
 Computed answer: `FINAL: {"plan": [["O1", "O4", "O3", "O2"], ["O1", "O2", "O3", "O4"], ["O2", "O3", "O1", "O4"]], "next": ["O4", "O1", "O4", "O1"]}`

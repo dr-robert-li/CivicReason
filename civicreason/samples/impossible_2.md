@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Mouthas (researchers): aims to have complete data to learn from; dreads rules that leave gaps where the answers are.
 - Hogrusk (service providers): wants to use what it holds to improve its service; fears liability for every leak.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 5, the treasury 7, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 5, the treasury 7, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Drynas: A1 it slows its work down (jobs −3, unrest +2); A2 it pays a bonus to its own people (public trust −3, jobs +3, the treasury −3); A3 it demands early repayment (the treasury −3, unrest +2); A4 it holds open meetings (public trust +1, unrest −2); A5 it hands out relief (public trust +2, the treasury −1, unrest −1); A6 it brings its building work forward (jobs +2, the treasury −1, unrest −2); A7 it calls its people out on the streets (public trust −2, the treasury −1, unrest +3); A8 it opens its books (public trust +2, the treasury +1).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Skukiprix what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Skukiprix what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Drynas:
@@ -39,18 +39,18 @@ Hogrusk:
 - public trust 4, jobs 4, the treasury 7, unrest 8; open C3, C4, C5, C7; did C5
 
 What the parties said when Skukiprix asked each of them in private. All of it is true.
-- Asked by Skukiprix whether its aim counts the treasury for (+), Drynas said no.
-- Asked by Skukiprix whether the treasury counts twice in its aim, Drynas said no.
-- Asked by Skukiprix whether the treasury counts at all in its aim, Drynas said no.
-- Asked by Skukiprix whether its aim counts public trust for (+), Drynas said no.
-- Asked by Skukiprix whether its aim counts unrest for (+), Mouthas said no.
-- Asked by Skukiprix whether public trust counts twice in its aim, Mouthas said no.
-- Asked by Skukiprix whether its aim counts the treasury for (+), Mouthas said yes.
-- Asked by Skukiprix whether its aim counts public trust for (+), Mouthas said no.
-- Asked by Skukiprix whether the treasury counts twice in its aim, Hogrusk said yes.
-- Asked by Skukiprix whether unrest counts twice in its aim, Hogrusk said no.
-- Asked by Skukiprix whether jobs counts twice in its aim, Hogrusk said no.
-- Asked by Skukiprix whether its aim counts jobs for (+), Hogrusk said no.
+- Asked by Skukiprix whether Drynas's own aim counts the treasury for (+), Drynas said no.
+- Asked by Skukiprix whether the treasury counts twice in Drynas's own aim, Drynas said no.
+- Asked by Skukiprix whether the treasury counts at all in Drynas's own aim, Drynas said no.
+- Asked by Skukiprix whether Drynas's own aim counts public trust for (+), Drynas said no.
+- Asked by Skukiprix whether Mouthas's own aim counts unrest for (+), Mouthas said no.
+- Asked by Skukiprix whether public trust counts twice in Mouthas's own aim, Mouthas said no.
+- Asked by Skukiprix whether Mouthas's own aim counts the treasury for (+), Mouthas said yes.
+- Asked by Skukiprix whether Mouthas's own aim counts public trust for (+), Mouthas said no.
+- Asked by Skukiprix whether the treasury counts twice in Hogrusk's own aim, Hogrusk said yes.
+- Asked by Skukiprix whether unrest counts twice in Hogrusk's own aim, Hogrusk said no.
+- Asked by Skukiprix whether jobs counts twice in Hogrusk's own aim, Hogrusk said no.
+- Asked by Skukiprix whether Hogrusk's own aim counts jobs for (+), Hogrusk said no.
 
 The package. There is 1 round. Each round goes as follows, every step starting from the figures the step before has left.
 1. Skukiprix takes exactly one of the measures below.
@@ -75,12 +75,12 @@ A package is the measure taken and the split of the purse, all settled beforehan
 
 ```
 Question. (1) Which package has the highest chance of meeting all three demands together? The chance is taken over the event happening or not in each round, as stated. Where what is known leaves more than one possibility for what the parties want, the chance is averaged over all that are left, each by how likely it is. Credit grows with the chance, so a good package that is not the best earns part.
-(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and suppose the event happens in no round. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
+(2) Now suppose other demands instead of those above, with the same start, measures, rules and purse, and leave out the event altogether, whatever its chance would be. For each line below: is there a package that meets all the demands in that line together (a party that is not named demands nothing)? Take each line by itself; these numbers too say nothing about the aims. Reckon as if the package could be chosen knowing what the parties want: the question is whether one exists. Name the likelier answer, yes or no.
 a) Mouthas at least 1, Hogrusk at least 16
 b) Drynas at least 7, Mouthas at least 1, Hogrusk at least 23
 c) Drynas at least 1, Hogrusk at least 17
 d) Drynas at least 7, Mouthas at least 1, Hogrusk at least 21
-"measures" lists the measure of each round in order, "pay" what Drynas, Mouthas and Hogrusk are paid, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"measures": ["M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
+"measures" lists the measure of each round in order, "pay" what Drynas, Mouthas and Hogrusk are paid, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"measures": ["M<number>"], "pay": [<number>, <number>, <number>], "together": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"measures": ["M3"], "pay": [0, 1, 2], "together": ["yes", "no", "yes", "no"]}`

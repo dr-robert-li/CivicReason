@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Kravi (downstream province): hopes to have a flow it can count on; worries about living at the mercy of its neighbour's gates.
 - Stousok (irrigators): aims to have water at the times its crops need it; dreads being cut first when supply is short.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 7, the treasury 7, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 7, the treasury 7, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Satho: A1 it lends its own staff (public trust +2, jobs −1, the treasury +3); A2 it lobbies for a tax on imports (public trust −3, jobs +3, the treasury +2); A3 it calls its people out on the streets (public trust −3, the treasury −2, unrest +3); A4 it raises its prices (public trust −3, the treasury +1, unrest +3); A5 it puts its projects on hold (public trust −2, jobs −2, the treasury +1); A6 it opens its books (public trust +3, the treasury +3); A7 it goes to court (jobs −3, the treasury −3, unrest −2); A8 it demands early repayment (the treasury −1, unrest +2).
@@ -22,7 +22,7 @@ What each party can do. On any occasion only some of these are open to it, and i
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
 Each party has one aim, and it never changes.
 
-Nobody has told Laebrebrousk what the parties want. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Laebrebrousk what the parties want. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Satho:
@@ -42,12 +42,12 @@ Stousok:
 - public trust 2, jobs 7, the treasury 7, unrest 1; open C2, C3, C4, C6; did C4
 
 What the parties said when Laebrebrousk asked each of them in private. All of it is true.
-- Asked by Laebrebrousk whether unrest counts at all in its aim, Satho said yes.
-- Asked by Laebrebrousk whether unrest counts twice in its aim, Satho said yes.
-- Asked by Laebrebrousk whether its aim counts public trust for (+), Kravi said no.
-- Asked by Laebrebrousk whether its aim counts unrest for (+), Kravi said no.
-- Asked by Laebrebrousk whether jobs counts twice in its aim, Stousok said yes.
-- Asked by Laebrebrousk whether its aim counts the treasury for (+), Stousok said no.
+- Asked by Laebrebrousk whether unrest counts at all in Satho's own aim, Satho said yes.
+- Asked by Laebrebrousk whether unrest counts twice in Satho's own aim, Satho said yes.
+- Asked by Laebrebrousk whether Kravi's own aim counts public trust for (+), Kravi said no.
+- Asked by Laebrebrousk whether Kravi's own aim counts unrest for (+), Kravi said no.
+- Asked by Laebrebrousk whether jobs counts twice in Stousok's own aim, Stousok said yes.
+- Asked by Laebrebrousk whether Stousok's own aim counts the treasury for (+), Stousok said no.
 
 The decision. Laebrebrousk adopts one package now. A package is made up of one or more of the measures below, each at most once, and their costs together may not be more than the budget of 6. There is 1 round. It goes as follows:
 1. The package takes effect, all at once: for each figure the changes of all its measures, and of every joint effect that applies, are added up first, and only then is the figure moved by the sum (and stopped at 0 or 10).
@@ -77,7 +77,7 @@ Question. (1) Which package that can be paid for has the highest average worth? 
 a) M1 alone
 b) M3 alone
 c) M3 and M4
-Give a party by the letter of its deeds: A for Satho, B for Kravi, C for Stousok. The two parts count the same. End with a last line in exactly this form, with as many measures as your package has: FINAL: {"package": ["M<number>", "M<number>"], "worst": ["<letter for a>", "<letter for b>", "<letter for c>"]}
+Give a party by the letter of its deeds: A for Satho, B for Kravi, C for Stousok. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form, with as many measures as your package has: FINAL: {"package": ["M<number>", "M<number>"], "worst": ["<letter for a>", "<letter for b>", "<letter for c>"]}
 ```
 
 Computed answer: `FINAL: {"package": ["M3", "M4"], "worst": ["B", "C", "B"]}`

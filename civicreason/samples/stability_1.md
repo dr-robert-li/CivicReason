@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Draehon (recipient government): aims to have the money without the instructions; dreads reforms that cost it its supporters.
 - Styhen (poor households of the recipient): wants to get the help that is meant for it; fears being the hostage in someone else's bargain.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 7, the treasury 6, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 7, the treasury 6, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Goupond: A1 it goes to court (jobs −2, the treasury −2, unrest −1); A2 it starts hiring (jobs +3, the treasury −1); A3 it signs a quiet side agreement (public trust −1, jobs +2, unrest −1); A4 it calls its people out on the streets (public trust −2, the treasury −2, unrest +2); A5 it publishes the minutes (public trust +2, unrest +2); A6 it asks for a public inquiry (public trust +1, the treasury −2, unrest +1); A7 it lends its own staff (public trust +2, jobs −2, the treasury +2); A8 it opens its books (public trust +2, the treasury +2).
@@ -47,7 +47,7 @@ The result is counted once, at the end: 2 × public trust + jobs + the treasury 
 ```
 Question. (1) Which settlement brings the highest result, reckoning with who walks out? Credit grows with what a settlement brings, so a good one that is not the best earns part.
 (2) For S2 and S3, each taken by itself: who would be the first to walk out, W1 to W6, or nobody?
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"settlement": "S<number>", "first": {"S2": "<W<number> or nobody>", "S3": "<W<number> or nobody>"}}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"settlement": "S<number>", "first": {"S2": "<W<number> or nobody>", "S3": "<W<number> or nobody>"}}
 ```
 
 Computed answer: `FINAL: {"settlement": "S2", "first": {"S2": "W2", "S3": "nobody"}}`

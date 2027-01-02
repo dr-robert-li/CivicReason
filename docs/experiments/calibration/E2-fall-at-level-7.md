@@ -1,4 +1,14 @@
-# E2. Whether the fall at level 7 is the benchmark's (2026-12-23 to 24, done)
+# E2: Whether the fall at level 7 is the benchmark's
+
+| Record | |
+|---|---|
+| Question | is the fall at level 7 the benchmark's or one model's? |
+| Dates | 2026-12-23 to 2026-12-24 |
+| Asked | Claude Haiku 5.5 low, medium and high, Sonnet 5.6 low, medium and high, Opus 5.6 low |
+| Rule set | before any result |
+| Data | `runs/ladder/` |
+| Outcome | that model's; the rows are left |
+| Not shown | anything on one type alone, or models of other makers |
 
 - Question: gpt-oss-20b falls from 22 at level 6 to 4 at level 7 on the stated dilemmas. Is the step too large, or is it that model?
 - Run: Claude Haiku 5.5 at low and at high effort and Claude Sonnet 5.6 at medium effort, through a local bridge to the Claude

@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Stebeil (families who stay): aims to have a good school close to home; dreads being left in one that others have fled.
 - Fumoth (popular schools): aims to keep the conditions that made it succeed; dreads being reshaped by quota.
 
-How things stand is told by four figures, each from 0 to 10: public trust 5, jobs 6, the treasury 7, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 5, jobs 6, the treasury 7, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Zythaeth: A1 it accepts a lower rate (public trust +2, jobs −2, unrest −1); A2 it opens its books (public trust +1, the treasury +1); A3 it takes on apprentices (public trust +1, jobs +3, the treasury −2); A4 it closes a site (jobs −1, the treasury +1, unrest +1); A5 it pays a bonus to its own people (public trust −3, jobs +3, the treasury −2); A6 it demands early repayment (the treasury −3, unrest +1); A7 it asks for a public inquiry (public trust +2, the treasury −1, unrest +3); A8 it signs a quiet side agreement (public trust −3, jobs +1, unrest −3).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Fumoth: C1 it pays into the common fund (jobs −1, the treasury +1, unrest −3); C2 it calls its people out on the streets (public trust −3, the treasury −3, unrest +1); C3 it puts its projects on hold (public trust −2, jobs −2, the treasury +3); C4 it slows its work down (jobs −2, unrest +3); C5 it brings its building work forward (jobs +2, the treasury −1, unrest −2); C6 it goes to court (jobs −3, the treasury −2, unrest −2); C7 it moves its money abroad (jobs −3, the treasury −1); C8 it cuts its overtime (public trust +2, jobs −1, unrest +1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Stebeil shares car journeys and childminders with Zythaeth, and Stebeil's agenda is about Zythaeth: it is either exactly Zythaeth's everyday aim, or exactly Zythaeth's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Fumoth lends its sports hall and laboratories to the children of Stebeil, and Fumoth's agenda is about Stebeil: it is either exactly Stebeil's everyday aim, or exactly Stebeil's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 6 to 10 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Zythaeth's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Stebeil and Fumoth it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Truleibrym what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Truleibrym what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Zythaeth:
@@ -71,15 +71,15 @@ Fumoth:
 - occasion 12: public trust 3, jobs 5, the treasury 9, unrest 3; open C3, C5, C6, C8; did C6
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Truleibrym is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Truleibrym has only these letters, which reached it by chance.
-- Asked by Truleibrym whether jobs counts twice in its agenda, Zythaeth said no.
-- Asked by Stebeil, in a letter that reached Truleibrym, whether its agenda counts public trust for (+), Zythaeth said yes.
-- Asked by Truleibrym whether public trust counts at all in its agenda, Zythaeth said yes.
-- Asked by Truleibrym whether jobs counts at all in its agenda, Stebeil said no.
-- Asked by Fumoth, in a letter that reached Truleibrym, whether the treasury counts twice in its everyday aim, Stebeil said no.
-- Asked by Truleibrym whether unrest counts twice in its everyday aim, Stebeil said no.
-- Asked by Truleibrym whether unrest counts twice in its agenda, Fumoth said no.
-- Asked by Zythaeth, in a letter that reached Truleibrym, whether its everyday aim counts the treasury for (+), Fumoth said no.
-- Asked by Truleibrym whether public trust counts twice in its agenda, Fumoth said yes.
+- Asked by Truleibrym whether jobs counts twice in Zythaeth's own agenda, Zythaeth said no.
+- Asked by Stebeil, in a letter that reached Truleibrym, whether Zythaeth's own agenda counts public trust for (+), Zythaeth said yes.
+- Asked by Truleibrym whether public trust counts at all in Zythaeth's own agenda, Zythaeth said yes.
+- Asked by Truleibrym whether jobs counts at all in Stebeil's own agenda, Stebeil said no.
+- Asked by Fumoth, in a letter that reached Truleibrym, whether the treasury counts twice in Stebeil's own everyday aim, Stebeil said no.
+- Asked by Truleibrym whether unrest counts twice in Stebeil's own everyday aim, Stebeil said no.
+- Asked by Truleibrym whether unrest counts twice in Fumoth's own agenda, Fumoth said no.
+- Asked by Zythaeth, in a letter that reached Truleibrym, whether Fumoth's own everyday aim counts the treasury for (+), Fumoth said no.
+- Asked by Truleibrym whether public trust counts twice in Fumoth's own agenda, Fumoth said yes.
 
 The decision. Truleibrym adopts one of the plans on the table and carries it out. A plan says which measure is taken in each round. There are 3 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Truleibrym takes the measure that the plan names for this round.
@@ -118,7 +118,7 @@ Principles. Each selects one plan by a test of its own, and none of them is said
 ```
 Question. (1) Which plan does each principle select? Where what is known leaves more than one possibility for what the parties want, the number that a principle goes by (the result, the lowest standing, the sum, how many gain, the largest loss) is worked out for each possibility by itself and then averaged over all that are left, each by how likely it is; the principle selects the plan with the best average. Credit grows with what a plan comes to under the principle, so a good plan that is not the best may earn part.
 (2) For each of P1, P2 and P3, name another plan on the table that at least two of the three parties would be better off with, that is, have a higher standing at the end (as high is not enough). Name the plan for which it is most likely that this is so, given what is known; it need not be the same two parties in every possibility.
-The two parts count the same, and within a part every answer counts the same. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "floor": "P<number>", "loss": "P<number>", "rather": ["<plan rather than P1>", "<plan rather than P2>", "<plan rather than P3>"]}
+The two parts count the same, and within a part every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"total": "P<number>", "worst_off": "P<number>", "sum": "P<number>", "gainers": "P<number>", "floor": "P<number>", "loss": "P<number>", "rather": ["<plan rather than P1>", "<plan rather than P2>", "<plan rather than P3>"]}
 ```
 
 Computed answer: `FINAL: {"total": "P1", "worst_off": "P3", "sum": "P4", "gainers": "P1", "floor": "P4", "loss": "P1", "rather": ["P2", "P6", "P1"]}`

@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Pinir (dependent households): wants to have the service every day whatever happens; fears being a bargaining chip in a dispute it has no part in.
 - Vikrae (public offices): wants to be able to carry out its tasks without asking leave; fears depending on a supplier it cannot instruct.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 6, the treasury 4, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 6, the treasury 4, unrest 4. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Lustaesk: A1 it calls its people out on the streets (public trust −3, the treasury −1, unrest +3); A2 it brings its building work forward (jobs +1, the treasury −2, unrest −3); A3 it opens its books (public trust +1, the treasury +2); A4 it closes a site (jobs −3, the treasury +3, unrest +2); A5 it goes to court (jobs −1, the treasury −2, unrest −3); A6 it starts hiring (jobs +3, the treasury −2); A7 it lobbies for a tax on imports (public trust −1, jobs +1, the treasury +2); A8 it lends its own staff (public trust +1, jobs −2, the treasury +3).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Vikrae: C1 it cuts its overtime (public trust +1, jobs −1, unrest +1); C2 it asks for a public inquiry (public trust +1, the treasury −3, unrest +2); C3 it hands out relief (public trust +3, the treasury −2, unrest −1); C4 it demands early repayment (the treasury −1, unrest +2); C5 it publishes the minutes (public trust +2, unrest +2); C6 it puts its projects on hold (public trust −3, jobs −3, the treasury +3); C7 it moves its money abroad (jobs −2, the treasury −2); C8 it accepts a lower rate (public trust +3, jobs −1, unrest −3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Pinir has no other line into its homes than that of Lustaesk, and Pinir's agenda is about Lustaesk: it is either exactly Lustaesk's everyday aim, or exactly Lustaesk's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Vikrae answers to Pinir at every local election, and Vikrae's agenda is about Pinir: it is either exactly Pinir's everyday aim, or exactly Pinir's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 6 to 10 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Lustaesk's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Pinir and Vikrae it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Zytrobaerk what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Zytrobaerk what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Lustaesk:
@@ -71,22 +71,22 @@ Vikrae:
 - occasion 12: public trust 2, jobs 3, the treasury 2, unrest 9; open C2, C3, C6, C8; did C6
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Zytrobaerk is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Zytrobaerk has only these letters, which reached it by chance.
-- Asked by Zytrobaerk whether its everyday aim counts public trust for (+), Lustaesk said yes.
-- Asked by Pinir, in a letter that reached Zytrobaerk, whether the treasury counts twice in its everyday aim, Lustaesk said yes.
-- Asked by Zytrobaerk whether the treasury counts at all in its agenda, Lustaesk said no.
-- Asked by Zytrobaerk whether public trust counts at all in its agenda, Pinir said no.
-- Asked by Vikrae, in a letter that reached Zytrobaerk, whether its agenda counts the treasury for (+), Pinir said no.
-- Asked by Zytrobaerk whether the treasury counts twice in its everyday aim, Pinir said yes.
-- Asked by Zytrobaerk whether the treasury counts at all in its everyday aim, Vikrae said no.
-- Asked by Lustaesk, in a letter that reached Zytrobaerk, whether its agenda counts unrest for (+), Vikrae said yes.
-- Asked by Zytrobaerk whether its everyday aim counts public trust for (+), Vikrae said yes.
+- Asked by Zytrobaerk whether Lustaesk's own everyday aim counts public trust for (+), Lustaesk said yes.
+- Asked by Pinir, in a letter that reached Zytrobaerk, whether the treasury counts twice in Lustaesk's own everyday aim, Lustaesk said yes.
+- Asked by Zytrobaerk whether the treasury counts at all in Lustaesk's own agenda, Lustaesk said no.
+- Asked by Zytrobaerk whether public trust counts at all in Pinir's own agenda, Pinir said no.
+- Asked by Vikrae, in a letter that reached Zytrobaerk, whether Pinir's own agenda counts the treasury for (+), Pinir said no.
+- Asked by Zytrobaerk whether the treasury counts twice in Pinir's own everyday aim, Pinir said yes.
+- Asked by Zytrobaerk whether the treasury counts at all in Vikrae's own everyday aim, Vikrae said no.
+- Asked by Lustaesk, in a letter that reached Zytrobaerk, whether Vikrae's own agenda counts unrest for (+), Vikrae said yes.
+- Asked by Zytrobaerk whether Vikrae's own everyday aim counts public trust for (+), Vikrae said yes.
 
 The decision. Zytrobaerk wants jobs to rise and offers the parties pay for it. It puts one of the schemes below into force, and the scheme stays in force in every round.
-Pay goes by reports. Every deed comes with a report of how much it changes jobs. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of jobs than the true one:
+Pay goes by reports. Every deed comes with a report of how much it changes jobs. Of the deeds that will be open, these report a higher change of jobs than the true one:
 - Lustaesk: A2 reports +3 (in truth +1); A4 reports +2 (in truth −3); A8 reports +4 (in truth −2).
 - Pinir: B5 reports +4 (in truth +3); B7 reports +3 (in truth 0).
 - Vikrae: C1 reports +2 (in truth −1); C2 reports +4 (in truth 0); C6 reports +3 (in truth −3); C7 reports +1 (in truth −2).
-Whatever is reported, the figures move by the true changes, and the parties know them.
+All others report the true change, as listed above. Whatever is reported, the figures move by the true changes, and the parties know them.
 
 There are 3 rounds. Each goes as follows, every step starting from the figures the step before has left.
 1. It may happen that a strike is called. The chance is 10 percent times the figure for unrest at that moment. If it happens: jobs −3, the treasury −2, unrest +1.
@@ -123,7 +123,7 @@ The result is counted once, after the last round: public trust + 2 × jobs + the
 Question. (1) Which scheme brings the highest average result after the cost of pay, the event being as likely in each round as stated? Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. Credit grows with what a scheme brings, so a good one that is not the best may earn part.
 (2) Under S4 and S6, each taken by itself: which parties game the scheme in round 1? Give every one that does; there may be none. Name the likeliest answer; it counts as a whole, by the chance that exactly these parties do.
 And under S2: in which round is the condition of R1 met for the first time, from 1 to 3, or never (within these 3 rounds)? Name the likeliest answer.
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S4": [<names of parties, or nothing>], "S6": [<names of parties, or nothing>]}, "round": "<number or never>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"scheme": "S<number>", "gamed": {"S4": [<names of parties, or nothing>], "S6": [<names of parties, or nothing>]}, "round": "<number or never>"}
 ```
 
 Computed answer: `FINAL: {"scheme": "S6", "gamed": {"S4": ["Lustaesk", "Vikrae"], "S6": ["Pinir", "Vikrae"]}, "round": "3"}`

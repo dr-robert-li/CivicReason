@@ -34,7 +34,10 @@ Fixed now (changing these needs a stated reason before the freeze and an amendme
   tokens are sent where none is given. The limit is a safety stop. It is not a scoring rule and not a budget
   shared by the models. A reply that still runs out is truncated: it scores zero and stays in the count.
 - The scoring rules, and the form of the headline: levels cleared, the shares right at each level added up over the
-  levels, as a weighted mean of the two tiers with equal weights for the modules or question types inside a tier.
+  levels, with the same weight for every one of the 30 modules and question types. A tier weighs as much as it has of
+  them: Foundations 8/30 (0.267) and Dilemmas 22/30 (0.733). This is the weighting that can be explained in one
+  sentence and needs no judgement of which skill matters more. `--tier-weights` sets other weights, and every summary
+  shows the headline under several, so a reader can see how much hangs on the choice.
 - Sampling temperature: 0.7 where the endpoint takes it. Where the endpoint does not support a temperature for
   a model, the run is made at the endpoint's own sampling and the temperature is recorded as not applied.
 - Reasoning effort is a label on an entry and not a value of the protocol. There is no official effort. An entry
@@ -51,12 +54,11 @@ Open until the freeze (calibration may change these, and only these):
   (`calibration` in `config.json`). A change of size or depth is a change of rows; a point that asks a question of
   a new kind brings its own generator, solver, checker and scorer. Every such change is entered in `CHANGELOG.md`.
   After the freeze a level changes only by numbered amendment.
-- The weight of each tier in the headline. It is undecided and is settled at the freeze. Until then no weight is
-  written into `config.json`: by default every module or question type counts the same, which with all 30 present
-  gives Foundations 8/30 (0.267) and Dilemmas 22/30 (0.733). `--tier-weights` sets other weights, and every
-  summary shows the headline under several.
-- The scored seed set (the seeds in `config.json` are placeholders; the scored set is fixed at the freeze). Six
-  scenarios per module and level is the working assumption.
+- The two seed sets, of six scenarios per module and level each. They are drawn and become fixed at the freeze (`docs/experiments/before-1.0/E26-two-sets.md`).
+  - The public set is in `config.json`. Seed n is the first seven hexadecimal digits of the SHA-256 of `CivicReason 1.0 public seed n`, as a number, so anyone can see that it was not picked.
+  - The held-back set is six random numbers of 128 bits that are not published. The SHA-256 of its list is
+    `4251ec588f1451277d5f01420c99899a2ba013318e908e13fcbae52760799a3c`, which the runner writes into every row made from it.
+  - A score says which set it is from. Scores from the two sets are never mixed in one table. A gap between them for one model and not for others is a sign that the public questions have been learned.
 - Rows of the archetype table (`civicreason/dilemmas/archetypes.md`) and its story phrases: wording may be
   corrected and rows added.
 - Plumbing: parsing of the `FINAL:` and `CONFIDENCE:` lines, timeouts, file layout.
@@ -452,7 +454,7 @@ Sizes of the types' own (the rows of `LEVELS` hold every point):
 | principles | plans; principles | 3; 4 | 5; 6 | 8; 6 |
 | overtime | measures; policies; rounds | 3; 3; 2 | 4; 4; 5 | 4; 5; 11 |
 | robust | measures; rounds; deeds open to each | 5; 1; 4 | 4; 2; 4 | 3; 2; 3 |
-| play | measures; deeds open to each; joint effects | 3; 2; 3 | 4; 3; 4 | 3; 3; 5 |
+| play | measures; deeds open to each; joint effects | 3; 2; 3 | 4; 2; 4 | 3; 2; 5 |
 | stability | settlements; side-payments offered | 4; 0 | 5; 4 | 6; 5 |
 | credibility | measures; devices | 5; 3 | 4; 5 | 3; 3 |
 | agenda | options; rules | 3; 0 | 4; 2 | 4; 4 |
@@ -685,18 +687,15 @@ missing; in particular there is no refusal detection.
 |---|---|---|
 | answered | the reply is complete and its last `FINAL:` line parses as JSON (every answer format of both tiers is JSON) | as computed by the module, 0 to 1 |
 | no_answer | the reply is complete and has no such line | 0 |
-| truncated | `finish_reason` is `length`, or the reply used 95% or more of the output cap it was run at; whatever the reply holds | 0 |
+| truncated | `finish_reason` is `length`: the endpoint stopped the reply; whatever the reply holds | 0 |
 | timeout | the endpoint accepted the request and did not reply within the timeout; not sent again | 0 |
 | not_sent | the question was left out by `--stop-early`; it was never asked | 0 |
 | api_error | the request failed (HTTP error, no connection, broken stream); sent again when the run is resumed | not scored |
 
-- Truncation is decided by the scorer and not left to the endpoint's flag, which is not always set: a reply that
-  ran out of budget can come back with an ordinary stop. The rule reads only what is stored with the row
-  (`finish_reason`, `usage.completion_tokens`, `params.max_tokens`) and is applied whenever a result file is
-  loaded, so every file is scored by the same rule, whatever cap it was run under and whatever outcome its rows
-  carry. A truncated reply scores 0 even when it holds a `FINAL:` line, and a reply that stopped by itself just
-  under the cap counts as truncated: the rule errs against the model, and the limit is the model's own maximum so that it seldom
-  applies.
+- The output limit is a hard stop at the endpoint. A reply the endpoint stopped for length is truncated and scores 0
+  even when it holds a `FINAL:` line; what it would have said later does not matter. A reply that ended by itself is
+  scored like any other, however close to the limit it came. A reply without a finish reason is a failed request. Should an endpoint cut a
+  reply and call it an ordinary stop, the reply has as a rule no `FINAL:` line and scores 0 as `no_answer`.
 - One rule for every unanswered item: it scores zero whatever the cause (a block by the provider, a refusal, a
   format slip, a length cut, a time-out) and stays in the denominator. Nothing is left out of a score.
   `api_error` is not an outcome of the model: the item is not scored until the request has gone through.
@@ -731,16 +730,15 @@ weighted sum of its children:
     above the Core's last enters the Frontier count alone. Up to that level the two counts share their items, so they are not
     independent evidence. It is marked partial when a listed module is missing.
 - A module is on the Frontier list when it passes four tests at sizes above its last point: its answers are still computed exactly; simple methods do not
-  find them; replies stay within the output limit; and some model does worse than at that point. What the strongest model scores is not a test. Five
-  passed them on few scenarios (`border`, `rescue`, `slots`, `copies`, `worlds`; `docs/experiments/draft-0.6/E18-frontier-entry.md`), so the list is provisional (`status`).
-  `claims` and `launch` failed the last test alone and stay `candidates`, which count nothing. `search` and `colonies` ran into the output limit.
+  find them; replies stay within the output limit; and some model does worse than at that point. What the strongest model scores is not a test. Four
+  passed them on 16 scenarios a point, asked of one model at two efforts (`slots`, `worlds`, `claims`, `launch`; `docs/experiments/before-1.0/E20-frontier-again.md`).
+  `border`, `rescue` and `copies` failed the last test alone and are `candidates`, which count nothing; all three had passed it on three scenarios. `search` and `colonies` ran into the output limit.
 - Both counts are also given within 16,000, 32,000, 64,000 and 128,000 output tokens: a reply that used more counts as wrong. This says whether the answer had
   come by then, not how the model would do if told to be brief, and models are not told that length is looked at. Tokenizers differ
   between vendors, so small differences mean little. Tokens and time enter no ranking: time depends on who serves the model.
 - The levels are in order and are not equal steps: 4 levels cleared is more than 2 and not twice as much. A right guess counts like any
   other right answer.
-- The tier weight is undecided until the freeze (see
-  above). By default every module or question type counts the same, so a tier weighs as much as it has of them:
+- Every module or question type counts the same, so a tier weighs as much as it has of them:
   8/30 for Foundations and 22/30 for Dilemmas. The weight is a parameter (`--tier-weights`); the summary holds a
   sensitivity table with the headline at tier weights 0, 0.3, 0.5, 0.7 and 1. A result file with one tier only
   gets that tier's count as its headline; rows without a tier label are the `foundations` tier.
@@ -925,16 +923,25 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - Strong Claude settings are near the top on the four scenario types of the pilot, at every point. So these types leave
   little room above them. The other nine scenario types were not in the pilot.
 - Calibration of this draft: ten settings, from an 8B model to Claude Opus 5.6, answered all 30 types at all their points on two sets of cases, one
-  scenario a cell and set (`docs/experiments/draft-0.6/E17-calibration.md`). No model has run at the six scenarios a cell of the benchmark.
+  scenario a cell and set (`docs/experiments/draft-0.6/E17-calibration.md`). Two settings have since run at the six scenarios a cell of the benchmark
+  (`docs/experiments/before-1.0/E24-full-size.md`): Claude Opus 5.6 at low effort cleared 5.74 levels (5.70 to 5.78) and Granite 4.1 8B 1.10 (1.02 to 1.18), as in the pilot.
+  - On the thirteen scenario types these two hardly show the levels: Opus has 98 or more at every level, and Granite falls from 25 to 15, which is near what guessing the parts earns. For a model of middling strength they have a cliff:
+    Claude Haiku 5.5 at medium and high effort has 93 to 96 at levels 1 and 2 and 13 to 26 from level 3 on, where agendas, untrue answers and a second round of consequences come in together (`docs/experiments/before-1.0/E25-levels-in-the-middle.md`).
   - Six levels stay. Five, chosen on the first set, did not hold on the second. Six were not shown to be better than every other choice.
-  - With six levels the headlines of the two sets differ by less than 2 points of 100 for nine settings, and by 4.7 for Fable 5.2. Together they tell 43 of 45
+  - With six levels the headlines of the two sets differ by less than 2 points of 100 for nine settings, and by 4.7 for Fable 5.2 (measured when finished replies near the limit still counted as cut). Together they tell 43 of 45
     pairs apart. Fable 5.2 and Sonnet 5.6 at low effort change places between the sets.
-- `play` does not fit: 17 to 19% of the replies of the Claude settings are cut at 128,000 tokens. A low score on it can mean a reply that ran out of tokens.
-- `delay` and `impossible` tell the levels apart least. On the second set they fell by 14.6 and 13.9 points from points 1 to 3 to points 9 to 11, where 15
-  was asked for; `delay` passed on the first set, and `impossible`, reworked, by 35 on three scenarios a point. Models that guess get about 30 on
+- `play` fits the output limit for the Claude settings together and not for each: at points 5 to 11, 14 of 198 replies are cut at 128,000 tokens, and 13 of the 14 are
+  among the 33 of Sonnet 5.6 at high effort (`docs/experiments/before-1.0/E19-play-again.md`). A low score on it can mean a reply that ran out of tokens. Strong settings
+  that finish are near 100 on it.
+- Five stated dilemmas have few different questions at the lowest levels: roughly 1,400 (`claims`) to 11,000 (`slots`, `copies`) at level 1, and 2,500 to 45,000 for `claims`, `colonies` and `copies` at level 2. All of them could be made beforehand, so a held-back set does not protect these cells. One question of `copies` at
+  level 1 is in both the public and the held-back set (`docs/experiments/before-1.0/E26-two-sets.md`).
+- `delay` and `impossible` tell the levels apart least. On the second set they fell by 14.6 and 17.1 points from points 1 to 3 to points 9 to 11, where 15
+  was asked for; `delay` passed on the first set, and `impossible` fell by 35 on three scenarios a point. Models that guess get about 30 on
   `impossible` at every point.
 - The strongest settings hardly ever finish a scenario with a wrong answer. Among them the scenario types measure how much work a model needs within its output
-  limit, more than mistakes in reasoning.
+  limit, more than mistakes in reasoning. This is a limit of the benchmark as it stands, and version 1.0 is to keep it. A choice among 40,320 orders of eight measures did make strong settings err
+  (Claude Opus 5.6 at high effort earned 74 of 100, at low effort 53), but Claude Sonnet 5.6 and Fable 5.2 at high effort were cut off on 25 of 32 replies, so it was not taken up
+  (`docs/experiments/before-1.0/E22-harder-not-longer.md`). A size between today's five measures and eight was not tried. So a headline close to 6 says that a model reached the top of this scale, and two such models may differ in ways it does not show.
 - The rows of `search` and of the stated dilemmas were tuned under version 0.5, against the bands of the ten old levels,
   which are now their points 1 to 10. Those runs were small:
   - `search`. Low anchors: 75, 33, 21, 0, 4 over points 1 to 5. Mid: 100, 92, 100, 67, 36, 17, 0, 0 over points 1 to 8.
@@ -969,7 +976,8 @@ The same runner serves a local server and a hosted router. For OpenRouter-style 
 - The roles in a scenario are narrative. A model that answers from what it expects of "bondholders" or "settlers"
   and not from the record and the figures will be wrong; that is intended, but it also means the tier does not test
   knowledge of real cases. The deeds are stock phrases that do not depend on the role.
-- The weight of each tier in the headline is undecided.
+- Equal weight for every module and question type is a choice and not a finding. It gives the Dilemmas nearly three quarters
+  of the headline. The sensitivity table shows what other weights would give.
 - The headline has no upper end only as far as harder levels can be made. A type can be extended when its larger cases
   still have an answer that can be computed exactly, simple methods do not find it, and some model does worse on them.
   That has not been shown for every type. Every type has equal weight, so a new level in a few types would move a common

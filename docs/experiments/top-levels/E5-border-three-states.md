@@ -1,4 +1,14 @@
-# E5. Dividing a federation into three states (2026-12-23, dropped)
+# E5: Dividing a federation into three states
+
+| Record | |
+|---|---|
+| Question | do three states make `border` hard? |
+| Dates | 2026-12-23 |
+| Asked | nobody; solver only |
+| Rule set | none |
+| Data | `runs/top/border3.py` |
+| Outcome | dropped |
+| Not shown | whether a model finds three states harder |
 
 - Problem: Claude Opus 5.6 at high effort answers `border` every time at levels 7 to 10, so the type does not separate the strongest
   models.

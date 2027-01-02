@@ -1,4 +1,14 @@
-# E13. Can the engine score decisions made with missing facts? (2026-12-25)
+# E13: Can the engine score decisions made with missing facts?
+
+| Record | |
+|---|---|
+| Question | can the engine score decisions made with missing facts? |
+| Dates | 2026-12-25 to 2026-12-26 |
+| Asked | Claude Opus 5.6 at high and low effort, Haiku 5.5 low |
+| Rule set | before any result |
+| Data | `runs/unsure/`, trial code |
+| Outcome | the scoring works and tells Haiku from Opus; no room above Opus (100) |
+| Not shown | whether depth adds anything beyond the amount of work; the cases were small enough to finish |
 
 - Question: real civic decisions have missing facts, values in conflict and unsure outcomes. Can the present question types carry these, scored by the engine alone, with room above strong models? The maintainer's conditions: no
   further track, no grading by people or by another model.

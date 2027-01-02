@@ -1,4 +1,14 @@
-# E9. All 30 modules at all ten levels (2026-12-24 to 26)
+# E9: All 30 modules at all ten levels
+
+| Record | |
+|---|---|
+| Question | how do models do on the whole benchmark? |
+| Dates | 2026-12-24 to 2026-12-26 |
+| Asked | Claude Opus 5.6 and Sonnet 5.6 at high and low effort, Fable 5.2 high, Haiku 5.5 low; Granite 4.1 8B, Gemma 4 26B with and without thinking, Qwen4 35B |
+| Rule set | before any result |
+| Data | `runs/base/` |
+| Outcome | complete: ten configurations from 1.05 to 9.69 levels, 42 of 45 pairs told apart; chart by level |
+| Not shown | anything on a single cell: one scenario each |
 
 - Question: how do models of different strength do on the whole benchmark, on one set of items? No model has run on all of it since draft 0.3.
 - Run: one scenario a cell, seed 541, not used before; 574 requests a model; items as in v0.5.0. Claude models through the local bridge: Haiku 5.5 low,

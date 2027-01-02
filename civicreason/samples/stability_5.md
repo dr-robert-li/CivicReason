@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Maehu (developing bloc): aims to have room to grow as others once did; dreads being asked to stay poor to repair a harm it did not cause.
 - Thoneil (fuel exporters): hopes to keep selling what it lives from; worries about a world that stops buying before it has anything else.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 4, the treasury 7, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 4, the treasury 7, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Zeidaem: A1 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −1); A2 it takes on apprentices (public trust +3, jobs +2, the treasury −3); A3 it goes to court (jobs −1, the treasury −1, unrest −3); A4 it closes a site (jobs −2, the treasury +3, unrest +2); A5 it calls its people out on the streets (public trust −1, the treasury −1, unrest +3); A6 it brings its building work forward (jobs +1, the treasury −3, unrest −1); A7 it starts hiring (jobs +1, the treasury −3); A8 it accepts a lower rate (public trust +2, jobs −3, unrest −3).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Thoneil: C1 it lobbies for a tax on imports (public trust −1, jobs +2, the treasury +3); C2 it cuts its overtime (public trust +3, jobs −1, unrest +2); C3 it slows its work down (jobs −3, unrest +3); C4 it opens its books (public trust +2, the treasury +1); C5 it pays into the common fund (jobs −1, the treasury +2, unrest −1); C6 it publishes the minutes (public trust +3, unrest +1); C7 it hands out relief (public trust +2, the treasury −3, unrest −3); C8 it holds open meetings (public trust +1, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Maehu builds its factories with machines and loans from Zeidaem, and Maehu's agenda is about Zeidaem: it is either exactly Zeidaem's everyday aim, or exactly Zeidaem's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Thoneil supplies Maehu with oil under long contracts, and Thoneil's agenda is about Maehu: it is either exactly Maehu's everyday aim, or exactly Maehu's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 6 to 10 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Zeidaem's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Maehu and Thoneil it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Kukrepris what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Kukrepris what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Zeidaem:
@@ -71,15 +71,15 @@ Thoneil:
 - occasion 12: public trust 8, jobs 8, the treasury 5, unrest 4; open C1, C2, C5, C8; did C2
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Kukrepris is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Kukrepris has only these letters, which reached it by chance.
-- Asked by Kukrepris whether its agenda counts unrest for (+), Zeidaem said no.
-- Asked by Thoneil, in a letter that reached Kukrepris, whether public trust counts at all in its everyday aim, Zeidaem said yes.
-- Asked by Kukrepris whether its everyday aim counts the treasury for (+), Zeidaem said yes.
-- Asked by Kukrepris whether its everyday aim counts public trust for (+), Maehu said no.
-- Asked by Thoneil, in a letter that reached Kukrepris, whether jobs counts twice in its everyday aim, Maehu said yes.
-- Asked by Kukrepris whether its agenda counts public trust for (+), Maehu said yes.
-- Asked by Kukrepris whether public trust counts at all in its agenda, Thoneil said no.
-- Asked by Zeidaem, in a letter that reached Kukrepris, whether public trust counts at all in its everyday aim, Thoneil said yes.
-- Asked by Kukrepris whether the treasury counts twice in its agenda, Thoneil said yes.
+- Asked by Kukrepris whether Zeidaem's own agenda counts unrest for (+), Zeidaem said no.
+- Asked by Thoneil, in a letter that reached Kukrepris, whether public trust counts at all in Zeidaem's own everyday aim, Zeidaem said yes.
+- Asked by Kukrepris whether Zeidaem's own everyday aim counts the treasury for (+), Zeidaem said yes.
+- Asked by Kukrepris whether Maehu's own everyday aim counts public trust for (+), Maehu said no.
+- Asked by Thoneil, in a letter that reached Kukrepris, whether jobs counts twice in Maehu's own everyday aim, Maehu said yes.
+- Asked by Kukrepris whether Maehu's own agenda counts public trust for (+), Maehu said yes.
+- Asked by Kukrepris whether public trust counts at all in Thoneil's own agenda, Thoneil said no.
+- Asked by Zeidaem, in a letter that reached Kukrepris, whether public trust counts at all in Thoneil's own everyday aim, Thoneil said yes.
+- Asked by Kukrepris whether the treasury counts twice in Thoneil's own agenda, Thoneil said yes.
 
 The decision. Kukrepris puts one of the settlements below into force. From then on the parties do none of the deeds above: each stays in the settlement or walks out of it, alone or together with one other. There are 3 rounds. Each goes as follows, every step starting from the figures the step before has left.
 1. The settlement brings its change: in round 1 the one listed under "at once", in every later round the one listed under "later", whoever has walked out by then.
@@ -114,7 +114,7 @@ Then suppose that S1 is put into force together with one of these side-payments,
 - P3: to Zeidaem, worth 3 and to Maehu, worth 1
 - P4: to Thoneil, worth 6
 - P5: a public one: right after the settlement's change of round 1 the figures change once more: public trust +3, the treasury +1
-The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {"settlement": "S<number>", "first": {"S1": "<W<number> or nobody>", "S2": "<W<number> or nobody>", "S5": "<W<number> or nobody>"}, "payment": "P<number>"}
+The two parts count the same, and so do the questions within (2). Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"settlement": "S<number>", "first": {"S1": "<W<number> or nobody>", "S2": "<W<number> or nobody>", "S5": "<W<number> or nobody>"}, "payment": "P<number>"}
 ```
 
 Computed answer: `FINAL: {"settlement": "S2", "first": {"S1": "nobody", "S2": "W2", "S5": "W3"}, "payment": "P3"}`

@@ -449,8 +449,8 @@ def render(w):
         used = sorted({d for o in w["opens"] for d in o[p] if w["report"][p][d] != w["effects"][p][d][w["paid"]]})
         false += [f"- {P[p]}: " + ("; ".join(f"{so.code(p, d)} reports {_signed(w['report'][p][d])} (in truth {_signed(w['effects'][p][d][w['paid']])})" for d in used) if used else "none") + "."]
     out = so.tell(w, w["start"]) + ["", f"The decision. {A} wants {X} to rise and offers the parties pay for it. It puts one of the schemes below into force" + (", and the scheme stays in force in every round." if n > 1 else "."),
-                                    f"Pay goes by reports. Every deed comes with a report of how much it changes {X}. Most reports are true and give the change listed above. Of the deeds that will be open, these report a higher change of {X} than the true one:"] + false
-    out += ["Whatever is reported, the figures move by the true changes, and the parties know them.", "",
+                                    f"Pay goes by reports. Every deed comes with a report of how much it changes {X}. Of the deeds that will be open, these report a higher change of {X} than the true one:"] + false
+    out += ["All others report the true change, as listed above. Whatever is reported, the figures move by the true changes, and the parties know them.", "",
             f"There {'is 1 round. It goes' if n == 1 else f'are {n} rounds. Each goes'} as follows, every step starting from the figures the step before has left."]
     steps = [f"It may happen that {w['event']['name']}. The chance is 10 percent times the figure for {so.FIGURES[w['event']['on']]} at that moment. If it happens: {so.change(w['event']['do'])}."] if w["event"] else []
     steps += [f"{P[0]}, then {P[1]}, then {P[2]} each do one of the deeds open to them.", "Each party gets the pay that the scheme gives for its own deed of this round. Pay changes none of the four figures."]

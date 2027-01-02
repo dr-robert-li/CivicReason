@@ -1,4 +1,14 @@
-# E12. Is an answer that must hold in the worst case harder? (2026-12-25)
+# E12: Is an answer that must hold in the worst case harder?
+
+| Record | |
+|---|---|
+| Question | is an answer that must hold in the worst case harder, at the same size? |
+| Dates | 2026-12-25 to 2026-12-26 |
+| Asked | Claude Opus 5.6 at high and low effort, Sonnet 5.6 high |
+| Rule set | before any result |
+| Data | `runs/worst/`, trial code |
+| Outcome | no: 98% right without, 93% with, replies three times as long |
+| Not shown | that depth is never hard, or what happens at larger sizes |
 
 - Question: [E11](E11-does-depth-count.md) found that added rules do not make cases harder. Does it make them harder when the answer has to hold whichever one thing goes wrong, with the size unchanged?
 - Cases: `rescue` and `slots` at the size of level 7, 18 cases each on new seeds (711 to 728), each asked twice with the same figures: as it is (`base`) and in the worst case (`deep`). 36 pairs, 72 questions a model.

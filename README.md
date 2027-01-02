@@ -78,8 +78,8 @@ one point of the dial. The levels are listed in `civicreason/config.json`.
   stronger ones. How the pilot was run and what it found is in
   [E16](docs/experiments/draft-0.6/E16-design.md).
 - When the strongest settings finish a scenario they are nearly always right. What sets them apart there is how many replies
-  ran out of tokens, so for them these types measure how much work a model needs more than mistakes in reasoning. `play` is
-  cut most often. Opus 5.6 is hardly cut at all; nearly all the points it loses are in `search` and the eight short dilemmas. See [E17](docs/experiments/draft-0.6/E17-calibration.md) and "Known limits" in the [specification](civicreason/SPEC.md).
+  ran out of tokens, so for them these types measure how much work a model needs more than mistakes in reasoning. `play`,
+  `agenda`, `impossible` and `principles` are cut most often. Opus 5.6 is hardly cut at all; nearly all the points it loses are in `search` and the eight short dilemmas. See [E17](docs/experiments/draft-0.6/E17-calibration.md) and "Known limits" in the [specification](civicreason/SPEC.md).
 
 ## Reading a result
 
@@ -102,19 +102,19 @@ Every column and label of the output is explained in [docs/scoring.md](docs/scor
 Ten configurations on all 30 modules at the six levels of draft 0.6, one scenario for each module and level. It is illustrative and not a result of the benchmark.
 Tiers, levels and the settings of every run are in [docs/leaderboard.md](docs/leaderboard.md), with the older pilots of drafts 0.5 and 0.3, which cannot be compared with this one.
 
-![Share right by level for ten configurations](docs/experiments/draft-0.6/E17-by-level.svg)
+![Share right by level for ten configurations](docs/experiments/before-1.0/E23-by-level.svg)
 
 | Rank | Model | Setting | Levels cleared, of 6 (95% range) | Within 32,000 tokens |
 |---:|---|---|---|---:|
 | 1 | `anthropic/claude-opus-5.6` | high | 5.83 (5.71 to 5.95) | 4.18 |
-| 1 | `anthropic/claude-opus-5.6` | low | 5.73 (5.59 to 5.87) | 4.68 |
-| 3 | `anthropic/claude-sonnet-5.6` | low | 5.41 (5.24 to 5.57) | 3.71 |
-| 3 | `anthropic/claude-fable-5.2` | high | 5.20 (5.00 to 5.41) | 3.61 |
-| 3 | `anthropic/claude-sonnet-5.6` | high | 5.05 (4.83 to 5.27) | 3.73 |
+| 1 | `anthropic/claude-opus-5.6` | low | 5.73 (5.59 to 5.87) | 4.75 |
+| 3 | `anthropic/claude-sonnet-5.6` | low | 5.50 (5.35 to 5.66) | 3.71 |
+| 3 | `anthropic/claude-fable-5.2` | high | 5.30 (5.12 to 5.49) | 3.61 |
+| 3 | `anthropic/claude-sonnet-5.6` | high | 5.22 (5.00 to 5.43) | 3.73 |
 | 6 | `anthropic/claude-haiku-5.5` | low | 3.53 (3.30 to 3.77) | 3.23 |
-| 7 | `Qwen/Qwen4-35B-A3B` ‡ | server default | 2.25 (2.05 to 2.44) | 2.25 |
-| 8 | `google/gemma-4-26B-A4B-it` ‡ | no thinking | 1.84 (1.63 to 2.06) | 1.84 |
-| 8 | `google/gemma-4-26B-A4B-it` ‡ | thinking | 1.76 (1.53 to 1.98) | 1.76 |
+| 7 | `Qwen/Qwen4-35B-A3B` ‡ | server default | 2.26 (2.07 to 2.45) | 2.26 |
+| 8 | `google/gemma-4-26B-A4B-it` ‡ | no thinking | 1.85 (1.64 to 2.07) | 1.85 |
+| 8 | `google/gemma-4-26B-A4B-it` ‡ | thinking | 1.82 (1.60 to 2.03) | 1.82 |
 | 10 | `ibm-granite/granite-4.1-8b` ‡ | none | 1.14 (0.97 to 1.31) | 1.14 |
 
 Entries that cannot be told apart from one with a better rank share its rank. ‡ Run with a limit of 32,000 output tokens (128,000 for the others) and partly from 4-bit files; use

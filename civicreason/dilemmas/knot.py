@@ -280,7 +280,7 @@ def questions(w, ans):
     q = [f"Question. (1) Which steps should {w['polity']} put forward, and in which order, for the highest {'average ' if w['event'] else ''}result?" + (" The average is taken over the event happening or not, by its chance." if w["event"] else "") + so.averaged(w)
          + f" An order has from 1 to {w['steps']} different measures. Credit grows with what an order brings, so a good order that is not the best earns part.",
          "(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it?"
-         + ("" if w["z"]["hide"] == 0 else " Name the likeliest answer for all of them together.") + f" Write A for {P[0]}, B for {P[1]} and C for {P[2]}: for example \"AC\" if {P[0]} and {P[2]} block it and no other party does, \"nobody\" if none does."]
+         + ("" if w["z"]["hide"] == 0 else " For each step by itself, name the set of blocking parties that is likeliest as a whole.") + f" Write A for {P[0]}, B for {P[1]} and C for {P[2]}: for example \"AC\" if {P[0]} and {P[2]} block it and no other party does, \"nobody\" if none does."]
     q += [f"{'abcd'[i]}) The step brings {so.change(x['do'])}. Veto: {', '.join(P[p] for p in x['veto'])}. They find {so.figures(x['s'])}." for i, x in enumerate(w["blocks"])]
     q.append('The two parts count the same. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": [' + ", ".join(f'"<{"abcd"[i]}>"' for i in range(len(w["blocks"]))) + "]}")
     return [{"q": "\n".join(q), "answer": ans, "final": json.dumps({"order": [f"M{m + 1}" for m in w["best"][0]], "blocks": ans["blocks"]}), "w": w}]

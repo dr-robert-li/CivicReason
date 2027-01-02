@@ -93,7 +93,7 @@ def text(d):
     n = len(d["worth"][0])
     N = table.LETTERS[:n]
     line = lambda side: ", ".join(f"{N[a]}{N[b]} {v}" for w, a, b, v in d["bonus"] if w == side) or "none"
-    return (f"Two powers, Red and Blue, claim {n} sites on a moon that nobody owns. The rule is first come, first served, the same for both, and it still favours one of them. They take turns, Red first, and each turn claims one site that is still free, until none is left. A site is not worth the same to both.\n\n"
+    return (f"Two powers, Red and Blue, claim {n} sites on a moon that nobody owns. The rule is first come, first served, the same for both, and it still favours one of them. They take turns, Red first, and each turn claims one site that is still free, until none is left. A site may be worth more to one than to the other.\n\n"
             "| Site | Worth to Red | Worth to Blue |\n|---|---|---|\n" + "\n".join(f"| {N[i]} | {d['worth'][0][i]} | {d['worth'][1][i]} |" for i in range(n))
             + f"\n\nSome pairs of sites carry a bonus for one of the two powers only, which gets it if it holds both sites of the pair. The other power can stop that by taking one of them, but gets no bonus for it.\nBonuses for Red: {line(0)}.\nBonuses for Blue: {line(1)}.\n\n"
             "A power's result is the worth to it of the sites it holds plus its bonuses. Each power wants its own result minus the other's to be as large as possible, knows all these figures, and always plays its best.\n\n"

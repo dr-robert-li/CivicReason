@@ -1,4 +1,14 @@
-# E10. Do levels 8 to 10 get deeper, or only larger? (2026-12-25)
+# E10: Do levels 8 to 10 get deeper, or only larger?
+
+| Record | |
+|---|---|
+| Question | do levels 8 to 10 get deeper, or only larger? |
+| Dates | 2026-12-25 |
+| Asked | nobody; replies of E9 read again |
+| Rule set | afterwards |
+| Data | `runs/base/` |
+| Outcome | mostly larger; depth to be added and tested |
+| Not shown | that depth is harder |
 
 - Question: the levels were meant to grow in breadth and in depth. Do they, above level 7?
 - Read: the level tables in the specification and in the code, and the baseline ([E9](../calibration/E9-full-baseline.md)), six Claude settings, one scenario a cell. The question was asked after the

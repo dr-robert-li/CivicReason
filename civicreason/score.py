@@ -19,8 +19,7 @@ no-answer rate (share of its items without a parseable answer) and the answered-
 over the answered items alone). Themes cut across the tree and are reported in a table of their own.
 `python -m civicreason.trace` walks the tree down to the stored traces.
 
-Truncation is decided here from the fields stored with each row (finish reason, completion tokens, the output cap
-sent), so a result file is scored by the same rule whenever and under whatever cap it was written. A table by level
+A reply is truncated when the endpoint says it stopped for length, and only then. A table by level
 shows, beside each score, how many responses were truncated and what the score is within 16,000, 32,000, 64,000
 and 128,000 output tokens.
 """
@@ -37,7 +36,6 @@ from civicreason import __version__
 
 CONFIG = json.loads((Path(__file__).parent / "config.json").read_text())
 OUTCOMES = ("answered", "no_answer", "truncated", "timeout", "api_error")
-TRUNCATED_AT = 0.95  # a reply that used this share of its output cap or more is truncated, whatever the endpoint said
 CENSORED = 0.10  # a score is marked censored when more than this share of the responses it rests on is truncated
 EARLY = 0.10  # --stop-early ends a run after two levels running with a mean score under this
 OLD_LEVELS = 10  # the Core's levels in files written before version 0.6, whose rows have no `point`
@@ -119,30 +117,23 @@ def parseable(answer):
         return False
 
 
-def cut(finish_reason, used=None, cap=None):
-    """The truncation rule, applied here and not left to the endpoint's flag: the reply stopped for length, or it used
-    at least TRUNCATED_AT of the output cap it was run at (`used` completion tokens of `cap`)."""
-    return finish_reason == "length" or bool(used and cap and used >= TRUNCATED_AT * cap)
-
-
 def cut_short(r):
-    """A stored row whose reply stopped for length before the truncation line of the cap it was sent: the cap did not
-    stop it, so the served context window or the model's own output limit did."""
+    """A stored row whose reply stopped for length before the cap it was sent: the cap did not stop it, so the served context window or the model's own output limit did."""
     used, c = tokens(r), cap(r)
-    return r.get("finish_reason") == "length" and bool(used and c and used < TRUNCATED_AT * c)
+    return r.get("finish_reason") == "length" and bool(used and c and used < c)
 
 
-def classify(content, finish_reason, score_fn, error=None, used=None, cap=None):
+def classify(content, finish_reason, score_fn, error=None):
     """-> (text of the last FINAL line or None, outcome, score in [0, 1]).
 
-    Mechanical only, no guess at why an answer is missing: a reply that was cut (see `cut`) is `truncated` whatever
+    Mechanical only, no guess at why an answer is missing: a reply that stopped for length is `truncated` whatever
     it holds; otherwise `answered` is a FINAL line that parses and `no_answer` is a reply without one. Only
     `answered` can score above 0. `api_error` is a failed request: it is tried again on resume and is never scored.
     """
     if error:
         return None, "api_error", 0.0
     answer = final_line(content)
-    if cut(finish_reason, used, cap):
+    if finish_reason == "length":
         return answer, "truncated", 0.0
     if answer is None or not parseable(answer):
         return answer, "no_answer", 0.0
@@ -172,9 +163,8 @@ def thought(r):
 
 
 def judged(r):
-    """A stored row under the truncation rule: a reply recorded as complete that the rule finds cut is `truncated`
-    and scores 0. This is how a file written before the rule is scored by it without being run again."""
-    if r.get("outcome") in ("answered", "no_answer") and cut(r.get("finish_reason"), tokens(r), cap(r)):
+    """A stored row under the truncation rule: a reply recorded as complete that stopped for length is `truncated` and scores 0."""
+    if r.get("outcome") in ("answered", "no_answer") and r.get("finish_reason") == "length":
         return {**r, "outcome": "truncated", "score": 0.0}
     return r
 
@@ -681,8 +671,8 @@ def render(table, sums):
                        f"{nr(k['reasoning_median']):>8} {nr(k['answer_median']):>7} {nr(k['reasoning_share'] and pct(k['reasoning_share'])):>6} " + " ".join(f"{na(r['within'][str(b)]):>8}" for b in BUDGETS)
                        + ("  CENSORED" if r["censored"] else "" if r["responses"] else "  NOT SENT"))
         if s["levels"]:
-            out.append(f"  (n responses; own, search: the two questions of a Dilemmas scenario at that level, each alone, the level's score being their mean; w: Wilson interval, every item right or wrong; completed: score over responses neither truncated nor timed out; trunc: stopped for length or used "
-                       f"{TRUNCATED_AT:.0%} of the cap; no ans: complete without a usable answer; tok p50, p90, max: output tokens per response, reasoning included; "
+            out.append(f"  (n responses; own, search: the two questions of a Dilemmas scenario at that level, each alone, the level's score being their mean; w: Wilson interval, every item right or wrong; completed: score over responses neither truncated nor timed out; trunc: stopped for length; "
+                       f"no ans: complete without a usable answer; tok p50, p90, max: output tokens per response, reasoning included; "
                        f"reas p50, ans p50, reas %: median reasoning tokens, median answer tokens and the reasoning share of the output tokens, over the responses with a reasoning count; "
                        f"n/r: not reported, the endpoint gave no reasoning count; <=N: score had the cap been N tokens, n/a when a response was truncated at a lower cap; "
                        f"CENSORED: over {CENSORED:.0%} truncated)")

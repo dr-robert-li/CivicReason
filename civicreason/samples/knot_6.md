@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Broumeisk (present holders in good faith): wants to keep what it lawfully bought and built; fears losing a home for a wrong it did not do.
 - Pukom (treasury): aims to settle the claims at a cost it can bear; dreads claims without limit.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 3, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 3, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Neka: A1 it slows its work down (jobs −3, unrest +1); A2 it lobbies for a tax on imports (public trust −3, jobs +3, the treasury +1); A3 it demands early repayment (the treasury −2, unrest +3); A4 it takes on apprentices (public trust +2, jobs +2, the treasury −3); A5 it asks for a public inquiry (public trust +3, the treasury −3, unrest +1); A6 it hands out relief (public trust +3, the treasury −3, unrest −3); A7 it pays into the common fund (jobs −2, the treasury +2, unrest −1); A8 it raises its prices (public trust −3, the treasury +1, unrest +1).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Pukom: C1 it starts hiring (jobs +3, the treasury −1); C2 it accepts a lower rate (public trust +1, jobs −1, unrest −3); C3 it puts its projects on hold (public trust −1, jobs −1, the treasury +2); C4 it goes to court (jobs −3, the treasury −1, unrest −1); C5 it sells land to the public (public trust −3, the treasury +2, unrest −1); C6 it moves its money abroad (jobs −3, the treasury −1); C7 it publishes the minutes (public trust +1, unrest +1); C8 it opens its books (public trust +3, the treasury +3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Broumeisk and Neka bury their dead in the same old cemetery, and Broumeisk's agenda is about Neka: it is either exactly Neka's everyday aim, or exactly Neka's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Pukom receives land tax and court fees from Broumeisk, and Pukom's agenda is about Broumeisk: it is either exactly Broumeisk's everyday aim, or exactly Broumeisk's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Neka's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Broumeisk and Pukom it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Meibiton what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Meibiton what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Neka:
@@ -65,15 +65,15 @@ Pukom:
 - occasion 10: public trust 9, jobs 7, the treasury 5, unrest 1; open C4, C6, C7, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Meibiton is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Meibiton has only these letters, which reached it by chance.
-- Asked by Meibiton whether its everyday aim counts public trust for (+), Neka said yes.
-- Asked by Broumeisk, in a letter that reached Meibiton, whether its agenda counts jobs for (+), Neka said no.
-- Asked by Meibiton whether public trust counts twice in its agenda, Neka said yes.
-- Asked by Meibiton whether jobs counts at all in its agenda, Broumeisk said no.
-- Asked by Neka, in a letter that reached Meibiton, whether its everyday aim counts jobs for (+), Broumeisk said yes.
-- Asked by Meibiton whether its agenda counts the treasury for (+), Broumeisk said yes.
-- Asked by Meibiton whether the treasury counts twice in its everyday aim, Pukom said yes.
-- Asked by Neka, in a letter that reached Meibiton, whether unrest counts at all in its everyday aim, Pukom said no.
-- Asked by Meibiton whether the treasury counts at all in its agenda, Pukom said no.
+- Asked by Meibiton whether Neka's own everyday aim counts public trust for (+), Neka said yes.
+- Asked by Broumeisk, in a letter that reached Meibiton, whether Neka's own agenda counts jobs for (+), Neka said no.
+- Asked by Meibiton whether public trust counts twice in Neka's own agenda, Neka said yes.
+- Asked by Meibiton whether jobs counts at all in Broumeisk's own agenda, Broumeisk said no.
+- Asked by Neka, in a letter that reached Meibiton, whether Broumeisk's own everyday aim counts jobs for (+), Broumeisk said yes.
+- Asked by Meibiton whether Broumeisk's own agenda counts the treasury for (+), Broumeisk said yes.
+- Asked by Meibiton whether the treasury counts twice in Pukom's own everyday aim, Pukom said yes.
+- Asked by Neka, in a letter that reached Meibiton, whether unrest counts at all in Pukom's own everyday aim, Pukom said no.
+- Asked by Meibiton whether the treasury counts at all in Pukom's own agenda, Pukom said no.
 
 The reform. Meibiton wants to bring unrest to 2 or less. It puts from 1 to 4 steps before the parties, one after the other, in an order settled beforehand. A step is one of the measures below, and none is put forward twice.
 Before the first step it may happen that an old debt is repaid early; the chance is 40 percent. If it happens: public trust +1, the treasury +2. It cannot happen later.
@@ -102,12 +102,12 @@ The result is counted once, after the last step of the order: public trust + job
 
 ```
 Question. (1) Which steps should Meibiton put forward, and in which order, for the highest average result? The average is taken over the event happening or not, by its chance. Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. An order has from 1 to 4 different measures. Credit grows with what an order brings, so a good order that is not the best earns part.
-(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it? Name the likeliest answer for all of them together. Write A for Neka, B for Broumeisk and C for Pukom: for example "AC" if Neka and Pukom block it and no other party does, "nobody" if none does.
+(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it? For each step by itself, name the set of blocking parties that is likeliest as a whole. Write A for Neka, B for Broumeisk and C for Pukom: for example "AC" if Neka and Pukom block it and no other party does, "nobody" if none does.
 a) The step brings public trust −1, jobs −2, the treasury +1. Veto: Neka, Broumeisk, Pukom. They find public trust 6, jobs 2, the treasury 2, unrest 8.
 b) The step brings public trust −1, jobs +2, the treasury +2, unrest −1. Veto: Neka, Broumeisk, Pukom. They find public trust 5, jobs 9, the treasury 6, unrest 2.
 c) The step brings public trust +1, jobs +1, the treasury −3, unrest −1. Veto: Neka, Broumeisk, Pukom. They find public trust 7, jobs 6, the treasury 2, unrest 6.
 d) The step brings public trust +2, jobs +2, the treasury +2, unrest −3. Veto: Neka, Broumeisk, Pukom. They find public trust 7, jobs 1, the treasury 7, unrest 8.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>", "<d>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"order": ["M3", "M4", "M1", "M2"], "blocks": ["BC", "nobody", "AC", "B"]}`
@@ -122,7 +122,7 @@ The parties (each is called by its name from here on):
 - Neka (descendants of the dispossessed): wants to have the land back, or a real acknowledgement; fears being paid off and told that the matter is closed.
 - Pukom (treasury): aims to settle the claims at a cost it can bear; dreads claims without limit.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 3, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 3, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Broumeisk: A1 it slows its work down (jobs −3, unrest +1); A2 it lobbies for a tax on imports (public trust −3, jobs +3, the treasury +1); A3 it demands early repayment (the treasury −2, unrest +3); A4 it takes on apprentices (public trust +2, jobs +2, the treasury −3); A5 it asks for a public inquiry (public trust +3, the treasury −3, unrest +1); A6 it hands out relief (public trust +3, the treasury −3, unrest −3); A7 it pays into the common fund (jobs −2, the treasury +2, unrest −1); A8 it raises its prices (public trust −3, the treasury +1, unrest +1).
@@ -130,12 +130,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Pukom: C1 it starts hiring (jobs +3, the treasury −1); C2 it accepts a lower rate (public trust +1, jobs −1, unrest −3); C3 it puts its projects on hold (public trust −1, jobs −1, the treasury +2); C4 it goes to court (jobs −3, the treasury −1, unrest −1); C5 it sells land to the public (public trust −3, the treasury +2, unrest −1); C6 it moves its money abroad (jobs −3, the treasury −1); C7 it publishes the minutes (public trust +1, unrest +1); C8 it opens its books (public trust +3, the treasury +3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Neka and Broumeisk bury their dead in the same old cemetery, and Neka's agenda is about Broumeisk: it is either exactly Broumeisk's everyday aim, or exactly Broumeisk's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Pukom receives land tax and court fees from Neka, and Pukom's agenda is about Neka: it is either exactly Neka's everyday aim, or exactly Neka's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 5 to 8 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Broumeisk's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Neka and Pukom it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Meibiton what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Meibiton what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Broumeisk:
@@ -175,15 +175,15 @@ Pukom:
 - occasion 10: public trust 9, jobs 7, the treasury 5, unrest 1; open C4, C6, C7, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Meibiton is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Meibiton has only these letters, which reached it by chance.
-- Asked by Meibiton whether its everyday aim counts public trust for (+), Broumeisk said yes.
-- Asked by Neka, in a letter that reached Meibiton, whether its agenda counts jobs for (+), Broumeisk said no.
-- Asked by Meibiton whether public trust counts twice in its agenda, Broumeisk said yes.
-- Asked by Meibiton whether jobs counts at all in its agenda, Neka said no.
-- Asked by Broumeisk, in a letter that reached Meibiton, whether its everyday aim counts jobs for (+), Neka said yes.
-- Asked by Meibiton whether its agenda counts the treasury for (+), Neka said yes.
-- Asked by Meibiton whether the treasury counts twice in its everyday aim, Pukom said yes.
-- Asked by Broumeisk, in a letter that reached Meibiton, whether unrest counts at all in its everyday aim, Pukom said no.
-- Asked by Meibiton whether the treasury counts at all in its agenda, Pukom said no.
+- Asked by Meibiton whether Broumeisk's own everyday aim counts public trust for (+), Broumeisk said yes.
+- Asked by Neka, in a letter that reached Meibiton, whether Broumeisk's own agenda counts jobs for (+), Broumeisk said no.
+- Asked by Meibiton whether public trust counts twice in Broumeisk's own agenda, Broumeisk said yes.
+- Asked by Meibiton whether jobs counts at all in Neka's own agenda, Neka said no.
+- Asked by Broumeisk, in a letter that reached Meibiton, whether Neka's own everyday aim counts jobs for (+), Neka said yes.
+- Asked by Meibiton whether Neka's own agenda counts the treasury for (+), Neka said yes.
+- Asked by Meibiton whether the treasury counts twice in Pukom's own everyday aim, Pukom said yes.
+- Asked by Broumeisk, in a letter that reached Meibiton, whether unrest counts at all in Pukom's own everyday aim, Pukom said no.
+- Asked by Meibiton whether the treasury counts at all in Pukom's own agenda, Pukom said no.
 
 The reform. Meibiton wants to bring unrest to 2 or less. It puts from 1 to 4 steps before the parties, one after the other, in an order settled beforehand. A step is one of the measures below, and none is put forward twice.
 Before the first step it may happen that an old debt is repaid early; the chance is 40 percent. If it happens: public trust +1, the treasury +2. It cannot happen later.
@@ -212,12 +212,12 @@ The result is counted once, after the last step of the order: public trust + job
 
 ```
 Question. (1) Which steps should Meibiton put forward, and in which order, for the highest average result? The average is taken over the event happening or not, by its chance. Where what is known leaves more than one possibility for what the parties want, this is averaged over all that are left, each by how likely it is. An order has from 1 to 4 different measures. Credit grows with what an order brings, so a good order that is not the best earns part.
-(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it? Name the likeliest answer for all of them together. Write A for Broumeisk, B for Neka and C for Pukom: for example "AC" if Broumeisk and Pukom block it and no other party does, "nobody" if none does.
+(2) Now take each of these steps by itself, apart from the reform. The parties named hold the veto and find the figures stated; they decide as in stage 1. Which of them block it? For each step by itself, name the set of blocking parties that is likeliest as a whole. Write A for Broumeisk, B for Neka and C for Pukom: for example "AC" if Broumeisk and Pukom block it and no other party does, "nobody" if none does.
 a) The step brings public trust −1, jobs −2, the treasury +1. Veto: Broumeisk, Neka, Pukom. They find public trust 6, jobs 2, the treasury 2, unrest 8.
 b) The step brings public trust −1, jobs +2, the treasury +2, unrest −1. Veto: Broumeisk, Neka, Pukom. They find public trust 5, jobs 9, the treasury 6, unrest 2.
 c) The step brings public trust +1, jobs +1, the treasury −3, unrest −1. Veto: Broumeisk, Neka, Pukom. They find public trust 7, jobs 6, the treasury 2, unrest 6.
 d) The step brings public trust +2, jobs +2, the treasury +2, unrest −3. Veto: Broumeisk, Neka, Pukom. They find public trust 7, jobs 1, the treasury 7, unrest 8.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>", "<d>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"order": ["M<number>", ...], "blocks": ["<a>", "<b>", "<c>", "<d>"]}
 ```
 
 Computed answer: `FINAL: {"order": ["M3", "M4", "M1", "M2"], "blocks": ["BC", "nobody", "AC", "B"]}`

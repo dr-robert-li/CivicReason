@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Moskux (families who stay): hopes to have a good school close to home; worries about being left in one that others have fled.
 - Laemeith (popular schools): aims to keep the conditions that made it succeed; dreads being reshaped by quota.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 4, the treasury 4, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 4, the treasury 4, unrest 6. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Heipoux: A1 it pays into the common fund (jobs −3, the treasury +1, unrest −1); A2 it lends its own staff (public trust +1, jobs −1, the treasury +3); A3 it raises its prices (public trust −2, the treasury +1, unrest +1); A4 it signs a quiet side agreement (public trust −1, jobs +2, unrest −2); A5 it moves its money abroad (jobs −2, the treasury −2); A6 it demands early repayment (the treasury −1, unrest +1); A7 it sells land to the public (public trust −1, the treasury +2, unrest −1); A8 it pays a bonus to its own people (public trust −3, jobs +1, the treasury −2).
@@ -20,9 +20,9 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Laemeith: C1 it calls its people out on the streets (public trust −2, the treasury −3, unrest +1); C2 it asks for a public inquiry (public trust +1, the treasury −1, unrest +2); C3 it hands out relief (public trust +2, the treasury −2, unrest −3); C4 it opens its books (public trust +3, the treasury +3); C5 it starts hiring (jobs +3, the treasury −2); C6 it takes on apprentices (public trust +2, jobs +2, the treasury −2); C7 it publishes the minutes (public trust +2, unrest +1); C8 it lobbies for a tax on imports (public trust −1, jobs +3, the treasury +2).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 
-Nobody has told Krugufys what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Krugufys what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Heipoux:
@@ -69,15 +69,15 @@ Laemeith:
 - public trust 1, jobs 1, the treasury 4, unrest 8; open C4, C5, C6, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Krugufys is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Krugufys has only these letters, which reached it by chance.
-- Asked by Krugufys whether the treasury counts twice in its agenda, Heipoux said yes.
-- Asked by Laemeith, in a letter that reached Krugufys, whether jobs counts at all in its everyday aim, Heipoux said no.
-- Asked by Krugufys whether unrest counts twice in its agenda, Heipoux said yes.
-- Asked by Krugufys whether its agenda counts unrest for (+), Moskux said no.
-- Asked by Laemeith, in a letter that reached Krugufys, whether its everyday aim counts public trust for (+), Moskux said no.
-- Asked by Krugufys whether jobs counts twice in its everyday aim, Moskux said yes.
-- Asked by Krugufys whether its agenda counts jobs for (+), Laemeith said yes.
-- Asked by Heipoux, in a letter that reached Krugufys, whether its agenda counts unrest for (+), Laemeith said no.
-- Asked by Krugufys whether unrest counts twice in its agenda, Laemeith said no.
+- Asked by Krugufys whether the treasury counts twice in Heipoux's own agenda, Heipoux said yes.
+- Asked by Laemeith, in a letter that reached Krugufys, whether jobs counts at all in Heipoux's own everyday aim, Heipoux said no.
+- Asked by Krugufys whether unrest counts twice in Heipoux's own agenda, Heipoux said yes.
+- Asked by Krugufys whether Moskux's own agenda counts unrest for (+), Moskux said no.
+- Asked by Laemeith, in a letter that reached Krugufys, whether Moskux's own everyday aim counts public trust for (+), Moskux said no.
+- Asked by Krugufys whether jobs counts twice in Moskux's own everyday aim, Moskux said yes.
+- Asked by Krugufys whether Laemeith's own agenda counts jobs for (+), Laemeith said yes.
+- Asked by Heipoux, in a letter that reached Krugufys, whether Laemeith's own agenda counts unrest for (+), Laemeith said no.
+- Asked by Krugufys whether unrest counts twice in Laemeith's own agenda, Laemeith said no.
 
 The decision. Krugufys does not decide round by round. It fixes one standing policy now, and the policy says which measure is taken in each round. There are 5 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Krugufys takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -113,7 +113,7 @@ Question. (1) Which policy has the highest average result after 5 rounds? Where 
 - breaks down: at the end of some round, however late, unrest stands at 10 and public order breaks down.
 What is the fate of P1 and P4, each starting from the figures as they stand now? Name the likeliest fate for each, given what is known.
 And the tipping point of P3: suppose unrest stood at another figure now, with the other three figures as stated. What is the lowest starting figure for unrest, from 0 to 10, with which P3 breaks down if followed for ever? Only the end of a round counts, so a start at 10 is not yet a breakdown; and a policy that breaks down from one figure need not do so from every higher one. If it breaks down from none of them, the answer is "never". Name the likeliest, given what is known.
-Parts (1) and (2) count the same, and within (2) every answer counts the same. End with a last line in exactly this form: FINAL: {"best": "P<number>", "fate": {"P1": "<fate>", "P4": "<fate>"}, "tipping": "<number or never>"}
+Parts (1) and (2) count the same, and within (2) every answer counts the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"best": "P<number>", "fate": {"P1": "<fate>", "P4": "<fate>"}, "tipping": "<number or never>"}
 ```
 
 Computed answer: `FINAL: {"best": "P2", "fate": {"P1": "settles", "P4": "circles"}, "tipping": "7"}`

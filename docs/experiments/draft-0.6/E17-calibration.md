@@ -1,5 +1,15 @@
 # E17: calibration of draft 0.6, and how many levels it needs
 
+| Record | |
+|---|---|
+| Question | Calibration of the 30 types and the number of levels, on two sets of cases; live play |
+| Dates | 2026-12-26 to 2026-12-29 |
+| Asked | Claude Opus 5.6 and Sonnet 5.6 at high and low effort, Fable 5.2 high, Haiku 5.5 low; Granite 4.1 8B, Gemma 4 26B with and without thinking, Qwen4 35B |
+| Rule set | before any result |
+| Data | `runs/d06/` |
+| Outcome | six levels stay: five, chosen on set A, did not hold on set B. Six types reworked, `play` still does not fit; live play stays apart. The two sets agree within 2 points for nine of ten settings |
+| Not shown | that six levels are better than another number; single cells have one scenario |
+
 Written before any of its cases were made. The rules for the number of levels are those of [E16](E16-design.md); this page says how they are worked out.
 
 ## Cases

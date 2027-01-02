@@ -31,6 +31,8 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
 - Slow models can take over an hour per question. Replies are read as a stream, so `--timeout` (default six
   hours) is the longest wait for the next piece of a reply, not for the whole reply. A request the server took
   and then left unanswered for that long is a `timeout`: it scores zero and is not asked again.
+- Before the first request every scenario of the run is made, on all cores: about 40 minutes of processor time for the whole
+  benchmark, five minutes on twelve cores. A resumed run does it again.
 - `--concurrency N` keeps N requests in flight at once (default 1: one request at a time). A local
   server can generate for several requests at close to the cost of one, and a slow model otherwise takes days
   over the benchmark. The server has to serve N requests at the same time, each with the full window of 128,000
@@ -56,7 +58,7 @@ python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out 
   run stopped. Run the same command without the option to send the rest. A run that is cut off for another reason
   is not a fair sample, since it holds only the lower levels.
 - `--extra '{"top_k": 40}'` adds fields to every request. `--seeds 7,8,9` uses other scenarios.
-- `--seeds-file PATH` uses seeds that are not to be published, such as those of a leaderboard; the ones in the config are for practice. The file
+- `--seeds-file PATH` uses seeds that are not to be published, such as the benchmark's own held-back set; the ones in the config are the public set, which anyone can run and check. The file
   holds whole numbers separated by spaces, commas or lines, and has to lie outside the repository. The result file gets the
   sha256 of the list (`seeds_sha256`), and in place of a seed its number in the list: `robust/p7/1f2e3d4c_3/q0` is the third seed of the list
   whose sha256 starts with `1f2e3d4c`. The endpoint is sent that number too, as the sampling seed. Two
@@ -195,7 +197,7 @@ Without any model:
 
 ```
 python -m civicreason.run --demo      # runner and scorer against a fake local server
-python -m civicreason.run --sizes     # how long the prompts are (makes every scenario, which takes some minutes)
+python -m civicreason.run --sizes     # how long the prompts are (makes every scenario first, see above)
 python -m civicreason.run --samples civicreason/samples   # write readable samples
 ```
 

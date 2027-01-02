@@ -1,4 +1,14 @@
-# E8. Core, Frontier and token budgets (2026-12-24)
+# E8: Core, Frontier and token budgets
+
+| Record | |
+|---|---|
+| Question | one count or two, and does time belong in it? |
+| Dates | 2026-12-24 |
+| Asked | nobody; stored replies read again |
+| Rule set | afterwards |
+| Data | stored runs up to 2026-12-24 |
+| Outcome | two counts; tokens beside them, no time |
+| Not shown | the runs were not made for this and efforts may differ |
 
 Decisions on the form of the score, with what was looked at. The figures were read before any rule was written.
 

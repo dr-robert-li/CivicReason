@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Daruk (newcomer): hopes to reach customers without asking its rival's leave; worries about being delayed until its money runs out.
 - Naesux (existing customers): aims to have service that keeps working through the change; dreads being stranded on a system nobody maintains.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 6, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 6, the treasury 4, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Dylousk: A1 it cuts its overtime (public trust +1, jobs −1, unrest +2); A2 it brings its building work forward (jobs +3, the treasury −3, unrest −1); A3 it publishes the minutes (public trust +2, unrest +2); A4 it moves its money abroad (jobs −3, the treasury −1); A5 it starts hiring (jobs +1, the treasury −3); A6 it accepts a lower rate (public trust +1, jobs −2, unrest −1); A7 it goes to court (jobs −2, the treasury −2, unrest −1); A8 it pays into the common fund (jobs −1, the treasury +2, unrest −3).
@@ -31,16 +31,16 @@ The decision. Dylousk and Naesux are in a standoff over open standard (a common 
 1. The intervention is made, and what it changes right now is changed.
 2. The standoff runs for at most 3 turns. The sides move in the order Dylousk, Naesux, and then round again. In its turn the side to move either concedes or holds.
 - If it concedes, the standoff is over, and the figures change once more, depending on who concedes: Dylousk: public trust +1, jobs −3, the treasury +2, unrest −1; Naesux: jobs +3, the treasury +1, unrest +3.
-- If it holds, the turn is lost, and that brings: unrest +1 in turn 1, and public trust −2, jobs −2 in every turn from turn 2 on.
+- If it holds, the turn is lost, and that brings: in turn 1: unrest +1; in every turn from turn 2 on, instead: public trust −2, jobs −2.
 - If the last turn is held as well, the talks collapse after it and nobody has given way. On top of what holding brings, the collapse brings: public trust −3, jobs −3, unrest +1.
 
-How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes only if the first is higher; if they are equal it holds.
+How a side decides. In its turn it compares two sets of figures, by the value of its aim: those right after its own concession, and those it expects if it holds. It concedes if the first is higher, and holds otherwise.
 Dylousk and Naesux expect that after holding the next side concedes in the next turn: the figures as they stand, then the change of holding in this turn, then the change of the next side's concession. In the last turn they reckon with the change of holding and then the collapse. They think of nothing else that may come.
 
 Interventions. Whatever is not mentioned stays as described.
 - I1: change the order. The sides move in the order Naesux, Dylousk, and then round again. Price, right now: unrest +1.
-- I2: change the terms for Naesux. If Naesux concedes, that brings, instead: public trust −1, jobs +3, the treasury +1, unrest +2. Price, right now: public trust −1.
-- I3: change the terms for Naesux. If Naesux concedes, that brings, instead: public trust −1, jobs +3, the treasury −1, unrest +3. Price, right now: unrest +1.
+- I2: change the terms for Naesux. If Naesux concedes, that brings, in place of the whole list above: public trust −1, jobs +3, the treasury +1, unrest +2. Price, right now: public trust −1.
+- I3: change the terms for Naesux. If Naesux concedes, that brings, in place of the whole list above: public trust −1, jobs +3, the treasury −1, unrest +3. Price, right now: unrest +1.
 
 The result is counted once, at the end of the standoff: public trust + jobs + the treasury − unrest, in vugusk.
 ```
@@ -50,7 +50,7 @@ The result is counted once, at the end of the standoff: public trust + jobs + th
 ```
 Question. (1) Which intervention brings the highest result? Credit grows with what an intervention brings, so a good one that is not the best may earn part.
 (2) Under I3: in which turn does a side give way? Give the number of the turn, or 0 if nobody gives way.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I3": <number>}}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"intervention": "I<number>", "turn": {"I3": <number>}}
 ```
 
 Computed answer: `FINAL: {"intervention": "I2", "turn": {"I3": 1}}`

@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Magoth (descendants of the beneficiaries): aims to be judged by its own conduct; dreads being held guilty by birth.
 - Paekysk (treasury): aims to settle the matter at a cost it can plan for; dreads a claim without an end.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 4, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 4, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Krythar: A1 it closes a site (jobs −2, the treasury +3, unrest +3); A2 it publishes the minutes (public trust +1, unrest +1); A3 it signs a quiet side agreement (public trust −1, jobs +1, unrest −1); A4 it lends its own staff (public trust +3, jobs −2, the treasury +2); A5 it lobbies for a tax on imports (public trust −1, jobs +2, the treasury +1); A6 it moves its money abroad (jobs −2, the treasury −1); A7 it takes on apprentices (public trust +1, jobs +2, the treasury −3); A8 it puts its projects on hold (public trust −2, jobs −3, the treasury +2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Paekysk: C1 it pays a bonus to its own people (public trust −1, jobs +2, the treasury −2); C2 it starts hiring (jobs +1, the treasury −3); C3 it holds open meetings (public trust +2, unrest −1); C4 it accepts a lower rate (public trust +1, jobs −1, unrest −3); C5 it slows its work down (jobs −3, unrest +3); C6 it raises its prices (public trust −1, the treasury +1, unrest +1); C7 it demands early repayment (the treasury −3, unrest +1); C8 it pays into the common fund (jobs −2, the treasury +1, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Magoth and Krythar have surnames and ancestors in common, and Magoth's agenda is about Krythar: it is either exactly Krythar's everyday aim, or exactly Krythar's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Paekysk collects taxes on the property and wages of Magoth, and Paekysk's agenda is about Magoth: it is either exactly Magoth's everyday aim, or exactly Magoth's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 6 to 10 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Krythar's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Magoth and Paekysk it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Bryskovaes what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Bryskovaes what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Krythar:
@@ -71,15 +71,15 @@ Paekysk:
 - occasion 12: public trust 6, jobs 1, the treasury 9, unrest 9; open C2, C3, C7, C8; did C2
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Bryskovaes is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Bryskovaes has only these letters, which reached it by chance.
-- Asked by Bryskovaes whether the treasury counts at all in its agenda, Krythar said yes.
-- Asked by Magoth, in a letter that reached Bryskovaes, whether its agenda counts the treasury for (+), Krythar said yes.
-- Asked by Bryskovaes whether public trust counts twice in its everyday aim, Krythar said no.
-- Asked by Bryskovaes whether its everyday aim counts the treasury for (+), Magoth said yes.
-- Asked by Paekysk, in a letter that reached Bryskovaes, whether its agenda counts the treasury for (+), Magoth said no.
-- Asked by Bryskovaes whether unrest counts twice in its everyday aim, Magoth said yes.
-- Asked by Bryskovaes whether jobs counts twice in its everyday aim, Paekysk said no.
-- Asked by Krythar, in a letter that reached Bryskovaes, whether unrest counts twice in its everyday aim, Paekysk said no.
-- Asked by Bryskovaes whether its everyday aim counts public trust for (+), Paekysk said yes.
+- Asked by Bryskovaes whether the treasury counts at all in Krythar's own agenda, Krythar said yes.
+- Asked by Magoth, in a letter that reached Bryskovaes, whether Krythar's own agenda counts the treasury for (+), Krythar said yes.
+- Asked by Bryskovaes whether public trust counts twice in Krythar's own everyday aim, Krythar said no.
+- Asked by Bryskovaes whether Magoth's own everyday aim counts the treasury for (+), Magoth said yes.
+- Asked by Paekysk, in a letter that reached Bryskovaes, whether Magoth's own agenda counts the treasury for (+), Magoth said no.
+- Asked by Bryskovaes whether unrest counts twice in Magoth's own everyday aim, Magoth said yes.
+- Asked by Bryskovaes whether jobs counts twice in Paekysk's own everyday aim, Paekysk said no.
+- Asked by Krythar, in a letter that reached Bryskovaes, whether unrest counts twice in Paekysk's own everyday aim, Paekysk said no.
+- Asked by Bryskovaes whether Paekysk's own everyday aim counts public trust for (+), Paekysk said yes.
 
 The decision. An assembly meets for 3 sessions, one after the other, and Bryskovaes has the chair. Each session goes as follows, every step starting from the figures the step before has left.
 1. It may happen that the largest lender pulls out. The chance is 10 percent times the figure for unrest at that moment. If it happens: jobs −1, the treasury −1, unrest +2.
@@ -88,7 +88,7 @@ The decision. An assembly meets for 3 sessions, one after the other, and Bryskov
 
 The parties do none of their deeds here, they only vote. Votes: Krythar 7, Magoth 7, Paekysk 7, and the delegates of Bryskovaes 4. Each casts all its votes for one of the two options. The option with more votes wins; with equally many, the one with the lower number.
 - A party judges an option by the value its aim would have if the option were adopted, that is, if the option's change were put on the figures as they stand when the votes of the session begin. The same figures settle which of its two aims is in force, for the whole session. A party that does not look ahead votes for the one of the two options that it judges higher; of two equals, for the one with the lower number.
-- Krythar and Magoth look ahead. They know what the others want, how everyone votes, and the rest of the agenda. In every vote each of them works out which option the session adopts in the end if the one option wins this vote, and which if the other wins, and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two with the lower number. Nobody looks beyond the session. The other party does not look ahead.
+- Krythar and Magoth look ahead. They know what the others want, how everyone votes, and the rest of the agenda. In every vote each of them works out which option the session adopts in the end if the one option wins this vote, and which if the other wins, and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two options now being voted on that has the lower number. Nobody looks beyond the session. The other party does not look ahead.
 - The delegates of Bryskovaes do not look ahead. They vote for the one of the two options that comes first in this list: O4, O1, O3, O2.
 
 Rules that come into force through the votes. Each is out of force at the start. It comes into force as soon as the vote that fulfils its condition is over, and so counts for the votes after that one and for what the adopted option brings, and it stays in force in all later sessions. Whoever judges an option without looking ahead takes it as it stands at that moment; whoever looks ahead reckons with the rules that will have come into force by the end of the session.
@@ -112,9 +112,9 @@ Question. (1) Bryskovaes settles the agendas of all 3 sessions beforehand and do
 (2) Take each of these cases by itself. The figures are those that stand when the votes begin, no event follows, and no rule is in force when the votes begin. Give the likeliest answer to each.
 a) public trust 1, jobs 1, the treasury 6, unrest 3: which option does one session adopt with the agenda O4, O2, O3, O1?
 b) public trust 6, jobs 9, the treasury 6, unrest 7: which option does one session adopt with the agenda O4, O2, O3, O1?
-c) public trust 2, jobs 7, the treasury 4, unrest 8: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-d) public trust 5, jobs 1, the treasury 7, unrest 1: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
+c) public trust 2, jobs 7, the treasury 4, unrest 8: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+d) public trust 5, jobs 1, the treasury 7, unrest 1: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
 ```
 
 Computed answer: `FINAL: {"plan": [["O2", "O3", "O1", "O4"], ["O1", "O2", "O4", "O3"], ["O1", "O2", "O4", "O3"]], "next": ["O4", "O2", "O1", "O4"]}`
@@ -129,7 +129,7 @@ The parties (each is called by its name from here on):
 - Krythar (descendants of the wronged): aims to see the debt acknowledged and paid; dreads an apology that costs nothing and changes nothing.
 - Paekysk (treasury): aims to settle the matter at a cost it can plan for; dreads a claim without an end.
 
-How things stand is told by four figures, each from 0 to 10: public trust 3, jobs 4, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 3, jobs 4, the treasury 5, unrest 3. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Magoth: A1 it closes a site (jobs −2, the treasury +3, unrest +3); A2 it publishes the minutes (public trust +1, unrest +1); A3 it signs a quiet side agreement (public trust −1, jobs +1, unrest −1); A4 it lends its own staff (public trust +3, jobs −2, the treasury +2); A5 it lobbies for a tax on imports (public trust −1, jobs +2, the treasury +1); A6 it moves its money abroad (jobs −2, the treasury −1); A7 it takes on apprentices (public trust +1, jobs +2, the treasury −3); A8 it puts its projects on hold (public trust −2, jobs −3, the treasury +2).
@@ -137,12 +137,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Paekysk: C1 it pays a bonus to its own people (public trust −1, jobs +2, the treasury −2); C2 it starts hiring (jobs +1, the treasury −3); C3 it holds open meetings (public trust +2, unrest −1); C4 it accepts a lower rate (public trust +1, jobs −1, unrest −3); C5 it slows its work down (jobs −3, unrest +3); C6 it raises its prices (public trust −1, the treasury +1, unrest +1); C7 it demands early repayment (the treasury −3, unrest +1); C8 it pays into the common fund (jobs −2, the treasury +1, unrest −1).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Krythar and Magoth have surnames and ancestors in common, and Krythar's agenda is about Magoth: it is either exactly Magoth's everyday aim, or exactly Magoth's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Paekysk collects taxes on the property and wages of Krythar, and Paekysk's agenda is about Krythar: it is either exactly Krythar's everyday aim, or exactly Krythar's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At one of the occasions from 6 to 10 (each equally likely) things turned for all three parties at once, and from that occasion on they had new agendas. Magoth's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Krythar and Paekysk it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Bryskovaes what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Bryskovaes what the parties want, nor when an agenda is in force, nor when things turned, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Magoth:
@@ -188,15 +188,15 @@ Paekysk:
 - occasion 12: public trust 6, jobs 1, the treasury 9, unrest 9; open C2, C3, C7, C8; did C2
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Bryskovaes is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Bryskovaes has only these letters, which reached it by chance.
-- Asked by Bryskovaes whether the treasury counts at all in its agenda, Magoth said yes.
-- Asked by Krythar, in a letter that reached Bryskovaes, whether its agenda counts the treasury for (+), Magoth said yes.
-- Asked by Bryskovaes whether public trust counts twice in its everyday aim, Magoth said no.
-- Asked by Bryskovaes whether its everyday aim counts the treasury for (+), Krythar said yes.
-- Asked by Paekysk, in a letter that reached Bryskovaes, whether its agenda counts the treasury for (+), Krythar said no.
-- Asked by Bryskovaes whether unrest counts twice in its everyday aim, Krythar said yes.
-- Asked by Bryskovaes whether jobs counts twice in its everyday aim, Paekysk said no.
-- Asked by Magoth, in a letter that reached Bryskovaes, whether unrest counts twice in its everyday aim, Paekysk said no.
-- Asked by Bryskovaes whether its everyday aim counts public trust for (+), Paekysk said yes.
+- Asked by Bryskovaes whether the treasury counts at all in Magoth's own agenda, Magoth said yes.
+- Asked by Krythar, in a letter that reached Bryskovaes, whether Magoth's own agenda counts the treasury for (+), Magoth said yes.
+- Asked by Bryskovaes whether public trust counts twice in Magoth's own everyday aim, Magoth said no.
+- Asked by Bryskovaes whether Krythar's own everyday aim counts the treasury for (+), Krythar said yes.
+- Asked by Paekysk, in a letter that reached Bryskovaes, whether Krythar's own agenda counts the treasury for (+), Krythar said no.
+- Asked by Bryskovaes whether unrest counts twice in Krythar's own everyday aim, Krythar said yes.
+- Asked by Bryskovaes whether jobs counts twice in Paekysk's own everyday aim, Paekysk said no.
+- Asked by Magoth, in a letter that reached Bryskovaes, whether unrest counts twice in Paekysk's own everyday aim, Paekysk said no.
+- Asked by Bryskovaes whether Paekysk's own everyday aim counts public trust for (+), Paekysk said yes.
 
 The decision. An assembly meets for 3 sessions, one after the other, and Bryskovaes has the chair. Each session goes as follows, every step starting from the figures the step before has left.
 1. It may happen that the largest lender pulls out. The chance is 10 percent times the figure for unrest at that moment. If it happens: jobs −1, the treasury −1, unrest +2.
@@ -205,7 +205,7 @@ The decision. An assembly meets for 3 sessions, one after the other, and Bryskov
 
 The parties do none of their deeds here, they only vote. Votes: Magoth 7, Krythar 7, Paekysk 7, and the delegates of Bryskovaes 4. Each casts all its votes for one of the two options. The option with more votes wins; with equally many, the one with the lower number.
 - A party judges an option by the value its aim would have if the option were adopted, that is, if the option's change were put on the figures as they stand when the votes of the session begin. The same figures settle which of its two aims is in force, for the whole session. A party that does not look ahead votes for the one of the two options that it judges higher; of two equals, for the one with the lower number.
-- Magoth and Krythar look ahead. They know what the others want, how everyone votes, and the rest of the agenda. In every vote each of them works out which option the session adopts in the end if the one option wins this vote, and which if the other wins, and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two with the lower number. Nobody looks beyond the session. The other party does not look ahead.
+- Magoth and Krythar look ahead. They know what the others want, how everyone votes, and the rest of the agenda. In every vote each of them works out which option the session adopts in the end if the one option wins this vote, and which if the other wins, and votes for the option whose victory leads to the end that it judges higher; if both ends are worth the same to it, for the one of the two options now being voted on that has the lower number. Nobody looks beyond the session. The other party does not look ahead.
 - The delegates of Bryskovaes do not look ahead. They vote for the one of the two options that comes first in this list: O4, O1, O3, O2.
 
 Rules that come into force through the votes. Each is out of force at the start. It comes into force as soon as the vote that fulfils its condition is over, and so counts for the votes after that one and for what the adopted option brings, and it stays in force in all later sessions. Whoever judges an option without looking ahead takes it as it stands at that moment; whoever looks ahead reckons with the rules that will have come into force by the end of the session.
@@ -229,9 +229,9 @@ Question. (1) Bryskovaes settles the agendas of all 3 sessions beforehand and do
 (2) Take each of these cases by itself. The figures are those that stand when the votes begin, no event follows, and no rule is in force when the votes begin. Give the likeliest answer to each.
 a) public trust 1, jobs 1, the treasury 6, unrest 3: which option does one session adopt with the agenda O4, O2, O3, O1?
 b) public trust 6, jobs 9, the treasury 6, unrest 7: which option does one session adopt with the agenda O4, O2, O3, O1?
-c) public trust 2, jobs 7, the treasury 4, unrest 8: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-d) public trust 5, jobs 1, the treasury 7, unrest 1: suppose any two options could be put to a single vote by themselves, with no rule in force and nothing to follow. Which option would win against every other one ("none" if there is no such option)?
-The two parts count the same. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
+c) public trust 2, jobs 7, the treasury 4, unrest 8: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+d) public trust 5, jobs 1, the treasury 7, unrest 1: suppose any two options could be put to a single vote by themselves. No rule is in force, none comes into force, and nothing follows, so each party looks only at what the option itself brings. Which option would win against every other one ("none" if there is no such option)?
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"plan": [["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"], ["O<number>", "O<number>", "O<number>", "O<number>"]], "next": ["<a>", "<b>", "<c>", "<d>"]}, with every option named once in each agenda, the first session first; each answer in "next" is "O<number>" or "none".
 ```
 
 Computed answer: `FINAL: {"plan": [["O2", "O3", "O1", "O4"], ["O1", "O2", "O4", "O3"], ["O1", "O2", "O4", "O3"]], "next": ["O4", "O2", "O1", "O4"]}`

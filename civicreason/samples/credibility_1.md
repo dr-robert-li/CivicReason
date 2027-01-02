@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Stoupoun (downstream province): wants to have a flow it can count on; fears living at the mercy of its neighbour's gates.
 - Brubes (irrigators): hopes to have water at the times its crops need it; worries about being cut first when supply is short.
 
-How things stand is told by four figures, each from 0 to 10: public trust 4, jobs 8, the treasury 7, unrest 2. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 4, jobs 8, the treasury 7, unrest 2. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Britryrk: A1 it cuts its overtime (public trust +2, jobs −1, unrest +3); A2 it demands early repayment (the treasury −1, unrest +2); A3 it slows its work down (jobs −1, unrest +2); A4 it starts hiring (jobs +1, the treasury −3); A5 it moves its money abroad (jobs −3, the treasury −2); A6 it accepts a lower rate (public trust +2, jobs −3, unrest −1); A7 it lends its own staff (public trust +3, jobs −1, the treasury +3); A8 it takes on apprentices (public trust +1, jobs +1, the treasury −3).
@@ -61,7 +61,7 @@ Question. (1) A plan is a device and the measure taken. Which plan has the highe
 (2) Who keeps faith? In each of these cases, taken by themselves, the measure named is taken in the first round, from the figures as they stand now. Does each party do in that round the deed it promised for this measure (keeps) or another one (breaks)? A wrong verdict undoes a right one, so guessing earns nothing.
 a) D2 holds and M2 is taken.
 b) D1 holds and M5 is taken.
-"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Britryrk, Stoupoun and Brubes, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": "M<number>", "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
+"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Britryrk, Stoupoun and Brubes, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": "M<number>", "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
 ```
 
 Computed answer: `FINAL: {"device": "D2", "measures": "M2", "keep": [["breaks", "keeps", "keeps"], ["keeps", "keeps", "breaks"]]}`

@@ -563,7 +563,7 @@ def names(w):
 def tell(w, now):
     """The common part of every scenario: the opening, the figures as they stand (now), what each party can do, how it chooses, and all that is known of what it wants."""
     P, z, L = names(w), w["z"], w["z"]["hide"]
-    out = engine.intro(w, positions=False) + ["", f"How things stand is told by four figures, each from 0 to 10: {figures(now)}. Whenever a change would take a figure below 0 or above 10, it stops there.", "",
+    out = engine.intro(w, positions=False) + ["", f"How things stand is told by four figures, each a whole number from 0 to 10: {figures(now)}. Whenever a change would take a figure below 0 or above 10, it stops there.", "",
           "What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:"]
     out += [f"- {P[p]}: " + "; ".join(f"{code(p, d)} it {n} ({change(w['effects'][p][d])})" for d, n in enumerate(w["deeds"][p])) + "." for p in range(3)]
     out += ["", "How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. "
@@ -571,7 +571,7 @@ def tell(w, now):
     if L < 2:
         out += ["Each party has one aim, and it never changes."]
     else:
-        out += ["Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same."]
+        out += ["Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same."]
         t = lambda p, q: (f"{w['links'][p - 1].format(a=P[0], b=P[1], c=P[2])}, and {P[p]}'s agenda is about {P[q]}: it is either exactly {P[q]}'s everyday aim, or exactly {P[q]}'s agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.")
         out += [t(p, p - 1) for p in (1, 2) if linked(L, p)]
         if z["turn"]:
@@ -584,7 +584,7 @@ def tell(w, now):
     if w.get("told"):
         out += ["", "What the parties want today is known:"] + [f"- {P[p]}: its {'aim' if L < 2 else 'everyday aim'} is {total(a)}" + ("" if L < 2 else f"; its agenda is {total(g)}, in force whenever {FIGURES[f]} is {t} or more") + "." for p, (a, g, (f, t)) in enumerate(w["truth"])]
     hidden = "what the parties want" + ("" if L < 2 else ", nor when an agenda is in force") + (", nor when things turned" if z["turn"] and len(span(z)) > 1 else "") + (", nor who tells the truth" if z["lies"] else "")
-    out += [] if w.get("told") else ["", f"Nobody has told {w['polity']} {hidden}. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were."]
+    out += [] if w.get("told") else ["", f"Nobody has told {w['polity']} {hidden}. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others{', except where an agenda is said to be about another party' if any(linked(L, p) for p in range(3)) else ''}; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty."]
     out += ["", "The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it."]
     for p in range(3):
         out += [f"{P[p]}:"] + ["- " + (f"occasion {i + 1}: " if z["turn"] else "") + f"{figures(r['s'])}; open {codes(p, r['open'])}; did {code(p, r['did'])}" for i, r in enumerate(w["record"][p])]
@@ -596,7 +596,7 @@ def tell(w, now):
             out += ["", f"What the parties said when {w['polity']} asked each of them in private. All of it is true."]
         for p in range(3):
             for a in w["said"][p]:
-                aim = "its aim" if L < 2 else ["its everyday aim", "its agenda"][a["about"]]
+                aim = f"{P[p]}'s own " + ("aim" if L < 2 else ["everyday aim", "agenda"][a["about"]])
                 asks = {"counts": f"{FIGURES[a['f']]} counts at all in {aim}", "double": f"{FIGURES[a['f']]} counts twice in {aim}", "for": f"{aim} counts {FIGURES[a['f']]} for (+)"}[a["kind"]]
                 out.append(f"- Asked " + (f"by {P[a['to']]}, in a letter that reached {w['polity']}," if a["to"] is not None else f"by {w['polity']}") + f" whether {asks}, {P[p]} said {'yes' if a['yes'] else 'no'}.")
     return out

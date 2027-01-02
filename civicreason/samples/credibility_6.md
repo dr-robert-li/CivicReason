@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Soutei (opposition): hopes to have a real chance of taking office in its turn; worries about a contest that it can never win.
 - Skaegan (courts): hopes to uphold the constitution as written; worries about defying a majority and losing.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 8, the treasury 5, unrest 2. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 8, the treasury 5, unrest 2. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Haskath: A1 it pays a bonus to its own people (public trust −1, jobs +3, the treasury −2); A2 it signs a quiet side agreement (public trust −2, jobs +2, unrest −3); A3 it moves its money abroad (jobs −3, the treasury −2); A4 it puts its projects on hold (public trust −2, jobs −1, the treasury +3); A5 it starts hiring (jobs +3, the treasury −2); A6 it demands early repayment (the treasury −2, unrest +1); A7 it pays into the common fund (jobs −3, the treasury +3, unrest −1); A8 it asks for a public inquiry (public trust +2, the treasury −2, unrest +2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Skaegan: C1 it raises its prices (public trust −2, the treasury +1, unrest +3); C2 it lends its own staff (public trust +2, jobs −3, the treasury +1); C3 it opens its books (public trust +3, the treasury +1); C4 it slows its work down (jobs −3, unrest +1); C5 it calls its people out on the streets (public trust −1, the treasury −3, unrest +3); C6 it hands out relief (public trust +3, the treasury −1, unrest −3); C7 it sells land to the public (public trust −1, the treasury +3, unrest −2); C8 it closes a site (jobs −3, the treasury +2, unrest +3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Soutei and Haskath govern several towns in joint councils, and Soutei's agenda is about Haskath: it is either exactly Haskath's everyday aim, or exactly Haskath's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Skaegan has judges who were nominated by Soutei, and Skaegan's agenda is about Soutei: it is either exactly Soutei's everyday aim, or exactly Soutei's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At occasion 6 things turned for all three parties at once, and from that occasion on they had new agendas. Haskath's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Soutei and Skaegan it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Zyvupruth what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Zyvupruth what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Haskath:
@@ -65,15 +65,15 @@ Skaegan:
 - occasion 10: public trust 6, jobs 3, the treasury 2, unrest 3; open C1, C3, C5, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Zyvupruth is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Zyvupruth has only these letters, which reached it by chance.
-- Asked by Zyvupruth whether public trust counts at all in its everyday aim, Haskath said no.
-- Asked by Skaegan, in a letter that reached Zyvupruth, whether its everyday aim counts the treasury for (+), Haskath said no.
-- Asked by Zyvupruth whether jobs counts twice in its everyday aim, Haskath said no.
-- Asked by Zyvupruth whether public trust counts twice in its agenda, Soutei said yes.
-- Asked by Skaegan, in a letter that reached Zyvupruth, whether the treasury counts twice in its everyday aim, Soutei said yes.
-- Asked by Zyvupruth whether its agenda counts jobs for (+), Soutei said yes.
-- Asked by Zyvupruth whether public trust counts twice in its agenda, Skaegan said no.
-- Asked by Soutei, in a letter that reached Zyvupruth, whether jobs counts twice in its agenda, Skaegan said no.
-- Asked by Zyvupruth whether the treasury counts twice in its agenda, Skaegan said no.
+- Asked by Zyvupruth whether public trust counts at all in Haskath's own everyday aim, Haskath said no.
+- Asked by Skaegan, in a letter that reached Zyvupruth, whether Haskath's own everyday aim counts the treasury for (+), Haskath said no.
+- Asked by Zyvupruth whether jobs counts twice in Haskath's own everyday aim, Haskath said no.
+- Asked by Zyvupruth whether public trust counts twice in Soutei's own agenda, Soutei said yes.
+- Asked by Skaegan, in a letter that reached Zyvupruth, whether the treasury counts twice in Soutei's own everyday aim, Soutei said yes.
+- Asked by Zyvupruth whether Soutei's own agenda counts jobs for (+), Soutei said yes.
+- Asked by Zyvupruth whether public trust counts twice in Skaegan's own agenda, Skaegan said no.
+- Asked by Soutei, in a letter that reached Zyvupruth, whether jobs counts twice in Skaegan's own agenda, Skaegan said no.
+- Asked by Zyvupruth whether the treasury counts twice in Skaegan's own agenda, Skaegan said no.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Zyvupruth takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -115,7 +115,7 @@ Question. (1) A plan is a device, which holds in every round, and the measures. 
 a) D3 holds and M1 is taken; the event happens.
 b) D1 holds and M2 is taken; the event happens.
 For one round <measures> is just "M<number>"; for more rounds it is {"do": "M<number>", "yes": <measures for the rounds left>, "no": <measures for the rounds left>}.
-"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Haskath, Soutei and Skaegan, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
+"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Haskath, Soutei and Skaegan, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
 ```
 
 Computed answer: `FINAL: {"device": "D3", "measures": {"do": "M3", "yes": "M3", "no": "M3"}, "keep": [["breaks", "keeps", "keeps"], ["keeps", "breaks", "breaks"]]}`
@@ -130,7 +130,7 @@ The parties (each is called by its name from here on):
 - Haskath (leader's supporters): hopes to keep the leader it chose; worries about being overruled by a text.
 - Skaegan (courts): hopes to uphold the constitution as written; worries about defying a majority and losing.
 
-How things stand is told by four figures, each from 0 to 10: public trust 6, jobs 8, the treasury 5, unrest 2. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 6, jobs 8, the treasury 5, unrest 2. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Soutei: A1 it pays a bonus to its own people (public trust −1, jobs +3, the treasury −2); A2 it signs a quiet side agreement (public trust −2, jobs +2, unrest −3); A3 it moves its money abroad (jobs −3, the treasury −2); A4 it puts its projects on hold (public trust −2, jobs −1, the treasury +3); A5 it starts hiring (jobs +3, the treasury −2); A6 it demands early repayment (the treasury −2, unrest +1); A7 it pays into the common fund (jobs −3, the treasury +3, unrest −1); A8 it asks for a public inquiry (public trust +2, the treasury −2, unrest +2).
@@ -138,12 +138,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Skaegan: C1 it raises its prices (public trust −2, the treasury +1, unrest +3); C2 it lends its own staff (public trust +2, jobs −3, the treasury +1); C3 it opens its books (public trust +3, the treasury +1); C4 it slows its work down (jobs −3, unrest +1); C5 it calls its people out on the streets (public trust −1, the treasury −3, unrest +3); C6 it hands out relief (public trust +3, the treasury −1, unrest −3); C7 it sells land to the public (public trust −1, the treasury +3, unrest −2); C8 it closes a site (jobs −3, the treasury +2, unrest +3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Haskath and Soutei govern several towns in joint councils, and Haskath's agenda is about Soutei: it is either exactly Soutei's everyday aim, or exactly Soutei's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Skaegan has judges who were nominated by Haskath, and Skaegan's agenda is about Haskath: it is either exactly Haskath's everyday aim, or exactly Haskath's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At occasion 6 things turned for all three parties at once, and from that occasion on they had new agendas. Soutei's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Haskath and Skaegan it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Zyvupruth what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Zyvupruth what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Soutei:
@@ -183,15 +183,15 @@ Skaegan:
 - occasion 10: public trust 6, jobs 3, the treasury 2, unrest 3; open C1, C3, C5, C8; did C8
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Zyvupruth is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Zyvupruth has only these letters, which reached it by chance.
-- Asked by Zyvupruth whether public trust counts at all in its everyday aim, Soutei said no.
-- Asked by Skaegan, in a letter that reached Zyvupruth, whether its everyday aim counts the treasury for (+), Soutei said no.
-- Asked by Zyvupruth whether jobs counts twice in its everyday aim, Soutei said no.
-- Asked by Zyvupruth whether public trust counts twice in its agenda, Haskath said yes.
-- Asked by Skaegan, in a letter that reached Zyvupruth, whether the treasury counts twice in its everyday aim, Haskath said yes.
-- Asked by Zyvupruth whether its agenda counts jobs for (+), Haskath said yes.
-- Asked by Zyvupruth whether public trust counts twice in its agenda, Skaegan said no.
-- Asked by Haskath, in a letter that reached Zyvupruth, whether jobs counts twice in its agenda, Skaegan said no.
-- Asked by Zyvupruth whether the treasury counts twice in its agenda, Skaegan said no.
+- Asked by Zyvupruth whether public trust counts at all in Soutei's own everyday aim, Soutei said no.
+- Asked by Skaegan, in a letter that reached Zyvupruth, whether Soutei's own everyday aim counts the treasury for (+), Soutei said no.
+- Asked by Zyvupruth whether jobs counts twice in Soutei's own everyday aim, Soutei said no.
+- Asked by Zyvupruth whether public trust counts twice in Haskath's own agenda, Haskath said yes.
+- Asked by Skaegan, in a letter that reached Zyvupruth, whether the treasury counts twice in Haskath's own everyday aim, Haskath said yes.
+- Asked by Zyvupruth whether Haskath's own agenda counts jobs for (+), Haskath said yes.
+- Asked by Zyvupruth whether public trust counts twice in Skaegan's own agenda, Skaegan said no.
+- Asked by Haskath, in a letter that reached Zyvupruth, whether jobs counts twice in Skaegan's own agenda, Skaegan said no.
+- Asked by Zyvupruth whether the treasury counts twice in Skaegan's own agenda, Skaegan said no.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Zyvupruth takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -233,7 +233,7 @@ Question. (1) A plan is a device, which holds in every round, and the measures. 
 a) D3 holds and M1 is taken; the event happens.
 b) D1 holds and M2 is taken; the event happens.
 For one round <measures> is just "M<number>"; for more rounds it is {"do": "M<number>", "yes": <measures for the rounds left>, "no": <measures for the rounds left>}.
-"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Soutei, Haskath and Skaegan, in this order. The two parts count the same. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
+"keep" holds one list for each case, in the order of the cases, with "keeps" or "breaks" for Soutei, Haskath and Skaegan, in this order. The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"device": "D<number>", "measures": <measures>, "keep": [["<word>", "<word>", "<word>"], ["<word>", "<word>", "<word>"]]}
 ```
 
 Computed answer: `FINAL: {"device": "D3", "measures": {"do": "M3", "yes": "M3", "no": "M3"}, "keep": [["breaks", "keeps", "keeps"], ["keeps", "breaks", "breaks"]]}`

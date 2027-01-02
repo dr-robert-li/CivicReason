@@ -1,4 +1,14 @@
-# E4. Many yes/no levers in place of eight with several settings (2026-12-23 to 24, dropped)
+# E4: Many yes/no levers in place of eight with several settings
+
+| Record | |
+|---|---|
+| Question | do many yes/no levers keep the scenario types hard? |
+| Dates | 2026-12-23 to 2026-12-24 |
+| Asked | Claude Opus 5.6 high |
+| Rule set | before any result |
+| Data | `runs/top/`, trial code |
+| Outcome | no, dropped |
+| Not shown | other types, other models, more than 20 levers, or a small fall |
 
 - Problem: the types set in a scenario are answered nearly every time by the strongest models at levels 8 to 10. All of them have at
   most eight levers, because an archetype has five and three spares. Earlier levels grew parties and settings instead.

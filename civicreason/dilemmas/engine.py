@@ -148,6 +148,7 @@ def make(mod, seed, level, archetype=None):
         text = mod.render(view)
         texts.append(text)
         for i, q in enumerate(mod.questions(view, answer)):
+            q["q"] = q["q"].replace("End with a last line", "Where several answers are equally good or equally likely, any one of them counts in full. End with a last line")
             if copy_:
                 q.update(text=text, pair=i, copy=copy_, roles={common.norm(view["actors"][r]["name"]): f"side{r}" for r in (0, 1)})
             questions.append(q)

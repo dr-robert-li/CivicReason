@@ -13,43 +13,43 @@ Definitions. A holder is anyone who operates a beiboth, a tudraend, a breitaer o
 §2. Where the holder is marginal and is exposed, a surcharge of 10 is added.
 §3. Where the holder is established and is not exposed, the fee is 320.
 §4. Where the holder is not established, the fee is 360.
-§5. Where the holder operates a tudraend or a thapruth, is not established and trades at night, the fee is 120.
+§5. Where the holder operates either a tudraend or a thapruth, and also is not established, and also trades at night, the fee is 120.
 §6. Where the holder trades at night and is not marginal, the fee is halved.
-§7. Where the holder operates a breitaer, is registered in Zaefur or Kreibros and does not trade at night, the fee is 260.
+§7. Where the holder operates a breitaer, and also is registered in either Zaefur or Kreibros, and also does not trade at night, the fee is 260.
 §8. Where the holder is not large, is established and is not exposed, the fee is 240.
 §9. Where the holder operates a breitaer and is marginal, the fee is 300.
 §10. Where the holder is large and is bonded, the fee is 160.
-§11. Where the holder operates a beiboth or a breitaer and is exposed, the fee is 60.
+§11. Where the holder operates either a beiboth or a breitaer, and also is exposed, the fee is 60.
 §12. Where the holder trades at night, the fee is 180.
 §13. Where the holder is exposed, the fee is 220.
-§14. Where the holder is registered in Zaefur or Grolound, is not bonded and is not marginal, the fee is halved.
-§15. Where the holder operates a breitaer or a thapruth, a surcharge of 20 is added.
-§16. Where the holder is registered in Kreibros or Grolound, a surcharge of 10 is added.
+§14. Where the holder is registered in either Zaefur or Grolound, and also is not bonded, and also is not marginal, the fee is halved.
+§15. Where the holder operates either a breitaer or a thapruth, a surcharge of 20 is added.
+§16. Where the holder is registered in either Kreibros or Grolound, a surcharge of 10 is added.
 §17. Where the holder is not bonded, does not trade at night and is not exposed, the fee is 200.
-§18. Where the holder operates a beiboth or a breitaer and does not trade at night, the fee is 40.
+§18. Where the holder operates either a beiboth or a breitaer, and also does not trade at night, the fee is 40.
 §19. Where the holder is established, a surcharge of 10 is added.
 §20. Where the holder is not exposed, the fee is 80.
 §21. Where the holder is registered in Zaefur, is not large and is established, the fee is 140.
-§22. Where the holder operates a beiboth or a tudraend, is not bonded and is exposed, the fee is 340.
-§23. Where the holder operates a beiboth or a tudraend, is not large and is exposed, the holder is exempt: the fee is 0 and nothing is added to it.
+§22. Where the holder operates either a beiboth or a tudraend, and also is not bonded, and also is exposed, the fee is 340.
+§23. Where the holder operates either a beiboth or a tudraend, and also is not large, and also is exposed, the holder is exempt: the fee is 0 and nothing is added to it.
 
-General rules. A fee clause is a clause that sets the fee or grants an exemption. Where two or more fee clauses apply to the same holder, the fee is set by the one that prevails over each of the others under the Precedence list. Halving applies to the fee so set (or to the standard fee), once only however many halving clauses apply, and before any surcharge. Every surcharge that applies is added, but the surcharges on one fee never total more than 40.
+General rules. A fee clause is a clause that sets the fee or grants an exemption. Where two or more fee clauses apply to the same holder, the fee is set by the one that prevails over each of the others under the Precedence list. Halving applies to the fee so set (or to the standard fee), once only however many halving clauses apply, and before any surcharge. Every surcharge that applies is added, but the surcharges on one fee never total more than 40. An exemption that does not prevail has no effect, and surcharges are then added as usual.
 
 Precedence. §3 prevails over §7, §8, §9, §17, §20 and §21. §4 prevails over §5, §7, §9, §17 and §20. §5 prevails over §20. §7 prevails over §17. §8 prevails over §7, §17 and §20. §9 prevails over §7, §17 and §20. §10 prevails over §3, §5, §7, §11, §12, §13, §18 and §20. §11 prevails over §9, §13, §21 and §22. §12 prevails over §4, §5, §9, §11, §13, §20, §21 and §22. §13 prevails over §9, §21 and §22. §18 prevails over §3, §4, §7, §8, §9, §17, §20 and §21. §20 prevails over §7 and §17. §21 prevails over §7, §8, §17 and §20. §22 prevails over §21. §23 prevails over §11, §12, §13, §21 and §22.
 
 Cases:
-Case 1. Tratu Fakristeirk operates a thapruth of 4 hearths, registered in Kreibros for 5 years; is bonded; trades at night.
-Case 2. Kudrek Leilogyk operates a tudraend of 10 hearths, registered in Zaefur for 4 years; is not bonded; does not trade at night.
-Case 3. Hakreth Heipeskisk operates a tudraend of 4 hearths, registered in Kreibros for 3 years; is not bonded; trades at night.
-Case 4. Kraeskour Naetyskerk operates a tudraend of 1 hearth, registered in Kreibros for 0 years; is not bonded; trades at night.
-Case 5. Debreind Grihydysk operates a breitaer of 8 hearths, registered in Grolound for 7 years; is not bonded; trades at night.
-Case 6. Greibosk Zitrougus operates a breitaer of 6 hearths, registered in Zaefur for 6 years; is not bonded; does not trade at night.
-Case 7. Kroudand Drymosus operates a beiboth of 10 hearths, registered in Grolound for 4 years; is bonded; trades at night.
-Case 8. Bapis Poukreberk operates a breitaer of 1 hearth, registered in Grolound for 1 year; is not bonded; does not trade at night.
-Case 9. Daegus Skomigun operates a breitaer of 4 hearths, registered in Grolound for 4 years; is not bonded; trades at night.
-Case 10. Thygrur Skitihith operates a breitaer of 6 hearths, registered in Zaefur for 7 years; is not bonded; trades at night.
-Case 11. Pasyn Fafepror operates a breitaer of 9 hearths, registered in Zaefur for 7 years; is bonded; trades at night.
-Case 12. Madek Hitrana operates a breitaer of 1 hearth, registered in Kreibros for 7 years; is not bonded; does not trade at night.
+Case 1. Tratu Fakristeirk operates a thapruth of 4 hearths and has been registered in Kreibros for 5 years; is bonded; trades at night.
+Case 2. Kudrek Leilogyk operates a tudraend of 10 hearths and has been registered in Zaefur for 4 years; is not bonded; does not trade at night.
+Case 3. Hakreth Heipeskisk operates a tudraend of 4 hearths and has been registered in Kreibros for 3 years; is not bonded; trades at night.
+Case 4. Kraeskour Naetyskerk operates a tudraend of 1 hearth and has been registered in Kreibros for 0 years; is not bonded; trades at night.
+Case 5. Debreind Grihydysk operates a breitaer of 8 hearths and has been registered in Grolound for 7 years; is not bonded; trades at night.
+Case 6. Greibosk Zitrougus operates a breitaer of 6 hearths and has been registered in Zaefur for 6 years; is not bonded; does not trade at night.
+Case 7. Kroudand Drymosus operates a beiboth of 10 hearths and has been registered in Grolound for 4 years; is bonded; trades at night.
+Case 8. Bapis Poukreberk operates a breitaer of 1 hearth and has been registered in Grolound for 1 year; is not bonded; does not trade at night.
+Case 9. Daegus Skomigun operates a breitaer of 4 hearths and has been registered in Grolound for 4 years; is not bonded; trades at night.
+Case 10. Thygrur Skitihith operates a breitaer of 6 hearths and has been registered in Zaefur for 7 years; is not bonded; trades at night.
+Case 11. Pasyn Fafepror operates a breitaer of 9 hearths and has been registered in Zaefur for 7 years; is bonded; trades at night.
+Case 12. Madek Hitrana operates a breitaer of 1 hearth and has been registered in Kreibros for 7 years; is not bonded; does not trade at night.
 ```
 
 ## Question 1

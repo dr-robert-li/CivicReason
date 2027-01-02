@@ -412,7 +412,7 @@ def _test_text(w, T):
     P = so.names(w)[T["party"]]
     if "open" in T:
         return f"trial of {P}, which finds {so.figures(T['s'])}; open {so.codes(T['party'], T['open'])}"
-    aim, f = "its aim" if w["z"]["hide"] < 2 else ["its everyday aim", "its agenda"][T["about"]], so.FIGURES[T["f"]]
+    aim, f = f"{P}'s own " + ("aim" if w["z"]["hide"] < 2 else ["everyday aim", "agenda"][T["about"]]), so.FIGURES[T["f"]]
     return f"question to {P}: whether " + {"counts": f"{f} counts at all in {aim}", "double": f"{f} counts twice in {aim}", "for": f"{aim} counts {f} for (+)"}[T["kind"]]
 
 
@@ -440,7 +440,7 @@ def questions(w, ans):
     q = [f"Question. (1) What should {X} do? A plan is a measure, or a test with what to do next for each outcome, which is again a plan" + (" (here a measure)" if most == 1 else f" (at most {_times(most)} tests on any way through it, none twice)")
          + f". Which plan has the {top}, prices taken off{', the event being as likely in each round as stated' if w['event'] else ''}?{so.averaged(w)} Credit grows with what a plan brings, so a good plan that is not the best may earn part.",
          'Write a measure as "M<number>" and a test as {"test": "T<number>", "then": {"<outcome>": <plan>, ...}}; an outcome is the deed done (such as "A1"), "yes" or "no". Outcomes that what is known rules out may be left out; if any other is missing, the plan earns nothing.',
-         "(2) By what is known now, how likely is each of these, in percent from 0 to 100?" + (" A figure earns more the nearer it is to the right one, and nothing if it is no nearer than a blind guess." if z["hide"] else "")]
+         "(2) By what is known now, how likely is each of these, in percent from 0 to 100? A figure within one point of the right one counts in full." + (" A figure earns more the nearer it is to the right one, and nothing if it is no nearer than a blind guess." if z["hide"] else "")]
     q += [f"{'abc'[i]}) {tell(j, o)}" + ("" if g is None else f", if T{g[0] + 1} was held before and {tell(*g)}") + "." for i, (j, o, g) in enumerate(w["asked"])]
     q.append(f"Then suppose that {X} has to hold exactly one test, now, and then takes the measure that is best{' on average' if z['hide'] or w['event'] else ''} for its outcome. Which test gives the {top}, its price taken off?")
     q.append("The two parts count the same, and so do the questions within (2). End with a last line in exactly this form: FINAL: {\"plan\": <plan>, \"percent\": [" + ", ".join(f"<number for {'abc'[i]}>" for i in range(len(w["asked"]))) + "], \"test\": \"T<number>\"}")

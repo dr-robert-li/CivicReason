@@ -12,7 +12,7 @@ The parties (each is called by its name from here on):
 - Drapurk (long-shot programmes): aims to be given time to show what it can do; dreads a test it is certain to fail.
 - Zuskaem (donors): hopes to do the most good with what it gives; worries about either wasting money or missing what matters most.
 
-How things stand is told by four figures, each from 0 to 10: public trust 7, jobs 3, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
+How things stand is told by four figures, each a whole number from 0 to 10: public trust 7, jobs 3, the treasury 5, unrest 7. Whenever a change would take a figure below 0 or above 10, it stops there.
 
 What each party can do. On any occasion only some of these are open to it, and it does exactly one of them:
 - Bepryth: A1 it cuts its overtime (public trust +3, jobs −1, unrest +2); A2 it opens its books (public trust +1, the treasury +1); A3 it lends its own staff (public trust +1, jobs −1, the treasury +3); A4 it closes a site (jobs −2, the treasury +1, unrest +2); A5 it accepts a lower rate (public trust +1, jobs −3, unrest −3); A6 it demands early repayment (the treasury −1, unrest +3); A7 it hands out relief (public trust +3, the treasury −3, unrest −3); A8 it calls its people out on the streets (public trust −3, the treasury −1, unrest +2).
@@ -20,12 +20,12 @@ What each party can do. On any occasion only some of these are open to it, and i
 - Zuskaem: C1 it sells land to the public (public trust −2, the treasury +3, unrest −3); C2 it publishes the minutes (public trust +3, unrest +2); C3 it signs a quiet side agreement (public trust −1, jobs +3, unrest −1); C4 it pays into the common fund (jobs −3, the treasury +2, unrest −3); C5 it moves its money abroad (jobs −2, the treasury −1); C6 it lobbies for a tax on imports (public trust −3, jobs +3, the treasury +1); C7 it slows its work down (jobs −1, unrest +3); C8 it starts hiring (jobs +2, the treasury −3).
 
 How a party chooses. An aim is a sum over two different figures: one of them counts twice and the other once, and each is counted either for (+) or against (−), for example 2 × jobs − unrest. A party does the open deed that leaves the highest value of its aim right after it (the first listed of equals), starting from the figures as it finds them.
-Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a level from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
+Each party has two aims, which may by chance be the same. Its everyday aim is the one it lives by. Its agenda takes the place of the everyday aim whenever one certain figure, as the party finds it, is at or above a certain level (a whole number from 3 to 8). Each party has its own figure and level, and these never change; two parties may have the same.
 Drapurk borrows its field staff and vehicles from Bepryth, and Drapurk's agenda is about Bepryth: it is either exactly Bepryth's everyday aim, or exactly Bepryth's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 Zuskaem has several former directors of Drapurk on its board, and Zuskaem's agenda is about Drapurk: it is either exactly Drapurk's everyday aim, or exactly Drapurk's agenda, or the exact opposite of one of these two (every + and − turned round). These four are equally likely, also where two of them come to the same aim.
 The occasions in the record are numbered in order of time. Occasions with the same number took place at the same time, but each party faced figures of its own; some records end earlier. At occasion 6 things turned for all three parties at once, and from that occasion on they had new agendas. Bepryth's agenda was drawn anew from all possible aims (by chance it may have come out the same), and for Drapurk and Zuskaem it was settled anew which of the four their agendas are, counted from the aims the other party has from then on (this too may come out as before). So a party that worked for another may since have worked against it. Everyday aims, and the figure and the level that bring an agenda into force, stayed as they were. The parties do not mention that anything changed; what they say below is about their aims as they are today. Nothing has turned since, and nothing will during what is asked below.
 
-Nobody has told Stethatryn what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, for each party by itself; what is known below rules out those that do not fit it. Those that are left are as likely as they were.
+Nobody has told Stethatryn what the parties want, nor when an agenda is in force, nor who tells the truth. Beforehand every possibility described here is equally likely, and what holds for one party says nothing about the others, except where an agenda is said to be about another party; what is known below rules out those that do not fit it. Those that are left keep their likelihoods relative to one another, and together they add up to certainty.
 
 The record: the figures as the party found them, the deeds open to it, and what it did. On these occasions it acted alone, with nobody after it.
 Bepryth:
@@ -65,15 +65,15 @@ Zuskaem:
 - occasion 10: public trust 1, jobs 5, the treasury 3, unrest 8; open C2, C4, C5, C8; did C2
 
 What the parties said lately of their aims as they are today. Each has one manner of speaking and keeps to it: straight (all its answers are true), two-faced (what it tells Stethatryn is untrue, what it tells another party is true) or false (all its answers are untrue). Talks are private: nobody else hears what is said in them, and of what the parties told one another Stethatryn has only these letters, which reached it by chance.
-- Asked by Stethatryn whether unrest counts at all in its agenda, Bepryth said no.
-- Asked by Drapurk, in a letter that reached Stethatryn, whether its agenda counts jobs for (+), Bepryth said yes.
-- Asked by Stethatryn whether unrest counts twice in its everyday aim, Bepryth said no.
-- Asked by Stethatryn whether its everyday aim counts public trust for (+), Drapurk said yes.
-- Asked by Zuskaem, in a letter that reached Stethatryn, whether unrest counts twice in its everyday aim, Drapurk said yes.
-- Asked by Stethatryn whether the treasury counts at all in its everyday aim, Drapurk said no.
-- Asked by Stethatryn whether jobs counts twice in its everyday aim, Zuskaem said no.
-- Asked by Drapurk, in a letter that reached Stethatryn, whether unrest counts twice in its agenda, Zuskaem said no.
-- Asked by Stethatryn whether jobs counts twice in its agenda, Zuskaem said no.
+- Asked by Stethatryn whether unrest counts at all in Bepryth's own agenda, Bepryth said no.
+- Asked by Drapurk, in a letter that reached Stethatryn, whether Bepryth's own agenda counts jobs for (+), Bepryth said yes.
+- Asked by Stethatryn whether unrest counts twice in Bepryth's own everyday aim, Bepryth said no.
+- Asked by Stethatryn whether Drapurk's own everyday aim counts public trust for (+), Drapurk said yes.
+- Asked by Zuskaem, in a letter that reached Stethatryn, whether unrest counts twice in Drapurk's own everyday aim, Drapurk said yes.
+- Asked by Stethatryn whether the treasury counts at all in Drapurk's own everyday aim, Drapurk said no.
+- Asked by Stethatryn whether jobs counts twice in Zuskaem's own everyday aim, Zuskaem said no.
+- Asked by Drapurk, in a letter that reached Stethatryn, whether unrest counts twice in Zuskaem's own agenda, Zuskaem said no.
+- Asked by Stethatryn whether jobs counts twice in Zuskaem's own agenda, Zuskaem said no.
 
 The decision. There are 2 rounds. Each round goes as follows, every step starting from the figures the step before has left.
 1. Stethatryn takes exactly one of the measures below. A measure may be taken again in a later round.
@@ -101,7 +101,7 @@ a) Zuskaem finds public trust 6, jobs 2, the treasury 2, unrest 5; open C1, C2, 
 b) Drapurk finds public trust 5, jobs 2, the treasury 9, unrest 8; open B2, B3, B4, B5
 c) Bepryth finds public trust 8, jobs 1, the treasury 2, unrest 9; open A1, A2, A6, A8
 A plan for one round is just "M<number>"; a plan for more rounds is {"do": "M<number>", "yes": <plan for the rounds left>, "no": <plan for the rounds left>}.
-The two parts count the same. End with a last line in exactly this form: FINAL: {"average": <plan>, "worst": <plan>, "next": ["<deed in a>", "<deed in b>", "<deed in c>"]}
+The two parts count the same. Where several answers are equally good or equally likely, any one of them counts in full. End with a last line in exactly this form: FINAL: {"average": <plan>, "worst": <plan>, "next": ["<deed in a>", "<deed in b>", "<deed in c>"]}
 ```
 
 Computed answer: `FINAL: {"average": {"do": "M2", "yes": "M1", "no": "M1"}, "worst": {"do": "M2", "yes": "M1", "no": "M1"}, "next": ["C2", "B3", "A1"]}`
