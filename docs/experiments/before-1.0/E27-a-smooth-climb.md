@@ -196,3 +196,17 @@ Opus 5.6 at high effort is complete: 100 at all six levels, 187 replies, none cu
 - **Rule 3, so far.** Nine of the ten settings are complete and all 36 pairs among them are told apart. The rule asks for 43 of 45, so at most two of the nine pairs with Fable may fall short.
 - **Rule 4, so far.** Of the replies of the seven Claude settings that are complete 73 of 1,582 were cut (4.6%; 10% are allowed).
 - Fable 5.2 at high effort has 43 of 187 replies and is on hold, by decision of the maintainer. Both rules are read for good when it is complete.
+
+### With 128,000 tokens: levels 1 and 2, and one setting dropped (2027-01-02)
+
+Seed 9801, 30 requests a setting for these two levels.
+
+| Setting | Level 1 | Level 2 | Replies cut |
+|---|---|---|---|
+| Qwen4 35B A3B | 91 | 89 | 0 of 30 |
+| Gemma 4, thinking | 56 | 9 | 14 of 30 (3 and 11) |
+
+- **Qwen4** had 80 and 0 with 32,000 tokens. Its cliff was our limit.
+- **Gemma with thinking** does not run out of room, it goes round in circles. The text of all 14 cut replies was compressed in four equal parts: in the last quarter it shrinks to less than 1% of its length, against 20% or more in nearly all replies that finished. More tokens do not help there.
+- So for this setting the reason given for the addition to rules 1 and 2, that such a fall shows our output limit, does not hold. By the letter of the rule it is still not counted. In substance it is a fall of 47 points that the setting brings about itself, and it is reported as such.
+- **Levels 3 to 6 are not asked of Gemma with thinking at the new limit**, by decision of the maintainer after these replies had been read: they would take about 12 hours of computing, mostly for loops. At 32,000 tokens it had 1, 0, 2 and 0 there.
