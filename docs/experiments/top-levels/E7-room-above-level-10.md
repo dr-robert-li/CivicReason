@@ -1,4 +1,14 @@
-# E7. Can the stated dilemmas grow past level 10? (2026-12-24)
+# E7: Can the stated dilemmas grow past level 10?
+
+| Record | |
+|---|---|
+| Question | can the stated dilemmas grow past level 10? |
+| Dates | 2026-12-24 |
+| Asked | nobody; solver only |
+| Rule set | none |
+| Data | `runs/tools/grow.py` |
+| Outcome | little room with the present solvers |
+| Not shown | what a faster solver would do, or whether larger cases are harder for a model |
 
 - Question: is there room for a level 11 with the present solvers?
 - Run: offline, no model. One case (seed 701) of each type at the size of level 10 and at about 1.15 times it, stopped at 240 s, on a machine busy

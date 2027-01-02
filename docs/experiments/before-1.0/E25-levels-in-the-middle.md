@@ -1,5 +1,15 @@
 # E25: do the scenario types show their levels for a setting in the middle?
 
+| Record | |
+|---|---|
+| Question | Do the scenario types show their levels for a setting of middling strength? |
+| Dates | 2026-12-31 |
+| Asked | Claude Haiku 5.5 at medium and high effort |
+| Rule set | before any result |
+| Data | `runs/e25/` |
+| Outcome | Hardly: Haiku at medium and high effort falls off a cliff of 70 points between levels 2 and 3 and is flat after it. Point 5 adds four difficulties at once; no other choice of the present points helps |
+| Not shown | one model at two efforts; other models in the middle were not asked |
+
 Written on 2026-12-31 before any model was asked.
 
 ## Why

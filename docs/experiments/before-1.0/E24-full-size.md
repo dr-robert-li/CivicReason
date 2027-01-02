@@ -1,5 +1,15 @@
 # E24: a rehearsal of the benchmark at its full size
 
+| Record | |
+|---|---|
+| Question | Does the benchmark run at its full size, and are six scenarios a cell enough? |
+| Dates | 2026-12-30 to 2026-12-31 |
+| Asked | Claude Opus 5.6 low, Granite 4.1 8B |
+| Rule set | before any result |
+| Data | `runs/e24/` |
+| Outcome | Yes, both: 1,526 requests a setting without an error, all six rules met. Opus at low effort 5.74 (pilot 5.73), Granite 1.10 (1.14), ranges of 0.04 and 0.08 to either side. But the 13 scenario types hardly show the levels: Opus is near the top at every one, Granite near the floor |
+| Not shown | settings in the middle, settings that are often cut, and hosted providers |
+
 Written on 2026-12-30 before any model was asked.
 
 ## Why

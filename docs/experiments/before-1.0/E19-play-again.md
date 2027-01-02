@@ -1,5 +1,15 @@
 # E19: `play` made to fit
 
+| Record | |
+|---|---|
+| Question | Can `play` be made to fit the output limit? |
+| Dates | 2026-12-30 |
+| Asked | Claude Opus 5.6 and Sonnet 5.6 at high and low effort, Fable 5.2 high, Haiku 5.5 low; Granite 4.1 8B, Gemma 4 26B with and without thinking, Qwen4 35B |
+| Rule set | before any result |
+| Data | `runs/e19/` |
+| Outcome | Yes: two deeds open to each party in place of three; 2.8% of the Claude replies cut in the test (was 17 to 19%), 7% at points 5 to 11 with the pilot added, mostly Sonnet at high effort. Strong settings are near 100 on it |
+| Not shown | that `play` is hard for strong settings: with the cuts gone they are near 100 |
+
 Written on 2026-12-30 before any case was made or any model asked.
 
 ## Why again

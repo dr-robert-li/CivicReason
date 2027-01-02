@@ -1,5 +1,15 @@
 # E23: a reply that finished is scored
 
+| Record | |
+|---|---|
+| Question | Does the 95% rule for cut replies do any good? |
+| Dates | 2026-12-30 |
+| Asked | nobody; stored replies scored again |
+| Rule set | before any result |
+| Data | `runs/e23/`, `runs/d06/`, `runs/e19/`, `runs/e22/` |
+| Outcome | No: it caught no reply that was really cut and set 47 finished ones to 0. It is dropped, the 47 are scored; no rank changes |
+| Not shown | set A and the older pilots were not scored again |
+
 Written on 2026-12-30 before any reply was scored again.
 
 ## Why

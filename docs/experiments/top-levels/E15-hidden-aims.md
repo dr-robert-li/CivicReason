@@ -1,4 +1,14 @@
-# E15. Is a case harder when the aims of the others are hidden, in layers? (2026-12-26)
+# E15: Is a case harder when the aims of the others are hidden, in layers?
+
+| Record | |
+|---|---|
+| Question | is a case harder when the aims of the others are hidden, in layers? |
+| Dates | 2026-12-26 |
+| Asked | Claude Opus 5.6 at high and low effort, Haiku 5.5 low |
+| Rule set | before any result |
+| Data | `runs/aims/`, trial code |
+| Outcome | told from hidden 23 points, all of it Haiku, which gave up; Opus high has 100 at every layer. The search for depth stops |
+| Not shown | records that leave much more open were not tried |
 
 - Question: in [E11](E11-does-depth-count.md) to [E14](E14-orders.md) every rule of a case was stated, and Opus worked it out each time (94% or more). Here what the parties want has to be read from what they did. Does that give room above strong models, do layers
   add to it, and does it multiply with the other kinds of difficulty? This is the last attempt at depth before draft 0.6.

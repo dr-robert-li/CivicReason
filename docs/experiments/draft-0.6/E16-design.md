@@ -1,4 +1,14 @@
-# E16. Draft 0.6: one shared world under the 13 scenario types, six levels, live play (2026-12-26)
+# E16: Draft 0.6: one shared world under the 13 scenario types, six levels, live play
+
+| Record | |
+|---|---|
+| Question | Draft 0.6: a shared world with hidden, linked and shifting aims, dishonest messages, laws that respond and tipping points, for all 13 scenario types; six levels as the working assumption |
+| Dates | 2026-12-26 |
+| Asked | Claude Opus 5.6 at high and low effort, Sonnet 5.6 low, Haiku 5.5 low |
+| Rule set | before any result |
+| Data | `runs/d06/` |
+| Outcome | pilot of four types meets its rules: scores fall, settings are 63 points apart, 1.9% of replies cut. Opus stays above 98: hidden aims cost it 0.3 to 1.6 points, so no claim of depth |
+| Not shown | that hidden aims make cases harder for strong models; the falls rest on one or two settings a type |
 
 - Why: 13 scenario types are answered nearly every time by strong models at the top levels ([E0](../top-levels/E0-top-levels-saturated.md)), and real governance has missing facts, hidden motives, untrue words, changing parties and rules that answer to
   behaviour. [E13](../top-levels/E13-missing-facts.md) to [E15](../top-levels/E15-hidden-aims.md) showed that an engine can score such cases exactly, and that they did not take Opus 5.6 below 94. So they go in for realism; more depth is claimed only if the figures below show it.

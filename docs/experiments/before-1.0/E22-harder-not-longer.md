@@ -1,5 +1,15 @@
 # E22: harder, not longer, at the top of the scenario types
 
+| Record | |
+|---|---|
+| Question | Can the top of the scenario types be made harder without being longer? |
+| Dates | 2026-12-30 |
+| Asked | Claude Opus 5.6 and Sonnet 5.6 at high and low effort, Fable 5.2 high, Haiku 5.5 low |
+| Rule set | before any result |
+| Data | `runs/e22/`, trial code; its rows carry the version 0.6 |
+| Outcome | Harder, yes: Opus averages 67 on what it finishes. But Sonnet and Fable at high effort are cut on 25 of 32, so it does not go in |
+| Not shown | whether the form works for all 13 types; no size between five and eight measures was tried |
+
 Written on 2026-12-30 before the cases of the trial were made or any model was asked.
 
 ## Why

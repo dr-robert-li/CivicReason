@@ -1,4 +1,14 @@
-# E6. Levels cleared as the headline (2026-12-24, answered 2026-12-26)
+# E6: Levels cleared as the headline
+
+| Record | |
+|---|---|
+| Question | does a count of levels cleared hold up as the headline? |
+| Dates | 2026-12-24 to 2026-12-26 |
+| Asked | the ten settings of E9 |
+| Rule set | before any result |
+| Data | `runs/base/` |
+| Outcome | yes: all three rules met on ten configurations |
+| Not shown | a sum does not separate two models that get everything right |
 
 - Why: thirteen Dilemmas types are answered nearly every time by the strongest models at levels 8 to 10. Removing those levels, or
   weighting others more, would fit the benchmark to a target that is itself a choice, and again for each new model. In stored runs the same levels

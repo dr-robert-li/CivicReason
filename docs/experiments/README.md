@@ -37,6 +37,9 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 
 ## Rules for an entry
 
+- Every entry from E0 on opens with the same record: question, dates, who was asked, when the rule was set, where the data are, outcome, and what
+  is not shown. Question and outcome are those of the table above. The records were added on 2027-01-02 from the entries; the text below them was
+  not changed, apart from the form of the titles. A test checks the form. The entries under [history/](history/) have a form of their own, described there.
 - Written before the results are looked at: the question, what is run (models, effort, levels, seeds, code) and the rule by
   which the result will be read. A rule written afterwards is marked so.
 - Added afterwards: the figures with their numbers of cases, the decision, and what the run does not show.
@@ -47,3 +50,11 @@ from it. These are calibration runs and not results of the benchmark. Failures a
 Raw rows and full replies (`runs/`) are not in this repository; a private copy is kept outside it. [files.csv](files.csv) lists
 every result file with its model, effort, levels, seeds and hash. Each row holds the hash of its prompt, and prompts can be made
 again from the module, level, seed and commit.
+
+Every row in the result files has the same fields, with these differences:
+
+- `point`, the step of the dial, came with draft 0.6; rows from before have `level` alone.
+- `concurrency` is missing where requests went through a batch endpoint (681 rows, which have `batch`) and in 319 early rows; `unsupported` in two files of draft 0.3.
+- `pair` and `canon` are there only for questions asked in two wordings, `error` only after a failed request, `rescored` and `recapped` only where a
+  row was scored again (91 rows; the old outcome and score are kept inside).
+- `spec_version` is the version of the benchmark the code started from. Trials such as E22 and E27 changed the code and still say 0.6; their folder tells them apart.

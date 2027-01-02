@@ -1,5 +1,15 @@
 # E20: the Frontier list on more scenarios
 
+| Record | |
+|---|---|
+| Question | Does the Frontier list hold on 16 scenarios a cell? |
+| Dates | 2026-12-30 |
+| Asked | Claude Opus 5.6 at high and low effort |
+| Rule set | before any result |
+| Data | `runs/e20/` |
+| Outcome | In part: `slots` and `worlds` stay, `claims` and `launch` come on, `border`, `rescue` and `copies` go back to candidates |
+| Not shown | that other models do worse too, or that a type which fails rule 4 gets no harder |
+
 Written on 2026-12-30 before any case was made or any model asked.
 
 ## Why again

@@ -1,4 +1,14 @@
-# E3. How weak models do on the lowest levels of the stated dilemmas (2026-12-23 to 24, done)
+# E3: How weak models do on the lowest levels of the stated dilemmas
+
+| Record | |
+|---|---|
+| Question | is `rescue` too hard at the lowest levels? |
+| Dates | 2026-12-23 to 2026-12-24 |
+| Asked | Granite 4.1 8B, GLM-4-9B-0414 |
+| Rule set | before any result |
+| Data | `runs/ladder/` |
+| Outcome | yes for small models, for one insight they lack; left |
+| Not shown | whether other wording would help weak models |
 
 - Question: is `rescue` too hard at levels 1 and 2 for weak models in general, or for the two low anchors only?
 - Run: Ministral-3-8B-Instruct-2512 and granite-4.1-8b, on this machine with vLLM, output limit 16,000; all eight types,

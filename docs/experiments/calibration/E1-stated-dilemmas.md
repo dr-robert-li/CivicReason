@@ -1,4 +1,14 @@
-# E1. Calibration of the eight stated dilemmas (2026-12-22 to 23)
+# E1: Calibration of the eight stated dilemmas
+
+| Record | |
+|---|---|
+| Question | can rows for the eight stated dilemmas follow the target bands? |
+| Dates | 2026-12-22 to 2026-12-23 |
+| Asked | Llama 3.3 70B, Gemma 3 27B, gpt-oss-20b medium, Claude Opus 5.6 high; GPT-6.3 Astra high as a check |
+| Rule set | target bands, before |
+| Data | `runs/frontier/` |
+| Outcome | done, with misses |
+| Not shown | the high anchor below level 7, the mid anchor above level 8, Astra on six types at levels 8 and 9 |
 
 - Question: do rows exist for which weak, middling and strong models follow the target bands?
 - Run: low anchors Llama 3.3 70B and Gemma 3 27B, mid anchor gpt-oss-20b at medium effort, high anchor Claude Opus 5.6 at high

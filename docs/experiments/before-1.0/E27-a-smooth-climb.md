@@ -1,5 +1,15 @@
 # E27: a smooth climb for the scenario types
 
+| Record | |
+|---|---|
+| Question | Can the scenario types climb as smoothly as in draft 0.5? |
+| Dates | 2026-12-31, open |
+| Asked | Claude Haiku 5.5 low, medium and high, Sonnet 5.6 and Opus 5.6 low and high, Fable 5.2 high; Granite 4.1 8B, Gemma 4 26B with and without thinking, Qwen4 35B |
+| Rule set | in part before |
+| Data | `runs/e27/`, trial code; its rows carry the version 0.6 |
+| Outcome | so far yes: every setting whose replies are not cut off climbs without a cliff, and 44 of 45 pairs of settings are told apart; two local settings are still to finish with a larger limit |
+| Not shown | single types: one to three scenarios a cell. Step 1 was exploration without a rule |
+
 Written on 2026-12-31 before any model was asked.
 
 ## Why

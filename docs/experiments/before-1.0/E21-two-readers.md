@@ -1,5 +1,15 @@
 # E21: do 100 questions read in one way only?
 
+| Record | |
+|---|---|
+| Question | Do 100 questions read in one way only? Two readers: GPT-6.3 Astra, then the maintainer |
+| Dates | 2026-12-30 |
+| Asked | GPT-6.3 Astra high as first reader, the maintainer as second |
+| Rule set | before any result |
+| Data | `runs/e21/` |
+| Outcome | Astra has read all 100: 40 clear, 12 clumsy, 48 ambiguous, half of these through three sentences the scenario types share. The maintainer accepted 25 new wordings; no answer changed. Of 66 new questions 8 were ambiguous (12%); ten more wordings were accepted, again without a change to an answer. Closed |
+| Not shown | how many questions are ambiguous after the last ten wordings |
+
 Written on 2026-12-30 before any question was read.
 
 Every answer is computed twice by code, so the key follows from the rules as programmed. What code cannot tell is whether the words say what the program does. Two readers look at that: GPT-6.3 Astra first,

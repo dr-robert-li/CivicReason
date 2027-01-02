@@ -1,4 +1,14 @@
-# E0. The top levels are answered nearly every time (2026-12-23)
+# E0: The top levels are answered nearly every time
+
+| Record | |
+|---|---|
+| Question | do the top levels have room above the strongest models? |
+| Dates | 2026-12-23 |
+| Asked | nobody; stored replies of GPT-6.3 Astra read again |
+| Rule set | afterwards |
+| Data | stored runs of drafts 0.3 and 0.4 |
+| Outcome | no: 13 of 22 Dilemmas types are answered nearly every time |
+| Not shown | the tier was not run; its score at level 10 is an estimate |
 
 Found in the stored runs while planning, not a planned experiment. The rule for reading it was not set in advance.
 

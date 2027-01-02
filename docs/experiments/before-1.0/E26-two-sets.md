@@ -1,5 +1,15 @@
 # E26: the public set and the held-back set
 
+| Record | |
+|---|---|
+| Question | Are the public and the held-back set sound and alike? |
+| Dates | 2026-12-31 |
+| Asked | nobody; solver and checker only |
+| Rule set | before any result |
+| Data | `runs/e26/` |
+| Outcome | Alike, and every scenario is sound. One easy question of `copies` is in both by chance, since a few types have only some thousands of questions at levels 1 and 2. Both sets stay |
+| Not shown | how often two sets share a question is a rough figure, for some types from a single repeat |
+
 Written on 2026-12-31 before either set was drawn.
 
 ## Why
