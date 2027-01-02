@@ -210,3 +210,19 @@ Seed 9801, 30 requests a setting for these two levels.
 - **Gemma with thinking** does not run out of room, it goes round in circles. The text of all 14 cut replies was compressed in four equal parts: in the last quarter it shrinks to less than 1% of its length, against 20% or more in nearly all replies that finished. More tokens do not help there.
 - So for this setting the reason given for the addition to rules 1 and 2, that such a fall shows our output limit, does not hold. By the letter of the rule it is still not counted. In substance it is a fall of 47 points that the setting brings about itself, and it is reported as such.
 - **Levels 3 to 6 are not asked of Gemma with thinking at the new limit**, by decision of the maintainer after these replies had been read: they would take about 12 hours of computing, mostly for loops. At 32,000 tokens it had 1, 0, 2 and 0 there.
+
+## Step 3, fourth part (2027-01-02, evening)
+
+Fable 5.2 at high effort is complete: 100, 100, 100, 99, 85 and 60 at levels 1 to 6. Of its 187 replies 18 were cut at 128,000 tokens, 4 at level 5 and 14 at level 6. Its mean is 91, so it is not one of the settings in the middle.
+
+- **Rule 3 is met.** All ten settings are complete and 44 of 45 pairs are told apart; 43 were asked for, and draft 0.6 has 43 by the same measure. The pair that is not told apart is Sonnet at low effort and Fable at high effort (5.43 and 5.42 levels cleared). For Gemma and Qwen4 this reading uses the replies at 32,000 tokens, because those at 128,000 are not complete. It is repeated with the new ones when they are, and both results are given.
+- **Rule 4 is met.** Of the 1,769 replies of the eight Claude settings 91 were cut (5.1%; 10% are allowed).
+
+### With 128,000 tokens: levels 3 and 4
+
+| Setting | Levels 1 to 4 | Largest fall so far | Replies cut, by level |
+|---|---|---|---|
+| Qwen4 35B A3B | 91 89 49 66 | 39.5 | 0 0 3 1 (of 14 to 16) |
+| Gemma 4, no thinking (one request of level 3 still out) | 53 22 24 18 | 31 | 1 2 0 0 |
+
+**Qwen4 is close to the line.** Its fall from level 2 to level 3 is 39.5 points and 40 are allowed. With one scenario for each type the scores of the 13 types spread by about 40 points at level 3, so the mean there is uncertain by about 11 points, and the next level is higher again. The rule is met as it was written, but these replies alone do not show that the fall is really below 40. Levels 5 and 6 are still to come for both settings.
